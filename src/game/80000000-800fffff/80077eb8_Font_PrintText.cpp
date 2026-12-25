@@ -3,7 +3,7 @@
 /* Xbox partner 0x186d60. The GC inlines four Xbox functions, written here as O methods named by their Xbox
    addresses: 0x1875e0 (text width: 0xa6 + 'A'..'N' adds scale, '|' is skipped, other glyphs add x32[c] scaled by
    x32[0]), 0x187700 (alignment: 0 centre, 2 right), 0x1876a0 (free record slot from x238, wrapping at 0x48) and
-   0x187670 (free id slot, x244 == -1). E_800789c4 has an inline empty constructor and destructor: the DOL calls
+   0x187670 (free id slot, x244 == -1). FontTableEntry has an inline empty constructor and destructor: the DOL calls
    __construct_array / __destroy_arr with them (800789c4 / 80078928 in this unit).
    Read-only pointers for pos, box and col: GC 800c9694..800c96a4 passes addresses and 800ec3b4 passes
    the existing field at +0x20 directly as box. Xbox 0x186dba..ce, 0x186e0c..12 dereferences all three.
@@ -31,7 +31,7 @@
    The line length and line count are also unchecked here (GC 80078090..a0 and 800782e0..8007831c,
    Xbox 0x186ef9..0x186f04 and 0x186f82..a7). The local buffer has 256 bytes and the record has 32 entries.
    ORIGINAL READS UNSET VALUES: GC 800c96a8..800c96f4 sets xyz only, 800780bc/c8 copies pos.w
-   (Xbox 0x189ba9 constructs xyz, 0x189c0d calls 0x186d60 and 0x186f2e loads w). E_800789c4's empty constructor at 800789c4 leaves the unused tail of the 32 entries
+   (Xbox 0x189ba9 constructs xyz, 0x189c0d calls 0x186d60 and 0x186f2e loads w). FontTableEntry's empty constructor at 800789c4 leaves the unused tail of the 32 entries
    unset. The record copy includes that tail (800783fc..80078424, Xbox 0x186e4f). */
 #include "match/ctx.h"
 
@@ -48,14 +48,14 @@ struct V4 {
 struct S2 { u32 x0; u32 x4; };
 struct C4 { u8 r, g, b, a; };
 struct G { s8 x0; s8 x1; };
-struct E_800789c4 {
+struct FontTableEntry {
     int x0; int x4; int x8;
-    E_800789c4() {}
-    ~E_800789c4() {}
+    FontTableEntry() {}
+    ~FontTableEntry() {}
 };
 struct Q { int x0; u16 x4, x6; };
 struct R {
-    u8 x0; u32 x4; u32 x8; int xc; Q *x10; E_800789c4 x14[32];
+    u8 x0; u32 x4; u32 x8; int xc; Q *x10; FontTableEntry x14[32];
     R(Q *p) { x10 = p; xc = 0; x8 = 0; x0 = 0; }
 };
 struct P { int x0; int x4; };
@@ -113,7 +113,7 @@ extern "C" {
 extern W *sda_m7504;
 void *memcpy(void *dst, const void *src, unsigned long n);
 char *Font_FindLineEnd(O *o, char *s, u32 maxw, u32 *len, f32 scale);
-u8 Font_WriteLine(O *o, char *buf, V4 *at, E_800789c4 *res, f32 scale, f32 f2);
+u8 Font_WriteLine(O *o, char *buf, V4 *at, FontTableEntry *res, f32 scale, f32 f2);
 void OverlaySprites_AssignKey(void *p, int id);
 }
 
@@ -140,10 +140,10 @@ extern "C" int Font_PrintText(O *o, char *s, const V4 *pos, const S2 *box, const
             V4 at = *pos;
             at.y = y;
             o->x187700(buf, &at, box, scale, mode);
-            E_800789c4 res;
+            FontTableEntry res;
             if (Font_WriteLine(o, buf, &at, &res, scale, f2)) {
                 r.xc += res.x8;
-                E_800789c4 &e = r.x14[r.x8++];
+                FontTableEntry &e = r.x14[r.x8++];
                 e.x0 = res.x0;
                 e.x4 = res.x4;
                 e.x8 = res.x8;

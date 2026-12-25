@@ -12,7 +12,7 @@ typedef struct {
     f32 max_z;
 } Object_801aa13c;
 
-void SampledClipBox_ctor(Object_801aa13c *p) {
+void __ct__14SampledClipBoxFv(Object_801aa13c *p) {
     p->min_x = 1e+07f;
     p->min_y = 1e+07f;
     p->min_z = 1e+07f;

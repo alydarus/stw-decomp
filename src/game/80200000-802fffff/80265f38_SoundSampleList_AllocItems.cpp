@@ -9,7 +9,7 @@ extern char D_8033e268[];
 extern char D_8030d168[];
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 
-extern "C" void *SoundSampleList_AllocItems(void *, u32 n)
+extern "C" void *AllocItems__15SoundSampleListFUi(void *, u32 n)
 {
     return Memory_Alloc((n * 0x50 + 3) & ~3, D_8033e268, D_8030d168 + 0x19b, 0x38, 4);
 }

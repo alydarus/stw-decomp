@@ -94,7 +94,7 @@ void SoundSample_AramCallback(u32);
 void *SoundSample_Load(const char *name, int unused);
 }
 struct S50;    /* one 0x50-byte header */
-template <class T> struct Pool { T *alloc(const T &v); };    /* written out at 80265b3c */
+struct SoundSampleList { S50 *Append(const S50 &v); };    /* written out at 80265b3c */
 extern char heap_8033e268[];
 extern Sample sample_8044acc0[];
 extern char sampleBanks_8044acac[];
@@ -158,7 +158,7 @@ void *SoundSample_Load(const char *name, int unused) {
     }
     Memory_Free(sound);
     if (read < 0) return 0;
-    void *id = ((Pool<S50> *)sampleBanks_8044acac)->alloc((const S50 &)header);
+    void *id = ((SoundSampleList *)sampleBanks_8044acac)->Append((const S50 &)header);
     SPInitSoundTable(id, place, sda_m6210);
     strncpy(sample_8044acc0[sda_m6208].name, shortName, 8);
     sample_8044acc0[sda_m6208].id = id;

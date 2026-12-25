@@ -3,7 +3,7 @@
 M2C_UNK Clear__9ByteArrayFv(void *);
 M2C_UNK Memory_Free(void *);
 
-void *PoseCache_dtor(void *arg0, s16 arg1) {
+void *__dt__9ByteArrayFv(void *arg0, s16 arg1) {
     if (arg0 != 0) {
         Clear__9ByteArrayFv(arg0);
         if (arg1 > 0) {

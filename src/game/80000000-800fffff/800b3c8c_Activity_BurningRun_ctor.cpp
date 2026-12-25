@@ -31,4 +31,3 @@ Activity_BurningRun::Activity_BurningRun(Character *o, Character *b) : Activity(
         PickTurn();
     }
 }
-void use_d(Character *o, Character *b) { new Activity_BurningRun(o, b); }

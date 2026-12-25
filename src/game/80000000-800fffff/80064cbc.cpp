@@ -13,8 +13,16 @@ struct Box {
 };
 struct Batch;
 /* a piece of scenery drawn straight from a display list */
-struct Scenery { int size; int list; };
-struct Figure { char p0[0x48]; Batch *batch; };
+struct Scenery {
+    int size;
+    int list;
+    void Draw();
+};
+struct Flipbook {
+    char p0[0x48];
+    Batch *batch;
+    void Draw();
+};
 /* one switch for each part of the level */
 struct PartSwitches {
     u8 *on;
@@ -24,51 +32,68 @@ extern "C" {
 extern PartSwitches sda_m75a0;
 extern char gx_80365d8c[];
 void DrawList_Add(char *, int list, int size);
-void DrawList_AddTransformed(Batch *, Figure *);
+void DrawList_AddTransformed(Batch *, Flipbook *);
 }
-inline void Draw(Scenery *s) { DrawList_Add(gx_80365d8c + 0xcc, s->list, s->size); }
-inline void Draw(Figure *f) { if (f->batch) DrawList_AddTransformed(f->batch, f); }
 /* things that are always drawn */
-template <class T> struct DrawList {
+inline void Scenery::Draw() { DrawList_Add(gx_80365d8c + 0xcc, list, size); }
+inline void Flipbook::Draw() { if (batch) DrawList_AddTransformed(batch, this); }
+struct SceneryList {
     u32 count;
-    T *item[1];
-    void DrawAll() {
-        T **t = item;
-        for (u32 i = 0; i < count; i++) Draw(*t++);
+    Scenery *item[1];
+    void Draw() {
+        Scenery **t = item;
+        for (u32 i = 0; i < count; i++) (*t++)->Draw();
     }
 };
-/* things that belong to a part of the level and are drawn only while it is visible */
-template <class T> struct PartList {
-    struct Entry { int part; T *item; };
+struct FlipbookList {
+    u32 count;
+    Flipbook *item[1];
+    void Draw() {
+        Flipbook **t = item;
+        for (u32 i = 0; i < count; i++) (*t++)->Draw();
+    }
+};
+struct MasterSceneryList {
+    struct Entry { int part; Scenery *item; };
     u32 count;
     Entry entry[1];
-    void DrawVisible() {
+    void Draw() {
         Entry *e = entry;
         for (u32 i = 0; i < count; e++, i++) {
-            if (sda_m75a0[e->part]) Draw(e->item);
+            if (sda_m75a0[e->part]) e->item->Draw();
         }
     }
 };
-/* the level is split in four again and again; only the last nodes hold things to draw */
+struct MasterFlipbookList {
+    struct Entry { int part; Flipbook *item; };
+    u32 count;
+    Entry entry[1];
+    void Draw() {
+        Entry *e = entry;
+        for (u32 i = 0; i < count; e++, i++) {
+            if (sda_m75a0[e->part]) e->item->Draw();
+        }
+    }
+};
 struct Node {
     Box *box;
     Node *child[4];
-    DrawList<Scenery> *scenery;
-    DrawList<Figure> *figures;
-    PartList<Scenery> *partScenery;
-    PartList<Figure> *partFigures;
+    SceneryList *scenery;
+    FlipbookList *figures;
+    MasterSceneryList *partScenery;
+    MasterFlipbookList *partFigures;
     void DrawThings() {
-        if (scenery) scenery->DrawAll();
-        if (figures) figures->DrawAll();
-        if (partScenery) partScenery->DrawVisible();
-        if (partFigures) partFigures->DrawVisible();
+        if (scenery) scenery->Draw();
+        if (figures) figures->Draw();
+        if (partScenery) partScenery->Draw();
+        if (partFigures) partFigures->Draw();
     }
     void DrawWhole() {
         if (!child[0]) {
-            if (scenery) scenery->DrawAll();
-            if (figures) figures->DrawAll();
-            if (partScenery) partScenery->DrawVisible();
-            if (partFigures) partFigures->DrawVisible();
+            if (scenery) scenery->Draw();
+            if (figures) figures->Draw();
+            if (partScenery) partScenery->Draw();
+            if (partFigures) partFigures->Draw();
         } else {
             for (u32 i = 0; i < 4; i++) child[i]->DrawWhole();
         }

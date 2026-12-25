@@ -7,6 +7,6 @@ typedef struct {
     int eye;
 } Object_80168ba0;
 
-void *EyeControl_GetPosArmDirection(Object_80168ba0 *p) {
+void *GetPosArmDirection__10EyeControlFv(Object_80168ba0 *p) {
     return &p->eye;
 }

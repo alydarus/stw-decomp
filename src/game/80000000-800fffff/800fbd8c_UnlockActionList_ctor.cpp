@@ -1,11 +1,11 @@
 /* UnlockActionList_ctor @ 800fbd8c  EXACT with GC/2.7 -O4,s -str pool (clone of template t1.cpp @ 800f5e78) */
 #include "match/ctx.h"
 struct V { void *data; int n; int m; int cap; int d; };
-extern "C" void *UnlockActionList_Alloc(V *, unsigned);
+extern "C" void *Alloc__16UnlockActionListFUi(V *, unsigned);
 extern "C" V *__ct__16UnlockActionListFi(V *t, unsigned c) {
     t->n = 0; t->m = 0;
     t->cap = c ? c : 8;
     t->d = 0;
-    t->data = UnlockActionList_Alloc(t, t->cap);
+    t->data = Alloc__16UnlockActionListFUi(t, t->cap);
     return t;
 }

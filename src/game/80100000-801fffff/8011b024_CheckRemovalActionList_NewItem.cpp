@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
-struct CheckRemovalAction : Base { virtual void f(); CheckRemovalAction() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Action { int a, b, c; virtual void f(); Action() : a(0), b(0), c(0) {} };
+struct CheckRemovalAction : Action { virtual void f(); CheckRemovalAction() {} };
+struct CheckRemovalActionList {
+    CheckRemovalAction *base; CheckRemovalActionList *next; CheckRemovalActionList *owner; u32 cap; u32 cnt;
+    CheckRemovalAction *Alloc(u32 n) { return (CheckRemovalAction *)operator new[]((n * sizeof(CheckRemovalAction) + 3) & ~3); }
+    CheckRemovalActionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    CheckRemovalAction *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) CheckRemovalAction;
+        if (next == 0) { next = new CheckRemovalActionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-CheckRemovalAction *Use(Pool<CheckRemovalAction> *p) { return p->alloc(); }
+CheckRemovalAction *Use(CheckRemovalActionList *p) { return p->NewItem(); }

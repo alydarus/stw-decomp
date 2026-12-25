@@ -2,6 +2,6 @@
    In the class table at 0x80325190 and 6 other tables. */
 #include "match/ctx.h"
 
-f32 EyeControl_GetPosArmDistance(void) {
+f32 GetPosArmDistance__10EyeControlFv(void) {
     return 0.0f;
 }

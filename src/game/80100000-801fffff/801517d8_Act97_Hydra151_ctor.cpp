@@ -292,4 +292,3 @@ tail:
         HydraGibs_Start(sda_m69c0->gibs, a, (s8)idx, 1.0f);
     }
 }
-void use_d(Character *a, u8 p3, u8 p4, s8 p5, int p6) { new Act97_Hydra151(a, p3, p4, p5, p6); }

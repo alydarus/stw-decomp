@@ -25,4 +25,3 @@ Act02_MoveIntoPlace::Act02_MoveIntoPlace(Character *o, const V4 *p, float f) : A
     if (o->anim.clip_id != 0) loop(o, 0);
     if (o->flags239.b6) Burns_Extinguish(D_803c8678, o);
 }
-void use_d(Character *o, const V4 *p, float f) { new Act02_MoveIntoPlace(o, p, f); }

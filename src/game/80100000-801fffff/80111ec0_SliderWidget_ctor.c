@@ -10,7 +10,7 @@ typedef struct PoolElem80323154 {
 } PoolElem80323154;
 extern char D_80323154[];
 
-PoolElem80323154 *SliderWidget_ctor(PoolElem80323154 *e) {
+PoolElem80323154 *__ct__12SliderWidgetFv(PoolElem80323154 *e) {
     __ct__6WidgetFv(&e->base);
     e->base.vtbl = D_80323154;
     e->value = 0;

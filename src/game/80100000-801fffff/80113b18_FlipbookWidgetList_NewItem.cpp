@@ -22,21 +22,32 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct U8 { int a, b; };
+struct FlipbookFrameList {
+    U8 *base; FlipbookFrameList *next; FlipbookFrameList *owner; u32 cap; u32 cnt;
+    U8 *Alloc(u32 n) { return (U8 *)operator new[]((n * sizeof(U8) + 3) & ~3); }
+    FlipbookFrameList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    FlipbookFrameList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
+    U8 *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) U8;
+        if (next == 0) { next = new FlipbookFrameList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
-struct U8 { int a, b; };
 struct Widget { char pad[0xec]; Widget(); ~Widget(); };
 
-struct FlipbookWidget : Widget { virtual void f(); Pool<U8> p; int x104, x108; FlipbookWidget() { x104 = 0; x108 = 0; } };
+struct FlipbookWidget : Widget { virtual void f(); FlipbookFrameList p; int x104, x108; FlipbookWidget() { x104 = 0; x108 = 0; } };
+struct FlipbookWidgetList {
+    FlipbookWidget *base; FlipbookWidgetList *next; FlipbookWidgetList *owner; u32 cap; u32 cnt;
+    FlipbookWidget *Alloc(u32 n) { return (FlipbookWidget *)operator new[]((n * sizeof(FlipbookWidget) + 3) & ~3); }
+    FlipbookWidgetList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    FlipbookWidgetList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
+    FlipbookWidget *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) FlipbookWidget;
+        if (next == 0) { next = new FlipbookWidgetList(cap * 2); next->owner = this; }
+        return next->NewItem();
+    }
+};
 /* one caller, so that the compiler writes the member function out */
-FlipbookWidget *Use(Pool<FlipbookWidget> *p) { return p->alloc(); }
+FlipbookWidget *Use(FlipbookWidgetList *p) { return p->NewItem(); }

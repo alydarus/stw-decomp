@@ -19,11 +19,18 @@ static const char *earlierText[2] = {
     "Do %d about the DVD\n",
     "Unknown DVD code %d\n",
 };
-extern "C" X *FileRecordPool_BlockListInit(X *self, unsigned n) {
-    self->a = 0;
-    self->b = 0;
-    self->cap = n ? n : 8;
-    self->d = 0;
-    self->buf = Memory_Alloc((self->cap * 0x58 + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
-    return self;
+struct Entry { char p0[0x58]; };
+/* the pool of 8000e0d0 */
+template <class T> struct Pool {
+    T *base;
+    Pool *next;
+    Pool *owner;
+    u32 room;
+    u32 count;
+    Pool(u32 size);
+};
+template <> Pool<Entry>::Pool(u32 size) : next(0), owner(0) {
+    room = size ? size : 8;
+    count = 0;
+    base = (Entry *)Memory_Alloc((room * sizeof(Entry) + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

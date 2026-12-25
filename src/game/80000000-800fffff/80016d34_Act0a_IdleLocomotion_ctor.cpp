@@ -37,4 +37,3 @@ Act0a_IdleLocomotion::Act0a_IdleLocomotion(Character *o) : Activity(o, 10) {
         }
     }
 }
-void use_d(Character *o) { new Act0a_IdleLocomotion(o); }

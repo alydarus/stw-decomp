@@ -25,11 +25,11 @@ static void ReportDisc(int what, int code) {
 }
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
+    T *AllocArray(u32 n) { return (T *)operator new[]((n * sizeof(T) + 3) & ~3); }
+    Pool(u32 n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
     Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
     T *alloc(const T &v) {
         if (cnt < cap) return new (&base[cnt++]) T(v);
@@ -38,8 +38,8 @@ template <class T> struct Pool {
     }
 };
 struct M16 { int w[16]; };
-struct V3 { int x, y, z; V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} };
-struct Entry { M16 m; int x40, x44, x48; V3 v; };
+struct Int3 { int x, y, z; Int3(const Int3 &o) : x(o.x), y(o.y), z(o.z) {} };
+struct Entry { M16 m; int x40, x44, x48; Int3 v; };
 
 /* one caller, so that the compiler writes the member function out */
 Entry *Use(Pool<Entry> *p, const Entry &v) { return p->alloc(v); }

@@ -5,28 +5,28 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct Key {
+struct QuickSortKey {
     u16 a, b;
-    Key() {}
-    Key(const Key &o) : a(o.a), b(o.b) {}
+    QuickSortKey() {}
+    QuickSortKey(const QuickSortKey &o) : a(o.a), b(o.b) {}
 };
-struct E {
-    Key k;
+struct QuickSortItem {
+    QuickSortKey k;
     f32 w;
-    E() {}
-    E(const E &o) : k(o.k), w(o.w) {}
+    QuickSortItem() {}
+    QuickSortItem(const QuickSortItem &o) : k(o.k), w(o.w) {}
 };
-typedef u8 (*Cmp)(const E *, const E *);
+typedef u8 (*Cmp)(const QuickSortItem *, const QuickSortItem *);
 struct S {
     char p[0x18];
-    E t;
-    void swap(E *a, const int &i, const int &j) { t = a[i]; a[i] = a[j]; a[j] = t; }
-    void swp(E *x, E *y) { t = *x; *x = *y; *y = t; }
+    QuickSortItem t;
+    void swap(QuickSortItem *a, const int &i, const int &j) { t = a[i]; a[i] = a[j]; a[j] = t; }
+    void swp(QuickSortItem *x, QuickSortItem *y) { t = *x; *x = *y; *y = t; }
 };
-E MedianOfThree(S *s, E *a, int lo, int hi, Cmp cmp)
+QuickSortItem MedianOfThree(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp)
 {
     int mid = (lo + hi) >> 1;
-    E *pm = &a[mid];
+    QuickSortItem *pm = &a[mid];
     if (cmp(&a[mid], &a[lo])) s->swp(&a[lo], pm);
     if (cmp(&a[hi], &a[lo])) s->swp(&a[lo], &a[hi]);
     if (cmp(&a[hi], &a[mid])) s->swp(pm, &a[hi]);

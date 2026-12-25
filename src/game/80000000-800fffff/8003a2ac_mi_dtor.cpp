@@ -32,8 +32,8 @@ struct Interface_80312664 {
     virtual int picks_target() = 0;
 };
 struct Order_UseBallista : CharacterOrder, Interface_80312664 {
+    virtual void notify(int, int, f32);        /* 0x80038f14, stub 0x8003b29c; writes the class table */
     virtual ~Order_UseBallista();
-    virtual void notify(int, int, f32);        /* 0x80038f14, stub 0x8003b29c */
     virtual int target_mode();                 /* 0x8003a35c, stub 0x8003b294 */
     virtual int target_uid();                  /* 0x8003a354, stub 0x8003b28c */
     virtual int picks_target();                /* 0x8003a34c, stub 0x8003b284 */

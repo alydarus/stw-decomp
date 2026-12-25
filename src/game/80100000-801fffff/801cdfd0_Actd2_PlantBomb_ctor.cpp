@@ -20,4 +20,3 @@ Actd2_PlantBomb::Actd2_PlantBomb(Character *o, int a, int b, int c) : Activity(o
     loop(o, 0xcd);
     o->flags5d0.b3 = 1;
 }
-void use_d(Character *o, int a, int b, int c) { new Actd2_PlantBomb(o, a, b, c); }

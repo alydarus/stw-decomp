@@ -42,4 +42,3 @@ Actaa_RideLadon::Actaa_RideLadon(Character *o, Character *p) : Activity(o, 170) 
     x10 = -1;
     loop(o, 0xcd);
 }
-void use_d(Character *o, Character *p) { new Actaa_RideLadon(o, p); }

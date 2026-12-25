@@ -20,11 +20,3 @@ extern "C" u8 Entity_parent_allows(Entity *n) {
     }
     return 1;
 }
-
-extern "C" int Entity_is_parent_enabled(const Entity *n) {
-    int r = 0;
-    if (!n->parent || fn_80066434(n->parent)) {
-        r = 1;
-    }
-    return r;
-}

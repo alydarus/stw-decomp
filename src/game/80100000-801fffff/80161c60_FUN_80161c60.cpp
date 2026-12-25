@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 typedef float f32;
-struct V4 {
+struct Vec4 {
     f32 x, y, z, w;
-    V4() {}
+    Vec4() {}
 };
 struct V2 {
     f32 x, y;
@@ -13,7 +13,7 @@ struct V2 {
 };
 struct EmitterAc {    /* 81 of them in the object at 0x803a92b8 */
     char p0[0x20];
-    V4 x20[5];
+    Vec4 x20[5];
     V2 x70[5];
     char p98[0x14];
     EmitterAc();

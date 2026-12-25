@@ -15,6 +15,8 @@
  * GC 801be778 calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */
 #include "match/ctx.h"
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 struct H16 {
     u16 v;

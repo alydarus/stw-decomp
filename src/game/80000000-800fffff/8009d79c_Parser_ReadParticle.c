@@ -93,116 +93,31 @@ typedef struct EffectLoader { char p0[0x14]; TextureEntry *textures; unsigned te
 extern int sscanf(const char *, const char *, ...);
 extern int stricmp(const char *, const char *);
 extern void *Parser_AddTexture(EffectLoader *, char *);
-extern void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 "); /* 0x0 */
-    sink("PIXEL_FORMAT_565 "); /* 0x12 */
-    sink("PIXEL_FORMAT_1555"); /* 0x24 */
-    sink("PIXEL_FORMAT_4444"); /* 0x36 */
-    sink("PIXEL_FORMAT_888 "); /* 0x48 */
-    sink("PIXEL_FORMAT_8888"); /* 0x5a */
-    sink("PIXEL_FORMAT_X888"); /* 0x6c */
-    sink("PIXEL_FORMAT_GREY"); /* 0x7e */
-    sink("PIXEL_FORMAT_DXT1"); /* 0x90 */
-    sink("PIXEL_FORMAT_DXT2"); /* 0xa2 */
-    sink("PIXEL_FORMAT_DXT3"); /* 0xb4 */
-    sink("PIXEL_FORMAT_DXT4"); /* 0xc6 */
-    sink("PIXEL_FORMAT_DXT5"); /* 0xd8 */
-    sink("PIXEL_FORMAT_COUNT"); /* 0xea */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1"); /* 0xfd */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3"); /* 0x11a */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5"); /* 0x137 */
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT"); /* 0x154 */
-    sink("GC_HW2_Release_Prefix.h"); /* 0x172 */
-    sink("data\\particles\\"); /* 0x18a */
-    sink("base_effects.txt"); /* 0x19a */
-    sink("effect_requirements.txt"); /* 0x1ab */
-    sink("Unable to open effect_requirements file! No effects will be available! - Should be located in your level particles dir\012"); /* 0x1c3 */
-    sink(" %n"); /* 0x23b */
-    sink("%s%n"); /* 0x23f */
-    sink("samples"); /* 0x244 */
-    sink(" %d"); /* 0x24c */
-    sink("dust"); /* 0x250 */
-    sink("standardgibs"); /* 0x255 */
-    sink("hydragibs"); /* 0x262 */
-    sink("gigantesgibs"); /* 0x26c */
-    sink("infernusgibs"); /* 0x279 */
-    sink("skeletalgibs"); /* 0x286 */
-    sink("explosionrings"); /* 0x293 */
-    sink("bloodpools"); /* 0x2a2 */
-    sink("objhighlights"); /* 0x2ad */
-    sink("magicdust"); /* 0x2bb */
-    sink("deathfog"); /* 0x2c5 */
-    sink("pickups"); /* 0x2ce */
-    sink("torches"); /* 0x2d6 */
-    sink("envimpacts"); /* 0x2de */
-    sink("sparks"); /* 0x2e9 */
-    sink("arrowtrails"); /* 0x2f0 */
-    sink("bloodgush"); /* 0x2fc */
-    sink("explosions"); /* 0x306 */
-    sink("flashes"); /* 0x311 */
-    sink("ballistatrails"); /* 0x319 */
-    sink("burningents"); /* 0x328 */
-    sink("gassedents"); /* 0x334 */
-    sink("vaporisedents"); /* 0x33f */
-    sink("groundfires"); /* 0x34d */
-    sink("hydrabreath"); /* 0x359 */
-    sink("fireballs"); /* 0x365 */
-    sink("sejanusfireballs"); /* 0x36f */
-    sink("priestessattack"); /* 0x380 */
-    sink("priestessdefend"); /* 0x390 */
-    sink("flamethrowers"); /* 0x3a0 */
-    sink("ladonbreath"); /* 0x3ae */
-    sink("zombierise"); /* 0x3ba */
-    sink("medusabeams"); /* 0x3c5 */
-    sink("dirtplumes"); /* 0x3d1 */
-    sink("shrines"); /* 0x3dc */
-    sink("sejanusshields"); /* 0x3e4 */
-    sink("sejanusteleport"); /* 0x3f3 */
-    sink("characterbreath"); /* 0x403 */
-    sink("minataursnort"); /* 0x413 */
-    sink("aresfires"); /* 0x421 */
-    sink("hydrafires"); /* 0x42b */
-    sink("ladonbits"); /* 0x436 */
-    sink("powerdust"); /* 0x440 */
-    sink("steam"); /* 0x44a */
-    sink("priestesssteam"); /* 0x450 */
-    sink(".txt"); /* 0x45f */
-    sink("%d"); /* 0x464 */
-    sink("base_effect_materials.txt"); /* 0x467 */
-    sink("texture_requirements.txt"); /* 0x481 */
-    sink("additional_sample_materials.txt"); /* 0x49a */
-    sink("effect_list.txt"); /* 0x4ba */
-    sink("app_smoke"); /* 0x4ca */
-    sink("%s"); /* 0x4d4 */
-    sink("EMITTER"); /* 0x4d7 */
-    sink("PARTICLE"); /* 0x4df */
-    sink("}"); /* 0x4e8 */
-    sink("** WARNING: %s sample min start release rate greater than its max please fix this!! Swapping them for now\012"); /* 0x4ea */
-    sink("** WARNING: %s sample min end release rate greater than its max please fix this!! Swapping them for now\012"); /* 0x555 */
-    sink("min_start_rel_rate"); /* 0x5be */
-    sink(" %f"); /* 0x5d1 */
-    sink("max_start_rel_rate"); /* 0x5d5 */
-    sink("min_rel_rate"); /* 0x5e8 */
-    sink("min_end_rel_rate"); /* 0x5f5 */
-    sink("max_end_rel_rate"); /* 0x606 */
-    sink("max_rel_rate"); /* 0x617 */
-    sink("min_start_spawn_disp"); /* 0x624 */
-    sink(" %f %f %f"); /* 0x639 */
-    sink("max_start_spawn_disp"); /* 0x643 */
-    sink("min_spawn_disp"); /* 0x658 */
-    sink("min_end_spawn_disp"); /* 0x667 */
-    sink("max_end_spawn_disp"); /* 0x67a */
-    sink("max_spawn_disp"); /* 0x68d */
-    sink("view_info"); /* 0x69c */
-    sink(" %d %d %f %d %f"); /* 0x6a6 */
-    sink("using_worldwind"); /* 0x6b6 */
-    sink("start_mid_flow"); /* 0x6c6 */
-    sink("local_wind"); /* 0x6d5 */
-    sink("sequencial_emissions"); /* 0x6e0 */
-    sink("random_emissions"); /* 0x6f5 */
-    sink("synchronised_emissions"); /* 0x706 */
-}
+/* the texts that stand before this function's own in the file, in the order of the DOL */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
+    "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *earlierText[89] = {
+    "GC_HW2_Release_Prefix.h", "data\\particles\\", "base_effects.txt", "effect_requirements.txt",
+    "Unable to open effect_requirements file! No effects will be available! - Should be located in your level particles dir\012",
+    " %n", "%s%n", "samples", " %d", "dust", "standardgibs", "hydragibs", "gigantesgibs", "infernusgibs",
+    "skeletalgibs", "explosionrings", "bloodpools", "objhighlights", "magicdust", "deathfog", "pickups", "torches",
+    "envimpacts", "sparks", "arrowtrails", "bloodgush", "explosions", "flashes", "ballistatrails", "burningents",
+    "gassedents", "vaporisedents", "groundfires", "hydrabreath", "fireballs", "sejanusfireballs", "priestessattack",
+    "priestessdefend", "flamethrowers", "ladonbreath", "zombierise", "medusabeams", "dirtplumes", "shrines",
+    "sejanusshields", "sejanusteleport", "characterbreath", "minataursnort", "aresfires", "hydrafires", "ladonbits",
+    "powerdust", "steam", "priestesssteam", ".txt", "%d", "base_effect_materials.txt", "texture_requirements.txt",
+    "additional_sample_materials.txt", "effect_list.txt", "app_smoke", "%s", "EMITTER", "PARTICLE", "}",
+    "** WARNING: %s sample min start release rate greater than its max please fix this!! Swapping them for now\012",
+    "** WARNING: %s sample min end release rate greater than its max please fix this!! Swapping them for now\012",
+    "min_start_rel_rate", " %f", "max_start_rel_rate", "min_rel_rate", "min_end_rel_rate", "max_end_rel_rate",
+    "max_rel_rate", "min_start_spawn_disp", " %f %f %f", "max_start_spawn_disp", "min_spawn_disp", "min_end_spawn_disp",
+    "max_end_spawn_disp", "max_spawn_disp", "view_info", " %d %d %f %d %f", "using_worldwind", "start_mid_flow",
+    "local_wind", "sequencial_emissions", "random_emissions", "synchronised_emissions",
+};
 void Parser_ReadParticle(EffectLoader *loader, char *line, ParticleDef *particle, void **out) {
     char name[256];
     char key[4096];

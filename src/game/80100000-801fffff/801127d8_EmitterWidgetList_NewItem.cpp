@@ -21,20 +21,20 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Widget { char p[0xec]; Widget(); };
 struct EmitterWidget : Widget { virtual void f(); char p2[0x120 - 0xf0]; int f120; char tail[0x148 - 0x124]; EmitterWidget() { f120 = 0; } };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+struct EmitterWidgetList {
+    EmitterWidget *base; EmitterWidgetList *next; EmitterWidgetList *owner; u32 cap; u32 cnt;
+    EmitterWidget *Alloc(u32 n) { return (EmitterWidget *)operator new[]((n * sizeof(EmitterWidget) + 3) & ~3); }
+    EmitterWidgetList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    EmitterWidget *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) EmitterWidget;
+        if (next == 0) { next = new EmitterWidgetList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-EmitterWidget *Use(Pool<EmitterWidget> *p) { return p->alloc(); }
+EmitterWidget *Use(EmitterWidgetList *p) { return p->NewItem(); }
 

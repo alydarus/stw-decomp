@@ -9,7 +9,7 @@ typedef struct {
     f32 x4;
 } T8008e230;
 
-void fn_8008e230(T8008e230 *d, const T8008e230 *s) {
+void __ct__13QuickSortItemFRC13QuickSortItem(T8008e230 *d, const T8008e230 *s) {
     d->x0 = s->x0;
     d->x2 = s->x2;
     d->x4 = s->x4;

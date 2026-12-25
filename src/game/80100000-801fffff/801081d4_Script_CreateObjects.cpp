@@ -7,145 +7,35 @@
 //CPP
 #include "match/ctx.h"
 
-extern void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 "); /* 0x0 */
-    sink("PIXEL_FORMAT_565 "); /* 0x12 */
-    sink("PIXEL_FORMAT_1555"); /* 0x24 */
-    sink("PIXEL_FORMAT_4444"); /* 0x36 */
-    sink("PIXEL_FORMAT_888 "); /* 0x48 */
-    sink("PIXEL_FORMAT_8888"); /* 0x5a */
-    sink("PIXEL_FORMAT_X888"); /* 0x6c */
-    sink("PIXEL_FORMAT_GREY"); /* 0x7e */
-    sink("PIXEL_FORMAT_DXT1"); /* 0x90 */
-    sink("PIXEL_FORMAT_DXT2"); /* 0xa2 */
-    sink("PIXEL_FORMAT_DXT3"); /* 0xb4 */
-    sink("PIXEL_FORMAT_DXT4"); /* 0xc6 */
-    sink("PIXEL_FORMAT_DXT5"); /* 0xd8 */
-    sink("PIXEL_FORMAT_COUNT"); /* 0xea */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1"); /* 0xfd */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3"); /* 0x11a */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5"); /* 0x137 */
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT"); /* 0x154 */
-    sink("<"); /* 0x172 */
-    sink(">"); /* 0x174 */
-    sink("="); /* 0x176 */
-    sink("<="); /* 0x178 */
-    sink(">="); /* 0x17b */
-    sink("!="); /* 0x17e */
-    sink("+"); /* 0x181 */
-    sink("-"); /* 0x183 */
-    sink("*"); /* 0x185 */
-    sink("/"); /* 0x187 */
-    sink("GC_HW2_Release_Prefix.h"); /* 0x189 */
-    sink("names (%s) must begin with a..z"); /* 0x1a1 */
-    sink("names (%s) must only contain the letters a..z, the digits 0..9 and _"); /* 0x1c1 */
-    sink("true"); /* 0x206 */
-    sink("false"); /* 0x20b */
-    sink("%s multiply defined"); /* 0x211 */
-    sink(" "); /* 0x225 */
-    sink("\r\n"); /* 0x227 */
-    sink("ITEMS"); /* 0x22a */
-    sink("ACTIONS"); /* 0x230 */
-    sink("BOOL"); /* 0x238 */
-    sink("TPAGE"); /* 0x23d */
-    sink("TEXTURE"); /* 0x243 */
-    sink("SPRITE"); /* 0x24b */
-    sink("FLIPBOOK"); /* 0x252 */
-    sink("BUTTON"); /* 0x25b */
-    sink("SLIDER"); /* 0x262 */
-    sink("MENU"); /* 0x269 */
-    sink("main_menu"); /* 0x26e */
-    sink("titles"); /* 0x278 */
-    sink("LABEL"); /* 0x27f */
-    sink("NUM"); /* 0x285 */
-    sink("TEXT"); /* 0x289 */
-    sink("INT"); /* 0x28e */
-    sink("int_sfx_volume"); /* 0x292 */
-    sink("int_speech_volume"); /* 0x2a1 */
-    sink("int_music_volume"); /* 0x2b3 */
-    sink("int_cutscene_volume"); /* 0x2c4 */
-    sink("int_sound_system"); /* 0x2d8 */
-    sink("int_tv_system"); /* 0x2e9 */
-    sink("int_progressive"); /* 0x2f7 */
-    sink("int_x_offset"); /* 0x307 */
-    sink("int_y_offset"); /* 0x314 */
-    sink("IF"); /* 0x321 */
-    sink("SET"); /* 0x324 */
-    sink("EMITTER"); /* 0x328 */
-    sink("LINE"); /* 0x330 */
-    sink("la_slot_1_date"); /* 0x335 */
-    sink("la_slot_2_date"); /* 0x344 */
-    sink("la_slot_3_date"); /* 0x353 */
-    sink("la_slot_4_date"); /* 0x362 */
-    sink("la_slot_5_date"); /* 0x371 */
-    sink("la_slot_1_highscore"); /* 0x380 */
-    sink("la_slot_2_highscore"); /* 0x394 */
-    sink("la_slot_3_highscore"); /* 0x3a8 */
-    sink("la_slot_4_highscore"); /* 0x3bc */
-    sink("la_slot_5_highscore"); /* 0x3d0 */
-    sink("la_slot_6_highscore"); /* 0x3e4 */
-    sink("la_slot_7_highscore"); /* 0x3f8 */
-    sink("la_player_highscore"); /* 0x40c */
-    sink("la_totaltime"); /* 0x420 */
-    sink("la_totalkills"); /* 0x42d */
-    sink("/" "/"); /* 0x43b */
-    sink("ANIMATE"); /* 0x43e */
-    sink("RESIZE"); /* 0x446 */
-    sink("RESIZE_SIMPLE"); /* 0x44d */
-    sink("ROTATE"); /* 0x45b */
-    sink("COLOUR"); /* 0x462 */
-    sink("SLEEP"); /* 0x469 */
-    sink("TRANSLATE_SIMPLE"); /* 0x46f */
-    sink("TRANSLATE"); /* 0x480 */
-    sink("LEVEL"); /* 0x48a */
-    sink("RESET_POS"); /* 0x490 */
-    sink("INC"); /* 0x49a */
-    sink("DEC"); /* 0x49e */
-    sink("FONT"); /* 0x4a2 */
-    sink("UP"); /* 0x4a7 */
-    sink("DOWN"); /* 0x4aa */
-    sink("LEFT"); /* 0x4af */
-    sink("RIGHT"); /* 0x4b4 */
-    sink("TRIANGLE"); /* 0x4ba */
-    sink("CROSS"); /* 0x4c3 */
-    sink("SQUARE"); /* 0x4c9 */
-    sink("CIRCLE"); /* 0x4d0 */
-    sink("START"); /* 0x4d7 */
-    sink("ANIMATE_FROM"); /* 0x4dd */
-    sink("TRANSITION"); /* 0x4ea */
-    sink("HIDE"); /* 0x4f5 */
-    sink("SHOW"); /* 0x4fa */
-    sink("LOCK"); /* 0x4ff */
-    sink("UNLOCK"); /* 0x504 */
-    sink("FOCUS"); /* 0x50b */
-    sink("RESET_SPARTAN"); /* 0x511 */
-    sink("REBOOT_TO_OS"); /* 0x51f */
-    sink("READ_MEMORY_CARD_Q"); /* 0x52c */
-    sink("FORMAT_CARD_Q"); /* 0x53f */
-    sink("LOAD_Q"); /* 0x54d */
-    sink("SAVE_Q"); /* 0x554 */
-    sink("LOAD_CONFIG_Q"); /* 0x55b */
-    sink("SAVE_CONFIG_Q"); /* 0x569 */
-    sink("READ_MEMORY_CARD"); /* 0x577 */
-    sink("FORMAT_CARD"); /* 0x588 */
-    sink("LOAD"); /* 0x594 */
-    sink("SAVE"); /* 0x599 */
-    sink("LOAD_CONFIG"); /* 0x59e */
-    sink("SAVE_CONFIG"); /* 0x5aa */
-    sink("DELETE_SAVE"); /* 0x5b6 */
-    sink("PLAY_MPEG"); /* 0x5c2 */
-    sink("PLAY_LOOPED_MPEG"); /* 0x5cc */
-    sink("PLAY_FULLSCREEN_MPEG"); /* 0x5dd */
-    sink("STOP_MPEG"); /* 0x5f2 */
-    sink("STOP_SPEECH"); /* 0x5fc */
-    sink("PLAY"); /* 0x608 */
-    sink("STREAM"); /* 0x60d */
-    sink("CHECK_REMOVAL"); /* 0x614 */
-    sink("END_CHECK"); /* 0x622 */
-    sink("$"); /* 0x62c */
-    sink("SPEAK"); /* 0x62e */
-}
+/* the texts that stand before this function's own in the file, in the order of the DOL */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
+    "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = {
+    "<", ">", "=", "<=", ">=", "!=",
+};
+static const char *operatorName[4] = {
+    "+", "-", "*", "/",
+};
+static const char *earlierText[108] = {
+    "GC_HW2_Release_Prefix.h", "names (%s) must begin with a..z",
+    "names (%s) must only contain the letters a..z, the digits 0..9 and _", "true", "false", "%s multiply defined", " ",
+    "\r\n", "ITEMS", "ACTIONS", "BOOL", "TPAGE", "TEXTURE", "SPRITE", "FLIPBOOK", "BUTTON", "SLIDER", "MENU",
+    "main_menu", "titles", "LABEL", "NUM", "TEXT", "INT", "int_sfx_volume", "int_speech_volume", "int_music_volume",
+    "int_cutscene_volume", "int_sound_system", "int_tv_system", "int_progressive", "int_x_offset", "int_y_offset", "IF",
+    "SET", "EMITTER", "LINE", "la_slot_1_date", "la_slot_2_date", "la_slot_3_date", "la_slot_4_date", "la_slot_5_date",
+    "la_slot_1_highscore", "la_slot_2_highscore", "la_slot_3_highscore", "la_slot_4_highscore", "la_slot_5_highscore",
+    "la_slot_6_highscore", "la_slot_7_highscore", "la_player_highscore", "la_totaltime", "la_totalkills", "/" "/",
+    "ANIMATE", "RESIZE", "RESIZE_SIMPLE", "ROTATE", "COLOUR", "SLEEP", "TRANSLATE_SIMPLE", "TRANSLATE", "LEVEL",
+    "RESET_POS", "INC", "DEC", "FONT", "UP", "DOWN", "LEFT", "RIGHT", "TRIANGLE", "CROSS", "SQUARE", "CIRCLE", "START",
+    "ANIMATE_FROM", "TRANSITION", "HIDE", "SHOW", "LOCK", "UNLOCK", "FOCUS", "RESET_SPARTAN", "REBOOT_TO_OS",
+    "READ_MEMORY_CARD_Q", "FORMAT_CARD_Q", "LOAD_Q", "SAVE_Q", "LOAD_CONFIG_Q", "SAVE_CONFIG_Q", "READ_MEMORY_CARD",
+    "FORMAT_CARD", "LOAD", "SAVE", "LOAD_CONFIG", "SAVE_CONFIG", "DELETE_SAVE", "PLAY_MPEG", "PLAY_LOOPED_MPEG",
+    "PLAY_FULLSCREEN_MPEG", "STOP_MPEG", "STOP_SPEECH", "PLAY", "STREAM", "CHECK_REMOVAL", "END_CHECK", "$", "SPEAK",
+};
 extern const char *D_8032327c[4];    /* operatorName */
 
 struct Text;
@@ -223,9 +113,22 @@ struct TexturePage; struct MenuItems; struct MenuPage; struct FlipbookWidget; st
 struct NamedItem; struct TextureItem; struct LineWidget; struct SliderWidget; struct SpriteWidget; struct EmitterWidget;
 struct Label;
 struct TextWidget;
-template <class T> struct Pool { T *alloc(); };
-template <class T> struct Pool_8011342c { T *alloc(); };
-template <class T> struct Pool_80114e08 { T *alloc(); };
+/* the lists the items come from; each writes out its own NewItem (801124ac .. 8011f1ec) */
+#define LIST(Item, List) struct Item; struct List { Item *NewItem(); };
+LIST(MenuItems, MenuItemsList)
+LIST(MenuActions, MenuActionsList)
+LIST(TexturePage, TexturePageList)
+LIST(TextureItem, TextureItemList)
+LIST(SpriteWidget, SpriteWidgetList)
+LIST(FlipbookWidget, FlipbookWidgetList)
+LIST(SliderWidget, SliderWidgetList)
+LIST(MenuPage, MenuPageList)
+LIST(NamedItem, NamedItemList)
+LIST(NumberWidget, NumberWidgetList)
+LIST(TextWidget, TextWidgetList)
+LIST(EmitterWidget, EmitterWidgetList)
+LIST(LineWidget, LineWidgetList)
+#undef LIST
 extern "C" FakeBool *NewItem__12FakeBoolListFv(PoolData *);
 extern "C" FakeInt *NewItem__11FakeIntListFv(PoolData *);
 
@@ -410,7 +313,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newItems = (Items *)((Pool_80114e08<MenuItems> *)&script->pools->items)->alloc();
+                newItems = (Items *)((MenuItemsList *)&script->pools->items)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newItems->name, StringList_At(words, 1));
                 insert__14MenuItemsTableFRC10UNI_STRINGRCi(&script->items, StringList_At(words, 1), &newItems);
             } else if (eq(StringList_At(words, 0), (const signed char *)"ACTIONS")) {
@@ -421,7 +324,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newActions = (Actions *)((Pool<MenuActions> *)&script->pools->actions)->alloc();
+                newActions = (Actions *)((MenuActionsList *)&script->pools->actions)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newActions->name, StringList_At(words, 1));
                 insert__16MenuActionsTableFRC10UNI_STRINGRCi(&script->actions, StringList_At(words, 1), &newActions);
             } else if (eq(StringList_At(words, 0), (const signed char *)"BOOL")) {
@@ -443,7 +346,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newTpage = (Page *)((Pool<TexturePage> *)&script->pools->pages)->alloc();
+                newTpage = (Page *)((TexturePageList *)&script->pools->pages)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newTpage->name, StringList_At(words, 1));
                 insert__16TexturePageTableFRC10UNI_STRINGRCi(&script->pages, StringList_At(words, 1), &newTpage);
             } else if (eq(StringList_At(words, 0), (const signed char *)"TEXTURE")) {
@@ -454,7 +357,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newTexture = (Texture *)((Pool<TextureItem> *)&script->pools->textures)->alloc();
+                newTexture = (Texture *)((TextureItemList *)&script->pools->textures)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newTexture->name, StringList_At(words, 1));
                 insert__12TextureTableFRC10UNI_STRINGRCi(&script->textures, StringList_At(words, 1), &newTexture);
             } else if (eq(StringList_At(words, 0), (const signed char *)"SPRITE")) {
@@ -465,7 +368,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newSprite = (Widget *)((Pool<SpriteWidget> *)&script->pools->sprites)->alloc();
+                newSprite = (Widget *)((SpriteWidgetList *)&script->pools->sprites)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newSprite->name, StringList_At(words, 1));
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newSprite);
             } else if (eq(StringList_At(words, 0), (const signed char *)"FLIPBOOK")) {
@@ -476,7 +379,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newFlipbook = (Widget *)((Pool<FlipbookWidget> *)&script->pools->flipbooks)->alloc();
+                newFlipbook = (Widget *)((FlipbookWidgetList *)&script->pools->flipbooks)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newFlipbook->name, StringList_At(words, 1));
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newFlipbook);
             } else if (eq(StringList_At(words, 0), (const signed char *)"BUTTON")) {
@@ -487,7 +390,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newButton = (Widget *)((Pool<SpriteWidget> *)&script->pools->sprites)->alloc();
+                newButton = (Widget *)((SpriteWidgetList *)&script->pools->sprites)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newButton->name, StringList_At(words, 1));
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newButton);
             } else if (eq(StringList_At(words, 0), (const signed char *)"SLIDER")) {
@@ -498,7 +401,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newSlider = (Widget *)((Pool<SliderWidget> *)&script->pools->sliders)->alloc();
+                newSlider = (Widget *)((SliderWidgetList *)&script->pools->sliders)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newSlider->name, StringList_At(words, 1));
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newSlider);
             } else if (eq(StringList_At(words, 0), (const signed char *)"MENU")) {
@@ -509,7 +412,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newMenu = (Menu *)((Pool_8011342c<MenuPage> *)&script->pools->menus)->alloc();
+                newMenu = (Menu *)((MenuPageList *)&script->pools->menus)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newMenu->name, StringList_At(words, 1));
                 insert__13MenuPageTableFRC10UNI_STRINGRCi(&script->menus, StringList_At(words, 1), &newMenu);
                 if (eq(StringList_At(words, 1), (const signed char *)"main_menu")) {
@@ -533,7 +436,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newLabel = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+                newLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newLabel->name, StringList_At(words, 1));
                 insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, StringList_At(words, 1), &newLabel);
             } else if (eq(StringList_At(words, 0), (const signed char *)"NUM")) {
@@ -544,7 +447,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newNum = (Widget *)((Pool<NumberWidget> *)&script->pools->nums)->alloc();
+                newNum = (Widget *)((NumberWidgetList *)&script->pools->nums)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newNum->name, StringList_At(words, 1));
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newNum);
             } else if (eq(StringList_At(words, 0), (const signed char *)"TEXT")) {
@@ -555,7 +458,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
-                newText = (Widget *)((Pool<TextWidget> *)&script->pools->texts)->alloc();
+                newText = (Widget *)((TextWidgetList *)&script->pools->texts)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newText->name, StringList_At(words, 1));
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newText);
             } else if (eq(StringList_At(words, 0), (const signed char *)"INT")) {
@@ -610,7 +513,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                        newEmitter = (Widget *)((Pool<EmitterWidget> *)&script->pools->emitters)->alloc();
+                        newEmitter = (Widget *)((EmitterWidgetList *)&script->pools->emitters)->NewItem();
                         __as__10UNI_STRINGFRC10UNI_STRING(&newEmitter->name, StringList_At(words, 1));
                         insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newEmitter);
                     } else if (eq(StringList_At(words, 0), (const signed char *)"LINE")) {
@@ -621,7 +524,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                        newLine = (Widget *)((Pool<LineWidget> *)&script->pools->lines)->alloc();
+                        newLine = (Widget *)((LineWidgetList *)&script->pools->lines)->NewItem();
                         __as__10UNI_STRINGFRC10UNI_STRING(&newLine->name, StringList_At(words, 1));
                         insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newLine);
                     }
@@ -655,7 +558,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot1DateKey);
     __dt__10UNI_STRINGFv(&slot1DateKey, -1);
     if (known == 0) {
-        slotDate1Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotDate1Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot1DateName, "la_slot_1_date");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot1DateName, &slotDate1Label);
         __dt__10UNI_STRINGFv(&slot1DateName, -1);
@@ -665,7 +568,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot2DateKey);
     __dt__10UNI_STRINGFv(&slot2DateKey, -1);
     if (known == 0) {
-        slotDate2Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotDate2Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot2DateName, "la_slot_2_date");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot2DateName, &slotDate2Label);
         __dt__10UNI_STRINGFv(&slot2DateName, -1);
@@ -675,7 +578,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot3DateKey);
     __dt__10UNI_STRINGFv(&slot3DateKey, -1);
     if (known == 0) {
-        slotDate3Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotDate3Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot3DateName, "la_slot_3_date");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot3DateName, &slotDate3Label);
         __dt__10UNI_STRINGFv(&slot3DateName, -1);
@@ -685,7 +588,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot4DateKey);
     __dt__10UNI_STRINGFv(&slot4DateKey, -1);
     if (known == 0) {
-        slotDate4Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotDate4Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot4DateName, "la_slot_4_date");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot4DateName, &slotDate4Label);
         __dt__10UNI_STRINGFv(&slot4DateName, -1);
@@ -695,7 +598,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot5DateKey);
     __dt__10UNI_STRINGFv(&slot5DateKey, -1);
     if (known == 0) {
-        slotDate5Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotDate5Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot5DateName, "la_slot_5_date");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot5DateName, &slotDate5Label);
         __dt__10UNI_STRINGFv(&slot5DateName, -1);
@@ -705,7 +608,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot1HighscoreKey);
     __dt__10UNI_STRINGFv(&slot1HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore1Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore1Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot1HighscoreName, "la_slot_1_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot1HighscoreName, &slotHighscore1Label);
         __dt__10UNI_STRINGFv(&slot1HighscoreName, -1);
@@ -715,7 +618,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot2HighscoreKey);
     __dt__10UNI_STRINGFv(&slot2HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore2Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore2Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot2HighscoreName, "la_slot_2_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot2HighscoreName, &slotHighscore2Label);
         __dt__10UNI_STRINGFv(&slot2HighscoreName, -1);
@@ -725,7 +628,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot3HighscoreKey);
     __dt__10UNI_STRINGFv(&slot3HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore3Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore3Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot3HighscoreName, "la_slot_3_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot3HighscoreName, &slotHighscore3Label);
         __dt__10UNI_STRINGFv(&slot3HighscoreName, -1);
@@ -735,7 +638,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot4HighscoreKey);
     __dt__10UNI_STRINGFv(&slot4HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore4Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore4Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot4HighscoreName, "la_slot_4_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot4HighscoreName, &slotHighscore4Label);
         __dt__10UNI_STRINGFv(&slot4HighscoreName, -1);
@@ -745,7 +648,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot5HighscoreKey);
     __dt__10UNI_STRINGFv(&slot5HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore5Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore5Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot5HighscoreName, "la_slot_5_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot5HighscoreName, &slotHighscore5Label);
         __dt__10UNI_STRINGFv(&slot5HighscoreName, -1);
@@ -755,7 +658,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot6HighscoreKey);
     __dt__10UNI_STRINGFv(&slot6HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore6Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore6Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot6HighscoreName, "la_slot_6_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot6HighscoreName, &slotHighscore6Label);
         __dt__10UNI_STRINGFv(&slot6HighscoreName, -1);
@@ -765,7 +668,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &slot7HighscoreKey);
     __dt__10UNI_STRINGFv(&slot7HighscoreKey, -1);
     if (known == 0) {
-        slotHighscore7Label = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        slotHighscore7Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&slot7HighscoreName, "la_slot_7_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &slot7HighscoreName, &slotHighscore7Label);
         __dt__10UNI_STRINGFv(&slot7HighscoreName, -1);
@@ -775,7 +678,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &playerHighscoreKey);
     __dt__10UNI_STRINGFv(&playerHighscoreKey, -1);
     if (known == 0) {
-        playerHighscoreLabel = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        playerHighscoreLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&playerHighscoreName, "la_player_highscore");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &playerHighscoreName, &playerHighscoreLabel);
         __dt__10UNI_STRINGFv(&playerHighscoreName, -1);
@@ -785,7 +688,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &totaltimeKey);
     __dt__10UNI_STRINGFv(&totaltimeKey, -1);
     if (known == 0) {
-        totalTimeLabel = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        totalTimeLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&totaltimeName, "la_totaltime");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &totaltimeName, &totalTimeLabel);
         __dt__10UNI_STRINGFv(&totaltimeName, -1);
@@ -795,7 +698,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     known = fn_80120450(&script->labels, &totalkillsKey);
     __dt__10UNI_STRINGFv(&totalkillsKey, -1);
     if (known == 0) {
-        totalKillsLabel = (Label *)((Pool<NamedItem> *)&script->pools->labels)->alloc();
+        totalKillsLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
         __ct__10UNI_STRINGFPCc(&totalkillsName, "la_totalkills");
         insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, &totalkillsName, &totalKillsLabel);
         __dt__10UNI_STRINGFv(&totalkillsName, -1);

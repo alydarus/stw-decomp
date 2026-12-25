@@ -20,18 +20,18 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 typedef int Elem;
-template <class T> struct ActionPtrList {
-    T *base; ActionPtrList *next; ActionPtrList *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    ActionPtrList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc(const T &v) {
-        if (cnt < cap) return new (&base[cnt++]) T(v);
-        if (next == 0) { next = new ActionPtrList(cap * 2); next->owner = this; }
-        return next->alloc(v);
+struct ActionList {
+    Elem *base; ActionList *next; ActionList *owner; u32 cap; u32 cnt;
+    Elem *Alloc(u32 n) { return (Elem *)operator new[]((n * sizeof(Elem) + 3) & ~3); }
+    ActionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    Elem *Append(const Elem &v) {
+        if (cnt < cap) return new (&base[cnt++]) Elem(v);
+        if (next == 0) { next = new ActionList(cap * 2); next->owner = this; }
+        return next->Append(v);
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-Elem *Use(ActionPtrList<Elem> *p, const Elem &v) { return p->alloc(v); }
+Elem *Use(ActionList *p, const Elem &v) { return p->Append(v); }

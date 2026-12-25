@@ -41,6 +41,7 @@ struct V4 {
 struct M44 {
     f32 m[4][4];
     M44() {}
+    static const M44 &Identity() { static M44 ident(1.0f); return ident; }    /* one object for the whole program, 8034c0fc */
     M44(f32 d) {
         m[0][0] = d; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
         m[1][0] = 0.0f; m[1][1] = d; m[1][2] = 0.0f; m[1][3] = 0.0f;
@@ -219,9 +220,9 @@ void FxHandle_play(Sound *, const V4 *);
 void ProjectileEmitter_UpdateCollisions(Emitter *, int);
 void SoundSystem_PlayAt(int, Projectile *, int);
 void WorldEffects_StartExplosion(void *, Projectile *, int, int, f32);
-double fn_802d1e80(double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double asin(double);
+double cos(double);
+double sin(double);
 }
 static inline void SqrtIn(f32 &x)
 {
@@ -277,8 +278,7 @@ void Emitter_801aff4c::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -312,8 +312,7 @@ void Emitter_801b017c::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -327,8 +326,7 @@ void Emitter_801b017c::Update() {
 void Emitter_801b03ac::Update() {
     float dt = D_80360434.x4;
     Projectile *p;
-    static M44 ident(1.0f);
-    M44 m = ident;
+    M44 m = M44::Identity();
     p = list;
     used = 0;
     for (; p; p = p->next) {
@@ -352,15 +350,15 @@ void Emitter_801b03ac::Update() {
                 float inv = 1.0f / len;
                 vy = vy * inv;
             }
-            p->pitch = -(f32)fn_802d1e80(vy);
+            p->pitch = -(f32)asin(vy);
         }
         {
             float pa = p->pitch;
             float ya = p->yaw;
-            float sp = (f32)fn_802d17a8(pa);
-            float cp = (f32)fn_802d1d10(pa);
-            float sy = (f32)fn_802d17a8(ya);
-            float cy = (f32)fn_802d1d10(ya);
+            float sp = (f32)cos(pa);
+            float cp = (f32)sin(pa);
+            float sy = (f32)cos(ya);
+            float cy = (f32)sin(ya);
             m.m[0][0] = sy;
             m.m[0][1] = cy * cp;
             m.m[0][2] = cy * sp;
@@ -447,8 +445,7 @@ void Emitter_801b0b8c::Update() {
     Projectile *p;
     dy = dt * (g * dt);
     dv = gravity * dt;
-    static M44 ident(1.0f);
-    M44 m = ident;
+    M44 m = M44::Identity();
     p = list;
     used = 0;
     for (; p; p = p->next) {
@@ -474,15 +471,15 @@ void Emitter_801b0b8c::Update() {
                 float inv = 1.0f / len;
                 vy = vy * inv;
             }
-            p->pitch = -(f32)fn_802d1e80(vy);
+            p->pitch = -(f32)asin(vy);
         }
         {
             float pa = p->pitch;
             float ya = p->yaw;
-            float sp = (f32)fn_802d17a8(pa);
-            float cp = (f32)fn_802d1d10(pa);
-            float sy = (f32)fn_802d17a8(ya);
-            float cy = (f32)fn_802d1d10(ya);
+            float sp = (f32)cos(pa);
+            float cp = (f32)sin(pa);
+            float sy = (f32)cos(ya);
+            float cy = (f32)sin(ya);
             m.m[0][0] = sy;
             m.m[0][1] = cy * cp;
             m.m[0][2] = cy * sp;
@@ -576,8 +573,7 @@ void Emitter_801b0f8c::Update() {
                 p->pos.z += dz;
             }
         }
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -652,8 +648,7 @@ void Emitter_801b1718::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;

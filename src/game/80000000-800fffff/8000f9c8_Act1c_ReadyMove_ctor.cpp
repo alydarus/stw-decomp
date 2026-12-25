@@ -140,7 +140,6 @@ Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031
     }
     if (st != a->anim_id) setState(a, st, k);
 }
-void use_d(Character *a, int t, u8 c, f32 f) { new Act1c_ReadyMove(a, t, c, f); }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

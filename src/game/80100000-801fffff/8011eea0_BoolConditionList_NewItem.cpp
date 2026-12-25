@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base_8032328c { virtual void f(); };
-struct BoolCondition : Base_8032328c { char x[4]; virtual void f(); BoolCondition() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Condition { virtual void f(); };
+struct BoolCondition : Condition { char x[4]; virtual void f(); BoolCondition() {} };
+struct BoolConditionList {
+    BoolCondition *base; BoolConditionList *next; BoolConditionList *owner; u32 cap; u32 cnt;
+    BoolCondition *Alloc(u32 n) { return (BoolCondition *)operator new[]((n * sizeof(BoolCondition) + 3) & ~3); }
+    BoolConditionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    BoolCondition *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) BoolCondition;
+        if (next == 0) { next = new BoolConditionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-BoolCondition *Use(Pool<BoolCondition> *p) { return p->alloc(); }
+BoolCondition *Use(BoolConditionList *p) { return p->NewItem(); }

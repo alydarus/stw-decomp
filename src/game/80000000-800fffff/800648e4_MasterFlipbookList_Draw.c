@@ -9,7 +9,7 @@ typedef struct MasterFlipbook { int master; Flipbook *flipbook; } MasterFlipbook
 typedef struct MasterFlipbookList { u32 count; MasterFlipbook entry[1]; } MasterFlipbookList;
 extern u8 *sda13_m75a0;    /* static geometry master settings */
 extern void DrawList_AddTransformed(StaticModel *model, Flipbook *flipbook);
-void MasterFlipbookList_Draw(MasterFlipbookList *list) {
+void Draw__18MasterFlipbookListFv(MasterFlipbookList *list) {
     MasterFlipbook *entry = list->entry;
     u32 i;
     for (i = 0; i < list->count; entry++, i++) {

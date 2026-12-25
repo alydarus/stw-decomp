@@ -16,7 +16,7 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern "C" X *WidgetList_ctorWithRoom(X *self, unsigned n) {
+extern "C" X *__ct__10WidgetListFi(X *self, unsigned n) {
     self->a = 0;
     self->b = 0;
     self->cap = n ? n : 8;

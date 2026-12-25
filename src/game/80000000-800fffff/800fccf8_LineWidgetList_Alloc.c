@@ -1,7 +1,7 @@
 /* LineWidgetList_Alloc @ 800fccf8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void *gc_core_strings_new(s32);
+void *__nwa__FUl(s32);
 
-void *LineWidgetList_Alloc(void *arg0, s32 arg1) {
-    return gc_core_strings_new(((arg1 * 0xF0) + 3) & 0xFFFFFFFC);
+void *Alloc__14LineWidgetListFUi(void *arg0, s32 arg1) {
+    return __nwa__FUl(((arg1 * 0xF0) + 3) & 0xFFFFFFFC);
 }

@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
-struct TranslateAction : Base { char x[12]; virtual void f(); TranslateAction() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Action { int a, b, c; virtual void f(); Action() : a(0), b(0), c(0) {} };
+struct TranslateAction : Action { char x[12]; virtual void f(); TranslateAction() {} };
+struct TranslateActionList {
+    TranslateAction *base; TranslateActionList *next; TranslateActionList *owner; u32 cap; u32 cnt;
+    TranslateAction *Alloc(u32 n) { return (TranslateAction *)operator new[]((n * sizeof(TranslateAction) + 3) & ~3); }
+    TranslateActionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    TranslateAction *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) TranslateAction;
+        if (next == 0) { next = new TranslateActionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-TranslateAction *Use(Pool<TranslateAction> *p) { return p->alloc(); }
+TranslateAction *Use(TranslateActionList *p) { return p->NewItem(); }

@@ -9,26 +9,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 extern "C" void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 ");
-    sink("PIXEL_FORMAT_565 ");
-    sink("PIXEL_FORMAT_1555");
-    sink("PIXEL_FORMAT_4444");
-    sink("PIXEL_FORMAT_888 ");
-    sink("PIXEL_FORMAT_8888");
-    sink("PIXEL_FORMAT_X888");
-    sink("PIXEL_FORMAT_GREY");
-    sink("PIXEL_FORMAT_DXT1");
-    sink("PIXEL_FORMAT_DXT2");
-    sink("PIXEL_FORMAT_DXT3");
-    sink("PIXEL_FORMAT_DXT4");
-    sink("PIXEL_FORMAT_DXT5");
-    sink("PIXEL_FORMAT_COUNT");
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1");
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3");
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5");
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT");
-}
+/* the texts that stand before this function's own in the file, in the order of the DOL */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
+    "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F8;
 typedef struct { u8 x0; F8 f1; char p2[10]; } Pad;
 typedef struct { char p[0xa4]; int **first_pad; } Cfg;

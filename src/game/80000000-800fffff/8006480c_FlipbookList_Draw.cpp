@@ -10,7 +10,7 @@ struct FlipbookList {
     Flipbook *item[1];
 };
 extern "C" void DrawList_AddTransformed(StaticModel *model, Flipbook *flipbook);
-extern "C" void FlipbookList_Draw(FlipbookList *list) {
+extern "C" void Draw__12FlipbookListFv(FlipbookList *list) {
     Flipbook **next = list->item;
     for (u32 i = 0; i < list->count; i++) {
         Flipbook *flipbook = *next++;

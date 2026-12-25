@@ -35,4 +35,3 @@ Actcd_TurnToStone::Actcd_TurnToStone(Character *o, Character *u, float f, int a,
         ActiveCharacters_TurnToStone(D_80358f58, o);
     }
 }
-void use_d(Character *o, Character *u, float f, int a, unsigned char b, unsigned char c) { new Actcd_TurnToStone(o, 0, f, a, b, c); }

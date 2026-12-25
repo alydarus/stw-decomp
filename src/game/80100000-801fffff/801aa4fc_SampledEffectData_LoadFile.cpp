@@ -72,6 +72,11 @@ struct SampledClipBox {
     Vec4 high;
     u16 first;
     u16 last;
+    SampledClipBox()    /* 801aa13c: an empty space */
+    {
+        low.Set(10000000.0f, 10000000.0f, 10000000.0f);
+        high.Set(-10000000.0f, -10000000.0f, -10000000.0f);
+    }
 };
 struct EffectSample {
     u32 word[4];
@@ -147,8 +152,6 @@ extern "C" int LoadFile__17SampledEffectDataFP10PackedFilePP3EntUs(SampledEffect
     Boxes box(e->boxes);
     for (i = 0; i < e->boxes; i++) {
         SampledClipBox b;    /* both w are never set; the DOL copies them all the same (0x801aadb0) */
-        b.low.Set(10000000.0f, 10000000.0f, 10000000.0f);
-        b.high.Set(-10000000.0f, -10000000.0f, -10000000.0f);
         s->Read(&b.first, 2);
         s->Read(&b.last, 2);
         s->Read(&b.low.x, 4);

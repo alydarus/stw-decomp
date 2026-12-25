@@ -14,6 +14,6 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern char D_80323258[];
 extern void *Memory_Alloc(unsigned int, char *, const char *, int, int);
-void *WidgetList_Alloc(void *self, unsigned int n) {
+void *Alloc__10WidgetListFUi(void *self, unsigned int n) {
     unsigned int s = n * 4; unsigned int w = (s + 3) >> 2; return Memory_Alloc(w * 4, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

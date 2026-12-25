@@ -36,4 +36,3 @@ Act9e_Hydra158::Act9e_Hydra158(Character *o, signed char c) : Activity(o, 0x9e) 
         a->f1ec[i] = 1000.0f;
     }
 }
-void use_d(Character *o, signed char c) { new Act9e_Hydra158(o, c); }

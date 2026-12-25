@@ -6,44 +6,44 @@
  * No pragma and no unit options: the quicksort is an inline function that calls itself, so MWCC 2.7 expands its
  * recursion inside its own out-of-line copy and the entry point calls it with bl (8008d9a0). In the expanded
  * levels the compiler calls the out-of-line copies of the small helpers; their targets confirm the types:
- * E::operator= (implicit) 8008e24c, E copy constructor 8008e230, Key copy constructor 8008e260, swap 8008e1e4.
+ * QuickSortItem::operator= (implicit) 8008e24c, QuickSortItem copy constructor 8008e230, QuickSortKey copy constructor 8008e260, swap 8008e1e4.
  * The element is 8 bytes: a 4-byte key of two halfwords (copied as halfwords, assigned as one word) and a float.
- * S and E keep the type names of the catalogue symbols (fn_8008d9cc__FP1SP1E..., fn_8008e33c__FP1SP1E...);
+ * The catalogue symbols call the two types S and E (fn_8008d9cc__FP1SP1E..., fn_8008e33c__FP1SP1E...); E is QuickSortItem here;
  * S keeps the swap temporary at +0x18 (8008e1e4 stores it there). */
 #include "match/ctx.h"
 
-struct Key {
+struct QuickSortKey {
     u16 major, minor;
-    Key() {}
-    Key(const Key &o) : major(o.major), minor(o.minor) {}
+    QuickSortKey() {}
+    QuickSortKey(const QuickSortKey &o) : major(o.major), minor(o.minor) {}
 };
 
-struct E {
-    Key key;
+struct QuickSortItem {
+    QuickSortKey key;
     f32 weight;
-    E() {}
-    E(const E &o) : key(o.key), weight(o.weight) {}
+    QuickSortItem() {}
+    QuickSortItem(const QuickSortItem &o) : key(o.key), weight(o.weight) {}
 };
 
 struct S {
     char header[0x18];
-    E spare;
+    QuickSortItem spare;
 };
 
-typedef u8 (*Cmp)(const E *, const E *);
+typedef u8 (*Cmp)(const QuickSortItem *, const QuickSortItem *);
 
-E MedianOfThree(S *s, E *a, int lo, int hi, Cmp cmp);
-extern "C" void InsertionSortItems(S *s, E *a, int n, Cmp cmp);
+QuickSortItem MedianOfThree(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp);
+extern "C" void InsertionSortItems(S *s, QuickSortItem *a, int n, Cmp cmp);
 
-extern "C" inline void SwapItems(S *s, E *a, const int &i, const int &j) {
+extern "C" inline void SwapItems(S *s, QuickSortItem *a, const int &i, const int &j) {
     s->spare = a[i];
     a[i] = a[j];
     a[j] = s->spare;
 }
 
-extern "C" inline void QuickSortItems(S *s, E *a, int lo, int hi, Cmp cmp, const int &cutoff) {
+extern "C" inline void QuickSortItems(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp, const int &cutoff) {
     if (lo + cutoff <= hi) {
-        E pivot = MedianOfThree(s, a, lo, hi, cmp);
+        QuickSortItem pivot = MedianOfThree(s, a, lo, hi, cmp);
         int i = lo, j = hi - 1;
         for (;;) {
             while (cmp(&a[++i], &pivot)) {
@@ -60,7 +60,7 @@ extern "C" inline void QuickSortItems(S *s, E *a, int lo, int hi, Cmp cmp, const
     }
 }
 
-extern "C" void SortItems(S *s, E *a, int lo, int hi, Cmp cmp, int cutoff) {
+extern "C" void SortItems(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp, int cutoff) {
     QuickSortItems(s, a, lo, hi, cmp, cutoff);
     InsertionSortItems(s, a, hi + 1, cmp);
 }

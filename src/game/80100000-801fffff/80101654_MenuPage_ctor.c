@@ -30,7 +30,7 @@ static inline void tail(Menu *o, int z) {
     o->pools = z;
     for (i = z; i < 10; i++) o->buttons[i] = z;
 }
-Menu *MenuPage_ctor(Menu *o) {
+Menu *__ct__8MenuPageFv(Menu *o) {
     o->vtbl = D_80322dbc;
     __ct__10UNI_STRINGFv(o);
     ini(&o->lists[0]);

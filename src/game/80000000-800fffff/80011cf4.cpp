@@ -191,4 +191,3 @@ Leap2::Leap2(Character *c, Character *t, f32) : Activity(c, 30) {
     x32 = 0;
     x33 = 0;
 }
-void use_d(Character *c, Character *t, f32 x) { new Leap2(c, t, x); }

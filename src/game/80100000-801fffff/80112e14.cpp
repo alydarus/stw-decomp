@@ -20,18 +20,18 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct NumberWidget { char d[256]; NumberWidget(); };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+struct NumberWidgetList {
+    NumberWidget *base; NumberWidgetList *next; NumberWidgetList *owner; u32 cap; u32 cnt;
+    NumberWidget *Alloc(u32 n) { return (NumberWidget *)operator new[]((n * sizeof(NumberWidget) + 3) & ~3); }
+    NumberWidgetList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    NumberWidget *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) NumberWidget;
+        if (next == 0) { next = new NumberWidgetList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-NumberWidget *Use(Pool<NumberWidget> *p) { return p->alloc(); }
+NumberWidget *Use(NumberWidgetList *p) { return p->NewItem(); }

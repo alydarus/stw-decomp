@@ -23,33 +23,33 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-template <class T> struct Pool_8011342c {
-    T *base; Pool_8011342c *next; Pool_8011342c *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc(al4w(n * sizeof(T))); }
-    Pool_8011342c(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool_8011342c() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool_8011342c(cap * 2); next->owner = this; }
-        return next->alloc();
-    }
-};
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Widget;
 struct Action;
 /* the two pointer lists: constructors 80111644 (first list) and 801115cc (the other two), called at 80113674, 8011367c, 80113684 */
 struct WidgetList {
     Widget **data; WidgetList *next; WidgetList *prev; u32 room; u32 count;
-    Widget **AllocArray(u32 n) { return (Widget **)Alloc(al4w(n * sizeof(Widget *))); }
-    WidgetList() : next(0), prev(0) { room = 8; count = 0; data = AllocArray(room); }
+    Widget **Alloc(u32 n) { return (Widget **)operator new[](al4w(n * sizeof(Widget *))); }
+    WidgetList() : next(0), prev(0) { room = 8; count = 0; data = Alloc(room); }
 };
 struct ActionList {
     Action **data; ActionList *next; ActionList *prev; u32 room; u32 count;
-    Action **AllocArray(u32 n) { return (Action **)Alloc(al4w(n * sizeof(Action *))); }
-    ActionList() : next(0), prev(0) { room = 8; count = 0; data = AllocArray(room); }
+    Action **Alloc(u32 n) { return (Action **)operator new[](al4w(n * sizeof(Action *))); }
+    ActionList() : next(0), prev(0) { room = 8; count = 0; data = Alloc(room); }
 };
 struct UNI_STRING { int x; UNI_STRING(); ~UNI_STRING(); };
 
 struct MenuPage { UNI_STRING m; WidgetList a; ActionList b, c; int arr[10]; int x68; virtual void f(); MenuPage() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
+struct MenuPageList {
+    MenuPage *base; MenuPageList *next; MenuPageList *owner; u32 cap; u32 cnt;
+    MenuPage *Alloc(u32 n) { return (MenuPage *)operator new[](al4w(n * sizeof(MenuPage))); }
+    MenuPageList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    MenuPageList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
+    MenuPage *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) MenuPage;
+        if (next == 0) { next = new MenuPageList(cap * 2); next->owner = this; }
+        return next->NewItem();
+    }
+};
 /* one caller, so that the compiler writes the member function out */
-MenuPage *Use(Pool_8011342c<MenuPage> *p) { return p->alloc(); }
+MenuPage *Use(MenuPageList *p) { return p->NewItem(); }

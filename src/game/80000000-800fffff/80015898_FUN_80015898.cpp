@@ -117,7 +117,6 @@ Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
     if (a->target->anim_time) Tactics_NotifyAttackAllowed(a->health, 1, 1);
     a->target->x0.b3 = 1;
 }
-void use_d(Character *a, const V4 &p) { new Jump(a, p); }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct UNI_STRING { int p; UNI_STRING(); ~UNI_STRING(); };
 struct NamedItem { UNI_STRING s; int b; NamedItem() : b(0) {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+struct NamedItemList {
+    NamedItem *base; NamedItemList *next; NamedItemList *owner; u32 cap; u32 cnt;
+    NamedItem *Alloc(u32 n) { return (NamedItem *)operator new[]((n * sizeof(NamedItem) + 3) & ~3); }
+    NamedItemList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    NamedItem *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) NamedItem;
+        if (next == 0) { next = new NamedItemList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-NamedItem *Use(Pool<NamedItem> *p) { return p->alloc(); }
+NamedItem *Use(NamedItemList *p) { return p->NewItem(); }

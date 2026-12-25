@@ -29,7 +29,7 @@ extern char D_8033E280[];
 void *Memory_Alloc(u32, char *, const char *, int, u32);
 struct Array { void *data; int v4; int v8; int capacity; int v10; };
 
-struct Array *MusicQueue_ctor(void *self, unsigned capacity)
+struct Array *__ct__10MusicQueueFi(void *self, unsigned capacity)
 {
     struct Array *array = (struct Array *)self;
     int zero = 0;

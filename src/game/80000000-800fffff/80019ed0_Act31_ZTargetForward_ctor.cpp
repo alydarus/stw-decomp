@@ -19,4 +19,3 @@ Act31_ZTargetForward::Act31_ZTargetForward(Character *o, const V4 *p) : Activity
     v.w = p->w;
     if (o->anim.clip_id != 0x1d) loopS(o, 0x1d, o->health.stats->locomotion_speed);
 }
-void use_d(Character *o, const V4 *p) { new Act31_ZTargetForward(o, p); }

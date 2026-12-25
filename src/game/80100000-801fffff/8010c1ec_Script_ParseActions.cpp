@@ -20,147 +20,86 @@ struct SaveAction; struct LoadAction; struct FormatCardAction; struct ReadMemory
 struct LevelAction; struct ResetSpartanAction; struct CompareCondition; struct BoolCondition; struct IfAction; struct ResetPosAction;
 struct SleepAction; struct ColourAction; struct RotateAction; struct ResizeSimpleAction; struct ResizeAction; struct TranslateAction;
 struct TranslateSimpleAction; struct AnimateAction; struct AnimateFromAction; struct FocusAction; struct RunActionsAction;
-template <class T> struct Pool { T *alloc(); };
+/* the lists the items come from; each writes out its own NewItem (801124ac .. 8011f1ec) */
+#define LIST(Item, List) struct Item; struct List { Item *NewItem(); };
+LIST(IfAction, IfActionList)
+LIST(BoolCondition, BoolConditionList)
+LIST(CompareCondition, CompareConditionList)
+LIST(SetFakeBoolAction, SetFakeBoolActionList)
+LIST(SetFakeIntAction, SetFakeIntActionList)
+LIST(IncAction, IncActionList)
+LIST(DecAction, DecActionList)
+LIST(ReadMemoryCardAction, ReadMemoryCardActionList)
+LIST(FormatCardAction, FormatCardActionList)
+LIST(LoadAction, LoadActionList)
+LIST(SaveAction, SaveActionList)
+LIST(LoadConfigAction, LoadConfigActionList)
+LIST(SaveConfigAction, SaveConfigActionList)
+LIST(ReadMemoryCardQAction, ReadMemoryCardQActionList)
+LIST(FormatCardQAction, FormatCardQActionList)
+LIST(LoadQAction, LoadQActionList)
+LIST(SaveQAction, SaveQActionList)
+LIST(LoadConfigQAction, LoadConfigQActionList)
+LIST(SaveConfigQAction, SaveConfigQActionList)
+LIST(CheckRemovalAction, CheckRemovalActionList)
+LIST(EndCheckAction, EndCheckActionList)
+LIST(ResetSpartanAction, ResetSpartanActionList)
+LIST(HideAction, HideActionList)
+LIST(ShowAction, ShowActionList)
+LIST(LockAction, LockActionList)
+LIST(UnlockAction, UnlockActionList)
+LIST(FocusAction, FocusActionList)
+LIST(AnimateFromAction, AnimateFromActionList)
+LIST(AnimateAction, AnimateActionList)
+LIST(TranslateAction, TranslateActionList)
+LIST(TranslateSimpleAction, TranslateSimpleActionList)
+LIST(ResizeAction, ResizeActionList)
+LIST(ResizeSimpleAction, ResizeSimpleActionList)
+LIST(RotateAction, RotateActionList)
+LIST(ColourAction, ColourActionList)
+LIST(SleepAction, SleepActionList)
+LIST(ResetPosAction, ResetPosActionList)
+LIST(PlayAction, PlayActionList)
+LIST(SpeakAction, SpeakActionList)
+LIST(StreamAction, StreamActionList)
+LIST(MovieAction, MovieActionList)
+LIST(StopSpeechAction, StopSpeechActionList)
+LIST(TransitionAction, TransitionActionList)
+LIST(LevelAction, LevelActionList)
+LIST(RebootToOsAction, RebootToOsActionList)
+LIST(DeleteSaveAction, DeleteSaveActionList)
+LIST(RunActionsAction, RunActionsActionList)
+#undef LIST
 extern "C" {
-extern void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 "); /* 0x0 */
-    sink("PIXEL_FORMAT_565 "); /* 0x12 */
-    sink("PIXEL_FORMAT_1555"); /* 0x24 */
-    sink("PIXEL_FORMAT_4444"); /* 0x36 */
-    sink("PIXEL_FORMAT_888 "); /* 0x48 */
-    sink("PIXEL_FORMAT_8888"); /* 0x5a */
-    sink("PIXEL_FORMAT_X888"); /* 0x6c */
-    sink("PIXEL_FORMAT_GREY"); /* 0x7e */
-    sink("PIXEL_FORMAT_DXT1"); /* 0x90 */
-    sink("PIXEL_FORMAT_DXT2"); /* 0xa2 */
-    sink("PIXEL_FORMAT_DXT3"); /* 0xb4 */
-    sink("PIXEL_FORMAT_DXT4"); /* 0xc6 */
-    sink("PIXEL_FORMAT_DXT5"); /* 0xd8 */
-    sink("PIXEL_FORMAT_COUNT"); /* 0xea */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1"); /* 0xfd */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3"); /* 0x11a */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5"); /* 0x137 */
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT"); /* 0x154 */
-    sink("<"); /* 0x172 */
-    sink(">"); /* 0x174 */
-    sink("="); /* 0x176 */
-    sink("<="); /* 0x178 */
-    sink(">="); /* 0x17b */
-    sink("!="); /* 0x17e */
-    sink("+"); /* 0x181 */
-    sink("-"); /* 0x183 */
-    sink("*"); /* 0x185 */
-    sink("/"); /* 0x187 */
-    sink("GC_HW2_Release_Prefix.h"); /* 0x189 */
-    sink("names (%s) must begin with a..z"); /* 0x1a1 */
-    sink("names (%s) must only contain the letters a..z, the digits 0..9 and _"); /* 0x1c1 */
-    sink("true"); /* 0x206 */
-    sink("false"); /* 0x20b */
-    sink("%s multiply defined"); /* 0x211 */
-    sink(" "); /* 0x225 */
-    sink("\r\n"); /* 0x227 */
-    sink("ITEMS"); /* 0x22a */
-    sink("ACTIONS"); /* 0x230 */
-    sink("BOOL"); /* 0x238 */
-    sink("TPAGE"); /* 0x23d */
-    sink("TEXTURE"); /* 0x243 */
-    sink("SPRITE"); /* 0x24b */
-    sink("FLIPBOOK"); /* 0x252 */
-    sink("BUTTON"); /* 0x25b */
-    sink("SLIDER"); /* 0x262 */
-    sink("MENU"); /* 0x269 */
-    sink("main_menu"); /* 0x26e */
-    sink("titles"); /* 0x278 */
-    sink("LABEL"); /* 0x27f */
-    sink("NUM"); /* 0x285 */
-    sink("TEXT"); /* 0x289 */
-    sink("INT"); /* 0x28e */
-    sink("int_sfx_volume"); /* 0x292 */
-    sink("int_speech_volume"); /* 0x2a1 */
-    sink("int_music_volume"); /* 0x2b3 */
-    sink("int_cutscene_volume"); /* 0x2c4 */
-    sink("int_sound_system"); /* 0x2d8 */
-    sink("int_tv_system"); /* 0x2e9 */
-    sink("int_progressive"); /* 0x2f7 */
-    sink("int_x_offset"); /* 0x307 */
-    sink("int_y_offset"); /* 0x314 */
-    sink("IF"); /* 0x321 */
-    sink("SET"); /* 0x324 */
-    sink("EMITTER"); /* 0x328 */
-    sink("LINE"); /* 0x330 */
-    sink("la_slot_1_date"); /* 0x335 */
-    sink("la_slot_2_date"); /* 0x344 */
-    sink("la_slot_3_date"); /* 0x353 */
-    sink("la_slot_4_date"); /* 0x362 */
-    sink("la_slot_5_date"); /* 0x371 */
-    sink("la_slot_1_highscore"); /* 0x380 */
-    sink("la_slot_2_highscore"); /* 0x394 */
-    sink("la_slot_3_highscore"); /* 0x3a8 */
-    sink("la_slot_4_highscore"); /* 0x3bc */
-    sink("la_slot_5_highscore"); /* 0x3d0 */
-    sink("la_slot_6_highscore"); /* 0x3e4 */
-    sink("la_slot_7_highscore"); /* 0x3f8 */
-    sink("la_player_highscore"); /* 0x40c */
-    sink("la_totaltime"); /* 0x420 */
-    sink("la_totalkills"); /* 0x42d */
-    sink("//"); /* 0x43b */
-    sink("ANIMATE"); /* 0x43e */
-    sink("RESIZE"); /* 0x446 */
-    sink("RESIZE_SIMPLE"); /* 0x44d */
-    sink("ROTATE"); /* 0x45b */
-    sink("COLOUR"); /* 0x462 */
-    sink("SLEEP"); /* 0x469 */
-    sink("TRANSLATE_SIMPLE"); /* 0x46f */
-    sink("TRANSLATE"); /* 0x480 */
-    sink("LEVEL"); /* 0x48a */
-    sink("RESET_POS"); /* 0x490 */
-    sink("INC"); /* 0x49a */
-    sink("DEC"); /* 0x49e */
-    sink("FONT"); /* 0x4a2 */
-    sink("UP"); /* 0x4a7 */
-    sink("DOWN"); /* 0x4aa */
-    sink("LEFT"); /* 0x4af */
-    sink("RIGHT"); /* 0x4b4 */
-    sink("TRIANGLE"); /* 0x4ba */
-    sink("CROSS"); /* 0x4c3 */
-    sink("SQUARE"); /* 0x4c9 */
-    sink("CIRCLE"); /* 0x4d0 */
-    sink("START"); /* 0x4d7 */
-    sink("ANIMATE_FROM"); /* 0x4dd */
-    sink("TRANSITION"); /* 0x4ea */
-    sink("HIDE"); /* 0x4f5 */
-    sink("SHOW"); /* 0x4fa */
-    sink("LOCK"); /* 0x4ff */
-    sink("UNLOCK"); /* 0x504 */
-    sink("FOCUS"); /* 0x50b */
-    sink("RESET_SPARTAN"); /* 0x511 */
-    sink("REBOOT_TO_OS"); /* 0x51f */
-    sink("READ_MEMORY_CARD_Q"); /* 0x52c */
-    sink("FORMAT_CARD_Q"); /* 0x53f */
-    sink("LOAD_Q"); /* 0x54d */
-    sink("SAVE_Q"); /* 0x554 */
-    sink("LOAD_CONFIG_Q"); /* 0x55b */
-    sink("SAVE_CONFIG_Q"); /* 0x569 */
-    sink("READ_MEMORY_CARD"); /* 0x577 */
-    sink("FORMAT_CARD"); /* 0x588 */
-    sink("LOAD"); /* 0x594 */
-    sink("SAVE"); /* 0x599 */
-    sink("LOAD_CONFIG"); /* 0x59e */
-    sink("SAVE_CONFIG"); /* 0x5aa */
-    sink("DELETE_SAVE"); /* 0x5b6 */
-    sink("PLAY_MPEG"); /* 0x5c2 */
-    sink("PLAY_LOOPED_MPEG"); /* 0x5cc */
-    sink("PLAY_FULLSCREEN_MPEG"); /* 0x5dd */
-    sink("STOP_MPEG"); /* 0x5f2 */
-    sink("STOP_SPEECH"); /* 0x5fc */
-    sink("PLAY"); /* 0x608 */
-    sink("STREAM"); /* 0x60d */
-    sink("CHECK_REMOVAL"); /* 0x614 */
-    sink("END_CHECK"); /* 0x622 */
-    sink("$"); /* 0x62c */
-    sink("SPEAK"); /* 0x62e */
-}
+/* the texts that stand before this function's own in the file, in the order of the DOL */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
+    "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = {
+    "<", ">", "=", "<=", ">=", "!=",
+};
+static const char *operatorName[4] = {
+    "+", "-", "*", "/",
+};
+static const char *earlierText[108] = {
+    "GC_HW2_Release_Prefix.h", "names (%s) must begin with a..z",
+    "names (%s) must only contain the letters a..z, the digits 0..9 and _", "true", "false", "%s multiply defined", " ",
+    "\r\n", "ITEMS", "ACTIONS", "BOOL", "TPAGE", "TEXTURE", "SPRITE", "FLIPBOOK", "BUTTON", "SLIDER", "MENU",
+    "main_menu", "titles", "LABEL", "NUM", "TEXT", "INT", "int_sfx_volume", "int_speech_volume", "int_music_volume",
+    "int_cutscene_volume", "int_sound_system", "int_tv_system", "int_progressive", "int_x_offset", "int_y_offset", "IF",
+    "SET", "EMITTER", "LINE", "la_slot_1_date", "la_slot_2_date", "la_slot_3_date", "la_slot_4_date", "la_slot_5_date",
+    "la_slot_1_highscore", "la_slot_2_highscore", "la_slot_3_highscore", "la_slot_4_highscore", "la_slot_5_highscore",
+    "la_slot_6_highscore", "la_slot_7_highscore", "la_player_highscore", "la_totaltime", "la_totalkills", "//",
+    "ANIMATE", "RESIZE", "RESIZE_SIMPLE", "ROTATE", "COLOUR", "SLEEP", "TRANSLATE_SIMPLE", "TRANSLATE", "LEVEL",
+    "RESET_POS", "INC", "DEC", "FONT", "UP", "DOWN", "LEFT", "RIGHT", "TRIANGLE", "CROSS", "SQUARE", "CIRCLE", "START",
+    "ANIMATE_FROM", "TRANSITION", "HIDE", "SHOW", "LOCK", "UNLOCK", "FOCUS", "RESET_SPARTAN", "REBOOT_TO_OS",
+    "READ_MEMORY_CARD_Q", "FORMAT_CARD_Q", "LOAD_Q", "SAVE_Q", "LOAD_CONFIG_Q", "SAVE_CONFIG_Q", "READ_MEMORY_CARD",
+    "FORMAT_CARD", "LOAD", "SAVE", "LOAD_CONFIG", "SAVE_CONFIG", "DELETE_SAVE", "PLAY_MPEG", "PLAY_LOOPED_MPEG",
+    "PLAY_FULLSCREEN_MPEG", "STOP_MPEG", "STOP_SPEECH", "PLAY", "STREAM", "CHECK_REMOVAL", "END_CHECK", "$", "SPEAK",
+};
 
 typedef struct String String;    /* 80007f3c, 80007d68 */
 typedef struct StringList StringList;    /* 800f6cf4 */
@@ -258,12 +197,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
     if (fn_80124890(StringList_At(words, pos), "IF")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeBool **flag;
-            IfAction *action = (IfAction *)((Pool<IfAction> *)&script->pools->ifs)->alloc();
+            IfAction *action = (IfAction *)((IfActionList *)&script->pools->ifs)->NewItem();
             *link = &action->base;
             link = &action->base.next;
             flag = fn_8011fdc0(&script->bools, StringList_At(words, pos + 1));
             if (flag) {
-                BoolCondition *condition = (BoolCondition *)((Pool<BoolCondition> *)&script->pools->boolConditions)->alloc();
+                BoolCondition *condition = (BoolCondition *)((BoolConditionList *)&script->pools->boolConditions)->NewItem();
                 pos = pos + 2;
                 condition->value = *flag;
                 action->condition = &condition->base;
@@ -271,7 +210,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 char sign[12];
                 FakeInt **left;
                 FakeInt **right;
-                CompareCondition *condition = (CompareCondition *)((Pool<CompareCondition> *)&script->pools->compareConditions)->alloc();
+                CompareCondition *condition = (CompareCondition *)((CompareConditionList *)&script->pools->compareConditions)->NewItem();
                 left = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
                 if (left == 0) {
                     return 0;
@@ -298,7 +237,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeBool **flag = fn_8011fdc0(&script->bools, StringList_At(words, pos + 1));
             if (flag) {
-                SetBoolAction *action = (SetBoolAction *)((Pool<SetFakeBoolAction> *)&script->pools->setBool)->alloc();
+                SetBoolAction *action = (SetBoolAction *)((SetFakeBoolActionList *)&script->pools->setBool)->NewItem();
                 *link = &action->base;
                 action->dst = *flag;
                 flag = fn_8011fdc0(&script->bools, StringList_At(words, pos + 2));
@@ -310,7 +249,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 FakeInt **dst;
                 FakeInt **left;
                 FakeInt **right;
-                SetIntAction *action = (SetIntAction *)((Pool<SetFakeIntAction> *)&script->pools->setInt)->alloc();
+                SetIntAction *action = (SetIntAction *)((SetFakeIntActionList *)&script->pools->setInt)->NewItem();
                 *link = &action->base;
                 dst = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
                 if (dst == 0 || (at__10UNI_STRINGCFUs(first, StringList_At(words, pos + 1), 0), !islow(first[0]))) {
@@ -367,7 +306,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
-            IntAction *action = (IntAction *)((Pool<IncAction> *)&script->pools->inc)->alloc();
+            IntAction *action = (IntAction *)((IncActionList *)&script->pools->inc)->NewItem();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
             if (value == 0 || (at__10UNI_STRINGCFUs(first, StringList_At(words, pos + 1), 0), !islow(first[0]))) {
@@ -383,7 +322,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
-            IntAction *action = (IntAction *)((Pool<DecAction> *)&script->pools->dec)->alloc();
+            IntAction *action = (IntAction *)((DecActionList *)&script->pools->dec)->NewItem();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
             if (value == 0 || (at__10UNI_STRINGCFUs(first, StringList_At(words, pos + 1), 0), !islow(first[0]))) {
@@ -397,7 +336,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "READ_MEMORY_CARD")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<ReadMemoryCardAction> *)&script->pools->readMemoryCard)->alloc();
+            Action *action = (Action *)((ReadMemoryCardActionList *)&script->pools->readMemoryCard)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -406,7 +345,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "FORMAT_CARD")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<FormatCardAction> *)&script->pools->formatCard)->alloc();
+            Action *action = (Action *)((FormatCardActionList *)&script->pools->formatCard)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -416,7 +355,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
     } else if (fn_80124890(StringList_At(words, pos), "LOAD")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = (IntAction *)((Pool<LoadAction> *)&script->pools->load)->alloc();
+            IntAction *action = (IntAction *)((LoadActionList *)&script->pools->load)->NewItem();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
@@ -431,7 +370,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
     } else if (fn_80124890(StringList_At(words, pos), "SAVE")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = (IntAction *)((Pool<SaveAction> *)&script->pools->save)->alloc();
+            IntAction *action = (IntAction *)((SaveActionList *)&script->pools->save)->NewItem();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
@@ -445,7 +384,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "LOAD_CONFIG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<LoadConfigAction> *)&script->pools->loadConfig)->alloc();
+            Action *action = (Action *)((LoadConfigActionList *)&script->pools->loadConfig)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -454,7 +393,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "SAVE_CONFIG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<SaveConfigAction> *)&script->pools->saveConfig)->alloc();
+            Action *action = (Action *)((SaveConfigActionList *)&script->pools->saveConfig)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -463,7 +402,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "READ_MEMORY_CARD_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<ReadMemoryCardQAction> *)&script->pools->readMemoryCardQ)->alloc();
+            Action *action = (Action *)((ReadMemoryCardQActionList *)&script->pools->readMemoryCardQ)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -472,7 +411,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "FORMAT_CARD_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<FormatCardQAction> *)&script->pools->formatCardQ)->alloc();
+            Action *action = (Action *)((FormatCardQActionList *)&script->pools->formatCardQ)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -482,7 +421,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
     } else if (fn_80124890(StringList_At(words, pos), "LOAD_Q")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = (IntAction *)((Pool<LoadQAction> *)&script->pools->loadQ)->alloc();
+            IntAction *action = (IntAction *)((LoadQActionList *)&script->pools->loadQ)->NewItem();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
@@ -497,7 +436,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
     } else if (fn_80124890(StringList_At(words, pos), "SAVE_Q")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = (IntAction *)((Pool<SaveQAction> *)&script->pools->saveQ)->alloc();
+            IntAction *action = (IntAction *)((SaveQActionList *)&script->pools->saveQ)->NewItem();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
@@ -511,7 +450,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "LOAD_CONFIG_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<LoadConfigQAction> *)&script->pools->loadConfigQ)->alloc();
+            Action *action = (Action *)((LoadConfigQActionList *)&script->pools->loadConfigQ)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -520,7 +459,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "SAVE_CONFIG_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<SaveConfigQAction> *)&script->pools->saveConfigQ)->alloc();
+            Action *action = (Action *)((SaveConfigQActionList *)&script->pools->saveConfigQ)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -529,7 +468,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "CHECK_REMOVAL")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<CheckRemovalAction> *)&script->pools->checkRemoval)->alloc();
+            Action *action = (Action *)((CheckRemovalActionList *)&script->pools->checkRemoval)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -538,7 +477,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "END_CHECK")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<EndCheckAction> *)&script->pools->endCheck)->alloc();
+            Action *action = (Action *)((EndCheckActionList *)&script->pools->endCheck)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -547,7 +486,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "RESET_SPARTAN")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            Action *action = (Action *)((Pool<ResetSpartanAction> *)&script->pools->resetSpartan)->alloc();
+            Action *action = (Action *)((ResetSpartanActionList *)&script->pools->resetSpartan)->NewItem();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -558,7 +497,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
-            Action *action = (Action *)((Pool<HideAction> *)&script->pools->hide)->alloc();
+            Action *action = (Action *)((HideActionList *)&script->pools->hide)->NewItem();
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->items = *items;
@@ -580,7 +519,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
-            Action *action = (Action *)((Pool<ShowAction> *)&script->pools->show)->alloc();
+            Action *action = (Action *)((ShowActionList *)&script->pools->show)->NewItem();
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->items = *items;
@@ -606,7 +545,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
-            action = (Action *)((Pool<LockAction> *)&script->pools->lock)->alloc();
+            action = (Action *)((LockActionList *)&script->pools->lock)->NewItem();
             *link = action;
             action->widget = widget ? *widget : 0;
             pos = pos + 2;
@@ -622,7 +561,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
-            action = (Action *)((Pool<UnlockAction> *)&script->pools->unlock)->alloc();
+            action = (Action *)((UnlockActionList *)&script->pools->unlock)->NewItem();
             *link = action;
             action->widget = widget ? *widget : 0;
             pos = pos + 2;
@@ -644,7 +583,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0 && items == 0) {
                 return 0;
             }
-            action = (FocusAction *)((Pool<FocusAction> *)&script->pools->focus)->alloc();
+            action = (FocusAction *)((FocusActionList *)&script->pools->focus)->NewItem();
             *link = &action->base;
             action->pools = script->pools;
             action->base.widget = widget ? *widget : 0;
@@ -658,7 +597,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
-            AnimateAction *action = (AnimateAction *)((Pool<AnimateFromAction> *)&script->pools->animateFrom)->alloc();
+            AnimateAction *action = (AnimateAction *)((AnimateFromActionList *)&script->pools->animateFrom)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -691,7 +630,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
-            AnimateAction *action = (AnimateAction *)((Pool<AnimateAction> *)&script->pools->animate)->alloc();
+            AnimateAction *action = (AnimateAction *)((AnimateActionList *)&script->pools->animate)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -724,7 +663,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            TranslateAction *action = (TranslateAction *)((Pool<TranslateAction> *)&script->pools->translate)->alloc();
+            TranslateAction *action = (TranslateAction *)((TranslateActionList *)&script->pools->translate)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -751,7 +690,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            TranslateAction *action = (TranslateAction *)((Pool<TranslateSimpleAction> *)&script->pools->translateSimple)->alloc();
+            TranslateAction *action = (TranslateAction *)((TranslateSimpleActionList *)&script->pools->translateSimple)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -778,7 +717,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            ResizeAction *action = (ResizeAction *)((Pool<ResizeAction> *)&script->pools->resize)->alloc();
+            ResizeAction *action = (ResizeAction *)((ResizeActionList *)&script->pools->resize)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -805,7 +744,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            ResizeAction *action = (ResizeAction *)((Pool<ResizeSimpleAction> *)&script->pools->resizeSimple)->alloc();
+            ResizeAction *action = (ResizeAction *)((ResizeSimpleActionList *)&script->pools->resizeSimple)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -832,7 +771,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 4)) {
             WidgetList **items;
             Widget **widget;
-            RotateAction *action = (RotateAction *)((Pool<RotateAction> *)&script->pools->rotate)->alloc();
+            RotateAction *action = (RotateAction *)((RotateActionList *)&script->pools->rotate)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -857,7 +796,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 7)) {
             WidgetList **items;
             Widget **widget;
-            ColourAction *action = (ColourAction *)((Pool<ColourAction> *)&script->pools->colour)->alloc();
+            ColourAction *action = (ColourAction *)((ColourActionList *)&script->pools->colour)->NewItem();
             *link = &action->base;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -892,7 +831,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
-            action = (SleepAction *)((Pool<SleepAction> *)&script->pools->sleep)->alloc();
+            action = (SleepAction *)((SleepActionList *)&script->pools->sleep)->NewItem();
             *link = &action->base;
             action->base.widget = widget ? *widget : 0;
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
@@ -905,7 +844,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
-            Action *action = (Action *)((Pool<ResetPosAction> *)&script->pools->resetPos)->alloc();
+            Action *action = (Action *)((ResetPosActionList *)&script->pools->resetPos)->NewItem();
             *link = action;
             items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
             if (items) {
@@ -925,7 +864,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "PLAY")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            SoundAction *action = (SoundAction *)((Pool<PlayAction> *)&script->pools->play)->alloc();
+            SoundAction *action = (SoundAction *)((PlayActionList *)&script->pools->play)->NewItem();
             *link = &action->base;
             action->base.widget = 0;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
@@ -936,7 +875,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "SPEAK")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            SoundAction *action = (SoundAction *)((Pool<SpeakAction> *)&script->pools->speak)->alloc();
+            SoundAction *action = (SoundAction *)((SpeakActionList *)&script->pools->speak)->NewItem();
             *link = &action->base;
             action->base.widget = 0;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
@@ -947,7 +886,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "STREAM")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            SoundAction *action = (SoundAction *)((Pool<StreamAction> *)&script->pools->stream)->alloc();
+            SoundAction *action = (SoundAction *)((StreamActionList *)&script->pools->stream)->NewItem();
             *link = &action->base;
             action->base.widget = 0;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
@@ -958,7 +897,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "PLAY_MPEG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            MovieAction *action = (MovieAction *)((Pool<MovieAction> *)&script->pools->movie)->alloc();
+            MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
             action->base.widget = 0;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
@@ -972,7 +911,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "PLAY_LOOPED_MPEG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            MovieAction *action = (MovieAction *)((Pool<MovieAction> *)&script->pools->movie)->alloc();
+            MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
             action->base.widget = 0;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
@@ -986,7 +925,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "PLAY_FULLSCREEN_MPEG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            MovieAction *action = (MovieAction *)((Pool<MovieAction> *)&script->pools->movie)->alloc();
+            MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
             action->base.widget = 0;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
@@ -999,7 +938,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (fn_80124890(StringList_At(words, pos), "STOP_MPEG")) {
-        MovieAction *action = (MovieAction *)((Pool<MovieAction> *)&script->pools->movie)->alloc();
+        MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
         *link = &action->base;
         link = &action->base.next;
         action->base.widget = 0;
@@ -1008,7 +947,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         action->wait = 0;
         action->stop = 1;
     } else if (fn_80124890(StringList_At(words, pos), "STOP_SPEECH")) {
-        Action *action = (Action *)((Pool<StopSpeechAction> *)&script->pools->stopSpeech)->alloc();
+        Action *action = (Action *)((StopSpeechActionList *)&script->pools->stopSpeech)->NewItem();
         *link = action;
         link = &action->next;
         pos = pos + 1;
@@ -1020,7 +959,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             if (menu == 0) {
                 return 0;
             }
-            action = (TransitionAction *)((Pool<TransitionAction> *)&script->pools->transition)->alloc();
+            action = (TransitionAction *)((TransitionActionList *)&script->pools->transition)->NewItem();
             *link = &action->base;
             link = &action->base.next;
             pos = pos + 2;
@@ -1030,7 +969,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         }
     } else if (fn_80124890(StringList_At(words, pos), "LEVEL")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
-            LevelAction *action = (LevelAction *)((Pool<LevelAction> *)&script->pools->level)->alloc();
+            LevelAction *action = (LevelAction *)((LevelActionList *)&script->pools->level)->NewItem();
             *link = &action->base;
             WideText_ToChars(action->name, c_str__10UNI_STRINGFv(StringList_At(words, pos + 1)));
             pos = pos + 2;
@@ -1039,12 +978,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (fn_80124890(StringList_At(words, pos), "REBOOT_TO_OS")) {
-        Action *action = (Action *)((Pool<RebootToOsAction> *)&script->pools->rebootToOs)->alloc();
+        Action *action = (Action *)((RebootToOsActionList *)&script->pools->rebootToOs)->NewItem();
         *link = action;
         pos = pos + 1;
         link = &action->next;
     } else if (fn_80124890(StringList_At(words, pos), "DELETE_SAVE")) {
-        Action *action = (Action *)((Pool<DeleteSaveAction> *)&script->pools->deleteSave)->alloc();
+        Action *action = (Action *)((DeleteSaveActionList *)&script->pools->deleteSave)->NewItem();
         *link = action;
         pos = pos + 1;
         link = &action->next;
@@ -1053,7 +992,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         if (actions) {
             WidgetList **items;
             Widget **widget;
-            RunAction *action = (RunAction *)((Pool<RunActionsAction> *)&script->pools->run)->alloc();
+            RunAction *action = (RunAction *)((RunActionsActionList *)&script->pools->run)->NewItem();
             *link = &action->base;
             action->actions = *actions;
             if (cnt__10StringListCFv(words) > pos + 1) {

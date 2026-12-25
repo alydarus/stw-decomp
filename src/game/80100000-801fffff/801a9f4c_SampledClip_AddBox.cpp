@@ -29,6 +29,7 @@ inline void operator delete[](void *p) { Memory_Free(p); }
 struct Vec4 {
     f32 x, y, z, w;
     Vec4() {}
+    void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
     Vec4 &operator=(const Vec4 &v)
     {
         x = v.x;
@@ -46,6 +47,11 @@ struct SampledClipBox {
     Space space;
     u16 first;
     u16 last;
+    SampledClipBox()    /* 801aa13c: an empty space */
+    {
+        space.low.Set(10000000.0f, 10000000.0f, 10000000.0f);
+        space.high.Set(-10000000.0f, -10000000.0f, -10000000.0f);
+    }
     void SetFirst(u16 v) { first = v; }
     void SetLast(u16 v) { last = v; }
     u16 Last() const { return last; }

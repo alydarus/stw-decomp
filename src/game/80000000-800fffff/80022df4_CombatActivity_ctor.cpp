@@ -52,7 +52,6 @@ CombatActivity::CombatActivity(Character *o, int id, Character *target, const V4
     x3a.b3 = 1;
     x3a.b5 = 0;
 }
-void use_d(Character *o, int id, Character *h, const V4 *v) { new CombatActivity(o, id, h, v); }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

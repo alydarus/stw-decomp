@@ -21,10 +21,10 @@ static const char *earlierText[1] = {
 };
 inline void *operator new(size_t size) { return Memory_Alloc(size, D_8033e280, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *place) { return place; }
-inline void *Allocate(u32 size) { return Memory_Alloc(size, D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* a chain of blocks; when one is full the next, twice as large, takes over */
-template <class T> struct MusicQueue {
-    T *base;
+struct MusicQueue {
+    int *base;
     MusicQueue *next;
     MusicQueue *owner;
     u32 room;
@@ -32,11 +32,11 @@ template <class T> struct MusicQueue {
     MusicQueue(int size) : next(0), owner(0) {
         room = size ? size : 8;
         count = 0;
-        base = AllocateItems(room);
+        base = AllocItems(room);
     }
-    T *AllocateItems(u32 n) { return (T *)Allocate((n * sizeof(T) + 3) & ~3); }
-    T *Add(const T &item) {
-        if (count < room) return new (&base[count++]) T(item);
+    int *AllocItems(u32 n) { return (int *)operator new[]((n * sizeof(int) + 3) & ~3); }
+    int *Add(const int &item) {
+        if (count < room) return new (&base[count++]) int(item);
         if (next == 0) {
             next = new MusicQueue(room * 2);
             next->owner = this;
@@ -45,4 +45,4 @@ template <class T> struct MusicQueue {
     }
 };
 /* a user of the pool: makes the compiler keep the one copy that calls itself */
-extern "C" int *AddNumber(MusicQueue<int> *pool, const int &n) { return pool->Add(n); }
+int *AddNumber(MusicQueue *pool, const int &n) { return pool->Add(n); }

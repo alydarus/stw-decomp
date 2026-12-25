@@ -32,7 +32,7 @@ void *Memory_Alloc(int, void *, void *, int, int);
 /* array header: data, two counters, capacity (8 when 0 is given); 80-byte entries */
 struct Array { void *data; int v4; int v8; int capacity; int v10; };
 
-struct Array *SoundSampleList_ctor(void *self, unsigned capacity)
+struct Array *__ct__15SoundSampleListFi(void *self, unsigned capacity)
 {
     struct Array *array = (struct Array *)self;
     int zero = 0;

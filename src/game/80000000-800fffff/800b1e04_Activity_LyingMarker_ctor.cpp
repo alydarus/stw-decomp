@@ -62,4 +62,3 @@ Activity_LyingMarker::Activity_LyingMarker(Character *a) : Activity(a, 0x4a) {
     }
     a->flags234.b1 = 1;
 }
-void use_d(Character *a) { new Activity_LyingMarker(a); }

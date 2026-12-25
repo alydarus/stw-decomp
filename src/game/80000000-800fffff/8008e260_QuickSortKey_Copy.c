@@ -6,7 +6,7 @@ typedef struct {
     u16 major, minor;
 } Key;
 
-void QuickSortKey_Copy(Key *dst, const Key *src)
+void __ct__12QuickSortKeyFRC12QuickSortKey(Key *dst, const Key *src)
 {
     dst->major = src->major;
     dst->minor = src->minor;

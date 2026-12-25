@@ -100,40 +100,22 @@ static inline int kw(void *a, S *s, u8 cm, u8 *ok) {
     if (*w == 0) return -1;
     return (u16)NameHashTable_Find(&sda_m6ba8, w);
 }
-extern void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 "); /* 0x0 */
-    sink("PIXEL_FORMAT_565 "); /* 0x12 */
-    sink("PIXEL_FORMAT_1555"); /* 0x24 */
-    sink("PIXEL_FORMAT_4444"); /* 0x36 */
-    sink("PIXEL_FORMAT_888 "); /* 0x48 */
-    sink("PIXEL_FORMAT_8888"); /* 0x5a */
-    sink("PIXEL_FORMAT_X888"); /* 0x6c */
-    sink("PIXEL_FORMAT_GREY"); /* 0x7e */
-    sink("PIXEL_FORMAT_DXT1"); /* 0x90 */
-    sink("PIXEL_FORMAT_DXT2"); /* 0xa2 */
-    sink("PIXEL_FORMAT_DXT3"); /* 0xb4 */
-    sink("PIXEL_FORMAT_DXT4"); /* 0xc6 */
-    sink("PIXEL_FORMAT_DXT5"); /* 0xd8 */
-    sink("PIXEL_FORMAT_COUNT"); /* 0xea */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1"); /* 0xfd */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3"); /* 0x11a */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5"); /* 0x137 */
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT"); /* 0x154 */
-    sink("<"); /* 0x172 */
-    sink(">"); /* 0x174 */
-    sink("="); /* 0x176 */
-    sink("<="); /* 0x178 */
-    sink(">="); /* 0x17b */
-    sink("!="); /* 0x17e */
-    sink("+"); /* 0x181 */
-    sink("-"); /* 0x183 */
-    sink("*"); /* 0x185 */
-    sink("/"); /* 0x187 */
-    sink("data\\"); /* 0x189 */
-    sink("battle.txt"); /* 0x18f */
-    sink("Time taken to load battle_data: %d\012"); /* 0x19a */
-}
+/* the texts that stand before this function's own in the file, in the order of the DOL */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
+    "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = {
+    "<", ">", "=", "<=", ">=", "!=",
+};
+static const char *operatorName[4] = {
+    "+", "-", "*", "/",
+};
+static const char *earlierText[3] = {
+    "data\\", "battle.txt", "Time taken to load battle_data: %d\012",
+};
 struct O { char p0[0x2cdc]; u8 pickup_value[0x3f]; u8 attack_rage_addition; short max_health_for_pickups; char p2d1e[2]; int standard_pickup_drop_duration; u8 assert_on_load; };    /* the names are the keywords 0xb3 .. 0xb7 of the table at 803257ac */
 static inline void setk(O *o, u16 k, S *s) {
     u8 *d = (u8 *)o + k;

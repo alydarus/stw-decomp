@@ -6,6 +6,6 @@
 typedef struct StaticModel StaticModel;
 typedef struct Flipbook { char p0[0x48]; StaticModel *model; } Flipbook;
 extern "C" void DrawList_AddTransformed(StaticModel *model, Flipbook *flipbook);
-extern "C" void Flipbook_Draw(Flipbook *flipbook) {
+extern "C" void Draw__8FlipbookFv(Flipbook *flipbook) {
     if (flipbook->model) DrawList_AddTransformed(flipbook->model, flipbook);
 }

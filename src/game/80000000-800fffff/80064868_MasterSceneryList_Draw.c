@@ -6,7 +6,7 @@ typedef struct T31 { char p[0xcc]; char x[4]; } T31;
 extern T31 D_80365d8c;
 extern unsigned char *sda13_m75a0;
 extern void DrawList_Add(void *, int, int);
-void MasterSceneryList_Draw(M31 *m) {
+void Draw__17MasterSceneryListFv(M31 *m) {
     I31 *it = m->it;
     unsigned i;
     for (i = 0; i < m->n; it++, i++) {

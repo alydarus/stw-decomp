@@ -23,21 +23,32 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-template <class T> struct Pool_80114e08 {
-    T *base; Pool_80114e08 *next; Pool_80114e08 *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool_80114e08(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool_80114e08() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool_80114e08(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct P4 { int a; };
+struct WidgetList {
+    P4 *base; WidgetList *next; WidgetList *owner; u32 cap; u32 cnt;
+    P4 *Alloc(u32 n) { return (P4 *)operator new[]((n * sizeof(P4) + 3) & ~3); }
+    WidgetList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    WidgetList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
+    P4 *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) P4;
+        if (next == 0) { next = new WidgetList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
-struct P4 { int a; };
 struct UNI_STRING { int x; UNI_STRING(); ~UNI_STRING(); };
 
-struct MenuItems { UNI_STRING m; Pool_80114e08<P4> p; virtual void f(); MenuItems() {} };
+struct MenuItems { UNI_STRING m; WidgetList p; virtual void f(); MenuItems() {} };
+struct MenuItemsList {
+    MenuItems *base; MenuItemsList *next; MenuItemsList *owner; u32 cap; u32 cnt;
+    MenuItems *Alloc(u32 n) { return (MenuItems *)operator new[]((n * sizeof(MenuItems) + 3) & ~3); }
+    MenuItemsList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    MenuItemsList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
+    MenuItems *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) MenuItems;
+        if (next == 0) { next = new MenuItemsList(cap * 2); next->owner = this; }
+        return next->NewItem();
+    }
+};
 /* one caller, so that the compiler writes the member function out */
-MenuItems *Use(Pool_80114e08<MenuItems> *p) { return p->alloc(); }
+MenuItems *Use(MenuItemsList *p) { return p->NewItem(); }

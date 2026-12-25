@@ -1,6 +1,8 @@
 /* 8015f7dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8015f7dc_cpp */
 //CPP
 #include "match/ctx.h"
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 /* Static initialiser of game_sound_system.cpp (the file name is the string at 80324220, passed to every allocation).
  * Start as in every unit with the shared maths / colour headers (801620cc, 80074950): two halfwords in small data, a
@@ -34,9 +36,9 @@ struct M44 {
     }
 };
 
-struct V4 {
+struct Vec4 {
     f32 x, y, z, w;
-    V4() {}
+    Vec4() {}
 };
 
 struct V2 {
@@ -506,7 +508,7 @@ struct SoundGridSlot {
 };
 struct EmitterAc {
     char p0[0x20];
-    V4 x20[5];
+    Vec4 x20[5];
     V2 x70[5];
     char p98[0x14];
     EmitterAc();
@@ -613,7 +615,7 @@ Table<SoundB> sda_m6e00(50, 1);
 Table<SoundA> sda_m6df8(150, 1);
 Slot118 D_803a8c10[24];
 Buffer D_803a8f7c[40];
-V4 D_803a90bc[5];
+Vec4 D_803a90bc[5];
 Request *D_803a910c[5];
 QueueSet D_803a912c;
 VoiceList sda_m6d6c;

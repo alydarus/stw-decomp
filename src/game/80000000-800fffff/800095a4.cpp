@@ -20,12 +20,12 @@ static const char *pixelFormatName[18] = {
 };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
+    T *AllocBlock(u32 n) { return (T *)operator new[]((n * sizeof(T) + 3) & ~3); }
+    Pool(u32 n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocBlock(cap); }
+    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocBlock(cap); }
     void push(const T &v, u32 n) {
         if (cnt + n <= cap) { while (n--) new (&base[cnt++]) T(v); return; }
         while (cnt < cap) { new (&base[cnt++]) T(v); n--; }

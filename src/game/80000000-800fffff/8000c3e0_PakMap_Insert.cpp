@@ -42,7 +42,7 @@ static inline u32 khash(const K &key) {
     return h.v;
 }
 extern "C" E *PakMap_At(O *, u32);
-extern "C" void *gc_core_strings_new(u32);
+extern "C" void *__nwa__FUl(u32);
 void *operator new(unsigned long, void *);
 extern "C" void PakKey_Assign(void *, const K *);
 extern "C" const char *PakKey_GetText(const K *);
@@ -62,7 +62,7 @@ static inline void grow(O *o, u32 n) {
     p = PakMap_At(o, 0);
     end = PakMap_At(o, o->n);
     o->n = n * 2 + 1;
-    o->tab = (E *)gc_core_strings_new((o->n * sizeof(E) + 3) & ~3);
+    o->tab = (E *)__nwa__FUl((o->n * sizeof(E) + 3) & ~3);
     for (i = 0; i < o->n; i++) {
         void *q = operator new(4, PakMap_At(o, i));
         if (q) PakKey_Assign(q, &o->empty);

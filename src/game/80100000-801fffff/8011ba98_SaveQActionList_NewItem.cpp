@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
-struct SaveQAction : Base { char x[4]; virtual void f(); SaveQAction() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Action { int a, b, c; virtual void f(); Action() : a(0), b(0), c(0) {} };
+struct SaveQAction : Action { char x[4]; virtual void f(); SaveQAction() {} };
+struct SaveQActionList {
+    SaveQAction *base; SaveQActionList *next; SaveQActionList *owner; u32 cap; u32 cnt;
+    SaveQAction *Alloc(u32 n) { return (SaveQAction *)operator new[]((n * sizeof(SaveQAction) + 3) & ~3); }
+    SaveQActionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    SaveQAction *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) SaveQAction;
+        if (next == 0) { next = new SaveQActionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-SaveQAction *Use(Pool<SaveQAction> *p) { return p->alloc(); }
+SaveQAction *Use(SaveQActionList *p) { return p->NewItem(); }
