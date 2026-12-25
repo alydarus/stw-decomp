@@ -6,7 +6,7 @@ Addresses are of the GameCube program (main.dol); the source of a function is th
 ## 1. What the system does
 
 Everything a level designer placed is an *entity*: spawn points, trigger areas, gates, cameras, orders for soldiers, texts, checkpoints, even invisible switches.
-A level is a long list of them; the largest has 21,121. There is no script language. The logic of a level is made of links: an entity does its one job and then *triggers* another entity
+A level is a long list of numbered records; the largest has 21,121. Most records make an entity. A few only set something up (boxes for a grid cell, light and fog) and leave their number empty. There is no script language. The logic of a level is made of links: an entity does its one job and then *triggers* another entity
 by number. "When the player enters this box, wait two seconds, open that gate, start this spawner" is a chain of four or five entities.
 
 An entity can do three things for others: it can be triggered, it can be switched on and off, and it can receive a small set of commands such as "reset", "open" or "remove".
@@ -26,7 +26,7 @@ Soldiers' orders are entities too. A spawn point owns a list of orders, and the 
 | +0x08 | 4 | name (text) | +0x24 |
 | +0x0c | 4 | parent entity | +0x2c |
 | +0x10 | 2 | number of a set control (type 40) that watches it | +0x30 |
-| +0x12 | 1 | bit 0x80 enabled now, bit 0x40 enabled at the start | +0x1c |
+| +0x12 | 1 | bit 0x80 the entity's **own** switch, bit 0x40 its value at the start | +0x1c |
 
 Two larger bases follow it: the *listed* entity (0x20 bytes, table 8031b858) can stand in the list of entities that get a call every frame;
 the *order* (0x54 bytes, table 803145bc) belongs to a character. A *trigger area* (0x44 bytes, table 803301e8) is a listed entity with a condition.
@@ -40,25 +40,28 @@ The layouts of all classes are in `include/match/ent_classes.h`.
 |---|---|
 | +0x0c, +0x10 | table of entities by number, and its size (entities in the file + 200) |
 | +0x14 | first entity of the per-frame list, sorted by number |
-| +0x30, +0x34 | number of entities from the file; first free place behind them |
+| +0x30, +0x34 | number of entities from the file; where the search for a free place behind them begins (that place itself may be taken) |
 | +0x38, +0x3c | the data block and the name block of the file |
 | +0x40, +0x44 | clock in seconds, frame counter |
-| +0x48, +0x1f88 | ring of 2000 waiting triggers: numbers, senders |
-| +0x3ed0 | 1 = triggers have to wait |
-| +0x3f38 | 0x640 bytes for the state of all entities (scene change) |
+| +0x48, +0x1f88 | ring of 2000 places for waiting triggers: numbers, senders. It holds at most 1,999, see section 9 |
+| +0x3ed0 | 1 = triggers have to wait (section 3) |
+| +0x3f38 | **pointer** to 0x640 bytes for the state of all entities (used at a scene change only) |
 
 ### 2.3 Life
 
 ```
 load      EntityManager_Load 80067368
-            pass one 80067ad0: one constructor per record, by type (table in section 8)
-            pass two 8006901c: links that need all entities (numbers -> pointers, bodies, squads)
-start     EntityManager_start 80069bd4: slot +0x0c of all, then slot +0x10 "Start" of all
+            pass one 80067ad0: one loader per record, by type (table in section 8); then the parent
+                numbers become pointers and the boxes of all grid cells find their areas
+            pass two 8006901c: the other links that need all entities (by type: targets, bodies, squads)
+start     EntityManager_start 80069bd4: slot +0x0c of all, then slot +0x10 "Start" of all;
+            triggers sent by these are collected and delivered at the end of the start
 play      triggers, enable/disable, commands; listed entities get slot +0x120 every frame
 restart   EntityManager_stop 80069df0: "Stop" of all, "ResetState" of all; places 1..200 behind the file emptied
           EntityManager_restore_enabled 8006a174: enabled bit = start bit
           EntityManager_start again
-unload    EntityManager_Free 80069f20: Stop, then the destructor, last entity first
+unload    EntityManager_Free 80069f20: only if started: Stop of all, then the destructor of the entities
+            from the file, last one first. Those made while playing are only taken off the table
 ```
 
 Entities made while playing (pickups, for example) use the 200 extra places: `EntityManager_add_dynamic` 8006a3a8, `..._remove_dynamic` 8006a43c.
@@ -68,15 +71,16 @@ Entities made while playing (pickups, for example) use the 200 extra places: `En
 `EntityManager_Update` 800670c0, once per frame, not in a pause:
 
 1. clock and frame counter;
-2. the waiting triggers are sent, oldest first. A trigger is dropped if the player is dead, the level is being ended (800dc374), or the manager is not running;
-3. `think` of all characters (8005c81c) - this calls "Think" of each current order; the character that comes first changes every frame;
+2. the waiting triggers are sent, oldest first. A trigger is dropped if the player is dead, the manager is not started or not enabled, or the state of the game forbids it (800dc374): mission failed, player killed and
+   quitting forbid it at once; mission won and going to another level only when the slow-down of the picture is over. The same test is made twice: when a trigger is sent (80066f40) and when it is taken out of the ring;
+3. `think` of all characters (8005c81c) - this calls "Think" of each current order; the character that comes first changes every frame, unused bodies are skipped. After them all combat brains run (`CombatManagers_Update`);
 4. the per-frame list is copied, then each entity that is still in it gets "Think" (slot +0x120), in the order of the entity numbers;
-5. light blending (802052c0).
+5. light blending (802052c0). The byte below is already 1 again, so the trigger at the end of a blend waits for the next frame.
 
 Later in the frame, after the characters have moved, `Character_PostUpdate` 800430e8 compares the old and new position with the boxes of the grid cell and calls the trigger areas
-that were entered or left. An area that is enabled while a character already stands in it also fires, in that one frame.
+that were entered or left. If an area becomes enabled while a character already stands in it, he counts as entering in that one frame (801cf734); condition, direction and "once" are tested as usual.
 
-`EntityManager_trigger` 80066f40 sends at once or puts the trigger in the ring, depending on the byte +0x3ed0. The byte is 0 from the start to the end of `EntityManager_Update` and 1 for the
+`EntityManager_trigger` 80066f40 sends at once or puts the trigger in the ring, depending on the byte +0x3ed0. The byte is 0 from the start of `EntityManager_Update` to the end of its step 4 and 1 for the
 rest of the frame. So a trigger sent **inside** the update (by the ring, by a "Think", by an entity that was itself triggered) arrives **at once**, as a normal function call. A trigger sent
 **outside** it (trigger areas, activities, projectiles, explosions, damage) waits for step 2 of the next frame. A chain of ten entities without delays runs within one call; a circle without a
 delay calls itself until the stack is full.
@@ -88,11 +92,11 @@ One entity triggers the number in +0x04, or numbers in its own fields. The recei
 stepped into an area is still known at the end of a chain; others send themselves (timer, camera, objective).
 `Entity_trigger_self` 800666ac sends itself, `Entity_trigger_target` 800666e8 passes on somebody else. Number 0 is always the empty record (type 14).
 
-For an order, "Trigger" means: become the current order of your owner (`Order_Trigger` 8002eb34). It is refused for a dead owner and for a wrong squad (+0x50). An order that has finished triggers its
+For an order, "Trigger" means: become the current order of your owner (`Order_Trigger` 8002eb34). It is refused without an owner, for a wrong squad (+0x50), and for a dead or dying owner unless the order is of kind 8 (death) or 20 (type ACT_RESURRECT). The last test is made again in 800440ec. An order that has finished triggers its
 target; this is how patrols are chained.
 
 ### 4.2 Enabling
-`Entity_set_enabled` 80066724 sets the bit, tells the set control, and calls "OnEnable" or "OnDisable" only if the result really changed. A master (type 35) also calls
+`Entity_set_enabled` 80066724 sets the bit, tells the set control, and calls "OnEnable" or "OnDisable" only if the result (own switch **and** parents) really changed. A master (type 35) also calls
 "OnMasterEnable" / "OnMasterDisable" of its members when it is switched. Members normally have the master as parent.
 
 ### 4.3 Commands
@@ -100,7 +104,7 @@ Type 28 sends one command to its target, type 29 to a list. The number is at +0x
 
 | No. | Command | Slot | Types that react |
 |---|---|---|---|
-| 0, 1, 2 | enable, disable, other way round | - | all |
+| 0, 1, 2 | enable, disable, other way round | - | all. "Other way round" looks at the result with parents, but writes the own switch: while the parent is off, it always switches **on**, also the second time |
 | 3 | reset | +0x30 | spawner, counters, timers, areas (count), key sequence, animations, chest, destructible, effect, objective |
 | 4 | "minus" | +0x34 | capacitor (one less), lever, kickable, animations (put them in the finished state), sound (off), stopwatch (pause or go on), radar dots, objective (closed), use point (passed to its target) |
 | 5, 6, 7, 8 | path: on, off, only a to b, only b to a | +0x38..+0x44 | path linker (158) |
@@ -122,10 +126,14 @@ The conditions are tested in `TriggerArea_check_crossing` 801cf764. Record field
 | +0x44, +0x48 | delay before the trigger, time until it can fire again; whole seconds |
 | +0x4c | 0 when entering, 1 when leaving, 2 both |
 | +0x50 | 1 once, 2 again and again, 0 fires by itself at the start of the level |
-| +0x54 | condition: 0 the player, 1 any character, 2 enemies of the player, 3 friends (player too), 4 character with the name at +0x5c, 7 projectiles of the player, 8 all projectiles, 9 and 13 projectiles with a certain flag (8. bit of their +0x64; burning ones, inferred), 10 player has a key (and loses it), 11 player has no key, 12 no box, only starts by itself (see +0x50), 14 side at +0x60, 15 explosions, 16 friends without the player, 17 members of the squad named at +0x5c |
+| +0x54 | condition: 0 the player, 1 any character, 2 enemies of the player, 3 everybody who is not hostile to the player: friends, neutral people and the player himself, 5 the same as 1 (its test 80040be4 always answers no), 4 character with the name at +0x5c, 7 projectiles of the player, 8 all projectiles, 9 and 13 projectiles with a certain flag (8. bit of their +0x64; burning ones, inferred), 10 has a key (and loses it), 11 has no key, 12 no box, only starts by itself (see +0x50), 14 side at +0x60, 15 explosions, 16 like 3 without the player, 17 members of the squad named at +0x5c |
+
+**Traps with keys (10, 11).** The key is taken before "once" is tested: a one-time area that has already fired takes another key at every new crossing and does nothing. Use +0x50 = 2, or disable the area after its first use.
+The count is read from the hero's own record, which soldiers do not have (empty pointer, 801cf764), so give these areas only boxes of kind 0. No area of the shipped levels uses 5, 10 or 11.
 
 **The condition alone does not decide who can fire the area.** The boxes are not in this record but in type 30 records, one per grid cell, and their field +0x4c chooses the list: 0 = tested for the player only, 1 = for every character,
-8 = projectiles, 15 = explosions. `check_crossing` has no test for the conditions 0 and 1; the list makes the difference (cell +0x68 player 8006d39c, +0x78 all 8006de18). In all shipped levels condition 0 has boxes of kind 0,
+8 = projectiles, 15 = explosions. +0x4c counts only if +0x50 of the box record is 1; with 0 the boxes become things that can be hit and fire no area. +0x54 = 1 makes only a height band, for the kinds 0 and 1 alone (8026ab34).
+`check_crossing` has no test for the conditions 0 and 1; the list makes the difference (cell +0x68 player 8006d39c, +0x78 all 8006de18). In all shipped levels condition 0 has boxes of kind 0,
 the conditions 1 to 4, 14, 16 and 17 have kind 1, 7 and 8 have kind 8, 15 has kind 15. Set both together.
 *Tried in the game: right. Condition 1 with player boxes fired for the hero only, condition 0 with boxes of kind 1 for the hero and for ten soldiers. Condition 2 fired for enemies, 3 also for the hero himself. Leaving (+0x4c = 1), delay 2 s and the pause of 5 s between two triggers work as described.*
 An area without a box never fires, except once at the start with +0x50 = 0.
@@ -141,10 +149,10 @@ Offsets from the start of the table; the first method is at +0x08. Full list wit
 | +0x0c, +0x10, +0x14 | first start pass, Start, Stop | level start, restart and end, for every entity |
 | +0x18 | Trigger(sender) | section 4.1 |
 | +0x1c, +0x20 | OnMasterEnable, OnMasterDisable | the master was switched |
-| +0x24, +0x28 | OnEnable, OnDisable | the own state changed |
+| +0x24, +0x28 | OnEnable, OnDisable | the resulting state (own switch and parents) changed through a call for this entity |
 | +0x2c .. +0x78 | commands | section 4.3 (+0x2c is "toggle", only a relay passes it on) |
 | +0x7c | destructor | unload |
-| +0x80, +0x84 | the entity that stands for this one | every look-up by number goes through +0x80, so an entity can answer with another |
+| +0x80, +0x84 | the entity that stands for this one | look-ups with `EntityManager_get_entity_mapped` 8006a218 go through +0x80, so an entity can answer with another. **Triggers do not:** they take the table entry directly |
 | +0x8c, +0x90 | Load, Save | checkpoint, section 6.2 |
 | +0x94 | ResetState | restart, for entities of the file |
 | +0x98, +0x9c, +0xa0 | position, position one frame before, point to aim at | 0 if it has none |
@@ -189,24 +197,24 @@ All of them are words in the records of `TEST.ENT` unless noted. The most useful
 
 ### 6.2 The state of entities in a checkpoint
 `EntityManager_save_state` 8006a64c goes through all entities in order and lets each one write a few bytes; most write nothing. Writers: areas that fire once, animated bodies, chests,
-levers, destructibles, gates, kickable objects, shrines, objectives, pickups, use points, fire places, weapon gifts, and in an arena the multi-managers. The bytes are then packed into the save block.
-There are **no numbers or names in this data**; it is read back in the same order (8006a460). If you add, remove or move one of these entities, old checkpoints of that level no longer fit.
+levers, destructibles, gates, kickable objects, shrines, objectives, pickups, use points, fire places, weapon gifts, and in an arena the multi-managers. The bytes are collected in a buffer on the stack and then packed into the save block. At a scene change they go unpacked to the memory behind +0x3f38 instead (8028ec88).
+There are **no numbers or names in this data**; it is read back in the same order (8006a460). If you add or remove one of these entities, or change their order in the file, old checkpoints of that level no longer fit. Another position in the world does not disturb this order.
 
 ## 7. To change X, look at Y
 
 1. **Bigger battles**: spawner (7) and limiter (53) values, the bodies in the file header, the checkpoint limits. Read section 9 first.
-2. **Other enemies**: `char_type` at +0x38 of the character group (type 1) and of its spawn points (type 2). The model must be in the level's pack.
+2. **Other enemies**: `char_type` at +0x38 of the character group (type 1) and of its spawn points (type 2). Change both: the group decides the model, but if the side of the point (+0x40) is 0, as in 22,046 of 24,951 points, the type in the **point** decides whose side he is on (802695ac, 800ab310). The model must be in the level's pack.
    *Tried in the game: works. If group and spawn point differ, the type of the group wins: a grunt appeared from points that said centurion.*
 3. **Let a group fight for the player**: side at +0x40 of the spawn points, or an entity of type 46.
    *Tried in the game: the side of the spawn point arrives in the soldier (side 2).*
 4. **Endless waves**: total 0 at +0x3c of a type 7, kind 0 at +0x54, and enough free spawn points in its list (+0x50).
 5. **A new switch**: spatial trigger (59) + a box (30) + target number. Choose the condition and the matching kind of box from section 4.4.
-6. **Something after N deaths**: capacitor (24) as the target (+0x28) of the spawn points; a dying soldier triggers it. Or a man counter (129): it watches by itself while it is enabled and must **not** be the target, because a trigger switches it on and off (801735e8).
+6. **Something after N deaths**: capacitor (24) as the target (+0x28) of the spawn points; a dying soldier triggers it. Or a man counter (129): it watches by itself while it is enabled and must **not** be the target, because a trigger switches it to the other state (801735e8).
 7. **A new entity type**: a loader `EntLoad_X`, a case in the switch of 80067ad0, if necessary a case in 8006901c. Derive from the listed entity and add yourself to the list with 80066840.
-8. **A new order for soldiers**: derive from `CharacterOrder`, write Think, OnEnter and ResetState, call the "finish" pattern (set bit, trigger the target, go back to the default order), see `Ent_ACT_TELEPORT_Think` 80039480 as a short example.
+8. **A new order for soldiers**: derive from `CharacterOrder`, write Think, OnEnter and ResetState, call the "finish" pattern: clear bit 0x40 of the order's switches, trigger the target, and go back to the default order only if the bit is still clear and this is still the current order, see `Ent_ACT_TELEPORT_Think` 80039480 as a short example.
 9. **Open all gates**: send command 20 to doors, or trigger the animated bodies (56, 81).
-10. **Watch the logic**: `Entity_LogEvent` 80066a28 is empty in this program. Every command arrives there with the entity and its text. Fill it, and add a line in `EntityManager_trigger` 80066f40 with number, name and sender.
-11. **Two players**: `Character_PostUpdate` 800430e8 tests the "player only" boxes for character type 0 alone, and in `check_crossing` 801cf764 the conditions 10, 11 and 16 mean the player; the cutscenes and use points use the one player pointer 80478578.
+10. **Watch the logic**: `Entity_LogEvent` 80066a28 is empty in this program. It is called only by the empty commands of the base class (8002e570 to 8002e900), so it shows the commands that a type does **not** react to, and never 0, 1 and 2. To see everything, print in `Ent_PROPERTY_CHANGE_apply` 80176080 for commands and in `EntityManager_trigger` 80066f40 for triggers, with number, name and sender.
+11. **Two players**: `Character_PostUpdate` 800430e8 tests the "player only" boxes for character type 0 alone, and in `check_crossing` 801cf764 the conditions 10 and 11 read the progress record of the one who crosses, and 16 excludes character type 0; the cutscenes and use points use the one player pointer 80478578.
 12. **Repair command 16**: slot +0x64 instead of +0x60 in 80176080.
 
 ## 8. All entity types
@@ -293,7 +301,7 @@ A loader that makes nothing leaves the number empty. Do not trigger such a numbe
 | 95 | ACT_DETECT_DAMAGE | order | 0x50 | 201 in 3 | damage detector: an invisible dummy that passes hits on (8026d174) |
 | 99 | ACT_ATTACK_INANIMATE | order | 0x80 | 3163 in 6 | attack an inanimate object (8026d22c) |
 | 100 | INANIMATE_OBJECT | scene | 0xc0 | 29 in 9 | inanimate object with health and places to attack it from (gates) (8026d2cc) |
-| 101 | CUTSCENE | cine | 0x70 | 321 in 23 | cutscene: a chain of cameras with sound, weapon choice and skip. The one without a name is the level's default (8026d3cc) |
+| 101 | CUTSCENE | cine | 0x70 | 321 in 23 | cutscene: a chain of cameras with sound, weapon choice and skip. The one without a name is the level's default; with several the last one counts (each shipped level has exactly one) (8026d3cc) |
 | 102 | ARTILLERY | effect | 0x50 | 73 in 4 | artillery: a catapult shot from one entity to another; fires at every second trigger (8026d4bc) |
 | 103 | ACT_PATHFIND_TO_POINT | order | 0x80 | 1342 in 11 | find a way to a point (8026d540) |
 | 104 | HYDRA_TARGET | boss | 0x50 | 7 in 1 | one place for the Hydra's attacks (8026d5e8) |
@@ -406,12 +414,13 @@ A loader that makes nothing leaves the number empty. Do not trigger such a numbe
 
 | Limit | Value | When it is passed |
 |---|---|---|
-| Entities per level | 65,535 (numbers have 16 bits) | numbers wrap |
+| Entity numbers | up to 65,535 (16 bits), the 200 extra places included | not tested; number 65,536 becomes 0, which nobody can trigger |
 | Entities made while playing | 200 | `EntityManager_add_dynamic` returns 0 |
-| Waiting triggers | 2000 | not tested; the ring starts again and **all** waiting triggers are lost |
+| Waiting triggers | 1,999 | not tested; with the 2000th the ring looks empty and **all** waiting triggers are lost (80066ff4) |
 | Entities on the per-frame list at one time | copied to 8035f280; at most 1,050 fit, because the next known object is at 803602e8 (probably 1,000 were meant, inferred) | not tested, the memory behind it is overwritten |
-| State in a checkpoint | 0x640 bytes, about 1 or 2 per writer | counted but not tested (8006a64c): overwrites the stack |
-| Targets of a multi-manager / radar | 26 | fixed room in the record |
+| State in a checkpoint | 0x640 bytes, about 1 or 2 per writer | counted but not tested (8006a64c): overwrites the stack, at a scene change the memory behind the block |
+| Targets of a multi-manager / radar | 26 | fixed room in the record; the multi-manager's loader trusts the count (80269a2c) and would read on behind the record |
+| Entities of a key sequence | 10 | the same (8026ce94) |
 | Characters in one damage area | 20 | not tested (8022dbd8): number 21 is written behind the list, over the first timer and behind the object |
 | Objects followed by one objective | 9 | fixed |
 | Hydra heads | 7 | fixed |

@@ -174,7 +174,7 @@ Each step is a possible wall. The lowest one decides.
 | Path searches at once | 10 (800e3000); each waypoint has room for the marks of ten searches only, so this number cannot simply grow | men wait | see `pathfinding_and_collision.md` |
 | Path tests per frame | budget | men react later | data |
 | World | 40 x 40 cells of 16 m; positions are clamped to +/-320 m (80041ecc) | | redesign |
-| Trigger queue | 2000, no check | wraps and loses all waiting triggers | static array |
+| Trigger queue | 1,999, no check | with the 2000th all waiting triggers are lost | static array |
 | Drawing | no limit, no list; five meshes by distance | only time | - |
 | Sound | 24 channels in 3D, 4 in 2D, 2 streams (801580e0) | sounds compete by priority minus distance (8015e46c); the weaker ones are not heard (inferred) | 801580e0 |
 

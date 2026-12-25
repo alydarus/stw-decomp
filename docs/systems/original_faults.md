@@ -147,6 +147,7 @@ None of these happens with the files on the disc.
 | 41 | In effect files `area_type` and `release_spacing` mean nothing | 8009d200 | - |
 | 42 | PROJECTILE on another attack than 8 or 9 reads an empty pointer | 800e8bf0 | skip the read, range 9 |
 | 43 | A streamed clip with metadata other than the cutscene kind puts the character at an unset place | 801da984 | keep his own place |
+| 43a | A one-time area that asks for a key takes the key before it looks whether it has already fired; a second crossing costs another key for nothing | 801cf764 | test "once" first |
 
 ## 4. Safe on the console, dangerous on a PC
 

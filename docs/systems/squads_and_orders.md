@@ -96,7 +96,7 @@ EntityManager_Update 800670c0
   4. objects on the update list: squad managers, guard areas, spawners
 ```
 
-Triggers called during these four steps arrive at once, like a function call. Triggers from the rest of the frame (areas, hits, deaths, explosions) wait for step 1 of the next frame (80066f40). The queue holds 2000 entries.
+Triggers called during these four steps arrive at once, like a function call. Triggers from the rest of the frame (areas, hits, deaths, explosions, the end of a light blend) wait for step 1 of the next frame (80066f40). The queue holds 1,999 entries.
 
 ## 4. Numbers and where they come from
 
@@ -185,7 +185,7 @@ Sides 12 to 20 have no enemies among sides 1 to 20 until the level sets some. Si
 | Orders per spawn point | stored in one signed byte, 127 | the shipped levels use at most 30 |
 | Squads | number in the level (type 37 record), 40 in level 1 | when the list is full, a new squad is not added and the **index stays unset** (801462ec, 80146284) |
 | Formation places | word 19 per area | a man above that finds no place |
-| Trigger queue | 2000 | overflow is not tested; it wraps and loses everything in it |
+| Trigger queue | 1,999 | overflow is not tested; with the 2000th entry it looks empty and everything in it is lost |
 | Reactions | 6 events | fixed arrays in orders and soldiers |
 
 ## 7. Open questions
