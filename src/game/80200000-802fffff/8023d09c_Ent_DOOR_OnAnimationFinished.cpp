@@ -4,6 +4,7 @@
    and +0x50 after closing. 8023d21c passes +0x54 to the group routines. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_chain.h"
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
@@ -45,21 +46,28 @@ struct RigidBodies {
 extern "C" RigidBodies D_8038d280;
 struct Ent_DOOR;
 struct EntityManager { char p0[0x14]; };
-/* the entity part, vtable 0x8033d2b8 */
-struct EntityPart { virtual void v08(); char p4[0x20 - 4]; };
 /* told when the motion has ended; vtable 0x8033d3e4 */
 struct MotionListener { virtual void OnAnimationFinished() = 0; };
-struct Ent_DOOR : EntityPart, MotionListener {
+struct Ent_DOOR : UpdateListEntity, MotionListener {
     char p24[0x44 - 0x24];
     int openingTrigger, openedTrigger;
     int closingTrigger, closedTrigger;
     int groupIndex;
     char p58[0x98 - 0x58];
     int openBody, closeBody;
-    u8 open, moving, forceClose;
+    u8 is_open, moving, forceClose;
     f32 timer;
     u32 inside;
     virtual void OnAnimationFinished();
+    /* the other functions of the class table 8033d2b8 */
+    virtual void Start();                       /* +10 8023d260 */
+    virtual void OnMasterEnable();              /* +1c 8023d604 */
+    virtual void OnMasterDisable();             /* +20 8023d648 */
+    virtual void OnDisable(int);                /* +28 8023d674 */
+    virtual void open(int);                     /* +74 8023d6a4 */
+    virtual void close(int);                    /* +78 8023d6f4 */
+    virtual ~Ent_DOOR();                        /* +7c 8023cd98 */
+    virtual void Think();                       /* +120 8023d350 */
 };
 extern "C" {
 extern EntityManager D_8035b330;
@@ -71,13 +79,13 @@ void Ent_DOOR_UpdateCollision(Ent_DOOR *);
 /* called through the thunk 0x8023d87c (r3 - 0x20), which the compiler adds for the base class at +0x20 */
 void Ent_DOOR::OnAnimationFinished() {
     moving = 0;
-    if (!open) {
-        open = 1;
+    if (!is_open) {
+        is_open = 1;
         D_8038d280.body[openBody].Halt();
         RigidBody_Reset(&D_8038d280.body[closeBody]);
         EntityManager_trigger(&D_8035b330, openedTrigger, this);
     } else {
-        open = 0;
+        is_open = 0;
         D_8038d280.body[closeBody].Halt();
         RigidBody_Reset(&D_8038d280.body[openBody]);
         EntityManager_trigger(&D_8035b330, closedTrigger, this);

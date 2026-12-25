@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_KICKABLE_StopFire(void *);
 
-void Ent_KICKABLE_Stop(void *t) {
+void Stop__12Ent_KICKABLEFv(void *t) {
     Ent_KICKABLE_StopFire(t);
 }

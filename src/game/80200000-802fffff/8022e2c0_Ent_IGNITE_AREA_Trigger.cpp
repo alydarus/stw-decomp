@@ -18,14 +18,6 @@ struct EntityInterface : EntityBase {
     u16 x10;
     u8 x12;
 };
-/* vtable 0x8031b858 */
-struct UpdateListEntity : EntityInterface {
-    virtual void Think();                  /* +0x120 */
-    virtual void OnAdded();                   /* +0x124 */
-    virtual void OnRemoved();                 /* +0x128 */
-    UpdateListEntity *prev, *next;
-    u8 active;
-};
 /* what a character is doing; vtable 0x80311d24 */
 struct Order : EntityInterface {
     char p14[0x20 - 0x14];
@@ -35,10 +27,16 @@ extern "C" {
 void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
 }
 /* vtable 0x8033b798 */
-struct Ent_IGNITE_AREA : UpdateListEntity {
-    char p20[0x2c - 0x20];
+struct Ent_IGNITE_AREA : EntityInterface {
+    char p14[0x2c - 0x14];
     Order *order;
     Character *target;
+    virtual void Start();                       /* +10 8022e264 */
+    virtual void Stop();                        /* +14 8022e270 */
+    virtual ~Ent_IGNITE_AREA();                 /* +7c 8022e058 */
+    virtual u8 *Load(u8 *);                     /* +8c 8022e33c */
+    virtual u8 *Save(u8 *, int *);              /* +90 8022e38c */
+    virtual u8 CanUse(void *);                  /* +108 8022e1f0 */
     virtual void Trigger(EntityInterface *by);
 };
 void Ent_IGNITE_AREA::Trigger(EntityInterface *by) {

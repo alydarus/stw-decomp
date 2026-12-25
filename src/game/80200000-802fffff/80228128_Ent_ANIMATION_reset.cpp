@@ -13,7 +13,7 @@ extern "C" E *D_8038d280[4];
 extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(C **);
 static inline void set4(V4 &t, float x, float y, float z, float w) { t.x = x; t.y = y; t.z = z; t.w = w; }
-extern "C" void Ent_ANIMATION_reset(O *o) {
+extern "C" void reset__13Ent_ANIMATIONFi(O *o) {
     E *e;
     RigidBody_Reset(&D_8038d280[0][o->index]);
     e = &D_8038d280[0][o->index];

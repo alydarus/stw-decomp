@@ -73,7 +73,7 @@ struct T {
     }
 };
 extern "C" void Entity_remove_from_update_list(T *);
-extern "C" void Ent_DOOR_Think(T *t) {
+extern "C" void Think__8Ent_DOORFv(T *t) {
     if (t->busy) return;
     if (t->occupants && !t->open) t->FireA();
     if ((!t->occupants && t->open) || t->close_now) {

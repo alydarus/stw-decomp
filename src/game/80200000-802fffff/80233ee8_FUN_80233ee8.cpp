@@ -39,6 +39,9 @@ struct SquadManager : UpdateListEntity {
     char p28[0x30 - 0x28];
     Character **squad;
     virtual void Think();
+    virtual void Start();                       /* +10 80233e9c */
+    virtual void Trigger(EntityInterface *);    /* +18 80233ea8 */
+    virtual ~SquadManager();                    /* +7c 80233d54 */
 };
 void SquadManager::Think() {
     if (!Entity_parent_allows(this)) return;

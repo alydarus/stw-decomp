@@ -3,7 +3,7 @@
 u8 fn_80066434(void *);
 M2C_UNK Ent_KICKABLE_StartFire(void *);
 
-void Ent_KICKABLE_OnEnable(void *arg0) {
+void OnEnable__12Ent_KICKABLEFi(void *arg0) {
     if (fn_80066434(arg0) != 0) {
         Ent_KICKABLE_StartFire(arg0);
     }

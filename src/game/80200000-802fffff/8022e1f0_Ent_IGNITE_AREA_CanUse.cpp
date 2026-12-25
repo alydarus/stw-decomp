@@ -37,7 +37,7 @@ struct Entity {
 extern "C" u8 fn_80066434(char *);
 extern "C" Entity *Entity_get_target(char *);
 
-int Ent_IGNITE_AREA_CanUse(char *self, int arg) {
+extern "C" int CanUse__15Ent_IGNITE_AREAFPv(char *self, int arg) {
     int result = 0;
     if (fn_80066434(self) && !reinterpret_cast<Entity_8033B798 *>(self)->triggered) {
         if (Entity_get_target(self)->s64(arg)) result = 1;

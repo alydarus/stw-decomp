@@ -2,4 +2,4 @@
 /* Virtual function: +0x10 of the class table 8033c7c4 (SquadManager). */
 #include "match/ctx.h"
 typedef struct { char p0[0x24]; int current; } SquadManager;
-void SquadManager_Start(SquadManager *self) { self->current = 0; }
+void Start__12SquadManagerFv(SquadManager *self) { self->current = 0; }

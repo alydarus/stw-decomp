@@ -23,7 +23,7 @@ u8 fn_80066434(Entity *);
 Entity *EntityManager_get_entity_mapped(void *, u32);
 s8 fn_800d9018(RigidBody *);
 
-u8 *Ent_ANIMATION_Save(Ent_ANIMATION *self, u8 *to, s32 *room) {
+u8 *Save__13Ent_ANIMATIONFPUcPi(Ent_ANIMATION *self, u8 *to, s32 *room) {
     s8 parent_on = 0;
     u32 parent_id;
 

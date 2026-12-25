@@ -9,7 +9,7 @@ typedef struct S8023d674 {
 extern f32 sda13_m7c30;
 M2C_UNK fn_80066840(void *);
 
-void Ent_DOOR_OnDisable(S8023d674 *arg0) {
+void OnDisable__8Ent_DOORFi(S8023d674 *arg0) {
     arg0->close_now = 1;
     arg0->open_time = (f32) sda13_m7c30;
     fn_80066840(arg0);

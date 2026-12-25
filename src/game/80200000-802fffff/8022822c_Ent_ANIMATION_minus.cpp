@@ -46,6 +46,6 @@ struct Ent_ANIMATION {
     char p0[0x38];
     int target;
     int body;
-    void minus();      /* +0x34 */
+    void minus(int);      /* +0x34 */
 };
-void Ent_ANIMATION::minus() { D_8038d280.body[body].Finish(); }
+void Ent_ANIMATION::minus(int) { D_8038d280.body[body].Finish(); }

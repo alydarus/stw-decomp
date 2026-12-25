@@ -8,7 +8,7 @@ extern u8 Entity_parent_allows(void *);
 
 extern u8 Entity_is_enabled(void *);
 
-void SquadManager_Trigger(void *a) {
+void Trigger__12SquadManagerFP15EntityInterface(void *a) {
 
     if (Entity_parent_allows(a)) {
 

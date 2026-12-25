@@ -2,19 +2,28 @@
 /* Virtual function: +0x170 of the class table 80331494 (Ent_ACT_KILLZONE); called from 801da258. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-/* The compiler adds the table entries of the second base class, which move `this` back to the whole object:
-   801da26c: this - 0x54, on to 801d9b6c
-   801da264: this - 0x54, on to 801da398
-   801da25c: this - 0x54, on to 801da390
-   801da254: this - 0x54, on to 801d9cf8 */
+#include "include/shared/entity_base.h"
 
 struct RangedHelper;
-/* the order part: table 80331494 */
-struct Order {
-    virtual void v08();
-    char p4[0x20 - 4];
+struct CharacterOrder;
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
+    virtual int vm2();    /* +08 800666a4 */
+    virtual ~EntityInterface();
+#include "include/shared/entity_interface_slots.h"
+    int x4, x8, xc;
+};
+struct Order : EntityInterface {    /* vtable 0x80311D24 */
+    virtual ~Order();
+    virtual void ResetState();     /* 0x8002e3dc */
+    virtual u8 IsLastingAct();     /* 0x8002e3e0 */
+};
+struct CharacterOrder : Order {    /* vtable 0x803145BC */
+    char p10[0x20 - 0x10];
     Character *owner;
     char p24[0x54 - 0x24];
+    virtual void Trigger(EntityInterface *);    /* 0x8002eb34 */
+    virtual ~CharacterOrder();
+#include "include/shared/character_order_slots.h"
 };
 /* what the killzone calls: table 803315e0 */
 struct Listener {
@@ -23,11 +32,17 @@ struct Listener {
     virtual int target_uid() = 0;
     virtual bool picks_target() = 0;
 };
-struct Ent_ACT_KILLZONE : Order, Listener {
+struct Ent_ACT_KILLZONE : CharacterOrder, Listener {
     int x58, x5c, x60;
-    virtual bool picks_target();
+    virtual ~Ent_ACT_KILLZONE();                                  /* +7c 801da2fc; the class table comes out there */
     virtual void notify(Character *target, f32 *time, f32 weight);
     virtual int target_mode();
     virtual int target_uid();
+    virtual bool picks_target();
+    /* the other functions of the class table 80331494 */
+    virtual void ResetState();                                    /* +94 801da38c */
+    virtual void Think();                                         /* +120 801d9bc8 */
+    virtual void OnEnter(EntityInterface *);                      /* +124 801d9d20 */
+    virtual void OnLeave(EntityInterface *, CharacterOrder *);    /* +128 801d9e4c */
 };
 bool Ent_ACT_KILLZONE::picks_target() { return owner->combat_mgr && ((RangedHelper *)owner->combat_mgr->ranged_helper); }

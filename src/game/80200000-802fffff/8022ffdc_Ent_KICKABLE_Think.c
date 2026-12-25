@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 void Ent_KICKABLE_UpdatePosition(void *);
 
-void Ent_KICKABLE_Think(void *p) {
+void Think__12Ent_KICKABLEFv(void *p) {
     Ent_KICKABLE_UpdatePosition(p);
 }

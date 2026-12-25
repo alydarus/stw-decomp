@@ -10,7 +10,7 @@ struct Ent_LEVER { virtual void v0(); virtual void v1(); virtual void v2(); virt
     f32 pull_time;
 };
 /* gives the lever back a second after the pull */
-void Ent_LEVER_Think(Ent_LEVER *self) {
+extern "C" void Think__9Ent_LEVERFv(Ent_LEVER *self) {
     if (D_8035B330.time >= 1.0f + self->pull_time) {
         self->v82();
         Entity_remove_from_update_list(self);

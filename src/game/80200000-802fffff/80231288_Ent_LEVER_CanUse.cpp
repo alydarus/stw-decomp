@@ -8,7 +8,7 @@ struct Q { char p[0xbc]; void *progress; char pc0[4]; int char_type; };
 struct O { char p[0x58]; int user_kind; char p5c[4]; int once; char p64[0x7d - 0x64]; u8 busy; char p7e[2]; unsigned int uses; char p84[4]; u8 locked; };
 extern "C" u8 fn_80066434(O *);
 extern "C" u8 PlayerProgress_GetKeys(void *);
-extern "C" u8 Ent_LEVER_CanUse(O *o, P *p) {
+extern "C" u8 CanUse__9Ent_LEVERFPv(O *o, P *p) {
     if (!fn_80066434(o)) return 0;
     if (o->busy) return 0;
     switch (o->user_kind) {

@@ -77,7 +77,7 @@ inline void O::update_ranges() {
     }
 }
 
-extern "C" u8 *Ent_KICKABLE_Load(O *o, u8 *p) {
+extern "C" u8 *Load__12Ent_KICKABLEFPUc(O *o, u8 *p) {
     o->state = *p++;
     o->update_ranges();
     if (o->state == 1) {

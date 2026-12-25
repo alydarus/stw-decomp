@@ -85,7 +85,7 @@ struct RigidBodies {
 };
 extern "C" RigidBodies D_8038d280;
 /* vtable 0x8033bbdc */
-struct Lever : UpdateListEntity {
+struct Ent_LEVER : UpdateListEntity {
     char p20[0x28 - 0x20];
     Order *order;
     Entity *user;
@@ -105,7 +105,7 @@ struct Lever : UpdateListEntity {
     Sound *sound;
     u8 *Load(u8 *data);     /* +0x8c */
 };
-u8 *Lever::Load(u8 *data) {
+u8 *Ent_LEVER::Load(u8 *data) {
     uses = *data++;
     on = *data++ != 0;
     if (once == 1 && uses >= 1) D_8038d280.body[body].Finish();

@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 /* saves one byte of state: *room is the space left in the buffer */
 typedef struct { char p0[0xb8]; int state; } Ent_KICKABLE;
-u8 *Ent_KICKABLE_Save(Ent_KICKABLE *self, u8 *buf, int *room) {
+u8 *Save__12Ent_KICKABLEFPUcPi(Ent_KICKABLE *self, u8 *buf, int *room) {
     *room -= 1;
     *buf = self->state;
     return buf + 1;

@@ -3,4 +3,4 @@
 extern char sda13_m70d8;    /* collision groups */
 void CollisionGroups_Disable(void *, int);
 static inline void switch_off(Ent_ANIM_COMPOUND *p, int z) { u32 i = z; for (; i < p->group_count; i++) { p->now_on[i] = z; CollisionGroups_Disable(&sda13_m70d8, p->first_group + i); } }
-void Ent_ANIM_COMPOUND_OnMasterDisable(Ent_ANIM_COMPOUND *p) { switch_off(p, 0); }
+void OnMasterDisable__17Ent_ANIM_COMPOUNDFv(Ent_ANIM_COMPOUND *p) { switch_off(p, 0); }

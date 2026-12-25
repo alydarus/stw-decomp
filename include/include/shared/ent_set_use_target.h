@@ -2,27 +2,9 @@
  * table (see ent_capacitor.h). The table comes out in the source that defines the first one, Stop (801bebc4). */
 #ifndef SHARED_ENT_SET_USE_TARGET_H
 #define SHARED_ENT_SET_USE_TARGET_H
-#include "include/shared/entity_base.h"
+#include "include/shared/entity_chain.h"
 
 struct Character;
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface();    /* 0x8003ae8c */
-#include "include/shared/entity_interface_slots.h"
-    u16 x4, x6;
-    int x8;
-    EntityInterface *parent;
-    u16 x10;
-    u8 enabled : 1, x12 : 7;
-};
-struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be switched on and off */
-    virtual ~UpdateListEntity();                /* 0x8009a544 */
-    virtual void Think();                       /* +120 */
-    virtual void OnAdded();                     /* +124 80066a40 */
-    virtual void OnRemoved();                   /* +128 80066a44 */
-    EntityInterface *prev, *next;    /* list of the active ones, 0x80066840 */
-    u8 active;
-};
 struct TriggerArea : UpdateListEntity {
     virtual void OnMasterEnable();              /* +1c 801cfbc4 */
     virtual void OnEnable(int);                 /* +24 801cfc08 */

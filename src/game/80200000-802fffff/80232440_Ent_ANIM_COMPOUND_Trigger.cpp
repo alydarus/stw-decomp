@@ -112,7 +112,7 @@ static inline void go(int idx) {
         ((Obj *)s->sound)->f14(&v, 0);
     }
 }
-extern "C" void Ent_ANIM_COMPOUND_Trigger(T *t) {
+extern "C" void Trigger__17Ent_ANIM_COMPOUNDFP15EntityInterface(T *t) {
     switch (t->state) {
     case 0:
         t->state++;

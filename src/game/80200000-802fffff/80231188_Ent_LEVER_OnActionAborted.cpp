@@ -85,7 +85,7 @@ struct RigidBodies {
 };
 extern "C" RigidBodies D_8038d280;
 /* vtable 0x8033bbdc */
-struct Lever : UpdateListEntity {
+struct Ent_LEVER : UpdateListEntity {
     char p20[0x28 - 0x20];
     Order *order;
     Entity *user;
@@ -105,7 +105,7 @@ struct Lever : UpdateListEntity {
     Sound *sound;
 };
 /* called through the thunk 0x80231600 (r3 - 0x20): a virtual function of the base class at +0x20, left out above */
-extern "C" void OnActionAborted__9Ent_LEVERFv(Lever *l) {
+extern "C" void OnActionAborted__9Ent_LEVERFv(Ent_LEVER *l) {
     D_8038d280.body[l->body].Finish();
     l->pulled = 0;
     l->busy = 0;

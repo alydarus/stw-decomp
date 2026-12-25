@@ -6,7 +6,7 @@ typedef struct S80230390 {
 } S80230390;
 u8 fn_80066434(S80230390 *);
 
-s32 Ent_KICKABLE_CanUse(S80230390 *arg0) {
+s32 CanUse__12Ent_KICKABLEFPv(S80230390 *arg0) {
     s32 var_r31;
 
     var_r31 = 0;

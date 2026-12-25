@@ -35,6 +35,12 @@ struct Ent_CONVERSATION : EntityInterface {
     u32 last;       /* triggered at the end of the chain, or 0xffffffff */
     u32 current;
     virtual void Trigger(EntityInterface *by);
+    virtual void OnMasterEnable();              /* +1c 801d2030 */
+    virtual void OnMasterDisable();             /* +20 801d2098 */
+    virtual void OnEnable(int);                 /* +24 801d2100 */
+    virtual void OnDisable(int);                /* +28 801d2168 */
+    virtual ~Ent_CONVERSATION();                /* +7c 801d1e68 */
+    virtual void ResetState();                  /* +94 801d21d0 */
 };
 struct EntityManager;
 extern "C" EntityManager D_8035b330;

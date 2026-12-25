@@ -96,10 +96,10 @@ struct Ent_KICKABLE : UpdateListEntity {
     char p74[0xb4 - 0x74];
     int body;
     int state;
-    void minus();      /* +0x34 */
+    void minus(int);      /* +0x34 */
 };
 extern "C" void Ent_KICKABLE_StopFire(Ent_KICKABLE *);
-void Ent_KICKABLE::minus() {
+void Ent_KICKABLE::minus(int) {
     v150();
     Ent_KICKABLE_StopFire(this);
     D_8038d280.body[body].Finish();

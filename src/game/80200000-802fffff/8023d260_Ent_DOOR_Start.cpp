@@ -27,7 +27,7 @@ struct RigidBodies {
     int x8[8];
 };
 
-struct Door {
+struct Ent_DOOR {
     virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(); virtual void v18();
     virtual void v1c();
@@ -42,11 +42,11 @@ struct Door {
 
 extern "C" {
 extern RigidBodies D_8038D280;
-u8 fn_80066434(Door *);
+u8 fn_80066434(Ent_DOOR *);
 void RigidBody_Reset(RigidBody *);
 }
 
-extern "C" void Ent_DOOR_Start(Door *door)
+extern "C" void Start__8Ent_DOORFv(Ent_DOOR *door)
 {
     RigidBody *close;
 

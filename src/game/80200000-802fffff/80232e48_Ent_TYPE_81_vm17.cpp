@@ -39,6 +39,19 @@ struct Ent_SHRINE : UpdateListEntity {
     char p20[0x4c - 0x20];
     Order *order;
     virtual void Trigger(EntityInterface *by);
+    virtual void Start();                       /* +10 80232c8c */
+    virtual void Stop();                        /* +14 80232e10 */
+    virtual void OnMasterEnable();              /* +1c 802331e8 */
+    virtual void OnMasterDisable();             /* +20 80233228 */
+    virtual ~Ent_SHRINE();                      /* +7c 80232b6c */
+    virtual u8 *Load(u8 *);                     /* +8c 80233610 */
+    virtual u8 *Save(u8 *, int *);              /* +90 80233684 */
+    virtual V *GetPosition();                   /* +98 8001e53c */
+    virtual f32 GetYaw();                       /* +a8 802338b4 */
+    virtual f32 GetUseRadius();                 /* +ac 802338bc */
+    virtual u8 CanUse(void *);                  /* +108 802334e8 */
+    virtual void Think();                       /* +120 80232ed8 */
+    virtual void OnRemoved();                   /* +128 8023325c */
 };
 void Ent_SHRINE::Trigger(EntityInterface *by) {
     Character *c = (Character *)by->GetCharacter();

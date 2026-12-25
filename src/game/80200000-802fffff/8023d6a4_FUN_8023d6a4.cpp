@@ -7,21 +7,21 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 /* vtable 0x8033d2b8 */
-struct Door {
+struct Ent_DOOR {
     char p0[0x44];
     int x44, x48, x4c, x50, x54;
     char p58[0x98 - 0x58];
     int openBody, closeBody;
-    u8 open, moving, xa2;
+    u8 is_open, moving, xa2;
     f32 timer;
     u32 inside;
-    void Enter();       /* +0x74 */
+    void open(int);       /* +0x74 */
 };
 extern "C" {
-u8 fn_80066434(Door *);         /* enabled? */
-void fn_80066840(Door *);       /* adds it to the list of active ones */
+u8 fn_80066434(Ent_DOOR *);         /* enabled? */
+void fn_80066840(Ent_DOOR *);       /* adds it to the list of active ones */
 }
-void Door::Enter() {
+void Ent_DOOR::open(int) {
     inside++;
     timer = 0.0f;
     if (fn_80066434(this)) fn_80066840(this);

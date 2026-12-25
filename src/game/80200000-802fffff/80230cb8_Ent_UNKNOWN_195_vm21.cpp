@@ -62,6 +62,15 @@ struct Ent_LEVER : UpdateListEntity {
     u8 on;
     f32 x8c;
     Sound *sound;
+    virtual void Start();                       /* +10 80230c90 */
+    virtual void minus(int);                    /* +34 80230ddc */
+    virtual ~Ent_LEVER();                       /* +7c 80230890 */
+    virtual void vm34();                        /* +88 80230cb4 */
+    virtual u8 *Load(u8 *);                     /* +8c 80231380 */
+    virtual u8 *Save(u8 *, int *);              /* +90 80231490 */
+    virtual V *GetPosition();                   /* +98 80231620 */
+    virtual u8 CanUse(void *);                  /* +108 80231288 */
+    virtual void Think();                       /* +120 80231124 */
     virtual void Trigger(EntityInterface *by);
 };
 extern "C" {

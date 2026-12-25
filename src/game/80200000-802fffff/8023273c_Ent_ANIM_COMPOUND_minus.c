@@ -8,7 +8,7 @@ void RigidBody_Pose(struct E *);
 void Ent_ANIM_COMPOUND_UpdateParts(void *);
 void Ent_ANIM_COMPOUND_UpdateCollision(void *);
 struct T { char pad0[0x64]; u8 v64; char pad65[3]; int index; char pad6c[0x2c]; u8 state; };
-void Ent_ANIM_COMPOUND_minus(struct T *t) {
+void minus__17Ent_ANIM_COMPOUNDFi(struct T *t) {
     struct E *e;
     float f;
     switch (t->state) {

@@ -7,6 +7,6 @@ typedef struct {
     int current;
 } Object_801d21d0;
 
-void Ent_CONVERSATION_ResetState(Object_801d21d0 *p) {
+void ResetState__16Ent_CONVERSATIONFv(Object_801d21d0 *p) {
     p->current = -1;
 }
