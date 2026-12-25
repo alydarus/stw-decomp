@@ -34,6 +34,7 @@ The walking part runs separately, after that. Bosses are ordinary soldiers in wh
 | Attack table | 803a314c, 0x98 bytes per weapon table | filled from the animations by 800e8bf0 |
 
 The modules live in a fixed block of memory inside the soldier. If a set does not fit, the allocation returns null (80044474).
+When the first brain is built, 800e55f4 also adds up the size of every set once. If the largest reaches 0x81c bytes, the game stops with a panic on purpose.
 
 **The brain sleeps unless an order keeps it awake.** Each frame the soldier's order puts the manager on a list and sets `active = 1`. Three orders do this:
 ACT_ATTACK (80034850), ACT_GUARD (801d87f4) and the reaction order (801d9610). At the end of the frame `active` becomes 2.
@@ -139,10 +140,10 @@ Distance in a slice = own MIN_AGRESSION_DIST (or a value set by the melee module
 
 ### Block and dodge
 
-- A roll 0-99 must be under BLOCK_SKILL (8012ec84). Against unblockable attackers the roll is doubled. Against a bash it is halved.
+- A roll from 0 to 100 (both included, 8007c1dc) must be under BLOCK_SKILL (8012ec84). Against unblockable attackers the roll is doubled. Against a bash it is halved.
 - Without BLOCK_WHEN_ATTACK_FROM_BEHIND only attacks from the front count (8012e6ac).
 - After a block the next one is possible after 0.5 to 1.0 s, or 0.15 to 0.4 s when BLOCK_SKILL is 80 or more.
-- After MULLERED_BLOCK_COUNT hits in a row he always blocks. After COUNTERSTRIKE_HIT_COUNT hits on the shield he strikes back (8012f3d0).
+- After MULLERED_BLOCK_COUNT hits in a row he always blocks. After more than COUNTERSTRIKE_HIT_COUNT hits on the shield he strikes back (8012f3d0).
 - Arrow dodge: ARROW_DODGE_SKILL + 30 for each recent hit, only for arrows from at least 7 m (80131018).
 
 ## 4. Numbers and where they come from
@@ -150,6 +151,15 @@ Distance in a slice = own MIN_AGRESSION_DIST (or a value set by the melee module
 ### `data/battle.txt`
 
 A text file on the disc with its own explanation at the top. It is read at level start (8016c8c0, 8016e894). Later lines overwrite earlier ones; DUPLICATE_FROM_CHARACTER copies another type first.
+
+**There are 24 copies on the disc:** the loose file `data/battle.txt` and one inside each of the 23 level and arena paks. All are identical as shipped.
+A file is looked up in the open paks first and on the disc only if no pak has it (8000b0e8). A level load opens the pak of the level, reads `battle.txt`, and closes the pak when it is done (800731bc). So:
+
+- a normal level start uses the **copy in that level's pak**. For a change in the whole game, change all 23;
+- the debug menu reloads while a level runs. The pak is closed then, so it reads the **loose file**;
+- a hard reload from a checkpoint does not read `battle.txt` again (800731bc).
+
+Every recipe below that names a keyword of `battle.txt` means the copy in the pak of the level (change the loose file too, so that both stay equal).
 
 | Keyword | Unit | Used for |
 |---|---|---|
@@ -167,7 +177,7 @@ A text file on the disc with its own explanation at the top. It is read at level
 | BLOCK_SKILL, DODGE_SKILL, ARROW_... | percent | see above |
 | BLOCK_UP_TIME | seconds | shield stays up 0.5 to 1.0 times this (8012ef50) |
 | MISSILE_ROF | seconds between shots, despite its name | the wait is random between 0 and this (8012cc24, axe throwers) |
-| ATTACK_SELECTION_NUM_FRAMES | attacks checked per frame, despite its name | high = decides faster (8014411c) |
+| ATTACK_SELECTION_NUM_FRAMES | frames, 1 to 8 | **low = decides faster**. Stored as 9 minus the value (8016e894): that many attacks are checked per frame (8014411c). 8 = one per frame, 1 = eight per frame |
 
 ### Constants in the code
 
@@ -216,6 +226,7 @@ A new special attack is due when the time of the phase is over, or at once after
 | 4 | 15 s | copies 10 %, the dead 40 %, fire trail 50 % | |
 
 In phases 3 and 4 the dice are thrown a second time if the attack is the same as the last one (8025fad0, 8025fb80; a fire trail with more than 80 is kept).
+After copies or the dead another table counts: 20, 20, 0, 15, 10 s by phase (8025f37c).
 At any time he also breaks free when the player is within 4 m and Ares is hit too often in a row or has lost 600 health; and he jumps when the player rolls within 4 m (8025f43c). This needs the jump places `<name>_m1` and so on in the level (8025d2e4).
 Awakened helpers at one time: 3, 6, 9 or 12, with more than 70 %, 40 %, 10 % or less health (8025fc38). While they fight, he keeps 8 m away. Dead helpers may drop health for the player (802600b4).
 
@@ -262,12 +273,12 @@ Charges run only along the two axes of the world. A new arena must be built squa
 
 ## 5. To change X, look at Y
 
-1. **More men hit at once:** the table in 800a1650. Up to 6 without other changes; above 6 enlarge `melee[6]` in `include/include/shared/health.h` and the loops in 801413c0, 80140e48 and 8014172c.
+1. **More men hit at once:** the table in 800a1650. Up to 6 without other changes; above 6 enlarge `melee[6]` in `include/include/shared/health.h` and the loops in 801413c0, 80140e48, 8014172c and 8013f990.
 2. **Faster attacks for one enemy type:** lower ATTACK_INTERVAL_TIME. Lower MIN_IMPACT_TIME_DIFF too, or neighbours still wait for each other.
 3. **Bigger crowd around the player:** raise IDEAL_MIN_ATTACKERS of THE_SPARTAN. The shipped 20 allows 40 attackers. Values of the weapon forms (THE_SPARTAN_USING_...) are not used for this: the record is chosen by character type (8009f538).
 4. **An elite that never waits for a turn:** MELEE_CONSTANTLY YES.
 5. **A new enemy from known parts:** give an existing type another COMBAT_MODULE_SET. Its model needs the animations: attacks without a clip are skipped (800e8bf0), a block module without shield clips is untested.
-6. **A new brain:** write a class like the ones in `include/match/combat_module.h` (update and act handler, priority), add a kind to the switch in 800e55f4 and a keyword to the constant table in 8016d204.
+6. **A new brain:** write a class like the ones in `include/match/combat_module.h` (update and act handler, priority), add a kind to the switch in 800e55f4 and a keyword to the constant table in 8016d204. Keep each set below 0x81c bytes or enlarge the block: 800e55f4 stops the game otherwise.
 7. **Extra hard mode:** in 800a1650 test for 3 **or 4**; damage factors are in 8016e634.
 8. **Archers keep more distance:** the two limits in 8012cac8 are squared metres (6.25 and 25).
 9. **Soldiers notice enemies earlier:** the 5 m circle is in 8005d27c, the list of five in 8003fa74. For idle guards see `Character_AlertIdleEnemies` 80055e64.
@@ -275,7 +286,7 @@ Charges run only along the two axes of the world. A new arena must be built squa
 11. **Two players:** many tests ask "is it the player", either by `char_type == 0` or by the player pointer at 80478578 (`sda_m7708` in the sources). Start with 8012ab24, 80125968, 801283a0 and 8004c0d0.
 12. **Bosses less fond of pickups:** 801e441c picks them. While they gain health, 801e4a54 adds twice the gain on top.
 13. **A boss with another rhythm:** the phase times of Ares in 8025f3dc and 8025f37c, his odds in 8025fa68, 8025fad0, 8025fb80; Sejanus mostly through his attack orders in the level.
-14. **Test values quickly:** changing the difficulty in the debug menu reloads `battle.txt` and applies it to living soldiers (800eace0, 8005c908).
+14. **Test values quickly:** changing the difficulty in the debug menu, or its entry for the battle data, reloads the **loose** `data/battle.txt` and applies it to living soldiers (800eace0, 8005c908). The next level load takes the copy in the pak again, so put the final values there.
 
 ## 6. Limits
 
@@ -284,8 +295,8 @@ Charges run only along the two axes of the world. A new arena must be built squa
 | Message ring | 10 | a full ring prints a message and then **writes through a null pointer**. On a PC this is a crash; test the result of the post functions |
 | Melee seats | 6 | extra attackers are not entered in the list |
 | Slices, places per slice | 8, 15 | later men get "no place" (16) and stand far out (800a13dc) |
-| Module memory | 0x81c bytes per soldier with everything else in it | allocation returns null |
-| Whole-level enemy search | one brain per frame | with 240 active fighters a lonely man can wait 240 frames, about 5 s |
+| Module memory | 0x81c bytes per soldier with everything else in it | allocation returns null; a set that is too large stops the game at the first brain (800e55f4) |
+| Whole-level enemy search | one brain per frame | with 240 active fighters a lonely man can wait 240 frames, 4 to 5 s |
 | Users of the power bar | 5 besides the player | 80044474 |
 | Power task | **one** global object, 803cc540 | two bosses with MS_POWER or MS_CRASSUS at the same time share it (inferred: they disturb each other) |
 | Character types in `battle.txt` | 85 | table size |
@@ -294,7 +305,7 @@ Charges run only along the two axes of the world. A new arena must be built squa
 ## 7. Open questions
 
 - `battle_mode_a` and `battle_mode_b` of the attack order (words 31 and 32) are fighting styles, used by 36 of 16,541 orders, mostly for bosses. b 2: one attack, then stop. b 3 halves the interval, b 4 doubles it and halves blocking,
-  b 5 stops attacks, b 6 stops blocking, b 7 and 8 remove the wait (80142460, 8012e6ac). a 1: stand still, a 2: attack from the nearest side (80137688, 80137a28); a 3, 4, 6 and 8 belong to Sejanus, see section 4.
+  b 5 stops attacks, b 6 stops blocking, b 7 and 8 remove the wait, and nobody blocks an attacker with b 8 (80142460, 8012ec84, 8012e6ac). a 1: stand still, a 2: attack from the nearest side (80137688, 80137a28); a 3, 4, 6 and 8 belong to Sejanus, see section 4.
   Whether b uses the BattleMode names of `battle.txt` is not proven.
 - What COMMANDER_LEVEL does beyond the taunts (80131ab4) was not found.
 - Where the mark is set that ends phase 2 of Ares was not found. Some timers of Sejanus' charge were not followed.

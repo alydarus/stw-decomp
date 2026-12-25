@@ -26,7 +26,7 @@ That is why "just more soldiers" often seems to do nothing.
 | Spawn point (CHARACTER) | 2 | 802695ac; spawns with 80172160 |
 | Refill spawner | 7, word 21 = 0 | 801729d8; keeps a number alive. 1,403 of them on the disc |
 | Burst spawner | 7, word 21 = 1 | 8017315c; tries a fixed number of times. 630 on the disc |
-| LIMITER | 53 | 80227948; largest number of living men of one side |
+| LIMITER | 53 | 80227948; largest number of living men of one side. A switch: the second trigger removes the limit again |
 | CHECKPOINT | 136 | 8028eaf8; sets the live limit and the path budget for the next part |
 
 ### Life of one soldier
@@ -42,7 +42,7 @@ spawner says yes
 death order (8020xxxx) plays, squad and side counts go down
   801724d8  the spawn point lets go of him, the spawner frees the place (80172764)
   8005c25c  he becomes a corpse at the end of the corpse list
-  8005c9d0  corpse removed after at least 15 s, and only if fewer than 10 bodies are to spare
+  8005c9d0  corpse removed after at least 15 s, and only if (live limit - kept free - living) is below 10
 ```
 
 The first bodies of the pool can be reserved (word 15 of the groups says how many). Body 0 is always the player. Points with a fixed number (word 20) use the reserved ones and never enter the free list (8005b1c8).
@@ -60,7 +60,7 @@ Level_Update 80073830
               update list: SPAWNERS think here, squads, areas
   8005c960  activities (attack, walk, die)
   8005c9d0  clean corpses, then physics, walls, end-of-frame work
-            men spawned during this pass get their own extra pass (8005cf8c)
+            men spawned during its last part, after physics, get their own extra pass (8005cf8c)
   draw      one list per type, no limit on the number
 ```
 
@@ -123,10 +123,10 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 
 | What | Value | Where |
 |---|---|---|
-| Bodies the clean-up tries to keep free | 10 | 8005c9d0 |
+| Clean-up starts when fewer men than this may still come | 10, counted from the live limit minus "kept free", not from the pool | 8005c9d0 |
 | Shortest life of a corpse | 15 s | 8005c9d0. A spawn can take the body earlier |
 | Corpses removed per frame | about 6 | 8005c9d0 |
-| Health, brain and size of the man | `battle.txt` | see `ai.md` |
+| Health, brain and size of the man | `battle.txt`, the copy inside the level's pak | see `ai.md` |
 
 ## 5. To change X, look at Y
 
@@ -137,7 +137,7 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 5. **Endless battle:** word 15 = 0 with a refill spawner. **A fixed number of enemies:** word 15 = that number.
 6. **More places for one spawner:** word 14, plus as many new spawn points. The list must name real points; the spawner reads their side and orders. The simpler way is a second spawner.
 7. **Another troop type at a point:** word 14 of its group and word 14 of the point. The type of the **group** picks the body and model (8005bf10), the type of the point only picks the default side. Types must be loaded: see the limit of 32.
-8. **A stronger elite soldier:** change the type in `battle.txt`, not the spawner.
+8. **A stronger elite soldier:** change the type in `battle.txt`, not the spawner. A level load reads the copy inside its own pak, not the loose file (see `ai.md`, section 4).
 9. **Corpses stay longer:** 15.0 in 8005c9d0, and a larger pool; corpses use bodies.
 10. **Spawner does nothing:** check in this order: zone or parent switched on, spawner active, places free, total, LIMITER (counts living men of the side, also those of other spawners), live limit.
 11. **Spawn at a chosen position from code:** `Ent_CHARACTER_RespawnAt` 80172270 moves the point, drops it to the floor and spawns. `Ent_CHARACTER_spawn` 80172160 uses the stored place.
@@ -188,7 +188,8 @@ The sort by x and the neighbour search are cheap in open fields and slow when al
 3. Checkpoint live limit and LIMITER of the sides, both at most 255.
 4. Raise the path budgets in the checkpoint, or new men stand around longer.
 5. Make the counter in 801bda40 and its readers an int before setting a crowd on fire.
-6. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
+6. A radius query (explosion) that catches more than 170 men reads through a null pointer: enlarge the list of 800724c8 in its three users.
+7. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
 
 For a PC version without these walls: replace the 8-bit neighbour numbers by ints, build the neighbour list from the grid cells, and replace the fixed tables (burning, kill zones, radius queries) by lists that grow.
 
@@ -197,4 +198,4 @@ For a PC version without these walls: replace the 8-bit neighbour numbers by int
 - The larger pool has not been tested here; the steps come from reading.
 - What the scripts of a level do when more men live than planned. Many of them count kills.
 - Which sounds are dropped first in a very large crowd was not followed through the sound code.
-- Word 17 and word 23 of the spawn point were not decoded.
+- Word 17 of the spawn point sets a flag of the soldier (Character +0x234, bit 0x04, 80044474); who reads it was not found. Word 23 is handed to the squad when he joins and ignored there (80146550).

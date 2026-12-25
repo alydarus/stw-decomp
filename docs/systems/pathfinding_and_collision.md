@@ -109,10 +109,10 @@ Example: with a fight budget of 5, one search of five steps uses up the frame fo
 | Search steps per call | 5 | 8008cd7c |
 | Straight way tried | up to 12 m between different walk areas; any length inside one area; 5 m when neither is on a known area | 8008a494 |
 | Nearest waypoint in another walk area | distance counts double | 8008bf9c, 80477dc0 |
-| Waypoint behind the soldier | up to twice as expensive | 8008bf9c |
-| Point reached | within twice the given radius in x and z, and 1 m in height | 8008c5e8 |
+| Start waypoint on the side away from the goal | up to twice as expensive | 8008bf9c, 8008bcd8 |
+| Point reached | within twice the given radius in x and z, and the point 0 to 2 m above his feet. If only the height is wrong, the path starts again | 8008c5e8 |
 | New search needed | goal has moved more than 10 m from the last waypoint, or moved back toward the soldier | 8008c960 |
-| Corner may be cut | nearly straight, or the way is free | 8008b71c |
+| Corner may be cut | bend up to 8 degrees: always; up to 15: if the way is at most 2 m; up to 30: if the direct way is free. Also when he is within 0.8 m of the next leg | 8008b71c |
 | Too steep to walk straight | rise larger than the flat distance, except below 0.5 m | 8008b71c |
 | Walls start above the feet | radius + 0.5 m | 8005e4bc |
 | Soldiers push each other | when closer than the sum of their radii and less than 1.5 m apart in height; heavy men move less (MASS) | 8005d9f4, 8005db14 |
@@ -122,8 +122,8 @@ Example: with a fight budget of 5, one search of five steps uses up the frame fo
 - COLLISION (type 64): a wall group on or off. It also switches the waypoints that belong to it (800dc8c0).
 - PF_LINKER (type 158): the link between two waypoints: both ways, closed, only there, only back (801777c4).
 - LADDER (type 41): opens or closes its two waypoints (80075dd0).
-- FORCE_PATHFIND (type 140): inside it, soldiers always use waypoints (8022711c).
-- A waypoint can carry an entity. It is started when a soldier walks between two waypoints with the same entity (8008c7c8). Ladders use this (inferred).
+- FORCE_PATHFIND (type 140): a soldier who crosses into it starts a path even if nothing blocks him (8022711c, 800ecdbc). If the straight way is free, that path has no waypoints.
+- A waypoint can carry an entity. It is started when a soldier walks between two waypoints with the same entity (8008c7c8). At load the number is looked up as a ladder (80075dd0).
 
 ## 5. To change X, look at Y
 

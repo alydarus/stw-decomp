@@ -48,13 +48,13 @@ A dead or dying soldier accepts only orders of kind 8 and 20 (800440ec).
 
 ### How a squad step works
 
-The squad step and the members' own orders **share one name**. This was checked in all 23 level files: 280 of 281 squad steps have soldier orders with the same name. One trigger therefore does two things:
+The squad step and the members' own orders **share one name**. This was checked in all 23 level files: there are 322 squad steps, and all 308 that wait for the members have soldier orders with the same name. The other 14 (types 145 and 146, change side and invincibility) have none. One trigger therefore does two things:
 
 1. each member starts his own order;
 2. the SquadManager makes the step active and clears a "done" mark on every member (80233f8c, 801466c4).
 
 An order whose word 15 is set puts the "done" mark on its soldier when it ends. When all members have it, the manager triggers what is linked to the step (80233ee8, 801466ec). Soldiers without word 15 never report; the step then never ends.
-An empty squad counts as done.
+An empty squad counts as done. The steps for side, invincibility and VIP (types 145, 146, 187) wait for nobody: they end at once (80272750, 802726bc, 80272480).
 
 Members join at spawn (word 22 of the spawn point is the SquadManager), or by ACT_JOIN_SQUAD (80234014). They leave by ACT_LEAVE_SQUAD (80234098). A soldier can be in one squad only (80146550).
 
@@ -73,11 +73,13 @@ Six events, each with one answer. The answers can be set for the spawn point (wo
 
 | Answer | Meaning (801d90c4, 801d9610) |
 |---|---|
-| 0, 8 | the default |
-| 1 | ask the next table: order, then soldier |
+| 0, 1, 8 at a spawn point | the default of the table above (801d8fa4) |
+| 8 in an order | leave what the order type has set itself (8002ecd4) |
+| 1 in an order | ask the soldier's own table |
 | 2 | ignore |
 | 3 | fight until the enemy is gone |
-| 5 | do nothing but trigger the linked name |
+| 4 | do nothing but trigger the linked name |
+| 5 | keep the order and trigger the linked name, but also name the enemy to the brain as a possible target (801d9564) |
 | 6 | fight for 2.5 to 5 s, longer while blows are exchanged, then return to the order |
 | 7, 9 | block or dodge the missile, then return |
 | 10 | block the missile without leaving the order |
@@ -114,7 +116,7 @@ PATROL has more records than any other (22,182).
 | 31, 32 | fighting style a and b, nearly always 0, see `ai.md` |
 
 Only the kinds 0, 3 and 4 can **end** (8003443c, 80034850): when the named victim is gone, or the squad is empty. "Attack anybody", "protect" and "nearest squad" go on until another order comes.
-Those three also change the default reactions: hits only trigger the linked name, missiles are blocked without leaving the order.
+Those three also change the default reactions: events 0 to 3 get answer 5, events 4 and 5 (a comrade hit by a missile, a missile in the air) get answer 10.
 
 ### Formation (type 168, 802701b8, 801efe60)
 
@@ -148,7 +150,7 @@ In a grid the files alternate left and right of the middle. An even row length a
 
 Default relations (800ab230, written into the table by 800ab148): 1, 2, 3, 5 are friends. 4, 8, 9, 11 are friends. The first four and the second four are enemies.
 6 and 10 are enemies of all sides from 1 to 11 except their own; only 6 and 7 leave each other alone. Civilians (7) are attacked by gladiators only.
-Sides 12 to 20 have no enemies until the level sets some. "Friend" and "neutral" are the same thing for the AI: the table stores only "enemy" as one bit.
+Sides 12 to 20 have no enemies among sides 1 to 20 until the level sets some. Side 21 is the enemy of everybody; no spawn point uses it. "Friend" and "neutral" are the same thing for the AI: the table stores only "enemy" as one bit.
 
 ### Changing sides in a level
 
@@ -159,7 +161,7 @@ Sides 12 to 20 have no enemies until the level sets some. "Friend" and "neutral"
 ## 5. To change X, look at Y
 
 1. **A guard who hears and helps later:** events 1 and 4 in his order; answer 6 lets him return to his post.
-2. **Soldiers who ignore arrows:** answer 2 for events 3 to 5, or ARROW_BLOCK_SKILL 0 for the type.
+2. **Soldiers who ignore arrows:** answer 2 for events 3 to 5, or ARROW_BLOCK_SKILL 0 for the type in `battle.txt` (the copy inside the level's pak, see `ai.md`). With 0 he no longer blocks; a missile that hits him still makes him fight.
 3. **An ambush:** first order IDLE with answer 2 for all events; a trigger starts a named ATTACK order.
 4. **Wave after wave:** SquadManager with one step per wave. Link the end of step 1 to the name of step 2. Set word 15 in **every** member's order.
 5. **A step that never ends:** look for a member without word 15, or an attack order of kind 1, 2 or 5, which never ends.
@@ -188,4 +190,4 @@ Sides 12 to 20 have no enemies until the level sets some. "Friend" and "neutral"
 - SQUAD_FORMATION, SQUAD_ORIENTATION and SQUAD_COMBAT_MOTION (types 116, 121, 122) can be loaded, but do nothing in this build, and no shipped level uses them. They look like a plan that was dropped (inferred).
 - Event 2 of the reactions has no caller that was found.
 - Relation 1 (friend) and 2 (neutral) end in the same table entry. Whether another part of the game asks the default table directly was not searched completely.
-- Word 28 of the attack record (it reaches the steering, 800344bc, with no visible effect for most values) and word 23 of the spawn point were not decoded.
+- Word 28 of the attack record (it reaches the steering, 800344bc, with no visible effect for most values) was not decoded further. Word 23 of the spawn point is handed over when he joins the squad, but 80146550 ignores it.
