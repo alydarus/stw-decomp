@@ -12,8 +12,8 @@
 typedef struct FrameTime { f32 a, dt; char p8[8]; } FrameTime;
 
 extern FrameTime D_80360434;
-u8 PowerState_is_rage_full(PowerState *p);
-u8 Rage_is_active(PowerState *p);
+u8 PowerState_is_power_ready(PowerState *p);
+u8 PowerState_is_lightning_active(PowerState *p);
 void PowerState_start_guard(PowerState *p);
 void MeleeModule_choose_state(MeleeModule *m);
 void Rage_roll_limit(PowerTask *task);
@@ -31,8 +31,8 @@ static inline MeleeModule *MeleeOf(CombatManager *manager)
 
 void Rage_update_guard(PowerTask *task)
 {
-    task->flags.b4 = PowerState_is_rage_full(task->owner->power);
-    if (task->owner->state30c.b0 || task->owner->state30c.b2 || Rage_is_active(task->owner->power))
+    task->flags.b4 = PowerState_is_power_ready(task->owner->power);
+    if (task->owner->state30c.b0 || task->owner->state30c.b2 || PowerState_is_lightning_active(task->owner->power))
         task->flags.b3 = 0;
     else if (task->owner->state30c.b1 && !task->owner->state30c.b3)
         task->flags.b3 = 0;

@@ -11,12 +11,12 @@ struct F8 { unsigned char b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, 
 struct ImpactRemap { char p0[0x40]; unsigned short levels[9]; };
 struct PowerState {
     unsigned char pad[0x1c];
-    unsigned char rage_mode;
+    unsigned char power_active;
     unsigned char byte1d;
 };
 extern Character *g_player;
 extern unsigned char D_803d6c24[];
-extern "C" bool Rage_is_active(void *power);
+extern "C" bool PowerState_is_lightning_active(void *power);
 extern "C" void Character_RumbleLong(Character *c);
 extern "C" void SoundSystem_PlayCharacterSound(Character *c, int id, int arg);
 extern "C" void Speech_react_to_hit(Character *c);
@@ -64,7 +64,7 @@ static inline void ShowHit(Character *hit, Character *by) {
 static inline StatCounters *StatsOf(Character *c) { return &c->progress->score.counters; }
 /* a raging fighter cannot be hurt; the hit falls back on the other one */
 static inline bool RageTurnsHit(Character *self, Character *a) {
-    if (self->power && Rage_is_active(self->power)) {
+    if (self->power && PowerState_is_lightning_active(self->power)) {
         bool shielded = FB(a->flags5d0)->b20 || PowerModeRuns(a);
         if (!shielded) {
             if (self->char_type == 0) Character_RumbleLong(self);
@@ -74,7 +74,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
             return true;
         }
     }
-    if (a->power && Rage_is_active(a->power)) {
+    if (a->power && PowerState_is_lightning_active(a->power)) {
         bool shielded = FB(self->flags5d0)->b20 || PowerModeRuns(self);
         if (!shielded) {
             PowerState_record_hit(a->power, self);

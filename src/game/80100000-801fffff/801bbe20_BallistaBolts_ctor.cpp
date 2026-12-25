@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct H { void *x0; } H;
 typedef struct T {
-    u32 count; int kind; int used; void *sprites; Projectile *items; int free; int list; int live; int size; float life; float gravity;
+    u32 count; int kind; int used; void *sprites; Projectile *items; int free; int list; int live; int size; float speed; float gravity;
     char *vtbl; H *vectors; u32 count2; int kind2; int used2; void *sprites2; int next2;
 } T;
 extern char D_8032f950[];
@@ -74,7 +74,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->list = 0;
     t->live = 0;
     t->size = 0x28;
-    t->life = a;
+    t->speed = a;
     t->gravity = b;
     }
     t->items = new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) Projectile[0x28];

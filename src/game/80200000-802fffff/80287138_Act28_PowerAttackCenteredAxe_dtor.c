@@ -10,7 +10,7 @@ typedef struct Act { ActivityData base; } Act;
 extern char D_8033FA5C[];
 extern char D_8033FAD4[];
 extern char D_8038D9E0[];
-void PowerState_leave_rage_mode(PowerState *);
+void PowerState_end_power_attack(PowerState *);
 void SceneLighting_RestoreColour(char *);
 void __dt__14CombatActivityFv(Act *, int);
 
@@ -18,10 +18,10 @@ Act *Act28_PowerAttackCenteredAxe_dtor(Act *p) {
     if (p != 0) {
         p->base.vtbl = D_8033FA5C;
         p->base.owner->flags5d0.b3 = 0;
-        PowerState_leave_rage_mode(p->base.owner->power);
+        PowerState_end_power_attack(p->base.owner->power);
         SceneLighting_RestoreColour(D_8038D9E0);
         p->base.owner->flags236.b5 = 0;
-        PowerState_leave_rage_mode(p->base.owner->power);
+        PowerState_end_power_attack(p->base.owner->power);
         if (p != 0) {
             p->base.vtbl = D_8033FAD4;
             __dt__14CombatActivityFv(p, 0);

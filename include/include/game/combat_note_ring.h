@@ -93,7 +93,7 @@ struct NoteRing {
         } while (at != first);
         Debug_Printf(NOTE_RING_TEXT);
         fn_8007bb7c();
-        return 0; /* ring full: the caller still writes through it (see above) */
+        return 0; /* ORIGINAL FAULT: ring full: the caller still writes through it (see above) */
     }
 };
 

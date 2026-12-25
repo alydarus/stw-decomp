@@ -8,7 +8,7 @@
 extern "C" {
 int sprintf(char *, const char *, ...);
 EntityInterface *EntityManager_find_by_name(void *, char *, int);
-void PowerState_clear_rage(PowerState *);
+void PowerState_clear_power(PowerState *);
 extern char D_8035B330[];
 }
 static const char *const pre_[] = {
@@ -89,5 +89,5 @@ extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     m->flags.b1 = 0; m->flags.b2 = 0;
     m->base.x95.b1 = 0;
     m->flags.b0 = 0;
-    PowerState_clear_rage(m->base.tactical.base.host->power);
+    PowerState_clear_power(m->base.tactical.base.host->power);
 }

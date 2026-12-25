@@ -20,7 +20,7 @@ struct CombatActivity {
 };
 struct PowerAttackCenteredBase : CombatActivity { PowerAttackCenteredBase(Character *o, Character *a) : CombatActivity(o, 0x27, a, 0) {} virtual ~PowerAttackCenteredBase(); };
 struct Act27_PowerAttackCentered : PowerAttackCenteredBase { Act27_PowerAttackCentered(Character *o, Character *a); virtual ~Act27_PowerAttackCentered(); };
-extern "C" void PowerState_enter_rage_mode(void *);
+extern "C" void PowerState_begin_power_attack(void *);
 extern "C" void Act27_PowerAttackCentered_StartWeaponEffects(Act27_PowerAttackCentered *);
 extern "C" void CombatActivity_SetState2(Act27_PowerAttackCentered *);
 extern "C" void CombatManager_PostAttacked(void *, Character *);
@@ -29,7 +29,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
 
 Act27_PowerAttackCentered::Act27_PowerAttackCentered(Character *o, Character *a) : PowerAttackCenteredBase(o, a) {
-    PowerState_enter_rage_mode(((void *)o->power));
+    PowerState_begin_power_attack(((void *)o->power));
     o->state30c.b1 = 1;
     o->flags5d0.b3 = 1;
     victim->flags5d0.b3 = 1;

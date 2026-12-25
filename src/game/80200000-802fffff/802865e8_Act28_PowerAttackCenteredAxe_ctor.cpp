@@ -22,7 +22,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
 extern "C" void SoundSystem_PlayStreamAt(int, float *);
 extern "C" void CombatManager_PostAttacked(void *, Character *);
-extern "C" void PowerState_enter_rage_mode(void *);
+extern "C" void PowerState_begin_power_attack(void *);
 Act28_PowerAttackCenteredAxe::Act28_PowerAttackCenteredAxe(Character *e, Character *c) : PowerAttackCenteredBase(e, c) {
     e->state30c.b1 = 1;
     e->flags5d0.b3 = 1;
@@ -35,5 +35,5 @@ Act28_PowerAttackCenteredAxe::Act28_PowerAttackCenteredAxe(Character *e, Charact
     x44 = 0x80;
     x45 = 0;
     if (victim && victim->combat_mgr) CombatManager_PostAttacked(victim->combat_mgr, e);
-    PowerState_enter_rage_mode(((void *)e->power));
+    PowerState_begin_power_attack(((void *)e->power));
 }

@@ -65,7 +65,7 @@ struct HitList { Character *hit[5]; u8 count; };
 struct Act2c_SSSweepAttack {
     ActivityData base; char p10[0x20 - 0x10];
     HitList struck;
-    u8 hits;
+    u8 blocked;
     u8 kills;
     char p3a[0x4c - 0x3a];
     char sweep[4];
@@ -156,7 +156,7 @@ int Act2c_SSSweepAttack_test_hits(Act2c_SSSweepAttack *s, int unused) {
         } else {
             result = Character_TakeMeleeHit(other, s->base.owner, 0);
         }
-        if (result == 0) s->hits++;
+        if (result == 0) s->blocked++;
         else if (result == 2) s->kills++;
         any = 1;
     }

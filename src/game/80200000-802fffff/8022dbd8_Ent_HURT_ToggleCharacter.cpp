@@ -46,6 +46,7 @@ extern "C" void Ent_HURT_ToggleCharacter(O *o, Character *k) {
         o->slot_count--;
         return;
     }
+    /* ORIGINAL FAULT: with 20 characters inside, idx is still 20: the 21st is written behind both arrays. */
     o->slot[idx] = k;
     o->timer[idx] = 0.0f;
     o->slot_count++;

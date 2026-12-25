@@ -94,6 +94,7 @@ void TextDatabase_LoadKeyedFile(TextDatabase *d, char *file) {
                     int bytes = close - open + 1;
                     memcpy(d->text + used, open, bytes - 1);
                     d->text[used + bytes - 1] = 0;
+                    /* ORIGINAL FAULT: a name that is not in the key list leaves i = count: written behind the array. */
                     d->entry[i] = d->text + used;
                     used += bytes;
                 }

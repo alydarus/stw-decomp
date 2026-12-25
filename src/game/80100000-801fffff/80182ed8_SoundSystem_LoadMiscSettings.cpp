@@ -124,6 +124,7 @@ extern "C" void SoundSystem_LoadMiscSettings(void) {
                 }
                 if (strcmp(buf, "CHARACTER_SOUND") == 0) {
                     if (strcmp(r.GetKey(), "FALL_SPEED") == 0) {
+                        /* a height in m, not a speed: the limit is the speed after that fall */
                         sda_m6df0 = String_to_float(r.GetValue());
                         sda_m6dec = -My_sqrtf(-30.0f * (2.0f * sda_m6df0));
                     }

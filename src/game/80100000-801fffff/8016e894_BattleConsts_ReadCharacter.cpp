@@ -129,7 +129,7 @@ struct Character {
     u8 : 4;
     float characterScale;
     u16 valuesRead;
-    u8 scaleIsFixed : 1;
+    u8 randomScale : 1;
     u8 shieldRemoved : 1;
     u8 : 6;
     char p83[0x1];
@@ -228,6 +228,7 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
         }
         case DUPLICATE_IMPACTS_FROM_CHARACTER: {
             int i;
+            /* ORIGINAL FAULT: copies the row onto itself; the name behind the keyword is never read. */
             u16 *from = D_803c2e54[(u16)kind].impactLevel;
             for (i = 0; i < 9; i++) c->impactLevel[i] = from[i];
             break;
@@ -717,7 +718,7 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
         case CHARACTER_SCALE: {
             c->valuesRead++;
             c->characterScale = ReadFloat(file);
-            c->scaleIsFixed = ReadConstant(file);
+            c->randomScale = ReadConstant(file);
             break;
         }
         case SHIELD_REMOVED: {

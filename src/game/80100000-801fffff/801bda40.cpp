@@ -37,7 +37,7 @@ extern "C" {
 extern Clock D_80360434;
 extern char *sda_m69c0;
 extern Random sda_m6630;
-u8 Rage_is_active(void *);
+u8 PowerState_is_lightning_active(void *);
 int CharacterFires_Start(char *, int, float, Character *, Flags8 *);    /* starts a sound */
 int Rng_int(Random *, int top);
 void *SoundTables_PickCharacterSound(Character *, int);
@@ -77,6 +77,7 @@ struct Burn {
 };
 struct Burns {
     Burn burn[170];
+    /* ORIGINAL FAULT: s8 for 170 places, and never tested against 170: above 127 the index is negative. */
     s8 count;
     char p1fe1[3];
     int silent;
@@ -89,7 +90,7 @@ void Burns::Light(Character *who, short time, float length, void *by) {
     int spread;
     int i;
     if (who->kind == 0x34 || who->gone) return;
-    if (who->rider && Rage_is_active(who->rider)) return;
+    if (who->rider && PowerState_is_lightning_active(who->rider)) return;
     screamIn = 6.99993f + time;
     spread = 1;
     scream = who->type->screams ? 0 : 1;

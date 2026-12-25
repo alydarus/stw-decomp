@@ -11,7 +11,8 @@ extern u8 D_803A64DC[];
 extern "C" f32 *CameraFocus_GetPosition(A *);
 extern "C" void CameraMode5_EditDebugAngle();
 extern "C" void LeashEye_draw_debug(B *);
-extern "C" void fn_80166504(Cam *t) {
+/* Runs in every mode when no blend is active (8016598c); only the debug lines are for mode 5. */
+extern "C" void Camera_update_common(Cam *t) {
     V4 sp8;
     t->a->v0();
     if (t->f3d != 0) {

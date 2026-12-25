@@ -8,16 +8,16 @@ extern "C" bool attacker_in_front_of(Character *, Character *, float);
 
 extern "C" bool PowerTacticalModule_is_order_ready(PowerTacticalModule *m) {
     PowerState *power;
-    u8 rage_mode;
+    u8 power_active;
     u8 guard;
     bool ready;
 
     ready = true;
     power = m->base.tactical.base.host->power;
     guard = power->guard;
-    rage_mode = power->rage_mode;
-    if (guard == 0 && rage_mode == 0) ready = false;
-    if (rage_mode != 0) return false;
+    power_active = power->power_active;
+    if (guard == 0 && power_active == 0) ready = false;
+    if (power_active != 0) return false;
     if (!ready) return true;
     if (m->base.tactical.base.target == 0) return true;
     return !attacker_in_front_of(m->base.tactical.base.target, m->base.tactical.base.host, 0.95f);

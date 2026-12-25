@@ -89,6 +89,7 @@ static inline u32 bsw(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >>
 static inline u16 sw(u16 x) { return ((x >> 8) & 0xff) | ((x & 0xff) << 8); }
 static inline void S32(u32 *p) { *p = bsw(*p); }
 static inline void S16(u16 *p) { *p = sw(*p); }
+/* Unused in the game: the pool is set up and stepped, but no function starts an effect in it. */
 extern "C" void DirtPlumePool_Init(O *o, int cnt, L *l) {
     u32 n;
     Ent *e;

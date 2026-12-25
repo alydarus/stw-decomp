@@ -25,7 +25,7 @@ static const float kS = 0.01f;
 struct Actb7_Throw : Activity {
     virtual ~Actb7_Throw();
     char p10[8]; Character *victim; unsigned int victim_uid; char p20[0x48 - 0x20]; Bits8 flags48; char p49[3]; X *throw_target; float start_x, start_z;
-    void UpdateCharge();
+    void UpdateHitFreeze();
     void TryGrab();
     void GetVelocity(V4 *, int);
     void Release(V4 *);
@@ -36,7 +36,7 @@ struct Actb7_Throw : Activity {
 void Actb7_Throw::Update() {
     if (victim && victim_uid != victim->uid) victim = 0;
     if (throw_target && throw_target->alive() && throw_target->get() == 0) throw_target = 0;
-    UpdateCharge();
+    UpdateHitFreeze();
     {
         Character *o = owner;
         AnimClip **anims = ((Rig *)((char *)o->anim.skeleton))->anim_data;

@@ -16,7 +16,7 @@ struct Player { char p[0xd0]; char scoreBoard[4]; };
 struct Character;
 struct Character {
     D10(a) D10(b) D10(c) D10(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual u8 IsHostile();
-    char p4[0xbc - 4]; Player *player; char pc0[4]; int team; char pc8[0x230 - 0xc8]; u8 lastState; char p231; u8 state; Bt f233; char p234[3]; u8 byTeamZero; u8 killed; Bt f239; Bt f23a;
+    char p4[0xbc - 4]; Player *player; char pc0[4]; int char_type; char pc8[0x230 - 0xc8]; u8 group_at_death; char p231; u8 alliance_group; Bt f233; char p234[3]; u8 kill_flag; u8 killed; Bt f239; Bt f23a;
     char p23b[0x310 - 0x23b]; BattleStats *kind; char p314[0x548 - 0x314]; void *effect; char p54c[0x580 - 0x54c]; int health; char p584[0x5e4 - 0x584];
     Character *target; u32 targetId; char p5ec[0x614 - 0x5ec]; void *body; char p618[0xe50 - 0x618]; char highlight[4];
     void Kill(Character *killer);
@@ -51,24 +51,24 @@ void Character::Kill(Character *killer) {
     } else if (killer && f239.b1 && killer == sda_m7708) {
         Score_Kill(sda_m7708->player->scoreBoard, kind->scoreType, kind->score);
     }
-    if (state < 0x13) {
-        D_80358f58.x350[team]--;
-        lastState = state;
+    if (alliance_group < 0x13) {
+        D_80358f58.x350[char_type]--;
+        group_at_death = alliance_group;
         Character_SetAllianceGroup(this, 0x13);
     }
     killed = 1;
     Character_ClearUseObject(this);
-    if (killer && killer->team == 0) byTeamZero = 1;
-    else if (Target(this) && Target(this)->team == 0) byTeamZero = 1;
+    if (killer && killer->char_type == 0) kill_flag = 1;
+    else if (Target(this) && Target(this)->char_type == 0) kill_flag = 1;
     if (f239.b6) Highlight_StartDarken(highlight);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(BattleStats, AT(BattleStats, score, Shared_BattleStats, max_health) && AT(BattleStats, scoreType, Shared_BattleStats, experience));
-SAME_LAYOUT(Character, AT(Character, player, Shared_Character, progress) && AT(Character, team, Shared_Character, char_type) && AT(Character, lastState, Shared_Character, group_at_death) &&
-    AT(Character, p231, Shared_Character, previous_group) && AT(Character, state, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
-    AT(Character, byTeamZero, Shared_Character, kill_flag) && AT(Character, killed, Shared_Character, death_trigger_pending) && AT(Character, f239, Shared_Character, flags239) &&
+SAME_LAYOUT(Character, AT(Character, player, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, group_at_death, Shared_Character, group_at_death) &&
+    AT(Character, p231, Shared_Character, previous_group) && AT(Character, alliance_group, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
+    AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, killed, Shared_Character, death_trigger_pending) && AT(Character, f239, Shared_Character, flags239) &&
     AT(Character, f23a, Shared_Character, flags23a) && AT(Character, kind, Shared_Character, health.stats) && AT(Character, effect, Shared_Character, combat_mgr) &&
     AT(Character, health, Shared_Character, nearby_count) && AT(Character, target, Shared_Character, last_attacker) && AT(Character, targetId, Shared_Character, last_attacker_uid) &&
     AT(Character, body, Shared_Character, link.cell));

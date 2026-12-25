@@ -7,8 +7,8 @@ struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
-extern "C" unsigned char Rage_is_active(void *);
-extern "C" void PowerState_end_rage(void *);
+extern "C" unsigned char PowerState_is_lightning_active(void *);
+extern "C" void PowerState_end_lightning(void *);
 struct L { int a; unsigned int b; Bits8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct Act47_FrazzledByPower : Activity {
     Character *x10; int x14; float x18; float x1c; int x20; L l;
@@ -34,5 +34,5 @@ Act47_FrazzledByPower::Act47_FrazzledByPower(Character *o, Character *b, float f
             if (l.b) FxHandle_play(&l, &o->pos);
         }
     }
-    if (((struct C0 *)o->power) && Rage_is_active(((struct C0 *)o->power))) PowerState_end_rage(((struct C0 *)o->power));
+    if (((struct C0 *)o->power) && PowerState_is_lightning_active(((struct C0 *)o->power))) PowerState_end_lightning(((struct C0 *)o->power));
 }

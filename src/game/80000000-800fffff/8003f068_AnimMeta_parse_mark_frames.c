@@ -1635,6 +1635,7 @@ void AnimMeta_parse_mark_frames(AnimClip *m, char *text, int index) {    /* inde
     for (k = 0; k < count; k++) {
         u32 frame = found[k].frame;
         u32 marker = found[k].marker;
+        /* ORIGINAL FAULT: no test: there is room for 10 marks (and for 11 in found). */
         m->meta.marks.mark[m->meta.marks.count].frame = frame;
         m->meta.marks.mark[m->meta.marks.count].marker = marker;
         m->meta.marks.count++;

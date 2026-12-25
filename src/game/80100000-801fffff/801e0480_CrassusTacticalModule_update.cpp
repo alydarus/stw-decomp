@@ -76,7 +76,7 @@ extern "C" void CrassusTacticalModule_read_notes(CrassusTacticalModule *);
 extern "C" void Hints_SetBossSituation(void *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void EntityManager_trigger(void *, int, void *);
-extern "C" u8 PowerState_is_rage_full(PowerState *);
+extern "C" u8 PowerState_is_power_ready(PowerState *);
 extern "C" void update__18GoalTacticalModuleFv(CrassusTacticalModule *);
 extern "C" void CombatManager_PostOctant(CombatManager *, int, int);
 
@@ -85,7 +85,7 @@ static inline f32 DistSq(const Character *a, const V *b) { V d; V *pd = &d; set3
 static inline int MaxHealth(const BattleStats *s) { return s->max_health; }
 extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
     if (MsgRing_Pump(m->base.tactical.base.manager, 0x108080c)) CrassusTacticalModule_read_notes(m);
-    if (D_80448bc0.f.b2 && !m->base.tactical.base.host->power->rage_mode) Hints_SetBossSituation(&D_80448bc0, 0);
+    if (D_80448bc0.f.b2 && !m->base.tactical.base.host->power->power_active) Hints_SetBossSituation(&D_80448bc0, 0);
     {
         Stopwatch *q = m->stopwatch;
         if (q && q->running) {
@@ -151,7 +151,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
             }
         }
     }
-    if (!m->blast && m->base.tactical.base.host->power && PowerState_is_rage_full(m->base.tactical.base.host->power)) m->power_wait += m->base.tactical.base.manager->frame_time;
+    if (!m->blast && m->base.tactical.base.host->power && PowerState_is_power_ready(m->base.tactical.base.host->power)) m->power_wait += m->base.tactical.base.manager->frame_time;
     if (m->place_count) {
         update__18GoalTacticalModuleFv(m);
         if (m->base.state >= 5) {
@@ -179,7 +179,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
         } else if (m->blast) {
             if (DistSq(m->base.tactical.base.host, m->blast->GetPosition()) < 25.0f) m->base.tactical.base.priority = 0x60;
             else m->base.tactical.base.priority = m->base.state_priority;
-        } else if (m->power_wait >= 1.0f && !D_803cc540.flags.b2 && PowerState_is_rage_full(c->power)) {
+        } else if (m->power_wait >= 1.0f && !D_803cc540.flags.b2 && PowerState_is_power_ready(c->power)) {
             m->base.tactical.base.priority = 0x60;
         } else {
             m->base.tactical.base.priority = m->base.state_priority;

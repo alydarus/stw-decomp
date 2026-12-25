@@ -10,6 +10,7 @@ typedef struct EntityManager {
     u32 trigger_head;
 } EntityManager;
 
+/* ORIGINAL FAULT: no test for a full ring: the 2001st waiting trigger overwrites the first. */
 void EntityManager_queue_trigger(EntityManager *m, int id, void *arg) {
     u32 n;
     m->trigger_id[m->trigger_head] = id;

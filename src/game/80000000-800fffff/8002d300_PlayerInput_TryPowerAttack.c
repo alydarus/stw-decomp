@@ -27,7 +27,7 @@ void Activities_StartPowerAttackRadialSpear(void *);
 void Activities_StartPowerAttackRadialSword(void *);
 void Activities_StartPowerAttackRadialAxe(void *);
 void Activities_StartPowerAttackRadialTwin(void *);
-void PowerState_enter_rage_mode(void *);
+void PowerState_begin_power_attack(void *);
 float Rng_float(void *);
 void SteeringHelper_look_at(void *, void *, float);
 void TargetModule_suspend(void *);
@@ -88,13 +88,13 @@ int PlayerInput_TryPowerAttack(O *o) {
                 Activities_StartPowerAttackRadialSpear(&o->owner->activity.data.flags.byte.hi);
                 o->flags_b8.b2 = 0;
             } else if (mode == 0) {
-                PowerState_enter_rage_mode(o->owner->power);
+                PowerState_begin_power_attack(o->owner->power);
                 Activities_StartPowerAttackRadialSword(&o->owner->activity.data.flags.byte.hi);
             } else if (mode == 2) {
-                PowerState_enter_rage_mode(o->owner->power);
+                PowerState_begin_power_attack(o->owner->power);
                 Activities_StartPowerAttackRadialAxe(&o->owner->activity.data.flags.byte.hi);
             } else {
-                PowerState_enter_rage_mode(o->owner->power);
+                PowerState_begin_power_attack(o->owner->power);
                 Activities_StartPowerAttackRadialTwin(&o->owner->activity.data.flags.byte.hi);
             }
             return 1;

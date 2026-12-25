@@ -16,6 +16,7 @@ typedef struct PowerState {
 
 extern Clock D_80360434;
 
+/* ORIGINAL FAULT: the decrement is per frame, not per second: at 50 Hz the meter lasts longer than at 60 Hz. */
 void PowerState_decay_meter(PowerState *power) {
     if (D_80360434.scale > 0.8f) {
         if (power->current > power->decrement) {

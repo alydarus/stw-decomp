@@ -71,7 +71,7 @@ void Hide__5ScoreFv(Display *);
 void Hide__10RoundTimerFv(Unit *);
 void Update__5RadarFv(Unit *);
 void LifeBar_Update(Unit *, int);
-u8 PlayerProgress_HasWeaponUpgrade(void *);
+u8 PlayerProgress_HasAnyPowerAttack(void *);
 void PowerBars_Update(Unit *, int);
 void Update__10PowerGaugeFUi(Unit *, int);
 void HealthBars_Update(Unit *);
@@ -88,7 +88,7 @@ static inline void step_all(Display *s, int a, int b, int c)
 {
     Update__5RadarFv(&s->actors);
     LifeBar_Update(&s->camera, a);
-    if (PlayerProgress_HasWeaponUpgrade(((void *)sda_m7708->progress)))
+    if (PlayerProgress_HasAnyPowerAttack(((void *)sda_m7708->progress)))
         PowerBars_Update(&s->hud, b);
     Update__10PowerGaugeFUi(&s->menu, c);
     HealthBars_Update(&s->world);

@@ -12,7 +12,8 @@
  * - order_flags as in 80127128: b0 an attack activity runs, b2 / b3 / b4 orders waiting (801265e4, 8012aa80, 8012b900);
  * - target_vel: smoothed movement of the target (80129dd4), target_pos: where it is, at the height of the ground below it (8012ab24), goal_pos: target_pos, plus target_vel times the
  *   time to the impact when aim_mode is 2 (80129c44); goal_dist_sq: squared distance to goal_pos (80129ac0);
- * - named_target / _uid: the character that mode 2 attacks, looked up by its id (801265e4, 80128000);
+ * - named_target / _uid: the character that mode 2 protects (it attacks who threatens him: 801283a0, 801288a8) and mode 3 attacks
+ *   (800344bc), looked up by its id (801265e4, 80128000);
  * - candidates: the list mode 6 may choose from (8012b0ac, 8012b22c, 80128ea0);
  * - wanted_check_count, wanted_force: arguments kept by 8012aa80 for 8012ab24 (check_count of 8012b22c; change at once);
  * - target_crowd: the group whose members modes 4 and 5 attack (80129238, 8012af04);

@@ -3,14 +3,14 @@
    shiney layer of the body. Vtable slot +0x54, the slot of the matched Draw of 0x8031b100 (80098864).
    NemesisKind: 8005b5ac builds this class for character type 0x38 (CT_NEMESIS) only, and its constructor 800920dc loads
    from "DATA\CHR_MDLS\NEMESIS\".
-   rage_mode, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
+   power_active, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
    bounding box. standard, shiney, metallic: the constructor loads these meshes from the files of those names. */
 #include "match/ctx.h"
 
 typedef struct { f32 m[4][4]; } Mtx44;
 
 typedef struct PlayerProgress PlayerProgress;
-typedef struct { char p0[0x1c]; u8 rage_mode, guard; } PowerState;
+typedef struct { char p0[0x1c]; u8 power_active, guard; } PowerState;
 typedef struct {
     char p0[0xbc];
     PlayerProgress *progress;
@@ -101,7 +101,7 @@ void Draw__11NemesisKindFv(NemesisKind *kind) {
         CharacterMesh_Draw(&kind->standard, kind->character->bone_matrices, 1, 0);
         CharacterMesh_Draw(&kind->shiney, kind->character->bone_matrices, 1, 0);
         rage = 0;
-        if (kind->base.stone == 0 && kind->character->power->rage_mode) rage = 1;
+        if (kind->base.stone == 0 && kind->character->power->power_active) rage = 1;
         guard = kind->character->power->guard;
         if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 1)) {
             u8 show = 1;

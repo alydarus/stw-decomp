@@ -8,7 +8,7 @@ struct H {
     O *p; u32 id;
     bool ok() { if (p == 0) return false; if (id != p->h6) { p = 0; return false; } return true; }
 };
-extern "C" void PowerState_leave_rage_mode(void *);
+extern "C" void PowerState_end_power_attack(void *);
 struct B0 { int a; O *o; int b; };
 struct CombatActivity : B0 { virtual ~CombatActivity(); };
 struct PowerAttackCenteredBase : CombatActivity { ~PowerAttackCenteredBase() {} };
@@ -20,7 +20,7 @@ struct Act27_PowerAttackCentered : PowerAttackCenteredBase {
     void operator delete(void *) {}    /* activities lie in a slot of the character, nothing is freed */
 };
 Act27_PowerAttackCentered::~Act27_PowerAttackCentered() {
-    PowerState_leave_rage_mode(o->c0);
+    PowerState_end_power_attack(o->c0);
     o->f5d0.a3 = 0;
     StopEffects();
     if (h.ok()) h.p->f5d0.a3 = 0;

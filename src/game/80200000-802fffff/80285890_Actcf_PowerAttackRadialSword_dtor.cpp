@@ -18,7 +18,7 @@ struct Set {
 struct GG { char p[0x54]; float f; unsigned char c; };
 extern GG D_804550c8;
 extern Set D_8038d9e0;
-extern "C" void PowerState_leave_rage_mode(void *);
+extern "C" void PowerState_end_power_attack(void *);
 extern "C" void Lights_TurnOff(void *, unsigned char);
 
 struct B0 { int a; O *o; int b; };
@@ -30,7 +30,7 @@ struct Actcf_PowerAttackRadialSword : Activity {
     virtual void key();
     ~Actcf_PowerAttackRadialSword() {
         o->invulnerable = 0;
-        PowerState_leave_rage_mode(o->power);
+        PowerState_end_power_attack(o->power);
         float z = 0.0f;
         o->a5 = 0;
         D_804550c8.f = z;

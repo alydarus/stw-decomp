@@ -48,7 +48,7 @@ void FxHandle_update(FxHandle *, float *position);    /* moves it */
 void FxHandle_play(FxHandle *, float *position);    /* starts it */
 void FxHandle_stop(FxHandle *);                     /* stops it */
 u8 PowerState_is_guard_active(void *combat);
-u8 Rage_is_active(void *combat);
+u8 PowerState_is_lightning_active(void *combat);
 u8 fn_80264810(SoundVoice *);
 void PlayerInput_Think(PlayerInput *in);
 }
@@ -108,7 +108,7 @@ void PlayerInput_Think(PlayerInput *in) {
     if (in->player->activity.data.flags.half.f1) in->combo = 0;
     if (PlayerInput_UpdateDefence(in)) return;
     if (PlayerInput_TryJump(in)) return;
-    if (Rage_is_active(in->player->power)) {
+    if (PowerState_is_lightning_active(in->player->power)) {
         if (in->aura.def && !IsAlive(&in->aura)) FxHandle_play(&in->aura, (&in->player->pos.x));
     } else if (in->aura.def && IsAlive(&in->aura)) {
         FxHandle_stop(&in->aura);

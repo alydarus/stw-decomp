@@ -4,7 +4,7 @@
  * hence r,g,b,a), calls 8024ee4c (Xbox 0x1988c0) and LightList_Reset with this (Xbox 0x5962f, ecx = esi), resets the
  * subobjects at +0x112c and +0x114c (inline on the Xbox), clears +0x1168 and calls Bling_DisableBlur.
  * The colour is copied byte by byte, as the DOL does (lbz/stb per channel): a field-wise operator=. */
-/* slowDown, zoom and glow as in SceneLighting of 800df4d4. */
+/* slowDown, screen_flash and glow as in SceneLighting of 800df4d4. */
 #include "match/ctx.h"
 
 struct Rgba {
@@ -20,7 +20,7 @@ struct Rgba {
 };
 struct O {
     char p0[0x112c]; char slowDown[0x114c - 0x112c];
-    char zoom[0x1168 - 0x114c]; u8 glow_active;
+    char screen_flash[0x1168 - 0x114c]; u8 glow_active;
     char p1169[0x116c - 0x1169]; Rgba base_colour; Rgba colour;
     u8 pulsing; u8 returning;
     char p1176[0x1185 - 0x1176]; u8 flashing; u8 fadingIn; u8 fadingOut;
@@ -30,7 +30,7 @@ extern "C" extern Rgba sda_m7ff0;
 extern "C" void Bling_ResetColour(void);
 extern "C" void LightList_Reset(O *o);
 extern "C" void SlowDown_Reset(void *arg0);
-extern "C" void Zoom_Reset(void *arg0);
+extern "C" void ScreenFlash_Reset(void *arg0);
 extern "C" void Bling_DisableBlur(void);
 
 extern "C" void SceneLighting_Reset(O *o)
@@ -45,7 +45,7 @@ extern "C" void SceneLighting_Reset(O *o)
     Bling_ResetColour();
     LightList_Reset(o);
     SlowDown_Reset(o->slowDown);
-    Zoom_Reset(o->zoom);
+    ScreenFlash_Reset(o->screen_flash);
     o->glow_active = 0;
     Bling_DisableBlur();
 }

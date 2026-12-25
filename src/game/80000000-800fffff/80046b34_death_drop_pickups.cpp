@@ -47,6 +47,7 @@ void death_drop_pickups(Character *c)
     if (c->flags239.b1 && c->kill_flag != 0) {
         if (((const HealthFns &)c->health).drop_type() != 0) {
             u8 chance = ((const HealthFns &)c->health).drop_chance();
+            /* ORIGINAL FAULT: the dice give 0 to 100, so a chance of 0 still drops in 1 of 101 cases. The same below. */
             if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
                 Character_AddDeathDrop(c, ((const HealthFns &)c->health).drop_type(), ((const HealthFns &)c->health).drop_count());
         }

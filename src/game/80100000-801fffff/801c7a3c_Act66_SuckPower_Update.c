@@ -29,7 +29,7 @@ void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void Character_RumbleLong(Character *);
 int EntityManager_spawn_pickup(char *, Character *, const V4 *, int, int, Character *, u8, int, const V4 *);
-void PowerState_set_rage(PowerState *, s16);
+void PowerState_set_power(PowerState *, s16);
 
 static inline int rnd(f32 x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
@@ -90,7 +90,7 @@ void Act66_SuckPower_Update(Act66_SuckPower *o)
                     n = 0;
                 }
                 EntityManager_spawn_pickup(D_8035b330, o->activity.owner, &o->activity.owner->pos, 7, 0xa, o->target, 1, 0, 0);
-                PowerState_set_rage(o->activity.owner->power, (s16)n);
+                PowerState_set_power(o->activity.owner->power, (s16)n);
             }
         }
     }

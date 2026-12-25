@@ -36,7 +36,7 @@ struct PlayerInput {
 };
 extern "C" {
 u8 fn_80040be4(Character *);
-u8 Pad_BowTriggerHeld(int);
+u8 Pad_MeterAttackTriggerHeld(int);
 u8 Pad_ShieldTriggerHeld(int);
 u8 PowerState_is_meter_over_threshold(void *);
 }
@@ -56,5 +56,5 @@ extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
     } else {
         in->state = STATE_NO_PAD;
     }
-    if (Pad_BowTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(in->owner->power)) in->state = STATE_NO_PAD;
+    if (Pad_MeterAttackTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(in->owner->power)) in->state = STATE_NO_PAD;
 }

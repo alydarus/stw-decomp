@@ -148,7 +148,7 @@ void Character_SpawnGibs(Character *);
 void Order_Death_RequestGibs(void *);
 void WorldEffects_StartScorpionExplosion(void *, Vec4 *, float, int);
 void Grid_Blast(void *, Vec4 *, float, int, Vec4 *, int, void *, int);
-void PowerState_add_rage(void *, int);
+void PowerState_add_power(void *, int);
 void CameraState_ShowFixedView(CameraControl *, Vec4 *, Vec4 *);
 void CameraState_ShowPlayer(CameraControl *);
 void CameraState_StartFreeCamera(CameraControl *);
@@ -335,7 +335,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == RefillNpcPower && menu->on[RefillNpcPower]) {
         menu->wait = 10;
-        if (menu->target && menu->target->brain && !menu->target->flags233.b1 && menu->target->power) PowerState_add_rage(menu->target->power, 1000);
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1 && menu->target->power) PowerState_add_power(menu->target->power, 1000);
     }
     if (item == FixedCamera) {
         menu->on[FreeCamera] = 0;
@@ -379,7 +379,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         ActiveCharacters_UpdateTactics(D_80358f58);
         menu->wait = 10;
     }
-    if (item == RefillPower) PowerState_add_rage(sda13_m7708->power, 1000);
+    if (item == RefillPower) PowerState_add_power(sda13_m7708->power, 1000);
     if (item == GiveKey) {
         Character *c;
         menu->wait = 10;

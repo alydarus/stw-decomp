@@ -1,6 +1,6 @@
 /* LeashTurn_Update @ 80168fc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-/* state of the eye leash used by LeashEye_limit_distance_b (801f1b64); layout as in 8016906c */
+/* state of the eye leash used by LeashEye_follow_input_and_turn (801f1b64); layout as in 8016906c */
 #include "match/camera_state.h"
 void LeashTurn_Step(LeashTurn *, const void *, const void *, void *);
 void LeashTurn_MarkStepped(LeashTurn *);

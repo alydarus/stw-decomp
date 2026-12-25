@@ -13,7 +13,9 @@
  *   20 kind: 23 and 25 music, 24 stream, 40 and 26 stream at a place, 22 sample, 21 sample at a place, 27 to 31 stop a group
  *   32 chance         34 file            35 name        36 number of names (all)         37, 38 sample and stream bank (all)
  *   39 end            41, 50 reverb and its seconds     44, 45, 46 banks used, loaded, unloaded          47 new entry of the same name
- *   49 no fade        51, 52 SOUND_INSTANCE on, off     Not known: 11, 42 (0 for music and menus), 43 (unused), 48, 53, 54, 55
+ *   49 no fade        51, 52 SOUND_INSTANCE on, off     11 may start again while it plays (8015c424)
+ *   54 common footsteps of the level use surface 0 (8015a31c)    30 stops group 0; 31 stops 0, 1, 2 and 4, not 3 (801841fc)
+ *   Without effect here: 42 (0 for music and menus; only stored and compared, 80180580), 43 (unused), 48, 53, 55 (parameters nobody reads)
  *
  * SOUND_BIT: type of the flag bits, bool in the *_Init functions (they store a comparison without masking it).
  * SOUND_VEC: vector class (16 bytes) of the including source, for the place of a voice. */
@@ -224,7 +226,7 @@ typedef struct ScriptState {
     f32 x1d0;          /* set to 1, never read */
     f32 fade_out, fade_in, delay;
     u32 moves;
-    u32 x1e4;                 /* value of operation 11; not known what it means */
+    u32 x1e4;                 /* value of operation 11: may start again while it plays (8015c424) */
     int last_index[8];        /* for each kind: the entry made last */
     u8 has_index[8];
     u8 stop_group[8];         /* stops what plays in this group */
@@ -238,7 +240,7 @@ typedef struct ScriptState {
     u32 loop;
     u8 has_instance, instance_on;
     char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
-    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
+    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; only stored and compared (80180580) */
     u32 has_reverb;
     u32 x2a8;                 /* value of operation 43, which no script uses */
     u8 reverb;

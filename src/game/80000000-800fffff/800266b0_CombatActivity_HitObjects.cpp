@@ -24,6 +24,7 @@ extern "C" u8 CombatActivity_HitObjects(O *o, Character *attacker, V4 *b) {
         if (!found) {
             x->v81(attacker, 0, 0, &b[idx]);
             res = 1;
+            /* ORIGINAL FAULT: no test: a ninth object in one swing is written behind the array. */
             o->ids[o->n++] = id;
         }
     }

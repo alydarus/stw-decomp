@@ -6,7 +6,7 @@
 typedef struct Light { int x0[64]; } Light;
 typedef struct Lights { Light light[17]; s8 next; } Lights;
 typedef struct SlowDown { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; } SlowDown;
-typedef struct Zoom { f32 speed, end, pos; u8 active; int done; } Zoom;
+typedef struct ScreenFlash { f32 speed, end, pos; u8 active; int done; } ScreenFlash;
 typedef struct Glow { f32 pos; int done; u8 active; } Glow;
 
 typedef struct Color3 { u8 r, g, b; } Color3;
@@ -15,7 +15,7 @@ typedef struct SceneLighting {
     Lights lights;
     char p1118[0x112c - 0x1118];
     SlowDown slowDown;
-    Zoom zoom;
+    ScreenFlash screen_flash;
     Glow glow;
 } SceneLighting;
 
@@ -24,7 +24,7 @@ void Bling_ResetColour(void);
 void Lights_GetGlareColour(Lights *, Color3 *);
 void Bling_AddColour(int, int, int);
 void SlowDown_Apply(SlowDown *);
-void Zoom_Apply(Zoom *);
+void ScreenFlash_Apply(ScreenFlash *);
 
 void SceneLighting_Apply(SceneLighting *scene) {
     Color3 color;
@@ -37,6 +37,6 @@ void SceneLighting_Apply(SceneLighting *scene) {
     Bling_AddColour(color.r, color.g, color.b);
     if (scene->slowDown.active)
         SlowDown_Apply(&scene->slowDown);
-    if (scene->zoom.active)
-        Zoom_Apply(&scene->zoom);
+    if (scene->screen_flash.active)
+        ScreenFlash_Apply(&scene->screen_flash);
 }

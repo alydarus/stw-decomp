@@ -11,6 +11,7 @@ extern void SceneLighting_EndRage(void *);
 
 void PlayerProgress_EndRageTimer(PlayerProgress *p) {
     p->timers[1] = 0.0f;
+    /* ORIGINAL FAULT: this also resets the damage factors, so a running damage pickup (timer 3) loses its effect. */
     PlayerProgress_InitScaleTables(p);
     SceneLighting_EndRage(D_8038D9E0);
 }

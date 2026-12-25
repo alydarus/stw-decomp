@@ -54,6 +54,7 @@ static inline u8 already_hit(Act21_ShieldBash *s, Character *t)
     return 0;
 }
 
+/* The case of 5 targets (clip 0x62) can not happen: 80026a18 calls this only when 0x3c is 0, and clip 0x62 sets it (80026788). */
 void Act21_ShieldBash_HitTargets(Act21_ShieldBash *s)
 {
     V4 pts[5];

@@ -8,14 +8,14 @@
 typedef struct PowerState PowerState;
 typedef struct Act { ActivityData base; } Act;
 extern char D_8033FAAC[];
-void PowerState_leave_rage_mode(PowerState *);
+void PowerState_end_power_attack(PowerState *);
 void __dt__8ActivityFv(Act *, int);
 
 Act *Actce_PowerAttackRadialTwin_dtor(Act *p) {
     if (p != 0) {
         p->base.vtbl = D_8033FAAC;
         p->base.owner->flags5d0.b3 = 0;
-        PowerState_leave_rage_mode(p->base.owner->power);
+        PowerState_end_power_attack(p->base.owner->power);
         __dt__8ActivityFv(p, 0);
     }
     return p;

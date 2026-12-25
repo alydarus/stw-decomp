@@ -1,7 +1,7 @@
 /* Character_TakeFireDamage @ 8004f044  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; Xbox partner 0xd1ba0); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    power, char_type: include/include/character_generated.h.
    AI-generated. Starts a reaction against target t unless the fighter is stunned, busy, scripted or its +0xc0
-   handler refuses (fn_801ee234). The delay is 20 * tuning (+0x2d28, scaled by sda_m7704 and rounded with the
+   handler refuses (PowerState_is_lightning_active). The delay is 20 * tuning (+0x2d28, scaled by sda_m7704 and rounded with the
    shared rndi) or 20 * tuning +0x2d2c when the target's +0xc4 is clear, else 20 frames.
    The .sdata2 values are literals: 20.0, 0.5, 0.0 and 5.0 checked in the DOL (r2-0x7934/-0x7978/-0x79b8/-0x7930);
    writing them as extern floats, as the earlier draft did, moves the 0.5 out of f3 (6 REG).
@@ -31,7 +31,7 @@ extern Tuning D_803c2e54;
 extern char D_803c8678[];
 extern f32 sda_m7704;
 
-extern "C" int Rage_is_active(void *);
+extern "C" int PowerState_is_lightning_active(void *);
 extern "C" int Character_ApplyDamage(Character *, int, Character *, int);
 extern "C" void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
 extern "C" void Character_notify_ai_of_hit(Character *, Character *, int);
@@ -42,7 +42,7 @@ extern "C" void Character_TakeFireDamage(Character *f, Character *t)
     u8 r;
     if (f->flags233.b1 || ((const Fighter *)f)->busy() || f->state30c.b2)
         return;
-    if (f->power && (u8)Rage_is_active(f->power))
+    if (f->power && (u8)PowerState_is_lightning_active(f->power))
         return;
     if (!f->flags239.b6 && !f->health.stats->flags78.b3) {
         int n;

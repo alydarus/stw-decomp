@@ -348,6 +348,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->no_fade = p->no_fade != 0;
                 e->range_squared = 0.0f;
                 strlen(p->file);
+                /* ORIGINAL FAULT: the first volume stands where the priority belongs (compare 80186b84). */
                 SoundTrigger2D_Init(&D_803bf8b4[sda13_m6d08], p->file, p->chance, e->volume, e->volume, p->fade_in, p->fade_out, p->delay, p->x2a0, e->flags, p->x7);
                 e->sound = SoundTrigger2D_PickSample(&D_803bf8b4[sda13_m6d08]);
                 if (!p->has_index[p->kind]) {

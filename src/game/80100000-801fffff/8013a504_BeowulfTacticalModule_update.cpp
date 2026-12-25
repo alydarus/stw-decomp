@@ -68,7 +68,7 @@ struct BeowulfTacticalModule {
 extern "C" {
 void BeowulfTacticalModule_read_notes(BeowulfTacticalModule *);
 void TacticalModule_read_notes(BeowulfTacticalModule *);
-void PowerState_set_rage(PowerState *, short);
+void PowerState_set_power(PowerState *, short);
 void BeowulfTacticalModule_update(BeowulfTacticalModule *b);
 }
 /* a message replaces an older one of its kind; written as a macro because the DOL keeps the locals of every use
@@ -118,7 +118,7 @@ void BeowulfTacticalModule_update(BeowulfTacticalModule *b) {
     if (power && b->step == 0) {
         int now = (int)(100.0f * b->time / (b->limit - 2.0f));
         if (now > power->max_power) now = power->max_power;
-        if (power->power < now) PowerState_set_rage(power, now);
+        if (power->power < now) PowerState_set_power(power, now);
     }
     if (b->mailbox->ring.Waiting(0x40ba23a)) TacticalModule_read_notes(b);
     if (b->target == 0) {

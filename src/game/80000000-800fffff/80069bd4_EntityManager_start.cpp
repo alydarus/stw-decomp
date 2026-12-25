@@ -42,7 +42,7 @@ void EntityManager_log(EntityManager *m, const char *s);
 void KillzoneLinks_clear(void);
 void Reset__12RestartPointFv(S_804575a0 *p);
 void SceneLightingState_Reset(S_803d837c *p);
-u8 fn_800dc374(S_8038d3c8 *p);
+u8 GameState_IsOver(S_8038d3c8 *p);
 }
 
 struct EntityManager {
@@ -80,7 +80,7 @@ struct EntityManager {
     }
     void send(u32 id, EntityInterface *arg) {
         if (id == 0) return;
-        if (D_80478578->flags233.b1 || fn_800dc374(&D_8038d3c8)) return;
+        if (D_80478578->flags233.b1 || GameState_IsOver(&D_8038d3c8)) return;
         if (!started) return;
         if (!enabled) return;
         if (deferring) {

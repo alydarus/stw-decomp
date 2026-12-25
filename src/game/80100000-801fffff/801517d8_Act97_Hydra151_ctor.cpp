@@ -52,7 +52,7 @@ extern int sda_m6630;
 extern Character *sda_m7708;
 extern W *sda_m69c0;
 R *HydraHeads_Get(void);
-u8 Rage_is_active(void *);
+u8 PowerState_is_lightning_active(void *);
 void HydraHeads_RequestNextHead(R *, int);
 void HydraHeads_DestroyAll(R *);
 void HydraHeads_DestroyHead(R *, u8);
@@ -163,7 +163,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
         q->f54.b4 = 0;
     }
     x14 = 1.5f;
-    if ((a->anim.clip_id == 0xc4 || Rage_is_active(((void *)sda_m7708->power))) && (sda_m7708->state30c.b1 || D_803a64dc.xc2)) f = 1;
+    if ((a->anim.clip_id == 0xc4 || PowerState_is_lightning_active(((void *)sda_m7708->power))) && (sda_m7708->state30c.b1 || D_803a64dc.xc2)) f = 1;
     if (p4 && isA(a)) {
         n = 0;
         HydraHeads_RequestNextHead(HydraHeads_Get(), 1);
@@ -209,7 +209,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
         }
     } else {
         done = 1;
-        if (!Rage_is_active(((void *)sda_m7708->power))) n = 6;
+        if (!PowerState_is_lightning_active(((void *)sda_m7708->power))) n = 6;
         if (!isA(a)) {
             Hints_SetBossSituation(D_80448bc0, 1);
             if (a->char_type == CT_HYDRA) {

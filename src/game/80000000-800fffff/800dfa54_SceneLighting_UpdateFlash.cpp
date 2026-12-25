@@ -7,12 +7,12 @@ typedef unsigned int u32;
 typedef float f32;
 struct Color { u8 r, g, b, a; };
 struct SlowDown { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; };
-struct Zoom { f32 speed, end, pos; u8 active; int done; };
+struct ScreenFlash { f32 speed, end, pos; u8 active; int done; };
 struct Glow { f32 pos; int done; u8 active; };
 struct SceneLighting {
     char p0[0x112c];
     SlowDown slowDown;
-    Zoom zoom;
+    ScreenFlash screen_flash;
     Glow glow;
     Color base;       /* what the light goes back to */
     Color current;

@@ -30,7 +30,7 @@ typedef struct Clock { f32 now; f32 dt; char p8[0x10]; } Clock;
 
 extern Clock D_80360434;
 extern int sda_m6630;
-u8 PowerState_is_rage_full(PowerState *p);
+u8 PowerState_is_power_ready(PowerState *p);
 u8 attacker_in_front_of(Character *c, Character *a, f32 t);
 int Rng_int(int *rng, int n);
 void DodgeModule_break_off_attack(DodgeModule *c, Character *a);
@@ -62,7 +62,7 @@ void DodgeModule_on_attack(DodgeModule *c, Character *a, int how)
     s8 chance;
     int roll;
     u8 forced, tired;
-    if (a->power && a->power->guard && c->owner->power && PowerState_is_rage_full(c->owner->power)) return;
+    if (a->power && a->power->guard && c->owner->power && PowerState_is_power_ready(c->owner->power)) return;
     if (c->f4c.b0) return;
     if (c->cooldown > 0.0f) return;
     o = c->owner;

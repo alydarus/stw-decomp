@@ -22,6 +22,7 @@ PlayerProgress *PlayerProgress_ctor(PlayerProgress *p, struct Character *owner)
     PlayerProgress_InitScaleTables(p);
     ProgressionTable_Load(&p->level);
     p->level.max_health += D_803a7b14.health_points * 133 / 10;
+    /* ORIGINAL FAULT: power points only count when there are exactly 10. */
     if (D_803a7b14.power_points == 10) p->level.max_power += 100;
     sda_m7704 = 1.0f;
     p->timers[0] = 0.0f;

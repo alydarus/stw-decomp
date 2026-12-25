@@ -296,7 +296,7 @@ void Tactics_Reset(Health *h);
 void Character_SetInvincible(Character *c, int on);
 void PowerState_set_owner(PowerState *p, Character *c);
 void reset__10PowerStateFv(PowerState *p);
-void PowerState_clear_rage(PowerState *p);
+void PowerState_clear_power(PowerState *p);
 void Plasma_InitMedusaHair(void *o, Character *c);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
@@ -596,7 +596,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     }
     if (power) {
         reset__10PowerStateFv(power);
-        if (!full_power) PowerState_clear_rage(power);
+        if (!full_power) PowerState_clear_power(power);
     }
     if (saved) Character_RestoreSnapshot(this, saved);
     if (char_type == CT_THE_SPARTAN) {

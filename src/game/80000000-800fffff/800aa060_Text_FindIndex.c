@@ -14,5 +14,5 @@ u32 Text_FindIndex(const O_800aa060 *o, const char *name) {
             return i;
         }
     }
-    return 0;
+    return 0;    /* ORIGINAL FAULT: a name that is not in the list gives the first text. */
 }
