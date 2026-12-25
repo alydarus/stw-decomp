@@ -44,23 +44,23 @@ struct V4 {
 };
 
 /* three lists in small data; each destructor calls its own function */
-struct ListA {
+struct NearWaypointArray {
     void *p;
     int n;
-    ListA() : p(0), n(0) {}
-    ~ListA() { WaypointIndexBlock_Free(this); }
+    NearWaypointArray() : p(0), n(0) {}
+    ~NearWaypointArray() { WaypointIndexBlock_Free(this); }
 };
-struct ListB {
+struct LadderIndexArray {
     void *p;
     int n;
-    ListB() : p(0), n(0) {}
-    ~ListB() { LadderIndexArray_Free(this); }
+    LadderIndexArray() : p(0), n(0) {}
+    ~LadderIndexArray() { LadderIndexArray_Free(this); }
 };
-struct ListC {
+struct WaypointArray {
     void *p;
     int n;
-    ListC() : p(0), n(0) {}
-    ~ListC() { WaypointArray_Free(this); }
+    WaypointArray() : p(0), n(0) {}
+    ~WaypointArray() { WaypointArray_Free(this); }
 };
 
 struct Element {
@@ -80,9 +80,9 @@ static M44 D_80385a74(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f
 V4 D_80385ab4;
 V4 D_80385ac4;
 V4 D_80385ad4;
-static ListA sda_m7354;
-static ListB sda_m7348;
-static ListC sda_m733c;
+static NearWaypointArray sda_m7354;
+static LadderIndexArray sda_m7348;
+static WaypointArray sda_m733c;
 static Pool D_80385b08;
 static Pool D_803885b4;
 

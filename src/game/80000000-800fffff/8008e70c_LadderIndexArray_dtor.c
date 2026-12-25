@@ -10,7 +10,7 @@ typedef struct {
 void LadderIndexArray_Free(LadderIndexArray *);    /* frees the data */
 void Memory_Free(void *);    /* operator delete */
 
-LadderIndexArray *LadderIndexArray_dtor(LadderIndexArray *array, s16 free_it)
+LadderIndexArray *__dt__16LadderIndexArrayFv(LadderIndexArray *array, s16 free_it)
 {
     if (array) {
         LadderIndexArray_Free(array);

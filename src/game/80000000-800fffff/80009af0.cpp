@@ -25,7 +25,7 @@ template <class T> struct Pool {
     Pool *owner;
     u32 room;
     u32 count;
-    Pool(int size) : next(0), owner(0) {
+    Pool(u32 size) : next(0), owner(0) {
         room = size ? size : 8;
         count = 0;
         base = AllocBlock(room);

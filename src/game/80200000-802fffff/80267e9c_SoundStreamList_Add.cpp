@@ -35,7 +35,7 @@ struct SoundStreamList {
     u32 used;
     SoundStreamList(u32 n);
     void **Add();
-    void **Alloc(u32 n) { return (void **)new char[(n * 4 + 3) & ~3]; }
+    void **AllocItems(u32 n) { return (void **)new char[(n * 4 + 3) & ~3]; }
 };
 
 inline SoundStreamList::SoundStreamList(u32 n) {
@@ -43,7 +43,7 @@ inline SoundStreamList::SoundStreamList(u32 n) {
     prev = 0;
     cap = n ? n : 8;
     used = 0;
-    data = Alloc(cap);
+    data = AllocItems(cap);
 }
 
 inline void **SoundStreamList::Add() {

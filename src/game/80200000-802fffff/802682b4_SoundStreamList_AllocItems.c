@@ -17,6 +17,6 @@ static const char *emuStreamStateName[5] = {
 };
 extern char D_8033e2e8[];
 extern void *Memory_Alloc(unsigned int, char *, const char *, int, int);
-void *SoundStreamList_AllocItems(void *self, unsigned int n) {
+void *AllocItems__15SoundStreamListFUi(void *self, unsigned int n) {
     unsigned int s = n * 4; unsigned int w = (s + 3) >> 2; return Memory_Alloc(w * 4, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

@@ -29,7 +29,7 @@ inline void *operator new[](size_t s) { return Memory_Alloc(s, D_803115D0, "GC_H
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)operator new[]((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
+    Pool(u32 n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
     Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
     T *alloc(const T &v) {
         if (cnt < cap) return new (&base[cnt++]) T(v);

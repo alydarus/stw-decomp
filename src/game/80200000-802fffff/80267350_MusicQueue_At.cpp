@@ -25,7 +25,7 @@ extern "C" DTKTrack D_8033e298;
 extern "C" Music D_8044e3c8;
 extern "C" Pool<unsigned int> D_8044e3b4;
 /* Add is written out at 802674b4 */
-template <class T> struct MusicQueue { T *Add(const T &item); };
+struct MusicQueue { int *Add(const int &item); };
 
 extern "C" inline unsigned int *MusicQueue_At(Pool<unsigned int> *blk, unsigned int index) {
     if (index >= blk->capacity)
@@ -50,8 +50,8 @@ extern "C" void MusicStream_Play(T_802669e8 *player, char *name) {
     }
     if (D_8044e3b4.count == 0 || *MusicQueue_At(&D_8044e3b4, 0) != 0) {
         int none = 0;
-        ((MusicQueue<int> *)&D_8044e3b4)->Add(none);
+        ((MusicQueue *)&D_8044e3b4)->Add(none);
     }
-    ((MusicQueue<int> *)&D_8044e3b4)->Add((const int &)name);
+    ((MusicQueue *)&D_8044e3b4)->Add((const int &)name);
     D_8044e3c8.current = name;
 }

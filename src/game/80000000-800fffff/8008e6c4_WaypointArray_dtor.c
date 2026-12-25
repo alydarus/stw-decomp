@@ -10,7 +10,7 @@ typedef struct {
 void WaypointArray_Free(WaypointArray *);    /* frees the data */
 void Memory_Free(void *);    /* operator delete */
 
-WaypointArray *WaypointArray_dtor(WaypointArray *array, s16 free_it)
+WaypointArray *__dt__13WaypointArrayFv(WaypointArray *array, s16 free_it)
 {
     if (array) {
         WaypointArray_Free(array);

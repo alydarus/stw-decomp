@@ -32,7 +32,7 @@ struct MusicTrackList {
     u32 used;
     MusicTrackList(u32 n);
     E *Add();
-    E *Alloc(u32 n) { return (E *)new char[(n * sizeof(E) + 3) & ~3]; }
+    E *AllocItems(u32 n) { return (E *)new char[(n * sizeof(E) + 3) & ~3]; }
 };
 
 inline MusicTrackList::MusicTrackList(u32 n) {
@@ -40,7 +40,7 @@ inline MusicTrackList::MusicTrackList(u32 n) {
     prev = 0;
     cap = n ? n : 8;
     used = 0;
-    data = Alloc(cap);
+    data = AllocItems(cap);
 }
 
 inline E *MusicTrackList::Add() {

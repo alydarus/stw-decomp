@@ -24,7 +24,7 @@ inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80311570, "GC_H
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocBlock(u32 n) { return (T *)operator new[]((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocBlock(cap); }
+    Pool(u32 n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocBlock(cap); }
     Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocBlock(cap); }
     void push(const T &v, u32 n) {
         if (cnt + n <= cap) { while (n--) new (&base[cnt++]) T(v); return; }

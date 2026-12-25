@@ -31,12 +31,12 @@ struct ActionList {
     ActionList *prev;
     u32 cap;
     u32 used;
-    ActionList(u32 n);
+    ActionList(int n);
     void **NewItem();
     void **Alloc(u32 n) { return (void **)new char[(n * 4 + 3) & ~3]; }
 };
 
-inline ActionList::ActionList(u32 n) {
+inline ActionList::ActionList(int n) {
     next = 0;
     prev = 0;
     cap = n ? n : 8;

@@ -10,7 +10,7 @@ typedef struct {
 void WaypointIndexBlock_Free(NearWaypointArray *);    /* frees the data */
 void Memory_Free(void *);    /* operator delete */
 
-NearWaypointArray *NearWaypointArray_dtor(NearWaypointArray *array, s16 free_it)
+NearWaypointArray *__dt__17NearWaypointArrayFv(NearWaypointArray *array, s16 free_it)
 {
     if (array) {
         WaypointIndexBlock_Free(array);

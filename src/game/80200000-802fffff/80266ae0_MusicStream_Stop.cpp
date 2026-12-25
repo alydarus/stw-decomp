@@ -9,7 +9,7 @@ typedef struct {
 } Music;
 
 /* Add is written out at 802674b4 */
-template <class T> struct MusicQueue { T *Add(const T &item); };
+struct MusicQueue { int *Add(const int &item); };
 extern "C" {
 extern char D_8044e3b4[];
 extern Music D_8044e3c8;
@@ -20,7 +20,7 @@ void MusicStream_Stop(void *unused) {
 
     Clear__10MusicQueueFv(D_8044e3b4);
     none = 0;
-    ((MusicQueue<int> *)D_8044e3b4)->Add(none);
+    ((MusicQueue *)D_8044e3b4)->Add(none);
     D_8044e3c8.current = 0;
 }
 }

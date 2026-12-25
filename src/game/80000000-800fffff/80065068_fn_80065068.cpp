@@ -8,9 +8,9 @@
  * GC .ctors entry 0x802ddf6c points to 0x80065068; the catalogue supplies the unit initialiser name.
  * GC 8003c7f4 passes this to Array_Free_skeleton; 8003c88c reads the owned pointer and 8003c8a0..8003c8a4 clear both fields.
  * GC 80064060..80064080 and 80064000..80064020 release x0 with Memory_Free and clear x0/x4; all three destructors then test the deletion flag.
- * GC 8006511c lis r3, -0x7ffc references __dt__10T_804786e0Fv.
- * GC 800651c8 lis r3, -0x7ffa references __dt__10T_804786e8Fv.
- * GC 800651ec lis r3, -0x7ffa references __dt__10T_804786f0Fv.
+ * GC 8006511c lis r3, -0x7ffc references __dt__10ByteArrayFv.
+ * GC 800651c8 lis r3, -0x7ffa references __dt__10NameArrayFv.
+ * GC 800651ec lis r3, -0x7ffa references __dt__10EntityPointerArrayFv.
  * GC 800651bc calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */
 #include "match/ctx.h"
@@ -39,32 +39,32 @@ struct M44 {
     }
 };
 
-extern "C" void Clear__9ByteArrayFv(struct T_804786e0 *);
+extern "C" void Clear__9ByteArrayFv(struct ByteArray *);
 extern "C" void Memory_Free(void *);
 
-struct T_804786e0 {
+struct ByteArray {
     void *x0;
     int x4;
-    T_804786e0() : x0(0), x4(0) {}
-    ~T_804786e0() { Clear__9ByteArrayFv(this); }
+    ByteArray() : x0(0), x4(0) {}
+    ~ByteArray() { Clear__9ByteArrayFv(this); }
 };
 
-struct T_804786e8 {
+struct NameArray {
     void *x0;
     int x4;
-    T_804786e8() : x0(0), x4(0) {}
-    ~T_804786e8() {
+    NameArray() : x0(0), x4(0) {}
+    ~NameArray() {
         if (x0) Memory_Free(x0);
         x0 = 0;
         x4 = 0;
     }
 };
 
-struct T_804786f0 {
+struct EntityPointerArray {
     void *x0;
     int x4;
-    T_804786f0() : x0(0), x4(0) {}
-    ~T_804786f0() {
+    EntityPointerArray() : x0(0), x4(0) {}
+    ~EntityPointerArray() {
         if (x0) Memory_Free(x0);
         x0 = 0;
         x4 = 0;
@@ -75,6 +75,6 @@ static H16 sda_m75a8(0x7fff);
 static H16 sda_m75a4(0x4000);
 static RGB5A1 D_80359fa8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_80359fb4(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-T_804786e0 sda_m75a0;
-T_804786e8 sda_m7598;
-T_804786f0 sda_m7590;
+ByteArray sda_m75a0;
+NameArray sda_m7598;
+EntityPointerArray sda_m7590;

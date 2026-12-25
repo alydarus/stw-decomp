@@ -30,18 +30,18 @@ void *LoadSampleBank(char *table, char *data, const char *name, u32 size) {
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
 inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)operator new[]((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc(const T &v) {
-        if (cnt < cap) return new (&base[cnt++]) T(v);
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc(v);
+struct S50 { int w[20]; };
+struct SoundSampleList {
+    S50 *base; SoundSampleList *next; SoundSampleList *owner; u32 cap; u32 cnt;
+    S50 *AllocItems(u32 n) { return (S50 *)operator new[]((n * sizeof(S50) + 3) & ~3); }
+    SoundSampleList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocItems(cap); }
+    SoundSampleList() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocItems(cap); }
+    S50 *Append(const S50 &v) {
+        if (cnt < cap) return new (&base[cnt++]) S50(v);
+        if (next == 0) { next = new SoundSampleList(cap * 2); next->owner = this; }
+        return next->Append(v);
     }
 };
-struct S50 { int w[20]; };
 
 /* one caller, so that the compiler writes the member function out */
-S50 *Use(Pool<S50> *p, const S50 &v) { return p->alloc(v); }
+S50 *Use(SoundSampleList *p, const S50 &v) { return p->Append(v); }
