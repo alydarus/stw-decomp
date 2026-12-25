@@ -64,7 +64,6 @@ addr,name,signature,cls
 800856b8,clr_bits,void fn_800856b8(int a),clean
 80085700,PathQueue_PopCheapest,Node PathQueue_PopCheapest(Queue *q),clean
 80085800,PathQueue_Push,"bool PathQueue_Push(PriorityQueue *q, const Link *e)",clean
-80085a20,WaypointAStarArray_dtor,"void *WaypointAStarArray_dtor(void *arg0, s16 arg1)",clean
 80085a68,HullSet_SweepTest,"int HullSet_SweepTest(const HullSet *set, const Vec3 *p, const Vec3 *d, int list, f32 r)",clean
 80085eb8,HullSet_Sweep,"int HullSet_Sweep(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, int list, f32 r)",clean
 800863cc,HullSet_SweepTestExtra,"int HullSet_SweepTestExtra(HullSet *o, const V3 *p, const V3 *d, float t)",clean
@@ -76,7 +75,7 @@ addr,name,signature,cls
 800882b4,HullSet_SweepTestSkip8000,"int HullSet_SweepTestSkip8000(const HullSet *set, const Vec3 *p, const Vec3 *d, u8 skip, f32 r)",clean
 80088704,HullSet_SweepSkip8000,"int HullSet_SweepSkip8000(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, u8 skip, f32 r)",clean
 80088c2c,Profiler_StartFrame,void Profiler_StartFrame(),clean
-80088c8c,Profiler_Mark,"void Profiler_Mark(const unsigned char *s, int ch)",clean
+80088c8c,Profiler_Mark,"void Profiler_Mark(const C *s, int ch)",clean
 80088d7c,Profiler_AramTransferStarted,void Profiler_AramTransferStarted(void),clean
 80088e3c,Profiler_AramTransferDone,void Profiler_AramTransferDone(void),clean
 80088efc,Profiler_EndFrame,void Profiler_EndFrame(void),clean
@@ -139,17 +138,17 @@ addr,name,signature,cls
 8008d400,PathCache_Store,"void PathCache_Store(s16 x, s16 y, Obj * __restrict o)",clean
 8008d79c,PathCache_Load,"bool PathCache_Load(s16 a, s16 b, PathBody *q)",clean
 8008d970,Ent_LADDER_GetPosition,void *Ent_LADDER_GetPosition(Object_8008d970 *p),clean
-8008d978,SortItems,"void SortItems(Sorter *sorter, Item *item, int low, int high, Compare compare, int cutoff)",clean
-8008d9cc,QuickSortItems,"void QuickSortItems(S *s, E *a, int lo, int hi, Cmp cmp, const int &cutoff)",clean
+8008d978,SortItems,"void SortItems(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp, int cutoff)",clean
+8008d9cc,QuickSortItems,"void QuickSortItems(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp, const int &cutoff)",clean
 8008e1e4,SwapItems,"void SwapItems(struct S *s, struct E *tab, const int *ip, const int *jp)",clean
-8008e230,t2,"void fn_8008e230(T8008e230 *d, const T8008e230 *s)",clean
-8008e24c,QuickSortItem_Assign,"void QuickSortItem_Assign(E *dst, const E *src)",clean
-8008e260,QuickSortKey_Copy,"void QuickSortKey_Copy(Key *dst, const Key *src)",clean
+8008e230,t2,"void __ct__13QuickSortItemFRC13QuickSortItem(T8008e230 *d, const T8008e230 *s)",clean
+8008e24c,QuickSortItem_Assign,"void __as__13QuickSortItemFRC13QuickSortItem(E *dst, const E *src)",clean
+8008e260,QuickSortKey_Copy,"void __ct__12QuickSortKeyFRC12QuickSortKey(Key *dst, const Key *src)",clean
 8008e274,InsertionSortItems,"void InsertionSortItems(S *o, E *arr, int n, Cmp cmp)",clean
-8008e33c,MedianOfThree,"E MedianOfThree(S *s, E *a, int lo, int hi, Cmp cmp)",clean
-8008e6c4,WaypointArray_dtor,"WaypointArray *WaypointArray_dtor(WaypointArray *array, s16 free_it)",clean
-8008e70c,LadderIndexArray_dtor,"LadderIndexArray *LadderIndexArray_dtor(LadderIndexArray *array, s16 free_it)",clean
-8008e754,NearWaypointArray_dtor,"NearWaypointArray *NearWaypointArray_dtor(NearWaypointArray *array, s16 free_it)",clean
+8008e33c,MedianOfThree,"QuickSortItem MedianOfThree(S *s, QuickSortItem *a, int lo, int hi, Cmp cmp)",clean
+8008e6c4,WaypointArray_dtor,"WaypointArray *__dt__13WaypointArrayFv(WaypointArray *array, s16 free_it)",clean
+8008e70c,LadderIndexArray_dtor,"LadderIndexArray *__dt__16LadderIndexArrayFv(LadderIndexArray *array, s16 free_it)",clean
+8008e754,NearWaypointArray_dtor,"NearWaypointArray *__dt__17NearWaypointArrayFv(NearWaypointArray *array, s16 free_it)",clean
 8008e79c,CharacterKind_ctor,CharacterKind *__ct__13CharacterKindFv(CharacterKind *kind),clean
 8008e85c,CharacterKind_SetStone,void CharacterKind_SetStone(CharacterKind *kind),clean
 8008e868,CharacterKind_ClearStone,void CharacterKind_ClearStone(CharacterKind *kind),clean
@@ -380,7 +379,6 @@ addr,name,signature,cls
 800ab500,AllianceGroups_GetLimit,"int AllianceGroups_GetLimit(S *s, unsigned char i)",clean
 800ab510,AllianceGroups_ClearLimit,"void *AllianceGroups_ClearLimit(char *a0, int a1)",clean
 800ab524,AllianceGroups_IsLimitReached,"int AllianceGroups_IsLimitReached(O *o, u8 i)",clean
-800ab880,AllianceGroups_dtor,"void *AllianceGroups_dtor(void *arg0, s16 arg1)",clean
 800ab8bc,Aram_StoreDone,void Aram_StoreDone(void),clean
 800ab8c8,Aram_Store,"int Aram_Store(void *data, int size)",clean
 800ab958,MatrixBlock_TransferDone,void MatrixBlock_TransferDone(Request *r),clean
@@ -855,7 +853,6 @@ addr,name,signature,cls
 800e309c,PathSlots_Release,"void PathSlots_Release(Pool *pool, PathBody *walker)",clean
 800e30bc,PathSlots_StartFrame,void PathSlots_StartFrame(O800e30bc *o),clean
 800e3100,PathPoints_SetBuffer,"void PathPoints_SetBuffer(O *o, void *data, s32 capacity, s32 arg3)",clean
-800e3304,PathSlot_ctor,void PathSlot_ctor(Object_800e3304 *p),clean
 800e3310,LadonEffects_InitSprites,"void LadonEffects_InitSprites(T *t, int n, const Ob *o)",clean
 800e35f8,LadonEffects_Remove,"void LadonEffects_Remove(P *p, int idx)",clean
 800e36a4,LadonEffects_StopEmitting,"void LadonEffects_StopEmitting(Object *o, int i)",clean
@@ -898,7 +895,6 @@ addr,name,signature,cls
 800e8060,TacticalModule_update_handler,void TacticalModule_update_handler(void *m),clean
 800e80c8,DebugPause_Reset,void DebugPause_Reset(DebugPause *pause),clean
 800e828c,DebugPause_CloseMenus,void DebugPause_CloseMenus(void *unused),clean
-800e86a0,QaText_dtor,"void *QaText_dtor(void *arg0, s16 arg1)",clean
 800e86e8,QaText_Reset,void QaText_Reset(void *text),clean
 800e8708,QaText_Enable,void QaText_Enable(s8 *arg0),clean
 800e8714,QaText_Hide,void QaText_Hide(T_803a3028 *text),clean
@@ -1107,283 +1103,283 @@ addr,name,signature,cls
 800f78c8,EndCheckActionList_FreeData,"void EndCheckActionList_FreeData(void *arg0, void *arg1)",clean
 800f78ec,EndCheckActionList_DestroyItems,void EndCheckActionList_DestroyItems(V *t),clean
 800f79bc,EndCheckActionList_ctor,"V *__ct__18EndCheckActionListFi(V *t, unsigned c)",clean
-800f7a20,EndCheckActionList_Alloc,"void *EndCheckActionList_Alloc(void *arg0, s32 arg1)",clean
+800f7a20,EndCheckActionList_Alloc,"void *Alloc__18EndCheckActionListFUi(void *arg0, s32 arg1)",clean
 800f7a4c,CheckRemovalActionList_dtor,"V *CheckRemovalActionList_dtor(V *t, short f)",clean
 800f7ab4,CheckRemovalActionList_FreeData,"void CheckRemovalActionList_FreeData(void *arg0, void *arg1)",clean
 800f7ad8,CheckRemovalActionList_DestroyItems,void CheckRemovalActionList_DestroyItems(V *t),clean
 800f7ba8,CheckRemovalActionList_ctor,"V *__ct__22CheckRemovalActionListFi(V *t, unsigned c)",clean
-800f7c0c,CheckRemovalActionList_Alloc,"void *CheckRemovalActionList_Alloc(void *arg0, s32 arg1)",clean
+800f7c0c,CheckRemovalActionList_Alloc,"void *Alloc__22CheckRemovalActionListFUi(void *arg0, s32 arg1)",clean
 800f7c38,DeleteSaveActionList_dtor,"V *DeleteSaveActionList_dtor(V *t, short f)",clean
 800f7ca0,DeleteSaveActionList_FreeData,"void DeleteSaveActionList_FreeData(void *arg0, void *arg1)",clean
 800f7cc4,DeleteSaveActionList_DestroyItems,void DeleteSaveActionList_DestroyItems(V *t),clean
 800f7d94,DeleteSaveActionList_ctor,"V *__ct__20DeleteSaveActionListFi(V *t, unsigned c)",clean
-800f7df8,DeleteSaveActionList_Alloc,"void *DeleteSaveActionList_Alloc(void *arg0, s32 arg1)",clean
+800f7df8,DeleteSaveActionList_Alloc,"void *Alloc__20DeleteSaveActionListFUi(void *arg0, s32 arg1)",clean
 800f7e24,RebootToOsActionList_dtor,"V *RebootToOsActionList_dtor(V *t, short f)",clean
 800f7e8c,RebootToOsActionList_FreeData,"void RebootToOsActionList_FreeData(void *arg0, void *arg1)",clean
 800f7eb0,RebootToOsActionList_DestroyItems,void RebootToOsActionList_DestroyItems(V *t),clean
 800f7f80,RebootToOsActionList_ctor,"V *__ct__20RebootToOsActionListFi(V *t, unsigned c)",clean
-800f7fe4,RebootToOsActionList_Alloc,"void *RebootToOsActionList_Alloc(void *arg0, s32 arg1)",clean
+800f7fe4,RebootToOsActionList_Alloc,"void *Alloc__20RebootToOsActionListFUi(void *arg0, s32 arg1)",clean
 800f8010,ResetPosActionList_dtor,"V *ResetPosActionList_dtor(V *t, short f)",clean
 800f8078,ResetPosActionList_FreeData,"void ResetPosActionList_FreeData(void *arg0, void *arg1)",clean
 800f809c,ResetPosActionList_DestroyItems,void ResetPosActionList_DestroyItems(V *t),clean
 800f8114,ResetPosAction_dtor,"V *ResetPosAction_dtor(V *t, short f)",clean
 800f816c,ResetPosActionList_ctor,"V *__ct__18ResetPosActionListFi(V *t, unsigned c)",clean
-800f81d0,ResetPosActionList_Alloc,"void *ResetPosActionList_Alloc(void *arg0, s32 arg1)",clean
+800f81d0,ResetPosActionList_Alloc,"void *Alloc__18ResetPosActionListFUi(void *arg0, s32 arg1)",clean
 800f81fc,TranslateSimpleActionList_dtor,"C *TranslateSimpleActionList_dtor(C *block, short releaseBlock)",clean
 800f8264,TranslateSimpleActionList_FreeData,"void TranslateSimpleActionList_FreeData(void *arg0, void *arg1)",clean
 800f8288,TranslateSimpleActionList_DestroyItems,void TranslateSimpleActionList_DestroyItems(C *block),clean
 800f8300,TranslateSimpleAction_dtor,"V *TranslateSimpleAction_dtor(V *t, short f)",clean
 800f8358,TranslateSimpleActionList_ctor,"V *__ct__25TranslateSimpleActionListFi(V *t, unsigned c)",clean
-800f83bc,TranslateSimpleActionList_Alloc,"void *TranslateSimpleActionList_Alloc(void *arg0, s32 arg1)",clean
+800f83bc,TranslateSimpleActionList_Alloc,"void *Alloc__25TranslateSimpleActionListFUi(void *arg0, s32 arg1)",clean
 800f83e8,ResizeSimpleActionList_dtor,"C *ResizeSimpleActionList_dtor(C *block, short releaseBlock)",clean
 800f8450,ResizeSimpleActionList_FreeData,"void ResizeSimpleActionList_FreeData(void *arg0, void *arg1)",clean
 800f8474,ResizeSimpleActionList_DestroyItems,void ResizeSimpleActionList_DestroyItems(C *c),clean
 800f84ec,ResizeSimpleAction_dtor,"V *ResizeSimpleAction_dtor(V *t, short f)",clean
 800f8544,ResizeSimpleActionList_ctor,"V *__ct__22ResizeSimpleActionListFi(V *t, unsigned c)",clean
-800f85a8,ResizeSimpleActionList_Alloc,"void *ResizeSimpleActionList_Alloc(void *arg0, s32 arg1)",clean
+800f85a8,ResizeSimpleActionList_Alloc,"void *Alloc__22ResizeSimpleActionListFUi(void *arg0, s32 arg1)",clean
 800f85d4,AnimateFromActionList_dtor,"C *AnimateFromActionList_dtor(C *block, short releaseBlock)",clean
 800f863c,AnimateFromActionList_FreeData,"void AnimateFromActionList_FreeData(void *arg0, void *arg1)",clean
 800f8660,AnimateFromActionList_DestroyItems,void AnimateFromActionList_DestroyItems(C *c),clean
 800f86d8,AnimateFromAction_dtor,"V *AnimateFromAction_dtor(V *t, short f)",clean
 800f8730,AnimateFromActionList_ctor,"V *__ct__21AnimateFromActionListFi(V *t, unsigned c)",clean
-800f8794,AnimateFromActionList_Alloc,"void *AnimateFromActionList_Alloc(void *arg0, s32 arg1)",clean
+800f8794,AnimateFromActionList_Alloc,"void *Alloc__21AnimateFromActionListFUi(void *arg0, s32 arg1)",clean
 800f87c0,ResetSpartanActionList_dtor,"V *ResetSpartanActionList_dtor(V *t, short f)",clean
 800f8828,ResetSpartanActionList_FreeData,"void ResetSpartanActionList_FreeData(void *arg0, void *arg1)",clean
 800f884c,ResetSpartanActionList_DestroyItems,void ResetSpartanActionList_DestroyItems(V *t),clean
 800f88c4,ResetSpartanAction_dtor,"V *ResetSpartanAction_dtor(V *t, short f)",clean
 800f891c,ResetSpartanActionList_ctor,"V *__ct__22ResetSpartanActionListFi(V *t, unsigned c)",clean
-800f8980,ResetSpartanActionList_Alloc,"void *ResetSpartanActionList_Alloc(void *arg0, s32 arg1)",clean
+800f8980,ResetSpartanActionList_Alloc,"void *Alloc__22ResetSpartanActionListFUi(void *arg0, s32 arg1)",clean
 800f89ac,TransitionActionList_dtor,"V *TransitionActionList_dtor(V *t, short f)",clean
 800f8a14,TransitionActionList_FreeData,"void TransitionActionList_FreeData(void *arg0, void *arg1)",clean
 800f8a38,TransitionActionList_DestroyItems,void TransitionActionList_DestroyItems(V *t),clean
 800f8ab0,TransitionAction_dtor,"V *TransitionAction_dtor(V *t, short f)",clean
 800f8b08,TransitionActionList_ctor,"V *__ct__20TransitionActionListFi(V *t, unsigned c)",clean
-800f8b6c,TransitionActionList_Alloc,"void *TransitionActionList_Alloc(void *arg0, s32 arg1)",clean
+800f8b6c,TransitionActionList_Alloc,"void *Alloc__20TransitionActionListFUi(void *arg0, s32 arg1)",clean
 800f8b98,TranslateActionList_dtor,"C *TranslateActionList_dtor(C *block, short releaseBlock)",clean
 800f8c00,TranslateActionList_FreeData,"void TranslateActionList_FreeData(void *arg0, void *arg1)",clean
 800f8c24,TranslateActionList_DestroyItems,void TranslateActionList_DestroyItems(C *c),clean
 800f8c9c,TranslateAction_dtor,"V *TranslateAction_dtor(V *t, short f)",clean
 800f8cf4,TranslateActionList_ctor,"V *__ct__19TranslateActionListFi(V *t, unsigned c)",clean
-800f8d58,TranslateActionList_Alloc,"void *TranslateActionList_Alloc(void *arg0, s32 arg1)",clean
+800f8d58,TranslateActionList_Alloc,"void *Alloc__19TranslateActionListFUi(void *arg0, s32 arg1)",clean
 800f8d84,SaveConfigQActionList_dtor,"V *SaveConfigQActionList_dtor(V *t, short f)",clean
 800f8dec,SaveConfigQActionList_FreeData,"void SaveConfigQActionList_FreeData(void *arg0, void *arg1)",clean
 800f8e10,SaveConfigQActionList_DestroyItems,void SaveConfigQActionList_DestroyItems(V *t),clean
 800f8e88,SaveConfigQAction_dtor,"V *SaveConfigQAction_dtor(V *t, short f)",clean
 800f8ee0,SaveConfigQActionList_ctor,"V *__ct__21SaveConfigQActionListFi(V *t, unsigned c)",clean
-800f8f44,SaveConfigQActionList_Alloc,"void *SaveConfigQActionList_Alloc(void *arg0, s32 arg1)",clean
+800f8f44,SaveConfigQActionList_Alloc,"void *Alloc__21SaveConfigQActionListFUi(void *arg0, s32 arg1)",clean
 800f8f70,LoadConfigQActionList_dtor,"V *LoadConfigQActionList_dtor(V *t, short f)",clean
 800f8fd8,LoadConfigQActionList_FreeData,"void LoadConfigQActionList_FreeData(void *arg0, void *arg1)",clean
 800f8ffc,LoadConfigQActionList_DestroyItems,void LoadConfigQActionList_DestroyItems(V *t),clean
 800f9074,LoadConfigQAction_dtor,"V *LoadConfigQAction_dtor(V *t, short f)",clean
 800f90cc,LoadConfigQActionList_ctor,"V *__ct__21LoadConfigQActionListFi(V *t, unsigned c)",clean
-800f9130,LoadConfigQActionList_Alloc,"void *LoadConfigQActionList_Alloc(void *arg0, s32 arg1)",clean
+800f9130,LoadConfigQActionList_Alloc,"void *Alloc__21LoadConfigQActionListFUi(void *arg0, s32 arg1)",clean
 800f915c,SaveConfigActionList_dtor,"V *SaveConfigActionList_dtor(V *t, short f)",clean
 800f91c4,SaveConfigActionList_FreeData,"void SaveConfigActionList_FreeData(void *arg0, void *arg1)",clean
 800f91e8,SaveConfigActionList_DestroyItems,void SaveConfigActionList_DestroyItems(V *t),clean
 800f9260,SaveConfigAction_dtor,"V *SaveConfigAction_dtor(V *t, short f)",clean
 800f92b8,SaveConfigActionList_ctor,"V *__ct__20SaveConfigActionListFi(V *t, unsigned c)",clean
-800f931c,SaveConfigActionList_Alloc,"void *SaveConfigActionList_Alloc(void *arg0, s32 arg1)",clean
+800f931c,SaveConfigActionList_Alloc,"void *Alloc__20SaveConfigActionListFUi(void *arg0, s32 arg1)",clean
 800f9348,LoadConfigActionList_dtor,"V *LoadConfigActionList_dtor(V *t, short f)",clean
 800f93b0,LoadConfigActionList_FreeData,"void LoadConfigActionList_FreeData(void *arg0, void *arg1)",clean
 800f93d4,LoadConfigActionList_DestroyItems,void LoadConfigActionList_DestroyItems(V *t),clean
 800f944c,LoadConfigAction_dtor,"V *LoadConfigAction_dtor(V *t, short f)",clean
 800f94a4,LoadConfigActionList_ctor,"V *__ct__20LoadConfigActionListFi(V *t, unsigned c)",clean
-800f9508,LoadConfigActionList_Alloc,"void *LoadConfigActionList_Alloc(void *arg0, s32 arg1)",clean
+800f9508,LoadConfigActionList_Alloc,"void *Alloc__20LoadConfigActionListFUi(void *arg0, s32 arg1)",clean
 800f9534,SaveQActionList_dtor,"V *SaveQActionList_dtor(V *t, short f)",clean
 800f959c,SaveQActionList_FreeData,"void SaveQActionList_FreeData(void *arg0, void *arg1)",clean
 800f95c0,SaveQActionList_DestroyItems,void SaveQActionList_DestroyItems(V *t),clean
 800f9638,SaveQAction_dtor,"V *SaveQAction_dtor(V *t, short f)",clean
 800f9690,SaveQActionList_ctor,"V *__ct__15SaveQActionListFi(V *t, unsigned c)",clean
-800f96f4,SaveQActionList_Alloc,"void *SaveQActionList_Alloc(void *arg0, s32 arg1)",clean
+800f96f4,SaveQActionList_Alloc,"void *Alloc__15SaveQActionListFUi(void *arg0, s32 arg1)",clean
 800f9720,LoadQActionList_dtor,"V *LoadQActionList_dtor(V *t, short f)",clean
 800f9788,LoadQActionList_FreeData,"void LoadQActionList_FreeData(void *arg0, void *arg1)",clean
 800f97ac,LoadQActionList_DestroyItems,void LoadQActionList_DestroyItems(V *t),clean
 800f9824,LoadQAction_dtor,"V *LoadQAction_dtor(V *t, short f)",clean
 800f987c,LoadQActionList_ctor,"V *__ct__15LoadQActionListFi(V *t, unsigned c)",clean
-800f98e0,LoadQActionList_Alloc,"void *LoadQActionList_Alloc(void *arg0, s32 arg1)",clean
+800f98e0,LoadQActionList_Alloc,"void *Alloc__15LoadQActionListFUi(void *arg0, s32 arg1)",clean
 800f990c,FormatCardQActionList_dtor,"V *FormatCardQActionList_dtor(V *t, short f)",clean
 800f9974,FormatCardQActionList_FreeData,"void FormatCardQActionList_FreeData(void *arg0, void *arg1)",clean
 800f9998,FormatCardQActionList_DestroyItems,void FormatCardQActionList_DestroyItems(V *t),clean
 800f9a10,FormatCardQAction_dtor,"V *FormatCardQAction_dtor(V *t, short f)",clean
 800f9a68,FormatCardQActionList_ctor,"V *__ct__21FormatCardQActionListFi(V *t, unsigned c)",clean
-800f9acc,FormatCardQActionList_Alloc,"void *FormatCardQActionList_Alloc(void *arg0, s32 arg1)",clean
+800f9acc,FormatCardQActionList_Alloc,"void *Alloc__21FormatCardQActionListFUi(void *arg0, s32 arg1)",clean
 800f9af8,ReadMemoryCardQActionList_dtor,"V *ReadMemoryCardQActionList_dtor(V *t, short f)",clean
 800f9b60,ReadMemoryCardQActionList_FreeData,"void ReadMemoryCardQActionList_FreeData(void *arg0, void *arg1)",clean
 800f9b84,ReadMemoryCardQActionList_DestroyItems,void ReadMemoryCardQActionList_DestroyItems(V *t),clean
 800f9bfc,ReadMemoryCardQAction_dtor,"V *ReadMemoryCardQAction_dtor(V *t, short f)",clean
 800f9c54,ReadMemoryCardQActionList_ctor,"V *__ct__25ReadMemoryCardQActionListFi(V *t, unsigned c)",clean
-800f9cb8,ReadMemoryCardQActionList_Alloc,"void *ReadMemoryCardQActionList_Alloc(void *arg0, s32 arg1)",clean
+800f9cb8,ReadMemoryCardQActionList_Alloc,"void *Alloc__25ReadMemoryCardQActionListFUi(void *arg0, s32 arg1)",clean
 800f9ce4,SaveActionList_dtor,"V *SaveActionList_dtor(V *t, short f)",clean
 800f9d4c,SaveActionList_FreeData,"void SaveActionList_FreeData(void *arg0, void *arg1)",clean
 800f9d70,SaveActionList_DestroyItems,void SaveActionList_DestroyItems(V *t),clean
 800f9de8,SaveAction_dtor,"V *SaveAction_dtor(V *t, short f)",clean
 800f9e40,SaveActionList_ctor,"V *__ct__14SaveActionListFi(V *t, unsigned c)",clean
-800f9ea4,SaveActionList_Alloc,"void *SaveActionList_Alloc(void *arg0, s32 arg1)",clean
+800f9ea4,SaveActionList_Alloc,"void *Alloc__14SaveActionListFUi(void *arg0, s32 arg1)",clean
 800f9ed0,LoadActionList_dtor,"V *LoadActionList_dtor(V *t, short f)",clean
 800f9f38,LoadActionList_FreeData,"void LoadActionList_FreeData(void *arg0, void *arg1)",clean
 800f9f5c,LoadActionList_DestroyItems,void LoadActionList_DestroyItems(V *t),clean
 800f9fd4,LoadAction_dtor,"V *LoadAction_dtor(V *t, short f)",clean
 800fa02c,LoadActionList_ctor,"V *__ct__14LoadActionListFi(V *t, unsigned c)",clean
-800fa090,LoadActionList_Alloc,"void *LoadActionList_Alloc(void *arg0, s32 arg1)",clean
+800fa090,LoadActionList_Alloc,"void *Alloc__14LoadActionListFUi(void *arg0, s32 arg1)",clean
 800fa0bc,FormatCardActionList_dtor,"V *FormatCardActionList_dtor(V *t, short f)",clean
 800fa124,FormatCardActionList_FreeData,"void FormatCardActionList_FreeData(void *arg0, void *arg1)",clean
 800fa148,FormatCardActionList_DestroyItems,void FormatCardActionList_DestroyItems(V *t),clean
 800fa1c0,FormatCardAction_dtor,"V *FormatCardAction_dtor(V *t, short f)",clean
 800fa218,FormatCardActionList_ctor,"V *__ct__20FormatCardActionListFi(V *t, unsigned c)",clean
-800fa27c,FormatCardActionList_Alloc,"void *FormatCardActionList_Alloc(void *arg0, s32 arg1)",clean
+800fa27c,FormatCardActionList_Alloc,"void *Alloc__20FormatCardActionListFUi(void *arg0, s32 arg1)",clean
 800fa2a8,ReadMemoryCardActionList_dtor,"V *ReadMemoryCardActionList_dtor(V *t, short f)",clean
 800fa310,ReadMemoryCardActionList_FreeData,"void ReadMemoryCardActionList_FreeData(void *arg0, void *arg1)",clean
 800fa334,ReadMemoryCardActionList_DestroyItems,void ReadMemoryCardActionList_DestroyItems(V *t),clean
 800fa3ac,ReadMemoryCardAction_dtor,"V *ReadMemoryCardAction_dtor(V *t, short f)",clean
 800fa404,ReadMemoryCardActionList_ctor,"V *__ct__24ReadMemoryCardActionListFi(V *t, unsigned c)",clean
-800fa468,ReadMemoryCardActionList_Alloc,"void *ReadMemoryCardActionList_Alloc(void *arg0, s32 arg1)",clean
+800fa468,ReadMemoryCardActionList_Alloc,"void *Alloc__24ReadMemoryCardActionListFUi(void *arg0, s32 arg1)",clean
 800fa494,RunActionsActionList_dtor,"V *RunActionsActionList_dtor(V *t, short f)",clean
 800fa4fc,RunActionsActionList_FreeData,"void RunActionsActionList_FreeData(void *arg0, void *arg1)",clean
 800fa520,RunActionsActionList_DestroyItems,void RunActionsActionList_DestroyItems(V *t),clean
 800fa598,RunActionsAction_dtor,"V *RunActionsAction_dtor(V *t, short f)",clean
 800fa5f0,RunActionsActionList_ctor,"V *__ct__20RunActionsActionListFi(V *t, unsigned c)",clean
-800fa654,RunActionsActionList_Alloc,"void *RunActionsActionList_Alloc(void *arg0, s32 arg1)",clean
+800fa654,RunActionsActionList_Alloc,"void *Alloc__20RunActionsActionListFUi(void *arg0, s32 arg1)",clean
 800fa680,LevelActionList_dtor,"C *LevelActionList_dtor(C *block, short releaseBlock)",clean
 800fa6e8,LevelActionList_FreeData,"void LevelActionList_FreeData(void *arg0, void *arg1)",clean
 800fa70c,LevelActionList_DestroyItems,void LevelActionList_DestroyItems(C *c),clean
 800fa784,LevelAction_dtor,"V *LevelAction_dtor(V *t, short f)",clean
 800fa7dc,LevelActionList_ctor,"V *__ct__15LevelActionListFi(V *t, unsigned c)",clean
-800fa840,LevelActionList_Alloc,"void *LevelActionList_Alloc(void *arg0, s32 arg1)",clean
+800fa840,LevelActionList_Alloc,"void *Alloc__15LevelActionListFUi(void *arg0, s32 arg1)",clean
 800fa86c,StopSpeechActionList_dtor,"V *StopSpeechActionList_dtor(V *t, short f)",clean
 800fa8d4,StopSpeechActionList_FreeData,"void StopSpeechActionList_FreeData(void *arg0, void *arg1)",clean
 800fa8f8,StopSpeechActionList_DestroyItems,void StopSpeechActionList_DestroyItems(V *t),clean
 800fa970,StopSpeechActionList_ctor,"V *__ct__20StopSpeechActionListFi(V *t, unsigned c)",clean
-800fa9d4,StopSpeechActionList_Alloc,"void *StopSpeechActionList_Alloc(void *arg0, s32 arg1)",clean
+800fa9d4,StopSpeechActionList_Alloc,"void *Alloc__20StopSpeechActionListFUi(void *arg0, s32 arg1)",clean
 800faa00,MovieActionList_dtor,"C *MovieActionList_dtor(C *block, short releaseBlock)",clean
 800faa68,MovieActionList_FreeData,"void MovieActionList_FreeData(void *arg0, void *arg1)",clean
 800faa8c,MovieActionList_DestroyItems,void MovieActionList_DestroyItems(C *c),clean
 800fab04,MovieAction_dtor,"V *__dt__11MovieActionFv(V *t, short f)",clean
 800fab5c,MovieActionList_ctor,"V *__ct__15MovieActionListFi(V *t, unsigned c)",clean
-800fabc0,MovieActionList_Alloc,"void *MovieActionList_Alloc(void *arg0, s32 arg1)",clean
+800fabc0,MovieActionList_Alloc,"void *Alloc__15MovieActionListFUi(void *arg0, s32 arg1)",clean
 800fabec,StreamActionList_dtor,"C *StreamActionList_dtor(C *block, short releaseBlock)",clean
 800fac54,StreamActionList_FreeData,"void StreamActionList_FreeData(void *arg0, void *arg1)",clean
 800fac78,StreamActionList_DestroyItems,void StreamActionList_DestroyItems(C *c),clean
 800facf0,StreamActionList_ctor,"V *__ct__16StreamActionListFi(V *t, unsigned c)",clean
-800fad54,StreamActionList_Alloc,"void *StreamActionList_Alloc(void *arg0, s32 arg1)",clean
+800fad54,StreamActionList_Alloc,"void *Alloc__16StreamActionListFUi(void *arg0, s32 arg1)",clean
 800fad80,SpeakActionList_dtor,"C *SpeakActionList_dtor(C *block, short releaseBlock)",clean
 800fade8,SpeakActionList_FreeData,"void SpeakActionList_FreeData(void *arg0, void *arg1)",clean
 800fae0c,SpeakActionList_DestroyItems,void SpeakActionList_DestroyItems(C *c),clean
 800fae84,SpeakActionList_ctor,"V *__ct__15SpeakActionListFi(V *t, unsigned c)",clean
-800faee8,SpeakActionList_Alloc,"void *SpeakActionList_Alloc(void *arg0, s32 arg1)",clean
+800faee8,SpeakActionList_Alloc,"void *Alloc__15SpeakActionListFUi(void *arg0, s32 arg1)",clean
 800faf14,PlayActionList_dtor,"C *PlayActionList_dtor(C *block, short releaseBlock)",clean
 800faf7c,PlayActionList_FreeData,"void PlayActionList_FreeData(void *arg0, void *arg1)",clean
 800fafa0,PlayActionList_DestroyItems,void PlayActionList_DestroyItems(C *c),clean
 800fb018,PlayActionList_ctor,"V *__ct__14PlayActionListFi(V *t, unsigned c)",clean
-800fb07c,PlayActionList_Alloc,"void *PlayActionList_Alloc(void *arg0, s32 arg1)",clean
+800fb07c,PlayActionList_Alloc,"void *Alloc__14PlayActionListFUi(void *arg0, s32 arg1)",clean
 800fb0a8,SleepActionList_dtor,"V *SleepActionList_dtor(V *t, short f)",clean
 800fb110,SleepActionList_FreeData,"void SleepActionList_FreeData(void *arg0, void *arg1)",clean
 800fb134,SleepActionList_DestroyItems,void SleepActionList_DestroyItems(V *t),clean
 800fb1ac,SleepAction_dtor,"V *SleepAction_dtor(V *t, short f)",clean
 800fb204,SleepActionList_ctor,"V *__ct__15SleepActionListFi(V *t, unsigned c)",clean
-800fb268,SleepActionList_Alloc,"void *SleepActionList_Alloc(void *arg0, s32 arg1)",clean
+800fb268,SleepActionList_Alloc,"void *Alloc__15SleepActionListFUi(void *arg0, s32 arg1)",clean
 800fb294,RotateActionList_dtor,"C *RotateActionList_dtor(C *block, short releaseBlock)",clean
 800fb2fc,RotateActionList_FreeData,"void RotateActionList_FreeData(void *arg0, void *arg1)",clean
 800fb320,RotateActionList_DestroyItems,void RotateActionList_DestroyItems(C *c),clean
 800fb398,RotateAction_dtor,"V *RotateAction_dtor(V *t, short f)",clean
 800fb3f0,RotateActionList_ctor,"V *__ct__16RotateActionListFi(V *t, unsigned c)",clean
-800fb454,RotateActionList_Alloc,"void *RotateActionList_Alloc(void *arg0, s32 arg1)",clean
+800fb454,RotateActionList_Alloc,"void *Alloc__16RotateActionListFUi(void *arg0, s32 arg1)",clean
 800fb480,ResizeActionList_dtor,"C *ResizeActionList_dtor(C *block, short releaseBlock)",clean
 800fb4e8,ResizeActionList_FreeData,"void ResizeActionList_FreeData(void *arg0, void *arg1)",clean
 800fb50c,ResizeActionList_DestroyItems,void ResizeActionList_DestroyItems(C *c),clean
 800fb584,ResizeAction_dtor,"V *ResizeAction_dtor(V *t, short f)",clean
 800fb5dc,ResizeActionList_ctor,"V *__ct__16ResizeActionListFi(V *t, unsigned c)",clean
-800fb640,ResizeActionList_Alloc,"void *ResizeActionList_Alloc(void *arg0, s32 arg1)",clean
+800fb640,ResizeActionList_Alloc,"void *Alloc__16ResizeActionListFUi(void *arg0, s32 arg1)",clean
 800fb66c,ColourActionList_dtor,"C *ColourActionList_dtor(C *block, short releaseBlock)",clean
 800fb6d4,ColourActionList_FreeData,"void ColourActionList_FreeData(void *arg0, void *arg1)",clean
 800fb6f8,ColourActionList_DestroyItems,void ColourActionList_DestroyItems(C *c),clean
 800fb770,ColourAction_dtor,"V *ColourAction_dtor(V *t, short f)",clean
 800fb7c8,ColourActionList_ctor,"V *__ct__16ColourActionListFi(V *t, unsigned c)",clean
-800fb82c,ColourActionList_Alloc,"void *ColourActionList_Alloc(void *arg0, s32 arg1)",clean
+800fb82c,ColourActionList_Alloc,"void *Alloc__16ColourActionListFUi(void *arg0, s32 arg1)",clean
 800fb858,AnimateActionList_dtor,"C *AnimateActionList_dtor(C *block, short releaseBlock)",clean
 800fb8c0,AnimateActionList_FreeData,"void AnimateActionList_FreeData(void *arg0, void *arg1)",clean
 800fb8e4,AnimateActionList_DestroyItems,void AnimateActionList_DestroyItems(C *c),clean
 800fb95c,AnimateAction_dtor,"V *AnimateAction_dtor(V *t, short f)",clean
 800fb9b4,AnimateActionList_ctor,"V *__ct__17AnimateActionListFi(V *t, unsigned c)",clean
-800fba18,AnimateActionList_Alloc,"void *AnimateActionList_Alloc(void *arg0, s32 arg1)",clean
+800fba18,AnimateActionList_Alloc,"void *Alloc__17AnimateActionListFUi(void *arg0, s32 arg1)",clean
 800fba44,FocusActionList_dtor,"V *FocusActionList_dtor(V *t, short f)",clean
 800fbaac,FocusActionList_FreeData,"void FocusActionList_FreeData(void *arg0, void *arg1)",clean
 800fbad0,FocusActionList_DestroyItems,void FocusActionList_DestroyItems(V *t),clean
 800fbb48,FocusAction_dtor,"V *FocusAction_dtor(V *t, short f)",clean
 800fbba0,FocusActionList_ctor,"V *__ct__15FocusActionListFi(V *t, unsigned c)",clean
-800fbc04,FocusActionList_Alloc,"void *FocusActionList_Alloc(void *arg0, s32 arg1)",clean
+800fbc04,FocusActionList_Alloc,"void *Alloc__15FocusActionListFUi(void *arg0, s32 arg1)",clean
 800fbc30,UnlockActionList_dtor,"V *UnlockActionList_dtor(V *t, short f)",clean
 800fbc98,UnlockActionList_FreeData,"void UnlockActionList_FreeData(void *arg0, void *arg1)",clean
 800fbcbc,UnlockActionList_DestroyItems,void UnlockActionList_DestroyItems(V *t),clean
 800fbd34,UnlockAction_dtor,"V *UnlockAction_dtor(V *t, short f)",clean
 800fbd8c,UnlockActionList_ctor,"V *__ct__16UnlockActionListFi(V *t, unsigned c)",clean
-800fbdf0,UnlockActionList_Alloc,"void *UnlockActionList_Alloc(void *arg0, s32 arg1)",clean
+800fbdf0,UnlockActionList_Alloc,"void *Alloc__16UnlockActionListFUi(void *arg0, s32 arg1)",clean
 800fbe1c,LockActionList_dtor,"V *LockActionList_dtor(V *t, short f)",clean
 800fbe84,LockActionList_FreeData,"void LockActionList_FreeData(void *arg0, void *arg1)",clean
 800fbea8,LockActionList_DestroyItems,void LockActionList_DestroyItems(V *t),clean
 800fbf20,LockAction_dtor,"V *LockAction_dtor(V *t, short f)",clean
 800fbf78,LockActionList_ctor,"V *__ct__14LockActionListFi(V *t, unsigned c)",clean
-800fbfdc,LockActionList_Alloc,"void *LockActionList_Alloc(void *arg0, s32 arg1)",clean
+800fbfdc,LockActionList_Alloc,"void *Alloc__14LockActionListFUi(void *arg0, s32 arg1)",clean
 800fc008,ShowActionList_dtor,"V *ShowActionList_dtor(V *t, short f)",clean
 800fc070,ShowActionList_FreeData,"void ShowActionList_FreeData(void *arg0, void *arg1)",clean
 800fc094,ShowActionList_DestroyItems,void ShowActionList_DestroyItems(V *t),clean
 800fc10c,ShowAction_dtor,"V *ShowAction_dtor(V *t, short f)",clean
 800fc164,ShowActionList_ctor,"V *__ct__14ShowActionListFi(V *t, unsigned c)",clean
-800fc1c8,ShowActionList_Alloc,"void *ShowActionList_Alloc(void *arg0, s32 arg1)",clean
+800fc1c8,ShowActionList_Alloc,"void *Alloc__14ShowActionListFUi(void *arg0, s32 arg1)",clean
 800fc1f4,HideActionList_dtor,"V *HideActionList_dtor(V *t, short f)",clean
 800fc25c,HideActionList_FreeData,"void HideActionList_FreeData(void *arg0, void *arg1)",clean
 800fc280,HideActionList_DestroyItems,void HideActionList_DestroyItems(V *t),clean
 800fc2f8,HideAction_dtor,"V *HideAction_dtor(V *t, short f)",clean
 800fc350,HideActionList_ctor,"V *__ct__14HideActionListFi(V *t, unsigned c)",clean
-800fc3b4,HideActionList_Alloc,"void *HideActionList_Alloc(void *arg0, s32 arg1)",clean
+800fc3b4,HideActionList_Alloc,"void *Alloc__14HideActionListFUi(void *arg0, s32 arg1)",clean
 800fc3e0,DecActionList_dtor,"V *DecActionList_dtor(V *t, short f)",clean
 800fc448,DecActionList_FreeData,"void DecActionList_FreeData(void *arg0, void *arg1)",clean
 800fc46c,DecActionList_DestroyItems,void DecActionList_DestroyItems(V *t),clean
 800fc4e4,DecAction_dtor,"V *DecAction_dtor(V *t, short f)",clean
 800fc53c,DecActionList_ctor,"V *__ct__13DecActionListFi(V *t, unsigned c)",clean
-800fc5a0,DecActionList_Alloc,"void *DecActionList_Alloc(void *arg0, s32 arg1)",clean
+800fc5a0,DecActionList_Alloc,"void *Alloc__13DecActionListFUi(void *arg0, s32 arg1)",clean
 800fc5cc,IncActionList_dtor,"V *IncActionList_dtor(V *t, short f)",clean
 800fc634,IncActionList_FreeData,"void IncActionList_FreeData(void *arg0, void *arg1)",clean
 800fc658,IncActionList_DestroyItems,void IncActionList_DestroyItems(V *t),clean
 800fc6d0,IncAction_dtor,"V *IncAction_dtor(V *t, short f)",clean
 800fc728,IncActionList_ctor,"V *__ct__13IncActionListFi(V *t, unsigned c)",clean
-800fc78c,IncActionList_Alloc,"void *IncActionList_Alloc(void *arg0, s32 arg1)",clean
+800fc78c,IncActionList_Alloc,"void *Alloc__13IncActionListFUi(void *arg0, s32 arg1)",clean
 800fc7b8,SetFakeIntActionList_dtor,"C *SetFakeIntActionList_dtor(C *block, short releaseBlock)",clean
 800fc820,SetFakeIntActionList_FreeData,"void SetFakeIntActionList_FreeData(void *arg0, void *arg1)",clean
 800fc844,SetFakeIntActionList_DestroyItems,void SetFakeIntActionList_DestroyItems(C *c),clean
 800fc8bc,SetFakeIntAction_dtor,"V *SetFakeIntAction_dtor(V *t, short f)",clean
 800fc914,SetFakeIntActionList_ctor,"V *__ct__20SetFakeIntActionListFi(V *t, unsigned c)",clean
-800fc978,SetFakeIntActionList_Alloc,"void *SetFakeIntActionList_Alloc(void *arg0, s32 arg1)",clean
+800fc978,SetFakeIntActionList_Alloc,"void *Alloc__20SetFakeIntActionListFUi(void *arg0, s32 arg1)",clean
 800fc9a4,SetFakeBoolActionList_dtor,"C *SetFakeBoolActionList_dtor(C *block, short releaseBlock)",clean
 800fca0c,SetFakeBoolActionList_FreeData,"void SetFakeBoolActionList_FreeData(void *arg0, void *arg1)",clean
 800fca30,SetFakeBoolActionList_DestroyItems,void SetFakeBoolActionList_DestroyItems(C *c),clean
 800fcaa8,SetFakeBoolAction_dtor,"V *SetFakeBoolAction_dtor(V *t, short f)",clean
 800fcb00,SetFakeBoolActionList_ctor,"V *__ct__21SetFakeBoolActionListFi(V *t, unsigned c)",clean
-800fcb64,SetFakeBoolActionList_Alloc,"void *SetFakeBoolActionList_Alloc(void *arg0, s32 arg1)",clean
+800fcb64,SetFakeBoolActionList_Alloc,"void *Alloc__21SetFakeBoolActionListFUi(void *arg0, s32 arg1)",clean
 800fcb90,LineWidgetList_dtor,"C *LineWidgetList_dtor(C *block, short releaseBlock)",clean
 800fcbf8,LineWidgetList_FreeData,"void LineWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fcc1c,LineWidgetList_DestroyItems,void LineWidgetList_DestroyItems(C *c),clean
 800fcc94,LineWidgetList_ctor,"V *__ct__14LineWidgetListFi(V *t, unsigned c)",clean
-800fccf8,LineWidgetList_Alloc,"void *LineWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fccf8,LineWidgetList_Alloc,"void *Alloc__14LineWidgetListFUi(void *arg0, s32 arg1)",clean
 800fcd24,EmitterWidgetList_dtor,"C *EmitterWidgetList_dtor(C *block, short releaseBlock)",clean
 800fcd8c,EmitterWidgetList_FreeData,"void EmitterWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fcdb0,EmitterWidgetList_DestroyItems,void EmitterWidgetList_DestroyItems(C *c),clean
 800fce28,EmitterWidgetList_ctor,"V *__ct__17EmitterWidgetListFi(V *t, unsigned c)",clean
-800fce8c,EmitterWidgetList_Alloc,"void *EmitterWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fce8c,EmitterWidgetList_Alloc,"void *Alloc__17EmitterWidgetListFUi(void *arg0, s32 arg1)",clean
 800fceb8,CompareConditionList_dtor,"V *CompareConditionList_dtor(V *t, short f)",clean
 800fcf20,CompareConditionList_FreeData,"void CompareConditionList_FreeData(void *arg0, void *arg1)",clean
 800fcf44,CompareConditionList_DestroyItems,void CompareConditionList_DestroyItems(struct List *block),clean
 800fcf8c,CompareConditionList_ctor,"V *__ct__20CompareConditionListFi(V *t, unsigned c)",clean
-800fcff0,CompareConditionList_Alloc,"void *CompareConditionList_Alloc(void *arg0, s32 arg1)",clean
+800fcff0,CompareConditionList_Alloc,"void *Alloc__20CompareConditionListFUi(void *arg0, s32 arg1)",clean
 800fd01c,BoolConditionList_dtor,"V *BoolConditionList_dtor(V *t, short f)",clean
 800fd084,BoolConditionList_FreeData,"void BoolConditionList_FreeData(void *arg0, void *arg1)",clean
 800fd0a8,BoolConditionList_DestroyItems,void BoolConditionList_DestroyItems(struct List *block),clean
 800fd0f0,BoolConditionList_ctor,"V *__ct__17BoolConditionListFi(V *t, unsigned c)",clean
-800fd154,BoolConditionList_Alloc,"void *BoolConditionList_Alloc(void *arg0, s32 arg1)",clean
+800fd154,BoolConditionList_Alloc,"void *Alloc__17BoolConditionListFUi(void *arg0, s32 arg1)",clean
 800fd180,IfActionList_dtor,"V *IfActionList_dtor(V *t, short f)",clean
 800fd1e8,IfActionList_FreeData,"void IfActionList_FreeData(void *arg0, void *arg1)",clean
 800fd20c,IfActionList_DestroyItems,void IfActionList_DestroyItems(V *t),clean
 800fd284,IfActionList_ctor,"V *__ct__12IfActionListFi(V *t, unsigned c)",clean
-800fd2e8,IfActionList_Alloc,"void *IfActionList_Alloc(void *arg0, s32 arg1)",clean
+800fd2e8,IfActionList_Alloc,"void *Alloc__12IfActionListFUi(void *arg0, s32 arg1)",clean
 800fd314,FUN_800fd314,"V *fn_800fd314(V *t, short f)",clean
 800fd37c,FUN_800fd37c,"void fn_800fd37c(void *arg0, void *arg1)",clean
 800fd3a0,FUN_800fd3a0,void fn_800fd3a0(V *t),clean
@@ -1393,47 +1389,47 @@ addr,name,signature,cls
 800fd510,NumberWidgetList_FreeData,"void NumberWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fd534,NumberWidgetList_DestroyItems,void NumberWidgetList_DestroyItems(C *c),clean
 800fd604,NumberWidgetList_ctor,"V *__ct__16NumberWidgetListFi(V *t, unsigned c)",clean
-800fd668,NumberWidgetList_Alloc,"void *NumberWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fd668,NumberWidgetList_Alloc,"void *Alloc__16NumberWidgetListFUi(void *arg0, s32 arg1)",clean
 800fd694,TextWidgetList_dtor,"C *TextWidgetList_dtor(C *block, short releaseBlock)",clean
 800fd6fc,TextWidgetList_FreeData,"void TextWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fd720,TextWidgetList_DestroyItems,void TextWidgetList_DestroyItems(C *c),clean
 800fd7f0,TextWidgetList_ctor,"V *__ct__14TextWidgetListFi(V *t, unsigned c)",clean
-800fd854,TextWidgetList_Alloc,"void *TextWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fd854,TextWidgetList_Alloc,"void *Alloc__14TextWidgetListFUi(void *arg0, s32 arg1)",clean
 800fd880,NamedItemList_dtor,"V *NamedItemList_dtor(V *t, short f)",clean
 800fd8e8,NamedItemList_FreeData,"void NamedItemList_FreeData(void *arg0, void *arg1)",clean
 800fd90c,NamedItemList_DestroyItems,void NamedItemList_DestroyItems(NamedItemList *list),clean
 800fd9c4,NamedItemList_ctor,"V *__ct__13NamedItemListFi(V *t, unsigned c)",clean
-800fda28,NamedItemList_Alloc,"void *NamedItemList_Alloc(void *arg0, s32 arg1)",clean
+800fda28,NamedItemList_Alloc,"void *Alloc__13NamedItemListFUi(void *arg0, s32 arg1)",clean
 800fda54,SpriteWidgetList_dtor,"C *SpriteWidgetList_dtor(C *block, short releaseBlock)",clean
 800fdabc,SpriteWidgetList_FreeData,"void SpriteWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fdae0,SpriteWidgetList_DestroyItems,void SpriteWidgetList_DestroyItems(C *c),clean
 800fdbb0,SpriteWidgetList_ctor,"V *__ct__16SpriteWidgetListFi(V *t, unsigned c)",clean
-800fdc14,SpriteWidgetList_Alloc,"void *SpriteWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fdc14,SpriteWidgetList_Alloc,"void *Alloc__16SpriteWidgetListFUi(void *arg0, s32 arg1)",clean
 800fdc40,TextureItemList_dtor,"V *TextureItemList_dtor(V *t, short f)",clean
 800fdca8,TextureItemList_FreeData,"void TextureItemList_FreeData(void *arg0, void *arg1)",clean
 800fdccc,TextureItemList_DestroyItems,void TextureItemList_DestroyItems(List *block),clean
 800fdd84,TextureItemList_ctor,"V *__ct__15TextureItemListFi(V *t, unsigned c)",clean
-800fdde8,TextureItemList_Alloc,"void *TextureItemList_Alloc(void *arg0, s32 arg1)",clean
+800fdde8,TextureItemList_Alloc,"void *Alloc__15TextureItemListFUi(void *arg0, s32 arg1)",clean
 800fde14,TexturePageList_dtor,"V *TexturePageList_dtor(V *t, short f)",clean
 800fde7c,TexturePageList_FreeData,"void TexturePageList_FreeData(void *arg0, void *arg1)",clean
 800fdea0,TexturePageList_DestroyItems,void TexturePageList_DestroyItems(List *block),clean
 800fdf68,TexturePageList_ctor,"V *__ct__15TexturePageListFi(V *t, unsigned c)",clean
-800fdfcc,TexturePageList_Alloc,"void *TexturePageList_Alloc(void *arg0, s32 arg1)",clean
+800fdfcc,TexturePageList_Alloc,"void *Alloc__15TexturePageListFUi(void *arg0, s32 arg1)",clean
 800fdff8,MenuPageList_dtor,"C *MenuPageList_dtor(C *block, short releaseBlock)",clean
 800fe060,MenuPageList_FreeData,"void MenuPageList_FreeData(void *arg0, void *arg1)",clean
 800fe084,MenuPageList_DestroyItems,void MenuPageList_DestroyItems(C *c),clean
 800fe0fc,MenuPageList_ctor,"V *__ct__12MenuPageListFi(V *t, unsigned c)",clean
-800fe160,MenuPageList_Alloc,"void *MenuPageList_Alloc(void *arg0, s32 arg1)",clean
+800fe160,MenuPageList_Alloc,"void *Alloc__12MenuPageListFUi(void *arg0, s32 arg1)",clean
 800fe18c,MenuActionsList_dtor,"C *MenuActionsList_dtor(C *block, short releaseBlock)",clean
 800fe1f4,MenuActionsList_FreeData,"void MenuActionsList_FreeData(void *arg0, void *arg1)",clean
 800fe218,MenuActionsList_DestroyItems,void MenuActionsList_DestroyItems(C *c),clean
 800fe304,MenuActionsList_ctor,"V *__ct__15MenuActionsListFi(V *t, unsigned c)",clean
-800fe368,MenuActionsList_Alloc,"void *MenuActionsList_Alloc(void *arg0, s32 arg1)",clean
+800fe368,MenuActionsList_Alloc,"void *Alloc__15MenuActionsListFUi(void *arg0, s32 arg1)",clean
 800fe394,MenuItemsList_dtor,"C *MenuItemsList_dtor(C *block, short releaseBlock)",clean
 800fe3fc,MenuItemsList_FreeData,"void MenuItemsList_FreeData(void *arg0, void *arg1)",clean
 800fe420,MenuItemsList_DestroyItems,void MenuItemsList_DestroyItems(C *c),clean
 800fe498,MenuItemsList_ctor,"V *__ct__13MenuItemsListFi(V *t, unsigned c)",clean
-800fe4fc,MenuItemsList_Alloc,"void *MenuItemsList_Alloc(void *arg0, s32 arg1)",clean
+800fe4fc,MenuItemsList_Alloc,"void *Alloc__13MenuItemsListFUi(void *arg0, s32 arg1)",clean
 800fe528,FakeIntList_dtor,"V *FakeIntList_dtor(V *t, short f)",clean
 800fe590,FakeIntList_FreeData,"void FakeIntList_FreeData(void *arg0, void *arg1)",clean
 800fe5b4,FakeIntList_DestroyItems,void FakeIntList_DestroyItems(List *block),clean
@@ -1444,7 +1440,7 @@ addr,name,signature,cls
 800fe830,SliderWidgetList_FreeData,"void SliderWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fe854,SliderWidgetList_DestroyItems,void SliderWidgetList_DestroyItems(C *c),clean
 800fe924,SliderWidgetList_ctor,"V *__ct__16SliderWidgetListFi(V *t, unsigned c)",clean
-800fe988,SliderWidgetList_Alloc,"void *SliderWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fe988,SliderWidgetList_Alloc,"void *Alloc__16SliderWidgetListFUi(void *arg0, s32 arg1)",clean
 800fe9b4,FlipbookWidgetList_dtor,"C *FlipbookWidgetList_dtor(C *block, short releaseBlock)",clean
 800fea1c,FlipbookWidgetList_FreeData,"void FlipbookWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fea40,FlipbookWidgetList_DestroyItems,void FlipbookWidgetList_DestroyItems(C *c),clean
@@ -1452,7 +1448,7 @@ addr,name,signature,cls
 800feb88,FlipbookFrameList_FreeData,"void FlipbookFrameList_FreeData(void *arg0, void *arg1)",clean
 800febac,FlipbookFrameList_DestroyItems,void FlipbookFrameList_DestroyItems(struct List *block),clean
 800febf4,FlipbookWidgetList_ctor,"V *__ct__18FlipbookWidgetListFi(V *t, unsigned c)",clean
-800fec58,FlipbookWidgetList_Alloc,"void *FlipbookWidgetList_Alloc(void *arg0, s32 arg1)",clean
+800fec58,FlipbookWidgetList_Alloc,"void *Alloc__18FlipbookWidgetListFUi(void *arg0, s32 arg1)",clean
 800fec84,IntYOffset_dtor,"V *IntYOffset_dtor(V *t, short f)",clean
 800fed18,IntXOffset_dtor,"V *IntXOffset_dtor(V *t, short f)",clean
 800fedac,IntProgressive_dtor,"V *IntProgressive_dtor(V *t, short f)",clean

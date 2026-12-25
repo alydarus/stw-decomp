@@ -455,7 +455,7 @@ addr,name,signature,cls
 801a8524,EffectSample_ctor,void __ct__12EffectSampleFv(Object_801a8524 *p),clean
 801a855c,SampledEffectData_MakePicks,"void SampledEffectData_MakePicks(E **out, const void *unused, X *x, u16 n)",clean
 801a89a8,SampledEffectData_SampleClip,"void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Recipe &p, u16 count)",clean
-801aa13c,SampledClipBox_ctor,void SampledClipBox_ctor(Object_801aa13c *p),clean
+801aa13c,SampledClipBox_ctor,void __ct__14SampledClipBoxFv(Object_801aa13c *p),clean
 801aa160,SampledEffectData_Free,void SampledEffectData_Free(S801aa160 *o),clean
 801aa4fc,SampledEffectData_LoadFile,"int LoadFile__17SampledEffectDataFP10PackedFilePP3EntUs(SampledEffect *e, Stream *s, Track **track, u16 expected)",clean
 801aae94,SampledClip_ctor,void __ct__11SampledClipFv(Object_801aae94 *p),clean
@@ -525,19 +525,11 @@ addr,name,signature,cls
 801af70c,Arrows_UpdateTrails,"void Arrows_UpdateTrails(void *a, void *b, f32 c)",clean
 801af710,Axes_Move,void Axes_Move(O *o),clean
 801afbb8,Knives_Move,void Knives_Move(O *o),clean
-801aff4c,Fireballs_Move,void Fireballs_Move(O *o),clean
-801b017c,SejanusFireballs_Move,void SejanusFireballs_Move(Emitter *o),clean
-801b03ac,BallistaBolts_Move,void BallistaBolts_Move(O *o),clean
-801b075c,CatapultShots_Move,void CatapultShots_Move(Debris *d),clean
-801b0b8c,MagicBullets_Move,void MagicBullets_Move(O *o),clean
-801b0f8c,HomingFireballs_Move,void HomingFireballs_Move(Emitter *o),clean
-801b153c,HomingFireballs_HitByLine,"void HomingFireballs_HitByLine(Emitter *o, V4 *a, V4 *b)",clean
-801b1718,ProjectileEmitter_Move,void ProjectileEmitter_Move(Emitter *o),clean
 801b1948,ProjectileEmitter_UpdateCollisions,"void ProjectileEmitter_UpdateCollisions(Emitter *emitter, int w)",clean
 801b1d40,Projectile_CheckCharacters,"u8 Projectile_CheckCharacters(A *a, B *b, u8 c)",clean
 801b1e84,Projectile_HitCharacter,"u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c)",clean
 801b24c0,dist_gt,"int fn_801b24c0(void *t, Character *o)",clean
-801b2500,Projectile_CheckWorld,"void Projectile_CheckWorld(O *o, void *w)",clean
+801b2500,Projectile_CheckWorld,"void Projectile_CheckWorld(Projectile *o, void *w)",clean
 801b2d58,Arrows_RemoveFinished,void Arrows_RemoveFinished(M *m),clean
 801b3940,Axes_RemoveFinished,void Axes_RemoveFinished(M *m),clean
 801b4540,Knives_RemoveFinished,void Knives_RemoveFinished(M *m),clean
@@ -612,9 +604,7 @@ addr,name,signature,cls
 801bc860,Arrows_ctor,O *__ct__6ArrowsFv(O *o),clean
 801bcda0,Matrix_from_euler,"M44 *Matrix_from_euler(M44 *m, float a, float b, float c)",clean
 801bcf08,Matrix44_ctor,void __ct__8Matrix44Fv(void),clean
-801bcf0c,Burn_ctor,void Burn_ctor(Object_801bcf0c *p),clean
 801bcf2c,Burns_Reset,void Burns_Reset(T *t),clean
-801bcf98,Burns_dtor,"void *Burns_dtor(void *arg0, s16 arg1)",clean
 801bcfd4,Burns_UpdateBurning,"unsigned char Burns_UpdateBurning(T *t, E *e, int idx)",clean
 801bd380,Burns_StopBurningEffects,"void Burns_StopBurningEffects(Burns *t, Burn *e)",clean
 801bd460,Burns_UpdateGassed,"int Burns_UpdateGassed(O *o, T *t, int a)",clean
@@ -1430,7 +1420,6 @@ addr,name,signature,cls
 801f6c10,BattleTables_Init,void BattleTables_Init(void),clean
 801f6c34,BattleTables_ClearRows,void BattleTables_ClearRows(u8 *ready),clean
 801f6cac,BattleTables_SetUp,void BattleTables_SetUp(u8 *ready),clean
-801f6ee8,BattleTables_dtor,"s8 *BattleTables_dtor(s8 *arg0, s16 arg1)",clean
 801f6fc4,EffectSet_reset,void EffectSet_reset(EffectSet *set),clean
 801f7000,EffectSet_stop,void EffectSet_stop(EffectSet *set),clean
 801f7044,EffectSet_is_bomb_free,s32 EffectSet_is_bomb_free(void **arg0),clean

@@ -653,7 +653,6 @@ addr,name,signature,cls
 8022b6e8,Ent_DESTRUCTABLE_GetCounterValue,int Ent_DESTRUCTABLE_GetCounterValue(Ent_DESTRUCTABLE *self),clean
 8022b6f0,Ent_DESTRUCTABLE_Use,void Ent_DESTRUCTABLE_Use(char **arg0),clean
 8022b8ac,DestructableTypes_ctor,"void DestructableTypes_ctor(S8022b8ac *arg0, void *arg1, s32 arg2, s32 unused)",clean
-8022b8b8,DestructableTypes_dtor,"void *DestructableTypes_dtor(void *arg0, s16 arg1)",clean
 8022b900,DestructableTypes_Clear,void DestructableTypes_Clear(S8022b900 *arg0),clean
 8022b96c,Ent_EARTHQUAKE_dtor,"Entity *Ent_EARTHQUAKE_dtor(Entity *self, s16 flags)",clean
 8022b9d4,Ent_EARTHQUAKE_Trigger,void Ent_EARTHQUAKE_Trigger(Ent_EARTHQUAKE *t),clean
@@ -1493,7 +1492,6 @@ addr,name,signature,cls
 80264d08,SoundVoices_Resume,void SoundVoices_Resume(void),clean
 80264fc4,copyret,"void fn_80264fc4(struct B *d, struct B *s)",clean
 8026503c,Matrix_InvertAffine,M44 *Matrix_InvertAffine(M44 *a),clean
-802651f8,SoundLevel_ctor,void SoundLevel_ctor(Elem_802651f8 *self),clean
 80265314,LgSnd_Pause,void LgSnd_Pause(void),clean
 80265338,LgSnd_Resume,void LgSnd_Resume(void),clean
 8026535c,LgSnd_Init,void LgSnd_Init(void),clean
@@ -1508,8 +1506,8 @@ addr,name,signature,cls
 80265a48,SoundSamples_AramCallback,void SoundSamples_AramCallback(void),clean
 80265a54,SoundSamples_Init,void SoundSamples_Init(void),clean
 80265afc,SoundSamples_Shutdown,void SoundSamples_Shutdown(void),clean
-80265eb0,SoundSampleList_ctor,"struct Array *SoundSampleList_ctor(void *self, unsigned capacity)",clean
-80265f38,SoundSampleList_AllocItems,"void *SoundSampleList_AllocItems(void *, u32 n)",clean
+80265eb0,SoundSampleList_ctor,"struct Array *__ct__15SoundSampleListFi(void *self, unsigned capacity)",clean
+80265f38,SoundSampleList_AllocItems,"void *AllocItems__15SoundSampleListFUi(void *, u32 n)",clean
 80265f80,SoundSampleList_Reset,"void SoundSampleList_Reset(Block *block, u32 capacity)",clean
 802660a4,SoundSampleList_Clear,void Clear__15SoundSampleListFv(Block_802660a4 *block),clean
 80266318,MusicTrackList_GetOrAdd,Sound *MusicTrackList_GetOrAdd(const char *s),clean
@@ -1526,16 +1524,15 @@ addr,name,signature,cls
 802668e8,MusicStream_IsPlaying,"s32 MusicStream_IsPlaying(void *unused, void *id)",clean
 80266914,MusicStream_Prepare,"void MusicStream_Prepare(void *a, char *p)",clean
 802669a0,MusicStream_IsPreparing,s32 MusicStream_IsPreparing(void *unused),clean
-802669e8,MusicStream_Play,"void MusicStream_Play(void *a, char *s)",clean
+802669e8,MusicStream_Play,"void MusicStream_Play(T_802669e8 *player, char *name)",clean
 80266ae0,MusicStream_Stop,void MusicStream_Stop(void *unused),clean
 80266b30,MusicStream_SetStartDelay,"void MusicStream_SetStartDelay(void *unused, f32 unused2)",clean
 80266b34,MusicStream_EnableReverb,void MusicStream_EnableReverb(void *unused),clean
 80266b38,MusicStream_DisableReverb,void MusicStream_DisableReverb(void *unused),clean
-80266fe0,MusicTrackList_ctor,"struct Array *MusicTrackList_ctor(void *self, unsigned capacity)",clean
-80267068,MusicTrackList_AllocItems,"void *MusicTrackList_AllocItems(void *, u32 n)",clean
+80267068,MusicTrackList_AllocItems,"void *AllocItems__14MusicTrackListFUi(void *, u32 n)",clean
 80267350,MusicQueue_At,"unsigned int *MusicQueue_At(Pool<unsigned int> *blk, unsigned int index)",clean
-802677b8,MusicQueue_ctor,"struct Array *MusicQueue_ctor(void *self, unsigned capacity)",clean
-80267840,MusicQueue_AllocItems,"void *MusicQueue_AllocItems(void *self, unsigned int n)",clean
+802677b8,MusicQueue_ctor,"struct Array *__ct__10MusicQueueFi(void *self, unsigned capacity)",clean
+80267840,MusicQueue_AllocItems,"void *AllocItems__10MusicQueueFUi(void *self, unsigned int n)",clean
 80267888,MusicQueue_Reset,"void MusicQueue_Reset(Block *block, u32 capacity)",clean
 802679ac,MusicTrackList_Reset,"void MusicTrackList_Reset(Block *block, u32 capacity)",clean
 80267ad0,MusicTrackList_Clear,void Clear__14MusicTrackListFv(Block_80267ad0 *block),clean
@@ -1546,8 +1543,7 @@ addr,name,signature,cls
 80267e38,SoundStream_Play,"void SoundStream_Play(void *voice, Sample *const *sample, int unused)",clean
 80267e5c,SoundStreams_Shutdown,void SoundStreams_Shutdown(void),clean
 80267e88,fn_80267e88,void __ct__13Elem_80267e88Fv(Elem_80267e88 *self),clean
-8026822c,SoundStreamList_ctor,"struct Array *SoundStreamList_ctor(void *self, unsigned capacity)",clean
-802682b4,SoundStreamList_AllocItems,"void *SoundStreamList_AllocItems(void *self, unsigned int n)",clean
+802682b4,SoundStreamList_AllocItems,"void *AllocItems__15SoundStreamListFUi(void *self, unsigned int n)",clean
 802682fc,SoundStreamList_Reset,"void SoundStreamList_Reset(Block *block, u32 capacity)",clean
 80268420,SoundStreamList_Clear,void Clear__15SoundStreamListFv(Block_80268420 *block),clean
 80268738,CL_80268738,void Clear__12Blk_802686d4Fv(Block_80268738 *block),clean
@@ -1915,7 +1911,6 @@ addr,name,signature,cls
 8027d200,VaporisedParticle_Update,"int VaporisedParticle_Update(S *s, u8 en, char *list, float dt)",clean
 8027d5d4,VaporisedParticle_ctor,void VaporisedParticle_ctor(void),clean
 8027d5d8,VaporisedParticle_dtor,"void *VaporisedParticle_dtor(void *arg0, s16 arg1)",clean
-8027d614,VaporisedSettings_dtor,"void *VaporisedSettings_dtor(void *arg0, s16 arg1)",clean
 8027d904,LadonDecayPool_Init,"void LadonDecayPool_Init(LadonDecayPool *o, u16 key, const SpriteSheetList *cfg)",clean
 8027db98,LadonDecayPool_Free,void LadonDecayPool_Free(LadonDecayPool *pool),clean
 8027dc18,LadonDecayPool_StopAll,void LadonDecayPool_StopAll(Pool *pool),clean
