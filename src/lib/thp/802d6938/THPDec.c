@@ -1,5 +1,8 @@
 /* matched in files of their own before, listed in this unit since:
-   802d6458 THPVideoDecode: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+   802d6458 THPVideoDecode: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802d681c __THPReadScaneHeader: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802d669c __THPSetupBuffers: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802d6ed4 __THPHuffGenerateSizeTable: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* 802d6938 EXACT GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH (s) func __THPReadQuantizationTable from THPDec.c */
 #include "match/CH/thp/802d6938/thp_hdr.h"
 

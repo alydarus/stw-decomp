@@ -1,3 +1,5 @@
+/* matched in files of their own before, listed in this unit since:
+   802a185c ErrorCode2Num: gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised by OpenAI Codex) */
 /* reference copy of the Twilight Princess decomp (read-only upstream source, includes redirected); no pragma needed, see data/functions.csv for the options */
 #include "refs/tp/libs/dolphin/include/dolphin/dolphin.h"
 #include "refs/tp/libs/dolphin/include/dolphin/os.h"
