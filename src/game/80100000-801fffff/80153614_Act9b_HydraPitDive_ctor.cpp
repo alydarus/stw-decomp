@@ -6,8 +6,6 @@
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
-#ifdef __MWERKS__
-#endif
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
