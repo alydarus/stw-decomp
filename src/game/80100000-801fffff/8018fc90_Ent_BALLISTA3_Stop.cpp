@@ -51,7 +51,7 @@ struct Ballista3 {
 
 extern "C" void TriggerArea_ResetState(Ballista3 *);
 
-extern "C" void Ent_BALLISTA3_Stop(Ballista3 *ballista) {
+extern "C" void Stop__13Ent_BALLISTA3Fv(Ballista3 *ballista) {
     TriggerArea_ResetState(ballista);
     ballista->child->v35();
     ballista->child->occupant = 0;

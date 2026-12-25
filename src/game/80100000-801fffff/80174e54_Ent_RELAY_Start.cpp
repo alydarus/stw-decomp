@@ -77,7 +77,7 @@ struct VT {
     virtual int v72();
 };
 extern "C" {
-void Ent_RELAY_Start(char **arg0) {
+void Start__9Ent_RELAYFv(char **arg0) {
     ((VT *)arg0)->v72();
 }
 

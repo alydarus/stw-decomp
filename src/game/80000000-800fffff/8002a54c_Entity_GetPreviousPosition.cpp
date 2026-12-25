@@ -41,7 +41,7 @@ struct VT {
     virtual int v36();
 };
 extern "C" {
-void Entity_GetPreviousPosition(char **arg0) {
+void GetPreviousPosition__15EntityInterfaceFv(char **arg0) {
     ((VT *)arg0)->v36();
 }
 

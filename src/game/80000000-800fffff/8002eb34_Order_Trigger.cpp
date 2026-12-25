@@ -13,7 +13,7 @@ struct CharacterCalls {
 };
 struct O { char p0[0x18]; int type; int order_flags; Character *owner; char p24[0x2c]; u32 squad_filter; };
 extern "C" void Character_SetOrder(Character *, O *, int);
-extern "C" void Order_Trigger(O *o) {
+extern "C" void Trigger__14CharacterOrderFP15EntityInterface(O *o) {
     if (!o->owner) return;
     if (o->owner->flags233.b1 && !((CharacterCalls *)o->owner)->v44() && o->type != 8 && o->type != 20) return;
     if (o->squad_filter && o->squad_filter != o->owner->crowd_key) return;

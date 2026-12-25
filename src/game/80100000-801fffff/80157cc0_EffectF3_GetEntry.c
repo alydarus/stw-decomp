@@ -7,6 +7,6 @@ typedef struct {
     int x8;
 } Object_80157cc0;
 
-int EffectF3_GetEntry(Object_80157cc0 *p) {
+int GetEntry__8EffectF3Fv(Object_80157cc0 *p) {
     return p->x8;
 }

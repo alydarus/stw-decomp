@@ -11,7 +11,7 @@ struct G { char pad[0x4a8]; u16 h4a8; u16 h4aa; u16 h4ac; char pad2[0x10]; };
 extern G D_80358f58;
 struct H { char pad[0x1390e]; u16 a; u16 b; u16 c; char pad2[0x10]; };
 extern H D_8038f4f4;
-struct W4 { void *w; int pad[3]; };
+struct W4 { u32 w; int pad[3]; };
 struct K { char pad[0x1c]; int checkpoint; char pad1[0x34c - 0x20]; W4 snapshot; char pad2[0x10]; };
 extern W4 D_80457414;
 struct SB { int w; u8 b; };

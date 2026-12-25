@@ -3,6 +3,6 @@
 extern char D_8035B330[];
 void *EntityManager_get_entity_mapped(void *, M2C_UNK);
 
-void Entity_vm58(void) {
+void vm58__15EntityInterfaceFv(void) {
     EntityManager_get_entity_mapped((D_8035B330), 0);
 }

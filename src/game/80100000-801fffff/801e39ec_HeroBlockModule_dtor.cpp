@@ -25,7 +25,7 @@ extern "C" PowerTask D_803cc540;
 /* a part of a character's behaviour, vtable 0x8031cd00 */
 struct Module {
     virtual ~Module() {}
-    virtual void v1();    /* 0x800e7e94, empty */
+    virtual void OnBattleModeChanged();    /* 0x800e7e94, empty */
     void operator delete(void *) {}    /* the DOL has no delete test: the module lies in the character (as in 801369b8) */
 };
 /* vtable 0x8031ccf0 */

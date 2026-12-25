@@ -3,7 +3,7 @@
 struct V { int a[3]; void *vtbl; };
 extern "C" char D_80322F14[];
 extern "C" void __dt__6ActionFv(V *, int);
-extern "C" V *MovieAction_dtor(V *t, short f) {
+extern "C" V *__dt__11MovieActionFv(V *t, short f) {
     if (t) {
         t->vtbl = D_80322F14;
         __dt__6ActionFv(t, 0);

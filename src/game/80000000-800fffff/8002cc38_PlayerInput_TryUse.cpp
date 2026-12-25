@@ -29,7 +29,7 @@ struct PlayerInput {
     char p24[0x58 - 0x24];
     Pad **pad;
 };
-struct Battle { u32 x0; char p4[0xc]; };
+struct Battle { void *x0; char p4[0xc]; };
 extern Battle D_804575a0;
 extern "C" int TryUseObject__9CharacterFi(Character *, int);
 extern "C" int PlayerInput_TryUse(PlayerInput *in) {

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct Ent171 { u8 x0[0x34]; f32 time; } Ent171;
 u8 Entity_is_enabled(Ent171 *);
-void Ent_AUTO_PICKUP_GENERATOR_Trigger(Ent171 *e) {
+void Trigger__25Ent_AUTO_PICKUP_GENERATORFP15EntityInterface(Ent171 *e) {
     if (Entity_is_enabled(e) != 0) {
         e->time = 0.0f;
     }

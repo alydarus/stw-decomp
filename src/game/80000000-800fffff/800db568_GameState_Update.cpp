@@ -61,7 +61,7 @@ extern u32 sda_m7508;      /* number of the level */
 extern void *sda_m7504;
 extern u8 sda_m7068[2];
 extern u16 sda_m7ff4;
-extern u32 sda_m74e0;      /* the front end, 0: none */
+extern void *sda_m74e0;      /* the front end, 0: none */
 extern int sda_m7010;      /* 3: arena */
 extern u8 sda_m70e3;       /* the score went into the arena's high score table (800f1cf8) */
 extern Checkpoint *sda_m6030;    /* the last one reached */
@@ -79,7 +79,7 @@ extern GameOptions D_803a7ed0;
 extern SaveGame D_803a7b14;
 extern DebugMenu D_803a64dc;
 extern Clock D_80360434;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 void SceneLighting_HideLetterbox(void *);
 void SceneLighting_Reset(Mission *);
 void SceneLighting_StartSlowDown(Mission *);

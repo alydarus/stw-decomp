@@ -25,7 +25,7 @@ extern char D_8032FF64[];
 void __dt__8ActivityFv(OwnActivity *, int);
 void PriestessSteams_Stop(Pool *, int *);
 
-OwnActivity *HoverBase_dtor(OwnActivity *activity) {
+OwnActivity *__dt__9HoverBaseFv(OwnActivity *activity) {
     if (activity != NULL) {
         activity->base.vtbl = D_8032FF64;
         if (activity->handle != -1) {

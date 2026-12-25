@@ -4,7 +4,7 @@
 /* a part of a character's behaviour, vtable 0x8031cd00 */
 struct Module {
     virtual ~Module() {}
-    virtual void v1();    /* 0x800e7e94, empty */
+    virtual void OnBattleModeChanged();    /* 0x800e7e94, empty */
     void operator delete(void *) {}    /* the DOL has no delete test: the module lies in the character (as in 801369b8) */
 };
 /* vtable 0x8031ccf0 */
@@ -14,6 +14,6 @@ struct CombatModule : Module {
 /* vtable 0x80331754 */
 struct InfernusMeleeModule : CombatModule {
     virtual ~InfernusMeleeModule();
-    virtual void v1();    /* 0x801e1bf8 */
+    virtual void OnBattleModeChanged();    /* 0x801e1bf8 */
 };
 InfernusMeleeModule::~InfernusMeleeModule() {}

@@ -27,7 +27,7 @@ struct Entity_8033A7A4 {
 
 extern s32 sda13_m64c0;
 
-void Ent_CHEST_Stop(struct Entity_8033A7A4 *entity) {
+void Stop__9Ent_CHESTFv(struct Entity_8033A7A4 *entity) {
     sda13_m64c0 = 0;
     if (entity->effectIndex != -1) {
         WorldSparks_Stop(&sda13_m69c0->effects, &entity->effectIndex);

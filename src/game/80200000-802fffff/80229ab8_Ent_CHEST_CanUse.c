@@ -2,4 +2,4 @@
 /* Virtual function: +0x108 of the class table 8033a7a4. */
 #include "match/ctx.h"
 typedef struct { char p0[0xfc]; int state; } Ent_CHEST;
-int Ent_CHEST_CanUse(Ent_CHEST *self) { return self->state == 1; }
+int CanUse__9Ent_CHESTFPv(Ent_CHEST *self) { return self->state == 1; }

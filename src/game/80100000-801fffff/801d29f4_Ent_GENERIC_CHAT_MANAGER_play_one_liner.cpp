@@ -15,7 +15,7 @@ typedef unsigned int u32;
 struct Character;
 struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual void start(char *, struct Character *); };
 struct Ent_GENERIC_CHAT_MANAGER { char p[0x24]; int state; char p28[0x40 - 0x28]; Sound **male_chat; Sound **female_chat; char p48[0x54 - 0x48]; u32 male_chat_count; u32 female_chat_count; };
-extern "C" u32 D_804575a0[];
+extern "C" void *D_804575a0[];
 extern "C" char sda_m6630;
 extern "C" u8 SoundStreams_IsPlaying(int);
 extern "C" u8 SoundStreams_IsStarting(int);

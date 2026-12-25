@@ -8,7 +8,7 @@ struct O { char p0[0x24]; char pos[0x10]; int health; char p38[0xc]; f32 destroy
 extern "C" f32 D_80360434[];
 extern "C" void Entity_trigger_target(O *, O *);
 extern "C" void Entity_set_enabled(O *, int);
-extern "C" void fn_8022f99c(O *o) {
+extern "C" void Trigger__20Ent_INANIMATE_OBJECTFP15EntityInterface(O *o) {
     if (o->destroy_sound) o->destroy_sound->v3(o->pos, 0);
     o->destroy_time = D_80360434[0];
     Entity_trigger_target(o, o);

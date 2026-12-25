@@ -6,7 +6,7 @@
 /* health at Character+0x310: the kind (maximum at +0x52) and the current value at +0x31a; +0xc0 the same pair for the other shrine */
 #include "include/power_state.h"
 typedef struct { char p0[0x30]; int kind; char p34[0x54 - 0x34]; u16 uses; } Ent_SHRINE;
-int Ent_SHRINE_CanUse(Ent_SHRINE *self, Character *user) {
+int CanUse__10Ent_SHRINEFPv(Ent_SHRINE *self, Character *user) {
     if (self->uses == 0) return 0;
     switch (self->kind) {
     case 0:

@@ -33,7 +33,7 @@ struct O {
 /* entity ids at +0x20 (count +0x24), looked up in the world D_8035B330 */
 struct Ent_RELAY { char x0[0x20]; int *ids; unsigned count; };
 extern "C" O *EntityManager_get_entity_mapped(char *, int);
-void Ent_RELAY_unreachable_off(Ent_RELAY *p, int arg1) {
+extern "C" void unreachable_off__9Ent_RELAYFi(Ent_RELAY *p, int arg1) {
     unsigned i;
     for (i = 0; i < p->count; i++) {
         O *o = EntityManager_get_entity_mapped(D_8035B330, p->ids[i]);

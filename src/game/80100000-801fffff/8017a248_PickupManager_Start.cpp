@@ -33,7 +33,7 @@ static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoI
    follow the verse, from 0x802fea33 */
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern "C" void PickupManager_Start(PickupManager *manager) {
+extern "C" void Start__13PickupManagerFv(PickupManager *manager) {
     unsigned i;
     int j;
     manager->searchStart = 0;

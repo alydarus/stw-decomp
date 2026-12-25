@@ -5,7 +5,7 @@
 /* a part of a character's behaviour, vtable 0x8031cd00 */
 struct Module {
     virtual ~Module() {}
-    virtual void f_800e7e94();    /* empty */
+    virtual void OnBattleModeChanged();    /* empty */
     void operator delete(void *) {}    /* the DOL has no delete test: the module lies in the character */
 };
 struct TargetModule;

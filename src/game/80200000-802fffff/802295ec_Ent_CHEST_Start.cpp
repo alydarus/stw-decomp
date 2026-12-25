@@ -35,7 +35,7 @@ void Ent_CHEST_SetState(Ent_8033a7a4 *o, s32 *mode);
 void Entity_remove_from_update_list(Ent_8033a7a4 *o);
 }
 
-extern "C" void Ent_CHEST_Start(Ent_8033a7a4 *o)
+extern "C" void Start__9Ent_CHESTFv(Ent_8033a7a4 *o)
 {
     sda_m64c0 += (o->contents == 0x18);
     o->order->ResetState();

@@ -34,7 +34,7 @@ struct Entity_8033A7A4 {
     H *sound;
 };
 
-extern "C" void Ent_CHEST_Think(Entity_8033A7A4 *entity) {
+extern "C" void Think__9Ent_CHESTFv(Entity_8033A7A4 *entity) {
     if (entity->state == 5) {
         if (entity->sound) FxHandle_update(entity->sound, entity->position);
         if (D_8035b330.time >= 2.0f + entity->startTime) {

@@ -13,7 +13,7 @@ extern "C" void Character_AttachToKind(Character *, TalosKind *, int, f32 *, f32
 extern "C" void ActiveCharacters_ReleaseCorpse(void *, Character *);
 extern "C" void CharacterKind_GetScale(TalosKind *, int, f32 *);
 extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
-extern "C" void TalosKind_Add(TalosKind *o, Character *c) {
+extern "C" void Add__9TalosKindFP9Character(TalosKind *o, Character *c) {
     f32 scale[3];
     if (o->character && o->character->flags233.b3) {
         ActiveCharacters_ReleaseCorpse(D_80358f58, o->character);

@@ -1,6 +1,7 @@
 /* 801d23e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__24Ent_GENERIC_CHAT_MANAGERFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 
 #pragma exceptions off
 typedef unsigned char u8;
@@ -11,17 +12,8 @@ extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 inline void operator delete[](void *p) { Memory_Free(p); }
 struct Sound { virtual ~Sound(); };
-struct Object {    /* Entity layout (vtables 0x80316CF0, 0x8031B858): 29 functions, the first destructor comes at +7c */
-    virtual void Update(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
-    virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
-    Object() {}
-};
-struct EntityInterface : Object {
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
+    virtual int vm2();    /* +08 800666a4 */
     short x4, x6;
     int x8, xc;
     short x10;
@@ -41,8 +33,8 @@ struct Ent_GENERIC_CHAT_MANAGER : UpdateListEntity {
     Sound **maleLine, **femaleLine;         /* one person alone */
     u32 maleCount, femaleCount, mixedCount, maleLineCount, femaleLineCount;
     virtual ~Ent_GENERIC_CHAT_MANAGER();
-    virtual void f10(); /* 0x801d2914 */
-    virtual void f14(); /* 0x801d2940 */
+    virtual void Start(); /* 0x801d2914 */
+    virtual void Stop(); /* 0x801d2940 */
 };
 Ent_GENERIC_CHAT_MANAGER::~Ent_GENERIC_CHAT_MANAGER() {
     u32 i;

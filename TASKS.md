@@ -1,6 +1,6 @@
 # Tasks - the polish phase
 
-Matching is done: all 11,052 functions in `main.dol` are byte-exact, 11,048 of them clean, and the full check
+Matching is done: all 11,052 functions in `main.dol` are byte-exact, 11,050 of them clean, and the full check
 (`tools/verify_all.py`) passes. The work now is **polish**: make the source readable and
 correct, without losing a single byte. A **PC port** is being planned; see task 6.
 
@@ -36,7 +36,7 @@ Claim a range or a task before you start (`CONTRIBUTING.md`).
 
 About **470** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`; 338 of them are static initialisers, which keep it.
 About **50** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
-About **520** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
+About **240** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`; what is left mostly has no reader or no evidence.
 
 - Give a real name only with evidence: a string or assert text in the DOL, an existing header (including the notes
   from the Xbox build), what the callers and callees do, `include/include/game_enums.h`. Cite it in the header comment or
@@ -45,7 +45,7 @@ About **520** use struct fields that only have a position as their name (`->x1c`
   That alone clears `raw_fields`; the function moves to `neutral_fields` until the fields get real names, which counts as progress.
 - A shared struct changes many functions at once. Run the full `verify_all.py` after a header change.
 
-## 2. The 4 functions that are not clean
+## 2. The 2 functions that are not clean
 
 `data/census.csv` lists them with `cls` = `hacked`; the `why` column says what is wrong.
 
@@ -53,7 +53,6 @@ About **520** use struct fields that only have a position as their name (`->x1c`
 |---|---|
 | 8014d7ec | an `s32` type with no evidence outside the match; the best plain `int` forms are 5-6 words off |
 | 802bc280 | uses an optimisation `#pragma` (scheduling off) |
-| 80003424, 80298a28 | compiler options differ from most neighbours; needs evidence in `data/flag_evidence.csv` or the right options |
 
 A clean rewrite, or real evidence for the `s32` (a caller, a sibling, the Xbox build), moves a function to clean.
 (The 21 Activity constructors that used inline asm are solved: ordinary bit-fields set in the constructor's initialiser list, see
@@ -77,7 +76,7 @@ still "match". Look for calls whose target name does not fit the callee's addres
 globals declared at the wrong address. `python tools/linkcheck.py ADDR...` checks this for
 the functions you changed. After you rename a function, update every caller and run it with `--undef`: a caller that still
 uses the old name passes `verify.py`, but a real link fails on it.
-`--undef` also lists 9 names of game code that need an alias or nothing at all on PC, and static SDK functions; those are expected.
+`--undef` also lists 11 names: made by the linker, part of the debugger, or static functions of library files that are built as one unit; those are expected.
 
 ## 6. PC port
 

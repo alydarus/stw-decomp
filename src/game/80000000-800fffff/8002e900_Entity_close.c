@@ -57,6 +57,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_close(void *entity, int arg) {
+void close__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".close", arg);
 }

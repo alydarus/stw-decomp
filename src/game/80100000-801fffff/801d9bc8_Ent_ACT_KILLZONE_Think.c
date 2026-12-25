@@ -15,7 +15,7 @@ typedef struct { char p[0x20]; Character *owner; char p24[0x6c - 0x24]; float po
 extern u8 Walk_StepToWaypoint(int *, float *, int, float);
 extern u8 Shooting_update(void *, int);
 extern void Activities_StartGiveOrderToFire(ActivityData *, void **, int);
-void Ent_ACT_KILLZONE_Think(Ent_ACT_KILLZONE *order) {
+void Think__16Ent_ACT_KILLZONEFv(Ent_ACT_KILLZONE *order) {
     Character *owner = order->owner;
     if (owner->activity.data.flags.half.f2 || owner->activity.data.flags.half.f1) {
         if (Walk_StepToWaypoint(&owner->walk_activity, &order->post_x, 16, 0.3f)) {

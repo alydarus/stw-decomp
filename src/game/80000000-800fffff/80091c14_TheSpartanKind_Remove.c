@@ -6,7 +6,7 @@
 extern char D_803C6124[];
 void WeaponTrails_Release(char *, void *character);
 
-void TheSpartanKind_Remove(TheSpartanKind *kind, void *character) {
+void Remove__14TheSpartanKindFP9Character(TheSpartanKind *kind, void *character) {
     kind->character = 0;
     if (kind->colour_entry != 0) {
         WeaponTrails_Release(D_803C6124, character);

@@ -17,7 +17,8 @@ struct EyeControl { D10(a) virtual void b0(); virtual void b1(); virtual void b2
     virtual void c8(); virtual void c9(); D10(d) D10(e) virtual void f0(); virtual void Turn(f32 angle); };
 struct CameraState { char p[0x58]; CameraFocus *focus; EyeControl *eye; char p60[0x78 - 0x60]; f32 x, y, z; };
 struct FollowProbe { char p0[0x1c]; CameraState *state; char p20[0x68 - 0x20]; f32 stuck_time; };
-extern struct { f32 x0; f32 dt; char pad[0x10]; } D_80360434;
+struct FrameTime { f32 x0; f32 dt; char pad[0x10]; };
+extern FrameTime D_80360434;
 extern "C" void FollowProbe_start_search_if_blocked(FollowProbe *, void *, const V3 *);
 extern "C" u8 CameraProbe_IsBlocked(FollowProbe *, const void *, void *);    /* is a wall between the two points? */
 /* true when the target point of the camera (+0x78) is within 0.05 of p on every axis */

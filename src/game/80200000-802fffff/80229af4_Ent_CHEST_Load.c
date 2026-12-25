@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 void Ent_CHEST_ApplyState(void *);
 struct T { char pad[0xfc]; int f; };
-u8 *Ent_CHEST_Load(struct T *t, u8 *p) {
+u8 *Load__9Ent_CHESTFPUc(struct T *t, u8 *p) {
     t->f = *p++;
     Ent_CHEST_ApplyState(t);
     return p;

@@ -4,13 +4,13 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();
-    virtual void Run(int a, int b);
+    virtual void Run(void *, void *);
 };
 
 struct IfAction : Action {
     void *x10;
     virtual ~IfAction();
-    virtual void Run(int a, int b);
+    virtual void Run(void *, void *);
 };
 
 IfAction::~IfAction() {}

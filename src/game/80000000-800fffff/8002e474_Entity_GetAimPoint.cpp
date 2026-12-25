@@ -41,7 +41,7 @@ struct VT {
     virtual int v36();
 };
 extern "C" {
-void Entity_GetAimPoint(char **arg0) {
+void GetAimPoint__15EntityInterfaceFv(char **arg0) {
     ((VT *)arg0)->v36();
 }
 

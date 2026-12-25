@@ -1,4 +1,4 @@
-/* 800b55f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Start__17Actcd_TurnToStoneFPvPv */
+/* 800b55f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Start__17Actcd_TurnToStoneFUcUc */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h; hang_time as in 800431b0. */
 //CPP
 #include "match/ctx.h"
@@ -79,7 +79,7 @@ static inline void SetAnim(B *b, int id, f32 speed, int loop, f32 start) {
     }
     MatrixBlock_StartClip(&b->anim, &b->anim);
 }
-extern "C" void Start__17Actcd_TurnToStoneFPvPv(S *s, u8 a, u8 c) {
+extern "C" void Start__17Actcd_TurnToStoneFUcUc(S *s, u8 a, u8 c) {
     f32 yaw, cs, speed;
     B *b = s->owner;
     if (b->anim_id >= 0xdf && b->anim_id <= 0xe5) {

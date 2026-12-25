@@ -23,12 +23,12 @@ struct Rider : FrameTask {    /* vtable 0x8032E478 */
     u8 xb0a : 1, xb0b : 1, xb0c : 1, xb0d : 1, xb0e : 4;
     virtual ~Rider();    /* 0x8018dec0 */
 };
-struct Base_8031CD00 {
-    virtual ~Base_8031CD00() {}
+struct Module {
+    virtual ~Module() {}
     void operator delete(void *) {}    /* nothing is freed */
 };
-struct Base_8031CCF0 : Base_8031CD00 { virtual ~Base_8031CCF0() {} };
-struct GrabModule : Base_8031CCF0 {    /* vtable 0x8032E484; ballista.cpp */
+struct CombatModule : Module { virtual ~CombatModule() {} };
+struct GrabModule : CombatModule {    /* vtable 0x8032E484; ballista.cpp */
     char p4[0x40];
     Rider rider;
     virtual ~GrabModule();

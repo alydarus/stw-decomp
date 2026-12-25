@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_CHEST_ApplyState(void *);
 
-void Ent_CHEST_OnMasterEnable(void *arg0) {
+void OnMasterEnable__9Ent_CHESTFv(void *arg0) {
     Ent_CHEST_ApplyState(arg0);
 }

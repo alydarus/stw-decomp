@@ -40,7 +40,7 @@ static inline u8 Playing(FxHandle *s) {
     if (!s->active) return 0;
     return Valid(s);
 }
-extern "C" u8 EffectE7_IsPlaying(C_80324fbc *o) {
+extern "C" u8 IsPlaying__8EffectE7Fv(C_80324fbc *o) {
     if (o->sound.def) {
         if (Playing(&o->sound)) return 1;
         if (o->next) return o->next->IsPlaying();

@@ -1,18 +1,13 @@
 /* 80177e24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9Ent_RELAYFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() { x8 = 0; parent = 0; }    /* 0x8003ae8c */
     u16 target_id, uid;
     int x8;
@@ -44,17 +39,17 @@ struct Ent_RELAY : UpdateListEntity {    /* vtable 0x8032D3A8 */
     char p40[8];
     EntityInterface *who;
     virtual ~Ent_RELAY();
-    virtual void f10(); /* 0x80174e54 */ virtual void f14(); /* 0x80174e80 */
-    virtual void Trigger(EntityInterface *who); /* 0x80174ea0 */ virtual void f1C(); /* 0x80174ff4 */
-    virtual void f20(); /* 0x8017506c */ virtual void OnEnable(); /* 0x801750e4 */
-    virtual void OnDisable(); /* 0x80175164 */ virtual void f2C(); /* 0x801751e4 */
-    virtual void f30(); /* 0x80175264 */ virtual void f34(); /* 0x801752e4 */ virtual void f38(); /* 0x80175364 */
-    virtual void f3C(); /* 0x801753e4 */ virtual void f40(); /* 0x80175464 */ virtual void f44(); /* 0x801754e4 */
-    virtual void f48(); /* 0x80175564 */ virtual void f4C(); /* 0x801755e4 */ virtual void f50(); /* 0x80175664 */
-    virtual void f54(); /* 0x801756e4 */ virtual void f58(); /* 0x80175764 */ virtual void f5C(); /* 0x801757e4 */
-    virtual void f60(); /* 0x80175864 */ virtual void f64(); /* 0x801758e4 */ virtual void f68(); /* 0x80175964 */
-    virtual void f6C(); /* 0x801759e4 */ virtual void f70(); /* 0x80175a64 */ virtual void f74(); /* 0x80175ae4 */
-    virtual void f78(); /* 0x80175b64 */
+    virtual void Start(); /* 0x80174e54 */ virtual void Stop(); /* 0x80174e80 */
+    virtual void Trigger(EntityInterface *who); /* 0x80174ea0 */ virtual void OnMasterEnable(); /* 0x80174ff4 */
+    virtual void OnMasterDisable(); /* 0x8017506c */ virtual void OnEnable(int); /* 0x801750e4 */
+    virtual void OnDisable(int); /* 0x80175164 */ virtual void toggle(int); /* 0x801751e4 */
+    virtual void reset(int); /* 0x80175264 */ virtual void minus(int); /* 0x801752e4 */ virtual void pf_on(int); /* 0x80175364 */
+    virtual void pf_off(int); /* 0x801753e4 */ virtual void pf_ab(int); /* 0x80175464 */ virtual void pf_ba(int); /* 0x801754e4 */
+    virtual void ladder_on(int); /* 0x80175564 */ virtual void ladder_off(int); /* 0x801755e4 */ virtual void ladder_up(int); /* 0x80175664 */
+    virtual void ladder_down(int); /* 0x801756e4 */ virtual void limit_up(int); /* 0x80175764 */ virtual void limit_down(int); /* 0x801757e4 */
+    virtual void limiter_limit_up(int); /* 0x80175864 */ virtual void limiter_limit_down(int); /* 0x801758e4 */ virtual void remove(int); /* 0x80175964 */
+    virtual void unreachable_on(int); /* 0x801759e4 */ virtual void unreachable_off(int); /* 0x80175a64 */ virtual void open(int); /* 0x80175ae4 */
+    virtual void close(int); /* 0x80175b64 */
 };
 Ent_RELAY::~Ent_RELAY() {}
 

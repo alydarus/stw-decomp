@@ -8,7 +8,7 @@ struct MedusaSnakesKind : CharacterKind {
     char p54[0xef4];
     CharacterList list;
     virtual void Remove(Character *);    /* +4c 0x80096388 */
-    virtual void vf50(Character *);    /* +50 0x800963f4 */
+    virtual void AddExisting(Character *);    /* +50 0x800963f4 */
     virtual void DrawShadow();    /* +58 0x8009607c */
     virtual void vf5c();    /* +5c 0x80096080 */
     virtual void vf64();    /* +64 0x80098a14 */
@@ -21,7 +21,7 @@ struct MedusaSnakesKind : CharacterKind {
 void MedusaSnakesKind::Remove(Character *c) {
     list.Unlink(c);
 }    /* 0x80096388 */
-void MedusaSnakesKind::vf50(Character *c) {
+void MedusaSnakesKind::AddExisting(Character *c) {
     list.Append(c);
 }    /* 0x800963f4 */
 void MedusaSnakesKind::DrawShadow() {}    /* 0x8009607c */

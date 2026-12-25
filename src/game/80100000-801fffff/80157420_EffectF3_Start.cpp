@@ -88,12 +88,12 @@ extern Actor *sda_m6ca0;
 extern u8 sda_m6cf8[8];
 u8 SoundStreams_IsPlaying(u32 group);
 u8 SoundStreams_IsStarting(u32 group);
-void EffectF3_Start(SoundPlayer *p, const Vec4 *where, Actor *a);
+void Start__8EffectF3FRC4Vec4Pv(SoundPlayer *p, const Vec4 *where, Actor *a);
 }
 static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
 static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
 /* asks to play a sound at a place or on an actor; the one with the highest priority in a group wins */
-void EffectF3_Start(SoundPlayer *p, const Vec4 *where, Actor *a) {
+void Start__8EffectF3FRC4Vec4Pv(SoundPlayer *p, const Vec4 *where, Actor *a) {
     p->asked = 1;
     if (p->sound && !p->IsBusy()) {
         Vec4 pos;

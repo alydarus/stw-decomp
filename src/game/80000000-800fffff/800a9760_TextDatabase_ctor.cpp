@@ -1,4 +1,4 @@
-/* __ct__12TextDatabaseFPvPci @ 800a9760  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12TextDatabaseFPvPci */
+/* __ct__12TextDatabaseFiPci @ 800a9760  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12TextDatabaseFiPci */
 /* Field names: keys, texts: 800a9e0c copies the [ ] parts of the file to keys and the { } parts to texts, count of each; file_name, file_text: 800a9b5c */
 /* Name (gama20000, PR 181): 8006af5c constructs the object with this and gives it to 800766cc, which stores it in the table of text databases. */
 //CPP
@@ -78,7 +78,7 @@ static inline char *StrAppend(char *d, const char *s) {
 static inline void MakeName(char *d, const char *path, const char *name, const char *ext, const char *sfx) {
     StrAppend(StrAppend(StrAppend(StrAppend(StrAppend(d, path), name), "\\"), ext), sfx);
 }
-extern "C" Text *__ct__12TextDatabaseFPvPci(Text *o, int sel, char *ext, u8 flag) {
+extern "C" Text *__ct__12TextDatabaseFiPci(Text *o, int sel, char *ext, u8 flag) {
     u8 i;
     char full[0x100];
     char path[0x100];

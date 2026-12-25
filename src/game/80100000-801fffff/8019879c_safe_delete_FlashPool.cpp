@@ -6,6 +6,6 @@ extern char __dt__16SpriteStoreGroupFv[];
 extern "C" void __destroy_new_array(void *, void *);
 struct Inner { int a, b; void *h; ~Inner() { if (h != 0) { __destroy_new_array(h, __dt__16SpriteStoreGroupFv); h = 0; } } };
 struct Sub { Inner i; ~Sub() {} };
-struct V { virtual void f_800bc6f4(); };    /* the first slot of the shared interface; all 12 are in 80193f64 */
-struct T_803396cc : V { /* vtable 0x803396CC */ int pad[3]; Sub m; ~T_803396cc() {} };
+struct EffectPool { virtual void vm2(); };    /* the first slot of the shared interface; all 12 are in 80193f64 */
+struct T_803396cc : EffectPool { /* vtable 0x803396CC */ int pad[3]; Sub m; ~T_803396cc() {} };
 extern "C" T_803396cc** safe_delete_FlashPool(T_803396cc **pp) { if (*pp) delete *pp; *pp = 0; return pp; }

@@ -6,7 +6,7 @@
 
 void InfernusMeleeModule_set_state(InfernusMeleeModule *, int);
 
-void InfernusMeleeModule_on_mode_changed(InfernusMeleeModule *m) {
+void OnBattleModeChanged__19InfernusMeleeModuleFv(InfernusMeleeModule *m) {
     if (m->base.manager->battle_mode_a == BM_SURVIVOR) {
         InfernusMeleeModule_set_state(m, 5);
         return;

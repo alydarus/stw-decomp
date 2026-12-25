@@ -24,7 +24,7 @@ extern M *sda_m69c0;
 void NegPickupShot_Stop(E *);
 void PriestessesAttacking_Stop(S_80219838 *, int *);
 
-void Ent_NEG_PICKUP_OnMasterDisable(O *o) {
+void OnMasterDisable__14Ent_NEG_PICKUPFv(O *o) {
     E *e;
     for (u8 i = 0; i < 6; ++i) {
         E *entries = o->entries;

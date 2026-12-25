@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } position;
 } Object_8001e53c;
 
-void *Ent_SHRINE_GetPosition(Object_8001e53c *p) {
+void *GetPosition__10Ent_SHRINEFv(Object_8001e53c *p) {
     return &p->position;
 }

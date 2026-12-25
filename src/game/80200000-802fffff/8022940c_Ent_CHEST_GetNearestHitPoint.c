@@ -10,7 +10,7 @@ static inline float mag2(const V4 *v) {
     float zz = v->z * v->z;
     return xx + yy + zz;
 }
-float Ent_CHEST_GetNearestHitPoint(O *o, const V3 *p, V4 *out) {
+float GetNearestHitPoint__9Ent_CHESTFv(O *o, const V3 *p, V4 *out) {
     V4 d;
     V4 *pd = &d;
     out->x = o->v.x;

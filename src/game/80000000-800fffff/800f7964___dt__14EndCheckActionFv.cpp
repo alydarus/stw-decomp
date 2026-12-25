@@ -5,12 +5,12 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();
-    virtual void Run(int a, int b);
+    virtual void Run(void *, void *);
 };
 
 struct EndCheckAction : Action {
     virtual ~EndCheckAction();
-    virtual void Run(int a, int b);
+    virtual void Run(void *, void *);
 };
 
 EndCheckAction::~EndCheckAction() {}

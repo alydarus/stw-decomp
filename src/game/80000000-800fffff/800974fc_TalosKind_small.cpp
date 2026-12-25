@@ -6,7 +6,7 @@
 
 struct TalosKind : CharacterKind {
     Character *character;    /* only one at a time */
-    virtual void vf50(Character *);    /* +50 0x80097858 */
+    virtual void AddExisting(Character *);    /* +50 0x80097858 */
     virtual void DrawShadow();    /* +58 0x800974fc */
     virtual void vf5c();    /* +5c 0x80097500 */
     virtual void vf64();    /* +64 0x80098a0c */
@@ -17,7 +17,7 @@ struct TalosKind : CharacterKind {
     virtual void UpdateAll();    /* +60 0x80097420 */
 };
 
-void TalosKind::vf50(Character *c) {
+void TalosKind::AddExisting(Character *c) {
     if (character == 0) character = c;
 }    /* 0x80097858 */
 void TalosKind::DrawShadow() {}    /* 0x800974fc */

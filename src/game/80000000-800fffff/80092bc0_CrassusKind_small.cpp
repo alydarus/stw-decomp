@@ -9,7 +9,7 @@ struct CrassusKind : CharacterKind {
     virtual ~CrassusKind();    /* +44 0x800930e0 */
     virtual void Add(Character *);    /* +48 0x80093294 */
     virtual void Remove(Character *);    /* +4c 0x800932b4 */
-    virtual void vf50(Character *);    /* +50 0x800932d4 */
+    virtual void AddExisting(Character *);    /* +50 0x800932d4 */
     virtual void Draw();    /* +54 0x800928a0 */
     virtual void DrawShadow();    /* +58 0x80092ba0 */
     virtual void UpdateAll();    /* +60 0x800927fc */

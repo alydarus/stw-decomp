@@ -7,7 +7,7 @@
 struct TheSpartanKind : CharacterKind {
     char p54[0x5400];
     Character *character;    /* only one at a time */
-    virtual void vf50(Character *);    /* +50 0x80091c64 */
+    virtual void AddExisting(Character *);    /* +50 0x80091c64 */
     virtual ~TheSpartanKind();    /* +44 0x80091990 */
     virtual void Add(Character *);    /* +48 0x80091bb4 */
     virtual void Remove(Character *);    /* +4c 0x80091c14 */
@@ -18,6 +18,6 @@ struct TheSpartanKind : CharacterKind {
     virtual void vf64();    /* +64 0x800910c0 */
 };
 
-void TheSpartanKind::vf50(Character *c) {
+void TheSpartanKind::AddExisting(Character *c) {
     if (character == 0) character = c;
 }    /* 0x80091c64 */

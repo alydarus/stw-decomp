@@ -7,6 +7,6 @@ typedef struct {
     struct Order *order_to_resume;
 } Object_8003a33c;
 
-struct Order *Order_UseBallista_GetOrderToResume(Object_8003a33c *p) {
+struct Order *GetOrderToResume__17Order_UseBallistaFv(Object_8003a33c *p) {
     return p->order_to_resume;
 }
