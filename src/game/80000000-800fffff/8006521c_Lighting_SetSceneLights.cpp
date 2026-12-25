@@ -1,4 +1,5 @@
 /* 8006521c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Lighting_SetSceneLights */
+/* filler_light: a black light for the places of a character's three lights that stay free (800e1fa8). */
 /* Field names: sun: the light with the direction and colour of the scene; ambient: the slot with the ambient colour */
 //CPP
 #include "match/ctx.h"
@@ -48,7 +49,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct A { V4 p0; V4 p1; u8 sun_r, sun_g, sun_b, ambient_r, ambient_g, ambient_b, r26, g27, b28, a29; };
 struct O {
-    int sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; int ambient; V4 ambient_colour; int x3c; int x40; int x44; u8 r48, g49, b4a, a4b;
+    int sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; int ambient; V4 ambient_colour; int x3c; int x40; int filler_light; u8 r48, g49, b4a, a4b;
 };
 static inline void SetC(O *o, int r, int g, int b, int al) { o->r48 = r; o->g49 = g; o->b4a = b; o->a4b = al; }
 extern "C" f32 sda_m7f28;
@@ -87,9 +88,9 @@ extern "C" void Lighting_SetSceneLights(O *o, const A *a) {
     {
         V4 u(1.0f, 0.0f, 0.0f);
         V4 w(0.0f, 0.0f, 0.0f, 0.0f);
-        HwLights_SetMode(o->x44, 0);
-        HwLights_SetDirection(o->x44, &u);
-        HwLights_SetColour(o->x44, &w);
-        HwLights_SetPosition(o->x44, &o->sun_vector);
+        HwLights_SetMode(o->filler_light, 0);
+        HwLights_SetDirection(o->filler_light, &u);
+        HwLights_SetColour(o->filler_light, &w);
+        HwLights_SetPosition(o->filler_light, &o->sun_vector);
     }
 }

@@ -49,7 +49,7 @@ TheSpartanKind *__dt__14TheSpartanKindFv(TheSpartanKind *o, short f) {
             if (o->base.skeletons[j] != 0) __dt__8SkeletonFv(o->base.skeletons[j], 1);
         }
         Free__12MorphTargetsFv(&o->face);
-        if (o->x58a8 != 0) __destroy_arr(o->items, __dt__19StaticModelInstanceFv, 0x54, 8);
+        if (o->item_list != 0) __destroy_arr(o->items, __dt__19StaticModelInstanceFv, 0x54, 8);
         __dt__12MorphTargetsFv(&o->face, -1);
         if (&o->standard != 0) {
             __dt__13CharacterMeshFv(&o->shiney, -1);

@@ -7,7 +7,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" void *CopyBytes(void *, const void *, u32);
-struct F { int x0; char *x4; char *end; char *base; char *limit; char *cur; u8 x18; char p19[3];
+/* PackedFile, members as in match/textfile.h */
+struct F { int x0; char *x4; char *end; char *base; char *limit; char *cur; u8 failed; char p19[3];
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2();
@@ -67,7 +68,7 @@ void OSPanic(const char *, int, const char *, ...);
 extern char D_803115f0[];
 extern char D_80318248[];
 extern char D_802f3a00[];
-static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
+static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->failed = 0; *(char **)&f[7] = D_803115f0; }
 struct A { char p[8]; char *data; char p0c[0x23 - 0xc]; u8 relocated; };
 struct B { char p[2]; u8 relocated; char p3[5]; char *data; };
 struct P { A *a; B *b; };
