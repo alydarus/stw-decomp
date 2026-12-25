@@ -9,11 +9,11 @@ extern "C" void Burns_RemoveCharacter(void *, Character *);
 extern "C" void ActiveCharacters_TurnToStone(void *, Character *);
 struct Actcd_TurnToStone : Activity {
     int x10; float x14; float x18; int x1c; int x20; unsigned char x24; char p25[0x2c - 0x25]; int x2c;
-    Actcd_TurnToStone(Character *o, int u, float f, int a, void *b, void *c);
-    void Start(void *b, void *c);
+    Actcd_TurnToStone(Character *o, Character *u, float f, int a, unsigned char b, unsigned char c);
+    void Start(unsigned char b, unsigned char c);
     virtual void d0();
 };
-Actcd_TurnToStone::Actcd_TurnToStone(Character *o, int u, float f, int a, void *b, void *c) : Activity(o, 0xcd) {
+Actcd_TurnToStone::Actcd_TurnToStone(Character *o, Character *u, float f, int a, unsigned char b, unsigned char c) : Activity(o, 0xcd) {
     f2 = 0;
     f1 = 0;
     f4 = 0;
@@ -35,4 +35,4 @@ Actcd_TurnToStone::Actcd_TurnToStone(Character *o, int u, float f, int a, void *
         ActiveCharacters_TurnToStone(D_80358f58, o);
     }
 }
-void use_d(Character *o, int u, float f, int a, void *b, void *c) { new Actcd_TurnToStone(o, 0, f, a, b, c); }
+void use_d(Character *o, Character *u, float f, int a, unsigned char b, unsigned char c) { new Actcd_TurnToStone(o, 0, f, a, b, c); }

@@ -96,7 +96,7 @@ static inline void CreateSprites(InGameMenu *menu, int page) {
         }
     }
 }
-extern "C" InGameMenu *__ct__10InGameMenuFP4Page(InGameMenu *menu, int page) {
+extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     u8 i;
     u32 slot;
     u32 sprite;

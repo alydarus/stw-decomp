@@ -1,4 +1,4 @@
-/* 80272b18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__23Ent_TARGET_ACQUIRE_AREAFPvUcUciii */
+/* 80272b18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__23Ent_TARGET_ACQUIRE_AREAFiUcUciii */
 //CPP
 #include "match/ctx.h"
 
@@ -14,18 +14,18 @@ struct TriggerArea : UpdateListEntity { int x20; int x24; int x28; int x2c; int 
     TriggerArea() { x20 = 0; x24 = 0; x3c = 0; x40 = 0; x34 = 0; x38 = 0; x28 = -1; x2c = -1; x30 = -1; } virtual ~TriggerArea(); };
 struct P { int *a; u32 an; int *b; u32 bn; int c; };
 extern "C" int sda_m7b48;
-extern "C" void PtrArray_Alloc_character_b(void *, void *, const char *);
-extern "C" void fn_8006b7dc(void *, void *, void *);
+extern "C" void PtrArray_Alloc_character_b(void *, int, const char *);
+extern "C" void fn_8006b7dc(void *, int, const char *);
 static inline void clr(P *p) { u32 i; p->c = 0; for (i = 0; i < p->an; i++) p->a[i] = 0; for (i = 0; i < p->bn; i++) p->b[i] = sda_m7b48; }
 static inline void pinit(P *p) { p->a = 0; p->an = 0; p->b = 0; p->bn = 0; clr(p); }
 struct Ent_TARGET_ACQUIRE_AREA : TriggerArea {
     int *items; u32 capacity; int count; char p50[8]; u8 b58; char p59[3];
     P p5c; P p70; u8 x84; u8 x85; char p86[2]; int x88; int x8c; u8 x90; char p91[3]; int x94;
-    Ent_TARGET_ACQUIRE_AREA(void *k, u8 a, u8 b, int c, int d, int e);
+    Ent_TARGET_ACQUIRE_AREA(int k, u8 a, u8 b, int c, int d, int e);
     virtual ~Ent_TARGET_ACQUIRE_AREA();
 };
 static inline void ar(Ent_TARGET_ACQUIRE_AREA *o, int z) { u32 i; o->b58 = 1; o->count = z; for (i = z; i < o->capacity; i++) o->items[i] = z; }
-Ent_TARGET_ACQUIRE_AREA::Ent_TARGET_ACQUIRE_AREA(void *k, u8 a, u8 b, int c, int d, int e) {
+Ent_TARGET_ACQUIRE_AREA::Ent_TARGET_ACQUIRE_AREA(int k, u8 a, u8 b, int c, int d, int e) {
     items = 0;
     capacity = 0;
     ar(this, 0);

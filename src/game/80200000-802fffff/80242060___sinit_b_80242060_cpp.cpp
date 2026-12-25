@@ -117,8 +117,8 @@ extern f32 sda_m7c1c;
 void MinotaurSpecial_Evaluate_callback(void);
 void MinotaurSpecial_RunState_callback(void);
 void MinotaurSpecial_ClearVictim_callback(void);
-void __ct__10GrabModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelperiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d, int id, void (*f0)(void), void (*f1)(void), void (*f2)(void), int e,
-                 int f);
+void __ct__10GrabModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelperiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d, int id, void (*f0)(void), void (*f1)(void), void (*f2)(void), void (*f3)(void),
+                 void (*f4)(void));
 void GrabModule_SetState(O *o, u32 mode);
 }
 
