@@ -1,4 +1,7 @@
 /* EntLoad_PURSUE_AREA @ 8027007c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it).
+ * target_acquire_area_id is the word at +0x44: 801d0884 looks the area up by it, and in the level files it is always the number of a TARGET_ACQUIRE_AREA; 801d08c0 tests
+ * +0x38 of the entity as the alliance group. */
 //CPP
 #include "match/ctx.h"
 typedef struct S8027007c {
@@ -49,16 +52,16 @@ extern char D_8033E328[];
 extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 typedef struct S8027007cb {
     char p0[0x38];
-    int  x38;
+    int  box_count;
     char p3c[0x4];
-    int  x40;
-    int  x44;
+    int  boxes;
     int  target_acquire_area_id;
+    int  alliance_group;
 } S8027007cb;
 extern "C" L3_80330320 *EntLoad_PURSUE_AREA(S8027007c *self, S8027007cb **argp) {
     S8027007cb *s = *argp;
     void *p = operator new(sizeof(L3_80330320), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_80330320 *o = new (p) L3_80330320(s->target_acquire_area_id, s->x44);
-    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
+    L3_80330320 *o = new (p) L3_80330320(s->alliance_group, s->target_acquire_area_id);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }

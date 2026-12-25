@@ -1,4 +1,6 @@
 /* 8026a3e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_SET_USE_TARGET */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it).
+ * mode, delay, hold, clip_id: 801bebd4; key_rule, refused_target: 801bea48; marker_id: 801be988 (a USE_PACKAGE in the level files); condition, name, alliance_group: 801be794. */
 //CPP
 #include "match/ctx.h"
 
@@ -52,7 +54,7 @@ struct P;
 struct L3_8032fc7c : TriggerArea { float position[4], offset[4]; unsigned char turned; float heading; int x6c; float x70, x74; int key_rule, x7c, refused_target; char *text; int x88, condition, name, alliance_group, x98; void *user; int state; float start; int xa8; unsigned char without_shot; L3_8032fc7c() {} virtual ~L3_8032fc7c(); void set(P *); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
-struct S { int x0, x4, version; V3 pos; float yaw; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int text_database; int x74; int text_name; float x7c, x80; V3 v84; int x90; };
+struct S { int x0, x4, version; V3 pos; float yaw; char q[0x38 - 0x1c]; int box_count; int x3c; int boxes; int mode; int turned; int key_rule; int condition; int x54; int name; int alliance_group; int x60; int refused_target; int marker_id; int x6c; int text_database; int x74; int text_name; float delay, hold; V3 v84; int clip_id; };
 struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j; char *text; int l, m; char *n; int o, q; };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
@@ -63,30 +65,30 @@ extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     S *s = *argp;
     P d;
     V4 t, u;
-    d.c = s->x48 != 0;
+    d.c = s->turned != 0;
     d.d = s->yaw;
-    d.e = s->x44;
-    d.f = s->x7c;
-    d.g = s->x80;
+    d.e = s->mode;
+    d.f = s->delay;
+    d.g = s->hold;
     d.text = TextManager_FindText(D_80361bf8, self->names + s->text_name, EntityManager_find_text_database((char *)self, s->text_database));
-    d.h = s->x4c;
+    d.h = s->key_rule;
     if (d.h == 1) d.h = 10;
     d.i = s->x60;
-    d.j = s->x64;
-    d.l = s->x68;
+    d.j = s->refused_target;
+    d.l = s->marker_id;
     t.x = s->pos.x; t.y = s->pos.y; t.z = s->pos.z;
     d.a.x = t.x; d.a.y = t.y; d.a.z = t.z; d.a.w = t.w;
     u.x = s->v84.x; u.y = s->v84.y; u.z = s->v84.z;
     d.b.x = u.x; d.b.y = u.y; d.b.z = u.z; d.b.w = u.w;
-    d.m = s->x50;
-    d.n = self->names + s->x58;
-    d.o = s->x5c;
+    d.m = s->condition;
+    d.n = self->names + s->name;
+    d.o = s->alliance_group;
     d.q = 0;
-    if ((unsigned)s->version >= 2) d.q = s->x90;
+    if ((unsigned)s->version >= 2) d.q = s->clip_id;
     void *p = operator new(sizeof(L3_8032fc7c), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8032fc7c *o = new (p) L3_8032fc7c;
     o->set(&d);
-    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

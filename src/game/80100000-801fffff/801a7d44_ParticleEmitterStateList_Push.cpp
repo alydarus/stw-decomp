@@ -1,6 +1,7 @@
 /* 801a7d44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Push__24ParticleEmitterStateListFRC1E */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -37,7 +38,7 @@ struct E {
         x24 = o.x24; x28 = o.x28; x2c = o.x2c; x30 = o.x30; return *this;
     }
 };
-static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 0x34 + 0x10), (void *)ParticleEmitterState_ctor, 0, 0x34, c); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * sizeof(E) + ARRAY_HEADER), (void *)ParticleEmitterState_ctor, 0, sizeof(E), c); }
 static inline void delarr(E *p) { if (p) Memory_Free((char *)p - 0x10); }
 struct ParticleEmitterStateList { int n; E *d; void Push(const E &v); };
 void ParticleEmitterStateList::Push(const E &v) {

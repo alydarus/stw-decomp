@@ -1,4 +1,5 @@
 /* EntLoad_CA_ZONE @ 80270280  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it). They were called first_target and targets here. */
 #include "match/ctx.h"
 #include "match/ent_load.h"
 #include "match/ent_new.h"
@@ -7,9 +8,9 @@ struct Ent_CA_ZONE : Shared_Ent_CA_ZONE { Ent_CA_ZONE(); };
 extern "C" {
 typedef struct Record {
     LevelRecord head;
-    int first_target;                      /* 0x38 */
+    int box_count;                      /* 0x38 */
     char p3c[4];
-    int targets;
+    int boxes;
     int note;
     f32 range;
     int kind;
@@ -27,7 +28,7 @@ void *EntLoad_CA_ZONE(EntLoader *manager, LoadContext *context) {
     record = (Record *)context->record;
     entity = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CA_ZONE;
     Ent_CA_ZONE_init(entity, record->kind, record->note, record->range);
-    TriggerArea_set_x3c_x40(entity, record->first_target, manager->data + record->targets);
+    TriggerArea_set_x3c_x40(entity, record->box_count, manager->data + record->boxes);
     return entity;
 }
 }

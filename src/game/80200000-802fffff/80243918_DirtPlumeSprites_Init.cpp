@@ -1,6 +1,7 @@
 /* 80243918 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__16DirtPlumeSpritesFUs */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 
 #pragma exceptions off
@@ -55,7 +56,7 @@ struct AE {
     E *p;
     void set(u32 c) {
         if (p) { __destroy_new_array(p, (void *)__dt__10SpritePageFv); p = 0; }
-        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, 8, c);
+        if (c) p = (E *)__construct_new_array(Alloc(c * sizeof(E) + ARRAY_HEADER), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, sizeof(E), c);
     }
 };
 struct AB {

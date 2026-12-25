@@ -1,4 +1,5 @@
 /* 80269b8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_ACT_IDLE */
+/* seconds (0: for ever) and style as in the order: 80032744 adds up the frame time unless forever is set, and switches on style. */
 //CPP
 #include "match/ctx.h"
 
@@ -35,7 +36,7 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 typedef unsigned int u32;
-struct S { char p0[0x18]; float yaw; char p1c[0x1c]; int zone; int squad_filter; u32 reaction_codes[6]; u32 reaction_params[6]; u32 x70; int x74; };
+struct S { char p0[0x18]; float yaw; char p1c[0x1c]; int zone; int squad_filter; u32 reaction_codes[6]; u32 reaction_params[6]; u32 seconds; int style; };
 struct M { char p[0xc]; void **entities; };
 struct Ent_ACT_IDLE { Ent_ACT_IDLE(float, float, int, bool); char p[0x50]; int squad_filter; char q[0x78 - 0x54]; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -45,7 +46,7 @@ extern "C" void EntityZone_add_entity(void *, Ent_ACT_IDLE *);
 extern "C" void fn_8002ecd4(Ent_ACT_IDLE *, void *, void *);
 extern "C" Ent_ACT_IDLE *EntLoad_ACT_IDLE(M *m, S **pp) {
     S *s = *pp;
-    Ent_ACT_IDLE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) Ent_ACT_IDLE((float)s->x70, s->yaw, s->x74, s->x70 == 0);
+    Ent_ACT_IDLE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) Ent_ACT_IDLE((float)s->seconds, s->yaw, s->style, s->seconds == 0);
     o->squad_filter = s->squad_filter;
     EntityZone_add_entity(m->entities[s->zone], o);
     fn_8002ecd4(o, s->reaction_codes, s->reaction_params);

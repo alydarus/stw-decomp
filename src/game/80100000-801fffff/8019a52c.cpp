@@ -1,6 +1,7 @@
 /* 8019a52c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func reserve__2L2Fi */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -37,7 +38,7 @@ struct AE {
     E *p;
     void set(u32 c) {
         if (p) { __destroy_new_array(p, (void *)PageUse_dtor); p = 0; }
-        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)PageUse_ctor, (void *)PageUse_dtor, 8, c);
+        if (c) p = (E *)__construct_new_array(Alloc(c * sizeof(E) + ARRAY_HEADER), (void *)PageUse_ctor, (void *)PageUse_dtor, sizeof(E), c);
     }
 };
 struct AB {

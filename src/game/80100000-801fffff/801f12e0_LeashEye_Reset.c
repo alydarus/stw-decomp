@@ -35,7 +35,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct P { f32 x0, x4, x8, xc, x10; } P;
+typedef struct P { f32 x0, x4, x8, xc, heading; } P;    /* heading: 801f36a0 */
 #include "match/camera_orbit.h"
 extern void LeashEye_place_at_distance(CameraOrbit *, f32, void *, const P *);
 extern double sin(double);
@@ -54,8 +54,8 @@ void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t) {
     o->arm.dir_y = 0.0f;
     o->arm.dist = My_sqrtf(o->arm.dir_x * o->arm.dir_x + o->arm.dir_z * o->arm.dir_z);
     if (0.0f == o->arm.dist) {
-        o->arm.dir_x = sin(p->x10);
-        o->arm.dir_z = cos(p->x10);
+        o->arm.dir_x = sin(p->heading);
+        o->arm.dir_z = cos(p->heading);
         o->arm.dist = 1.0f;
         o->arm.height = o->pos_y - p->x4;
     } else {
