@@ -2,10 +2,10 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "match/anim_clip.h"
 
 typedef unsigned char u8;
-struct PlayerProgress { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, trail : 1, a5 : 3; u8 drawn : 1; };
 struct Attack {
     u8 a0 : 1, canChain : 1;
     Character *actor;
@@ -24,8 +24,8 @@ void Act20_Attack_UpdateChainWindow(Attack *a, const AnimClip *m) {
             if (a->quick) a->canChain = 1;
             else if (actor->anim.time > 0.4f + hit) a->canChain = 1;
         }
-        if (a->actor->anim.time > m->meta.impact.impact_time - 0.05f) a->actor->progress->trail = 1;
+        if (a->actor->anim.time > m->meta.impact.impact_time - 0.05f) a->actor->progress->x0.b4 = 1;
     }
     if (!a->quiet && !a->actor->flags239.b4) return;
-    a->actor->progress->drawn = 1;
+    a->actor->progress->x1.b0 = 1;
 }

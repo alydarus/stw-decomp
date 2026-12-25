@@ -60,6 +60,7 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
     void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "match/anim_clip.h"
 static inline V4 operator*(const V4 &a, f32 k) { return V4(a.x * k, a.y * k, a.z * k); }
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
@@ -68,7 +69,6 @@ typedef struct Skeleton {
     char p0[0xc];
     AnimClip *anim_data[1];
 } Skeleton;
-struct PlayerProgress { Bits8 f; char p1[3]; f32 ang; };
 extern "C" char D_803c8678[];
 extern "C" f32 sda_m7528;
 extern "C" f32 sda_m7fd8;
@@ -110,8 +110,8 @@ extern "C" f32 sda_m7fd4;
 extern "C" f32 sda_m7fd0;
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
-static inline bool Has(PlayerProgress *h) { bool b = h->f.b0; return b; }
-static inline f32 Heading(Character *e) { bool b = Has(e->progress); if (b) return e->progress->ang; return e->yaw; }
+static inline bool Has(PlayerProgress *h) { bool b = h->x0.b0; return b; }
+static inline f32 Heading(Character *e) { bool b = Has(e->progress); if (b) return e->progress->heading; return e->yaw; }
 struct Leap2 : Activity {
     V4 tgt;
     V4 dst;
