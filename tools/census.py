@@ -101,14 +101,20 @@ RAW_RE = re.compile(r'\bM2C_FIELD\s*\(|\bM2C_\w*OFFSET|\(\s*\(?\s*(?:char|u8|s8|
 NEUTRAL_RE = re.compile(r'->\s*(?:x|_x|f_|field_|unk_?|pad_?|o_?|m_)[0-9a-fA-F]{2,4}\b')
 REGVAR_RE = re.compile(r'\b(?:int|unsigned|u32|s32|float|f32|double|f64|char|short|long)\s+(?:\*\s*)?(?:r|f|t|sp_?|cr)\d{1,2}\s*[,;=]')
 GOTO_RE = re.compile(r'\bgoto\s+L_?\w*\d')
-UNNAMED_RE = re.compile(r'(?i)^(fun|fn|sub|func|lbl|zz|loc|unk|fnh\d*|arity|f|g)_?[0-9a-f]{0,8}(?:_\w{0,3})?$|(?=[0-9a-f]*\d)[0-9a-f]{5,8}|^__sinit_b_|^(g|f|fn|fn\d|upd|clr|size|init|reset|start|fill|spawn|layout)$')
+# An address or part of one (5+ hex digits, at least one a digit) counts where a word of the name starts (CL_80268738, Blk_802686d4),
+# a complete game address (80xxxxxx .. 84xxxxxx) anywhere; hex letters inside a word do not (SoundDef2D, Extended1Block, __ieee754_acos).
+UNNAMED_RE = re.compile(r'(?i)^(fun|fn|sub|func|lbl|zz|loc|unk|fnh\d*|arity|f|g)_?[0-9a-f]{0,8}(?:_\w{0,3})?$|'
+                        r'(?<![0-9a-z])(?=[0-9a-f]*\d)[0-9a-f]{5,8}|(?<![0-9a-f])8[0-4][0-9a-f]{6}|^__sinit_b_')
+# a bare verb is a placeholder in game code; in the SDK sources it is the library's own name (Reset in OSReset.c)
+BARE_WORD_RE = re.compile(r'(?i)^(g|f|fn|fn\d|upd|clr|size|init|reset|start|fill|spawn|layout)$')
+OPERATOR_NAMES = {'at', 'eq', 'ne'}      # operator[] / == / != of a class, written as a C name: not placeholders
 
 def placeholder_mangled(sym):
     """C++ mangled name whose class/function names are single-letter placeholders (e.g. f__1AFv, __ct__1DFP5Owner)"""
     m = re.match(r'^(\w+?)__(\d+)([A-Za-z_]\w*?)F', sym)
     if not m: return False
     fn, n, cls = m.group(1), int(m.group(2)), m.group(3)
-    return n <= 1 or (len(fn) <= 2 and not fn.startswith('_'))
+    return n <= 1 or (len(fn) <= 2 and not fn.startswith('_') and fn.lower() not in OPERATOR_NAMES)
 
 def pragma_state(code, upto, inside_from):
     """pragmas still in force at function start (upto) plus any inside the function body -> list of (name, value)"""
@@ -192,7 +198,7 @@ def detect(r, code_full, sdk):
     if st: f['steer_inline'] = 1; why['steer_inline'] = '; '.join(st)[:80]
     # readability
     nm = r['name'] or r['symbol']
-    if UNNAMED_RE.search(nm) or placeholder_mangled(nm) or placeholder_mangled(r['symbol']):
+    if UNNAMED_RE.search(nm) or (BARE_WORD_RE.match(nm) and not src.startswith('src/lib/sdk/')) or placeholder_mangled(nm) or placeholder_mangled(r['symbol']):
         f['unnamed'] = 1
     rb = strip_strings(body)
     raw = RAW_RE.findall(rb)
