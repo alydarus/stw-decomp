@@ -94,7 +94,7 @@ EntityManager_Update 800670c0
   4. objects on the update list: squad managers, guard areas, spawners
 ```
 
-Triggers called while step 2 runs wait until the next frame. The queue holds 2000 entries.
+Triggers called during these four steps arrive at once, like a function call. Triggers from the rest of the frame (areas, hits, deaths, explosions) wait for step 1 of the next frame (80066f40). The queue holds 2000 entries.
 
 ## 4. Numbers and where they come from
 

@@ -45,7 +45,7 @@ death order (8020xxxx) plays, squad and side counts go down
   8005c9d0  corpse removed after at least 15 s, and only if fewer than 10 bodies are to spare
 ```
 
-The first bodies of the pool can be reserved. Body 0 is always the player. Points with a fixed number (word 20) use the reserved ones and never enter the free list (8005b1c8).
+The first bodies of the pool can be reserved (word 15 of the groups says how many). Body 0 is always the player. Points with a fixed number (word 20) use the reserved ones and never enter the free list (8005b1c8).
 
 ## 3. Order of calls in a frame
 
