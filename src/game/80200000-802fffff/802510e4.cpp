@@ -16,7 +16,7 @@ struct P44 { float m[16]; };
 struct P4 { float x, y, z, w; };
 static H g1(0x7fff);
 static H g2(0x4000);
-static C5 gc[5] = {
+C5 D_804489a0[5] = {
     { c5(0), c5(255), c5(0) },
     { c5(0), c5(0), c5(255) },
     { c5(255), c5(0), c5(0) },
@@ -25,5 +25,5 @@ static C5 gc[5] = {
 };
 struct S4 { short a, b, c, d; };
 static const S4 kS = { -30, -30, -30, 0 };
-static S4 gs = kS;
+S4 sda_m7ba0 = kS;
 

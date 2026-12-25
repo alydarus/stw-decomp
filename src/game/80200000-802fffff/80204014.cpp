@@ -27,7 +27,7 @@ struct Plasmas { char x0[0x750]; Plasmas(); };   /* fn_80204168; the first of th
 /* shared header statics */
 static Half g1(0x7fff);
 static Half g2(0x4000);
-static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
+Mtx D_803d67d8(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static float sinTable[256];   /* 0x803d6824, filled elsewhere, read by 80200268 */
-static Plasmas gobj;
+float D_803d6824[256];   /* 0x803d6824, filled elsewhere, read by 80200268 */
+Plasmas D_803d6c24;

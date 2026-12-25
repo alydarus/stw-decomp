@@ -68,4 +68,4 @@ Palette D_80365f28;
 Mtx D_80365f34(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 MaterialLayer D_80365f74[0x14];
 static GxSetup gsetup;
-static Vec3Zero gverts[0x2710];
+Vec3Zero D_80367224[0x2710];

@@ -62,4 +62,4 @@ static H16 sda_m7108(0x7fff);
 static H16 sda_m7104(0x4000);
 static M44 D_8038d228(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_8038d268[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static RigidBodies D_8038d280;
+RigidBodies D_8038d280;

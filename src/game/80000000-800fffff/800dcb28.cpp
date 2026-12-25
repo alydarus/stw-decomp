@@ -59,4 +59,4 @@ static H16 sda_m70e0(0x7fff);
 static H16 sda_m70dc(0x4000);
 static M44 D_8038d540(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_8038d580[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Table sda_m70d8;
+Table sda_m70d8;

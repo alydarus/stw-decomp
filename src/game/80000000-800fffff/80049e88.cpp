@@ -54,9 +54,9 @@ struct PowerState {
 
 static H16 sda_m7780(0x7fff);
 static H16 sda_m777c(0x4000);
-static M44 D_8034fec0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
+M44 D_8034fec0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_8034ff00[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static f32 sda_m7778 = -(f32)sqrt(720.0);
-static f32 sda_m7774 = -(f32)sqrt(360.0);
-static PowerState D_8034ff18;
-static PowerState D_803500b0[5];
+f32 sda_m7778 = -(f32)sqrt(720.0);
+f32 sda_m7774 = -(f32)sqrt(360.0);
+PowerState D_8034ff18;
+PowerState D_803500b0[5];

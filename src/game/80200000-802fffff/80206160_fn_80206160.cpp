@@ -6,5 +6,5 @@ struct Half { u16 v; Half(u16 x) : v(x) {} };
 struct Seed { u32 v; Seed(u32 x) : v(x) {} };
 static Half sda_m6638(0x7fff);
 static Half sda_m6634(0x4000);
-static Seed sda_m6630(0x1209);
-static Seed sda_m662c(0x1209);
+Seed sda_m6630(0x1209);
+Seed sda_m662c(0x1209);

@@ -100,4 +100,4 @@ static H16 sda_m7588(0x7fff);
 static H16 sda_m7584(0x4000);
 static RGB5A1 D_8035a0e0[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_8035a0ec(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-static Lighting D_8035a138;
+Lighting D_8035a138;

@@ -190,6 +190,6 @@ static Half g1(0x7fff);
 static Half g2(0x4000);
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static DebugOptions goptions;
+DebugOptions D_803a64dc;
 static TextLines glines;
 static Profile gprofile("vu1 render");

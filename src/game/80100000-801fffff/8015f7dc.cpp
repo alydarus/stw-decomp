@@ -592,7 +592,7 @@ struct MusicTrack {
 
 static H16 sda_m6e80(0x7fff);
 static H16 sda_m6e7c(0x4000);
-static M44 D_803a8af8(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
+M44 D_803a8af8(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803a8b38[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 Table<SoundA> sda_m6e78(9, 10);
 Table<SoundA> sda_m6e70(15, 1);

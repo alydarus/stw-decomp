@@ -69,8 +69,8 @@ static H g1(0x7fff);
 static H g2(0x4000);
 static B gb;
 u32 gticks = *(u32 *)0x800000f8 / 4 / 1000;
-PakList gl;
+PakList sda_m7844;
 struct Block_8000e660 : Pool<Entry> { Block_8000e660(int n, const Entry &v) : Pool<Entry>(n, v) {} ~Block_8000e660(); };    /* 0x8000e5fc */
 struct Vec_8000ebc8 : Vec<T *> { Vec_8000ebc8(int c, T *const &v) : Vec<T *>(c, v) {} ~Vec_8000ebc8(); };    /* 0x8000ebc8 */
-static Block_8000e660 gpool(1, Entry());
-static Vec_8000ebc8 gvec(1, gpool[0]);
+Block_8000e660 D_8034da7c(1, Entry());
+Vec_8000ebc8 D_8034da9c(1, D_8034da7c[0]);

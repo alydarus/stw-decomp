@@ -155,5 +155,5 @@ static Slot a13[] = {
     Slot(12, Vec4(-0.4f, 0.0f, 0.1f)),
     Slot(-1, Vec4(0.0f, 0.0f, 0.0f)),
 };
-static Slot *list6[] = { a13, 0 };
-SlotSet D_80453aa4(8, list6);
+Slot *sda_m7b38[] = { a13, 0 };
+SlotSet D_80453aa4(8, sda_m7b38);

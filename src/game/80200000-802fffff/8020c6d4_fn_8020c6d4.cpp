@@ -10,8 +10,8 @@ extern E D_803d8a28[0x100];
 extern char D_803daa28[0x6000 - 0x2000];
 extern Mat D_803dea28;
 #endif
-static char gpad[0x40];
-static char gz[0x10];
+char D_803dea68[0x40];
+char D_803deaa8[0x10];
 extern short g1_80479670;
 extern short g2_80479674;
 extern Mat gsm;
@@ -38,5 +38,5 @@ extern "C" void fn_8020c6d4(void) {
         GXSetChanMatColor(0, (int *)x);
     }
     GXSetArray(0x18, D_803daa28, 0x40);
-    memset(gz, 0, 0x10);
+    memset(D_803deaa8, 0, 0x10);
 }

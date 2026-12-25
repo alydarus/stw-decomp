@@ -28,4 +28,4 @@ struct SoundSampleList {
 static H g1(0x7fff);
 static H g2(0x4000);
 static Mtx gm;
-SoundSampleList gp(8);
+SoundSampleList D_8044acac(8);

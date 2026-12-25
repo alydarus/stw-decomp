@@ -39,7 +39,7 @@ struct C;
 struct UNI_STRING { C *b; UNI_STRING(const char *s); };
 struct WStringPool { ~WStringPool(); };
 struct WStr;
-extern H gz, gc0;
+extern H sda_m78b8, sda_m7888;
 extern "C" WStr *__ct__10UNI_STRINGFPCc(WStr *, const char *);
 extern "C" void __ct__10UNI_STRINGFPCUsUs(WStr *, u16 *, u16);
 extern "C" u32 sda_m7fe8;
@@ -62,16 +62,16 @@ void AppendDecimal(WStr *out, u32 n) {
         __ct__10UNI_STRINGFPCc(out, "0");
         return;
     }
-    digit[0] = gz.v;
+    digit[0] = sda_m78b8.v;
     while (n != 0) {
-        digit[--i] = n % 10 + gc0.v;
+        digit[--i] = n % 10 + sda_m7888.v;
         n /= 10;
     }
     __ct__10UNI_STRINGFPCUsUs(out, &digit[i], 31 - i);
 }
 static H g1(0x7fff);
 static H g2(0x4000);
-static H gz(0);
+H sda_m78b8(0);
 H gbom(0xfeff);
 H gsp(0x20);
 H gus(0x5f);
@@ -83,7 +83,7 @@ H gcr(0xd);
 H glf(0xa);
 H gls(0x2028);
 H gps(0x2029);
-H gc0(0x30);
+H sda_m7888(0x30);
 H gc9(0x39);
 H gdot(0x2e);
 H gcA(0x41);
@@ -93,11 +93,11 @@ H gcz(0x7a);
 H ghexU[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46 };
 H ghexL[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66 };
 void *gheap = __construct_new_array(Alloc(0x4010), __ct__8WideCharFv, 0, 2, 0x2000);
-void *gh2 = gheap;
-void *gh3 = gheap;
+void *sda_m7868 = gheap;
+void *sda_m7864 = gheap;
 struct Block_80009fbc : Pool<void *> { Block_80009fbc(int n, void *const &v) : Pool<void *>(n, v) {} ~Block_80009fbc(); };    /* 0x80009f58 */
 struct Vec_800093e8 : Vec<UNI_STRING *> { Vec_800093e8(int c) : Vec<UNI_STRING *>(c) {} ~Vec_800093e8(); };    /* 0x800093e8 */
-static Block_80009fbc gpool(0x40, 0);
-static Vec_800093e8 gvec(0x40);
-UNI_STRING *gempty = new UNI_STRING("");
+Block_80009fbc D_8034c18c(0x40, 0);
+Vec_800093e8 D_8034c1ac(0x40);
+UNI_STRING *sda_m7860 = new UNI_STRING("");
 WStringPool gg;
