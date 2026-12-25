@@ -1,4 +1,4 @@
-/* 800a580c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act5b_ArcherAim_Update */
+/* 800a580c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__15Act5b_ArcherAimFv */
 /* Character fields from character_generated.h, battlestats_generated.h; yaw_changed as in 80017ab8 (set when yaw is
  * written with a new value). */
 #include "match/ctx.h"
@@ -16,7 +16,7 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void Act5b_ArcherAim_Update(O *o) {
+void Update__15Act5b_ArcherAimFv(O *o) {
     Character *a = o->base.owner;
     Character *tg = a->aim_target;
     if (!a->flags236.b5 && !a->flags236.b3) a->flags236.b5 = 1;

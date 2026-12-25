@@ -1,4 +1,4 @@
-/* 800b4e24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act47_FrazzledByPower_AnimEnded */
+/* 800b4e24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimEnded__21Act47_FrazzledByPowerFv */
 /* Field names: the sound: sample, def, active, channel (801806ac); the stream: link, active, id as in 80037584 */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 #include "match/ctx.h"
@@ -43,7 +43,7 @@ static inline u8 valid(T *t) {
     }
     return r;
 }
-void Act47_FrazzledByPower_AnimEnded(T *t) {
+void AnimEnded__21Act47_FrazzledByPowerFv(T *t) {
     Character *a = t->base.owner;
     switch (a->anim.clip_id) {
     case 0xc4:

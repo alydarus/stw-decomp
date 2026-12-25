@@ -1,4 +1,4 @@
-/* 800b25d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_GetUp_Update */
+/* 800b25d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__14Activity_GetUpFv */
 //CPP
 #include "match/ctx.h"
 #include "match/anim_clip.h"
@@ -54,9 +54,9 @@ struct Faller {
     char p0[4];
     Character *figure;
 };
-extern "C" void Activity_GetUp_Update(Faller *f);
+extern "C" void Update__14Activity_GetUpFv(Faller *f);
 /* ends the fall: after a delay for some bodies, else once the hips are high enough above the ground and lie flat */
-void Activity_GetUp_Update(Faller *f) {
+void Update__14Activity_GetUpFv(Faller *f) {
     Character *figure = f->figure;
     if (!figure->Falling()) return;
     AnimClip *bone;

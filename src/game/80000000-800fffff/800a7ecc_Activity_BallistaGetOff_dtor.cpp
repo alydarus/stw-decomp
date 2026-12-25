@@ -11,9 +11,9 @@ typedef unsigned int u32;
 typedef float f32;
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
 struct Activity_BallistaGetOff : Activity {    /* vtable 0x8031BB58 */
+    virtual ~Activity_BallistaGetOff();    /* first: the compiler writes the class table 8031bb58 with this source */
     virtual void Update();    /* 0x800a7f48 */
     virtual void AnimEnded();    /* 0x800a7f4c */
-    virtual ~Activity_BallistaGetOff();
 };
 Activity_BallistaGetOff::~Activity_BallistaGetOff() {
     owner->flags236.b2 = 1;

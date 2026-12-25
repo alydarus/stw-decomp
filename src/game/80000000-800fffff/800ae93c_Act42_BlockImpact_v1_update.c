@@ -4,7 +4,7 @@ typedef struct Ac16 { ActivityData base; Character *target; unsigned target_uid;
 extern void Character_ApplyDamage(Character *, int, void *, int);
 extern unsigned short Impact_ToDeathImpact(unsigned short);
 extern void Character_StartImpactReaction(Character *, int, void *, float *, int);
-void fn_800ae93c(Ac16 *a) {
+void Update__20Activity_BlockImpactFv(Ac16 *a) {
     float v[3];
     Character *c = a->target;
     if (c) {

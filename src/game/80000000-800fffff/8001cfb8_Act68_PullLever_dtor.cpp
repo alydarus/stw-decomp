@@ -17,9 +17,9 @@ struct Act68_PullLever : Activity {    /* vtable 0x80311944 */
     Target *target;
     char p40[2];
     u8 x42;
+    virtual ~Act68_PullLever();    /* first: the compiler writes the class table 80311944 with this source */
     virtual void Update();    /* 0x8001c8e4 */
     virtual void AnimEnded();    /* 0x8001cecc */
-    virtual ~Act68_PullLever();
 };
 Act68_PullLever::~Act68_PullLever() {
     owner->flags236.b6 = 0;

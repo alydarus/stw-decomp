@@ -1,4 +1,4 @@
-/* 801c6e94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act64_Levitate_AnimEnded; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c6e94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimEnded__14Act64_LevitateFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
    activity as in gc_types.h. */
 #include "match/ctx.h"
@@ -43,7 +43,7 @@ static inline u8 TryF5(S *s) {
     }
     return 0;
 }
-void Act64_Levitate_AnimEnded(S *s) {
+void AnimEnded__14Act64_LevitateFv(S *s) {
     A *a;
     if (s->flags.b) {
         a = s->owner;

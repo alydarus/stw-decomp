@@ -7,9 +7,9 @@ typedef unsigned char u8;
 struct Character;
 struct Actbc_StreamedAnim : Activity {    /* vtable 0x80331608 */
     void Finish();    /* 0x801da75c */
+    virtual ~Actbc_StreamedAnim();    /* first: the compiler writes the class table 80331608 with this source */
     virtual void Update();    /* 0x801da5e8 */
     virtual void AnimEnded();    /* 0x801da5ec */
-    virtual ~Actbc_StreamedAnim();
 };
 Actbc_StreamedAnim::~Actbc_StreamedAnim() {
     Finish();

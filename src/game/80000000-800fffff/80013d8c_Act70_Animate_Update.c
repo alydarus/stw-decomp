@@ -1,4 +1,4 @@
-/* Act70_Animate_Update @ 80013d8c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+/* Update__13Act70_AnimateFv @ 80013d8c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    In the class table at 0x8031179c. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -13,7 +13,7 @@ typedef struct {
 } OwnActivity;
 extern f32 D_80478758;
 
-void Act70_Animate_Update(OwnActivity *a) {
+void Update__13Act70_AnimateFv(OwnActivity *a) {
     Character *c = a->owner;
     if (c->anim.time >= c->anim.skeleton->anim_data[c->anim.clip_id]->length - D_80478758) {
         a->flags.b2 = 1;

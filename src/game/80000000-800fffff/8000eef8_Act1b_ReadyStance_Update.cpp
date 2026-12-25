@@ -1,4 +1,4 @@
-/* 8000eef8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act1b_ReadyStance_Update */
+/* 8000eef8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__17Act1b_ReadyStanceFv */
 /* Field names: target_angular_velocity (battlestats_generated.h); char_type, flags236, stats (character_generated.h);
    aim_target (801d9f38). */
 //CPP
@@ -30,7 +30,7 @@ extern "C" void BowActivity_UpdateArrowEffect(S *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
 static inline f32 adiff(f32 a, f32 b) { return wrap(a - b); }
-extern "C" void Act1b_ReadyStance_Update(S *s) {
+extern "C" void Update__17Act1b_ReadyStanceFv(S *s) {
     u8 turned = 0;
     Character *a = s->base.owner;
     if (!a->flags236.b5 && !a->flags236.b3) {

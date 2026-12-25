@@ -1,4 +1,4 @@
-/* 800ae37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_DeathOnGround_AnimEnded */
+/* 800ae37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimEnded__22Activity_DeathOnGroundFv */
 //CPP
 #include "match/ctx.h"
 
@@ -16,7 +16,7 @@ static inline void playAt(Character *o, int st, float t) {
     o->anim.flags.b0 = 0;
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-extern "C" void Activity_DeathOnGround_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__22Activity_DeathOnGroundFv(A1 *a) {
     Character *o = a->owner;
     switch (o->anim.clip_id) {
     case 0xb4: {

@@ -1,9 +1,9 @@
-/* Act62_FireThrow_AnimEnded @ 801c4abc  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* AnimEnded__15Act62_FireThrowFv @ 801c4abc  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ai_character.h"
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void Act62_FireThrow_AnimEnded(ActivityData *p) {
+void AnimEnded__15Act62_FireThrowFv(ActivityData *p) {
     Character *q;
     s32 base;
     if (p->owner->anim.clip_id == 0xDD) {

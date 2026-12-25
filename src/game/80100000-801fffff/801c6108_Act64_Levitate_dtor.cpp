@@ -15,9 +15,9 @@ struct HoverBase : Activity { virtual void Update() = 0; virtual void AnimEnded(
     }
 };
 struct Act64_Levitate : HoverBase {    /* vtable 0x8032FF3C */
+    virtual ~Act64_Levitate();    /* first: the compiler writes the class table 8032ff3c with this source */
     virtual void Update();    /* 0x801c64e0 */
     virtual void AnimEnded();    /* 0x801c6e94 */
-    virtual ~Act64_Levitate();
 };
 Act64_Levitate::~Act64_Levitate() {
     owner->flags233.b6 = 1;

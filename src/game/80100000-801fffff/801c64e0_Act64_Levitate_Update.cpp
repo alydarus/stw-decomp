@@ -1,4 +1,4 @@
-/* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act64_Levitate_Update__FP1O; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__14Act64_LevitateFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
    the activity as in gc_types.h and 801c9b90; radius, height, speed, angle and turn as in the constructor 801c5c08. */
 //CPP
