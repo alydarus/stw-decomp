@@ -1,7 +1,7 @@
 # Activities: what a body is doing right now
 
 Read from the decompiled source, 2026-12-25. Numbers in brackets are code addresses; the source file begins with the same number.
-**Inferred** marks conclusions. Nothing here was tested in a running game. Related: [characters.md](characters.md), [player.md](player.md).
+**Inferred** marks conclusions. Only what is marked "Tried in the game" was tested in the running game. Related: [characters.md](characters.md), [player.md](player.md).
 
 ## 1. What the system does
 
@@ -9,7 +9,7 @@ A fighter always does exactly one thing: stand, walk, strike, roll, block, fly t
 animation, watches the time of that animation, and at certain moments does something: test whether the blade touches somebody, throw the arrow, take off, land.
 
 Two sides want to start a new move: the one who controls the fighter (pad or AI) and the world (a hit, a fall). The controller has to wait until the current move says
-"you may interrupt me now". A hit does not wait: it ends the move by force.
+"you may interrupt me now". A hit normally does not wait: it ends the move by force. Some hits leave the move running (section 3.5).
 
 The animation file carries more than poses. The forward movement is in it, and a short text at its end says in which frames a blow can hurt, how far it reaches and with which weapon or limb.
 So most timing of the fights is **in the animation files**, not in the program. The program adds a few fixed times, for example how soon the hero may start the next blow.
@@ -40,7 +40,7 @@ every frame       -> Update()       from 8005c960
 clip finished     -> AnimEnded()    from the movement step 80040bec; starts the next clip and/or sets f1
 ```
 
-Ending by force: the code that applies a hit sets f1, f4 and f11 in the old activity and starts the new one at once (for example 800525c0).
+Ending by force: the code that applies a hit sets f1, f4 and f11 in the old activity and starts the new one at once (for example 800525c0). It does so only when a reaction really follows, not for `NONE` and not for a suppressed `LEVEL_1_IF_NOT_MOVING`.
 
 ### 2.2 The numbers
 
@@ -55,7 +55,7 @@ Ending by force: the code that applies a hit sets f1, f4 and f11 in the old acti
 | 1E | roll |
 | 1F | dodge |
 | 20 | **normal attack** |
-| 21, 22 | shield bash (22: clips 0x63, 0x65, one man; 21: clips 0x62, 0x64; clip 0x62 sends out a wave, 800273e0 -> 800dd888: from 2.5 to 3.5 m at 18 m/s) |
+| 21, 22 | shield bash (22: clips 0x63, 0x65, one man; 21: clips 0x62, 0x64; clip 0x62 sends out a wave, 800273e0 -> 800dd888: it starts a little behind him, hits only what is in front, and grows from 2.5 to 3.5 m at 18 m/s, 800ddb6c) |
 | 24 | jump attack |
 | 27, 28 | power attack at one target (28 = axe); 29, 2A = the victim held, resisting |
 | 2B | sweeping attack |
@@ -79,7 +79,7 @@ Ending by force: the code that applies a hit sets f1, f4 and f11 in the old acti
 ### 2.3 The clip and its text (`include/match/anim_clip.h`)
 
 A character has one table of 0x184 clip slots, the same numbers for everybody: 0x31 is always "attack 1". Which file stands behind the number depends on the type (tables at 80336FC8, read by 8003b2c8,
-first list wins). Clips are loaded by 8003cc60. Frames are always 0.05 s apart; between them the pose is blended.
+up to four lists; the first entry for a number wins, also when it is 0: then the character has no such clip and the later lists are not asked). Clips are loaded by 8003cc60. Frames are always 0.05 s apart; between them the pose is blended.
 
 | Text in the file | Read by | Keywords |
 |---|---|---|
@@ -87,14 +87,14 @@ first list wins). Clips are loaded by 8003cc60. Frames are always 0.05 s apart; 
 | `ANIM_METADATA_IMPACT_TIME` | 8003f25c | `FRAMES_TO_IMPACT`, `Z_OFFSET_TO_IMPACT` |
 | `ANIM_METADATA_GRAB`, `_BOSS` | 8003e968, 8003e6c4 | grab, pick up and throw |
 | `ANIM_METADATA_THROW` | 8003eda8 | `FRAMES_TO_RELEASE`, `PAIN_FRAME` |
-| `ANIM_METADATA_GETUP` | 8003e7bc | `FRAME_NOT_LAYING` |
+| `ANIM_METADATA_GETUP` | 8003e7bc | `FRAME_NOT_LAYING` (also in small letters), `FRAME_OUT_OF_HOLE` |
 | `ANIM_METADATA_LOOP` | 8003ef1c | `LOOP_START`, `LOOP_END` |
 | `ANIM_METADATA_MARK_FRAMES` | 8003f068 | marker frames |
 | `ANIM_METADATA_GET_OFF_LADDER` | 8003f520 | ladder |
 
 Details that matter when you edit them:
 
-- Frame numbers in the text start at 1. The program subtracts 1. Exception: `FRAME_NOT_LAYING` is taken as written, at least 2 (8003e7bc).
+- Frame numbers in the text start at 1. The program subtracts 1. Exception: `FRAME_NOT_LAYING` is taken as written, at least 2 (8003e7bc). Do not leave that line out: the program then uses a number that was never set.
 - Impact time = (frame - 1) x 0.05 s of the clip. `ATTACK_SPEED` plays the clip faster or slower on top of that.
 - If `START_PAIN` is not before the impact frame, it is moved to one frame before it.
 - Without `FRAMES_TO_IMPACT` the impact is the middle between start and end of the pain.
@@ -109,26 +109,28 @@ Details that matter when you edit them:
 ```
 poses for this frame (bones)               800471f0
 think: pad or AI starts a new activity     80043dc8 -> 8002aa60 (hero) or the AI modules
-Activity::Update  <- blades are tested     8005c960
-movement: clip time + step, AnimEnded      80040bec
+Activity::Update                           8005c960
+          <- an attack tests its blade here, in its phases 3 and 4
+movement: clip time + step                 80040bec
+          if the clip ends in this step: step up to its end, AnimEnded, the rest of the step in the new clip
           root motion and velocity -> position, then collisions
 ```
 
-Two switches at +0x233 decide how a character moves: 0x02 = by the steps stored in the clip, 0x01 = by velocity and gravity. A roll uses both.
+Two switches at +0x233 decide how a character moves: 0x02 = by the steps stored in the clip, 0x01 = by velocity. Gravity works only together with 0x01 and has its own switch in the character (80040bec). A roll uses both.
 
 ### 3.2 A normal attack (activity 20: constructor 8002488c, Update 80024c2c)
 
 | Phase | Until | What happens |
 |---|---|---|
-| 2 wind-up | `START_PAIN` | turn to the target; step length is stretched or shortened so that the blow ends at the target (80023444). A soldier gives up here if his target has already taken too many hits in a row: the attacker's own `MAX_MULLER_COUNT` (+0x5B) is the limit |
-| 3 strike | impact time | weapon points are tested every frame (80026250) |
-| 4 strike goes on | `END_PAIN` | still tested |
+| 2 wind-up | `START_PAIN` | turn to the target; step length is stretched or shortened so that the blow ends at the target (80023444). A soldier gives up here if his target has already taken too many hits in a row. The target has two counters: the first is compared with the attacker's own `MAX_MULLER_COUNT` (+0x5B), the second with 2.5 times that number |
+| 3 strike | impact time | weapon points are tested every frame (80026250), for the first time in the frame after `START_PAIN` was reached |
+| 4 strike goes on | `END_PAIN` | still tested, for the last time in the frame that reaches `END_PAIN` |
 | 5 recovery | end of the clip | no danger any more |
-| 6 abandoned | 3 frames | then a new move may start |
+| 6 abandoned | 4th frame | then a new move may start |
 | 8 finished | - | |
 
-The same person is hit once per swing (list in the activity, cleared when a linked attack starts). A normal attack of the hero is tested against one opponent, the sweeping ones against up to five.
-For soldiers `ATTACK_INFO` decides: `FRIENDLY_FIRE` = everybody around, `SWEEPING` = several enemies, otherwise only the target.
+The same person is hit once per swing (list in the activity, cleared when a linked attack starts). The list keeps everybody the weapon **touched**, also those who blocked or clashed. A normal attack of the hero is tested against one opponent, the sweeping ones against up to five.
+For soldiers `ATTACK_INFO` decides: `FRIENDLY_FIRE` = everybody around, `SWEEPING` = several enemies, otherwise one opponent. That one is the target; without a valid target it is the first enemy on his list. Only the finishing moves 0x40 and 0x4B hit nobody then.
 With five or more people around him a `FRIENDLY_FIRE` attack falls back to the list of enemies, so it then spares friends (80026250; looks like an oversight).
 
 The test itself: three points on the weapon (table built in 800591c0, metres in the space of the hand bone, each with a radius) against spheres on four bones of the victim (80047eac). Lying victims are only hit by finishing moves.
@@ -167,12 +169,12 @@ The impact number comes from the damage table, after remapping. When the blow ki
 | Impact | Reaction |
 |---|---|
 | `LEVEL_0_5`, `LEVEL_1`, `LEVEL_2`, `STAB` | stagger clip, movement as in the clip |
-| `LEVEL_1_IF_NOT_MOVING` | as level 1, ignored while moving or attacking |
+| `LEVEL_1_IF_NOT_MOVING` | as level 1. While he runs, walks, charges or attacks (+0x30C bits 0x08 and 0x40) the move goes on; only the pad may shake |
 | `LEVEL_1_PHYSICS`, `LEVEL_2_PHYSICS` | pushed with 3 and 5 m/s |
 | `LEVEL_1_EXTRA_`, `LEVEL_2_EXTRA_PHYSICS` | 5 and 7.5 m/s |
 | `LEVEL_3...` | 0, 4 or 7 m/s, plus 0.1 for each unit of mass by which (victim - 30 - attacker) is below 0 (80052c30) |
 | `IN_AIR`, `IN_AIR_BASH` | knocked off his feet: 10 m/s back, 6 up, changed by mass (800aedc0) |
-| `IN_AIR_PHYSICS` / `_EXTRA_` | 8 to 9 up / 10 to 14 up; the speed backwards is changed by mass and, for somebody still alive, kept between 8.5 and 10. For the hero as victim the physics bits are removed first |
+| `IN_AIR_PHYSICS` / `_EXTRA_` | 8 to 9 up / 10 to 14 up; the speed backwards is changed by mass and, for somebody still alive, kept between 8.5 and 10. The 8 to 9 up are used only if the caller gives no speed of its own (z below 0.1). For the hero as victim the plain and `_EXTRA_` bits are removed in exactly that case, so he then falls as with `IN_AIR` |
 | `DEATH_STANDING`, `IN_AIR_DEATH`, `DEATH_ON_GROUND` | deaths |
 | `NONE` | nothing |
 
@@ -231,14 +233,14 @@ If the hero attacks, the row of the table is not type 0 but the one of his weapo
 | Limit | Value | Beyond it |
 |---|---|---|
 | Activity slot | 0x80 bytes; the normal attack already uses up to +0x79 | the next member of Character (+0x2CC, the owner pointer) is overwritten |
-| People hit per swing | 5 | not hit |
+| People touched per swing, blocked blows included | 5 | not hit |
 | Objects hit per swing | 8, not checked (800266b0) | writes behind the list |
 | Clip numbers | 0x184 | |
 | Animation files | nearly 1500 names, table in the program (803147EC); a new file name needs a new entry there | |
 | `PAIN_FRAME` lines | 4, not checked (8003eda8) | the fifth overwrites the weapon number |
 | Marker frames | 10, not checked (8003f068) | |
 | Bones | 64 in a pose | stack (8007abfc) |
-| Frame numbers in the text | one byte | 255 frames = 12.75 s |
+| Frame numbers in the text | stored minus 1 in one byte | 256 = 12.75 s is the last that fits |
 | Damage and impact | 16 bit | |
 
 ## 7. Open questions
