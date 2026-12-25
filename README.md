@@ -27,6 +27,9 @@ here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 
 ![Functions matched over time](docs/trend.svg)
 
+**How the game works:** [`docs/systems/`](docs/systems/README.md) explains the systems in plain English (combat, AI, squads, levels, camera, sound ...),
+with recipes for changes, what was tried in the running game ([`TRIED.md`](docs/systems/TRIED.md)) and a list of the original game's own faults.
+
 An interactive version (hover any block for its address, name, size, contributor and census flags; leaderboard,
 progress over time, what is left) is live at **https://alydarus.github.io/stw-decomp/** (source: [`docs/index.html`](docs/index.html)).
 
