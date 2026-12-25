@@ -127,6 +127,7 @@ The conditions are tested in `TriggerArea_check_crossing` 801cf764. Record field
 **The condition alone does not decide who can fire the area.** The boxes are not in this record but in type 30 records, one per grid cell, and their field +0x4c chooses the list: 0 = tested for the player only, 1 = for every character,
 8 = projectiles, 15 = explosions. `check_crossing` has no test for the conditions 0 and 1; the list makes the difference (cell +0x68 player 8006d39c, +0x78 all 8006de18). In all shipped levels condition 0 has boxes of kind 0,
 the conditions 1 to 4, 14, 16 and 17 have kind 1, 7 and 8 have kind 8, 15 has kind 15. Set both together.
+*Tried in the game: right. Condition 1 with player boxes fired for the hero only, condition 0 with boxes of kind 1 for the hero and for ten soldiers. Condition 2 fired for enemies, 3 also for the hero himself. Leaving (+0x4c = 1), delay 2 s and the pause of 5 s between two triggers work as described.*
 An area without a box never fires, except once at the start with +0x50 = 0.
 A listed area remembers its count, so "once" survives a checkpoint.
 
@@ -179,8 +180,8 @@ All of them are words in the records of `TEST.ENT` unless noted. The most useful
 | Bodies and reserve from a checkpoint on | 136: +0x3c, +0x40 | count |
 | Path searches per frame, from a checkpoint on | 136: +0x44, +0x48, +0x4c | count; at least 20, 5, 5 are used (8028eaf8) |
 | Damage area | 32: +0x44 damage, +0x48 pause | health points, seconds |
-| Explosion | 27: +0x38 damage, +0x3c radius | health points, metres |
-| Timer | 34: +0x3c, +0x40 from-to, +0x44 = 1 once | seconds (float) |
+| Explosion | 27: +0x38 damage, +0x3c radius | health points, metres. *Tried in the game: 100 damage, radius 10 m took 90 from the hero at 1 m, 52 at 4 m, 13 at 7 m, nothing at 12 m* |
+| Timer | 34: +0x3c, +0x40 from-to, +0x44 = 1 once | seconds (float). *Tried in the game: right* |
 | Delays of a multi-manager | 8: +0x3c, 26 floats, then 26 targets | seconds |
 | Chance of a pickup | 134: +0x38 | percent |
 | Health of a destructible | table behind the pointer at 804797e0, by kind (record +0x38) | health points |
@@ -195,7 +196,9 @@ There are **no numbers or names in this data**; it is read back in the same orde
 
 1. **Bigger battles**: spawner (7) and limiter (53) values, the bodies in the file header, the checkpoint limits. Read section 9 first.
 2. **Other enemies**: `char_type` at +0x38 of the character group (type 1) and of its spawn points (type 2). The model must be in the level's pack.
+   *Tried in the game: works. If group and spawn point differ, the type of the group wins: a grunt appeared from points that said centurion.*
 3. **Let a group fight for the player**: side at +0x40 of the spawn points, or an entity of type 46.
+   *Tried in the game: the side of the spawn point arrives in the soldier (side 2).*
 4. **Endless waves**: total 0 at +0x3c of a type 7, kind 0 at +0x54, and enough free spawn points in its list (+0x50).
 5. **A new switch**: spatial trigger (59) + a box (30) + target number. Choose the condition and the matching kind of box from section 4.4.
 6. **Something after N deaths**: capacitor (24) as the target (+0x28) of the spawn points; a dying soldier triggers it. Or a man counter (129): it watches by itself while it is enabled and must **not** be the target, because a trigger switches it on and off (801735e8).

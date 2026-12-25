@@ -126,6 +126,7 @@ Kind 0 in the level data becomes 3 with the player as the victim (800344bc). Cas
    | melee seats | 1 | 2 | 3 | 4 |
 
    Difficulty 0: one fewer, but at least 1. Difficulty 3: two more, but not above the number of attackers.
+   *Tried in the game with 23 attackers: 3 seats at difficulty 0, 4 at 2, 6 at 3, 4 at 4, and all of them were taken. More seats alone did not bring more blows (30, 30, 31, 30 in 73 s): MIN_IMPACT_TIME_DIFF, 1.7 s for these soldiers, sets the pace.*
 2. **Asking** (801413c0, at most once a second). The soldier must be front man of his slice, or under the script order "attack now". If all seats are taken he may replace the attacker who has been at it longest, unless that one has a higher BATTLE_PRIORITY.
 3. **Giving back** (8013f270). After PREFERED_TIME_IN_MELEE times a random 0.5 to 1.0, and only if the victim has at least as many attackers as seats and another front man of the same or higher BATTLE_PRIORITY can take over (80140e48). Men who stand behind the victim are preferred ten to one.
 4. **Waiting** (80141f68). Between two attacks: ATTACK_INTERVAL_TIME times a random 0.5 to 1.0. If the victim has had no fight for longer than his own interval, the wait shrinks to 0.5 to 1.0 s. A crowd does not leave an idle victim alone.
@@ -277,8 +278,11 @@ Charges run only along the two axes of the world. A new arena must be built squa
 
 1. **More men hit at once:** the table in 800a1650. Up to 6 without other changes; above 6 enlarge `melee[6]` in `include/include/shared/health.h` and the loops in 801413c0, 80140e48, 8014172c and 8013f990.
 2. **Faster attacks for one enemy type:** lower ATTACK_INTERVAL_TIME. Lower MIN_IMPACT_TIME_DIFF too, or neighbours still wait for each other.
+   *Tried in the game: works, but only with **three** values together. 23 weak grunts round a hero who stands still, blows that hit in 73 s: 30 in the original, 33 with ATTACK_INTERVAL_TIME 1 instead of 5, 31 with MIN_IMPACT_TIME_DIFF 0.2 alone, 48 with both, 81 when MAX_MULLER_COUNT is raised to 50 as well (and MIN_IMPACT_TIME_DIFF 0).*
 3. **Bigger crowd around the player:** raise IDEAL_MIN_ATTACKERS of THE_SPARTAN. The shipped 20 allows 40 attackers. Values of the weapon forms (THE_SPARTAN_USING_...) are not used for this: the record is chosen by character type (8009f538).
+   *Tried in the game: works. With 20 all 23 enemies of the arena crowded round the hero, with 3 only 7 (twice the value plus one). 40 changes nothing if there are no more enemies. The number of blows stayed the same.*
 4. **An elite that never waits for a turn:** MELEE_CONSTANTLY YES.
+   *Tried in the game: works, they fight without a seat (0 or 1 of 4 seats taken). But the hero is not hit more often (32 blows instead of 30), because MIN_IMPACT_TIME_DIFF still spaces the blows. Lower that value too.*
 5. **A new enemy from known parts:** give an existing type another COMBAT_MODULE_SET. Its model needs the animations: attacks without a clip are skipped (800e8bf0), a block module without shield clips is untested.
 6. **A new brain:** write a class like the ones in `include/match/combat_module.h` (update and act handler, priority), add a kind to the switch in 800e55f4 and a keyword to the constant table in 8016d204. Keep each set below 0x81c bytes or enlarge the block: 800e55f4 stops the game otherwise.
 7. **Extra hard mode:** in 800a1650 test for 3 **or 4**; damage factors are in 8016e634.

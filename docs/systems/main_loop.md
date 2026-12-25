@@ -203,8 +203,9 @@ The entity manager has its own clock (+0x40) and frame counter (+0x44), advanced
 1. **Add a level**: a new `[NAME]` block with `TYPE=STD_LEVEL` and `PATH` in `data/sections.txt`, and `data/NAME.pak`. The menus must also name it (`menus_text_save.md`).
 2. **Start directly in a level**: set `start_section` to the level's name, and `CHECKPOINT=` in `[init]` for the checkpoint. In the PC version swap the calls of `ParseCommandLine` and `LoadSections` in `main` 800df0c8 and let
    `-level` replace `start_section`; then `-level NAME -checkpoint N` works.
+   *Tried in the game: works. `start_section="level01"` and `CHECKPOINT=20` in `sections.txt` opened the level at that checkpoint without the menus.*
 3. **Skip the loading picture**: remove the `fe_load` entry in `EntityManager_change_level` 8006b350.
-4. **Higher frame rate in the PC version**: do not simply raise the rate; many counters count frames, not seconds (spawner delays, tutorial, menus). Safer: keep 60 steps per second and
+4. **Higher frame rate in the PC version**: do not simply raise the rate; many counters count frames, not seconds (tutorial, menus, strike meter; the delay of a spawner is turned from seconds into frames when the level is loaded). Safer: keep 60 steps per second and
    draw in-between pictures from the positions of two steps.
 5. **Frame limiter**: `Video_SwapBuffers` 8000664c, the `VIWaitForRetrace` call.
 6. **Different slow motion**: 80055d18, 801dfb10. Every user must set both +0x08 and +0x0c and set them back.
@@ -213,6 +214,7 @@ The entity manager has its own clock (+0x40) and frame counter (+0x44), advanced
 9. **Keep something across a soft restart**: it must not be reset in 8007441c, and an entity must keep it in its "reset state" method.
 10. **Two players**: pads are read in step 5; step 24 has one camera; the HUD is one object (pointer at 8047877c); 8005cc1c treats only character 0 as the player.
 11. **No automatic pause**: the block with 120.0 at the end of 800db568, and the pad test in 800e80e8.
+   *Tried in the game: the number is the right one: with 10 instead of 120 the idle hero was paused after 10 s.*
 12. **Find what is slow**: `Profiler_Mark` 80088c8c is called with a colour between the steps; `Profiler_DrawBars` 80089018 draws them.
 
 ## 6. Limits

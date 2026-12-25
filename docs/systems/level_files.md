@@ -237,6 +237,7 @@ entities; waypoints before entities, their ladder links after them.
 8. **Light, fog, clouds, HUD text colour**: record type 85; blending in the level: type 194.
 9. **Another character type in a level**: a group and spawn points with the new type, and in the pack its models, skeleton, texture and animations, and its sound script; add it to `CHAR_TYPES.BIN`.
 10. **Give the player a weapon from the start**: a number above 0 without `OFF` in `CHARACTER_PROGRESSION.TXT`. Its strength follows from `CHARACTER_PROG`, together with health and power.
+   *Tried in the game: the level **stops while loading** if its pack lacks the models. Number n of a weapon means the folder `CHR_MDLS\SPARTAN\<weapon>\VARIATION_n`; `SPARTAN_DISPLAY n` means `BODY\VARIATION_n`. Level 1 has only sword and shield in 1 and 2 (2 without DISPLAY_ATTRIBUTES.TXT), bow in 1 and body in 1. With the AXE, SPEAR and TWIN folders of level 6 added to the pack the level loaded and all weapons counted as owned; they were not used in a fight.*
 11. **Walkable ground**: three files must agree: `MODELS.LAN` or models (seen), `LAND.HMP` (walked on), `PLANES.COL` (walls, bridges, platforms).
 12. **PC version with 64 bits**: 80063398 writes pointers over 4-byte numbers of the loaded file. This tree needs its own structure with room for 8 bytes. The lists of an entity keep 4-byte numbers and are harmless.
 

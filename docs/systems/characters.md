@@ -187,7 +187,7 @@ Traps in this file:
 | 3 hard | x 1 | x 1.15 | x 0.75 | x 0.75 |
 | 4 | x 0.9 | x 1.33 | x 0.5 | 0 |
 
-The names of 0 to 3 are those of the debug menu (800eace0). The game's own menu writes 1 easy, 2 medium, 3 hard, 4 very hard when a game is started (see [menus_text_save.md](menus_text_save.md)). The limit is `MAX_HEALTH_FOR_PICKUPS`: below it, a kill can drop extra health (80046b34), except from a victim whose own line is `PICKUP_TYPE_NOTHING` with 100 %. Level 0 lets one fewer attacker fight
+*Tried in the game: all five rows were read from memory after a level change with each value, and they are right.* The names of 0 to 3 are those of the debug menu (800eace0). The game's own menu writes 1 easy, 2 medium, 3 hard, 4 very hard when a game is started (see [menus_text_save.md](menus_text_save.md)). The limit is `MAX_HEALTH_FOR_PICKUPS`: below it, a kill can drop extra health (80046b34), except from a victim whose own line is `PICKUP_TYPE_NOTHING` with 100 %. Level 0 lets one fewer attacker fight
 hand to hand at the same time, level 3 up to two more (800a1650).
 
 ### 4.3 Constants in code
@@ -205,13 +205,18 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 ## 5. To change X, look at Y
 
 1. **More health for one enemy:** `MAX_HEALTH` in his section of `battle.txt`, in the copy inside the level's pak (section 4.1). Highest value 32767.
+   *Tried in the game: works (77 instead of 30 in every soldier of the type).*
 2. **Enemy hits harder:** `WEAPON_DAMAGE` lines of his section; for archers `MISSILE_DAMAGE`.
+   *Tried in the game: works exactly: 25 instead of 10 taken from the hero with each blow at difficulty 2.*
 3. **Enemy that cannot be blocked:** `UNBLOCKABLE_ATTACKS`: `WITH_FULL_DAMAGE`, `WITH_PARTIAL_DAMAGE` (half) or `WITH_NO_DAMAGE` (reaction only).
 4. **Enemy that does not flinch:** `UNINTERRUPTIBLE_ATTACKS`, or `DEFAULT_BATTLE_MODE PCP_ADDICT` for never.
 5. **Bigger or smaller body:** `CHARACTER_SCALE`. Attack reach and hit spheres grow with it.
+   *Tried in the game: 1.5 with FALSE loads and plays; the soldiers still reach and hit the hero as often as before.*
 6. **Ally who cannot die:** `DEFAULT_BATTLE_MODE INVINCIBLE` for the whole type, or the battle mode of the single spawn point (80044474: 1 = VIP, 2 = invincible).
+   *Tried in the game: the values arrive: for the whole type it works, a hero who killed 23 men in the original killed none. For single spawn points the values arrive: 2 became battle mode 3, 1 became mode 8.*
 7. **Change sides:** alliance group of the spawn point. If it is 0, the type decides (800ab310). Later in the level: 80048ac4.
 8. **Other drops:** `DEATH_DROP_PICKUP`. The hero's own line is dropped in addition by everybody he kills, except by victims whose line is `PICKUP_TYPE_NOTHING` with 100 % (80046b34).
+   *Tried in the game: works. 20 % of a chosen item gave a few of them; with `PICKUP_TYPE_NOTHING` 100 % the power pickups of the hero's line stopped as well.*
 9. **Another difficulty curve:** 8016e634.
 10. **Other AI for an existing soldier:** `COMBAT_MODULE_SET`. His animations must fit; the module pool must be big enough (section 6).
 11. **A new enemy without new art:** a type number needs a section in `battle.txt`, an animation list (table 80336FC8, read by 8003b2c8), a model folder (table 80318280, 64 bytes per type, plus the
@@ -220,6 +225,7 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 12. **A completely new type number:** 19, 54, 59, 62 and others are empty. Besides the four things above add a name to the table in 8016d204 and entries in 8005a91c (weapon) and 8004639c / 8004632c
     (type flags and class). The drawing class falls back to the general one.
 13. **More corpses, longer:** the 15 s in 8005c9d0 and the 10 in 8005af3c; they use up places in the character array. Visible corpses stay anyway.
+   *Tried in the game: the 15 s make no difference as long as 10 places are free. An arena with 160 bodies ran exactly alike with 15 and 30 s, and with 3 s as far as compared (55 s, up to 23 corpses). Up to 34 corpses lay there. More room (level header) is what keeps them.*
 14. **No friendly fire by arrows:** `SUSCEPTIBLE_TO_FRIENDLY_PROJECTILES NO`.
 15. **Rules for every melee hit** (critical hits, armour, co-op rules): 8004b050 after step 5, when the damage is final. `ARMOUR_VALUE` is free to use: it is already read into byte +0x6B of the row.
 16. **Immune while rolling, or not:** first test on +0x30C in 8004b050; the same bit is tested for charges (8004dedc) and fire (8004f044).
