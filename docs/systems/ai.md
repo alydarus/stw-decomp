@@ -183,7 +183,7 @@ A text file on the disc with its own explanation at the top. It is read at level
 
 ### Difficulty
 
-One byte at 803a7b14+0x28; a new save starts with 2 (801adb28). The debug menu calls 0 to 3 easy, moderate, normal and hard (800eace0). The code also knows a value 4.
+One byte at 803a7b14+0x28; a new save starts with 2 (801adb28). The menu writes 1 easy, 2 medium, 3 hard and 4 very hard; 0 can only be set in the debug menu, which uses other names: 0 to 3 are easy, moderate, normal and hard there (800eace0).
 
 | Value | Damage to the player | Damage by the player | Melee seats | Health pickups |
 |---|---|---|---|---|
@@ -194,6 +194,71 @@ One byte at 803a7b14+0x28; a new save starts with 2 (801adb28). The debug menu c
 | 4 | x 1.33 | x 0.9 | - | x 0.5 |
 
 From 8016e634, 800a1650 and 8004c0d0. The test for extra seats is "equal to 3", so value 4 has fewer attackers than value 3. Skills in `battle.txt` do not change with difficulty.
+
+### Decision table: Ares (special module)
+
+Update 8025e158, act 8025d640, choice 8025f860. Control priority 75; otherwise his normal melee module fights. His power bar is refilled every frame (8025f43c).
+
+A new special attack is due when the time of the phase is over, or at once after he has lost 600 health since the last one. Then:
+
+| Situation | What he does |
+|---|---|
+| player more than 10 m away | chooses a special attack, table below |
+| player nearer than 5 m and Ares at 75 % health or less | breaks free: throws the player toward the farthest jump place if he stands in front within 3 m and does not roll, else a power jump |
+| in between | normal melee, looks again every frame |
+
+| Phase | Time between attacks | Attack | Ends |
+|---|---|---|---|
+| 0 | 25 s | wakes the dead | after the next choice: copies of himself, then phase 1. With two or more helpers alive he waits until he has lost 600 health |
+| 1 | 30 s | wakes the dead about 30 %, copies about 70 %; always the dead if the last attack was copies or a copy still lives | at 66.6 % health: fire trail, then phase 2 |
+| 2 | 0 s | fire trail again and again | when a mark is set |
+| 3 | 20 s | copies 20 %, the dead 43 %, fire trail 37 % | below 20 % health |
+| 4 | 15 s | copies 10 %, the dead 40 %, fire trail 50 % | |
+
+In phases 3 and 4 the dice are thrown a second time if the attack is the same as the last one (8025fad0, 8025fb80; a fire trail with more than 80 is kept).
+At any time he also breaks free when the player is within 4 m and Ares is hit too often in a row or has lost 600 health; and he jumps when the player rolls within 4 m (8025f43c). This needs the jump places `<name>_m1` and so on in the level (8025d2e4).
+Awakened helpers at one time: 3, 6, 9 or 12, with more than 70 %, 40 %, 10 % or less health (8025fc38). While they fight, he keeps 8 m away. Dead helpers may drop health for the player (802600b4).
+
+### Decision table: Sejanus (special module)
+
+Update 8024b6c0, act 8024b3bc, shot 8024b1b0. He has no idle module. The level script steers him with the style words a and b of his attack order.
+
+| Style | What he does |
+|---|---|
+| a = 6 | sword fight. The special module takes over (100) while his power charge runs, or when it is full, the last attack is 15 s ago and the player is more than 6 m away |
+| any other a | magic at all times (priority 100), no sword |
+| b = 8 | special module off |
+| b = 5 | stops shooting, bombs and volley are ended |
+| b = 2 | one shot only |
+| b = 3 / 4 | wait between shots halved / doubled |
+
+Which shot (8024b1b0):
+
+| Style a | Shot |
+|---|---|
+| 3 | bomb, only beyond 15 m and if no bomb is in the air |
+| 4 | volley |
+| 8 | sweeping volley |
+| others | nearer than 7 m volley, farther than 40 m bomb, between them one or the other at random; volley if a bomb is still flying |
+
+He **teleports** when he stands more than 4 m below his starting height, or when he has lost more health since the last teleport than 2.5 blows with the player's present weapon (8024b3bc).
+The goal is a random place `<name>_m1` to `_m20`: more than 5 m from himself and 4 m from the player (8024ad28). Without such places he never moves this way.
+
+### Decision table: Minotaur (special module on top of the grab module)
+
+Choice 80241af4, steps 8023f830. Its priority is always 100 at the end of the choice, so no other module ever acts.
+
+| Step | What he does | Next |
+|---|---|---|
+| 0 | inside the arena box: go on; outside: only the grab attacks of 8018c4e8 (step 10) | 5 or 10 |
+| 5 | after more than 2 charges near the player: 25 % a long run through the arena | 1, else 6 |
+| 6 | lines up with the player along a wall direction and starts a charge if he is nearer than 15 m or farther than the reach, or if the pause is over. Within 7 m of him the grab module may strike instead | 7 (9) |
+| 7, 8, 9 | the charge; may turn once more along another line | 5 |
+| 1 to 4 | the same for a run from wall to wall | 5 |
+
+After a charge near the player: pause 5 s, and a new reach of 2 to 8 steps of 8 m (80241658). After a long run the pause is 10 s (8023fa14). A hit on the Minotaur ends the pause at once (80241cd8).
+If he cannot line up for 10 s after the pause, he walks with the other movement mode (80240d68).
+Charges run only along the two axes of the world. A new arena must be built square to them.
 
 ## 5. To change X, look at Y
 
@@ -209,7 +274,8 @@ From 8016e634, 800a1650 and 8004c0d0. The test for extra seats is "equal to 3", 
 10. **An ally who guards the player:** attack order kind 2 with the player as the named character; search radius 12 m in 801283a0.
 11. **Two players:** many tests ask "is it the player", either by `char_type == 0` or by the player pointer at 80478578 (`sda_m7708` in the sources). Start with 8012ab24, 80125968, 801283a0 and 8004c0d0.
 12. **Bosses less fond of pickups:** 801e441c picks them. While they gain health, 801e4a54 adds twice the gain on top.
-13. **Test values quickly:** changing the difficulty in the debug menu reloads `battle.txt` and applies it to living soldiers (800eace0, 8005c908).
+13. **A boss with another rhythm:** the phase times of Ares in 8025f3dc and 8025f37c, his odds in 8025fa68, 8025fad0, 8025fb80; Sejanus mostly through his attack orders in the level.
+14. **Test values quickly:** changing the difficulty in the debug menu reloads `battle.txt` and applies it to living soldiers (800eace0, 8005c908).
 
 ## 6. Limits
 
@@ -227,8 +293,8 @@ From 8016e634, 800a1650 and 8004c0d0. The test for extra seats is "equal to 3", 
 
 ## 7. Open questions
 
-- `battle_mode_a` and `battle_mode_b` of the attack order (level data) change fighting: b 3 halves the interval, b 4 doubles it and halves blocking, b 5 stops attacks, b 6 stops blocking, b 7 and 8 remove the wait (80142460, 8012e6ac).
-  Only 36 of 16,541 attack orders use b. Whether these numbers are the BattleMode names of `battle.txt` is not proven.
-- The menu shows other names than the debug menu; which entry writes which number (above all 4) was not traced. 800f25a4 copies the menu value into the save.
+- `battle_mode_a` and `battle_mode_b` of the attack order (words 31 and 32) are fighting styles, used by 36 of 16,541 orders, mostly for bosses. b 2: one attack, then stop. b 3 halves the interval, b 4 doubles it and halves blocking,
+  b 5 stops attacks, b 6 stops blocking, b 7 and 8 remove the wait (80142460, 8012e6ac). a 1: stand still, a 2: attack from the nearest side (80137688, 80137a28); a 3, 4, 6 and 8 belong to Sejanus, see section 4.
+  Whether b uses the BattleMode names of `battle.txt` is not proven.
 - What COMMANDER_LEVEL does beyond the taunts (80131ab4) was not found.
-- The decision tables of Ares, Sejanus and the Minotaur are only named here (8025e158, 8024b6c0, 80241af4), not described.
+- Where the mark is set that ends phase 2 of Ares was not found. Some timers of Sejanus' charge were not followed.
