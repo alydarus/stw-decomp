@@ -1,6 +1,7 @@
 /* 8021a9b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PriestessShield_UpdateBuildUp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 typedef float f32;
@@ -193,8 +194,7 @@ int PriestessShield_UpdateBuildUp(PriestessShield *column) {
                     c.a = c.a - (u8)(int)((f32)c.a * ((up - D_803dff94.fadeFrom) / D_803dff94.spacing));
                 }
                 {
-                    static UnitMatrix unit;
-                    m = unit;
+                    m = ((const UnitMatrix &)IdentityMatrix());
                 }
                 m.Scale(size);
                 m.Move(column->pos + Vec3(0.0f, up, 0.0f));

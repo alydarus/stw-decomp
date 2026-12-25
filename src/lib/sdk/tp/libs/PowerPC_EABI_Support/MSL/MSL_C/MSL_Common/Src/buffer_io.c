@@ -1,3 +1,5 @@
+/* matched in files of their own before, listed in this unit since:
+   802c85f4 __prep_buffer: gama20000 (AI-generated, GLM-5.3-Flash, Claude Opus 5.5) */
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/buffer_io.h"
 
 void __convert_from_newlines(unsigned char* buf, size_t* n) {}

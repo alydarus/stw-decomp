@@ -1,4 +1,19 @@
+/* matched in files of their own before, listed in this unit since:
+   802c22b4 __TRK_write_console: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c1f4c __open_file: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c20c8 __write_file: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c217c __read_file: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c2370 __read_console: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "refs/pikmin2/include/PowerPC_EABI_Support/MetroTRK/trk.h"
+/* as in MSL ansi_files.h, whose other declarations do not fit trk.h */
+typedef struct _file_modes {
+    unsigned int open_mode : 2;
+    unsigned int io_mode : 3;
+    unsigned int buffer_mode : 2;
+    unsigned int file_kind : 3;
+    unsigned int file_orientation : 2;
+    unsigned int binary_io : 1;
+} file_modes;
 
 // forward declares
 DSIOResult __read_file(u32 handle, u8* buffer, size_t* count, void* ref_con);
@@ -61,9 +76,52 @@ DSIOResult __write_file(u32 handle, u8* buffer, size_t* count, void* ref_con)
  * @note Address: N/A
  * @note Size: 0x17C
  */
-void __open_file(void)
-{
-	// UNUSED FUNCTION
+int __open_file(const char *name, file_modes mode, int *handle) {
+    unsigned char flags;
+    int openMode, ioMode;
+    unsigned binary;
+    if (GetTRKConnected() == 0) return 1;
+    ioMode = mode.io_mode;
+    openMode = mode.open_mode;
+    flags = 0;
+    binary = mode.binary_io;
+    switch (openMode) {
+    case 0:
+        flags |= 1;
+        break;
+    case 2:
+        flags |= 2;
+        break;
+    case 1:
+        flags |= 4;
+        break;
+    }
+    switch (ioMode) {
+    case 1:
+        flags |= 1;
+        break;
+    case 2:
+        flags |= 2;
+        break;
+    case 6:
+        flags |= 4;
+        break;
+    case 3:
+        flags |= 0x12;
+        break;
+    case 7:
+        flags |= 7;
+        break;
+    }
+    if (binary == 1) flags |= 8;
+    switch ((u8)TRKOpenFile(0xd2, name, flags, handle)) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    default:
+        return 1;
+    }
 }
 
 /**

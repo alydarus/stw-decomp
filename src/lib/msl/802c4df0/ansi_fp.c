@@ -1,3 +1,10 @@
+/* matched in files of their own before, listed in this unit since:
+   802c68c4 __equals_dec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c63c8 __minus_dec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c5e70 __num2dec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c8154 __timesdec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c69d0 __two_exp: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c6014 __num2dec_internal: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* 802c4df0 EXACT GC/2.7 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH (s) func __dec2num from ansi_fp.c */
 #include "match/CH/sdk/msl/ansi_fp_hdr.h"
 
@@ -86,23 +93,21 @@ static int __must_round(const decimal* d, int digits)
  * @note Address: N/A
  * @note Size: 0x58
  */
-static void __dorounddecup(decimal* d, int digits)
-{
-	u8* b = d->sig.text;
-	u8* i = b + digits - 1;
-
-	while (1) {
-		if (*i < 9) {
-			*i += 1;
-			break;
-		}
-		if (i == b) {
-			*i = 1;
-			d->exp++;
-			break;
-		}
-		*i-- = 0;
-	}
+static void __dorounddecup(decimal *d, int digits) {
+    unsigned char *b = d->sig.text;
+    unsigned char *i = b + digits - 1;
+    while (1) {
+        if (*i < 9) {
+            (*i)++;
+            break;
+        }
+        if (i == b) {
+            *i = 1;
+            d->exp++;
+            break;
+        }
+        *i-- = 0;
+    }
 }
 
 /**
@@ -236,128 +241,109 @@ void __timesdec(decimal* result, const decimal* x, const decimal* y)
  * @note Address: N/A
  * @note Size: 0xF0
  */
-void __str2dec(decimal* d, const char* s, s16 exp)
-{
-	int i;
-
-	d->exp  = exp;
-	d->sign = 0;
-
-	for (i = 0; i < SIGDIGLEN && *s;) {
-		d->sig.text[i++] = *s++ - '0';
-	}
-	d->sig.length = i;
-
-	if (*s != 0) {
-		if (*s < 5)
-			return;
-		if (*s > 5)
-			goto round;
-
-		{
-			const char* p = s + 1;
-
-			for (; *p != 0; p++) {
-				if (*p != '0')
-					goto round;
-			}
-
-			if ((d->sig.text[i - 1] & 1) == 0)
-				return;
-		}
-	round:
-		__dorounddecup(d, d->sig.length);
-	}
+void __str2dec(decimal *d, const char *s, short exp) {
+    int i;
+    d->exp = exp;
+    d->sign = 0;
+    for (i = 0; i < 36 && *s;) d->sig.text[i++] = *s++ - '0';
+    d->sig.length = i;
+    if (*s != 0 && *s >= 5) {
+        if (*s > 5) goto round;
+        {
+            const char *p = s + 1;
+            for (; *p != 0; ++p) {
+                if (*p != '0') goto round;
+            }
+            if ((d->sig.text[i - 1] & 1) == 0) return;
+        }
+    round:
+        __dorounddecup(d, d->sig.length);
+    }
 }
 
 /**
  * @note Address: 0x800C46FC
  * @note Size: 0x1784
  */
-void __two_exp(decimal* result, s32 exp)
-{
-	switch (exp) {
-	case -64:
-		__str2dec(result, "542101086242752217003726400434970855712890625", -20);
-		return;
-	case -53:
-		__str2dec(result, "11102230246251565404236316680908203125", -16);
-		return;
-	case -32:
-		__str2dec(result, "23283064365386962890625", -10);
-		return;
-	case -16:
-		__str2dec(result, "152587890625", -5);
-		return;
-	case -8:
-		__str2dec(result, "390625", -3);
-		return;
-	case -7:
-		__str2dec(result, "78125", -3);
-		return;
-	case -6:
-		__str2dec(result, "15625", -2);
-		return;
-	case -5:
-		__str2dec(result, "3125", -2);
-		return;
-	case -4:
-		__str2dec(result, "625", -2);
-		return;
-	case -3:
-		__str2dec(result, "125", -1);
-		return;
-	case -2:
-		__str2dec(result, "25", -1);
-		return;
-	case -1:
-		__str2dec(result, "5", -1);
-		return;
-	case 0:
-		__str2dec(result, "1", 0);
-		return;
-	case 1:
-		__str2dec(result, "2", 0);
-		return;
-	case 2:
-		__str2dec(result, "4", 0);
-		return;
-	case 3:
-		__str2dec(result, "8", 0);
-		return;
-	case 4:
-		__str2dec(result, "16", 1);
-		return;
-	case 5:
-		__str2dec(result, "32", 1);
-		return;
-	case 6:
-		__str2dec(result, "64", 1);
-		return;
-	case 7:
-		__str2dec(result, "128", 2);
-		return;
-	case 8:
-		__str2dec(result, "256", 2);
-		return;
-	}
-
-	{
-		decimal x2, temp;
-
-		__two_exp(&x2, exp / 2);
-		__timesdec(result, &x2, &x2);
-
-		if (exp & 1) {
-			temp = *result;
-			if (exp > 0) {
-				__str2dec(&x2, "2", 0);
-			} else {
-				__str2dec(&x2, "5", -1);
-			}
-			__timesdec(result, &temp, &x2);
-		}
-	}
+void __two_exp(decimal *result, long exp) {
+    switch (exp) {
+    case -64:
+        __str2dec(result, "542101086242752217003726400434970855712890625", -20);
+        return;
+    case -53:
+        __str2dec(result, "11102230246251565404236316680908203125", -16);
+        return;
+    case -32:
+        __str2dec(result, "23283064365386962890625", -10);
+        return;
+    case -16:
+        __str2dec(result, "152587890625", -5);
+        return;
+    case -8:
+        __str2dec(result, "390625", -3);
+        return;
+    case -7:
+        __str2dec(result, "78125", -3);
+        return;
+    case -6:
+        __str2dec(result, "15625", -2);
+        return;
+    case -5:
+        __str2dec(result, "3125", -2);
+        return;
+    case -4:
+        __str2dec(result, "625", -2);
+        return;
+    case -3:
+        __str2dec(result, "125", -1);
+        return;
+    case -2:
+        __str2dec(result, "25", -1);
+        return;
+    case -1:
+        __str2dec(result, "5", -1);
+        return;
+    case 0:
+        __str2dec(result, "1", 0);
+        return;
+    case 1:
+        __str2dec(result, "2", 0);
+        return;
+    case 2:
+        __str2dec(result, "4", 0);
+        return;
+    case 3:
+        __str2dec(result, "8", 0);
+        return;
+    case 4:
+        __str2dec(result, "16", 1);
+        return;
+    case 5:
+        __str2dec(result, "32", 1);
+        return;
+    case 6:
+        __str2dec(result, "64", 1);
+        return;
+    case 7:
+        __str2dec(result, "128", 2);
+        return;
+    case 8:
+        __str2dec(result, "256", 2);
+        return;
+    }
+    {
+        decimal x2, temp;
+        __two_exp(&x2, ((long)((0x80000000UL & exp) >> 31) + exp) >> 1);
+        __timesdec(result, &x2, &x2);
+        if (exp & 1) {
+            temp = *result;
+            if (exp > 0)
+                __str2dec(&x2, "2", 0);
+            else
+                __str2dec(&x2, "5", -1);
+            __timesdec(result, &temp, &x2);
+        }
+    }
 }
 
 /**
@@ -563,43 +549,48 @@ done:
  * @note Address: 0x800C3D40
  * @note Size: 0x3B4
  */
-void __num2dec_internal(decimal* d, f64 x)
-{
-	s8 sign = (s8)(SIGNBIT(x) != 0);
+/* fpclassify of math.h, written out here in the DOL */
+static inline int classify_double(double x) {
+    switch ((*(int *)&x) & 0x7ff00000) {
+    case 0x7ff00000:
+        if (((*(int *)&x) & 0x000fffff) || (*(1 + (int *)&x) & 0xffffffff)) return 1;
+        else return 2;
+    case 0:
+        if (((*(int *)&x) & 0x000fffff) || (*(1 + (int *)&x) & 0xffffffff)) return 5;
+        else return 3;
+    }
+    return 4;
+}
 
-	if (x == 0) {
-		d->sign        = sign;
-		d->exp         = 0;
-		d->sig.length  = 1;
-		d->sig.text[0] = 0;
-		return;
-	}
-
-	if (!isfinite(x)) {
-		d->sign        = sign;
-		d->exp         = 0;
-		d->sig.length  = 1;
-		d->sig.text[0] = fpclassify(x) == 1 ? 'N' : 'I';
-		return;
-	}
-
-	if (sign != 0) {
-		x = -x;
-	}
-
-	{
-		int exp;
-		f64 frac             = frexp(x, &exp);
-		s32 num_bits_extract = DBL_MANT_DIG - __count_trailing_zero(frac);
-		f64 integer;
-		decimal int_d, pow2_d;
-
-		__two_exp(&pow2_d, exp - num_bits_extract);
-		frac = modf(ldexp(frac, num_bits_extract), &integer);
-		__ull2dec(&int_d, (u64)integer);
-		__timesdec(d, &int_d, &pow2_d);
-		d->sign = sign;
-	}
+void __num2dec_internal(decimal *d, double x) {
+    char sign = (char)(((*(int *)&x) & 0x80000000) != 0);
+    if (x == 0.0) {
+        d->sign = sign;
+        d->exp = 0;
+        d->sig.length = 1;
+        d->sig.text[0] = 0;
+        return;
+    }
+    if (!(classify_double(x) > 2)) {
+        d->sign = sign;
+        d->exp = 0;
+        d->sig.length = 1;
+        d->sig.text[0] = (char)(classify_double(x) == 1 ? 'N' : 'I');
+        return;
+    }
+    if (sign) x = -x;
+    {
+        int exp;
+        double frac = frexp(x, &exp);
+        long num_bits_extract = 53 - __count_trailing_zero(frac);
+        double integer;
+        decimal int_d, pow2_d;
+        __two_exp(&pow2_d, exp - num_bits_extract);
+        frac = modf(ldexp(frac, num_bits_extract), &integer);
+        __ull2dec(&int_d, (unsigned long long)integer);
+        __timesdec(d, &int_d, &pow2_d);
+        d->sign = sign;
+    }
 }
 
 /**

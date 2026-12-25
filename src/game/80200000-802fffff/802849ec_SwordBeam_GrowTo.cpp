@@ -1,6 +1,7 @@
 /* 802849ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func SwordBeam_GrowTo */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 // variant 2: dy = b->y - a->y;     dx = b->
 extern "C" double __frsqrte(double);
@@ -69,8 +70,7 @@ extern "C" u8 SwordBeam_GrowTo(T *t, V3 *a, V3 *b) {
         t->f54 = t->f54 + step;
     }
     {
-        static M44 id(1);
-        M44 m = id;
+        M44 m = ((const M44 &)IdentityMatrix());
         m.m[0] = 0.008f * t->f54; m.m[5] = t->f54; m.m[10] = 0.008f * t->f54; m.m[15] = 1.0f;
         m.m[4] = m.m[8] = m.m[12] = 0.0f;
         m.m[1] = m.m[9] = m.m[13] = 0.0f;

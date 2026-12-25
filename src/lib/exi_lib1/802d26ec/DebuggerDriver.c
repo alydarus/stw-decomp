@@ -8,11 +8,11 @@ typedef void (*MTRCallbackType)(int);
 static MTRCallbackType MTRCallback;
 static void (*DBGCallback)(u32, OSContext*);
 
-static u32 SendMailData;
-static s32 RecvDataLeng;
+u32 SendMailData;
+s32 RecvDataLeng;
 
 static u8* pEXIInputFlag;
-static u8 EXIInputFlag;
+u8 EXIInputFlag;
 
 static u8 SendCount = 0x80;
 
@@ -142,7 +142,7 @@ static BOOL DBGWriteMailbox(u32 p1)
  * @note Size: 0xAC
  */
 /* LIB1: dont_inline removed */
-static BOOL DBGReadMailbox(u32* p1)
+BOOL DBGReadMailbox(u32* p1)
 {
 	BOOL total = FALSE;
 	u32 v;
@@ -251,7 +251,7 @@ inline static BOOL _DBGReadStatus(u32* p1)
 	return IS_FALSE(total);
 }
 /* LIB1: dont_inline removed */
-static BOOL DBGReadStatus(u32* p1)
+BOOL DBGReadStatus(u32* p1)
 {
 	return _DBGReadStatus(p1);
 }
@@ -319,36 +319,14 @@ void DBInitInterrupts(void)
  * @note Address: N/A
  * @note Size: 0x150
  */
-static void CheckMailBox(void)
-{
-	u32 v;
-	DBGReadStatus(&v);
-	if (v & 1) {
-		DBGReadMailbox(&v);
-		v &= 0x1fffffff;
-
-		if ((v & 0x1f000000) == 0x1f000000) {
-			SendMailData = v;
-			RecvDataLeng = v & 0x7fff;
-			EXIInputFlag = 1;
-		}
-	}
-}
+/* CheckMailBox and DBQueryData: in 802d2508/DBQueryData.c. There the two mailbox functions are called; in this file the compiler would
+   write them out in place (the SDK source has "#pragma dont_inline" around them) */
 
 /**
  * @note Address: 0x800D005C
  * @note Size: 0x9C
  */
-u32 DBQueryData(void)
-{
-	EXIInputFlag = 0;
-	if (!RecvDataLeng) {
-		BOOL interrupts = OSDisableInterrupts();
-		CheckMailBox();
-		OSRestoreInterrupts(interrupts);
-	}
-	return RecvDataLeng;
-}
+u32 DBQueryData(void);
 
 /**
  * @note Address: 0x800CFFD0

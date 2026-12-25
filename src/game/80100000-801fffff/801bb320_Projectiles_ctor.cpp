@@ -6,6 +6,7 @@
    power_state.h. incoming is raised by 80040aac. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 /* projectiles.cpp: constructor 801bb320 of the projectile manager, together with the matched functions of the same file that its data needs.
    - 801bb1cc, the only caller, is this file's initialiser: the manager is a global object (0x803c76ec). Its constructor is made by the
@@ -44,7 +45,7 @@ struct V4 {
 struct M44 {
     f32 m[4][4];
     M44() {}
-    static const M44 &Identity() { static M44 ident(1.0f); return ident; }    /* one object for the whole program, 8034c0fc */
+    static const M44 &Identity() { return (const M44 &)IdentityMatrix(); }    /* one object for the whole program, 8034c0fc */
     M44(f32 d) {
         m[0][0] = d; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
         m[1][0] = 0.0f; m[1][1] = d; m[1][2] = 0.0f; m[1][3] = 0.0f;

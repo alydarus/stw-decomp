@@ -34,6 +34,4 @@ int __write_console(__file_handle handle, unsigned char* buffer, size_t* count,
     return 0;
 }
 
-int __close_console(__file_handle handle) {
-    return 0;
-}
+/* __close_console: the one of mslsupp.c is used (802c2230) */

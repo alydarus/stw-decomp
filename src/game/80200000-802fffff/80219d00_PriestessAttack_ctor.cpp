@@ -1,6 +1,7 @@
 /* 80219d00 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15PriestessAttackFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 struct C4 { u8 r, g, b, a; };
@@ -25,8 +26,7 @@ struct StaticModelInstance : StaticModel {
     u8 b;
     M m;
     StaticModelInstance() {
-        static M ident(1.0f);
-        m = ident;
+        m = ((const M &)IdentityMatrix());
         b = 0;
         c.r = 0xff;
         c.g = 0xff;

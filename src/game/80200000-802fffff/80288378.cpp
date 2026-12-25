@@ -1,6 +1,7 @@
 /* 80288378 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_80288378_cpp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,8 +16,7 @@ struct Mtx {
         m[12] = p; m[13] = q; m[14] = r; m[15] = s;
     }
     static const Mtx &Identity() {
-        static Mtx m(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-        return m;
+        return ((const Mtx &)IdentityMatrix());
     }
 };
 struct Colour {

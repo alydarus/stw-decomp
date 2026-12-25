@@ -4,6 +4,7 @@
    This routine takes end minus start and places start in the translation column. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} inline float Len() const; };
 typedef float f32;
@@ -53,8 +54,6 @@ struct Bolt {
 extern "C" f32 PlasmaBolt_BuildMatrix(Bolt *bolt, M44 *m);
 f32 PlasmaBolt_BuildMatrix(Bolt *bolt, M44 *m) {
     f32 a;
-    static char init;
-    static M44 id;
     f32 dx, dy, dz, d, h, cs, sn, cy, sy, r;
     f32 px, py, pz;
     int i;
@@ -69,26 +68,7 @@ f32 PlasmaBolt_BuildMatrix(Bolt *bolt, M44 *m) {
     cy = dz / h;
     r = 1.1f * (d / 20.0f);
     sy = dx / h;
-    if (!init) {
-        id.m[0] = 1.0f;
-        id.m[1] = 0.0f;
-        id.m[2] = 0.0f;
-        id.m[3] = 0.0f;
-        id.m[4] = 0.0f;
-        id.m[5] = 1.0f;
-        id.m[6] = 0.0f;
-        id.m[7] = 0.0f;
-        id.m[8] = 0.0f;
-        id.m[9] = 0.0f;
-        id.m[10] = 1.0f;
-        id.m[11] = 0.0f;
-        id.m[12] = 0.0f;
-        id.m[13] = 0.0f;
-        id.m[14] = 0.0f;
-        id.m[15] = 1.0f;
-        init = 1;
-    }
-    *m = id;
+    *m = ((const M44 &)IdentityMatrix());
     for (i = 0; i < 4; i++) {
         a = m->m[4 + i];
         m->m[4 + i] = a * cs - sn * m->m[8 + i];

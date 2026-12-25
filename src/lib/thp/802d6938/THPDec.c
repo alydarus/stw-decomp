@@ -1,9 +1,14 @@
+/* matched in files of their own before, listed in this unit since:
+   802d6458 THPVideoDecode: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802d681c __THPReadScaneHeader: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802d669c __THPSetupBuffers: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802d6ed4 __THPHuffGenerateSizeTable: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* 802d6938 EXACT GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH (s) func __THPReadQuantizationTable from THPDec.c */
 #include "match/CH/thp/802d6938/thp_hdr.h"
 
 
 
-char* __THPVersion = "<< Dolphin SDK - THP\trelease build: Jan  9 2004 13:06:55 (0x2301) >>";
+char* __THPVersion = "<< Dolphin SDK - THP\trelease build: Sep 27 2003 03:46:20 (0x2301) >>";
 
 static THPHuffmanTab* Ydchuff ATTRIBUTE_ALIGN(32);
 static THPHuffmanTab* Udchuff ATTRIBUTE_ALIGN(32);

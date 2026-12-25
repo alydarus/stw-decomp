@@ -4,6 +4,7 @@
    moves it: life runs down to 0, pos and velocity move until landed is set, angle turns by spin, matrix is built from
    scale, angle and pos. start_colour is the colour before the fade. model: what 80062af0 returns. */
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
@@ -149,13 +150,12 @@ extern "C" bool HydraGib_Update(O *o, int unused, float dt) {
                     }
                 }
                 {
-                    static MI ident;
                     float s;
                     float c, sn;
                     float a;
                     int k;
                     float *row0;
-                    m = ident.m;
+                    m = ((const MI &)IdentityMatrix()).m;
                     row0 = m.m[0];
                     row1 = m.m[1];
                     row2 = m.m[2];

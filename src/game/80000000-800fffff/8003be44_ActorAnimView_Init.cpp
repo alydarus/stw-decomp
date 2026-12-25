@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/anim_player.h"
+#include "include/shared/identity_matrix.h"
 struct OwnM44 {
     f32 m[16];
     OwnM44() {}
@@ -12,7 +13,7 @@ struct OwnM44 {
         m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f;
     }
 };
-inline const OwnM44 &ident() { static OwnM44 id(1); return id; }
+inline const OwnM44 &ident() { return (const OwnM44 &)IdentityMatrix(); }
 /* functions of this file on the shared AnimPlayer */
 struct MatrixBlock : AnimPlayer { MatrixBlock(); };    /* 0x800ab9a0 */
 struct ActorAnimView : MatrixBlock { ActorAnimView(); };

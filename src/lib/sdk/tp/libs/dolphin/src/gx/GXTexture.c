@@ -1,3 +1,6 @@
+/* matched in files of their own before, listed in this unit since:
+   802b998c GXInitTexObjWrapMode: gama20000 (AI-generated, GLM-5.3-Flash, Claude Opus 5.5)
+   802b9dd4 __GXSetSUTexRegs: gama20000 (AI-generated: Claude Opus 5.5) */
 #include "refs/tp/libs/dolphin/include/dolphin/gx.h"
 #include "refs/tp/libs/dolphin/include/dolphin/os.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cstring"

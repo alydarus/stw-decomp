@@ -1,6 +1,7 @@
 /* 80215548 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MedusaBeamEffect_UpdateBlastRing */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 struct M44 {
@@ -31,8 +32,7 @@ extern "C" u8 MedusaBeamEffect_UpdateBlastRing(T *t, float dt) {
         } else {
             float a = t->ring_time / 0.2f;
             float s = 10.0f * (1.0f - a);
-            static M44 ident(1);
-            M44 m = ident;
+            M44 m = ((const M44 &)IdentityMatrix());
             V4 p;
             V4 q;
             u8 al;

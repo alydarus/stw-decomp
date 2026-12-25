@@ -3,6 +3,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/anim_player.h"
+#include "include/shared/identity_matrix.h"
 struct OwnM44 {
     f32 m[16];
     OwnM44() {}
@@ -13,7 +14,7 @@ struct OwnM44 {
         m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f;
     }
 };
-inline const OwnM44 &ident() { static OwnM44 id(1); return id; }
+inline const OwnM44 &ident() { return (const OwnM44 &)IdentityMatrix(); }
 struct Skeleton { void *joints; int bone_count, file_count; void *anim_data[0x184]; int battle_table; };
 struct Res { int a[8]; };
 extern Res gRes;

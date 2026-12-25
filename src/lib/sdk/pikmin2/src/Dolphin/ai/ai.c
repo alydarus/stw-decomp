@@ -1,3 +1,5 @@
+/* matched in files of their own before, listed in this unit since:
+   802a586c AIRegisterStreamCallback: gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra) */
 /* reference copy (read-only upstream source); compiled with mwcc GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off ; verified byte-exact per function in match_db_CH.json */ #include "refs/pikmin2/include/Dolphin/ai.h"
 #include "refs/pikmin2/include/Dolphin/hw_regs.h"
 #include "refs/pikmin2/include/Dolphin/os.h"

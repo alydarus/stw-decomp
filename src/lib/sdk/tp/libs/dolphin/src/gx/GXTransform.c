@@ -1,3 +1,6 @@
+/* matched in files of their own before, listed in this unit since:
+   802bb858 GXSetZScaleOffset: gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised by OpenAI Codex)
+   802bb728 __GXSetViewport: gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised by OpenAI Codex) */
 /* reference copy (read-only upstream source); compiled with mwcc GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off ; verified byte-exact per function in match_db_CH.json */ #include "refs/tp/libs/dolphin/include/dolphin/gx.h"
 #include "refs/tp/libs/dolphin/include/dolphin/mtx.h"
 #include "refs/tp/libs/dolphin/include/dolphin/os.h"
@@ -420,37 +423,31 @@ void GXLoadTexMtxIndx(u16 mtx_indx, u32 id, GXTexMtxType type) {
 #endif
 }
 
-void __GXSetViewport(void) {
-    f32 sx;
-    f32 sy;
-    f32 sz;
-    f32 ox;
-    f32 oy;
-    f32 oz;
-    f32 zmin;
-    f32 zmax;
-    u32 reg;
+void __GXSetViewport(void)
+{
+    f32 sx, sy, sz;
+    f32 ox, oy, oz;
+    f32 zmin, zmax;
+    f32 halfHt;
 
     sx = __GXData->vpWd / 2.0f;
     sy = -__GXData->vpHt / 2.0f;
-    ox = 342.0f + (__GXData->vpLeft + (__GXData->vpWd / 2.0f));
-    oy = 342.0f + (__GXData->vpTop + (__GXData->vpHt / 2.0f));
-
+    ox = 342.0f + (__GXData->vpLeft + sx);
+    halfHt = __GXData->vpHt / 2.0f;
+    oy = 342.0f + (__GXData->vpTop + halfHt);
     zmin = __GXData->vpNearz * __GXData->zScale;
     zmax = __GXData->vpFarz * __GXData->zScale;
-
     sz = zmax - zmin;
     oz = zmax + __GXData->zOffset;
 
-    reg = 0x5101A;
     GX_WRITE_U8(0x10);
-    GX_WRITE_U32(reg);
-    GX_WRITE_XF_REG_F(26, sx);
-    GX_WRITE_XF_REG_F(27, sy);
-    GX_WRITE_XF_REG_F(28, sz);
-    GX_WRITE_XF_REG_F(29, ox);
-    GX_WRITE_XF_REG_F(30, oy);
-    GX_WRITE_XF_REG_F(31, oz);
+    GX_WRITE_U32(0x5101A);
+    GX_WRITE_F32(sx);
+    GX_WRITE_F32(sy);
+    GX_WRITE_F32(sz);
+    GX_WRITE_F32(ox);
+    GX_WRITE_F32(oy);
+    GX_WRITE_F32(oz);
 }
 
 void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field) {
@@ -501,28 +498,26 @@ do { \
     } \
 } while (0)
 
-void GXSetZScaleOffset(f32 scale, f32 offset) {
-    f32 sz;
-    f32 oz;
-    f32 zmin;
-    f32 zmax;
+void GXSetZScaleOffset(f32 scale, f32 offset)
+{
+    f32 zScale, oz, sz, zmin, zmax, scaled;
 
-    CHECK_GXBEGIN(996, "GXSetZScaleOffset");
-
-    oz = offset * 1.6777215e7f;
+    oz = 16777215.0f * offset;
     __GXData->zOffset = oz;
-
-    sz = (scale * 1.6777215e7f) + 1.0f;
-    __GXData->zScale = sz;
-
-    zmin = __GXData->vpNearz * sz;
-    zmax = __GXData->vpFarz * sz;
+    scaled = 16777215.0f * scale;
+    zScale = 1.0f + scaled;
+    __GXData->zScale = zScale;
+    zmin = __GXData->vpNearz * zScale;
+    zmax = __GXData->vpFarz * zScale;
     sz = zmax - zmin;
-    oz = oz + zmax;
+    oz += zmax;
 
-    GX_WRITE_XF_REG_F_(0x1C, sz);
-    GX_WRITE_XF_REG_F_(0x1F, oz);
-
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(0x1000 + 0x1C);
+    GX_WRITE_F32(sz);
+    GX_WRITE_U8(0x10);
+    GX_WRITE_U32(0x1000 + 0x1F);
+    GX_WRITE_F32(oz);
     __GXData->bpSentNot = 1;
 }
 

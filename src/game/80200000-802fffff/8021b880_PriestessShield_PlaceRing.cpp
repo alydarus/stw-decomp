@@ -1,6 +1,7 @@
 /* 8021b880 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PriestessShield_PlaceRing */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 // Draws one slice i of the glow column; the loop versions 8021b090 and 8021b468 (both exact) do the same for all 9 slices
 // and supplied the types, the matrix helpers and the function-static identity matrix.
@@ -52,8 +53,7 @@ extern "C" void PriestessShield_PlaceRing(O *o, int i, Col cin, f32 f)
     }
     c.g = c.a;
     {
-        static MI id;
-        m = id;
+        m = ((const MI &)IdentityMatrix());
     }
     f32 w = f * (f32)sin(a) - D_803dff94.v20;
     f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->v3cc / D_803dff94.x54));
