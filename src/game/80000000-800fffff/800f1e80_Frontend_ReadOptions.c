@@ -57,13 +57,21 @@ static inline void setLevel(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7
 static inline void setA(unsigned int i, u8 v) { *MasterOptions_At(D_803a7ed0.master_options, i) = v; }
 static inline void setB(unsigned int i, u8 v) { *GalleryPages_At(D_803a7ed0.gallery_pages, i) = v; }
 static inline void setC(unsigned int i, u8 v) { *LevelSecrets_At(D_803a7ed0.level_secrets, i) = v; }
+/* numbers of the front end's integers: names of the menu script (fe_main.pak, "INT <name> <start> <number>") */
+enum {
+    MAXLEVEL = 0x15, MAXARENA = 0x16,
+    HOPLITE_SQUAD = 0x1a,           /* the first of the 25 master options, up to ARROWS_3 */
+    HIGHSCORE_1_FIRST = 0x33, HIGHSCORE_1_MIDDLE = 0x3a, HIGHSCORE_1_LAST = 0x41, HIGHSCORE_1_ARENA = 0x48,    /* seven of each */
+    INT_LANGUAGE = 0x50, INT_SUBTITLE = 0x52, INT_TUTORIAL = 0x53, INT_GAME_CAM = 0x54, INT_BALLISTA_CAM = 0x55, INT_VIBRATION = 0x56,
+    GALLERY_PAGE_01 = 0x58, LEVEL_SECRETS_01 = 0x82
+};
 void Frontend_ReadOptions(O *o) {
     u8 i;
     u8 j;
     u8 k;
     u8 m;
-    D_803a7ed0.max_level = Frontend_GetFakeInt(o, 0x15);
-    D_803a7ed0.max_arena = Frontend_GetFakeInt(o, 0x16);
+    D_803a7ed0.max_level = Frontend_GetFakeInt(o, MAXLEVEL);
+    D_803a7ed0.max_arena = Frontend_GetFakeInt(o, MAXARENA);
     D_803a7ed0.sfxVolume = o->screen->sfxVolume;
     D_803a7ed0.musicVolume = o->screen->musicVolume;
     D_803a7ed0.speechVolume = o->screen->speechVolume;
@@ -72,7 +80,7 @@ void Frontend_ReadOptions(O *o) {
     D_803a7ed0.yOffset = 10 - o->screen->yOffset;
     sda_m78f4 = o->screen->tvSystem;
     sda_m78f3 = o->screen->progressive;
-    switch (Frontend_GetFakeInt(o, 0x50)) {
+    switch (Frontend_GetFakeInt(o, INT_LANGUAGE)) {
     case 1: sda_m6ff8 = 1; break;
     case 2: sda_m6ff8 = 2; break;
     case 3: sda_m6ff8 = 3; break;
@@ -83,21 +91,21 @@ void Frontend_ReadOptions(O *o) {
     case 0:
     default: sda_m6ff8 = 0; break;
     }
-    D_803a7ed0.subtitles = Frontend_GetFakeInt(o, 0x52);
-    D_803a7ed0.tutorial = Frontend_GetFakeInt(o, 0x53);
-    D_803a7ed0.camera_axes = Frontend_GetFakeInt(o, 0x54);
-    D_803a7ed0.aim_inverted = Frontend_GetFakeInt(o, 0x55);
-    D_803a7ed0.vibration = Frontend_GetFakeInt(o, 0x56);
+    D_803a7ed0.subtitles = Frontend_GetFakeInt(o, INT_SUBTITLE);
+    D_803a7ed0.tutorial = Frontend_GetFakeInt(o, INT_TUTORIAL);
+    D_803a7ed0.camera_axes = Frontend_GetFakeInt(o, INT_GAME_CAM);
+    D_803a7ed0.aim_inverted = Frontend_GetFakeInt(o, INT_BALLISTA_CAM);
+    D_803a7ed0.vibration = Frontend_GetFakeInt(o, INT_VIBRATION);
     for (i = 0; i < 7; i++) {
-        setName(i, 0, Frontend_GetFakeInt(o, i + 0x33));
-        setName(i, 1, Frontend_GetFakeInt(o, i + 0x3a));
-        setName(i, 2, Frontend_GetFakeInt(o, i + 0x41));
-        setLevel(i, Frontend_GetFakeInt(o, i + 0x48));
+        setName(i, 0, Frontend_GetFakeInt(o, HIGHSCORE_1_FIRST + i));
+        setName(i, 1, Frontend_GetFakeInt(o, HIGHSCORE_1_MIDDLE + i));
+        setName(i, 2, Frontend_GetFakeInt(o, HIGHSCORE_1_LAST + i));
+        setLevel(i, Frontend_GetFakeInt(o, HIGHSCORE_1_ARENA + i));
     }
     sda_m6ff3 = Frontend_GetFakeBool(o, 5);
-    for (j = 0; j < 0x19; j++) setA(j, Frontend_GetFakeInt(o, j + 0x1a));
-    for (k = 0; k < 0x2a; k++) setB(k, Frontend_GetFakeInt(o, k + 0x58));
-    for (m = 0; m < 0xe; m++) setC(m, Frontend_GetFakeInt(o, m + 0x82));
+    for (j = 0; j < 0x19; j++) setA(j, Frontend_GetFakeInt(o, HOPLITE_SQUAD + j));
+    for (k = 0; k < 0x2a; k++) setB(k, Frontend_GetFakeInt(o, GALLERY_PAGE_01 + k));
+    for (m = 0; m < 0xe; m++) setC(m, Frontend_GetFakeInt(o, LEVEL_SECRETS_01 + m));
 }
 
 

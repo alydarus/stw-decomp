@@ -17,7 +17,8 @@
 extern "C" {
 void Debug_Printf(const char *, ...);
 s32 fn_8007bb7c(void);
-extern char D_802fb8f8[];
+/* the texts of this source file: those of the shared headers come first; "+++ .. Failed to find a message??????" */
+extern struct Texts { char headers[0x172]; char no_message[0x5c]; } D_802fb8f8;
 }
 struct Character;
 
@@ -58,7 +59,7 @@ struct NoteRing : MsgRing {
             if (at == 10)
                 at = 0;
         } while (at != first);
-        Debug_Printf(D_802fb8f8 + 0x172);
+        Debug_Printf(D_802fb8f8.no_message);
         fn_8007bb7c();
         return 0; /* ring full: the caller still writes through it (see above) */
     }

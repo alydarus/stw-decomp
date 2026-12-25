@@ -27,6 +27,7 @@ extern u8 fn_80264810(SoundVoice *);
 extern void FxHandle_play(FxHandle *, float *);
 extern double atan2(double, double);
 extern float Rng_float(int *);
+enum { FRAMES_PER_SECOND = 20 };
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(Character *e, int id, float start, float spd, u8 loop) {
     if (e->anim.flags.b0) ActorAnimView_CaptureBlendPose(&e->anim);
@@ -88,7 +89,7 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
         e->health.hp = e->health.stats->max_health;
         setanim(s->base.owner, 0xc9, v, 1.0f, 1);
         e = s->base.owner;
-        if (v < f2t(e->anim.skeleton->anim_data[e->anim.clip_id]->meta.getup.frame_not_laying + 0x14)) e->flags234.b1 = 1;
+        if (v < f2t(e->anim.skeleton->anim_data[e->anim.clip_id]->meta.getup.frame_not_laying + FRAMES_PER_SECOND)) e->flags234.b1 = 1;
         return;
     }
     s->rising = ZombiesRising_Start(sda_m69c0->rising_zombies, &s->base.owner->pos.x);

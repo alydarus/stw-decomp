@@ -37,7 +37,8 @@ struct BeowulfTacticalModule {
     Bits8 flagsbf;        /* b0 a fireball is on its way, b1 the next attack is at a brazier */
 };
 extern "C" {
-extern char D_802fb6c8[];
+/* the texts of this source file: those of the shared headers come first */
+extern struct Texts { char headers[0x172]; char no_message[0x80]; char no_fire_ball[0x3a]; } D_802fb6c8;
 extern char D_803c76ec[];
 extern M44 D_803a8578;
 extern char D_80448bc0[];
@@ -119,7 +120,7 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    { const char *msg = D_802fb6c8 + 0x172; Debug_Printf(msg); fn_8007bb7c(); }
+    { const char *msg = D_802fb6c8.no_message; Debug_Printf(msg); fn_8007bb7c(); }
     return 0;
 }
 static inline struct Slot *Send(struct Ring *r, int type) {
@@ -283,7 +284,7 @@ extern "C" void BeowulfTacticalModule_act(BeowulfTacticalModule *o) {
             o->step_time = 0.0f;
         }
         if (o->manager->owner->activity.data.flags.half.f2) {
-            Debug_Printf(D_802fb6c8 + 0x1f2);
+            Debug_Printf(D_802fb6c8.no_fire_ball);
             o->step = 6;
         }
         break;

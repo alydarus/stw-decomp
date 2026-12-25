@@ -3,6 +3,8 @@ unsigned g_n[3];
 int g_tm[3][64];
 unsigned char g_ev0[64][4];
 unsigned char g_ev1[64][4];
+/* the tokens 0xdd00 .. 0xddff belong to the profiler; 80088f28 takes the number off again */
+enum { PROFILER_TOKEN = 0xdd00 };
 extern int sda13_m73a8;
 extern "C" int OSGetTick(void);
 extern "C" void GXSetDrawSync(unsigned short);
@@ -19,7 +21,7 @@ extern "C" void Profiler_Mark(const unsigned char *s, int ch) {
         int t = OSGetTick();
         unsigned m = g_n[ch];
         g_tm[ch][m] = t - sda13_m73a8;
-        if (ch == 0) GXSetDrawSync((unsigned short)(m + 0xdd00));
+        if (ch == 0) GXSetDrawSync((unsigned short)(PROFILER_TOKEN + m));
         g_n[ch]++;
     }
 }
