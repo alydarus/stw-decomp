@@ -24,7 +24,7 @@ When the player dies, the level is **not** loaded again. Everything is put back 
 | Level (0x244 bytes, one per `STD_LEVEL` line) | heap | `Level_ctor` 80073118 | never freed while the game runs |
 | Menu section (0xd8 bytes, one per `FNT_END` line) | heap | `Frontend_ctor` 800ee5a4 | same |
 | Game state (playing, won, killed ...) | 8038d3c8 | static | reset by `GameState_Reset` 800daf24 |
-| Pause switch: byte 0 = pause menu, byte 1 = end screen | 80478c18 | static | `DebugPause_Reset` 800e80c8 |
+| Pause switch: byte 0 = pause menu, byte 1 = end screen | 80478c18 | static | `GamePause_Reset` 800e80c8 |
 | Clock | 80360434 (0x14 bytes) | static | set to 0 in `Level_Unload` |
 | Save block of the current run | 803a7b14 | static | - |
 | Options and unlocks | 803a7ed0 | static | - |
@@ -115,7 +115,7 @@ when you look for a leak.
 
 ### 2.5 Two ways to start again
 
-- **Soft restart** (`Level_Restart` 8007441c). Used after death and for "restart". State 6 is noticed in `Level_CheckDebugWarps` 80074230, once per frame.
+- **Soft restart** (`Level_Restart` 8007441c). Used after death and for "restart". State 6 is noticed in `Level_CheckRestartAndWarps` 80074230, once per frame.
   (The name of that function says only half of what it does.) It stops all entities, resets squads, bodies, effects, sound and camera, starts the entities again and triggers the checkpoint. No file is read.
 - **Hard reload** (`Level_CheckLevelChange` 800742f8). Only the debug menu asks for it. The section is closed and opened again. One of the two versions sets
   the byte Level+0x230, "kept": then world grid, models, fonts and HUD stay in memory and only the rest is loaded again.
@@ -147,9 +147,9 @@ when you look for a leak.
 | 17 | burning, area attacks | | P |
 | 18 | `ActiveCharacters_UpdateActivities` 8005c960 | the current activity of every character | P |
 | 19 | `ActiveCharacters_Update` 8005c9d0 | corpses; movement 8005cc1c; walls 8005cd48; triggers, tactics, player 8005ce28 | P |
-| 20 | `DebugPause::Update` 800e80e8 | Start button, pad pulled out, debug menu, pause menu | |
+| 20 | `GamePause::Update` 800e80e8 | Start button, pad pulled out, debug menu, pause menu | |
 | 21 | `GameState_Update` 800db568 | won, killed, quit; pause after 120 s without A, B, X or Y | |
-| 22 | `Level_CheckDebugWarps`, `Level_CheckLevelChange` | restart or leave (returns 0) | |
+| 22 | `Level_CheckRestartAndWarps`, `Level_CheckLevelChange` | restart or leave (returns 0) | |
 | 23 | `SoundSystem_Update` 8015ea40 | | |
 | 24 | `CameraState_Update` 8016598c, `Camera_update_view_matrix` 8007d114 | the camera for the **next** picture | |
 | 25 | `Level_DrawObjects` 80124b18 | arrows, gates, entities, lights, effects, clouds, HUD, menus, text, scenery: all of it is only put on lists, which steps 2 and 13 of the next frame draw | |
