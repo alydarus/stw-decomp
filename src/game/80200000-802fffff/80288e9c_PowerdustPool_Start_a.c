@@ -1,5 +1,17 @@
 /* 80288e9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func PowerdustPool_Start_a */
 #include "match/ctx.h"
+/* the record in the static data (constructor in 8028970c) */
+typedef struct {
+    u8 a;
+    u16 b;
+    u16 c;
+    u16 d;
+    u16 e;
+    f32 v8;
+    u32 g;
+    f32 v10;
+    u8 h;
+} PowerdustSettings;
 typedef struct {
     u8 a;
     u16 b;
@@ -13,13 +25,13 @@ typedef struct {
     u32 z;
     void *p;
 } S3H4;
-extern S3H4 D_804556b8;
+extern PowerdustSettings D_804556b8;
 extern char sda13_m60c0;
 void PowerdustParticle_Start(void *o, void *a, void *b, S3H4 *v, void *c);
 /* list of objects: capacity at +4, used count at +6, object array at +0xc, shared data at +0x10 */
 typedef struct { char pad0[4]; u16 capacity; u16 used; char pad8[4]; void **items; char v10[4]; } List;
 void PowerdustPool_Start_a(List *list, void *a4, void *a5) {
-    const S3H4 *t = &D_804556b8;
+    const PowerdustSettings *t = &D_804556b8;
     S3H4 v;
     v.a = t->a;
     v.b = t->b;

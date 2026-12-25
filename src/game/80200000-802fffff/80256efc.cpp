@@ -69,6 +69,7 @@ struct Hints {
     List<W *, 0x32> x0;
     char pd0[0x28];
     List<Elem, 0x32> xf8;
+    u8 x740[0x778 - 0x740];    /* counters and flags, match/hints.h */
     Hints() { clear(); }
     ~Hints();
     void clear()

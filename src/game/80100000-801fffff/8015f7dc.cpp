@@ -540,6 +540,7 @@ struct Music {
     Table<SoundC> c;
     SoundEventSlot x10[0x90];
     int x910, x914;
+    char x918[0x58];    /* one byte for each character type, 801885f8 writes them */
     Music() : a(0x90, 1), c(0x90, 1)
     {
         x910 = -1;
@@ -638,7 +639,6 @@ List<BufferNode> sda_m6cb0;
 f32 D_803af458[4];
 f32 D_803af468[4];
 Music D_803af484;
-char D_803afd9c[0x58];
 char D_803afdf4[0x14];
 char D_803afe08[0x28];
 VolumeFade D_803afe30[2];

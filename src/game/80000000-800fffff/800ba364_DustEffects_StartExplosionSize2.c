@@ -5,8 +5,9 @@ struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
 struct Arr { int n; struct V3 *v; };
 struct Arr2 { int pad; struct V3 *v; };
+struct Settings { u8 a; u16 b; u16 c; float d; u32 e; float f; u8 g; };    /* the record in the static data, constructor in 800bc724 / 8027d650 */
 struct Params { u8 a; u16 b; u16 c; float d; u32 e; float f; u8 g; struct Arr2 *h; struct Arr *i; };
-extern struct Params gP_8038cef8;
+extern struct Settings gP_8038cef8;
 extern struct Arr D_80478a70; extern struct Arr2 gB;
 struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };

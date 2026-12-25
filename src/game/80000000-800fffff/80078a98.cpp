@@ -35,7 +35,12 @@ struct M44 {
 };
 
 struct TextManager {
-    void *x0[4];
+    int language;
+    char p4[4];
+    int fontCount;
+    void *fonts[4];
+    int databaseCount;
+    void *databases[(0x80361cf0 - 0x80361bf8 - 0x20) / 4];    /* no bound in 800766cc: up to the next object, 80361cf0 */
     ~TextManager();    /* 80078a10 */
 };
 

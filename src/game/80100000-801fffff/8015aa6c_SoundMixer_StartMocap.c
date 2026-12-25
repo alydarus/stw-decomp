@@ -10,7 +10,7 @@ typedef struct { A_8015aa6c *x0; } B_8015aa6c;
 typedef struct { char p0[4]; f32 x4; char p8[4]; f32 xc; char p10[4]; f32 x14; char p18[4]; f32 x1c; } K_8015aa6c;
 typedef struct { char p0[8]; K_8015aa6c x8; } G_8015aa6c;
 /* 8015ac98 uses this object up to +0x14 */
-typedef struct { char p0[4]; f32 x4; char p8[0x18 - 8]; } H_8015aa6c;
+typedef struct { char p0[4]; f32 x4; char p8[0x14 - 8]; } H_8015aa6c;
 
 extern B_8015aa6c **D_80478ed0;
 extern B_8015aa6c **D_80478ed8;

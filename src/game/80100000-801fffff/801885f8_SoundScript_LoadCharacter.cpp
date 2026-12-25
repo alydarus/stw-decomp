@@ -181,7 +181,7 @@ extern u8 sda_m6ca8;
 extern "C" void SoundScript_OnLevelRecord(void);
 struct SE { char *name; int id; };
 extern SE D_80337920[];
-struct SB { char p[0x918]; u8 x918[1]; };
+struct SB { char p[0x918]; u8 x918[0x58]; };
 extern SB D_803af484;
 extern "C" void SoundScript_OnCharacterRecord(void);
 extern "C" void SoundScript_LoadCharacter(int id) {
