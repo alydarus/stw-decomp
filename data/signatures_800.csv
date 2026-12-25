@@ -32,7 +32,7 @@ addr,name,signature,cls
 8000719c,System_InitOSAndVideo,void *System_InitOSAndVideo(void *arg0),clean
 800071d0,WString_CompactHeap,int WString_CompactHeap(void),clean
 800071f0,WString_CompactLetters,int WString_CompactLetters(void),clean
-80007678,select_if_ok,char *fn_80007678(int a),clean
+80007678,select_if_ok,int fn_80007678(int a),clean
 800076c4,WString_ResizeLetterHeap,"int WString_ResizeLetterHeap(u32 letters, int slack)",clean
 800078a0,WString_AllocBuffer,Chunk *WString_AllocBuffer(u16 n),clean
 8000795c,WString_AllocHandle,int *WString_AllocHandle(void),clean

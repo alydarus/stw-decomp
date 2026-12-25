@@ -1456,23 +1456,14 @@ addr,name,signature,cls
 800febf4,FlipbookWidgetList_ctor,"V *__ct__18FlipbookWidgetListFi(V *t, unsigned c)",clean
 800fec58,FlipbookWidgetList_Alloc,"void *FlipbookWidgetList_Alloc(void *arg0, s32 arg1)",clean
 800fec84,IntYOffset_dtor,"V *IntYOffset_dtor(V *t, short f)",clean
-800fecdc,IntYOffset_ctor,FakeInt *__ct__10IntYOffsetFv(FakeInt *self),clean
 800fed18,IntXOffset_dtor,"V *IntXOffset_dtor(V *t, short f)",clean
-800fed70,IntXOffset_ctor,FakeInt *__ct__10IntXOffsetFv(FakeInt *self),clean
 800fedac,IntProgressive_dtor,"V *IntProgressive_dtor(V *t, short f)",clean
-800fee04,IntProgressive_ctor,FakeInt *__ct__14IntProgressiveFv(FakeInt *self),clean
 800fee40,IntTvSystem_dtor,"V *IntTvSystem_dtor(V *t, short f)",clean
-800fee98,IntTvSystem_ctor,FakeInt *__ct__11IntTvSystemFv(FakeInt *self),clean
 800feed4,IntSoundSystem_dtor,"V *IntSoundSystem_dtor(V *t, short f)",clean
-800fef2c,IntSoundSystem_ctor,FakeInt *__ct__14IntSoundSystemFv(FakeInt *self),clean
 800fef68,IntCutsceneVolume_dtor,"V *IntCutsceneVolume_dtor(V *t, short f)",clean
-800fefc0,IntCutsceneVolume_ctor,FakeInt *__ct__17IntCutsceneVolumeFv(FakeInt *self),clean
 800feffc,IntMusicVolume_dtor,"V *IntMusicVolume_dtor(V *t, short f)",clean
-800ff054,IntMusicVolume_ctor,FakeInt *__ct__14IntMusicVolumeFv(FakeInt *self),clean
 800ff090,IntSpeechVolume_dtor,"V *IntSpeechVolume_dtor(V *t, short f)",clean
-800ff0e8,IntSpeechVolume_ctor,FakeInt *__ct__15IntSpeechVolumeFv(FakeInt *self),clean
 800ff124,IntSfxVolume_dtor,"V *IntSfxVolume_dtor(V *t, short f)",clean
-800ff17c,IntSfxVolume_ctor,FakeInt *__ct__12IntSfxVolumeFv(FakeInt *self),clean
 800ff1b8,FlipbookFrameList_Count,u32 FlipbookFrameList_Count(struct V *block),clean
 800ff20c,FlipbookFrameList_At,"struct E *FlipbookFrameList_At(struct V *block, u32 index)",clean
 800ff250,PadReader_Enable,void PadReader_Enable(void **arg0),clean
