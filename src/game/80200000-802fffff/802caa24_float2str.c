@@ -10,7 +10,7 @@ extern unsigned char D_8034b668[];
 extern void __num2dec(const decform *, double, decimal *);
 extern char *strcpy(char *, const char *);
 static void round_decimal(decimal *, int);
-void dummy_pool(char *p) { strcpy(p, ""); }
+static const char *earlierText[1] = { "" };    /* the empty text comes first in the unit */
 char *float2str(double num, char *buff, print_format format) {
     decimal dec;
     decform form;

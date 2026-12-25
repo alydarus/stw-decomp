@@ -6,7 +6,7 @@ typedef struct { char sign; char unused; short exp; struct { unsigned char lengt
 extern void __num2dec(const decform *, double, decimal *);
 extern char *strcpy(char *, const char *);
 extern char *long2str(long, char *, print_format);
-const char *dummy_pool(void) { return ""; }
+static const char *earlierText[1] = { "" };    /* the empty text comes first in the unit */
 char *double2hex(double num, char *buff, print_format format) {
     int offset, what_nibble = 0;
     char *wrk_byte_ptr;
