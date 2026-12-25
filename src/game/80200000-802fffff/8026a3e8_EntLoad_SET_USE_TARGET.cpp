@@ -59,7 +59,7 @@ struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j; char *te
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
 extern "C" char *TextManager_FindText(char *, void *, int);
-extern "C" void TriggerArea_set_boxes(void *, int, void *);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 struct T { char p[0x38]; char *data; char *names; };
 extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     S *s = *argp;
@@ -88,7 +88,7 @@ extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     void *p = operator new(sizeof(L3_8032fc7c), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8032fc7c *o = new (p) L3_8032fc7c;
     o->set(&d);
-    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

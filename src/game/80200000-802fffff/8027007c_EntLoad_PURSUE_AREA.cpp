@@ -49,7 +49,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_boxes(void *, int, void *);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 typedef struct S8027007cb {
     char p0[0x38];
     int  box_count;
@@ -62,6 +62,6 @@ extern "C" L3_80330320 *EntLoad_PURSUE_AREA(S8027007c *self, S8027007cb **argp) 
     S8027007cb *s = *argp;
     void *p = operator new(sizeof(L3_80330320), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_80330320 *o = new (p) L3_80330320(s->alliance_group, s->target_acquire_area_id);
-    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }

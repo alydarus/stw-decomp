@@ -11,7 +11,6 @@
      lwzx (8020ec54..8020ec58); a plain member read puts the 0x18 in the displacement.
    Extern as the binary shows (issue #14): 8019a390 (catalogue FUN_, not matched) gets the u16 key zero-extended;
      declared with an int key as in the context drafts (a u16 parameter reschedules the prologue). */
-/* texture: +0x14 of a SpriteSheet. */
 /* ORIGINAL READS UNSET VALUE: f31 at 8020ec90: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
@@ -30,7 +29,7 @@ struct Buf { char p0[0x100]; Arr<int, 16> uv; };
 struct Em { Buf *buf; u16 x4; u16 idx; };
 struct Blk { char p0[0x18]; Em *x18; char p1c[4]; Em *at(u32 k) { return &x18[k]; } };
 struct Q { char p0[8]; Blk *x8; Em *get(u32 h) { return x8[h >> 16].at(h & 0xffff); } };
-struct R { char p0[0x14]; u16 texture; };
+struct R { char p0[0x14]; u16 x14; };
 struct O {
     Q *q;
     u16 x4;
@@ -45,7 +44,7 @@ extern "C" void SpriteSheet_GetFrameRect(const R *t, int n, int *out);
 
 extern "C" void FlashEffect_Init(O *o, Q *q, const R *r) {
     o->q = q;
-    o->x4 = SpriteStore_AllocSprite(q, r->texture);
+    o->x4 = SpriteStore_AllocSprite(q, r->x14);
     o->sprite = q->get(o->x4);
     SpriteSheet_GetFrameRect(r, 0, &o->sprite->buf->uv[o->sprite->idx]);
     o->x28 = V4(0.0f, 0.0f, 0.0f);

@@ -1,7 +1,6 @@
 /* EntLoad_INANIMATE_OBJECT @ 8026d2cc  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: 80067ad0 calls this for entity type 0x64 (switch on word 1 of the record), and 8006901c names type 0x64
  * "ET_INANIMATE_OBJECT". */
-/* attackers: 8022a3cc; hit_entity_id: 8022f29c. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -59,11 +58,11 @@ struct Record {
     int sides;
     float from_angle;
     float to_angle;
-    int attackers;
+    int x5c;
     int x60;
     char breaking[0x28];
     char targets[0x28];
-    int hit_entity_id;
+    int xb4;
     int xb8;
 };
 struct EntityManager {
@@ -77,7 +76,7 @@ extern "C" Ent_INANIMATE_OBJECT *fn_8026d2cc(EntityManager *self, Record **argp)
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    Ent_INANIMATE_OBJECT_Setup(o, loc, s->health, s->delay, s->xb8, s->attackers, s->targets, s->breaking, s->hit_entity_id, s->x60, self->names + s->name);
+    Ent_INANIMATE_OBJECT_Setup(o, loc, s->health, s->delay, s->xb8, s->x5c, s->targets, s->breaking, s->xb4, s->x60, self->names + s->name);
     if (s->round != 0) Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(o, s->width, s->from_angle, s->to_angle);
     else Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(o, s->width, s->length, s->sides);
     return o;

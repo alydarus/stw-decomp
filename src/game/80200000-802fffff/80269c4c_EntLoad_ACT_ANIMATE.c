@@ -1,6 +1,4 @@
 /* EntLoad_ACT_ANIMATE @ 80269c4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_ACT_ANIMATE - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* stop_on_leave is the word at +0x88 and facing_entity_id the one at +0x8c (they were the other way round here): 80033b88 keeps the first as a flag at +0x62, which 80033ff4 tests, and
- * 80033ed8 looks an entity up by the second (+0x74); in the level files the first is 0 or 1 and the second an entity number. */
 /* GC 80269c4c calls 80033b88 (__ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii). See the type switch at 80067ad0. */
 #include "match/ctx.h"
 #include "match/ent_classes.h"
@@ -9,7 +7,7 @@ typedef unsigned int u32;
 typedef struct Y { char p[0x1c]; int char_type; } Y;
 typedef struct X { char p[0x80]; Y *group; } X;
 typedef struct M { char p[0xc]; X **entities; } M;
-typedef struct D { char p[0x18]; float yaw; char p1c[0x1c]; int zone; int squad_filter; char reaction_codes[0x18]; char reaction_params[0x18]; u32 anim; int counted, limit, x7c, x80, turn_first, stop_on_leave, facing_entity_id; } D;
+typedef struct D { char p[0x18]; float yaw; char p1c[0x1c]; int zone; int squad_filter; char reaction_codes[0x18]; char reaction_params[0x18]; u32 anim; int counted, limit, x7c, x80, turn_first, facing_entity_id, stop_on_leave; } D;
 typedef struct N { char p[0x50]; int squad_filter; } N;
 extern char D_8030daf8[];
 extern char D_8033e328[];
@@ -28,15 +26,15 @@ N *EntLoad_ACT_ANIMATE(M *m, D **pd) {
     int y = x->group->char_type;
     short k = fn_8003cbf0(d->anim);
     int t;
-    int stop;
+    int a88;
     void *mem;
     N *n;
     if (d->anim >= 0x33 && d->anim <= 0x3c) Debug_Printf(D_8030daf8 + 0x1da, d->zone, D_8031ca1c[y], sda_m7788[k]);
     t = 0x8e;
     if (k) t = BattleTable_AddAnimFile(y, k) - 0xdd;
-    stop = d->stop_on_leave;
+    a88 = d->facing_entity_id;
     n = (N *)Memory_Alloc(sizeof(Ent_ACT_ANIMATE), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->counted != 0), d->limit, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->turn_first != 0), d->yaw, d->facing_entity_id, stop);
+    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->counted != 0), d->limit, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->turn_first != 0), d->yaw, d->stop_on_leave, a88);
     n->squad_filter = d->squad_filter;
     EntityZone_add_entity(x, n);
     fn_8002ecd4(n, d->reaction_codes, d->reaction_params);

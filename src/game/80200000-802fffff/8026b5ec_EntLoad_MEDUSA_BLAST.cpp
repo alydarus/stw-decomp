@@ -3,7 +3,6 @@
  * at 0x138791) runs the partner 0x13e060 for 0x33 next to the text "ET_MEDUSA_BLAST"; the 69 types named in both
  * builds have the same numbers (GC names: 8006901c). The function is now called fn_8026b5ec, the name 80067ad0
  * calls. */
-/* radius: +0x44 of the entity (80099928, 80099ad0). */
 /* Entity type 51 loader factory (called by EntityManager_LoadPassOne case 51; Xbox partner 0x13e060).
    Reads the spawn record *pp, allocates 0x54 bytes through the prefix-header allocator Memory_Alloc
    (D_8033e328 = "entity_manager_load_pass_one.cpp", D_8030daf8 + 0x1c2 = "GC_HW2_Release_Prefix.h", line 0x33, align 4),
@@ -37,7 +36,7 @@ struct S {
     char p18[0x38 - 0x18];
     int target_id;
     char p3c[4];
-    f32 radius;
+    f32 x40;
     int x44;
     int x48;
 };
@@ -87,7 +86,7 @@ extern "C" Ent_MEDUSA_BLAST *fn_8026b5ec(void *, S **pp) {
     V4 t(s->xc);
     a = s->x44 != 0;
     bool b = s->x48;
-    f32 r = s->radius;
+    f32 r = s->x40;
     Ent_MEDUSA_BLAST *o = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_MEDUSA_BLAST(t, r, a);
     Ent_MEDUSA_BLAST_init(o, s->target_id, b);
     return o;

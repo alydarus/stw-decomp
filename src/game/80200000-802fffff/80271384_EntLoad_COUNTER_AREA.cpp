@@ -47,7 +47,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_boxes(void *, int, void *);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 extern "C" void Ent_COUNTER_AREA_init(void *, int *);
 typedef struct S80271384b {
     char p0[0x38];
@@ -73,7 +73,7 @@ extern "C" L3_8033d3f8 *EntLoad_COUNTER_AREA(S80271384 *self, S80271384b **argp)
     loc[4] = s->high_target;
     loc[5] = s->below_target;
     Ent_COUNTER_AREA_init(o, loc);
-    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

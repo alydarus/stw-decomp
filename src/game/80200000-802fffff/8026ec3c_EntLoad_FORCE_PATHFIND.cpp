@@ -2,8 +2,6 @@
  * Name: 80067ad0 calls this for entity type 0x8c (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13f8a0 for 0x8c next to the text "ET_FORCE_PATHFIND"; the 69 types named in both
  * builds have the same numbers (GC names: 8006901c). */
-/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it).
- * point: a place in the level (y is the height of the ground there), handed to SteeringHelper_force_pathfind by 8022711c. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -48,15 +46,15 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_boxes(void *, int, void *);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 struct Record {
     char p0[0x38];
-    int box_count;
+    int x38;
     char p3c[0x4];
-    int boxes;
-    float point_x;
-    float point_y;
-    float point_z;
+    int x40;
+    float x44;
+    float x48;
+    float x4c;
 };
 struct EntityManager {
     char p0[0x38];
@@ -65,7 +63,7 @@ struct EntityManager {
 extern "C" L3_80339e48 *fn_8026ec3c(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(L3_80339e48), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_80339e48 *o = new (p) L3_80339e48(s->point_x, s->point_y, s->point_z);
-    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
+    L3_80339e48 *o = new (p) L3_80339e48(s->x44, s->x48, s->x4c);
+    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

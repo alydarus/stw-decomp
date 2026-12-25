@@ -10,7 +10,8 @@
  * The table is an object with an inline operator[]: the DOL computes (count - 1) * 12 on its own before reading the
  * previous time (80205ee4..f4) and forms the entry address once before the three loads of the print (80205f14);
  * indexing the pointer in place folds the first into -8(r) and uses lwzx for the second.
- * The strings stand at 0x80305e70 + 0x172, + 0x18c and + 0x1a3 in the unit's string pool. sprintf is 802c9f14.
+ * Strings are read at their offsets in the unit's string pool (D_80305e70 + 0x172, + 0x18c, + 0x1a3), as other
+ * published files do with their pools. sprintf is 802c9f14.
  * GC 80205e28..80205e3c prepares the third argument in r5; the allocator replaces it at 80205fbc before use. */
 //CPP
 #include "match/ctx.h"
@@ -36,25 +37,14 @@ struct T80205df0 {
     void xf8030(u32 i);
 };
 
+extern char D_80305e70[];
 extern "C" void LoadLogEntries_Alloc(A80205df0 *a, int n, char *name);
 extern "C" int Memory_GetFreeBytes(void);
 extern "C" int sprintf(char *s, const char *format, ...);
 
-/* shared header string table; the linker kept only its strings, which open this file's pool at 0x80305e70
-   (a pointer table of the same 18 names survived, at 0x80325728) */
-static const char *pixelFormatName[18] = {
-    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
-    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
-    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
-    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
-    "COMPRESSED_PIXEL_FORMAT_COUNT",
-};
-/* the text of the print method stands first in the pool (0x80305fe2), before those of the function that calls it */
-static const char *printText = "Used %8d - diff %8d (%s)\n";
-
 inline void T80205df0::xf8030(u32 i) {
     char buf[0x100];
-    sprintf(buf, "Used %8d - diff %8d (%s)\n", x8[i].x4, x8[i].x8, x8[i].x0);
+    sprintf(buf, D_80305e70 + 0x172, x8[i].x4, x8[i].x8, x8[i].x0);
 }
 
 extern "C" void Mark__7LoadLogFPCc(T80205df0 *o, char *name) {
@@ -63,10 +53,10 @@ extern "C" void Mark__7LoadLogFPCc(T80205df0 *o, char *name) {
     }
     if (o->x0 == 0) {
         o->x0 = 1;
-        LoadLogEntries_Alloc(&o->x8, 50, "memory log checkpoints");
+        LoadLogEntries_Alloc(&o->x8, 50, D_80305e70 + 0x18c);
         o->x4 = Memory_GetFreeBytes();
         o->x8[0].x4 = 0;
-        o->x8[0].x0 = "startup";
+        o->x8[0].x0 = D_80305e70 + 0x1a3;
         o->x8[0].x8 = 0;
         o->xf8030(0);
         o->count++;
