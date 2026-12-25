@@ -6,6 +6,7 @@
 #ifndef SHARED_ENTITY_BASE_H
 #define SHARED_ENTITY_BASE_H
 
+struct V;    /* a position */
 struct EntityInterface;
 struct EntityBase {
     virtual int vm2() = 0;                       /* +08 EntityInterface: 800666a4 */
