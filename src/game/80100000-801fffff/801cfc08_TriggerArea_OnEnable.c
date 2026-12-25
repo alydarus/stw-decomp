@@ -17,7 +17,7 @@ typedef struct {
 extern EntityManager D_8035B330;
 u8 fn_80066434(Trigger *);
 
-void TriggerArea_OnEnable(Trigger *trigger) {
+void OnEnable__11TriggerAreaFi(Trigger *trigger) {
     if (fn_80066434(trigger)) {
         trigger->enabledFrame = D_8035B330.frames;
     }

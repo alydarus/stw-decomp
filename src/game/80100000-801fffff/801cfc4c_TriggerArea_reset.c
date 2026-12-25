@@ -7,6 +7,6 @@ typedef struct {
     u32 count;
 } Trigger;
 
-void TriggerArea_reset(Trigger *trigger) {
+void reset__11TriggerAreaFi(Trigger *trigger) {
     trigger->count = 0;
 }

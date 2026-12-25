@@ -3,6 +3,6 @@
 /* trigger of entity type 112: hands itself to 80233f8c with the word at +0x24 */
 typedef struct Ent112 { u8 x0[0x24]; void *manager; } Ent112;
 void SquadManager_SetActivity(void *, Ent112 *);
-void SquadAct_Trigger(Ent112 *e) {
+void Trigger__8SquadActFP15EntityInterface(Ent112 *e) {
     SquadManager_SetActivity(e->manager, e);
 }

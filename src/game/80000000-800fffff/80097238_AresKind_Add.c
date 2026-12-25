@@ -10,7 +10,7 @@ extern void CharacterKind_GetScale(AresKind *, int, float *);
 extern void Reset__4AresFv(Band *);
 extern void Character_AttachToKind(void *, AresKind *, int, f32 *, float);
 extern void WeaponTrails_SetCharacterColour(void *, void *, int);
-void AresKind_Add(AresKind *o, void *character) {
+void Add__8AresKindFP9Character(AresKind *o, void *character) {
     int i;
     float scale;
     Band *band;

@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Order_OnReplaced(char **arg0) {
+void OnReplaced__14CharacterOrderFv(char **arg0) {
     ((VT *)arg0)->v35();
 }
 

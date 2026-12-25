@@ -10,6 +10,6 @@ typedef struct BeowulfKind BeowulfKind;
 
 void Remove__19SingleCharacterKindFP9Character(BeowulfKind *kind, Character *c);
 
-void BeowulfKind_Remove(BeowulfKind *kind, Character *c) {
+void Remove__11BeowulfKindFP9Character(BeowulfKind *kind, Character *c) {
     Remove__19SingleCharacterKindFP9Character(kind, c);
 }

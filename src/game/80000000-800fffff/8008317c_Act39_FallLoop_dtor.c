@@ -16,7 +16,7 @@ extern char D_80318234[];
 void __dt__8ActivityFv(Activity_80318234 *, int);
 void FxHandle_stop(FxHandle *);
 
-Activity_80318234 *Act39_FallLoop_dtor(Activity_80318234 *self) {
+Activity_80318234 *__dt__14Act39_FallLoopFv(Activity_80318234 *self) {
     if (self != NULL) {
         self->base.vtbl = D_80318234;
         if (self->sound.def != 0U) {

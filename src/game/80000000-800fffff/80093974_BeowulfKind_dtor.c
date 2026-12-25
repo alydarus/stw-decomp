@@ -73,7 +73,7 @@ extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
 extern void Memory_Free(void *);           /* operator delete */
 extern void __dt__19SingleCharacterKindFv(SingleCharacterKind *, int);    /* ~SingleCharacterKind */
 
-BeowulfKind *BeowulfKind_dtor(BeowulfKind *kind, short release) {
+BeowulfKind *__dt__11BeowulfKindFv(BeowulfKind *kind, short release) {
     SkinMesh *shadow, *second;
     if (kind != 0) {
         SetVtable(&kind->single.base, D_8031b5e0);

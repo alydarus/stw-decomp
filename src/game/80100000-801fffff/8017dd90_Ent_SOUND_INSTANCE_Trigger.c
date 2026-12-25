@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 void Entity_set_enabled(void *, int);
 
-void Ent_SOUND_INSTANCE_Trigger(void *arg0) {
+void Trigger__18Ent_SOUND_INSTANCEFP15EntityInterface(void *arg0) {
     Entity_set_enabled(arg0, 1);
 }
