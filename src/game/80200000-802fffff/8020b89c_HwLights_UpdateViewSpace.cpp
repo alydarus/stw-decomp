@@ -1,8 +1,9 @@
 /* 8020b89c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HwLights_UpdateViewSpace; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8020bd9c EXACT GC/2.7 - worker FP func HwLights_SetDirection; polished by gama20000 (AI-generated: GPT-6.3 Astra); joined here because both functions reach the three tables from one base */
 //CPP
 #include "match/ctx.h"
 
-struct V3 { float x, y, z; };
+struct V3 { float x, y, z; void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 struct M44 {
     float m[4][4];
     float &operator()(int r, int c) { return m[r][c]; }
@@ -25,13 +26,14 @@ struct M44 {
 };
 struct Light { V3 world; V3 view; int space; char p1c[4]; };
 struct LightObj { char p[0x40]; };
-/* one pooled base in the DOL: lights at +0, hardware light objects at +0x2000, matrix at +0x6000 (as in 8020bd9c) */
+/* one pooled base in the DOL: lights at +0, hardware light objects at +0x2000, matrix at +0x6000 */
 Light D_803d8a28[0x100];
 LightObj D_803daa28[0x100];
 M44 D_803dea28;
 extern "C" {
 extern float D_803848a8[3][4];
 extern int sda_m6608;
+extern int D_80339670[3];
 void GXInitLightPos(LightObj *, float, float, float);
 void DCFlushRange(void *, int);
 }
@@ -61,4 +63,25 @@ extern "C" void HwLights_UpdateViewSpace(void) {
         GXInitLightPos(&D_803daa28[i], x, y, z);
     }
     DCFlushRange(D_803daa28, sda_m6608 * sizeof(LightObj));
+}
+static inline float xf(const float *r, const V3 &v) { return r[3] + (v.x * r[0] + v.y * r[1] + v.z * r[2]); }
+static inline void clr(int i) {
+    int k;
+    for (k = 0; k < 3; k++) {
+        if (i == D_80339670[k]) D_80339670[k] = -1;
+    }
+}
+extern "C" void HwLights_SetDirection(int i, const V3 *p) {
+    if (D_803d8a28[i].space != 0) return;
+    {
+        LightObj *t;
+        D_803d8a28[i].view.Set(p->x, p->y, p->z);
+        float x = xf(D_803dea28.m[0], D_803d8a28[i].view);
+        float z = xf(D_803dea28.m[2], D_803d8a28[i].view);
+        float y = xf(D_803dea28.m[1], D_803d8a28[i].view);
+        t = &D_803daa28[i];
+        GXInitLightPos(t, x, y, z);
+        DCFlushRange(t, 0x40);
+        clr(i);
+    }
 }
