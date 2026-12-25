@@ -167,7 +167,7 @@ addr,name,signature,cls
 8001e950,Activities_StartCelebrate,"void fn_8001e950(ActivitySlot *slot, unsigned int a, unsigned int b)",clean
 8001e9c0,Activities_StartStandWait,"void fn_8001e9c0(ActivitySlot *slot, int p1, int p2)",clean
 8001ea34,Activities_StartStandWait,void fn_8001ea34(ActivitySlot *slot),clean
-8001eaa0,Activities_StartAnimate,"void Activities_StartAnimate(T *t, int p1, int p2, int p3, int p4, int p5)",clean
+8001eaa0,Activities_StartAnimate,"void Activities_StartAnimate(T *t, int p1, int p2, int p3, unsigned char p4, int p5)",clean
 8001eb28,Activities_StartMoveIntoPlace,"void Activities_StartMoveIntoPlace(ActivitySlot *slot, const V4 *a, f32 x)",clean
 8001eba0,Activities_StartFollowHostBone,"void Activities_StartFollowHostBone(ActivitySlot *slot, Character *p1, int p2, V4 *p3)",clean
 8001ec10,Activities_StartFollowEntity,"void Activities_StartFollowEntity(ActivitySlot *slot, Entity *p1, V4 *p2)",clean
@@ -402,7 +402,7 @@ addr,name,signature,cls
 8002e900,Entity_close,"void close__10EntityBaseFi(void *entity, int arg)",clean
 8002eb34,Order_Trigger,void Trigger__14CharacterOrderFP15EntityInterface(O *o),clean
 8002ebcc,ent_kill,void fn_8002ebcc(T *t),clean
-8002ec58,vcall_pass,"void fn_8002ec58(P *p, Q *q, int k)",clean
+8002ec58,vcall_pass,"void OnDamage__14CharacterOrderFP15EntityInterfaceiiP15EntityInterface(P *p, Q *q, int k)",clean
 8002ecd4,load_six_params,"void fn_8002ecd4(CharacterOrder *order, const u32 *codes, const u32 *params)",clean
 8002ee10,Order_Default_Think,void Order_Default_Think(Order_Default *o),clean
 8002ef3c,Ent_ACT_WAIT_FOR_INTERACTION_Think,void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o),clean
@@ -868,7 +868,7 @@ addr,name,signature,cls
 8005718c,ScoreCounters_ctor,void *ScoreCounters_ctor(char *arg0),clean
 80057200,ScoreCounters_dtor,"void *__dt__5ComboFv(char *arg0, s16 arg1)",clean
 80057284,ScoreCounters_SetDefaults,void ScoreCounters_SetDefaults(Table *t),clean
-800574e4,ScoreCounters_AddEvent,"void ScoreCounters_AddEvent(O *o, unsigned int e)",clean
+800574e4,ScoreCounters_AddEvent,"void ScoreCounters_AddEvent(StatCounters *o, unsigned int e)",clean
 80057c50,ScoreCounters_SetAction,"void ScoreCounters_SetAction(Track *t, int next)",clean
 80057fbc,Score_Reset,void Score_Reset(Score *s),clean
 80058058,Score_AddXp,"void Score_AddXp(O *o, int a, int b, u32 c, int d, int e, int f)",clean

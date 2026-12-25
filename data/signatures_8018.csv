@@ -112,8 +112,8 @@ addr,name,signature,cls
 80190014,Ent_BALLISTA3_OnRemoved,void Ent_BALLISTA3_OnRemoved(void *o),clean
 80190034,Ent_BALLISTA3_OnMasterEnable,void OnMasterEnable__13Ent_BALLISTA3Fv(void *arg0),clean
 80190068,Ent_BALLISTA3_OnMasterDisable,void OnMasterDisable__13Ent_BALLISTA3Fv(void *ballista),clean
-80190088,Ent_BALLISTA3_OnEnable,void fn_80190088(void *arg0),clean
-801900bc,Ent_BALLISTA3_OnDisable,void fn_801900bc(void *ballista),clean
+80190088,Ent_BALLISTA3_OnEnable,void OnEnable__13Ent_BALLISTA3Fi(void *arg0),clean
+801900bc,Ent_BALLISTA3_OnDisable,void OnDisable__13Ent_BALLISTA3Fi(void *ballista),clean
 801900dc,Ent_BALLISTA3_TurnToInput,void Ent_BALLISTA3_TurnToInput(Obj801900dc *obj),clean
 80190204,Ent_BALLISTA3_UpdateAimPoints,void Ent_BALLISTA3_UpdateAimPoints(P *p),clean
 80190a3c,Ent_BALLISTA3_GetAimPoint,"void Ent_BALLISTA3_GetAimPoint(O_80190a3c *o, V4_80190a3c *out, f32 a, f32 b)",clean
@@ -629,20 +629,19 @@ addr,name,signature,cls
 801be0c4,Burns_ExtinguishSoon,"void Burns_ExtinguishSoon(Burns *burns, Character *who, f32 unused)",clean
 801be180,Burns_StartGassed,"void Burns_StartGassed(M *m, Character *p, short s, float f, int c)",clean
 801be3dc,Burns_StopGassed,"void Spread__5BurnsFP9Character(Burns *burns, Character *who)",clean
-801be790,Ent_SET_USE_TARGET_vm34,void Ent_SET_USE_TARGET_vm34(void),clean
+801be790,Ent_SET_USE_TARGET_vm34,void vm34__18Ent_SET_USE_TARGETFv(void),clean
 801be794,Ent_SET_USE_TARGET_init,"void set__11L3_8032fc7cFP1P(Launcher *o, const Launch *p)",clean
 801be988,Ent_SET_USE_TARGET_ResolveMarker,void Ent_SET_USE_TARGET_ResolveMarker(Ent_SET_USE_TARGET *e),clean
-801be9d4,Ent_SET_USE_TARGET_OnCharacterCross,"void Ent_SET_USE_TARGET_OnCharacterCross(Ent_SET_USE_TARGET *e, struct Character *c, u8 enabled)",clean
-801bea48,Ent_SET_USE_TARGET_Use,"void Ent_SET_USE_TARGET_Use(O *o, VO *a, u8 b)",clean
-801beb48,Ent_SET_USE_TARGET_CanUse,"u8 Ent_SET_USE_TARGET_CanUse(Ent_SET_USE_TARGET *p, void *a)",clean
-801bebc4,Ent_SET_USE_TARGET_Stop,void Ent_SET_USE_TARGET_Stop(Object_801bebc4 *p),clean
-801bebd4,Ent_SET_USE_TARGET_Think,void Ent_SET_USE_TARGET_Think(BloodGush *o),clean
-801befac,Ent_SET_USE_TARGET_vm7,void fn_801befac(void *trigger),clean
-801befcc,Ent_SET_USE_TARGET_OnMasterDisable,void Ent_SET_USE_TARGET_OnMasterDisable(void),clean
-801befd0,Ent_SET_USE_TARGET_OnEnable,void fn_801befd0(void *trigger),clean
-801bf068,Ent_SET_USE_TARGET_vm12,void fn_801bf068(Ent_SET_USE_TARGET *target),clean
-801bf0d8,Ent_SET_USE_TARGET_Load,"char *Ent_SET_USE_TARGET_Load(char *unused, u8 *p)",clean
-801bf11c,Ent_SET_USE_TARGET_Save,"char *Ent_SET_USE_TARGET_Save(char *entity, s8 *out, s32 *cnt)",clean
+801be9d4,Ent_SET_USE_TARGET_OnCharacterCross,"void OnCharacterCross__18Ent_SET_USE_TARGETFP9CharacterUc(Ent_SET_USE_TARGET *e, struct Character *c, u8 enabled)",clean
+801bea48,Ent_SET_USE_TARGET_Use,"void Use__18Ent_SET_USE_TARGETFP15EntityInterfaceUc(O *o, VO *a, u8 b)",clean
+801beb48,Ent_SET_USE_TARGET_CanUse,"u8 CanUse__18Ent_SET_USE_TARGETFPv(Ent_SET_USE_TARGET *p, void *a)",clean
+801bebd4,Ent_SET_USE_TARGET_Think,void Think__18Ent_SET_USE_TARGETFv(BloodGush *o),clean
+801befac,Ent_SET_USE_TARGET_vm7,void OnMasterEnable__18Ent_SET_USE_TARGETFv(void *trigger),clean
+801befcc,Ent_SET_USE_TARGET_OnMasterDisable,void OnMasterDisable__18Ent_SET_USE_TARGETFv(void),clean
+801befd0,Ent_SET_USE_TARGET_OnEnable,void OnEnable__18Ent_SET_USE_TARGETFi(void *trigger),clean
+801bf068,Ent_SET_USE_TARGET_vm12,void reset__18Ent_SET_USE_TARGETFi(Ent_SET_USE_TARGET *target),clean
+801bf0d8,Ent_SET_USE_TARGET_Load,"char *Load__18Ent_SET_USE_TARGETFPUc(char *unused, u8 *p)",clean
+801bf11c,Ent_SET_USE_TARGET_Save,"char *Save__18Ent_SET_USE_TARGETFPUcPi(char *entity, s8 *out, s32 *cnt)",clean
 801bf15c,Ent_USE_PACKAGE_InitCameraRequest,void Ent_USE_PACKAGE_InitCameraRequest(void),clean
 801bf1b8,Ent_USE_PACKAGE_ResolveLinks,void Ent_USE_PACKAGE_ResolveLinks(O *o),clean
 801bf27c,Ent_USE_PACKAGE_PrepareCamera,void Ent_USE_PACKAGE_PrepareCamera(Ent_USE_PACKAGE *package),clean
@@ -666,9 +665,9 @@ addr,name,signature,cls
 801bfe08,Ent_USE_PACKAGE_Think,void Ent_USE_PACKAGE_Think(void),clean
 801bfe0c,Ent_USE_PACKAGE_OnMasterEnable,void Ent_USE_PACKAGE_OnMasterEnable(void),clean
 801bfe10,Ent_USE_PACKAGE_OnMasterDisable,void Ent_USE_PACKAGE_OnMasterDisable(void),clean
-801bfe9c,Ent_SET_USE_TARGET_GetPosition,void *Ent_SET_USE_TARGET_GetPosition(Object_801bfe9c *p),clean
-801bfea4,Ent_SET_USE_TARGET_GetYaw,f32 Ent_SET_USE_TARGET_GetYaw(Object_801bfea4 *p),clean
-801bfeac,Ent_SET_USE_TARGET_GetUseRadius,f32 Ent_SET_USE_TARGET_GetUseRadius(void),clean
+801bfe9c,Ent_SET_USE_TARGET_GetPosition,void *GetPosition__18Ent_SET_USE_TARGETFv(Object_801bfe9c *p),clean
+801bfea4,Ent_SET_USE_TARGET_GetYaw,f32 GetYaw__18Ent_SET_USE_TARGETFv(Object_801bfea4 *p),clean
+801bfeac,Ent_SET_USE_TARGET_GetUseRadius,f32 GetUseRadius__18Ent_SET_USE_TARGETFv(void),clean
 801bfeb4,BloodgushSprites_Init,"void BloodgushSprites_Init(Sprites *t, int amount, const Owner *owner)",clean
 801c0198,BloodgushEffect_remove,"void BloodgushEffect_remove(void *o, int idx)",clean
 801c01b8,BloodgushEffect_stop_emitting,"void BloodgushEffect_stop_emitting(Object *o, int i)",clean
@@ -788,7 +787,7 @@ addr,name,signature,cls
 801cf390,Announcer_play_for_score,int Announcer_play_for_score(int x),clean
 801cf47c,Announcer_play_line,void Announcer_play_line(int idx),clean
 801cf734,TriggerArea_enabled_this_frame,s32 TriggerArea_enabled_this_frame(Trigger *trigger),clean
-801cf754,TriggerArea_ResetState,void TriggerArea_ResetState(Trigger *trigger),clean
+801cf754,TriggerArea_ResetState,void ResetState__11TriggerAreaFv(Trigger *trigger),clean
 801cfa70,TriggerArea_check_projectile,"void TriggerArea_check_projectile(TriggerArea *e, Hit *hit, Character *c)",clean
 801cfb40,TriggerArea_check_explosion,"void TriggerArea_check_explosion(TriggerArea *e, Character *c)",clean
 801cfbc4,TriggerArea_OnMasterEnable,void OnMasterEnable__11TriggerAreaFv(Trigger *trigger),clean
@@ -857,11 +856,11 @@ addr,name,signature,cls
 801d1b74,Ent_VOICEOVER_ResetState,void Ent_VOICEOVER_ResetState(Ent_VOICEOVER *voiceover),clean
 801d1bf0,Ent_VOICEOVER_EnabledChanged,void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover),clean
 801d1ed0,Ent_CONVERSATION_init,"void Ent_CONVERSATION_init(Ent_CONVERSATION *conversation, const ConversationIds *ids)",clean
-801d2030,Ent_CONVERSATION_OnMasterEnable,void Ent_CONVERSATION_OnMasterEnable(Ent_CONVERSATION *p),clean
-801d2098,Ent_CONVERSATION_OnMasterDisable,void Ent_CONVERSATION_OnMasterDisable(Ent_CONVERSATION *p),clean
-801d2100,Ent_CONVERSATION_OnEnable,void Ent_CONVERSATION_OnEnable(Ent_CONVERSATION *p),clean
-801d2168,Ent_CONVERSATION_OnDisable,void Ent_CONVERSATION_OnDisable(Ent_CONVERSATION *p),clean
-801d21d0,Ent_CONVERSATION_ResetState,void Ent_CONVERSATION_ResetState(Object_801d21d0 *p),clean
+801d2030,Ent_CONVERSATION_OnMasterEnable,void OnMasterEnable__16Ent_CONVERSATIONFv(Ent_CONVERSATION *p),clean
+801d2098,Ent_CONVERSATION_OnMasterDisable,void OnMasterDisable__16Ent_CONVERSATIONFv(Ent_CONVERSATION *p),clean
+801d2100,Ent_CONVERSATION_OnEnable,void OnEnable__16Ent_CONVERSATIONFi(Ent_CONVERSATION *p),clean
+801d2168,Ent_CONVERSATION_OnDisable,void OnDisable__16Ent_CONVERSATIONFi(Ent_CONVERSATION *p),clean
+801d21d0,Ent_CONVERSATION_ResetState,void ResetState__16Ent_CONVERSATIONFv(Object_801d21d0 *p),clean
 801d2664,Ent_GENERIC_CHAT_MANAGER_load_sounds,void Ent_GENERIC_CHAT_MANAGER_load_sounds(Ent_GENERIC_CHAT_MANAGER *chat),clean
 801d2910,Ent_GENERIC_CHAT_MANAGER_resolve,void Ent_GENERIC_CHAT_MANAGER_resolve(void *entity),clean
 801d2914,Ent_GENERIC_CHAT_MANAGER_Start,void Start__24Ent_GENERIC_CHAT_MANAGERFv(Ent_GENERIC_CHAT_MANAGER *chat),clean
@@ -981,7 +980,7 @@ addr,name,signature,cls
 801d80c4,Ent_LADDER_POSITION_MARKER_GetLadder,int Ent_LADDER_POSITION_MARKER_GetLadder(Ent_LADDER_POSITION_MARKER *self),clean
 801d80cc,Ent_LADDER_IsLadder,int Ent_LADDER_IsLadder(void),clean
 801d80d4,LadderUser_ctor,void __ct__10LadderUserFv(UserSlot *slot),clean
-801d80e4,Ent_POSITION_MARKER_GetWaitTime,int Ent_POSITION_MARKER_GetWaitTime(Ent_LADDER_POSITION_MARKER *self),clean
+801d80e4,Ent_POSITION_MARKER_GetWaitTime,int Ent_POSITION_MARKER_GetWaitTime(Ent_POSITION_MARKER *self),clean
 801d80ec,Ent_POSITION_MARKER_IsMarker,int Ent_POSITION_MARKER_IsMarker(void),clean
 801d80f4,Ent_POSITION_MARKER_Start,void Start__19Ent_POSITION_MARKERFv(void),clean
 801d80f8,Ent_POSITION_MARKER_Stop,void Stop__19Ent_POSITION_MARKERFv(void),clean

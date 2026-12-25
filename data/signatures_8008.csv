@@ -180,7 +180,7 @@ addr,name,signature,cls
 80091d1c,NemesisKind_Draw,void Draw__11NemesisKindFv(NemesisKind *kind),clean
 800920dc,NemesisKind_ctor,NemesisKind *NemesisKind_ctor(NemesisKind *o),clean
 800925ac,NemesisKind_dtor,"NemesisKind *__dt__11NemesisKindFv(NemesisKind *kind, short release)",clean
-80092778,apply_effect_c,"void fn_80092778(NemesisKind *kind, void *character)",clean
+80092778,apply_effect_c,"void Add__11NemesisKindFP9Character(NemesisKind *kind, void *character)",clean
 800927fc,CrassusKind_UpdateAll,void UpdateAll__11CrassusKindFv(CrassusKind *kind),clean
 80092828,CrassusKind_DrawBoneModel,void vf64__11CrassusKindFv(O *o),clean
 80092ba0,CrassusKind_DrawShadow,void DrawShadow__11CrassusKindFv(CrassusKind *kind),clean
@@ -188,7 +188,6 @@ addr,name,signature,cls
 800930e0,CrassusKind_dtor,"CrassusKind *__dt__11CrassusKindFv(CrassusKind *kind, short release)",clean
 80093294,CrassusKind_Add,"void Add__11CrassusKindFP9Character(CrassusKind *kind, Character *c)",clean
 800932b4,CrassusKind_Remove,"void Remove__11CrassusKindFP9Character(CrassusKind *kind, Character *c)",clean
-800932d4,CrassusKind_AddExisting,"void AddExisting__11CrassusKindFP9Character(void *kind, void *c)",clean
 800932f4,BeowulfKind_UpdateAll,void UpdateAll__11BeowulfKindFv(BeowulfKind *kind),clean
 80093320,BeowulfKind_DrawBoneModel,void vf64__11BeowulfKindFv(O *o),clean
 80093398,BeowulfKind_Draw,void Draw__11BeowulfKindFv(BeowulfKind *kind),clean
@@ -197,17 +196,16 @@ addr,name,signature,cls
 80093974,BeowulfKind_dtor,"BeowulfKind *__dt__11BeowulfKindFv(BeowulfKind *kind, short release)",clean
 80093aa4,BeowulfKind_Add,"void Add__11BeowulfKindFP9Character(BeowulfKind *kind, Character *c)",clean
 80093ac4,BeowulfKind_Remove,"void Remove__11BeowulfKindFP9Character(BeowulfKind *kind, Character *c)",clean
-80093ae4,BeowulfKind_AddExisting,"void AddExisting__11BeowulfKindFP9Character(void *kind, void *c)",clean
 80093b04,DefaultKind_ctor,"DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a)",clean
 8009420c,DefaultKind_DrawShadow,void DrawShadow__11DefaultKindFv(DefaultKind *kind),clean
 80094a38,HydraKind_ctor,"HydraKind *HydraKind_ctor(HydraKind *o, int k)",clean
 80094f78,DummyCollisionKind_ctor,"DummyCollisionKind *DummyCollisionKind_ctor(DummyCollisionKind *o, int k, int a)",clean
 80095504,MinotaurKind_ctor,MinotaurKind *MinotaurKind_ctor(MinotaurKind *o),clean
 800959b4,CyclopsKind_ctor,CyclopsKind *CyclopsKind_ctor(CyclopsKind *o),clean
-80095c44,apply_effect_a,"void fn_80095c44(CyclopsKind *kind, Character *character)",clean
+80095c44,apply_effect_a,"void Add__11CyclopsKindFP9Character(CyclopsKind *kind, Character *character)",clean
 80096084,MedusaSnakesKind_ctor,"MedusaSnakesKind *MedusaSnakesKind_ctor(MedusaSnakesKind *o, int a)",clean
 80096528,LadonKind_ctor,LadonKind *LadonKind_ctor(LadonKind *o),clean
-8009687c,apply_effect_b,"void fn_8009687c(LadonKind *kind, Character *character)",clean
+8009687c,apply_effect_b,"void Add__9LadonKindFP9Character(LadonKind *kind, Character *character)",clean
 80096900,each_obj5,void UpdateAll__8AresKindFv(AresKind *kind),clean
 80096960,AresKind_DrawBoneModel,void vf64__8AresKindFv(O *o),clean
 80096ca4,__ct__8AresKindFv,AresKind *__ct__8AresKindFv(AresKind *o),clean

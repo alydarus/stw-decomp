@@ -201,7 +201,7 @@ addr,name,signature,cls
 802909fc,GigantesGibs_Update,"void GigantesGibs_Update(struct S *p, int a, f32 x)",clean
 80290a9c,GigantesGib_Init,"void GigantesGib_Init(BodyGib *o, int a)",clean
 80290e40,GigantesGib_dtor,"void *GigantesGib_dtor(void *arg0, s16 arg1)",clean
-80290e7c,GigantesGibPiece_dtor,"Obj *GigantesGibPiece_dtor(Obj *o, s16 del)",clean
+80290e7c,GigantesGibPiece_dtor,"Obj *__dt__16GigantesGibPieceFv(Obj *o, s16 del)",clean
 80290ee8,GigantesGib_ctor,void GigantesGib_ctor(Elem_80290ee8 *self),clean
 80290f08,DebugFont_DrawString,"void DebugFont_DrawString(short *x, short *y, char *s)",clean
 80290fe4,DebugFont_SetScreenSize,"void DebugFont_SetScreenSize(s32 arg0, s32 arg1)",clean
@@ -236,7 +236,7 @@ addr,name,signature,cls
 80292c78,InfernusGibs_Update,"void InfernusGibs_Update(struct S *p, int a, f32 x)",clean
 80292d18,InfernusGib_Init,"void InfernusGib_Init(BodyGib *o, int a)",clean
 802930bc,InfernusGib_dtor,"void *InfernusGib_dtor(void *arg0, s16 arg1)",clean
-802930f8,InfernusGibPiece_dtor,"Obj *InfernusGibPiece_dtor(Obj *o, s16 del)",clean
+802930f8,InfernusGibPiece_dtor,"Obj *__dt__16InfernusGibPieceFv(Obj *o, s16 del)",clean
 80293164,InfernusGib_ctor,void InfernusGib_ctor(Elem_80293164 *self),clean
 80293170,PriestessSteamPool_Init,"void PriestessSteamPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg)",clean
 802933bc,PriestessSteamPool_Free,void PriestessSteamPool_Free(Sys *s),clean
@@ -1063,6 +1063,8 @@ addr,name,signature,cls
 802bf768,TRKTargetStopped,BOOL TRKTargetStopped(void),clean
 802bf778,TRKTargetSupportRequest,DSError TRKTargetSupportRequest(),clean
 802bf978,TRKTargetGetPC,u32 TRKTargetGetPC(void),clean
+802bf988,w,"int TRKTargetStepOutOfRange(int a, int b, int c)",clean
+802bfa40,w,"int TRKTargetSingleStep(int a, int b)",clean
 802bfaec,TRKTargetAddExceptionInfo,void TRKTargetAddExceptionInfo(MessageBuffer* b),clean
 802bfb70,TRKTargetAddStopInfo,DSError TRKTargetAddStopInfo(MessageBuffer* b),clean
 802bfbfc,TRKTargetInterrupt,int TRKTargetInterrupt(Ev *ev),clean

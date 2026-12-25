@@ -93,7 +93,7 @@ addr,name,signature,cls
 80106834,StringList_IsBoolAt,"int StringList_IsBoolAt(const struct WordBlock *words, u32 index)",clean
 8010691c,check_not_minus1,"int fn_8010691c(void *blk, u32 index)",clean
 80106974,StringList_IsInt16At,"u8 StringList_IsInt16At(void *blk, u32 index)",clean
-80106a5c,Script_CheckNewName,"int Script_CheckNewName(void *o, Str *name)",clean
+80106a5c,Script_CheckNewName,"int Script_CheckNewName(void *o, UNI_STRING *name)",clean
 80107490,Script_IsNameUsed,"bool Script_IsNameUsed(O *o, Str *key)",clean
 801081d4,Script_CreateObjects,unsigned char Script_CreateObjects(Script *script),clean
 8010a758,Script_CheckKeywords,int Script_CheckKeywords(O *o),clean
@@ -105,12 +105,9 @@ addr,name,signature,cls
 80111a94,ActionList_ctorWithRoom,"X *ActionList_ctorWithRoom(X *self, unsigned n)",clean
 80111e20,MenuItems_AddWidget,"void MenuItems_AddWidget(char *arg0, Widget *arg1)",clean
 80111e4c,LineWidget_ctor,PoolElemBase *LineWidget_ctor(PoolElemBase *e),clean
-80111e88,NamedItem_ctor,NamedWord *NamedItem_ctor(NamedWord *e),clean
 80111ec0,SliderWidget_ctor,PoolElem80323154 *SliderWidget_ctor(PoolElem80323154 *e),clean
 80111f04,FlipbookWidget_ctor,X *FlipbookWidget_ctor(X *self),clean
 80111f98,SpriteWidget_ctor,PoolElemBase *SpriteWidget_ctor(PoolElemBase *e),clean
-80111fd4,TextureItem_ctor,NamedWord *TextureItem_ctor(NamedWord *e),clean
-8011200c,TexturePage_ctor,PoolE *TexturePage_ctor(PoolE *e),clean
 80112058,Action_ctor,void Action_ctor(PoolSmall *e),clean
 80112164,ScriptWord_GetComparison,int ScriptWord_GetComparison(void *o),clean
 80112204,FlipbookFrame_ctor,"Rec8 *FlipbookFrame_ctor(Rec8 *r, void *a, s16 b, s16 c)",clean
@@ -325,7 +322,7 @@ addr,name,signature,cls
 8013676c,SteeringHelper_update_handler,void SteeringHelper_update_handler(void *o),clean
 801368c4,TacticalModule_init,void fn_801368c4(TacticalModule *m),clean
 801369f0,TacticalModule_late_update,void TacticalModule_late_update(void),clean
-801369f4,TacticalModule_vm3,void fn_801369f4(TacticalModule *m),clean
+801369f4,TacticalModule_vm3,void OnBattleModeChanged__14TacticalModuleFv(TacticalModule *m),clean
 80136a54,TacticalModule_update,void TacticalModule_update(TacticalModule *m),clean
 80136abc,TacticalModule_read_notes,void TacticalModule_read_notes(TacticalModule *b),clean
 80137370,FUN_80137370,void fn_80137370(void *unused),clean
@@ -606,18 +603,18 @@ addr,name,signature,cls
 8014e954,HydraHeadEntity_die,void HydraHeadEntity_die(T *t),clean
 8014e9a8,Activities_StartHydraIdle,"void Activities_StartHydraIdle(ActivitySlot *p, s32 a1)",clean
 8014e9f8,Activities_StartHydraAttack,"void Activities_StartHydraAttack(ActivitySlot *p, s32 a1, void *a2)",clean
-8014ea50,Activities_StartHydraHit,"void Activities_StartHydraHit(ActivitySlot *p, s32 a1, s32 a2, s32 a3, s32 a4)",clean
-8014eab8,Activities_StartHydraFlail,"void Activities_StartHydraFlail(ActivitySlot *p, s32 a1)",clean
-8014eb08,Activities_StartHydraStrain,"void Activities_StartHydraStrain(ActivitySlot *p, s32 a1, s32 a2)",clean
-8014eb60,Activities_StartHydraPitDive,"void Activities_StartHydraPitDive(ActivitySlot *p, s32 a1, s32 a2)",clean
+8014ea50,Activities_StartHydraHit,"void Activities_StartHydraHit(ActivitySlot *p, u8 a1, u8 a2, s8 a3, s32 a4)",clean
+8014eab8,Activities_StartHydraFlail,"void Activities_StartHydraFlail(ActivitySlot *p, u8 a1)",clean
+8014eb08,Activities_StartHydraStrain,"void Activities_StartHydraStrain(ActivitySlot *p, u8 a1, u32 a2)",clean
+8014eb60,Activities_StartHydraPitDive,"void Activities_StartHydraPitDive(ActivitySlot *p, u8 a1, u8 a2)",clean
 8014ebb8,Activities_StartHydraPitEmerge,void Activities_StartHydraPitEmerge(ActivitySlot *slot),clean
 8014ec00,Activities_StartHydraDeath,void Activities_StartHydraDeath(ActivitySlot *slot),clean
-8014ec48,Activities_StartHydra158,"void Activities_StartHydra158(ActivitySlot *p, s32 a1)",clean
+8014ec48,Activities_StartHydra158,"void Activities_StartHydra158(ActivitySlot *p, s8 a1)",clean
 8014ec98,Activities_StartHydraNeckRegrow,"void Activities_StartHydraNeckRegrow(ActivitySlot *p, s32 a1)",clean
 8014ece8,Activities_StartHydra160,void Activities_StartHydra160(ActivitySlot *slot),clean
 8014ed30,Activities_StartHydraBreath,void Activities_StartHydraBreath(ActivitySlot *slot),clean
-8014ed78,Activities_StartHydra165,"void Activities_StartHydra165(ActivitySlot *p, s32 a1)",clean
-8014edc8,Activities_StartHydraSeveredHeadRegrow,"void Activities_StartHydraSeveredHeadRegrow(ActivitySlot *p, s32 a1)",clean
+8014ed78,Activities_StartHydra165,"void Activities_StartHydra165(ActivitySlot *p, u8 a1)",clean
+8014edc8,Activities_StartHydraSeveredHeadRegrow,"void Activities_StartHydraSeveredHeadRegrow(ActivitySlot *p, u8 a1)",clean
 8014ee18,Act93_HydraIdle_ctor,"O *Act93_HydraIdle_ctor(O *o, Character *a, s8 c)",clean
 8014ef64,Act93_HydraIdle_Update,"void Act93_HydraIdle_Update(O *o, f32 v)",clean
 8014f02c,Act93_HydraIdle_hold_still,"s32 Act93_HydraIdle_hold_still(ActivityData *a, f32 v)",clean
@@ -1115,12 +1112,11 @@ addr,name,signature,cls
 80175be4,Ent_RELAY_roll_delays,void Ent_RELAY_roll_delays(Spawner_80175be4 *s),clean
 80175c84,Ent_RELAY_flush_pending,void Ent_RELAY_flush_pending(IdReport *p),clean
 80175cf8,Ent_CAPACITOR_init,"void Ent_CAPACITOR_init(FormationArea *e, s32 a, s32 b, s32 c)",clean
-80175d0c,Ent_CAPACITOR_Start,void Ent_CAPACITOR_Start(Object_80175d0c *p),clean
-80175d20,Ent_CAPACITOR_Stop,void Ent_CAPACITOR_Stop(void),clean
-80175d24,Ent_CAPACITOR_Trigger,"void Ent_CAPACITOR_Trigger(Ent_CAPACITOR *p, Entity *who)",clean
-80175dec,Ent_CAPACITOR_minus,void Ent_CAPACITOR_minus(FormationArea *e),clean
-80175e34,Ent_CAPACITOR_reset,void Ent_CAPACITOR_reset(char **arg0),clean
-80175e80,Ent_CAPACITOR_limit_up,void Ent_CAPACITOR_limit_up(Object *o),clean
+80175d20,Ent_CAPACITOR_Stop,void Stop__13Ent_CAPACITORFv(void),clean
+80175d24,Ent_CAPACITOR_Trigger,"void Trigger__13Ent_CAPACITORFP15EntityInterface(Ent_CAPACITOR *p, Entity *who)",clean
+80175dec,Ent_CAPACITOR_minus,void minus__13Ent_CAPACITORFi(FormationArea *e),clean
+80175e34,Ent_CAPACITOR_reset,void reset__13Ent_CAPACITORFi(char **arg0),clean
+80175e80,Ent_CAPACITOR_limit_up,void limit_up__13Ent_CAPACITORFi(Object *o),clean
 80176028,Ent_PROPERTY_CHANGE_init,"void Ent_PROPERTY_CHANGE_init(AnimCompound *e, s32 a)",clean
 80176030,Ent_PROPERTY_CHANGE_Trigger,"void Ent_PROPERTY_CHANGE_Trigger(void *arg0, s32 arg1)",clean
 80176080,Ent_PROPERTY_CHANGE_apply,"void Ent_PROPERTY_CHANGE_apply(A *a, int u, B *b)",clean
@@ -1181,7 +1177,7 @@ addr,name,signature,cls
 80177bac,EntityIdSpan_Set,"void EntityIdSpan_Set(Pair8 *p, void *a, s32 b, const char *name)",clean
 80177bb8,EntityIdSpan_Clear,void EntityIdSpan_Clear(Pair8 *p),clean
 80177d78,Ent_TIMER_GetSecondsLeft,s32 Ent_TIMER_GetSecondsLeft(const Ent34 *e),clean
-80177e1c,Ent_CAPACITOR_GetCount,int Ent_CAPACITOR_GetCount(Object_80177e1c *p),clean
+80177e1c,Ent_CAPACITOR_GetCount,int GetCounterValue__13Ent_CAPACITORFv(Object_80177e1c *p),clean
 80177ee4,Pickup_IsSecretKind,s32 Pickup_IsSecretKind(s32 arg0),clean
 80177efc,Pickup_ctor,O *__ct__6PickupFv(O *o),clean
 801780bc,Pickup_SetPosition,"void Pickup_SetPosition(Pickup *p, const Vec4 *at)",clean
