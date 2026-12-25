@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
-typedef struct PlayerProgress { char p0[0x10]; float invisible_time; } PlayerProgress;
 typedef struct Skeleton { char p0[0xc]; void *anim_data[1]; } Skeleton;
 typedef struct { char p0[0x65]; Bits8 flags65; } S;
 typedef struct { char p0[0x28]; CombatManager *manager; Character *host; char p30[4]; S *steering; u16 priority; char p3a[2]; Character *target; char p40[4]; Character *beaten_target; char p48[4]; int state; float timer; u16 taunt_activity; Bits8 flags56; } O;
@@ -52,7 +52,7 @@ static inline void apply(O *o, int s) {
     }
 }
 static inline void setstate(O *o, int s) {
-    if (o->state == 6 && o->target && o->target->char_type == CT_THE_SPARTAN && o->target->progress->invisible_time > 0.0f) return;
+    if (o->state == 6 && o->target && o->target->char_type == CT_THE_SPARTAN && o->target->progress->timers[TIMER_INVISIBLE] > 0.0f) return;
     if (!o->target) s = 0;
     if (o->state == s) return;
     apply(o, s);

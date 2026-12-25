@@ -1,6 +1,6 @@
 /* Tip_Bow_CanShow @ 8025238c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/hints.h"
-struct PlayerProgress { char p0[0x2c]; int arrows; };
+#include "match/player_progress.h"
 extern Character *sda13_m7708;    /* the player */
 extern Hints D_80448BC0;
 extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */

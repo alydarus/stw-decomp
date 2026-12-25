@@ -1,11 +1,11 @@
 /* 80131fc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func IdleModule_choose_state; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 extern int sda13_m6630;
 extern float Rng_float(int *);
-typedef struct PlayerProgress { char p[0x10]; float f10; } PlayerProgress;
 typedef struct {
     char p0[0x2c]; Character *host;
     char p30[0x38 - 0x30]; short priority;
@@ -16,7 +16,7 @@ typedef struct {
     u8 r56 : 2; u8 b56 : 1; u8 r56b : 5;
 } T;
 static inline void SetState(T *t, int s) {{ __typeof__(t->target) vc16; 
-    if (t->state == 6 && (vc16 = t->target) && vc16->char_type == 0 && t->target->progress->f10 > 0.0f) return;
+    if (t->state == 6 && (vc16 = t->target) && vc16->char_type == 0 && t->target->progress->timers[TIMER_INVISIBLE] > 0.0f) return;
     if (t->target == 0) s = 0;
     if (t->state == s) return;
     if (t->state == s) return;
@@ -50,7 +50,7 @@ void IdleModule_choose_state(T *t) {
         SetState(t, 3);
     } else if (t->target == 0) {
         SetState(t, 0);
-    } else if (t->target->char_type == 0 && t->target->progress->f10 > 0.0f) {
+    } else if (t->target->char_type == 0 && t->target->progress->timers[TIMER_INVISIBLE] > 0.0f) {
         SetState(t, 6);
     } else {
         SetState(t, 1);
