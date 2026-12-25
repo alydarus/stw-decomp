@@ -40,7 +40,7 @@ void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 char *TextManager_FindText(void *, void *, int);
 void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, char *text);
-void TriggerArea_set_x3c_x40(Ent_LADDER *, int, void *);
+void TriggerArea_set_boxes(Ent_LADDER *, int, void *);
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref);
 }
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
@@ -55,7 +55,7 @@ Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     float f = d->x80;
     float g = d->x84;
     Ent_LADDER_init(x, a, d->x60, b, c, d->yaw, f, g, d->x44, ref->count, d->lock_state, text);
-    TriggerArea_set_x3c_x40(x, d->box_count, o->data + d->boxes);
+    TriggerArea_set_boxes(x, d->box_count, o->data + d->boxes);
     ref->count++;
     return x;
 }

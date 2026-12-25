@@ -18,7 +18,7 @@ typedef struct Record {
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
 
-int TriggerArea_set_x3c_x40(void *, s32, char *);
+int TriggerArea_set_boxes(void *, s32, char *);
 int Ent_CA_ZONE_init(void *, s32, s32, f32);
 
 void *EntLoad_CA_ZONE(EntLoader *manager, LoadContext *context) {
@@ -28,7 +28,7 @@ void *EntLoad_CA_ZONE(EntLoader *manager, LoadContext *context) {
     record = (Record *)context->record;
     entity = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CA_ZONE;
     Ent_CA_ZONE_init(entity, record->kind, record->note, record->range);
-    TriggerArea_set_x3c_x40(entity, record->box_count, manager->data + record->boxes);
+    TriggerArea_set_boxes(entity, record->box_count, manager->data + record->boxes);
     return entity;
 }
 }

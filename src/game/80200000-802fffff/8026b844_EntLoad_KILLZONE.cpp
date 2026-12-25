@@ -46,7 +46,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
+extern "C" void TriggerArea_set_boxes(void *, int, void *);
 extern "C" int Alliance_GetGroupForType(char *, int, int);
 extern "C" void EntLoad_KILLZONE_helper1(void *, unsigned char, int, float);
 struct Record {
@@ -67,6 +67,6 @@ extern "C" Ent_KILLZONE *fn_8026b844(EntityManager *self, Record **argp) {
     void *p = operator new(sizeof(Ent_KILLZONE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_KILLZONE *o = new (p) Ent_KILLZONE;
     EntLoad_KILLZONE_helper1(o, (unsigned char)Alliance_GetGroupForType((char *)0x8038ca98, s->alliance, 0x55), s->user_threshold, s->period);
-    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
+    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }

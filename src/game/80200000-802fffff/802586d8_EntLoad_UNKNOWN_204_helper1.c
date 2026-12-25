@@ -1,17 +1,18 @@
 /* EntLoad_UNKNOWN_204_helper1 @ 802586d8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* left: AresCloneActivity in match/ares.h. */
 #include "include/shared/types.h"
 /* the order that spawns the clones of Ares (80271908), type 0x46 */
 typedef struct CloneOrder {
     const void *vtbl;
     char p4[0x5c - 4];
-    u8 x5c;
+    u8 left;
 } CloneOrder;
 extern char D_8033DFCC[];    /* its class table */
 void *__ct__14CharacterOrderFii(CloneOrder *, int type, int);
 CloneOrder *fn_802586d8(CloneOrder *order) {
     __ct__14CharacterOrderFii(order, 0x46, 0);
     order->vtbl = D_8033DFCC;
-    order->x5c = 0;
+    order->left = 0;
     return order;
 }
 

@@ -1,4 +1,5 @@
 /* Ent_USE_MARKER_init @ 801bf6a0  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* use_colour: the byte behind the colour of a transformed model; 80080474 draws in that colour when it is set. */
 /* model, scale: 801bf928. */
 /* UNSET READ: 8026f60c/14/1c sets only xyz at sp+8; 801bf6d8 reads the fourth lane and 801bf6ec stores it at +0xa4. */
 /* 8026f5dc allocates 0xb4 bytes and 801bf5a4 writes the last word. */
@@ -28,7 +29,7 @@ struct T {
     char x34[0x10];
     Pair model;
     char x4c[8];
-    u8 x54;
+    u8 use_colour;
     char x55[0x43];
     V4 position;
     u8 alpha;
@@ -51,6 +52,6 @@ extern "C" void Ent_USE_MARKER_init(T *t, const V4 *v, float w)
     Grid_DropPointToFloor(sda_m7538, &t->position);
     t->position.y += 0.1f;
     t->model = *Table_get_word(&D_80359ce0.tab, 0x14);
-    t->x54 = 1;
+    t->use_colour = 1;
     t->alpha = 0;
 }

@@ -43,7 +43,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_USE_MARKER_init(Ent_USE_MARKER *, float *, float);
-extern "C" void TriggerArea_set_x3c_x40(Ent_USE_MARKER *, int, void *);
+extern "C" void TriggerArea_set_boxes(Ent_USE_MARKER *, int, void *);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -66,6 +66,6 @@ extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
     Ent_USE_MARKER_init(o, loc, s->scale);
-    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
+    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }

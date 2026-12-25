@@ -47,7 +47,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
+extern "C" void TriggerArea_set_boxes(void *, int, void *);
 extern "C" void EntLoad_SPATIAL_TRIGGER_helper1(void *, V *, int);
 struct Record {
     char p0[0x38];
@@ -87,7 +87,7 @@ extern "C" L3_803300b0 *fn_8026bcc8(EntityManager *self, LoadContext *context) {
     v.g = self->names + s->name;
     v.h = s->alliance_group;
     EntLoad_SPATIAL_TRIGGER_helper1(o, &v, self->names);
-    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
+    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

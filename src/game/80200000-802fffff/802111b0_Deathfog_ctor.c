@@ -1,12 +1,13 @@
 /* 802111b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__8DeathfogFv */
+/* use_colour, matrix: the head of a transformed model (80080474); vtbl .. ent_flags: the bomb at +0x14 is an entity (include/shared/entity.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct { float m[16]; } M;
-typedef struct Sub { int x0; char p4[4]; void **x8; u8 xc, xd, xe, xf; u8 x10; char p11[3]; M x14; char p54[0xc]; } Sub;
+typedef struct Sub { int x0; char p4[4]; void **x8; u8 xc, xd, xe, xf; u8 use_colour; char p11[3]; M matrix; char p54[0xc]; } Sub;
 typedef struct T {
-    char p0[0x14]; void **x14; u16 x18, x1a; int x1c, x20; u16 x24; F8 x26; char p27[0x64 - 0x27];
+    char p0[0x14]; void **vtbl; u16 target_id, uid; int x1c, parent; u16 set_control_id; F8 ent_flags; char p27[0x64 - 0x27];
     Sub s1; Sub s2; char a1[0x98 * 4]; char a2[0x98 * 0x14]; char a3[0x98 * 0x14];
 } T;
 extern void *D_80314708[], *D_80316cf0[], *D_80339744[], *D_80316cc4[], *D_80316cd0[], *D_80339868[];
@@ -27,8 +28,8 @@ static inline void initSub(Sub *s) {
         m->m[12] = 0.0f; m->m[13] = 0.0f; m->m[14] = 0.0f; m->m[15] = 1.0f;
         sda_m7939 = 1;
     }
-    s->x14 = D_8034c0fc;
-    s->x10 = 0;
+    s->matrix = D_8034c0fc;
+    s->use_colour = 0;
     s->xc = 0xff;
     s->xd = 0xff;
     s->xe = 0xff;
@@ -36,16 +37,16 @@ static inline void initSub(Sub *s) {
     s->x8 = D_80339868;
 }
 T *__ct__8DeathfogFv(T *t) {
-    t->x14 = D_80314708;
-    t->x14 = D_80316cf0;
-    t->x18 = 0;
-    t->x1a = 0;
+    t->vtbl = D_80314708;
+    t->vtbl = D_80316cf0;
+    t->target_id = 0;
+    t->uid = 0;
     t->x1c = 0;
-    t->x20 = 0;
-    t->x24 = 0;
-    t->x26.a0 = 1;
-    t->x26.a1 = 1;
-    t->x14 = D_80339744;
+    t->parent = 0;
+    t->set_control_id = 0;
+    t->ent_flags.a0 = 1;
+    t->ent_flags.a1 = 1;
+    t->vtbl = D_80339744;
     initSub(&t->s1);
     initSub(&t->s2);
     __construct_array(t->a1, __ct__13DeathfogModelFv, __dt__13DeathfogModelFv, 0x98, 4);
