@@ -1,4 +1,4 @@
-/* Ent_HURT_Start @ 8022d6e8  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Start__8Ent_HURTFv @ 8022d6e8  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 #include "match/ctx.h"
 struct VT {
@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Ent_HURT_Start(char **arg0) {
+void Start__8Ent_HURTFv(char **arg0) {
     ((VT *)arg0)->v35();
 }
 

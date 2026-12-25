@@ -1,4 +1,4 @@
-/* Ent_HURT_OnDisable @ 8022d8c0  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* OnDisable__8Ent_HURTFi @ 8022d8c0  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 #include "match/ctx.h"
 struct VT {
@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Ent_HURT_OnDisable(char **arg0) {
+void OnDisable__8Ent_HURTFi(char **arg0) {
     ((VT *)arg0)->v35();
 }
 
