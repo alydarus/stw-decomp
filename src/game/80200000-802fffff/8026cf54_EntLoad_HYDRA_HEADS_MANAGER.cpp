@@ -2,6 +2,7 @@
  * Name: 80067ad0 calls this for entity type 0x5a (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13af50 for 0x5a next to the text "ET_HYDRA_HEADS_MANAGER"; the 69 types named in
  * both builds have the same numbers (GC names: 8006901c). */
+/* multimanager_ids: one for each of the seven heads; in the only level with this record they are the numbers of seven MULTIMANAGER entities. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -45,7 +46,7 @@ extern "C" void Reset__10HydraHeadsFv(HydraHeads *);
 extern "C" void fn_80149a54(HydraHeads *, int, int);
 struct Record {
     char p0[0x38];
-    int x38[7];
+    int multimanager_ids[7];
 };
 extern "C" HydraHeads *fn_8026cf54(char *self, Record **argp) {
     HydraHeads *g; Record *s; int i;
@@ -55,6 +56,6 @@ extern "C" HydraHeads *fn_8026cf54(char *self, Record **argp) {
         Reset__10HydraHeadsFv(sda13_g);
     }
     g = sda13_g;
-    for (i = 0; i < 7; i++) fn_80149a54(g, i, s->x38[i]);
+    for (i = 0; i < 7; i++) fn_80149a54(g, i, s->multimanager_ids[i]);
     return g;
 }

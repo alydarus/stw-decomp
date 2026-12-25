@@ -1,8 +1,9 @@
 /* 802701b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_FORMATION_AREA */
+/* Members as in the Formation inside the entity (801efe60, include/formation_area.h); focus_id: 801d02e0; guard_wait_arg: 801d8478. */
 #include "match/ctx.h"
 #include "match/ent_classes.h"
 typedef unsigned char u8;
-typedef struct S { char p0[0xc]; V3 pos; char p18[0x20]; float x38, x3c; int x40, x44, x48, x4c; float x50; int x54, x58; } S;
+typedef struct S { char p0[0xc]; V3 pos; char p18[0x20]; float reach_a, reach_b; int armed, mode, aim_mode, capacity; float heading; int focus_id, guard_wait_arg; } S;
 typedef struct R { int x; } R;
 extern void *sda_m7538;
 extern char D_8030daf8[];
@@ -21,6 +22,6 @@ R *EntLoad_FORMATION_AREA(void *a, S **pp) {
     Grid_DropPointToFloor(sda_m7538, &p);
     p.y = p.y + sda2_m2f38;
     o = (R *)Memory_Alloc(sizeof(Ent_FORMATION_AREA), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (o) o = Ent_FORMATION_AREA_ctor(o, &p, s->x38, s->x3c, s->x44, s->x48, s->x58, s->x4c, s->x50, s->x54, s->x40 != 0);
+    if (o) o = Ent_FORMATION_AREA_ctor(o, &p, s->reach_a, s->reach_b, s->mode, s->aim_mode, s->guard_wait_arg, s->capacity, s->heading, s->focus_id, s->armed != 0);
     return o;
 }

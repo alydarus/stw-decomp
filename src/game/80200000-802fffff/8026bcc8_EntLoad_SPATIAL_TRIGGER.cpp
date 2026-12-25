@@ -2,6 +2,7 @@
  * Name: 80067ad0 calls this for entity type 0x3b (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13e460 for 0x3b next to the text "ET_SPATIAL_TRIGGER"; the 69 types named in
  * both builds have the same numbers (GC names: 8006901c). */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it). */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -50,9 +51,9 @@ extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 extern "C" void EntLoad_SPATIAL_TRIGGER_helper1(void *, V *, int);
 struct Record {
     char p0[0x38];
-    int x38;
+    int box_count;
     char p3c[0x4];
-    int x40;
+    int boxes;
     int trigger_delay;
     int remove_delay;
     int direction;
@@ -86,7 +87,7 @@ extern "C" L3_803300b0 *fn_8026bcc8(EntityManager *self, LoadContext *context) {
     v.g = self->names + s->name;
     v.h = s->alliance_group;
     EntLoad_SPATIAL_TRIGGER_helper1(o, &v, self->names);
-    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

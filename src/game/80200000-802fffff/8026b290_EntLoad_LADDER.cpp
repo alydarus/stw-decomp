@@ -1,4 +1,6 @@
 /* 8026b290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_LADDER; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it).
+ * exit_point / entry_point: 801d60a0 and 801d5f7c work with them as the two ends; lock_state: +0x98 of the ladder (801d5e4c, 801d60e4). */
 //CPP
 #include "match/ctx.h"
 
@@ -17,9 +19,9 @@ struct Data {
     Vec3 xc;
     float yaw;
     char p1c[0x38 - 0x1c];
-    int x38, x3c, x40, x44;
-    Vec3 x48, x54, x60;
-    int x6c;
+    int box_count, x3c, boxes, x44;
+    Vec3 exit_point, entry_point, x60;
+    int lock_state;
     char p70[4];
     int text_database;
     char p78[4];
@@ -46,14 +48,14 @@ Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     Data *d = ref->data;
     Ent_LADDER *x = new Ent_LADDER;
     Vec4 a(d->xc);
-    Vec4 b(d->x48);
-    Vec4 c(d->x54);
+    Vec4 b(d->exit_point);
+    Vec4 c(d->entry_point);
     int id = EntityManager_find_text_database(o, d->text_database);
     char *text = TextManager_FindText(D_80361bf8, o->names + d->text_name, id);
     float f = d->x80;
     float g = d->x84;
-    Ent_LADDER_init(x, a, d->x60, b, c, d->yaw, f, g, d->x44, ref->count, d->x6c, text);
-    TriggerArea_set_x3c_x40(x, d->x38, o->data + d->x40);
+    Ent_LADDER_init(x, a, d->x60, b, c, d->yaw, f, g, d->x44, ref->count, d->lock_state, text);
+    TriggerArea_set_x3c_x40(x, d->box_count, o->data + d->boxes);
     ref->count++;
     return x;
 }

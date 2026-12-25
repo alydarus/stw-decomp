@@ -2,6 +2,7 @@
  * Name: 80067ad0 calls this for entity type 0x5f (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13eee0 for 0x5f next to the text "ET_ACT_DETECT_DAMAGE"; the 69 types named in
  * both builds have the same numbers (GC names: 8006901c). */
+/* bone: +0x64 of the order (Ent_ACT_DETECT_DAMAGE, 80035d04). */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -48,7 +49,7 @@ struct Record {
     char p0[0x38];
     int zone;
     int target_id;
-    int x40;
+    int bone;
     float x;
     float y;
     float z;
@@ -67,7 +68,7 @@ extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     y = s->y;
     x = s->x;
     loc[0] = x; loc[1] = y; loc[2] = z;
-    fn_80035c98(o, s->target_id, s->x40, loc);
+    fn_80035c98(o, s->target_id, s->bone, loc);
     EntityZone_add_entity(self->entities[s->zone], o);
     return o;
 }
