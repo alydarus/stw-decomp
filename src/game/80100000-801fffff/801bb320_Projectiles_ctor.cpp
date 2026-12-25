@@ -219,9 +219,9 @@ void FxHandle_play(Sound *, const V4 *);
 void ProjectileEmitter_UpdateCollisions(Emitter *, int);
 void SoundSystem_PlayAt(int, Projectile *, int);
 void WorldEffects_StartExplosion(void *, Projectile *, int, int, f32);
-double fn_802d1e80(double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double asin(double);
+double cos(double);
+double sin(double);
 }
 static inline void SqrtIn(f32 &x)
 {
@@ -352,15 +352,15 @@ void Emitter_801b03ac::Update() {
                 float inv = 1.0f / len;
                 vy = vy * inv;
             }
-            p->pitch = -(f32)fn_802d1e80(vy);
+            p->pitch = -(f32)asin(vy);
         }
         {
             float pa = p->pitch;
             float ya = p->yaw;
-            float sp = (f32)fn_802d17a8(pa);
-            float cp = (f32)fn_802d1d10(pa);
-            float sy = (f32)fn_802d17a8(ya);
-            float cy = (f32)fn_802d1d10(ya);
+            float sp = (f32)cos(pa);
+            float cp = (f32)sin(pa);
+            float sy = (f32)cos(ya);
+            float cy = (f32)sin(ya);
             m.m[0][0] = sy;
             m.m[0][1] = cy * cp;
             m.m[0][2] = cy * sp;
@@ -474,15 +474,15 @@ void Emitter_801b0b8c::Update() {
                 float inv = 1.0f / len;
                 vy = vy * inv;
             }
-            p->pitch = -(f32)fn_802d1e80(vy);
+            p->pitch = -(f32)asin(vy);
         }
         {
             float pa = p->pitch;
             float ya = p->yaw;
-            float sp = (f32)fn_802d17a8(pa);
-            float cp = (f32)fn_802d1d10(pa);
-            float sy = (f32)fn_802d17a8(ya);
-            float cy = (f32)fn_802d1d10(ya);
+            float sp = (f32)cos(pa);
+            float cp = (f32)sin(pa);
+            float sy = (f32)cos(ya);
+            float cy = (f32)sin(ya);
             m.m[0][0] = sy;
             m.m[0][1] = cy * cp;
             m.m[0][2] = cy * sp;

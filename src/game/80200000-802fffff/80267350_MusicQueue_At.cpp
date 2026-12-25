@@ -24,8 +24,8 @@ struct T_802669e8;
 extern "C" DTKTrack D_8033e298;
 extern "C" Music D_8044e3c8;
 extern "C" Pool<unsigned int> D_8044e3b4;
-extern "C" int FUN_802ae160(void);
-extern "C" void fn_802674b4(Pool<unsigned int> *queue, char *const &name);
+/* Add is written out at 802674b4 */
+template <class T> struct MusicQueue { T *Add(const T &item); };
 
 extern "C" inline unsigned int *MusicQueue_At(Pool<unsigned int> *blk, unsigned int index) {
     if (index >= blk->capacity)
@@ -42,14 +42,16 @@ static inline bool same_name(const char *a, const char *b) {
 }
 
 extern "C" void MusicStream_Play(T_802669e8 *player, char *name) {
-    const u32 state = FUN_802ae160();
+    const u32 state = DTKGetState();
     if (state == DTK_STATE_PAUSE && same_name(D_8033e298.fileName, name + 4)) {
         D_8044e3c8.current = name;
         DTKSetState(DTK_STATE_RUN);
         return;
     }
-    if (D_8044e3b4.count == 0 || *MusicQueue_At(&D_8044e3b4, 0) != 0)
-        fn_802674b4(&D_8044e3b4, 0);
-    fn_802674b4(&D_8044e3b4, name);
+    if (D_8044e3b4.count == 0 || *MusicQueue_At(&D_8044e3b4, 0) != 0) {
+        int none = 0;
+        ((MusicQueue<int> *)&D_8044e3b4)->Add(none);
+    }
+    ((MusicQueue<int> *)&D_8044e3b4)->Add((const int &)name);
     D_8044e3c8.current = name;
 }
