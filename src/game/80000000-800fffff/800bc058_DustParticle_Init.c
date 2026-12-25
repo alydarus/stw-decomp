@@ -1,4 +1,5 @@
 /* 800bc058 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DustParticle_Init */
+/* Field names: 800bc18c (DustParticle_Update), which reads the particle; the parameters go into the fields of the same names. */
 #include "match/ctx.h"
 /* DustParticle_Init: CLEAN121 clean rewrite; vertex-block pointers as u8 *pb = (u8 *)b; pb += i; (family [CR4a], cf. exact 800be2fc) */
 inline static void set3__(float *v, float x, float y, float z)
@@ -35,25 +36,25 @@ typedef struct
 } Bk;
 typedef struct 
 {
-  Bk *x0;
+  Bk *strip;
   char p4[2];
-  u16 x6;
+  u16 idx;
 } E;
 typedef struct 
 {
-  V3 x14;
+  V3 pos;
 } T;
 typedef struct 
 {
-  u8 x4;
-  char p5;
-  u16 x6;
-  u16 x8;
-  char pa[2];
-  float xc;
-  C4 x10;
-  float x14;
-  u8 x18;
+  u8 life;
+  char p1;
+  u16 c0;
+  u16 c1;
+  char p6[2];
+  float damp;
+  C4 colour;
+  float gravity;
+  u8 fade_in;
 } P;
 typedef struct 
 {
@@ -62,16 +63,16 @@ typedef struct
 } P2;
 typedef struct 
 {
-  V3 pos;
-  float xc;
-  E *x14;
-  float x18;
-  u8 x1c;
-  u8 x1d;
-  u8 x1e;
-  u8 x1f;
-  u16 x20;
-  u16 x22;
+  V3 velocity;
+  float damp;
+  E *slot;
+  float gravity;
+  u8 alpha;
+  u8 life;
+  u8 max_life;
+  u8 fade_in;
+  u16 c0;
+  u16 c1;
 } O;
 typedef struct 
 {
@@ -92,40 +93,40 @@ inline static void setcol(u8 *d, C4 c, u8 f)
   d[0x143] = c.a;
 }
 
-inline static void init(O *o, const P *p, V3 *pos)
+inline static void init(O *o, const P *p, V3 *velocity)
 {
-  o->x18 = p->x14 * sda_m7524;
-  o->x1c = p->x10.a;
-  o->x20 = p->x6;
-  o->x22 = p->x8;
-  o->xc = p->xc;
-  o->x1e = o->x1d = p->x4;
-  o->x1f = p->x18;
-  o->pos.x = pos->x;
-  o->pos.y = pos->y;
-  o->pos.z = pos->z;
+  o->gravity = p->gravity * sda_m7524;
+  o->alpha = p->colour.a;
+  o->c0 = p->c0;
+  o->c1 = p->c1;
+  o->damp = p->damp;
+  o->max_life = o->life = p->life;
+  o->fade_in = p->fade_in;
+  o->velocity.x = velocity->x;
+  o->velocity.y = velocity->y;
+  o->velocity.z = velocity->z;
 }
 
-void DustParticle_Init(O *o, const T *t, V3 pos, P p, X *x)
+void DustParticle_Init(O *o, const T *t, V3 velocity, P p, X *x)
 {
   u32 c;
-  PageTable_AddUse(&x->xc, o->x14);
-  c = p.x6;
-  init(o, &p, &pos);
+  PageTable_AddUse(&x->xc, o->slot);
+  c = p.c0;
+  init(o, &p, &velocity);
   c |= c << 16;
   {
-    E *h = o->x14;
-    int i = h->x6;
-    Bk *b = h->x0;
+    E *h = o->slot;
+    int i = h->idx;
+    Bk *b = h->strip;
     En *e = &b->e[i];
     u8 *pb = (u8 *)b; u8 *pc;
     pb += i;
     pc = (u8 *)b + i * 4;
     e->c = c;
-    e->v.x = t->x14.x;
-    e->v.y = t->x14.y;
-    e->v.z = t->x14.z;
+    e->v.x = t->pos.x;
+    e->v.y = t->pos.y;
+    e->v.z = t->pos.z;
     pb[0x180] = Rng_range(&sda_m6630, 0, 0xff);
-    setcol(pc, p.x10, o->x1f);
+    setcol(pc, p.colour, o->fade_in);
   }
 }

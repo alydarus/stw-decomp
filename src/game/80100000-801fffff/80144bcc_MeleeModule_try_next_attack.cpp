@@ -12,7 +12,7 @@ struct MeleeModule {
 extern "C" {
 u8 MeleeModule_try_attack_ascending(MeleeModule *, Attacks *);
 u8 MeleeModule_try_attack_descending(MeleeModule *, Attacks *);
-u8 fn_80145e98(MeleeModule *, Attacks *);
+u8 MeleeModule_try_attack(MeleeModule *, Attacks *);
 }
 u8 MeleeModule::try_next_attack(Attacks *attacks) {
     switch (choice) {
@@ -21,7 +21,7 @@ u8 MeleeModule::try_next_attack(Attacks *attacks) {
     case 2:
         return MeleeModule_try_attack_descending(this, attacks);
     case 3:
-        return fn_80145e98(this, attacks);
+        return MeleeModule_try_attack(this, attacks);
     }
     return 0;
 }

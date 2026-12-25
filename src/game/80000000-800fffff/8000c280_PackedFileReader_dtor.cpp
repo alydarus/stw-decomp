@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-struct Q { char p[0x34]; void *x34; char p38[0x4c - 0x38]; void *x4c; };
+struct Q { char p[0x34]; void *handle; char p38[0x4c - 0x38]; void *pack; };    /* a file record, names as in 8000ba74 and 8000bcac */
 struct O { Q *x0; char p4[0x18]; void **vt; };
 struct W { Q *x0; char p4[0x18]; virtual void s0(); virtual void s1(); virtual void f(); };
 struct V { Q **data; u32 cap; u32 n; };
@@ -37,7 +37,7 @@ extern "C" O *PackedFileReader_dtor(O *o, short del) {
         if (o != 0) {
             o->vt = ((Tables *)b)->base;
             if (o->x0 != 0) {
-                if (o->x0->x34 != 0 || o->x0->x4c != 0) ((W *)o)->f();
+                if (o->x0->handle != 0 || o->x0->pack != 0) ((W *)o)->f();
                 push(&D_8034da9c, o, b);
                 o->x0 = 0;
             }

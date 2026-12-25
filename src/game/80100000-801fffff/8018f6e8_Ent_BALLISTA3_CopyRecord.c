@@ -1,27 +1,29 @@
 /* Ent_BALLISTA3_CopyRecord @ 8018f6e8  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "include/shared/types.h"
-/* the part of a level record the ballista keeps at +0x44 (8018f648, 8026f994) */
+/* the part of a level record the ballista keeps at +0x44 (8018f648, 8026f994); names as in Ent_BALLISTA3 of match/ent_classes.h, and:
+ * detach_trigger 801911f4; wreck_id: the entity that 8018f9b0 switches off and the explosion 8018fce0 switches on; body_name, world_index
+ * 8018f864; flipbook_index 8018f9b0 (index into the flipbooks of 80359ce0) */
 typedef struct BallistaDesc {
-    int x0;
+    int kind;
     V4 pos;                     /* 0x04 */
     f32 yaw;                    /* 0x14 */
     int base_index, spin_index, tilt_index;    /* 0x18 number of the flipbooks of the three parts */
-    V4 x24, x34, x44, x54, x64;
-    int x74;
+    V4 use_offset, gunner_offset, pivot, muzzle_offset, second_muzzle_offset;
+    int muzzles;
     f32 step_degrees;           /* 0x78 */
-    f32 x7c;
-    int x80;
-    f32 x84;
-    int x88, x8c, x90, x94, x98;
-    f32 x9c;
-    int xa0;
-    u8 xa4;
-    int xa8, xac;
-    u8 xb0;
-    int xb4, xb8;
+    f32 shot_time;
+    int shots_per_load;
+    f32 reload_time;
+    int attach_trigger, detach_trigger, load_count, reload_start_trigger, reload_end_trigger;
+    f32 post_reload_delay;
+    int wreck_id;
+    u8 has_rigid_body;
+    int body_name, world_index;
+    u8 has_flipbook;
+    int flipbook_index, linked_entity;
 } BallistaDesc;
 void Ent_BALLISTA3_CopyRecord(BallistaDesc *to, const BallistaDesc *from) {
-    to->x0 = from->x0;
+    to->kind = from->kind;
     to->pos.x = from->pos.x;
     to->pos.y = from->pos.y;
     to->pos.z = from->pos.z;
@@ -30,42 +32,42 @@ void Ent_BALLISTA3_CopyRecord(BallistaDesc *to, const BallistaDesc *from) {
     to->base_index = from->base_index;
     to->spin_index = from->spin_index;
     to->tilt_index = from->tilt_index;
-    to->x24.x = from->x24.x;
-    to->x24.y = from->x24.y;
-    to->x24.z = from->x24.z;
-    to->x24.w = from->x24.w;
-    to->x34.x = from->x34.x;
-    to->x34.y = from->x34.y;
-    to->x34.z = from->x34.z;
-    to->x34.w = from->x34.w;
-    to->x44.x = from->x44.x;
-    to->x44.y = from->x44.y;
-    to->x44.z = from->x44.z;
-    to->x44.w = from->x44.w;
-    to->x54.x = from->x54.x;
-    to->x54.y = from->x54.y;
-    to->x54.z = from->x54.z;
-    to->x54.w = from->x54.w;
-    to->x64.x = from->x64.x;
-    to->x64.y = from->x64.y;
-    to->x64.z = from->x64.z;
-    to->x64.w = from->x64.w;
-    to->x74 = from->x74;
+    to->use_offset.x = from->use_offset.x;
+    to->use_offset.y = from->use_offset.y;
+    to->use_offset.z = from->use_offset.z;
+    to->use_offset.w = from->use_offset.w;
+    to->gunner_offset.x = from->gunner_offset.x;
+    to->gunner_offset.y = from->gunner_offset.y;
+    to->gunner_offset.z = from->gunner_offset.z;
+    to->gunner_offset.w = from->gunner_offset.w;
+    to->pivot.x = from->pivot.x;
+    to->pivot.y = from->pivot.y;
+    to->pivot.z = from->pivot.z;
+    to->pivot.w = from->pivot.w;
+    to->muzzle_offset.x = from->muzzle_offset.x;
+    to->muzzle_offset.y = from->muzzle_offset.y;
+    to->muzzle_offset.z = from->muzzle_offset.z;
+    to->muzzle_offset.w = from->muzzle_offset.w;
+    to->second_muzzle_offset.x = from->second_muzzle_offset.x;
+    to->second_muzzle_offset.y = from->second_muzzle_offset.y;
+    to->second_muzzle_offset.z = from->second_muzzle_offset.z;
+    to->second_muzzle_offset.w = from->second_muzzle_offset.w;
+    to->muzzles = from->muzzles;
     to->step_degrees = from->step_degrees;
-    to->x7c = from->x7c;
-    to->x80 = from->x80;
-    to->x84 = from->x84;
-    to->x88 = from->x88;
-    to->x8c = from->x8c;
-    to->x90 = from->x90;
-    to->x94 = from->x94;
-    to->x98 = from->x98;
-    to->x9c = from->x9c;
-    to->xa0 = from->xa0;
-    to->xa4 = from->xa4;
-    to->xa8 = from->xa8;
-    to->xac = from->xac;
-    to->xb0 = from->xb0;
-    to->xb4 = from->xb4;
-    to->xb8 = from->xb8;
+    to->shot_time = from->shot_time;
+    to->shots_per_load = from->shots_per_load;
+    to->reload_time = from->reload_time;
+    to->attach_trigger = from->attach_trigger;
+    to->detach_trigger = from->detach_trigger;
+    to->load_count = from->load_count;
+    to->reload_start_trigger = from->reload_start_trigger;
+    to->reload_end_trigger = from->reload_end_trigger;
+    to->post_reload_delay = from->post_reload_delay;
+    to->wreck_id = from->wreck_id;
+    to->has_rigid_body = from->has_rigid_body;
+    to->body_name = from->body_name;
+    to->world_index = from->world_index;
+    to->has_flipbook = from->has_flipbook;
+    to->flipbook_index = from->flipbook_index;
+    to->linked_entity = from->linked_entity;
 }

@@ -6,12 +6,12 @@ typedef struct Cell {
     char p0[0x40];
     s8 x40;
     char p41[0x100 - 0x41];
-    s32 x100;
+    s32 first_character;
     char p104[0x10c - 0x104];
-    s8 x10c;
+    s8 light_count;
 } Cell;
 void GridElement_reset(Cell *cell) {
-    cell->x10c = 0;
-    cell->x100 = 0;
+    cell->light_count = 0;
+    cell->first_character = 0;
     cell->x40 = 0;
 }

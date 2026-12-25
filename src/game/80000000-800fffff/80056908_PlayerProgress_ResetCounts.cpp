@@ -3,20 +3,19 @@
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Progress { Bits x0; Bits x1; char p2[0x26]; int x28; int arrows; int x30; char p34[0x2b4]; u8 keys; u8 x2e9; };
-extern "C" void PlayerProgress_ResetCounts(Progress *p) {
-    p->x0.b6 = 0;
-    p->x0.b5 = 0;
-    p->x0.b4 = 0;
-    p->x0.b3 = 0;
-    p->x0.b2 = 0;
+#include "match/player_progress.h"
+
+extern "C" void PlayerProgress_ResetCounts(PlayerProgress *p) {
     p->x0.b1 = 0;
-    p->x1.b6 = 0;
+    p->x0.b2 = 0;
+    p->x0.b3 = 0;
+    p->x0.b4 = 0;
+    p->x0.b5 = 0;
+    p->x0.b6 = 0;
+    p->x1.b1 = 0;
     p->arrows = 30;
     p->x28 = 0;
-    p->x30 = 0;
+    p->saved_weapon = 0;
     p->keys = 0;
-    p->x2e9 = 0;
+    p->secrets = 0;
 }
