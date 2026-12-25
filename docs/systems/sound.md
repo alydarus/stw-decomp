@@ -38,6 +38,7 @@ There is **no reverb** on the GameCube. The scripts still contain the settings; 
 
 **Claiming.** Look for a free channel, round robin. If none is free, take the one with the lowest priority, but only if the new sound is more important
 (for the 24 channels strictly more, for the 4 equal is enough). Otherwise the new sound is not played.
+The channel found free last is never looked at, not even when it is free, so 23 and 3 channels are really in the choice.
 
 A voice (802643a0) counts its delay down, then starts an AX voice, and follows it until it ends. Streams can also fade.
 
@@ -62,9 +63,9 @@ the cell of that kind (80186b84). This also works in a level script, so a level 
 
 | Kind | Content | Started with |
 |---|---|---|
-| 0x00-0x08 | weapon hits, one column per material | `SoundSystem_PlayWeaponHitSounds` 8015a470 |
+| 0x00-0x08 | weapon hits, one column per material | 8015a14c, from 8004ac08, 8004adf0 and the projectiles (801bb320) |
 | 0x09-0x16 | explosions | `SoundSystem_PlayAt` 8015a14c |
-| 0x17-0x25 | swings of weapons | 8015a14c, 80159fc0 |
+| 0x17-0x25 | swings of weapons, shots of bows and ballistas | 8015a14c, 80159fc0 |
 | 0x26-0x30 | flying arrows, axes, fireballs (loops) | attached to the projectile, 801b7ddc |
 | 0x31-0x49 | pickups, shrines and other things in the world | 8015a14c |
 | 0x4a-0x65 | interface, without a place | `SoundSystem_Play2D` 80159cc4 |
@@ -99,7 +100,7 @@ otherwise the file is one more variant of the same one.
 | 39 | - | end | 78 |
 | 37, 38 | text | folder of samples, of long sounds; `\PACK\` is replaced by the folder of the language | 3770, 215 |
 | 34 | text | sample file | 9452 |
-| 20 | number | kind, see 2.2. 27, 28, 29, 30: stop group 1, 2, 4, 0. 31: stop them all. (There is none for group 3 alone) | 6592 |
+| 20 | number | kind, see 2.2. 27, 28, 29, 30: stop group 1, 2, 4, 0. 31: these four, not 3. By reading, 27 (music) works, 28 mostly, 29 and 30 do nothing, see 2.6. The disc uses only 27 | 6592 |
 | 1 | m | minimum distance: full volume up to here. The range is 10 times that | 1 to 10000, often 2 to 15 |
 | 2 | number | read and dropped | 0 |
 | 3 | number | priority | 100 to 30000, often 1400 to 2500 |
@@ -112,7 +113,7 @@ otherwise the file is one more variant of the same one.
 | 15, 16 | number | lowest and highest pitch shift | -1 to 2 |
 | 17, 18, 19 | s | fade out, fade in, delay before the start | |
 | 49 | 0/1 | no fade when this sound replaces another | 27 |
-| 32 | % | chance to play at all | 30 to 100 |
+| 32 | % | chance to play at all. A change of it alone does not start a new definition | 30 to 100 |
 | 5 | 0/1 | the entity that uses the name starts switched on (8018383c hands it out) | 55 |
 | 11 | 0/1 | **the same sound may start again while it still plays** (8015c424) | 71 |
 | 47 | 1 | one more effect under the same name, instead of a variant | 320 |
@@ -131,12 +132,19 @@ Each group plays **one** sound at a time. Somebody writes a request into the slo
 
 1. Is it a new sound, or the same with operation 11, or is the group silent? If not, the request is dropped.
 2. Groups 2 and 3 compete: a request wins only if its priority is at least that of what plays in both. Priority of group 3 falls with the distance.
-   Groups 1 and 4 always replace what plays.
+   **A running line of group 2 that a script started counts as priority 0**: the value is taken from 803a9290, which nobody fills for group 2 (8015c424, 80157174).
+   So any later request of group 2 or 3 can cut it off. Only the tutorial sounds (80159da8) store their priority.
+   Groups 1 and 4 are not compared here, but a *name* from a script is compared before: its request is written only if its priority is at least that of what plays
+   (80157cc8, 80157174, 80157420). Sounds that the code starts by number in group 4 (80159b1c) and the rage music always replace.
 3. The old sound fades out over its own fade-out time (operation 17), unless operation 49 says cut. Then the new one starts. The request waits meanwhile, and a later
    request takes its place.
 
 While a line of the level (group 2, or group 3 from a level script) plays, music and effects are turned down to 0.65 of their volume and come back afterwards. Battle cries of
 soldiers do not do that.
+
+A stop action (operation 20 = 27 to 31) is such a request too, with priority 0 and range 0. For music it always wins. For group 2 it wins against a line
+without a place (which counts as 0, see step 2) and loses while a sound of group 3 plays; for group 4 the test of the range (80157420) never lets it through; group 0 is dropped in
+8018383c. (Read from the code, not tried.)
 
 **Music** (802669e8, 80266510) is played by the disc drive hardware (DTK library) from a queue of file names. One piece at a time, no mixing of two pieces.
 Rage has its own piece: the name RAGE_MUSIC in the level script. The old piece returns when the rage ends (8015bdfc, 8015be48).
@@ -145,7 +153,7 @@ Rage has its own piece: the name RAGE_MUSIC in the level script. The old piece r
 
 `SoundGrid_Update` 80181718 makes the noise of a battle without playing each soldier. It looks at a square of grid cells (16 m each) around the hero, a few cells per frame.
 In each cell it counts characters in five activities: fighting (somebody else than the hero), charging, marching, panicking, taunting. Neighbouring cells with the same activity
-are joined. Groups with enough members get a sound in their middle: small or medium, and for humans, barbarians, skeletons or undead. The four most important per activity play.
+are joined if the middles of their characters are at most 7 m apart (80181454). Groups with enough members get a sound in their middle: small or medium, and for humans, barbarians, skeletons or undead. The four most important per activity play.
 
 ### 2.8 Entities
 
@@ -173,7 +181,7 @@ Level_Update 80073830 -> SoundSystem_Update 8015ea40   (after game logic, before
 ```
 
 **Volume of a voice** = volume of the definition x volume of its mixer group. The mixer value v is bent to (3v² + v) / 4 (80263f98).
-Distance: full up to the minimum distance, then the level falls like 1 / distance (80264100). There is no fade to zero at the edge of the range; at 10 times the minimum distance
+Distance: full up to the minimum distance, then the level falls like 1 / distance (80264100; the last step is done by the sound library, inferred). There is no fade to zero at the edge of the range; at 10 times the minimum distance
 the sound is simply not started or is stopped.
 
 ## 4. Numbers that can be changed
@@ -193,7 +201,7 @@ the sound is simply not started or is stopped.
 | SOUND_GRID WIDTH, HEIGHT | 7 | cells |
 | SMALL_THRESHOLD, MEDIUM_THRESHOLD | 4, 15 | characters in a group |
 | NUMBER_OF_NODES | 4 | sounds per activity; must stand last |
-| NUMBER_OF_FRAMES_PER_UPDATE | 10 | frames for one round over the grid |
+| NUMBER_OF_FRAMES_PER_UPDATE | 10 | about the frames for one round: width x height / this value, cut to a whole number, is the cells per frame (49 / 10 = 4, so 13 frames). Must stand after WIDTH and HEIGHT |
 
 Keys that begin with PS2_ or XBOX_ are for the other versions. `LARGE_THRESHOLD` is read, but there is no large sound. `SET_GC_VOLUME_ROLLOFF` is read and dropped.
 
@@ -201,14 +209,15 @@ Keys that begin with PS2_ or XBOX_ are for the other versions. `LARGE_THRESHOLD`
 
 ## 5. To change X, look at Y
 
-1. **Replace a sample.** A sample is two files, `<number>.SPT` (78 bytes: table entry) and `<number>.SPD` (sound data) in `SOUND\EW\`. Keep the names. FW, GW and JW are the
+1. **Replace a sample.** A sample is two files, `<number>.SPT` (78 bytes: table entry) and `<number>.SPD` (sound data) in `SOUND\EW\`. Keep the names. Two samples whose names have the same first 8 characters count as one. FW, GW and JW are the
    French, German and Japanese folders. Loader: 8026549c.
 2. **Louder or quieter for all.** MISC.TXT. The options menu sets the same four mixer groups (800f375c to 800f3870).
 3. **A battle cry too often.** Operation 32 (chance) in the script of the character type.
-4. **An important line is cut off.** Raise operation 3 (priority) of the line. Groups 2 and 3 compete with each other, also with battle cries.
+4. **An important line is cut off.** For a line at a place (kind 40): raise operation 3 (priority). For a line without a place (kind 24) this does not help, because it counts
+   as 0 while it runs (2.6): use kind 40, or store its priority in 803a9290[2] where 80157174 writes the request. Groups 2 and 3 compete with each other, also with battle cries.
 5. **Hear a sound farther away.** Operation 1. Range and loudness change together, because the range is 10 times this value.
 6. **A new ambient loop.** In the level script: a name, kind 21, operation 9 = 1, 5 = 1, a file. In the level: an entity of type 57 with that name.
-7. **Other music for a part of the level.** A name with kind 25 and a file, started by any entity that takes a sound name. It replaces the running piece.
+7. **Other music for a part of the level.** A name with kind 25 and a file, started by any entity that takes a sound name. It replaces the running piece if its priority (operation 3) is not lower.
 8. **Silence the music.** A name with kind 27 (stops group 1).
 9. **A new event in code.** Add a row to the table at 80324238 and a script entry with that name. The table object of the range must have room for the row (sizes in 8015f7dc).
 10. **Sounds for a new character type.** Row in 80337920 (type and script name), a script, and rows in the two character tables, which have 85.
@@ -228,10 +237,10 @@ Keys that begin with PS2_ or XBOX_ are for the other versions. `LARGE_THRESHOLD`
 | Level entries by name | 150 samples at a place, 50 samples, 580 long sounds, 100 speech, 70 music (tables in 8015f7dc) | not checked |
 | Sound memory | what is left of 16 MB beside the animations | the game stops with "ARAM FULL" (80268964) |
 | Length of a name or path in a script | 100 characters | not checked |
-| Requests per group | 1 | the last one in a frame wins |
+| Requests per group | 1 | groups 1 and 2: the last one in a frame wins; groups 3 and 4: the one with the highest priority (80157420) |
 
 A speech line without a place in a **level script** gets its volume (0 to 1) where the definition expects the priority (80185384, call of 8017e9e0). The request itself
-carries the right priority, so the choice in 2.6 works; the value on the channel is too low. This is in the original program.
+carries the right priority, but it is not kept while the line runs (2.6), and the value on the channel is too low. This is in the original program.
 
 ## 7. Open questions
 

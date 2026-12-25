@@ -92,7 +92,8 @@ Positions are 1/1024 unit. Three ways of skinning exist side by side:
 
 1. every vertex follows one bone (display lists, fast);
 2. some extra matrices are mixed first from two bones with a weight, then used as in 1 (8020a9b8);
-3. up to 4 groups of vertices are mixed vertex by vertex on the processor and sent by hand (`CharacterMesh_DrawBlended` 8020a18c, slow).
+3. one group of vertices is mixed vertex by vertex on the processor and sent by hand (`CharacterMesh_DrawBlended` 8020a18c, slow). The structure has room for 4 groups,
+   but the loader keeps only the lowest bit of the count, so 0 or 1 is loaded.
 
 A **skeleton** (`.bns` file, `Skeleton_LoadBns` 8003b414) is a list of rest positions and parents, plus a map of 0x23 (35) named bone numbers to real ones.
 Code asks for "bone 5" and gets whatever the map says. `Character_UpdatePose` 800471f0 builds the matrices once per frame.
@@ -142,11 +143,13 @@ The screen is cleared to the fog colour (80081b58), so far things disappear with
 Step 13 is also where the camera settings become active: `Letterbox_UpdateAndDraw` calls `Camera_SetupView` 800817c0 first, always, bars or not.
 It sets the view volume, the fog and the clear colour.
 
-Inside step 12 the order is: projectiles, rigid bodies, entities, radar, glows, lightning (3 systems), particles, effect models, clouds, weapon models,
+Inside step 12 the order is: projectiles, rigid bodies, entities, radar, glows, lightning (3 systems), particles, effect models, clouds, weapon models, the area attack wave,
 then all sprites, then the scenery tree (80063560 -> 80064954). The order does not matter for the picture, except inside one material.
 
-Culling: a box test returns 0 (outside) to 4 (fully inside). A branch that is fully inside is drawn without further tests (80064cbc).
-Characters are tested with their bounding box plus 0.2 on each side (800477d0).
+Culling: the box test 80090140 returns 0 (outside), 4 (fully inside), 3 (crosses one of the first four planes), 1 or 2 (crosses plane 4 or 5; near and far, inferred).
+A branch that is fully inside is drawn without further tests (80064cbc).
+Characters are tested with their bounding box plus 0.2 on each side (800477d0). They and the weapon trails are drawn only for 3 and 4, so a character whose box
+crosses plane 4 or 5 is not drawn at all.
 
 ## 4. Numbers that can be changed
 
@@ -161,10 +164,10 @@ Characters are tested with their bounding box plus 0.2 on each side (800477d0).
 | Sun direction and colour, ambient colour, fog colour | level data | type 85; blended by ET_WORLDSPAWN_ANIM (type 194) over its own time | RGB 0-255 |
 | Light of a character that the sun cannot see | 0.3 of the sun colour | sda_m7e6c, 800e21d8 | factor |
 | Speed of that change | 2.0 per second, only while the character moves | 800e2300 | 1/s |
-| Flame colours | 256 steps around (130, 130, 50) with +-50 noise, smoothed 4 times | 80065ce0 | RGB |
+| Flame colours | 256 steps around (130, 130, 50); the same noise of +-50 on red and green, blue stays 50; smoothed 4 times | 80065ce0 | RGB |
 | Darkness of shadows | fog alpha 0x80 = half (inferred, see recipe 5) | 8026cb98 | 0-255 |
 | Shadow distance | none above 5000, own mesh below 1500; the value is distance squared divided by the cosine to the ground | 800479a0 | m² |
-| Steepest ground with a shadow | normal y at least 0.7 (0.8 for some characters) | 800479a0 | - |
+| Steepest ground with a shadow | normal y at least 0.7 (0.8 for a body with flag +0x233 bit 0x10) | 800479a0 | - |
 | Base level of the bright pass of the glow | -30 per channel; the scene colour and the 17 glows are added to it (800df4d4) | sda2_m32cc, 8024ff10 | - |
 | Black bars | 64 lines, 2 lines per frame | 8008127c, 800812ec | lines |
 | Sun as a hardware light | 1000 away | sda_m7f28, 8006521c | m |
@@ -191,7 +194,7 @@ Flashes (all in 800dfe78 to 800e0354) are given by size, width and fade time in 
    (80064748, 80063560).
 10. **Remove the glow** (speed, or a cleaner picture). `Bling_Draw` is skipped when byte 803a64dc+0xda is set (80220c58).
 11. **Switch off parts to measure speed.** Bytes of the debug menu block 803a64dc: +0x111 solid scenery, +0x113 ground, +0x112 see-through scenery,
-    +0x115 characters, +0x114 sprites, +0x8b the whole model database. 1 means off.
+    +0x115 characters (not the part that is mixed vertex by vertex), +0x114 sprites, +0x8b the whole model database. 1 means off.
 12. **More light from explosions.** `LightList_StartExplosionFlash` 800e0124: the glow is 75 * strength + 5 wide; the flash light has a range of 15.9 m for 0.3 s.
 13. **Tint one character** (poison, invulnerable). `Highlight_*` 800e25fc to 800e2da4 change the ambient or the sun strength per character;
     `Highlight_Update` 800e2610 is the switch over the kinds.
@@ -209,7 +212,7 @@ Flashes (all in 800dfe78 to 800e0354) are given by size, width and fade time in 
 | Layers | 20, of which 3 are added by the game: 17 for the file | not checked |
 | Textures of a level | 64 | not checked |
 | Character types drawn | 85 places per table, count in one byte | not checked |
-| Mesh | 16 parts, 10 bones per part, 4 blended groups | not checked in the loader |
+| Mesh | 16 parts, 10 bones per part, 1 blended group (room for 4; the loader keeps only the lowest bit of the count) | not checked in the loader |
 | Bones | 64 per character when bones are mixed (stack array in 8020a9b8) | stack overwritten |
 | Named bones | 35 | - |
 | Hardware light records | 256 (803d8a28) for all torches, light sources and 4 fixed ones | not checked (8020bb0c) |

@@ -74,7 +74,7 @@ put its type, number and pool into the table, return the handle. -1 means it did
 - `SpriteEffectsManager_QueueSprites` 8019465c hands the sprite pages to the draw list.
 
 Sprites live in pages of 16. One page has one texture. A sprite is a position, a width and height in 1/100 m, a colour, an angle in 256 steps and a texture rectangle.
-World sprites always face the camera. A sprite fades out when the camera comes closer than 4 times its size and is gone below 2 times (80220e98).
+World sprites always face the camera. A sprite fades out when the camera comes closer than 4 times its height and is gone below 2 times (80220e98).
 
 ### 2.3 The kinds of the lower layer
 
@@ -119,7 +119,7 @@ Character effects (801ab1ec), one pool each, size = the word in brackets:
 | fireballing (fireballs) | a fireball held and thrown by a character | 8020f344, 8020f3f0 |
 | Sejanus fireballs, shields, teleports | boss Sejanus | 8023ca94, 8023b8bc, 8023c474 |
 | priestesses attacking, defending | priestess ball and shield | 802197cc, 8021be10 |
-| Medusa beams (medusabeams) | beam with ring, glow and light | 80216b30 |
+| Medusa beams (medusabeams) | beam with ring, glow and light | `MedusaBeams_Alloc` 80216f88 (80216b30 only makes the pool) |
 | deathfogs (deathfog) | the fog bomb with its cloud | `SejanusBomb_start` -> 80210c8c |
 | standard, skeletal, hydra, gigantes, infernus gibs | flying body parts | 8021e880, 80224f5c, 80247450, 8028f958, 80291c64 |
 | character breath, minotaur snort | breath tied to a character | `MinataurSnorts_Add` 80247258 (charge) |
@@ -143,7 +143,7 @@ World effects (801ab554):
 | Thing | Object | Limit | Used for |
 |---|---|---|---|
 | Lightning ("plasma") | 3 systems at 803d6c24, 80200268 | 3 | power stab, shield bolt, electrocuted, radius power, beam, links of a swarm, hair of Medusa (80200ee4 to 80203a18) |
-| Particles | 80455eec, 8028bbe0 | one swarm of 100 | specks around the player while a power is held; they start in a box of +-50 m, live 0.3 to 1.8 s and move at 4 to 12 m/s (8028bc64) |
+| Particles | 80455eec, 8028bbe0 | one swarm of 100 | specks around the player while a power is held; they start in a box of +-50 m sideways and 0 to 50 m up, live 0.3 to 1.8 s and move at 4 to 12 m/s (8028bc64) |
 | Falling objects | 80455130, 8028527c | own small pool | things that fall during a power |
 | Area attack wave | 8038d6b8, 800dd888 | - | shield bash |
 | Bombs and volleys | 803d5988, 801f70a0 and 801f7104 | - | Sejanus, Ladon |
@@ -168,7 +168,7 @@ One object at 803c76ec (constructor 801bb320) holds nine groups:
 | ballista bolts | 40 | 30 | 0 | 801b03ac | 800385e0 |
 | catapult shots | 20 | 50 | -9.812 | 801b075c | 801b8b2c (ET_ARTILLERY) |
 | magic bullets | 40 | 40 | 0 | 801b0b8c | 801f77e4 (volley) |
-| homing fireballs | 40 | 10 | -9.812 | - | 801b8fc8 (riding Ladon) |
+| homing fireballs | 40 | 10 | -9.812 (set, but not used in flight) | `HomingFireballs_Move` 801b0f8c, steers to the target | 801b8fc8 (riding Ladon) |
 
 Life of a shot: `ProjectileEmitter_Allocate` 801b8050 takes one from the free list, or returns nothing when the group is full, and then the shot is simply lost.
 The aim functions 801b80b8 and 801b84e0 compute the arc: the horizontal speed is fixed, the flight time follows from the distance, the upward speed is made to fit.
@@ -212,7 +212,7 @@ app_smoke, app_torch, app_glowballs, app_env, app_projectile, app_blood, app_fir
 | `min_start_spawn_disp`, `max_start_spawn_disp` | box around the point where a particle starts, x y z |
 | `start_mid_flow` | 1: the effect is already full when the level starts |
 | `sequencial_emissions`, `random_emissions`, `synchronised_emissions` | which point is next: in turn, random, all at once |
-| `view_info` | five numbers; the third is the distance beyond which it does not start |
+| `view_info` | five numbers; the third is the distance from the camera beyond which it does not start; 0 = no limit (80195060, only when the caller asks for the test) |
 | `min_end_rel_rate`, `..._end_spawn_disp`, `local_wind`, `using_worldwind` | read, but not copied into the running effect (801a8348) |
 
 | Block PARTICLE (8009d79c) | Meaning |
@@ -242,7 +242,7 @@ old SAMPLES.DAT is in the pack. Without the file the game computes the paths its
 3. **Change smoke or fire of a level.** Edit `<name>.txt` and remove `SAMPLES.DAT` from the pack. Rates and start boxes work even with the file.
 4. **Add a new emitter.** Write `<name>.txt`, add the name to `effect_list.txt`, remove `SAMPLES.DAT`, place an entity of type 60 (80234774, setup 802348b0).
 5. **Bigger battles.** Raise `burningents`, `bloodgush`, `standardgibs`, `sparks`, `envimpacts`, `dust`, `flashes`. Base values are 16, 10, 4, 20, 20, 100, 10.
-   Keep impact, torch, flash, bloodgush, shrine, breath and flamethrower pools at 255 or less in total: their size is one byte.
+   Keep the pools with a one-byte size (list in section 6) at 255 or less in total.
 6. **Blood.** Spray: `Character_SpawnBloodSpurt` and `Character_SpawnBloodCloud` start 801958f0 and 80197770. Stains: `bloodpools`, 8021fbc4.
 7. **Bigger explosion.** `WorldEffects_StartExplosion` 80222f54 for the pieces; light in 800e0124; shake in `Ent_EXPLOSION_Trigger` 8022bf6c. Damage is elsewhere.
 8. **Faster arrows.** The speed 30 is in the constructor 801bcaf0 (field +0x24, called `life` in some sources), the gravity -7 at +0x28.
@@ -262,9 +262,9 @@ old SAMPLES.DAT is in the pack. Without the file the game computes the paths its
 | What | Limit | What happens above it |
 |---|---|---|
 | Handles of the lower layer | 500 | the effect does not start (-1) |
-| Pool size | as in the files. One byte (255) for torch, impact, flash, bloodgush, flamethrower, deathfog, shrine, breath, snort; more in dust and sparks (two bytes) | the number is cut to 8 bits: 260 becomes 4 |
+| Pool size | as in the files. One byte (255) for torch, impact, flash, bloodgush, flamethrower, deathfog, shrine, breath, snort, magic dust, hydrafire; more in dust and sparks (two bytes) | the number is cut to 8 bits: 260 becomes 4 |
 | Page of one kind | 16 sprites | - |
-| Particles of one emitter | 16 alive (801a6be0 fills only 16 places) | no new particle until one dies |
+| Particles of the level emitters | 16 per unit of `samples` in total. An emitter takes (n + 15) / 16 units, n = about rate x lifetime (801a584c) | the emitter does not start; one unit always stays unused, because the test is "used + needed < size" |
 | Sprite pages drawn | 1000 per frame, 1200 in existence | see `rendering.md` |
 | World projectiles | table in 2.7 | the shot is lost |
 | Weapon trails | 5 | no trail |

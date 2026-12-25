@@ -9,7 +9,7 @@ In normal play the camera hangs behind and above the player like a balloon on a 
 The right stick swings it around him and moves it nearer or farther. Near is low, far is high, because distance and height are tied together by a slope of 45 degrees.
 A button turns it behind the player.
 
-If a wall comes between the camera and the player, the camera first jumps in front of the wall. If the view stays blocked, it looks for a free place around the player,
+If a wall comes between the camera and the player, the camera first jumps in front of the wall. If the view is still blocked, it looks for a free place around the player,
 in steps to the left and right, and swings there. When it has to come very close, it rises, looks up over his head and shifts a little to the side.
 
 Everything else is a *shot*: a fixed camera, a camera on a rail, a camera that turns in place, a camera animation from a file, the view over a ballista. Shots come from
@@ -35,7 +35,7 @@ One object, `CameraState` at 803a871c, exists for the whole game. It holds a mod
 | 0 | RailFocus 803c28e8 | RailEye 803c297c | none | camera on a rail between two markers |
 | 1 | FixedFocus 803c2718 | plain 803c2754 | none | camera stands still, looks at a target |
 | 3 | FreeFocus 803c2a30 | FreeEye 803c2a7c | none | debug camera flown with the pad |
-| 4 | OrbitFocus 803c2798 | OrbitEye 803c27fc | none | camera turned with the stick; I found no caller of its start function 80169cb4 |
+| 4 | OrbitFocus 803c2798 | OrbitEye 803c27fc | none | camera turned with the stick; its start function 80169cb4 stands only in the class table (80325520), I found no call |
 | 6 | AnimatedFocus 803c2ac0 | AnimatedEye 803c2b00 | none | camera animation (type 130) |
 | 8 | BallistaFocus 803c2850 | BallistaEye 803c2890 | none | behind a ballista |
 | 7 | as 5 | as 5 | as 5 | only the state after a reset; the first shot cuts instead of blending |
@@ -76,27 +76,30 @@ After that `LeashEye_push_out` 801f1ee0 keeps the eye at least 6.05 m away while
 **Stick** (801f38d4). The stick has two values. One changes the distance along the slope, the other turns around the focus.
 Options can invert each (803a7ed0+0x2a: bit 1 turning, bit 2 distance). Dead zone 0.001. The curve is `(|x| + 0.5)³ * factor * frame time` (80147d30), so half stick is
 slow and full stick is about 3.4 times the factor: up to 25 m/s along the slope, 17 m/s around the focus.
-With the bow drawn the turning is off.
+With the bow drawn the turning is off, the distance still works.
 
 - Distance: factor 7.5 (801f3bb0). The slope runs from 6.05 m away and -0.25 m high to 14 m away and 7.7 m high, both relative to the focus, which is 2.25 m above the feet.
 - Turning: factor 5.0, divided by the distance (801f3f10, 801f4078), so the eye has the same speed in metres near and far. A wall stops the turn (801f4210).
 
 **Turn behind the hero**: a button sets it (byte +0x1d of the stick object), or `LeashEye_RequestTurnBehind`. The place must be free for at least 2.7 m.
-`LeashTurn_Start` 80168ce8 then gives a quick turn. Slow turns, used by the wall search, run at 3 times the remaining angle per second, limited to 2.5 to 4.5 rad/s.
+`LeashTurn_Start` 80168ce8 then gives a quick turn. Slow turns, used by the wall search, keep one speed: 3 times the whole angle per second, limited to 2.5 to 4.5 rad/s,
+set once at the start. They do not stop at the wanted angle but run on until the search slows them down (2.3) or a full circle is done (8016906c).
 
 ### 2.3 Probe in play (FollowProbe)
 
-`FollowProbe_Update` 801669c0. All tests use the collision hulls of the level, a radius of 0.59 m for the eye and 0.1 m for rays. The tests work on a point 1 m nearer
+`FollowProbe_Update` 801669c0. All tests use the collision hulls of the level, a radius of 0.59 m for the eye and 0.1 m for rays (8016399c). The tests work on a point 1 m nearer
 than the eye and the result is moved back by 1 m; this keeps a wall from filling the screen.
 
 1. `FollowProbe_trace_if_blocked` 80166d04: if the eye is in a wall, or has passed through one since the last frame, put it at the first hit seen from the focus.
 2. Is there a clear line from the focus to the eye? (`CameraProbe_IsBlocked` 80163540)
-3. **Search** (80164844). If the view stays blocked for 0.175 s, try places around the focus: the turned direction in steps to one side, then the other
-   (801654a8). A place counts when it is more than 1.5 m away and has a clear line (80165388). Which side comes first depends on where the hero looks (80165030), and
-   the first side gets at most 1 to 8 steps of 45 degrees. After 16 tries a fallback at the shortest distance is taken without a test (80165774).
+3. **Search** (80164844). As soon as the line is blocked, without waiting (80164ba8), try places around the focus, one per frame: the turned direction in steps to one
+   side, then the other (801654a8). A place counts when it is more than 1.5 m away (sideways) and has a clear line (80165388). Which side comes first depends on where the
+   hero looks (80165030), and the first side gets at most 1 to 8 steps of 45 degrees. After 16 tries a fallback at the shortest distance is taken without a test (80165774).
+   A found place starts a slow turn. The turn is slowed down to a stop when the view has become free: at once if the hero stands still, otherwise when it has stayed
+   free for 0.175 s (801649a8).
 4. Push the eye out of a hull it is in (80166b50). If it is then in another one, the eye stays where it was in the last frame.
 5. **Close view** (80167280): when the eye is nearer than 3 m, it is raised by up to 1.5 m, and the point looked at moves away from the wall by up to 0.3 m.
-   With the bow drawn that side step is turned to the aim heading and lifted at most 20 degrees (80167818). Changes are smoothed at 1.8 or 5.4 m/s (80167b60).
+   With the bow drawn that side step is turned to the aim heading, and the point is lifted so that the camera looks down at 20 degrees at most (80167818). Changes are smoothed at 1.8 or 5.4 m/s (80167b60).
 
 ### 2.4 Shots
 
@@ -124,6 +127,7 @@ A shot is a block of 0x8c bytes, copied from the entity ET_CAMERA (type 3). Fiel
 `Ent_CAMERA_Trigger` 80170dc4 starts it, `Ent_CAMERA_Think` 80170e74 counts the times. A newer camera ends an older one. Times start only when a blend has finished.
 
 **Blend** (80165d10, 801660fc): with D the distance between the two places, the way that is left is multiplied each frame by 1 - 1/D, at most 0.95, until 5 mm are left.
+Places less than 1 m apart are therefore cut, not blended.
 The view direction turns along with it, or finishes over 1 s. The blend is cut off after 20 s. The factor is per frame and not scaled, so a blend is slower at 50 Hz.
 The "speed" of the shot is computed first and then replaced by this factor (80165d10); it has practically no effect.
 
@@ -148,7 +152,8 @@ The target is chosen in `Character_FindAimTarget` 80054e20: enemies and breakabl
 One shake at a time; a new one replaces the old one. It moves the eye along the view line by the full strength, and eye and target together by the full strength up and
 down and a tenth of it sideways (80147338). The course is noise from a table of 256 values, read at "rate" values per second.
 
-Strength over time: rise to the peak, fall toward the plateau, plateau, fade (`CameraShake_Step` 80147a98). Above 0.5 the pad rumbles long, above 0.1 short.
+Strength over time: rise to the peak, then fall to the plateau, plateau, fade (`CameraShake_Step` 80147a98). The fall starts at peak **plus** plateau, not at the peak, so the
+strongest moment of preset 5 is 1.5, not 1.0. Above 0.5 the pad rumbles long, above 0.1 short.
 
 | Preset | Seconds | Peak, m | Plateau, m | Rate | Reach, m | Used by |
 |---|---|---|---|---|---|---|
@@ -189,7 +194,7 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
 
 | Number | Value | Where |
 |---|---|---|
-| View angle in play | 45 degrees | 801685c0; reset by each shot (+0x70) |
+| View angle in play | 45 degrees | 801685c0, 80147e50; reset by each shot (+0x70) |
 | Height of the point looked at | 2.25 m | 801488dc, 801685c0, 80146bd4 |
 | Nearest and farthest distance | 6.05 and 14 m | 801f11b0; 6.05 and 14 again in 801f4078; 6.05 in 801f1ee0 |
 | Height at the nearest distance | -0.25 m | sda_m7ce0 |
@@ -197,12 +202,12 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
 | Distance at level start and after `CameraState_ShowPlayer` | 10.025 m | 80147e50; ET_CAMERA +0x48 |
 | Stick: distance, turning | 7.5, 5.0 | 801f3bb0, 801f3f10 |
 | Quick turn | from 45 degrees on it also blends the direction | 80168ce8, 80169488 |
-| Slow turn | 2.5 to 4.5 rad/s | 80168ce8 |
+| Slow turn | 3 x angle per second, 2.5 to 4.5 rad/s | 80168ce8 |
 | Dead zone | 0.75 m for 1.5 s; height 2.0 m for 1.5 s; ground 0.3 m | 801685c0 |
 | Spring levels 0 to 4 (stiffness, damping) | 1, 1 / 3, 1 / 4.5, 1 / 7.5, 3 / 11, 3; play uses 2 | 80167e4c |
 | Prediction | 0.175 s | 80148a10 |
 | Probe radius: eye, ray | 0.59, 0.1 m | 8016399c |
-| Wait before the search | 0.175 s | 80164ba8, 801649a8 |
+| Time the view must stay free before a search turn stops | 0.175 s | 80164ba8, 801649a8 |
 | Smallest distance of a found place | 1.5 m | 80165388 |
 | Close view: begins, highest rise, largest side step | 3, 1.5, 0.3 m | 80167280, 801675dc |
 
@@ -210,11 +215,12 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
 
 1. **Camera farther away or closer.** `Ramp_set_by_x` in 801f11b0 (6.05, -0.25, 14). Change the same limits in 801f4078, and 6.05 / 6.04 in 801f1ee0.
 2. **Higher view for big battles.** Raise the angle in 801f11b0 (0.785 = 45 degrees) or the height -0.25. The debug editor 801f23f8 changes the angle with the pad.
-3. **Wider view.** 45 in 801685c0, and +0x70 of the ET_CAMERA that starts play in each level. The interface is not affected (it is drawn flat).
+3. **Wider view.** 45 in 801685c0 and in `CameraState_ShowPlayer` 80147e50, and +0x70 of the ET_CAMERA that starts play in each level. The interface is not affected (it is drawn flat).
 4. **Camera that turns with the hero.** Set `turn_behind_requested` (+0x25 of the eye) while he walks, or call `LeashEye_TurnToHeading` 801f3204.
 5. **Lock on to an enemy.** Use what the bow does: `CameraState_SetAimHeading(803a871c, heading to the enemy)` in every frame. This also turns off stick turning.
-6. **Faster stick.** Factors 5.0 and 7.5; for a straight response replace the cubic curve 80147d30 (also used by the free camera).
-7. **Camera keeps jumping in tight rooms.** Raise 0.175 in 80164ba8 and 801649a8, or set byte 803a64dc+0x68, which turns the search off.
+6. **Faster stick.** Factors 5.0 and 7.5; for a straight response replace the cubic curve 80147d30 (also used by the free camera and the orbit camera).
+7. **Camera keeps swinging in tight rooms.** The search has no delay; add one in 80164ba8, before `FollowProbe_start_search`. Or set byte 803a64dc+0x68, which turns the
+   search off. The 0.175 s there is not a delay: a higher value lets each swing run longer.
 8. **No close-view offsets.** Byte 803a64dc+0x69 sets them to zero. It also turns off the smallest distance and the smoothing of the eye (80166504).
 9. **New fixed camera.** An entity of type 3 with mode 1, a place, an entity to look at, +0x54 = 1 for a blend and +0x58 for the length. Trigger it by any entity.
 10. **Return to normal play.** A type 3 with mode 5 and the player as target, or let the shot end by its time; the old mode comes back by itself.
