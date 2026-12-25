@@ -70,3 +70,14 @@ ArrowEmitter::ArrowEmitter(int k, u32 n) : B_8032f998(n, k) {
     x34 = new A(0x14, 2);
     for (u32 i = 0; i < n; i++) x10[i].x60 = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_projectile.h"
+SAME_LAYOUT(Projectile, AT(Projectile, x60, Shared_Projectile, kind) && AT(Projectile, x70, Shared_Projectile, effect) &&
+    AT(Projectile, x74, Shared_Projectile, slot));
+SAME_LAYOUT(ProjectileTrailPoint, AT(ProjectileTrailPoint, x, Shared_ProjectileTrailPoint, x) &&
+    AT(ProjectileTrailPoint, y, Shared_ProjectileTrailPoint, y) && AT(ProjectileTrailPoint, z, Shared_ProjectileTrailPoint, z) &&
+    AT(ProjectileTrailPoint, w, Shared_ProjectileTrailPoint, w));
+SAME_SIZE(Projectile, Shared_Projectile);
+SAME_SIZE(ProjectileTrailPoint, Shared_ProjectileTrailPoint);
+SAME_SIZE(ModelTint, Shared_ModelTint);

@@ -3,9 +3,9 @@
 /* Character fields from character_generated.h, skeleton_generated.h, character_hit_800468e0.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct PlayerProgress { char p[0x60]; float f[6][3]; char pa8[0xb0 - 0xa8]; int level[6]; } PlayerProgress;
 typedef struct Skeleton { char p[0x61c]; int battle_table; } Skeleton;
 typedef struct { ActivityData base; int first_motion; char p14[4]; Character *striker; } O;
 extern int sda_m6630;
@@ -39,9 +39,9 @@ int Activity_ImpactInAir_CanGetUp(O *o) {
         if (t->char_type == 0) {
             k = t->weapon_kind; tb = t->progress;
             if (k >= 6) k = 0;
-            j = tb->level[k];
+            j = tb->weapon_tier[k];
             if (j >= 3) j = 0;
-            v = (float)v * tb->f[k][j];
+            v = (float)v * tb->weapon_scale[k][j];
         }
     }
     if (o->base.owner->health.hp > v) return 1;

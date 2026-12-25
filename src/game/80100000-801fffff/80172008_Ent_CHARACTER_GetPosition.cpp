@@ -1,13 +1,11 @@
 /* 80172008 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func GetPosition__13Ent_CHARACTERFv */
 //CPP
-#include "match/ctx.h"
+#include "match/as_ent_classes.h"
 
 typedef float f32;
 #define TEN(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); \
     virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct Vec4 { f32 x, y, z, w; };
-struct Spawner;
-struct ActorInfo;
 struct Actor {
     TEN(a) TEN(b) TEN(c)
     virtual void d0();
@@ -18,13 +16,8 @@ struct Actor {
     virtual void d5();
     virtual Vec4 *GetPosition();    /* vtable slot 0x98 */
 };
-struct Ent_CHARACTER {    /* a place where characters come into the world; constructor 0x80171d28 */
-    char p0[0x14];
-    Vec4 pos;
-    char p24[0x7c - 0x24];
-    Spawner *spawner;
-    ActorInfo *info;
-    Actor *actor;
+/* the shared class with the member function of this file */
+struct Ent_CHARACTER : Shared_Ent_CHARACTER {    /* a place where characters come into the world; constructor 0x80171d28 */
     Vec4 *GetPosition();
 };
-Vec4 *Ent_CHARACTER::GetPosition() { return actor ? actor->GetPosition() : &pos; }
+Vec4 *Ent_CHARACTER::GetPosition() { return actor ? ((Actor *)actor)->GetPosition() : (Vec4 *)pos; }

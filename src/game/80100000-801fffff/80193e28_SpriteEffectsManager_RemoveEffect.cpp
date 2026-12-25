@@ -63,3 +63,11 @@ void SpriteEffectsManager_RemoveEffect(SpriteEffectsManager *o, int *handle) {
     }
     release(o, handle);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_effects_managers.h"
+SAME_LAYOUT(SpriteEffectsManager, AT(SpriteEffectsManager, x4, Shared_SpriteEffectsManager, x4) &&
+    AT(SpriteEffectsManager, count, Shared_SpriteEffectsManager, count) && AT(SpriteEffectsManager, slot, Shared_SpriteEffectsManager, slot) &&
+    AT(SpriteEffectsManager, effect, Shared_SpriteEffectsManager, effect));
+SAME_LAYOUT(Effect, AT(Effect, type, Shared_SpriteEffect, type) && AT(Effect, id, Shared_SpriteEffect, id) &&
+    AT(Effect, system, Shared_SpriteEffect, system));

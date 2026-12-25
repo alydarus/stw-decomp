@@ -6,6 +6,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 #include "match/anim_clip.h"
 
@@ -19,7 +20,6 @@ static inline int rndi(float q) {
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 struct M4 { f32 m[16]; };
 struct Skeleton { char p0[4]; int bone_count; char p8[4]; AnimClip *anim_data[(0x624 - 0xc) / 4]; u8 bone_map; char p625[8]; u8 bone_map9; };
-struct PlayerProgress { char p0[8]; f32 flaming_arrows_time; };    /* 80055720 */
 struct TE { char p0[0xc]; AnimClip *xc; };
 struct Obj;
 struct VO {
@@ -60,7 +60,7 @@ static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y;
 static inline int bflag(Character *o, f32 z)
 {
     int f = 0;
-    if (o->progress && o->progress->flaming_arrows_time != z) f = 1;
+    if (o->progress && o->progress->timers[TIMER_FLAMING_ARROWS] != z) f = 1;
     return f;
 }
 

@@ -22,15 +22,15 @@ struct W {
 struct V4 { float x, y, z, w; void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
-struct PlayerProgress { char p0[8]; float flaming_arrows; };
 extern "C" M44 D_8038b718;
 extern "C" const float sda2_m6b80; /* 0.0f */
 /* functions of this file on the shared Character */
 struct E : Character {
     u8 moving(float k) const {
         u8 r = 0;
-        if (progress && progress->flaming_arrows != k) r = 1;
+        if (progress && progress->timers[TIMER_FLAMING_ARROWS] != k) r = 1;
         return r;
     }
 };

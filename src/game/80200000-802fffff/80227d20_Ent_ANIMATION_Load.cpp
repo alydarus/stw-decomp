@@ -1,6 +1,6 @@
 /* 80227d20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Load__13Ent_ANIMATIONFPUc */
 //CPP
-#include "match/ctx.h"
+#include "match/as_ent_classes.h"
 
 typedef unsigned char u8;
 typedef float f32;
@@ -23,16 +23,16 @@ void RigidBody_Pose(Q *);
 void RigidBody_Reset(Q *);
 void fn_8015f5b0(Lis **);
 }
-struct Ent_ANIMATION {
-    char p0[0x38]; u32 x38; int x3c;
+/* the shared class with the member functions of this file */
+struct Ent_ANIMATION : Shared_Ent_ANIMATION {
     void A() {
-        Q *q = &(*(Q **)D_8038d280)[x3c];
+        Q *q = &(*(Q **)D_8038d280)[body];
         RigidBody_Finish(q, 1);
         q->frame = (int)(q->time / 0.1f);
         RigidBody_Pose(q);
     }
     void B() {
-        Q *q = &(*(Q **)D_8038d280)[x3c];
+        Q *q = &(*(Q **)D_8038d280)[body];
         RigidBody_Reset(q);
         q->visible = 1;
         q->playing = 1;
@@ -52,7 +52,7 @@ struct Ent_ANIMATION {
     u8 *Load(u8 *m);
 };
 u8 *Ent_ANIMATION::Load(u8 *m) {
-    if (x38) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, x38), m[0] != 0);
+    if (parent_id) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, parent_id), m[0] != 0);
     switch (m[1]) {
     case 0: break;
     case 1: A(); break;

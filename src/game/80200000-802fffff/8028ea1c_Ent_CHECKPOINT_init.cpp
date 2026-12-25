@@ -27,3 +27,11 @@ void Ent_CHECKPOINT::init(const Info &i) {
     }
 }
 
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_CHECKPOINT, AT(Ent_CHECKPOINT, info.name, Shared_Ent_CHECKPOINT, name) &&
+    AT(Ent_CHECKPOINT, info.a, Shared_Ent_CHECKPOINT, number) && AT(Ent_CHECKPOINT, info.b, Shared_Ent_CHECKPOINT, character_limit) &&
+    AT(Ent_CHECKPOINT, info.c, Shared_Ent_CHECKPOINT, characters_kept_free) && AT(Ent_CHECKPOINT, info.d, Shared_Ent_CHECKPOINT, path_budget) &&
+    AT(Ent_CHECKPOINT, info.e, Shared_Ent_CHECKPOINT, target_budget) && AT(Ent_CHECKPOINT, info.f, Shared_Ent_CHECKPOINT, walk_budget) &&
+    AT(Ent_CHECKPOINT, s, Shared_Ent_CHECKPOINT, x30));

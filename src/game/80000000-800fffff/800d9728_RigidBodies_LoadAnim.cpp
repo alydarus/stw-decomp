@@ -8,6 +8,7 @@
    SwapIn masks before it shifts: the DOL has seven clean stwbrx at 0x800d9c64.., which this compiler only makes for that spelling here. */
 #include "match/ctx.h"
 #pragma exceptions off
+#include "match/level.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -68,7 +69,6 @@ struct Set { SkeletonBone *bodies; int count; };
 struct Rec { V3 p; f32 w; V4 q; };
 struct Anim { Quat *keys; Vec3 *pos; f32 x8; u16 frames; u16 bodies; f32 travel_length; V3 travel; char p20[0x60 - 0x20]; int aram_address; };
 struct Mgr { char p0[8]; char **names; char pc[4]; Set *sets; char p14[4]; Anim *anims; char p1c[8]; u32 count; };
-struct Level { char p[0x24]; char name[1]; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern "C" {
@@ -176,7 +176,7 @@ extern "C" void RigidBodies_LoadAnim(Mgr *o, char *path) {
     char world[256];
     char full[256], name[256];
     u32 i;
-    if (Sections_GetCurrent(D_80361984)) copy(world, Sections_GetCurrent(D_80361984)->name);
+    if (Sections_GetCurrent(D_80361984)) copy(world, Sections_GetCurrent(D_80361984)->path);
     else copy(world, "");
     strcpy(name, strrchr(path, '\\') + 1);
     char *dot = strrchr(name, '.');

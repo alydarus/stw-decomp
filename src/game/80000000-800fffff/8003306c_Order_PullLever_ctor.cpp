@@ -69,3 +69,12 @@ Order_PullLever::Order_PullLever(const V4 *p, float f, void *k) {
         x64 = *p;
     f94();
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_character_orders.h"
+SAME_LAYOUT(Order_PullLever, AT(Order_PullLever, x14, Shared_Order_PullLever, maker) && AT(Order_PullLever, x18, Shared_Order_PullLever, type) &&
+    AT(Order_PullLever, x20, Shared_Order_PullLever, owner) && AT(Order_PullLever, x24, Shared_Order_PullLever, x24) &&
+    AT(Order_PullLever, x28, Shared_Order_PullLever, x28) && AT(Order_PullLever, x2c, Shared_Order_PullLever, x2c) &&
+    AT(Order_PullLever, x44, Shared_Order_PullLever, x44) && AT(Order_PullLever, x50, Shared_Order_PullLever, squad_filter) &&
+    AT(Order_PullLever, x54, Shared_Order_PullLever, from) && AT(Order_PullLever, x64, Shared_Order_PullLever, place) &&
+    AT(Order_PullLever, x84, Shared_Order_PullLever, yaw) && AT(Order_PullLever, x88, Shared_Order_PullLever, lever));

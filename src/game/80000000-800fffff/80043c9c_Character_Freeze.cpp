@@ -3,11 +3,11 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 typedef unsigned char u8;
 struct Order;
 struct Order { char p0[0xc0]; u8 locked; };
-struct PlayerProgress { Bits8 x0; };
 extern "C" void Character_SetOrder(Character *, Order *, u8);
 extern "C" void Character_Freeze(Character *c, u8 change) {
     c->flags234.b6 = 1;

@@ -7,8 +7,7 @@
    are the hard kind); base class constructor is 80022df4, the last block is 80023b50 */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-/* score and counters as in PlayerProgress_ctor (800565a8) */
-struct PlayerProgress { char p0[0xd0]; char score[0x38]; char counters[0x1d8]; };
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 
 typedef unsigned char u8;
@@ -22,7 +21,7 @@ extern "C" {
 extern Game D_80448bc0;
 extern Character *sda13_m7708;        /* the player */
 void CombatManager_PostShieldBashed(CombatManager *, Character *);
-void ScoreCounters_AddEvent(char *, int);
+void ScoreCounters_AddEvent(StatCounters *, int);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void Tactics_NotifyShieldBash(Health *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
@@ -65,7 +64,7 @@ struct Act21_ShieldBash : CombatActivity {
         if (Victim() == sda13_m7708) {
             D_80448bc0.hit = 1;
             D_80448bc0.hits++;
-            ScoreCounters_AddEvent(victim->progress->counters, 6);
+            ScoreCounters_AddEvent(&victim->progress->score.counters, 6);
         }
     }
 };

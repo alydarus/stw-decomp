@@ -3,6 +3,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 
 typedef unsigned char u8;
@@ -11,7 +12,6 @@ extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 }
-struct PlayerProgress { char p0[0x108]; char effects[4]; };
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
     void Loop(int m, float r) {
@@ -50,13 +50,13 @@ struct Act20_Attack : AttackBase {
     int Pick(int motion);
     Act20_Attack(Character *o, Character *a, const V4 *b, int motion, int k, int c);
 };
-struct Score {
+struct Game {
     char p0[0x750];
     u16 attacks;
     char p752;
     Bits8 x753;
 };
-extern Score score_80448bc0;
+extern Game score_80448bc0;
 extern char noise_8038d9e0[];
 extern Character *sda_m7708;
 extern "C" {
@@ -92,7 +92,7 @@ Act20_Attack::Act20_Attack(Character *o, Character *a, const V4 *b, int motion, 
     if (target == sda_m7708) {
         score_80448bc0.x753.b0 = 1;
         score_80448bc0.attacks++;
-        ScoreCounters_AddEvent(Target()->progress->effects, 6);
+        ScoreCounters_AddEvent(&Target()->progress->score.counters, 6);
     }
     if (target && target->combat_mgr) CombatManager_PostAttacked(target->combat_mgr, o);
 }

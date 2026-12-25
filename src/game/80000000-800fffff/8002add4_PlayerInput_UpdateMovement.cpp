@@ -12,13 +12,9 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 struct Size { int width, height; };
 struct Color { u8 r, g, b, a; };
-struct PlayerProgress {
-    Bits8 x0;
-    char p1[3];
-    float heading;
-};
 struct Pad { int *number; int connected; };
 /* where the stick points, as a direction on the floor and how far it is pushed */
 struct Stick {

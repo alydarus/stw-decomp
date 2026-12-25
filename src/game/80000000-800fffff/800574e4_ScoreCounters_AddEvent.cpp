@@ -1,25 +1,22 @@
 /* 800574e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScoreCounters_AddEvent */
-/* Field names: state, clock, ratio, hits, chain as in 80057c50; level0 to level3: the points of the four grades, which 80058a28 lets run down */
 /* Field names: progress (character_generated.h); score (800585ec). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 struct TF { float v; TF(float x) : v(x) {} };
 struct TI { int n; TI() : n(0) {} };
-struct PlayerProgress { char p0[0xd0]; char score[4]; };     /* 800585ec */
-struct O { int state; char p4[0x16c - 4]; float x16c; char p170[4]; float level0; char p178[0x188 - 0x178]; float level1; char p18c[0x19c - 0x18c]; float level2;
-    char p1a0[0x1b0 - 0x1a0]; float level3; char p1b4[0x1c0 - 0x1b4]; float clock; char p1c4[0x1cc - 0x1c4]; float ratio; int hits; int chain; };
 extern "C" Character *sda_m7708;
 extern "C" void fn_800588c8(void *);
-static inline void add(O *o, float v) {
+static inline void add(StatCounters *o, float v) {
     o->x16c += v;
     o->level0 += v;
     o->level1 += v;
     o->level2 += v;
     o->level3 += v;
 }
-extern "C" void ScoreCounters_AddEvent(O *o, unsigned int e) {
+extern "C" void ScoreCounters_AddEvent(StatCounters *o, unsigned int e) {
     static TF s0(1.0f);
     static TF s1(2.0f);
     static TF s2(-0.1f);
@@ -49,12 +46,12 @@ extern "C" void ScoreCounters_AddEvent(O *o, unsigned int e) {
     switch (e) {
     case 3:
         add(o, s2.v);
-        fn_800588c8(sda_m7708->progress->score);
+        fn_800588c8(&sda_m7708->progress->score);
         c0.n++;
         break;
     case 4:
         add(o, s3.v);
-        fn_800588c8(sda_m7708->progress->score);
+        fn_800588c8(&sda_m7708->progress->score);
         c2.n++;
         break;
     case 7:

@@ -53,3 +53,10 @@ void SquadManager::Think() {
         Entity_trigger_self(current);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(SquadManager, AT(SquadManager, prev, Shared_SquadManager, base.prev) && AT(SquadManager, next, Shared_SquadManager, base.next) &&
+    AT(SquadManager, active, Shared_SquadManager, base.active) && AT(SquadManager, current, Shared_SquadManager, activity) &&
+    AT(SquadManager, squad, Shared_SquadManager, squad));

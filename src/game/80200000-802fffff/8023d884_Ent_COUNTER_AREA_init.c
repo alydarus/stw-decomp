@@ -23,3 +23,12 @@ void Ent_COUNTER_AREA_init(Ent_COUNTER_AREA *self, const CounterSetup *setup) {
     self->setup.below_target = setup->below_target;
     self->count = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_COUNTER_AREA, AT(Ent_COUNTER_AREA, setup.counted, Shared_Ent_COUNTER_AREA, counted) &&
+    AT(Ent_COUNTER_AREA, setup.low, Shared_Ent_COUNTER_AREA, low) && AT(Ent_COUNTER_AREA, setup.low_target, Shared_Ent_COUNTER_AREA, low_target) &&
+    AT(Ent_COUNTER_AREA, setup.high, Shared_Ent_COUNTER_AREA, high) &&
+    AT(Ent_COUNTER_AREA, setup.high_target, Shared_Ent_COUNTER_AREA, high_target) &&
+    AT(Ent_COUNTER_AREA, setup.below_target, Shared_Ent_COUNTER_AREA, below_target) && AT(Ent_COUNTER_AREA, count, Shared_Ent_COUNTER_AREA, count));

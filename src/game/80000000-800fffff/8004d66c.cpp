@@ -3,11 +3,10 @@
 #include "match/ctx.h"
 
 #include "match/N1/critical/ctx_crit.h"
+#include "match/player_progress.h"
 /* the flag bytes of a character, bit by bit */
 struct F8 { unsigned char b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
 #define FB(x) ((F8 *)&(x))
-/* the counters that 800574e4 updates */
-struct PlayerProgress { char p0[0x108]; char tracker[4]; };
 /* IMPACT_LEVEL table of the battle numbers (battlestats_generated.h) */
 struct ImpactRemap { char p0[0x40]; unsigned short levels[9]; };
 struct PowerState {
@@ -62,7 +61,7 @@ static inline void ShowHit(Character *hit, Character *by) {
         }
     }
 }
-static inline char *StatsOf(Character *c) { return ((PlayerProgress *)c->progress)->tracker; }
+static inline StatCounters *StatsOf(Character *c) { return &c->progress->score.counters; }
 /* a raging fighter cannot be hurt; the hit falls back on the other one */
 static inline bool RageTurnsHit(Character *self, Character *a) {
     if (self->power && Rage_is_active(self->power)) {

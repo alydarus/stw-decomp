@@ -4,11 +4,8 @@
    +0x14 and +0x18. Player = sda13_m7708->player (+0xbc), as in 8028c3ac. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
-typedef struct PlayerProgress {
-    u8 p0[0xd0];
-    u8 score[1];
-} PlayerProgress;
 typedef struct Entity_803402A0 {
     u8 p0[0x14];
     int xp;
@@ -28,5 +25,5 @@ void Ent_EXPERIENCE_Trigger(Entity_803402A0 *e) {
     } else if (e->announce != 0) {
         Announcer_play_line(0x15);
     }
-    Score_AddXp(sda13_m7708->progress->score, 0, e->xp, e->text_id, 0, 0, 0);
+    Score_AddXp(&sda13_m7708->progress->score, 0, e->xp, e->text_id, 0, 0, 0);
 }

@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/text_ids.h"
+#include "match/player_progress.h"
 
 
 typedef unsigned char u8;
@@ -16,13 +17,10 @@ typedef struct PadStatus {
 } PadStatus;
 extern PadStatus D_80385970[4];    /* the pads now */
 extern PadStatus D_80385940[4];    /* the pads last frame */
-typedef struct { f32 x, y, z, w; } V4;
 typedef union { struct { int w, h; } s; u32 word[2]; } TextBox;
 typedef union { u32 rgba; struct { u8 r, g, b, a; } c; } Colour;
 typedef struct { int *first; int count; } PadList;
 typedef struct { char p[0x20]; PadList *game_pads; u8 x24; char p25[0x98 - 0x25]; PadList *menu_pads; char p9c[0xc8 - 0x9c]; int xc8; } Game;
-typedef struct { u32 kills; char p4[0x30 - 4]; int total; int pending; } Score;    /* 80057fbc */
-typedef struct { char p[0xd0]; Score score; } PlayerProgress;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Bits;
 typedef struct { char p[0xbc]; PlayerProgress *progress; char pc0[0x233 - 0xc0]; Bits flags233; } Player;
 struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Play(V4 *, int); };

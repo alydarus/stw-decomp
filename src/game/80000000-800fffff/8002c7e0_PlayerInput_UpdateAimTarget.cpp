@@ -15,11 +15,11 @@ struct V3 {
 };
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 static inline V3 operator-(const V3 &a, const V3 &b) { return V3(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct Key { Bits8 b; char p1[11]; };
 struct KeyRef { int *id; int player; };
 struct Input { KeyRef *key; u8 x4; };
-struct PlayerProgress { char p0[8]; f32 x8; };
 /* only the virtual functions of Character; its members are in the shared header */
 struct CharacterCalls {
     virtual void v8();
@@ -82,7 +82,7 @@ static inline u8 Only233b1(const Character *p) {
 /* 0 / 1 value as above (li r0, 0 at 0x8002ca54, clrlwi. at 0x8002ca78) */
 static inline u8 HasXbc(const Character *o) {
     u8 is = 0;
-    if (o->progress && o->progress->x8) is = 1;
+    if (o->progress && o->progress->timers[TIMER_FLAMING_ARROWS]) is = 1;
     return is;
 }
 extern "C" void PlayerInput_UpdateAimTarget(S *s) {

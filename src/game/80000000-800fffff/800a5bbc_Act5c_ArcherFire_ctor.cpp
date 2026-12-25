@@ -6,6 +6,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
@@ -24,7 +25,6 @@ struct T {
 };
 typedef struct OwnM44 { f32 m[16]; } OwnM44;
 typedef struct Skeleton { int x0; int n; char p[0x624 - 8]; u8 map[0x23]; } Skeleton;
-typedef struct PlayerProgress { char p[8]; f32 flaming_arrows; } PlayerProgress;
 typedef struct T6 { char p[6]; u16 uid; } T6;
 extern "C" char D_803c76ec[];
 extern "C" int D_802f56d4[];
@@ -108,7 +108,7 @@ static inline void play(Character *a, int s, f32 t, f32 r, u8 loop) {
 }
 static inline int moving(Character *o) {
     int r = 0;
-    if (o->progress && o->progress->flaming_arrows)
+    if (o->progress && o->progress->timers[TIMER_FLAMING_ARROWS])
         r = 1;
     return r;
 }

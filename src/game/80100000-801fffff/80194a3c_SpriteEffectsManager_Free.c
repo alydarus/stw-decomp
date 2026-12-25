@@ -145,3 +145,14 @@ void SpriteEffectsManager_Free(SpriteEffectsManager *level) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_effects_managers.h"
+SAME_LAYOUT(SpriteEffectsManager, AT(SpriteEffectsManager, buffer, Shared_SpriteEffectsManager, x4) &&
+    AT(SpriteEffectsManager, part[0], Shared_SpriteEffectsManager, sampledData) &&
+    AT(SpriteEffectsManager, part[8], Shared_SpriteEffectsManager, impact) &&
+    AT(SpriteEffectsManager, part[19], Shared_SpriteEffectsManager, sparks) &&
+    AT(SpriteEffectsManager, part[21], Shared_SpriteEffectsManager, shrine) &&
+    AT(SpriteEffectsManager, part[28], Shared_SpriteEffectsManager, ladonDecay) &&
+    AT(SpriteEffectsManager, p1fc0, Shared_SpriteEffectsManager, memoryForSamples) &&
+    AT(SpriteEffectsManager, sound, Shared_SpriteEffectsManager, debug_text));

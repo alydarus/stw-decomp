@@ -2,10 +2,10 @@
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct PlayerProgress { char p[0x10]; float invisible_time; } PlayerProgress;
 typedef struct O { char p[0x2c]; Character *host; char p30[8]; u16 priority; char p3a[2]; Character *target; char p40[0xc]; int state; float timer; u16 taunt_activity; Bits8 f56; } O;
 extern char sda_m6630;
 extern float Rng_float(void *);
@@ -39,7 +39,7 @@ static inline void set(O *o, int s) {
 }
 void IdleModule_set_state(O *o, int s) {
     int old = o->state;
-    if (old == 6 && o->target != 0 && o->target->char_type == 0 && o->target->progress->invisible_time > 0.0f) return;
+    if (old == 6 && o->target != 0 && o->target->char_type == 0 && o->target->progress->timers[TIMER_INVISIBLE] > 0.0f) return;
     if (o->target == 0) s = 0;
     if (old != s) set(o, s);
 }
