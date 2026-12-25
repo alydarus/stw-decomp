@@ -57,6 +57,7 @@ The time step is fixed at 1/60 s (1/50 s in 50 Hz mode). A slow frame makes the 
 | [rendering.md](rendering.md) | Scenery, characters, materials, light, shadow, fog, glow |
 | [sound.md](sound.md) | Samples, voices, sound scripts, speech, music, crowds |
 | [menus_text_save.md](menus_text_save.md) | The menu script, texts, options, unlocks, the memory card |
+| [TRIED.md](TRIED.md) | Which recipes were tried in the running game, and what came out |
 
 Nearly every guide has the same parts: what the system does, its objects, the order of calls in a frame, numbers, **"To change X, look at Y"**, limits, open questions.
 
@@ -152,7 +153,7 @@ Nearly every guide has the same parts: what the system does, its objects, the or
 | The whole set was checked a second time | by a second reader who had not written the guide, statement by statement. About 3 to 9 % of the statements were wrong and are corrected. So expect a few that are still wrong |
 | "Inferred", "not proven" | a conclusion. Check it before you build on it |
 | Purpose of a thing, meaning of a name | often inferred, also where the text does not say so |
-| How a change behaves in the game | **not tested.** No recipe here was tried in a running game, unless it says so |
+| How a change behaves in the game | tried only where a line *Tried in the game* stands; the list with results is [TRIED.md](TRIED.md). All others come from reading the source |
 | "No caller found", "nothing reads it" | a search over all sources; calls through tables can be missed |
 
 Each guide ends with its open questions. Two of them were settled by the later check of the boss tables in [ai.md](ai.md):

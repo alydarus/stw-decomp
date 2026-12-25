@@ -226,7 +226,7 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
 8. **No close-view offsets.** Byte 803a64dc+0x69 sets them to zero. It also turns off the smallest distance and the smoothing of the eye (80166504).
 9. **New fixed camera.** An entity of type 3 with mode 1, a place, an entity to look at, +0x54 = 1 for a blend and +0x58 for the length. Trigger it by any entity.
    *Tried in the game: works. Blend from the play camera in about one second, then exactly the place and the 60 degrees of the record.*
-10. **Return to normal play.** A type 3 with mode 5 and the player as target, or, only after a shot with mode 4 or 8, let it end by its time. After modes 0 and 1 the old mode does not come back by itself.
+10. **Return to normal play.** A type 3 with mode 5 and the player as target, started by the shot when it ends (its target, +0x28). After a shot of mode 0 or 1 the old mode does not come back by itself.
    *Tried in the game: a fixed shot (mode 1) that ends by its time does **not** bring the play camera back: the picture stayed at the shot, because mode 1 was remembered as the last play mode (2.0). It works when the shot starts a type 3 record of mode 5 as its target (+0x28): 2 s after the blend the play camera was back.*
 11. **Less shake.** Scale the result of 80147a98 where 80147338 uses it. Scaling inside 80147a98 before its end also weakens the rumble of the pad.
 12. **Shake at a place of your own.** 801472cc with a preset that has a reach (0, 2, 3 or 5).

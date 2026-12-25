@@ -180,8 +180,8 @@ All of them are words in the records of `TEST.ENT` unless noted. The most useful
 | Bodies and reserve from a checkpoint on | 136: +0x3c, +0x40 | count |
 | Path searches per frame, from a checkpoint on | 136: +0x44, +0x48, +0x4c | count; at least 20, 5, 5 are used (8028eaf8) |
 | Damage area | 32: +0x44 damage, +0x48 pause | health points, seconds |
-| Explosion | 27: +0x38 damage, +0x3c radius | health points, metres |
-| Timer | 34: +0x3c, +0x40 from-to, +0x44 = 1 once | seconds (float) |
+| Explosion | 27: +0x38 damage, +0x3c radius | health points, metres. *Tried in the game: 100 damage, radius 10 m took 90 from the hero at 1 m, 52 at 4 m, 13 at 7 m, nothing at 12 m* |
+| Timer | 34: +0x3c, +0x40 from-to, +0x44 = 1 once | seconds (float). *Tried in the game: right* |
 | Delays of a multi-manager | 8: +0x3c, 26 floats, then 26 targets | seconds |
 | Chance of a pickup | 134: +0x38 | percent |
 | Health of a destructible | table behind the pointer at 804797e0, by kind (record +0x38) | health points |
