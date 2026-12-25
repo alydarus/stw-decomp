@@ -38,12 +38,12 @@ void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
 struct Ent_SHRINE : UpdateListEntity {
     char p20[0x4c - 0x20];
     Order *order;
+    virtual ~Ent_SHRINE();                      /* +7c 80232b6c, writes the class table */
     virtual void Trigger(EntityInterface *by);
     virtual void Start();                       /* +10 80232c8c */
     virtual void Stop();                        /* +14 80232e10 */
     virtual void OnMasterEnable();              /* +1c 802331e8 */
     virtual void OnMasterDisable();             /* +20 80233228 */
-    virtual ~Ent_SHRINE();                      /* +7c 80232b6c */
     virtual u8 *Load(u8 *);                     /* +8c 80233610 */
     virtual u8 *Save(u8 *, int *);              /* +90 80233684 */
     virtual V *GetPosition();                   /* +98 8001e53c */

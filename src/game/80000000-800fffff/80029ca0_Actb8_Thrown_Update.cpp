@@ -30,7 +30,8 @@ static inline OwnM44 *bone(Character *o, int id) {
 }
 struct Actb8_Thrown : Activity {
     char p10[0x10]; Character *x20; unsigned int x24; float x28; int x2c; signed char x30;
-    void Update();
+    virtual ~Actb8_Thrown();    /* 0x80029c04, writes the class table */
+    virtual void Update();
     bool valid() { if (x20 == 0) return false; if (x24 != ((Character *)x20)->uid) { x20 = 0; return false; } return true; }
 };
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Actb8_Thrown *, const V4 *);

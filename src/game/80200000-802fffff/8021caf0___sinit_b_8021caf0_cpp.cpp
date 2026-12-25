@@ -13,6 +13,8 @@
  * GC 8021c888 in 8021c7bc addresses D_803e022c from another function.
  * GC 8021cc6c stfs f8, 0xc(r31) stores the unset fourth component of the three-float constructor.
  * GC 8021c800 loads the unit base; 8021c850/8021c858/8021c888/8021c890 select the four 0x60-byte objects at +0xac/+0x4c/+0x16c/+0x10c.
+
+ * 8021c7bc ShrineEffects_Update (worker FP) reaches the four objects from the unit base too, so it stands in this file.
  */
 #include "match/ctx.h"
 
@@ -57,14 +59,14 @@ struct O_8021caf0 {
     V4 x10;
     V4 x20;
     V4 x30;
-    f32 x40, x44, x48, x4c;
+    f32 x40, x44, interval_min, interval_max;
     GC4 x50;
     GC4 x54;
     u8 x58, x59, x5a, x5b;
     u16 x5c, x5e;
     O_8021caf0(const V4 &a, const V4 &b, const V4 &c, const V4 &d, f32 e, f32 f, f32 g, f32 h, GC4 k0, GC4 k1,
                u8 m, u8 n, u8 o, u8 p, u16 q, u16 r)
-        : x0(a), x10(b), x20(c), x30(d), x40(e), x44(f), x48(g), x4c(h), x50(k0), x54(k1), x58(m), x59(n), x5a(o),
+        : x0(a), x10(b), x20(c), x30(d), x40(e), x44(f), interval_min(g), interval_max(h), x50(k0), x54(k1), x58(m), x59(n), x5a(o),
           x5b(p), x5c(q), x5e(r) {}
 };
 
@@ -84,3 +86,61 @@ O_8021caf0 D_803e01cc(V4(-1.0f, -1.0f, -1.0f), V4(1.0f, 1.0f, 1.0f), V4(0.0f, 0.
                              1.0f, 1.0f, 0.01f, 0.02f, sda2_m3e10, sda2_m3e0c, 0x1e, 0x28, 3, 3, 10, 20);
 O_8021caf0 D_803e022c(V4(-2.0f, -2.0f, -2.0f), V4(2.0f, 2.0f, 2.0f), V4(0.0f, 0.0f, 0.0f), V4(0.0f, 0.0f, 0.0f),
                              1.0f, 1.0f, 0.01f, 0.02f, sda2_m3e10, sda2_m3e0c, 0x28, 0x3c, 3, 3, 10, 20);
+
+struct V3 { f32 x, y, z; };
+struct B8 { u8 b[8]; };
+struct E {
+    char p[0x18];
+    int kind;
+    f32 dust_timer;
+    u8 alt_dust_time;
+};
+struct L { char p[4]; int x4; char p8[4]; E **xc; };
+extern "C" {
+extern char sda_m6630[8];
+extern void *sda_m6a54;
+f32 Rng_float(void *);
+void SpriteEffectsManager_StartMagicDust(void *, E *, V3 *, O_8021caf0 *, B8 *);
+}
+extern "C" void ShrineEffects_Update(L *l, int unused, float dt) {
+    int n;
+    E *e;
+    int i;
+    O_8021caf0 *c;
+    float lo;
+    for (i = 0; i < l->x4; i++) {
+        e = l->xc[i];
+        if (e->kind == 0) {
+            if ((float)e->alt_dust_time > 0.0f) c = &D_803e016c;
+            else c = &D_803e010c;
+        } else {
+            if ((float)e->alt_dust_time > 0.0f) c = &D_803e022c;
+            else c = &D_803e01cc;
+        }
+        if (e->dust_timer <= 0.0f) {
+            B8 z;
+            V3 v;
+            lo = c->interval_min;
+            e->dust_timer = (c->interval_max - lo) * Rng_float(sda_m6630) + lo;
+            z.b[0] = 0;
+            z.b[1] = 0;
+            z.b[2] = 0;
+            z.b[3] = 0;
+            z.b[4] = 0;
+            z.b[5] = 0;
+            z.b[6] = 0;
+            z.b[7] = 0;
+            v.x = 1.0f;
+            v.y = 1.0f;
+            v.z = 1.0f;
+            SpriteEffectsManager_StartMagicDust(sda_m6a54, e, &v, c, &z);
+        }
+        e->dust_timer -= dt;
+        {
+            n = (float)e->alt_dust_time - dt;
+            e->alt_dust_time = n;
+            if ((float)(u8)n < 0.0f) e->alt_dust_time = 0;
+        }
+    }
+}
+
