@@ -21,7 +21,7 @@ extern char *sda_m7538;
 extern "C" u8 Grid_ClipMove(void *, Character *, V3 *, V4 *, V3 *, f32);
 extern "C" u8 GridElement_ClipMove(void *, Character *, V3 *, V4 *, V3 *, f32);
 extern "C" void Character_OnWallContact(Character *, V3 *);
-extern "C" void fn_80089a44(void *, f32 *);
+extern "C" void Path_OnWallContact(void *, f32 *);
 extern "C" void Character_UpdateGround(Character *);
 static inline void clampr(f32 *v, f32 lo, f32 hi) {
 if (*v < lo) *v = lo;
@@ -82,7 +82,7 @@ extern "C" void Character_ResolveWorldCollision(Character *o) {
         o->wall_normal.y = 1.0f;
         o->wall_normal.z = 0.0f;
         o->flags235.b2 = 1;
-        fn_80089a44(&o->path, &o->ground_normal.x);
+        Path_OnWallContact(&o->path, &o->ground_normal.x);
     } else {
         static f32 kc = 0.1f;
         o->wall_time -= kc * D_80360434.dt;

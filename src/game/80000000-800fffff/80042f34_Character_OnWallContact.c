@@ -10,7 +10,7 @@ extern float D_80360434[];
 extern u8 HullSet_ContainsPoint(void *, V3 *, int, float);
 extern void Activities_StartWallImpact(struct Bits8 *, V4 *);
 extern void Tactics_BlockPlacesOpposite(void *, V4 *);
-extern void fn_80089a44(void *, V4 *);
+extern void Path_OnWallContact(void *, V4 *);
 static inline void set3(V3 *v, float x, float y, float z) {
     v->x = x;
     v->y = y;
@@ -41,5 +41,5 @@ void Character_OnWallContact(Character *o, V4 *p) {
     o->wall_normal.y = p->y;
     o->wall_normal.z = p->z;
     o->wall_normal.w = p->w;
-    fn_80089a44(&o->path, p);
+    Path_OnWallContact(&o->path, p);
 }
