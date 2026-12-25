@@ -204,7 +204,7 @@ The entity manager has its own clock (+0x40) and frame counter (+0x44), advanced
 2. **Start directly in a level**: set `start_section` to the level's name, and `CHECKPOINT=` in `[init]` for the checkpoint. In the PC version swap the calls of `ParseCommandLine` and `LoadSections` in `main` 800df0c8 and let
    `-level` replace `start_section`; then `-level NAME -checkpoint N` works.
 3. **Skip the loading picture**: remove the `fe_load` entry in `EntityManager_change_level` 8006b350.
-4. **Higher frame rate in the PC version**: do not simply raise the rate; many counters count frames, not seconds (spawner delays, tutorial, menus). Safer: keep 60 steps per second and
+4. **Higher frame rate in the PC version**: do not simply raise the rate; many counters count frames, not seconds (tutorial, menus, strike meter; the delay of a spawner is turned from seconds into frames when the level is loaded). Safer: keep 60 steps per second and
    draw in-between pictures from the positions of two steps.
 5. **Frame limiter**: `Video_SwapBuffers` 8000664c, the `VIWaitForRetrace` call.
 6. **Different slow motion**: 80055d18, 801dfb10. Every user must set both +0x08 and +0x0c and set them back.

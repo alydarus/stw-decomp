@@ -6,7 +6,7 @@ This list is for the PC version: each fault can become a switch "as original / f
 **How sure**: *code* = the fault is proved from the code (and the shipped data where they are named). *inferred* = the behaviour is proved, but that it was not intended is my conclusion.
 Nothing here was tried in a running game. "What the player sees" follows from the code.
 **Balance** = would a fix make the game easier or harder.
-Entries 1 to 22 were checked twice: in the source and in the machine code, the constants or the texts of main.dol. For 16, 19 and 20 and the spawner and camera part of 7 the second check was
+Entries 1 to 22 were checked twice: in the source and in the machine code, the constants or the texts of main.dol. For 16, 19 and 20 and the camera part of 7 the second check was
 made in the source only, or by another writer. The entries from 23 on were read once.
 
 Good defaults for a PC version: always fix everything in section 4 and entries 2, 14, 16 and 21; put all entries with "yes" under balance behind one switch "original rules".
@@ -21,7 +21,7 @@ Good defaults for a PC version: always fix everything in section 4 and entries 2
 | 4 | 1 to 9 points put into power do nothing | 800565a8 | code | every player who does not fill it | yes, easier |
 | 5 | A character close to the camera disappears as a whole | 800477d0, 80090140 | code, intention open | often in a crowd | no |
 | 6 | Combos pay more than their hits: broken combos are added to the next good one | 80058a28, 800588c8 | code, intention inferred | all the time | yes, slightly harder |
-| 7 | In 50 Hz mode the strike meter lasts longer, spawners wait longer, camera blends are slower | 801ede30, 801729d8, 801660fc | code | always at 50 Hz | yes |
+| 7 | In 50 Hz mode the strike meter lasts longer and camera blends are slower | 801ede30, 801660fc | code | always at 50 Hz | yes |
 | 8 | Elektra and the ranged gladiators use their short throw from 9 m instead of 5.5 m | 800e8bf0 | code | each fight with them | yes |
 | 9 | Some effects of the level (smoke, sparks) come from one point after another instead of from all points together | 8009d200 and the data | code and data | 74 emitters | no |
 | 10 | A man who is let go because his holder was hit flies nearly twice as fast as meant | 80029264, 80027898 | code | when a holder is interrupted | yes, little |
@@ -45,6 +45,7 @@ So walking starts at 0.35 + 0.35 / 1.538 = about 0.58 of the way. Running (0.8) 
 does it once: that is why I think it is a mistake. These shares are of the value the controller library hands over; `PADClampCircle`, called in 800894fc, has already cut off the first 15 of about 71 steps, on purpose, against drift. Along one axis walking therefore starts at about two thirds of the whole way (15 + 0.58 x 56 = 47 of 71); without the second check it would be about half (35 of 71).
 It may also have been meant to ask for a firm push; the code cannot tell. A separate step of 0.08 already guards against jitter. Smallest fix: compare the stretched value with 0 (above 0), or do not stretch. Also set it to 0 below the dead zone: today a value under 0.35
 is kept unstretched.
+*Seen in the game: yes. With the stick pushed out slowly, the hero stood still at 0.52 and walked at 0.59 of the way; he ran from 0.875 on (0.80 was still walking).*
 
 **2. Lines are cut off.** Group 2 (speech without a place) keeps the priority of the running line in 803a9268[2]. `SoundStreams_Update` 8015c424 copies it from 803a9290[2] when the line starts,
 but `EffectF2_Start` 80157174 never writes it there. A search over the whole program found no other writer. The line therefore counts as 0, and a battle cry (group 3) or
@@ -52,9 +53,11 @@ another line wins. Fix: in 80157174 store the priority in 803a9290[group], as 80
 
 **3. Rage ends, damage ends.** `PlayerProgress_EndRageTimer` 80055ac8 calls `PlayerProgress_InitScaleTables` 800567d0, which puts all damage factors back to normal. These are the factors that the damage
 pickup (timer 3) had raised to 2, 3 and 4 (80056778). The rage pickup never changed them. Fix: remove the call, or call it only when timer 3 is 0.
+*Seen in the game: yes. Damage factors 2, 3, 4 fell to 1, 2, 3 in the moment the rage ended, with 30.5 s left on the damage pickup.*
 
 **4. Power points.** The constructor 800565a8 adds 13.3 health for every health point. Damage counts for every point too (800567d0). For power it asks "is it exactly 10?" and then gives 100. Fix: 10 for each point.
 With 10 points nothing changes. If you prefer the original rule, tell the player in the menu.
+*Seen in the game: yes. 9 points: power 200, the same as with 0; 10 points: 300.*
 
 **5. Vanishing characters.** `Frustum_ClassifyBox` 80090140 returns 1 when a box crosses the near plane, 2 for the far plane, 3 for a side plane, 4 for fully inside. `Character_TestVisible` 800477d0 draws only for 3 and 4.
 The near plane lies 1 m in front of the camera. The box is the whole body plus 0.2 m, so a man is dropped before his nearest part reaches the plane. The far plane does the same, but there the fog hides it. It may have been a decision,
@@ -62,9 +65,10 @@ to avoid seeing the inside of a body. Fix: accept 1 and 2 as well; the chip clip
 
 **6. Combo score.** Each hit adds to `combo_score` (8005875c). When the time is up, a combo of 5 or more is paid and the score is cleared. A shorter one only clears the *number* of hits (80058a28; the same in 800588c8). Its points stay
 and are paid with the next real combo. Fix: clear both.
+*Seen in the game: yes. In a fight of 59 kills made mostly with single hits, 35 of 57 memory pictures showed a finished combo whose points were kept. They grew to 675 and were then paid with one combo.*
 
-**7. Frames instead of seconds.** At 50 Hz one second has 50 steps. These count steps: the strike meter, 8 per step (801ede30); the wait of the refilling spawner (801729d8); camera blends (801660fc); the filling of life and power bars.
-Shots of soldiers are converted correctly (8012cc24). A PC version that keeps 60 steps per second has no problem. Fix: scale by step x 60.
+**7. Frames instead of seconds.** At 50 Hz one second has 50 steps. These count steps: the strike meter, 8 per step (801ede30); camera blends (801660fc); the filling of life and power bars.
+Shots of soldiers (8012cc24) and the delay of spawners (80269904, at load) are converted correctly. A PC version that keeps 60 steps per second has no problem. Fix: scale by step x 60.
 
 **8. Range of a thrown attack.** In 800e8bf0 the case for ATTACK8 sets 5.5 and then runs on into the case for ATTACK9, which sets 9. A remark in battle.txt says that 5.5 was meant. Fix: end the first case there. Both cases also need the time of clip 0x54,
 so keep that part for both. Only the two types ELEKTRA and GLADIATOR_RANGED use it.
