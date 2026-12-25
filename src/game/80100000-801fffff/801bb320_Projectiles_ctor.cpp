@@ -41,6 +41,7 @@ struct V4 {
 struct M44 {
     f32 m[4][4];
     M44() {}
+    static const M44 &Identity() { static M44 ident(1.0f); return ident; }    /* one object for the whole program, 8034c0fc */
     M44(f32 d) {
         m[0][0] = d; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
         m[1][0] = 0.0f; m[1][1] = d; m[1][2] = 0.0f; m[1][3] = 0.0f;
@@ -277,8 +278,7 @@ void Emitter_801aff4c::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -312,8 +312,7 @@ void Emitter_801b017c::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -327,8 +326,7 @@ void Emitter_801b017c::Update() {
 void Emitter_801b03ac::Update() {
     float dt = D_80360434.x4;
     Projectile *p;
-    static M44 ident(1.0f);
-    M44 m = ident;
+    M44 m = M44::Identity();
     p = list;
     used = 0;
     for (; p; p = p->next) {
@@ -447,8 +445,7 @@ void Emitter_801b0b8c::Update() {
     Projectile *p;
     dy = dt * (g * dt);
     dv = gravity * dt;
-    static M44 ident(1.0f);
-    M44 m = ident;
+    M44 m = M44::Identity();
     p = list;
     used = 0;
     for (; p; p = p->next) {
@@ -576,8 +573,7 @@ void Emitter_801b0f8c::Update() {
                 p->pos.z += dz;
             }
         }
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -652,8 +648,7 @@ void Emitter_801b1718::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
