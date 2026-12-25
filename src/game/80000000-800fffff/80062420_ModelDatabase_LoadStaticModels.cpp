@@ -2,6 +2,7 @@
 /* Field names: level goes to sda_m7508, the number of the level (800db568) */
 //CPP
 #include "match/ctx.h"
+#include "match/level.h"
 
 /* Loads the static models (model_database.cpp): the names file MODELS.LAN, then MODELS.BIN with its header, the mesh
    records and the mesh data. Classes and helpers as in the exact siblings 8006199c, 800614dc, 80061e04 and 80062b00. */
@@ -30,7 +31,6 @@ struct PackedFile {
     }
 };
 struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); void *buffer; };
-struct Level { char p0[0x24]; char name[1]; };
 struct Mesh { char p[0xc]; };
 struct Header { u32 size, x4, count, special, level; };
 struct Record { u32 x0, x4; s16 slot; u16 xa; u32 xc; };
@@ -114,7 +114,7 @@ void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)
     char path[0x100];
     char name[0x100];
     char full[0x100];
-    if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984)->name);
+    if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984)->path);
     else scpy(name, "");
     strcat(name, "WORLD");
     char binFile[] = "\\MODELS.BIN";
