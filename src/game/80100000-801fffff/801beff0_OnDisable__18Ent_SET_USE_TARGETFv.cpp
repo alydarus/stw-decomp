@@ -21,7 +21,7 @@ struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be swit
     EntityInterface *prev, *next;    /* list of the active ones, 0x80066840 */
     u8 active;
 };
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern "C" {
 void Entity_remove_from_update_list(EntityInterface *);    /* switches an entity off */
 u8 UseClip_IsCurrentCutscene(EntityInterface *);

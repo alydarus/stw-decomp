@@ -80,7 +80,7 @@ inline static void Add(V3 *d, const V3 *a, const V3 *b) {
     f32 y = a->y + b->y;
     d->x = x; d->y = y; d->z = z;
 }
-extern unsigned int D_804575a0[];
+extern void *D_804575a0[];
 extern C D_803849c8;
 extern L *D_80339b10[3];
 extern char D_8038d9e0[];

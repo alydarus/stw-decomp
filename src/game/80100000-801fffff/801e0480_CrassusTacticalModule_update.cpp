@@ -56,7 +56,8 @@ static inline f32 LenSqV(V v) { return LenSqP(&v); }
 struct Module {
     virtual void v0(); virtual void v1(); virtual u8 ready(); virtual EntityInterface *pick();
 };
-extern struct { char p[0x753]; Bits8 f; } D_80448bc0;
+struct S_80448bc0 { char p[0x753]; Bits8 f; };
+extern S_80448bc0 D_80448bc0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302ac0 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",

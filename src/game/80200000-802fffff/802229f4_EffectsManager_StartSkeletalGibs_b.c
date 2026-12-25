@@ -11,7 +11,7 @@ typedef struct { Mtx m; f32 pad[4]; } M64;
 typedef struct Skeleton { u8 pad0[4]; int w4; u8 pad8[0x624 - 8]; u8 map[0x23]; } Skeleton;
 /* a Character (include/include/w6_types.h): position at +0x14, skeleton and bone matrices at +0x188/+0x18c */
 extern Mtx D_803e2f14;
-extern unsigned D_804575a0[];
+extern void *D_804575a0[];
 #include "match/camera.h"
 extern void *sda_m6a54;
 extern const RGB sda2_m3c30;

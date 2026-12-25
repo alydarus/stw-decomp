@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef struct PlayerProgress { char p0[8]; float timers[7]; u8 counting; } PlayerProgress;
 typedef struct Clock { float now, step, x8; } Clock;
 typedef struct Hud { char p0[0xd0]; char bar[0x214]; } Hud;
-extern unsigned int D_804575a0[];
+extern void *D_804575a0[];
 extern Clock D_80360434;
 extern Hud *sda_m7504;
 extern void *sda_m7708;

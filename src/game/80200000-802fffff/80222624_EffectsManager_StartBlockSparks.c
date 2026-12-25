@@ -9,7 +9,7 @@
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[0x1c]; V3 v; } G;
 extern G D_803849c8;
-extern unsigned D_804575a0[];
+extern void *D_804575a0[];
 extern void EffectsManager_StartHitSparks(void *, const V3 *, V3 *);
 extern void WorldSparks_Start(char *, const V3 *, int, int, void *, V3 *);
 static inline void set3(V3 *t, float x, float y, float z) { t->x = x; t->y = y; t->z = z; }

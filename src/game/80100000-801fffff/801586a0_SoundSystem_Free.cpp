@@ -79,7 +79,7 @@ extern char *sda13_m6c94;
 extern Hold *sda13_m6d88;
 extern void *sda13_m6d84;
 extern int sda13_m6cfc;
-extern int sda13_m6d9c; extern void *sda13_m6d98; extern void *sda13_m6d94; extern void *sda13_m6d90; extern void *sda13_m6d8c;
+extern void *sda13_m6d9c; extern void *sda13_m6d98; extern void *sda13_m6d94; extern void *sda13_m6d90; extern void *sda13_m6d8c;
 extern int sda13_m6d24, sda13_m6d20, sda13_m6d1c, sda13_m6d18, sda13_m6d14;
 extern int sda13_m6d10, sda13_m6d0c, sda13_m6d08, sda13_m6d04, sda13_m6d00;
 extern u8 sda13_m6cf8[5];

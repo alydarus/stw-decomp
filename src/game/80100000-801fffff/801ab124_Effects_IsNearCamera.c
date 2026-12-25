@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
-extern unsigned D_804575a0[];
+extern void *D_804575a0[];
 typedef struct { char p0[0x1c]; V3 position; } Camera;
 extern Camera D_803849c8;
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }

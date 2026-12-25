@@ -45,7 +45,7 @@ extern "C" {
 extern G_8035b330 D_8035b330;
 extern L_80361bf8 D_80361bf8;
 extern M_8038d3c8 D_8038d3c8;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern T_80360434 D_80360434;
 extern u8 sda_m7068[2];
 extern u16 sda_m7ff4;

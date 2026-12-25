@@ -22,7 +22,7 @@ extern "C" {
 extern GameState D_8038d3c8;
 extern Mission D_8038d9e0;
 extern DebugMenu D_803a64dc;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern Menus *sda_m7500;
 extern Display *sda_m7504;
 void Hide__7DisplayFv(Display *);
