@@ -227,7 +227,6 @@ and the second number after copies or after waking the dead (8025f37c). If fewer
 | 4 | 15 / 10 s | copies 10 %, the dead 40 %, fire trail 50 % | |
 
 In phases 3 and 4 the dice are thrown a second time if the attack is the same as the last one (8025fad0, 8025fb80; a fire trail with more than 80 is kept).
-After copies or the dead another table counts: 20, 20, 0, 15, 10 s by phase (8025f37c).
 At any time he also breaks free when the player is within 4 m and Ares is hit too often in a row or has lost 600 health; and he jumps when the player rolls within 4 m (8025f43c). This needs the jump places `<name>_m1` to `_m5` in the level (8025d2e4); a jump goes only to a place more than 20 m away (8025d898).
 Awakened helpers at one time: 3, 6, 9 or 12, with more than 70 %, 40 %, 10 % or less health (8025fc38). While they fight, and after a jump that brought him away, he keeps 8 m away until the player comes nearer than that. Dead helpers may drop health for the player: 20 to 100 % by type, 20 % more if he has less than half his health; some types never. Dead archers drop arrows (802600b4).
 
