@@ -7,6 +7,6 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();
-    virtual void Run(int a, int b);    /* 0x800f4614 */
+    virtual void Run(void *, void *);    /* 0x800f4614 */
 };
 Action::~Action() {}

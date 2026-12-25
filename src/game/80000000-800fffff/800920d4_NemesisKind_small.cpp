@@ -8,7 +8,7 @@ struct NemesisKind : CharacterKind {
     char p54[0x654];
     Character *character;    /* only one at a time */
     virtual void Remove(Character *);    /* +4c 0x800927dc */
-    virtual void vf50(Character *);    /* +50 0x800927e8 */
+    virtual void AddExisting(Character *);    /* +50 0x800927e8 */
     virtual void DrawShadow();    /* +58 0x800920d4 */
     virtual void vf5c();    /* +5c 0x800920d8 */
     virtual ~NemesisKind();    /* +44 0x800925ac */
@@ -21,7 +21,7 @@ struct NemesisKind : CharacterKind {
 void NemesisKind::Remove(Character *c) {
     character = 0;
 }    /* 0x800927dc */
-void NemesisKind::vf50(Character *c) {
+void NemesisKind::AddExisting(Character *c) {
     if (character == 0) character = c;
 }    /* 0x800927e8 */
 void NemesisKind::DrawShadow() {}    /* 0x800920d4 */

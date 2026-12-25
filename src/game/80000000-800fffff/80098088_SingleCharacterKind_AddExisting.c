@@ -6,6 +6,6 @@ typedef struct SingleCharacterKind {
     char p0[0xf58];
     Character *character;    /* only one at a time */
 } SingleCharacterKind;
-void SingleCharacterKind_AddExisting(SingleCharacterKind *kind, Character *c) {
+void AddExisting__19SingleCharacterKindFP9Character(SingleCharacterKind *kind, Character *c) {
     if (kind->character == 0) kind->character = c;
 }

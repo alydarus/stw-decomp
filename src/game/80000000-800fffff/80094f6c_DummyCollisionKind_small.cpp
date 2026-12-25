@@ -8,7 +8,7 @@ struct DummyCollisionKind : CharacterKind {
     char p54[0x21c];
     CharacterList list;
     virtual void Remove(Character *);    /* +4c 0x80095240 */
-    virtual void vf50(Character *);    /* +50 0x800952ac */
+    virtual void AddExisting(Character *);    /* +50 0x800952ac */
     virtual void Draw();    /* +54 0x80094f6c */
     virtual void DrawShadow();    /* +58 0x80094f70 */
     virtual void vf5c();    /* +5c 0x80094f74 */
@@ -21,7 +21,7 @@ struct DummyCollisionKind : CharacterKind {
 void DummyCollisionKind::Remove(Character *c) {
     list.Unlink(c);
 }    /* 0x80095240 */
-void DummyCollisionKind::vf50(Character *c) {
+void DummyCollisionKind::AddExisting(Character *c) {
     list.Append(c);
 }    /* 0x800952ac */
 void DummyCollisionKind::Draw() {}    /* 0x80094f6c */

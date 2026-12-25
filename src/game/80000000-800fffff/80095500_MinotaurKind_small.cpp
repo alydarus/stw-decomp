@@ -8,7 +8,7 @@ struct MinotaurKind : CharacterKind {
     char p54[0x654];
     Character *character;    /* only one at a time */
     virtual void Remove(Character *);    /* +4c 0x800958e0 */
-    virtual void vf50(Character *);    /* +50 0x800958ec */
+    virtual void AddExisting(Character *);    /* +50 0x800958ec */
     virtual void vf5c();    /* +5c 0x80095500 */
     virtual void vf64();    /* +64 0x80098a1c */
     virtual ~MinotaurKind();    /* +44 0x80095750 */
@@ -21,7 +21,7 @@ struct MinotaurKind : CharacterKind {
 void MinotaurKind::Remove(Character *c) {
     character = 0;
 }    /* 0x800958e0 */
-void MinotaurKind::vf50(Character *c) {
+void MinotaurKind::AddExisting(Character *c) {
     if (character == 0) character = c;
 }    /* 0x800958ec */
 void MinotaurKind::vf5c() {}    /* 0x80095500 */

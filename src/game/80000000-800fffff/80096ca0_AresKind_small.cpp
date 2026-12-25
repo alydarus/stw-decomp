@@ -9,7 +9,7 @@ struct AresKind : CharacterKind {
     virtual ~AresKind();    /* +44 0x800970b4 */
     virtual void Add(Character *);    /* +48 0x80097238 */
     virtual void Remove(Character *);    /* +4c 0x80097310 */
-    virtual void vf50(Character *);    /* +50 0x8009739c */
+    virtual void AddExisting(Character *);    /* +50 0x8009739c */
     virtual void Draw();    /* +54 0x800969d8 */
     virtual void DrawShadow();    /* +58 0x80096c10 */
     virtual void UpdateAll();    /* +60 0x80096900 */

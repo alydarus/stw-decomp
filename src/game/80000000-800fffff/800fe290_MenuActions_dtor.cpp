@@ -15,13 +15,13 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();                /* 0x800f5024 */
-    virtual void Run(int a, int b);
+    virtual void Run(void *, void *);
 };
 struct MenuActions : Action {
     UNI_STRING name;
     ActionList actions;
     virtual ~MenuActions();
-    virtual void Run(int a, int b);    /* 0x80105ff8 */
+    virtual void Run(void *, void *);    /* 0x80105ff8 */
 
 };
 MenuActions::~MenuActions() {}

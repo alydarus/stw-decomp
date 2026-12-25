@@ -9,7 +9,7 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();                /* 0x800f5024 */
-    virtual void Run(int a, int b);    /* 0x800f4614 */
+    virtual void Run(void *, void *);    /* 0x800f4614 */
 };
 struct Effect {
     virtual ~Effect();
@@ -18,7 +18,7 @@ struct SpeakAction : Action {
     char name[0x80];
     Effect *effects;
     virtual ~SpeakAction();
-    virtual void Run(int a, int b);    /* 0x800f3614 */
+    virtual void Run(void *, void *);    /* 0x800f3614 */
 };
 SpeakAction::~SpeakAction() {
     if (effects) {

@@ -7,7 +7,7 @@
 
 extern const char D_80339924[];
 
-StaticModel *MedusaBeamCharacterRing_dtor(StaticModel *self, s16 flags) {
+StaticModel *__dt__23MedusaBeamCharacterRingFv(StaticModel *self, s16 flags) {
     if (self != NULL) {
         self->vtbl = D_80339924;
         Entry_800640a4_dtor(self);

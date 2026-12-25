@@ -21,7 +21,7 @@ static inline void rate(MeleeModule *t, float s) {
     t->attack_timer = 0.5f * a + t->attack_timer;
 }
 
-void MeleeModule_on_mode_changed(MeleeModule *t) {
+void OnBattleModeChanged__11MeleeModuleFv(MeleeModule *t) {
     u8 k = 0;
     u8 j = 0;
     switch ((unsigned int)t->manager->battle_mode_b) {

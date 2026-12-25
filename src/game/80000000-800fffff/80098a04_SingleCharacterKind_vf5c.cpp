@@ -12,7 +12,7 @@ struct SingleCharacterKind : CharacterKind {
     virtual ~SingleCharacterKind();    /* +44 0x80097df8 */
     virtual void Add(Character *);    /* +48 0x80097f64 */
     virtual void Remove(Character *);    /* +4c 0x80098028 */
-    virtual void vf50(Character *);    /* +50 0x80098088 */
+    virtual void AddExisting(Character *);    /* +50 0x80098088 */
     virtual void Draw();    /* +54 0x8009809c */
     virtual void DrawShadow();    /* +58 0x80098258 */
     virtual void UpdateAll();    /* +60 0x800982c4 */

@@ -15,12 +15,12 @@ struct Effect {    /* vtable 0x803250D4 */
     virtual ~Effect() {
         if (next) delete next;
     }
-    virtual void vc();
-    virtual void v10();
+    virtual void GetEntry();
+    virtual void StartVariant();
     virtual void Start(const Vec4 &pos, void *owner);
     virtual void Update(const Vec4 &pos);
     virtual void Stop();
-    virtual u8 v20();
+    virtual u8 IsLooped();
     virtual u8 IsPlaying();
     Effect *next;
 };
@@ -41,7 +41,7 @@ struct EffectE7 : Effect {    /* vtable 0x80324FBC */
     virtual void Start(const Vec4 &pos, void *owner);    /* 0x80156d30 */
     virtual void Update(const Vec4 &pos);    /* 0x80156e24 */
     virtual void Stop();
-    virtual u8 v20();    /* 0x80156f44 */
+    virtual u8 IsLooped();    /* 0x80156f44 */
     virtual u8 IsPlaying();    /* 0x80156f64 */
 
 };

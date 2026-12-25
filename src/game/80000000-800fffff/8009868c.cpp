@@ -28,5 +28,5 @@ struct MorphTargets { void Free(); ~MorphTargets(); char d[0x10]; };
 extern "C" void __dt__8SkeletonFv(void *, int);
 struct Mid_8031b168 : P, T { LodMeshes m; TextureFile x; MorphTargets z; virtual void a(); virtual ~Mid_8031b168() { m.Free(); x.Release(); __dt__8SkeletonFv(q, 1); z.Free(); } };
 struct CharacterMesh { void Free(); ~CharacterMesh(); char d[0x218]; };
-struct Top : Mid_8031b168 { CharacterMesh arr[3]; virtual void a(); virtual ~Top(); };
-Top::~Top() { arr[0].Free(); arr[1].Free(); arr[2].Free(); }
+struct CastorKind : Mid_8031b168 { CharacterMesh arr[3]; virtual void a(); virtual ~CastorKind(); };
+CastorKind::~CastorKind() { arr[0].Free(); arr[1].Free(); arr[2].Free(); }
