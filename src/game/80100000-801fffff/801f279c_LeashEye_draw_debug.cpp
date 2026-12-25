@@ -68,9 +68,13 @@ typedef struct {
 } O;
 extern "C" Fl D_803a64dc;
 /* each panel follows the 0xc bytes of its destructor record; 801f3258 sets up the first three (803cc9b4, 803cca6c, 803ccb24), init() the last */
-static char clipChain[0xc]; static Pan clipPanel;
-static char aChain[0xc]; static Pan aPanel;
-static char dChain[0xc]; static Pan dPanel;
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 801f3234, which constructs them */
+static char clipChain[0xc]; static Pan D_803cc9b4;
+static char aChain[0xc]; static Pan D_803cca6c;
+static char dChain[0xc]; static Pan D_803ccb24;
+#else
+extern Pan D_803cc9b4, D_803cca6c, D_803ccb24;
+#endif
 static char valueChain[0xc]; static Pan valuePanel;
 extern "C" Cfg D_80365d8c;
 extern "C" Pad D_80385970[];
@@ -116,14 +120,14 @@ void LeashEye_draw_debug(O *o) {
     if (D_803a64dc.x66) {
         int trans = o->camera->transition->f34() ? 1 : 0;
         u8 clip = o->camera->probe->f14();
-        DebugLine_Print(&clipPanel, "clip:%d  trans:%d", clip ? 1 : 0, trans);
+        DebugLine_Print(&D_803cc9b4, "clip:%d  trans:%d", clip ? 1 : 0, trans);
         {
             f32 y = o->arm_height, x = o->arm_dist;
-            DebugLine_Print(&aPanel, "A y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->arm_x, o->arm_y, o->arm_z);
+            DebugLine_Print(&D_803cca6c, "A y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->arm_x, o->arm_y, o->arm_z);
         }
         {
             f32 y = o->pos_arm_height, x = o->pos_arm_dist;
-            DebugLine_Print(&dPanel, "D y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->pos_arm_x, o->pos_arm_y, o->pos_arm_z);
+            DebugLine_Print(&D_803ccb24, "D y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->pos_arm_x, o->pos_arm_y, o->pos_arm_z);
         }
     }
     if (D_803a64dc.x6f) {

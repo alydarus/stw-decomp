@@ -18,20 +18,24 @@ struct V4 {
 #include "match/minotaur_special.h"
 inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 /* file statics, reached from the 0x804481e8 anchor as in 8023f574 */
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80242060 */
 static char D_804481e8[0x4c];
-static f32 D_min[4];        /* +0x4c */
-static f32 D_max[4];        /* +0x5c */
-static f32 D_6c[12];
-static f32 D_box[8];        /* +0x9c */
-static f32 D_bc[4];
-static f32 D_cc[4];
-static f32 D_dc[4];
-static f32 D_ec[4];
-static f32 D_fc[4];
-#define centre (*(V4 *)D_cc)
-#define other (*(V4 *)D_dc)
-#define outPos (*(V4 *)D_ec)
-#define outTarget (*(V4 *)D_fc)
+static f32 D_80448234[4];        /* +0x4c */
+static f32 D_80448244[4];        /* +0x5c */
+static f32 D_80448254[12];
+static f32 D_80448284[8];        /* +0x9c */
+static f32 D_804482a4[4];
+static f32 D_804482b4[4];
+static f32 D_804482c4[4];
+static f32 D_804482d4[4];
+static f32 D_804482e4[4];
+#else
+extern f32 D_804482b4[4], D_804482c4[4], D_804482d4[4], D_804482e4[4];
+#endif
+#define centre (*(V4 *)D_804482b4)
+#define other (*(V4 *)D_804482c4)
+#define outPos (*(V4 *)D_804482d4)
+#define outTarget (*(V4 *)D_804482e4)
 extern "C" {
 extern f32 sda_m7c28;
 extern double atan2(double, double);

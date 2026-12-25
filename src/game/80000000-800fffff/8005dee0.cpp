@@ -67,7 +67,7 @@ struct G {
 };
 
 extern "C" char D_80361d40[];
-static G sda_m6c50;
+extern G sda_m6c50;    /* built by 80164700 */
 
 struct ActiveCharacters {
     Array<int> x0;

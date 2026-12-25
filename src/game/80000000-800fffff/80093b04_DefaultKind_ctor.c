@@ -51,10 +51,10 @@ static const char *earlierText[17] = {
 };
 
 static char spad[0x4c];
-static u8 CNT[0x55];
-static void *ARA[0x55];
-static void *ARB[0x55];
-void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return CNT; if (i == 2) return ARA; return ARB; }
+u8 D_8038b1c4[0x55];       /* users of each type's textures and meshes */
+void *D_8038b21c[0x55];    /* textures */
+void *D_8038b370[0x55];    /* meshes */
+void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return D_8038b1c4; if (i == 2) return D_8038b21c; return D_8038b370; }
 DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
     char buf[0x100];
     void *p;
@@ -67,7 +67,7 @@ DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
     o->list.count = 0;
     if (!sda_m72f3) {
         int i;
-        for (i = 0; i < 0x55; i++) CNT[i] = 0;
+        for (i = 0; i < 0x55; i++) D_8038b1c4[i] = 0;
         sda_m72f3 = 1;
     }
     o->type = k;
@@ -83,13 +83,13 @@ DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
     p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
-    if (!CNT[o->type]) {
+    if (!D_8038b1c4[o->type]) {
         strcpy(buf, D_80318280[k]);
         strcat(buf, D_803197c0[k]);
         p = Memory_Alloc(sizeof(LodMeshes), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) p = LodMeshes_ctor(p);
-        ARB[o->type] = p;
-        LodMeshes_Load(ARB[o->type], buf, 0);
+        D_8038b370[o->type] = p;
+        LodMeshes_Load(D_8038b370[o->type], buf, 0);
         strcpy(buf, D_80318280[k]);
         strcat(buf, D_803197c0[k]);
         p = Memory_Alloc(sizeof(TextureFile), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
@@ -97,10 +97,10 @@ DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
             ((TextureFile *)p)->file = 0;
             ((TextureFile *)p)->buffer = 0;
         }
-        ARA[o->type] = p;
-        CharacterTexture_Load(ARA[o->type], buf);
+        D_8038b21c[o->type] = p;
+        CharacterTexture_Load(D_8038b21c[o->type], buf);
     }
-    CNT[o->type]++;
+    D_8038b1c4[o->type]++;
     o->group = a;
     return o;
 }

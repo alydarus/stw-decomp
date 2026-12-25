@@ -15,15 +15,19 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "match/minotaur_special.h"
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80242060 */
 static char D_804481e8[0xcc];
-static float D_cc[4];
-static float D_dc[4];
-static float D_ec[4];
-static float D_fc[4];
-#define centre (*(V4 *)D_cc)
-#define other (*(V4 *)D_dc)
-#define outPos (*(V4 *)D_ec)
-#define outTarget (*(V4 *)D_fc)
+static float D_804482b4[4];
+static float D_804482c4[4];
+static float D_804482d4[4];
+static float D_804482e4[4];
+#else
+extern float D_804482b4[4], D_804482c4[4], D_804482d4[4], D_804482e4[4];
+#endif
+#define centre (*(V4 *)D_804482b4)
+#define other (*(V4 *)D_804482c4)
+#define outPos (*(V4 *)D_804482d4)
+#define outTarget (*(V4 *)D_804482e4)
 extern "C" {
 void MoveOff__5ChaseFP4Vec3Ucf(MinotaurSpecial *, V4 *, u8, float);
 void Activities_StartCharge_v2(ActivityData *, V4 *);
