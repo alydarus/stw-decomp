@@ -1,6 +1,7 @@
 /* Ent_ANIMATION @ 80227cfc .. 8022844f  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    The functions of the class as in its source file: the static initialiser of the shared header constants and the table entry of the second base
-   class (80228440: this - 0x14, on to 80227cfc) stand after them in the DOL. Class table 8033a2f8. */
+   class (80228440: this - 0x14, on to 80227cfc) stand after them in the DOL. Class table 8033a2f8.
+   ORIGINAL READS UNSET VALUE where a clip is started (BodyClip::Play): f31 at 80227e54, 802280c4 and 802281d0, a fourth component left out. */
 #include "match/ctx.h"
 #define ENTITY_DTOR_IN_PLACE
 #include "include/shared/entity_chain.h"
