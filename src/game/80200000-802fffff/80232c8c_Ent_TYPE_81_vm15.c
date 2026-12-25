@@ -13,7 +13,7 @@ typedef struct Shrine {
     int sound[4];           /* 0x58 handle; the second word is 0 while there is none */
 } Shrine;
 
-void fn_80232c8c(Shrine *self) {
+void Start__10Ent_SHRINEFv(Shrine *self) {
     Flipbook_Restart(self->shrine.model);
     Flipbook_Pause(self->shrine.model);
     if ((u32) self->sound[1] != 0) {

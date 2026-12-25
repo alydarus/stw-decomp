@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_BALLISTA3_ReleasePlayer(void *);
 
-void fn_801900bc(void *ballista) {
+void OnDisable__13Ent_BALLISTA3Fi(void *ballista) {
     Ent_BALLISTA3_ReleasePlayer(ballista);
 }

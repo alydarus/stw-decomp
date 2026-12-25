@@ -25,7 +25,7 @@ typedef struct {
 extern S_m69c0 *sda13_m69c0;
 extern void ShrineEffects_Remove(ShrineEffectList *, int *);
 
-void fn_80232e10(Shrine *shrine)
+void Stop__10Ent_SHRINEFv(Shrine *shrine)
 {
     if (shrine->effectId != -1) {
         S_m69c0 *manager = sda13_m69c0;

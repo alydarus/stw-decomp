@@ -3,7 +3,7 @@
 M2C_UNK Ent_BALLISTA3_ReleasePlayer(void *);
 M2C_UNK OnEnable__11TriggerAreaFi(void *);
 
-void fn_80190088(void *arg0) {
+void OnEnable__13Ent_BALLISTA3Fi(void *arg0) {
     OnEnable__11TriggerAreaFi(arg0);
     Ent_BALLISTA3_ReleasePlayer(arg0);
 }

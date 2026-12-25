@@ -13,7 +13,7 @@ typedef struct {
 extern void fn_80066840(Shrine *);
 extern void Ent_SHRINE_UpdateCollision(Shrine *);
 
-void fn_802331e8(Shrine *shrine)
+void OnMasterEnable__10Ent_SHRINEFv(Shrine *shrine)
 {
     Ent_SHRINE_UpdateCollision(shrine);
     if (shrine->timer)

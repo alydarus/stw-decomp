@@ -7,7 +7,7 @@ void CharacterKind_GetScale(NemesisKind *, int, f32 *);
 void Character_AttachToKind(void *, NemesisKind *, int, f32 *, f32);
 void WeaponTrails_SetCharacterColour(char *, void *, int);
 
-void fn_80092778(NemesisKind *kind, void *character) {
+void Add__11NemesisKindFP9Character(NemesisKind *kind, void *character) {
     f32 scale;
     kind->character = character;
     CharacterKind_GetScale(kind, kind->type, &scale);

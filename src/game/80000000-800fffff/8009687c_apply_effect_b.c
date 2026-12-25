@@ -9,7 +9,7 @@ typedef struct {
 void CharacterKind_GetScale(LadonKind *, int, f32 *);
 void Character_AttachToKind(Character *, LadonKind *, int, f32 *, f32);
 
-void fn_8009687c(LadonKind *kind, Character *character) {
+void Add__9LadonKindFP9Character(LadonKind *kind, Character *character) {
     f32 scale;
     kind->character = character;
     CharacterKind_GetScale(kind, kind->type, &scale);

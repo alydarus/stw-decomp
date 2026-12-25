@@ -3,7 +3,7 @@
 #include "match/tactical_module.h"
 void TacticalModule_choose_mode(TacticalModule *);
 
-void fn_801369f4(TacticalModule *m) {
+void OnBattleModeChanged__14TacticalModuleFv(TacticalModule *m) {
     Character *host;
 
     TacticalModule_choose_mode(m);
