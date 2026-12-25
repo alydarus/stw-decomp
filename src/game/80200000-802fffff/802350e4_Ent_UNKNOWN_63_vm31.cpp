@@ -1,6 +1,7 @@
 /* 802350e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9Ent_TORCHFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
@@ -8,14 +9,8 @@ inline void operator delete(void *p) { Memory_Free(p); }
 typedef unsigned char u8;
 typedef unsigned short u16;
 /* vtable 0x80316cf0; unnamed virtual functions are called by their table offset */
-struct EntityInterface {
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() {
         x8 = 0;
         parent = 0;
@@ -44,15 +39,15 @@ struct Ent_TORCH : UpdateListEntity {
     LinkArray links;
     EffectArray effects;
     SoundArray sounds;
-    virtual void f10();    /* 0x8023536c */
-    virtual void f14();    /* 0x802353b4 */
+    virtual void Start();    /* 0x8023536c */
+    virtual void Stop();    /* 0x802353b4 */
     virtual void Trigger(EntityInterface *who);    /* 0x802353d4 */
-    virtual void f1C();    /* 0x80235654 */
-    virtual void f20();    /* 0x80235690 */
-    virtual void OnEnable();    /* 0x802356b0 */
-    virtual void OnDisable();    /* 0x802356ec */
-    virtual void f30();    /* 0x8023570c */
-    virtual void f68();    /* 0x80235744 */
+    virtual void OnMasterEnable();    /* 0x80235654 */
+    virtual void OnMasterDisable();    /* 0x80235690 */
+    virtual void OnEnable(int);    /* 0x802356b0 */
+    virtual void OnDisable(int);    /* 0x802356ec */
+    virtual void reset(int);    /* 0x8023570c */
+    virtual void remove(int);    /* 0x80235744 */
     virtual ~Ent_TORCH();
 };
 Ent_TORCH::~Ent_TORCH() {}

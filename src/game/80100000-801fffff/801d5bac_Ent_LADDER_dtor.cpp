@@ -1,6 +1,7 @@
 /* 801d5bac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__10Ent_LADDERFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
@@ -20,14 +21,8 @@ struct UserList : UserArray {
     u32 count;
     ~UserList() {}
 };
-struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() {
         x8 = 0;
         parent = 0;
@@ -49,20 +44,20 @@ struct TriggerArea : UpdateListEntity {    /* vtable 0x803301E8 */
     int once;
     int condition;
     int x34[4];
-    virtual void f1C();    /* 0x801cfbc4 */
-    virtual void OnEnable();    /* 0x801cfc08 */
-    virtual void f30();    /* 0x801cfc4c */
+    virtual void OnMasterEnable();    /* 0x801cfbc4 */
+    virtual void OnEnable(int);    /* 0x801cfc08 */
+    virtual void reset(int);    /* 0x801cfc4c */
     virtual ~TriggerArea() {}
 };
 struct Ent_LADDER : TriggerArea {    /* vtable 0x80330F20, constructor 0x801d5a3c */
     char p44[0x60];
     UserList users;
-    virtual void f10();    /* 0x801d5e4c */
+    virtual void Start();    /* 0x801d5e4c */
     virtual void Trigger(EntityInterface *who);    /* 0x801d5ed0 */
-    virtual void f48();    /* 0x801d7cd0 */
-    virtual void f4C();    /* 0x801d7cf4 */
-    virtual void f50();    /* 0x801d7d18 */
-    virtual void f54();    /* 0x801d7d3c */
+    virtual void ladder_on(int);    /* 0x801d7cd0 */
+    virtual void ladder_off(int);    /* 0x801d7cf4 */
+    virtual void ladder_up(int);    /* 0x801d7d18 */
+    virtual void ladder_down(int);    /* 0x801d7d3c */
     virtual ~Ent_LADDER();
 };
 Ent_LADDER::~Ent_LADDER() {

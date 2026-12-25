@@ -53,6 +53,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_remove(void *entity, int arg) {
+void remove__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".remove", arg);
 }

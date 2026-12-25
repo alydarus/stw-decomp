@@ -1,18 +1,13 @@
 /* 8017d0d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__25Ent_AUTO_PICKUP_GENERATORFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() { x8 = 0; parent = 0; }    /* 0x8003ae8c */
     u16 target_id, uid;
     int x8;
@@ -35,9 +30,9 @@ struct Ent_AUTO_PICKUP_GENERATOR : UpdateListEntity {    /* vtable 0x8032DA98: t
     int x2c;
     f32 x30, x34;
     virtual ~Ent_AUTO_PICKUP_GENERATOR();
-    virtual void Trigger(EntityInterface *who); /* 0x8017d168 */ virtual void f1C(); /* 0x8017d2a8 */
-    virtual void f20(); /* 0x8017d2e4 */ virtual void OnEnable(); /* 0x8017d304 */
-    virtual void OnDisable(); /* 0x8017d340 */
+    virtual void Trigger(EntityInterface *who); /* 0x8017d168 */ virtual void OnMasterEnable(); /* 0x8017d2a8 */
+    virtual void OnMasterDisable(); /* 0x8017d2e4 */ virtual void OnEnable(int); /* 0x8017d304 */
+    virtual void OnDisable(int); /* 0x8017d340 */
 };
 Ent_AUTO_PICKUP_GENERATOR::~Ent_AUTO_PICKUP_GENERATOR() {
     delete[] target;

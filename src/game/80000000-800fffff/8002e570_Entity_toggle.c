@@ -38,6 +38,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_toggle(void *entity, int arg) {
+void toggle__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".toggle", arg);
 }

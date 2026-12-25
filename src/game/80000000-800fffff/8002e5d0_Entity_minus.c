@@ -40,6 +40,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_minus(void *entity, int arg) {
+void minus__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".minus", arg);
 }

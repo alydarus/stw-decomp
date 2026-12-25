@@ -54,6 +54,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_unreachable_on(void *entity, int arg) {
+void unreachable_on__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".unreachable_on", arg);
 }
