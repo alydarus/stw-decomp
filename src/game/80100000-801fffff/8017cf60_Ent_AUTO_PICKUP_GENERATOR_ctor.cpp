@@ -32,7 +32,7 @@ static const char *earlierText[14] = {
     "queued pickup ptrs",
     "placed pickups",
 };
-extern char D_8032d600[];
+char D_8032d600[] = "entity_classes_pickups.cpp";
 extern "C" void *Memory_Alloc(size_t, void *, const char *, int, int);
 inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8032d600, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };

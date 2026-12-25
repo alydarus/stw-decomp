@@ -46,7 +46,7 @@ struct UpdateListEntity : EntityInterface {
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 struct HittableObject : UpdateListEntity { int m20, m24, m28, m2c, m30, m34; int m38; HittableObject() { m38 = 0; } virtual ~HittableObject(); };
 struct L3_8033acb8 : HittableObject { char padz[0xa0 - 0x3c]; int ma0; L3_8033acb8() { ma0 = 0; } virtual ~L3_8033acb8(); };
 struct V4 { float x, y, z, w; };
@@ -60,7 +60,7 @@ struct Desc { void *e; int k; V4 p; float a, b, c; int d; bool f; int g, h, i, j
 extern "C" void Ent_DESTRUCTABLE_Setup(void *, Desc *);
 extern "C" L3_8033acb8 *EntLoad_DESTRUCTABLE(char *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(sizeof(L3_8033acb8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8033acb8), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033acb8 *o = new (p) L3_8033acb8;
     int dd = s->d; bool ff = s->f == 1; int gg = s->g; int hh = s->h; int ii = s->i;
     Desc d((D_80359ce0.base + s->idx * 0x68), s->k, s->pos, s->a, s->pos.y, s->b, dd, ff, gg, hh, ii, 0);

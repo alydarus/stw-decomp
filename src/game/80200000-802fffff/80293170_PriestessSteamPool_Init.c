@@ -1,7 +1,7 @@
 /* 80293170 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PriestessSteamPool_Init */
 #include "match/sprite_store.h"
 extern const SheetUse sda2_m2890;
-extern char D_80342578[];
+char D_80342578[] = "priestess_steam_cloud.cpp";
 extern void PriestessSteamParticle_ctor(void);
 extern void PriestessSteamParticle_dtor(void);
 extern int stricmp(const char *, const char *);

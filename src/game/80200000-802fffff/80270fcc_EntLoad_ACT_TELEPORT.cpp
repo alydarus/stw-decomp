@@ -42,7 +42,7 @@ struct C_80312278 : CharacterOrder { char pad[0x50]; int m54, m58, m5c, m60; flo
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Order_SetReactions(void *, const char *, const char *);
 extern "C" void Ent_CHARACTER_add_order(void *, void *);
 typedef struct S80270fccb {
@@ -57,7 +57,7 @@ typedef struct S80270fccb {
 } S80270fccb;
 extern "C" C_80312278 *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) {
     const S80270fccb *s = *argp;
-    void *p = operator new(sizeof(C_80312278), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(C_80312278), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     C_80312278 *o = new (p) C_80312278;
     float f = s->wait;
     int b = s->other_id;

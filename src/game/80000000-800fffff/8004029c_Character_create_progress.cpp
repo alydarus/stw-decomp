@@ -8,7 +8,7 @@
 
 typedef unsigned int u32;
 struct Meter { int x0; int x4; };
-extern "C" char D_80315fc8[];
+extern "C" { char D_80315fc8[] = "character.cpp"; }
 extern "C" void PtrArray_Alloc_character(Meter *, int, const char *);
 extern "C" void Free__10FloatArrayFv(Meter *);
 extern "C" void PtrArray_Alloc_character_b(Meter *, int, const char *);

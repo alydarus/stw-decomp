@@ -268,7 +268,7 @@ static const char *earlierText[250] = {
     "ZEUS_POWER",
     "GENERIC_WEAPON_CLASH",
 };
-extern char D_80324220[];
+char D_80324220[] = "game_sound_system.cpp";
 extern char D_803250d4[];
 extern char D_8032500c[];
 extern char D_80324f94[];

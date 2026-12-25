@@ -6,7 +6,7 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-extern "C" char D_8031bc60[];
+extern "C" { char D_8031bc60[] = "sprite_manager.cpp"; }
 extern "C" void __dt__10SpriteRectFv();
 extern "C" void __dt__11SpriteAngleFv();
 extern "C" void __ct__11SpriteAngleFv();

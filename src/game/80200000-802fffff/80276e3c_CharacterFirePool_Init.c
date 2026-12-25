@@ -11,7 +11,7 @@ typedef struct {
     SpriteSheet sheets[3];
 } Pool;    /* as EffectPool32 */
 extern const SheetUse D_8030e120[3];
-extern char D_8033f6f8[];
+char D_8033f6f8[] = "character_fire.cpp";
 extern void CharacterFireEffect_ctor(void);
 extern void CharacterFireEffect_dtor(void);
 extern int stricmp(const char *, const char *);

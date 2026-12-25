@@ -41,7 +41,7 @@ struct Ent_DOOR { char pad0[0xac]; Ent_DOOR(); };
 struct V { float a, b, c, d; int e, f, g, h, i, j, k, l, m; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Ent_DOOR_Setup(Ent_DOOR *, V *);
 typedef struct S802714e8b {
     char p0[0xc];
@@ -64,7 +64,7 @@ typedef struct S802714e8b {
 } S802714e8b;
 extern "C" Ent_DOOR *EntLoad_DOOR(S802714e8 *self, S802714e8b **argp) {
     S802714e8b *s = *argp;
-    Ent_DOOR *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_DOOR;
+    Ent_DOOR *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_DOOR;
     V v;
     float x, y, z;
     y = s->y; z = s->z; x = s->x;

@@ -48,13 +48,13 @@ static const char *const pre_8030daf8[] = {
 struct D_80313f40 { char pad0[0x5c]; D_80313f40(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void fn_8002f6f4(D_80313f40 *, char *);
 extern "C" void Order_SetReactions(D_80313f40 *, char *, char *);
 extern "C" void Ent_CHARACTER_add_order(void *, D_80313f40 *);
 extern "C" D_80313f40 *EntLoad_ACT_ANIM_STREAM(S802707a8 *self, Record **argp) {
     Record *s = *argp;
-    D_80313f40 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80313f40;
+    D_80313f40 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80313f40;
     fn_8002f6f4(o, s->stream_name);
     Ent_CHARACTER_add_order(self->entities[s->spawn_point], o);
     Order_SetReactions(o, s->reaction_codes, s->reaction_params);

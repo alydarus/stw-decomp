@@ -5,7 +5,7 @@
 #pragma exceptions off
 typedef unsigned char u8;
 typedef unsigned long size_t;
-extern "C" char D_80330590[];
+extern "C" { char D_80330590[] = "entity_classes_infotext.cpp"; }
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",

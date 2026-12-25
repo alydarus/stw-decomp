@@ -31,7 +31,7 @@ struct PriestessesAttacking { int capacity; int count; PriestessAttack *pool; Pr
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_80359ce0[];
-extern char D_80339930[];
+char D_80339930[] = "se_priestess_attack.cpp";
 extern "C" P8 *Table_get_word(char *, int);
 static inline void setp(P8 *d, char *base, int id) {
     P8 *r;

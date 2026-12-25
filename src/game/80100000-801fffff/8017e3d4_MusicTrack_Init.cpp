@@ -6,7 +6,7 @@
 #include "include/shared/pixel_format_names.h"
 
 extern "C" u8 sda_m6cbd;
-extern "C" char D_8032e2b0[];
+extern "C" { char D_8032e2b0[] = "game_sound_generic.cpp"; }
 extern "C" void *MusicTrackList_GetOrAdd(void *);
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
 static inline void ct(SampleNode *e, void *n, SampleNode *prev) {

@@ -26,7 +26,7 @@ struct Pool { int cap; int cnt; SpriteEffect *arr; SpriteEffect **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E220[];
+char D_8033e220[] = "se_ares_fire.cpp";
 extern "C" void AresFire_Init(SpriteEffect *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void AresFires_Init(Pool *t, int n) {
@@ -35,10 +35,10 @@ extern "C" void AresFires_Init(Pool *t, int n) {
     t->cnt = 0;
     c = t->cap;
     if (t->arr) { delete[] t->arr; t->arr = 0; }
-    if (c) t->arr = new (D_8033E220, "GC_HW2_Release_Prefix.h", 0x38, 4) SpriteEffect[c];
+    if (c) t->arr = new (D_8033e220, "GC_HW2_Release_Prefix.h", 0x38, 4) SpriteEffect[c];
     c = t->cap;
     if (t->ptrs) { Memory_Free(t->ptrs); t->ptrs = 0; }
-    if (c) t->ptrs = (SpriteEffect **)operator new(c << 2, D_8033E220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    if (c) t->ptrs = (SpriteEffect **)operator new(c << 2, D_8033e220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < t->cap; i++) {
         m = i * 0xbae0;
         SpriteEffect *e = (SpriteEffect *)((char *)t->arr + m);

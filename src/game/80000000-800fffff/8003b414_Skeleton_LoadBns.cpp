@@ -62,7 +62,7 @@ struct Rec { f32 x, y, z; u32 parent; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern "C" void PackedFile_ReadBoneRecord(PackedFile *, Rec *);
-extern char D_80314788[];
+char D_80314788[] = "skeleton.cpp";
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",

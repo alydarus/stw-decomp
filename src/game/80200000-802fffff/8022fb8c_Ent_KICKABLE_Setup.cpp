@@ -12,7 +12,7 @@ struct P { float a, b, c, d, e; int i[8]; };
 struct A { char p[0x20]; };
 struct B { char p[0x1c]; };
 struct O : A, B { P prm; Order_Kick *order; void f(const P *p); };
-extern "C" char D_8033ba40[];
+extern "C" { char D_8033ba40[] = "entity_classes_kickable.cpp"; }
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 struct Order_Kick : Shared_Order_Kick { Order_Kick(const V4 &, float, int, void *); };

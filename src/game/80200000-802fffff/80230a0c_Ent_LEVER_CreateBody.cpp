@@ -59,7 +59,7 @@ extern void *Memory_Alloc(unsigned, char *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char * heap, char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
 struct Order_PullLever : Shared_Order_PullLever { Order_PullLever(const V4 *, float, void *); };
 extern char D_8038d280[];
-extern char D_8033bbc0[];
+char D_8033bbc0[] = "entity_classes_lever.cpp";
 void Ent_LEVER_CreateBody(O *o)
 {
   M44 m;

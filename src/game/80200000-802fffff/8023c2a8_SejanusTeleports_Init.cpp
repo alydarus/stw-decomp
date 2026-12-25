@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; SejanusTeleportEffect *arr; SejanusTeleportEffec
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033d288[];
+char D_8033d288[] = "se_sejanus_teleport.cpp";
 extern "C" void SejanusTeleportEffect_Init(SejanusTeleportEffect *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void SejanusTeleports_Init(Pool *t, int n) {

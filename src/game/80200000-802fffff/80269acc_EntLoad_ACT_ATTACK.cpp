@@ -41,7 +41,7 @@ static const char *const pre_8030daf8[] = {
 struct Ent_ACT_ATTACK { char pad0[0x50]; int squad_filter; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; Ent_ACT_ATTACK(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Ent_ACT_ATTACK_init(Ent_ACT_ATTACK *, int, int);
 extern "C" void Order_SetReactions(Ent_ACT_ATTACK *, char *, char *);
 extern "C" void Ent_CHARACTER_add_order(void *, Ent_ACT_ATTACK *);
@@ -59,7 +59,7 @@ typedef struct S80269accb {
 } S80269accb;
 extern "C" Ent_ACT_ATTACK *EntLoad_ACT_ATTACK(S80269acc *self, S80269accb **argp) {
     S80269accb *s = *argp;
-    Ent_ACT_ATTACK *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_ATTACK;
+    Ent_ACT_ATTACK *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_ATTACK;
     Ent_ACT_ATTACK_init(o, s->kind, s->target_id);
     o->squad_filter = s->squad_filter;
     o->m5c = s->move_style;

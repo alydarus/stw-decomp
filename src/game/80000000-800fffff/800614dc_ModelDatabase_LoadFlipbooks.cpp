@@ -35,7 +35,7 @@ extern "C" {
 extern char D_80361984[];
 extern char D_802ec9e0[];
 extern Ext D_802ec980;
-extern char D_80316cb0[];
+char D_80316cb0[] = "model_database.cpp";
 extern G D_80359ce0;
 extern const u32 sda2_m7258;
 extern u32 sda_m7f48;

@@ -41,12 +41,12 @@ struct M { char p[0xc]; void **entities; };
 struct Ent_ACT_IDLE { Ent_ACT_IDLE(float, float, int, bool); char p[0x50]; int squad_filter; char q[0x78 - 0x54]; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Ent_CHARACTER_add_order(void *, Ent_ACT_IDLE *);
 extern "C" void Order_SetReactions(Ent_ACT_IDLE *, void *, void *);
 extern "C" Ent_ACT_IDLE *EntLoad_ACT_IDLE(M *m, S **pp) {
     S *s = *pp;
-    Ent_ACT_IDLE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) Ent_ACT_IDLE((float)s->seconds, s->yaw, s->style, s->seconds == 0);
+    Ent_ACT_IDLE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4) Ent_ACT_IDLE((float)s->seconds, s->yaw, s->style, s->seconds == 0);
     o->squad_filter = s->squad_filter;
     Ent_CHARACTER_add_order(m->entities[s->spawn_point], o);
     Order_SetReactions(o, s->reaction_codes, s->reaction_params);

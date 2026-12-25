@@ -44,7 +44,7 @@ static const char *const pre_[] = {
 "PARTICLES\\"
 };
 
-extern char D_80316e10[];
+char D_80316e10[] = "entity_manager.cpp";
 extern int sda_m7290;
 extern u16 sda_m7f20;
 extern void *sda_m69c0;

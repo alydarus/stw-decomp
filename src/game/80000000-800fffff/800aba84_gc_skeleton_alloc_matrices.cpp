@@ -14,7 +14,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern char D_8031C020[];    /* "gc_skeleton.cpp", the name of the memory block */
+char D_8031c020[] = "gc_skeleton.cpp";    /* "gc_skeleton.cpp", the name of the memory block */
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern "C" void Memory_Free(void *);
@@ -34,7 +34,7 @@ void MatrixBlock::Allocate(AnimPlayer *s) {
     if (count != ((((Skeleton *)s->skeleton)->count * 4 + 63) & ~63)) {
         if (rows) delete[] rows;
         count = (((Skeleton *)s->skeleton)->count * 4 + 63) & ~63;
-        rows = new (D_8031C020, "gc_skeleton.cpp", 204, 64) V4[count * 2];
+        rows = new (D_8031c020, "gc_skeleton.cpp", 204, 64) V4[count * 2];
         rows2 = rows + count;
     }
 }

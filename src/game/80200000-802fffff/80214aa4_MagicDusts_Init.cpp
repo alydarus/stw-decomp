@@ -28,7 +28,7 @@ static const char *const pre_[] = {
 struct V4 { float x, y, z, w; };
 struct P { char p[0x34]; };
 struct Dust { int n; int x4; P *x8; P **xc; };
-extern "C" char D_803398e0[];
+extern "C" { char D_803398e0[] = "se_magic_dust.cpp"; }
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void Memory_Free(void *);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);

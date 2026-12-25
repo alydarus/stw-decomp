@@ -21,7 +21,7 @@ extern "C" void Memory_Free(void *);
 inline void operator delete[](void *p) { Memory_Free(p); }
 /* what SampledEffectData_MakePicks returns through a hidden pointer (addi r3,r1,8 at 801a8a5c) */
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
-extern "C" char D_8032eab8[];
+extern "C" { char D_8032eab8[] = "sampled_effects_data.cpp"; }
 inline void *operator new[](unsigned long s) { return Memory_Alloc(s, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct PickTable {
     Picks *item;

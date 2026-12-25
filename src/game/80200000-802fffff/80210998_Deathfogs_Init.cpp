@@ -30,7 +30,7 @@ struct Deathfogs { int x0; int x4; Deathfog *x8; Deathfog **xc; void Init(int n)
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_80359ce0[];
-extern char D_80339728[];
+char D_80339728[] = "se_deathfog.cpp";
 extern "C" P8 *Table_get_word(char *, int);
 extern "C" void Entity_set_enabled(void *, int);
 static inline void setp(P8 *d, char *base, int id) {

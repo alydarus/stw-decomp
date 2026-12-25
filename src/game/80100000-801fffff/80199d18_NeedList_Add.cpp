@@ -25,7 +25,7 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "GC_HW2_Release_Prefix.h"
 };
-extern "C" char D_8032e8f8[];
+extern "C" { char D_8032e8f8[] = "sprite_effects_private_datatypes.cpp"; }
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void Memory_Free(void *);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);

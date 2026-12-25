@@ -7,7 +7,7 @@
 #pragma exceptions off
 typedef unsigned long size_t;
 typedef unsigned int u32;
-extern "C" char D_8033E268[];
+extern "C" char D_8033e268[];
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x8030d168 */
 static const char *pixelFormatName[18] = {
@@ -25,11 +25,11 @@ void *LoadSampleBank(char *table, char *data, const char *name, u32 size) {
     strcat(strcat(table, name), ".spt");
     strcpy(data, "s_cache/");
     strcat(strcat(data, name), ".spd");
-    return Memory_Alloc(size, D_8033E268, "gc_lg_snd_samples.cpp", 0xff, 0x20);
+    return Memory_Alloc(size, D_8033e268, "gc_lg_snd_samples.cpp", 0xff, 0x20);
 }
-inline void *operator new(size_t s) { return Memory_Alloc(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_8033e268, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8033e268, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct S50 { int w[20]; };
 struct SoundSampleList {
     S50 *base; SoundSampleList *next; SoundSampleList *owner; u32 cap; u32 cnt;

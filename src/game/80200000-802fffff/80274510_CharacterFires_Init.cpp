@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; u8 b8; u8 b9; CharacterFire *arr; CharacterFire 
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033f680[];
+char D_8033f680[] = "se_character_fire.cpp";
 extern "C" void CharacterFire_Init(CharacterFire *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void CharacterFires_Init(Pool *t, int n) {

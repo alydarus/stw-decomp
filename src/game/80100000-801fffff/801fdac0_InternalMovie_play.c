@@ -18,7 +18,7 @@ extern S88 D_80449c44[];
 extern S88 D_80449aa0;
 extern S8C D_80449b2c[];
 extern char D_8044e3c8[];
-extern char D_803375b8[];
+char D_803375b8[] = "gc_internal_movie_interface.cpp";
 typedef struct { char p[0x98]; int **pad; } Ctl;    /* points to the number of the pad in use */
 extern Ctl D_80365d8c;
 extern Pad D_80385970[];

@@ -8,7 +8,7 @@ typedef struct { int n; E *a; void *b; } P;
 extern void *D_803cc944[4];
 extern void *D_803cc924[4];
 extern P *D_803cc934[4];
-extern char D_80331d90[];
+char D_80331d90[] = "anim_stream_resource.cpp";
 extern void *sda_m6710;
 extern void *Memory_Alloc(u32, void *, char *, int, int);
 extern void memset(void *, int, u32);

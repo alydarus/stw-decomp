@@ -48,7 +48,7 @@ struct UpdateListEntity : EntityInterface {
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
 struct P;
 struct L3_8032fc7c : TriggerArea { float position[4], offset[4]; unsigned char turned; float heading; int x6c; float x70, x74; int key_rule, x7c, refused_target; char *text; int x88, condition, name, alliance_group, x98; void *user; int state; float start; int xa8; unsigned char without_shot; L3_8032fc7c() {} virtual ~L3_8032fc7c(); void set(P *); };
@@ -85,7 +85,7 @@ extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     d.o = s->alliance_group;
     d.q = 0;
     if ((unsigned)s->version >= 2) d.q = s->clip_id;
-    void *p = operator new(sizeof(L3_8032fc7c), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8032fc7c), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8032fc7c *o = new (p) L3_8032fc7c;
     o->set(&d);
     TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);

@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; BloodPool *arr; BloodPool **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_80339a08[];
+char D_80339a08[] = "se_blood_pool.cpp";
 extern "C" void BloodPool_Init(BloodPool *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void BloodPools_Init(Pool *t, int n) {

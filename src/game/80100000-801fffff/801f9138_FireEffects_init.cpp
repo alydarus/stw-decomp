@@ -11,7 +11,7 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-extern "C" char D_80337530[];
+extern "C" { char D_80337530[] = "fire_effects2.cpp"; }
 extern "C" void *Memory_Alloc(unsigned long, char *, const char *, int, int);
 inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 

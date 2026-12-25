@@ -10,7 +10,7 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; char *pool; void **item; char sprites[0x1c]; Rec slot[2]; u32 page_count; void **pages; } O;
 extern const K D_80306288[2];
-extern char D_80338a48[];
+char D_80338a48[] = "sirjanus_deathfog_effect.cpp";
 extern void DeathfogField_ctor(void);
 extern void DeathfogField_dtor(void);
 extern int stricmp(void *, char *);

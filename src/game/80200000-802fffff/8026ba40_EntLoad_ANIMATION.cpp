@@ -50,7 +50,7 @@ struct L1 : EntityInterface {
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 struct Sx { virtual void s0(); Sx() {} };
 struct Ent_ANIMATION : EntityInterface, Sx { float pos[4], yaw; int model; const char *clip; unsigned char back_and_forth, placed; unsigned parent_id; int body; Ent_ANIMATION() {} virtual ~Ent_ANIMATION(); };
 struct V4 { float x, y, z, w; };
@@ -60,7 +60,7 @@ struct Desc { V4 p; float a; int b; int c; unsigned char d; unsigned char e; int
 extern "C" void fn_80227ac8(void *, Desc *);
 extern "C" Ent_ANIMATION *EntLoad_ANIMATION(S8026ba40 *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(sizeof(Ent_ANIMATION), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_ANIMATION), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ANIMATION *o = new (p) Ent_ANIMATION;
     bool b48 = s->placed != 0;
     Desc d;

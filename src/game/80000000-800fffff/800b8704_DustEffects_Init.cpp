@@ -20,7 +20,7 @@ struct T8 { int n; void *p; };
 struct O { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char sprites[0x1c]; char sheet[0x14]; u16 material; char p42[6]; u32 page_count; };
 extern "C" {
 extern const K sda2_m6a28;
-extern char D_8031c1d0[];
+char D_8031c1d0[] = "dust_effects.cpp";
 extern int sda13_m6630;
 extern T8 sda13_m7198, sda13_m71a0, sda13_m71b8, sda13_m71c0, sda13_m71c8, sda13_m71d0, sda13_m71d8, sda13_m71e0,
     sda13_m71e8, sda13_m71f0, sda13_m71f8, sda13_m7200, sda13_m7208, sda13_m7210, sda13_m7218, sda13_m7220, sda13_m7228, sda13_m7230;

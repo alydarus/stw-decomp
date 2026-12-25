@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct O { char p[0x14]; char *name; V4 pos; char p28[8]; int handle; FxHandle *sound; PointCloud *cloud; } O;
-extern char D_8033ca10[];
+char D_8033ca10[] = "entity_classes_sampled_effect.cpp";
 extern int sda_m6a94;
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",

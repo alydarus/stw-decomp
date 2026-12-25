@@ -8,7 +8,7 @@
 
 static inline unsigned int al4w(unsigned int s) { unsigned int w = (s + 3) >> 2; return w * 4; }
 typedef unsigned short u16;
-extern char D_8033e280[];
+char D_8033e280[] = "gc_lg_snd_stereo.cpp";
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030d320
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

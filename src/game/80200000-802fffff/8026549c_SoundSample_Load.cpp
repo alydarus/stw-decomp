@@ -95,7 +95,7 @@ void *SoundSample_Load(const char *name, int unused);
 }
 struct S50;    /* one 0x50-byte header */
 struct SoundSampleList { S50 *Append(const S50 &v); };    /* written out at 80265b3c */
-extern char heap_8033e268[];
+char D_8033e268[] = "gc_lg_snd_samples.cpp";
 extern Sample sample_8044acc0[];
 extern char sampleBanks_8044acac[];
 extern int sda_m6208;
@@ -144,7 +144,7 @@ void *SoundSample_Load(const char *name, int unused) {
     if (!soundFile.IsReady()) return 0;
     if (header.version != 1) return 0;
     u32 size = (soundFile.Length() + 31) & ~31;
-    void *sound = Memory_Alloc(size, heap_8033e268, "gc_lg_snd_samples.cpp", 0xff, 0x20);
+    void *sound = Memory_Alloc(size, D_8033e268, "gc_lg_snd_samples.cpp", 0xff, 0x20);
     if (!sound) return 0;
     u32 length = soundFile.Length();
     int read = soundFile.Read(sound, length);

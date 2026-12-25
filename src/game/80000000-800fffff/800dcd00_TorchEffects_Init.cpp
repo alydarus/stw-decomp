@@ -14,7 +14,7 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u8 count; u8 x5; char p6[2]; char *effects; void **slots; char sprites[0x1c]; Rec sprite; u32 page_count; } O;
 extern const K sda2_m6688;
-extern char D_8031cba0[];
+char D_8031cba0[] = "torch_effects.cpp";
 extern void __ct__4PathFv(void);
 extern void __dt__4PathFv(void);
 extern int stricmp(void *, char *);

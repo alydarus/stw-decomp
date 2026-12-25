@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; WorldFire *arr; WorldFire **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_80339890[];
+char D_80339890[] = "se_fire.cpp";
 extern "C" void WorldFire_Init(WorldFire *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void WorldFires_Init(Pool *t, int n) {

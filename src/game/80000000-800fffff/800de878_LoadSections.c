@@ -37,7 +37,7 @@ static const char *earlierText[10] = {
 extern Game game_803a7b14;
 extern LevelList levels_80361984;
 extern Options options_803a7ed0;
-extern char heap_8031cbf0[];
+char D_8031cbf0[] = "main.cpp";
 void Debug_Printf(const char *, ...);
 int fn_80007678(int);
 int WString_TrimHandles(int);
@@ -111,7 +111,7 @@ void LoadSections(void) {
                     if (strcmp(GetKey__9IniReaderFv(&p), "TYPE") == 0) {
                         current = 0;
                         if (strcmp(GetValue__9IniReaderFv(&p), "STD_LEVEL") == 0) {
-                            level = Memory_Alloc(sizeof(Level), heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                            level = Memory_Alloc(sizeof(Level), D_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (level) level = Level_ctor(level);
                             current = level;
                             SetName(level, key__9IniReaderFv(&p));
@@ -120,7 +120,7 @@ void LoadSections(void) {
                             const char *type = GetValue__9IniReaderFv(&p);
                             const char *end = "FNT_END";
                             if (strcmp(type, end) == 0) {
-                                level = Memory_Alloc(sizeof(Frontend), heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                                level = Memory_Alloc(sizeof(Frontend), D_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                                 if (level) level = Frontend_ctor(level);
                                 SetName(level, key__9IniReaderFv(&p));
                                 Sections_Add(&levels_80361984, level);

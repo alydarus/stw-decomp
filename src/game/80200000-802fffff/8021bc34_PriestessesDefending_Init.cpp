@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; PriestessShield *arr; PriestessShield **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_80339958[];
+char D_80339958[] = "se_priestess_defend.cpp";
 extern "C" void PriestessShield_Init(PriestessShield *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void PriestessesDefending_Init(Pool *t, int n) {

@@ -29,7 +29,7 @@ extern u32 sda_m790c;
 extern int sda_m7908;
 extern char D_80360434[];
 extern char D_802de600[];
-extern char D_80311420[];
+char D_80311420[] = "gc_link_first.cpp";
 void VIInit(void);
 void PADInit(void);
 void PADRead(PS *);

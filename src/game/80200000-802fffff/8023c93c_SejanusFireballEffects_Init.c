@@ -3,7 +3,8 @@
 #include "include/shared/pixel_format_names.h"
 typedef struct { int i0; int pad[2]; int ic; int pad2; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char SejanusFireballEffect_dtor[], SejanusFireballEffect_ctor[], D_b_8033d2a0[];
+extern char SejanusFireballEffect_dtor[], SejanusFireballEffect_ctor[];
+char D_8033d2a0[] = "se_sejanus_fireball.cpp";
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +21,7 @@ void SejanusFireballEffects_Init(S *p, int cap) {
         p->items = 0;
     }
     if (c) {
-        void *m = Memory_Alloc(c * 0x14 + 0x10, D_b_8033d2a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        void *m = Memory_Alloc(c * 0x14 + 0x10, D_8033d2a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
         p->items = __construct_new_array(m, SejanusFireballEffect_ctor, SejanusFireballEffect_dtor, 0x14, c);
     }
     c = p->cap;
@@ -29,7 +30,7 @@ void SejanusFireballEffects_Init(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = Memory_Alloc(c * 4, D_b_8033d2a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        p->arr = Memory_Alloc(c * 4, D_8033d2a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         E *e = &p->items[i];

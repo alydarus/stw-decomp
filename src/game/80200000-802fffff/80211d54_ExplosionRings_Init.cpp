@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; ExplosionRing *arr; ExplosionRing **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_80339878[];
+char D_80339878[] = "se_explosion_ring.cpp";
 extern "C" void ExplosionRing_Init(ExplosionRing *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void ExplosionRings_Init(Pool *t, int n) {

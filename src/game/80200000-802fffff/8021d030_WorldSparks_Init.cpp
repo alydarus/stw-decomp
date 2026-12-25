@@ -28,7 +28,7 @@ struct Pool { int cap; int cnt; WorldSpark *arr; WorldSpark **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_803399b0[];
+char D_803399b0[] = "se_sparks.cpp";
 extern "C" void Memory_Free(void *);
 extern "C" void WorldSparks_Init(Pool *t, int n) {
     unsigned c; int i; WorldSpark *e;

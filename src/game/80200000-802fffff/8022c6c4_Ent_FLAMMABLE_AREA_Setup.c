@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { V4 v; int a[6]; } In;
 typedef struct { char p[0x44]; V4 v; int a[6]; PointCloud *hull; } O;
-extern char D_8033b2a0[];
+char D_8033b2a0[] = "entity_classes_flammable_area.cpp";
 
 extern int sda_m6a94;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80309048

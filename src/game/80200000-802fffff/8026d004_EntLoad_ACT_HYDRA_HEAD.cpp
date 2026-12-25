@@ -22,7 +22,7 @@ typedef struct HydraOrder {
     u8 regrowing;
 } HydraOrder;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern void *sda13_m6ee8;    /* the one HydraHeads */
 extern char D_80323BE8[];    /* class table */
 int __ct__14CharacterOrderFii(void *, s32, s32);
@@ -42,22 +42,22 @@ void *EntLoad_ACT_HYDRA_HEAD(EntLoader *manager, LoadContext *context) {
 
     record = (Record *)context->record;
     if ((u32) sda13_m6ee8 == 0U) {
-        heads = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) HydraHeads;
+        heads = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) HydraHeads;
         sda13_m6ee8 = heads;
         Reset__10HydraHeadsFv(heads);
     }
     if (record->is_mother != 0) {
-        head_entity = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) HydraHeadEntity;
+        head_entity = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) HydraHeadEntity;
         entity = (HydraOrder *)head_entity;
     } else if (record->is_severed != 0) {
-        entity = (HydraOrder *)Memory_Alloc(sizeof(HydraSeveredHead), D_8033E328, (void *)"GC_HW2_Release_Prefix.h", 0x33, 4);
+        entity = (HydraOrder *)Memory_Alloc(sizeof(HydraSeveredHead), D_8033e328, (void *)"GC_HW2_Release_Prefix.h", 0x33, 4);
         if (entity != 0) {
             __ct__14CharacterOrderFii(entity, 0x3A, 0);
             entity->vtbl = D_80323BE8;
             entity->regrowing = 0;
         }
     } else {
-        head_order = Memory_Alloc(sizeof(HydraHead), D_8033E328, (void *)"GC_HW2_Release_Prefix.h", 0x33, 4);
+        head_order = Memory_Alloc(sizeof(HydraHead), D_8033e328, (void *)"GC_HW2_Release_Prefix.h", 0x33, 4);
         if (head_order != 0) {
             head_order = Ent_ACT_HYDRA_HEAD_ctor(head_order);
         }

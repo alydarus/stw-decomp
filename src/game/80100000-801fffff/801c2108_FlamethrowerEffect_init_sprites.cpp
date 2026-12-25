@@ -29,7 +29,7 @@ struct Sprites { u8 ready; int x4; short x8; int count; SpritePage *blocks; u8 *
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8032FE08[];
+char D_8032fe08[] = "flamethrowing_effects.cpp";
 extern char G_8038B774[];
 extern "C" void SpriteSheet_GetFrameRect(Owner *, int, u8 *);
 extern "C" void SpriteManager_NewKeySet(char *, SpritePage *);
@@ -49,13 +49,13 @@ extern "C" void FlamethrowerEffect_init_sprites(Sprites *t, int amount, const Ow
         t->x8 = 0;
         size = t->count;
         if (t->blocks) { delete[] t->blocks; t->blocks = 0; }
-        if (size) t->blocks = new (D_8032FE08, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
+        if (size) t->blocks = new (D_8032fe08, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
         size = t->count << 4;
         if (t->quads) { delete[] t->quads; t->quads = 0; }
-        if (size) t->quads = new (D_8032FE08, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
+        if (size) t->quads = new (D_8032fe08, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
         size = (int)(t->count + 7) >> 3;
         if (t->used) { Memory_Free(t->used); t->used = 0; }
-        if (size) t->used = (u8 *)operator new(size, D_8032FE08, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        if (size) t->used = (u8 *)operator new(size, D_8032fe08, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         quad = 0;
         for (int i = 0; i < t->count; i++) {

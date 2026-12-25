@@ -64,7 +64,7 @@ void __dt__10UNI_STRINGFv(Str *, int);
 char *Memory_Alloc(u32, char *, const char *, int, int);
 }
 extern char D_803115f0[];
-extern char D_8032ead8[];
+char D_8032ead8[] = "gc_memory_card.cpp";
 extern char *sda_m6974, *sda_m6988;
 #define CARD_WORKAREA_SIZE (5 * 8 * 1024)    /* dolphin/card.h; 801aded8 hands the buffer to CARDMountAsync */
 static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->failed = 0; *(char **)&f[7] = D_803115f0; }

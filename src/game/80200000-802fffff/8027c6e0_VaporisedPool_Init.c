@@ -7,7 +7,7 @@ extern float sda2_m2cdc;
 typedef struct { int a, b; } S8;
 extern S8 sda_m613c;
 extern S8 sda_m6134;
-extern char D_8033f908[];
+char D_8033f908[] = "vaporise_effect.cpp";
 extern char D_8030e7a8[];
 extern void VaporisedParticle_ctor(void);
 extern void VaporisedParticle_dtor(void);

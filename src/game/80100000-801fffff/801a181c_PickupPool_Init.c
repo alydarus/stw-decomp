@@ -13,7 +13,7 @@ typedef struct { int p; char *q; } M;
 typedef struct { float x, y, z, w; } V3;
 typedef struct { char p0[4]; int glow_capacity; int trail_capacity; int glows_used; int trails_used; char *glow; char *trail; void **glow_order; void **trail_order; char store[0x1c]; Rec rec; } O;
 extern const K sda2_m51b8;
-extern char D_8032e9c0[];
+char D_8032e9c0[] = "pickup_effects.cpp";
 extern char D_80300b98[];
 extern void PickupGlow_ctor(void);
 extern void PickupGlow_dtor(void);

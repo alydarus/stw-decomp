@@ -3,7 +3,8 @@
 #include "include/shared/pixel_format_names.h"
 typedef struct { int i0; int pad; int ic; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char FlamethrowerEntry_dtor[], FlamethrowerEntry_ctor[], D_b_8033f788[];
+extern char FlamethrowerEntry_dtor[], FlamethrowerEntry_ctor[];
+char D_8033f788[] = "se_flamethrowers.cpp";
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +21,7 @@ void Flamethrowers_Init(S *p, int cap) {
         p->items = 0;
     }
     if (c) {
-        void *m = Memory_Alloc(c * 0xc + 0x10, D_b_8033f788, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        void *m = Memory_Alloc(c * 0xc + 0x10, D_8033f788, "GC_HW2_Release_Prefix.h", 0x38, 4);
         p->items = __construct_new_array(m, FlamethrowerEntry_ctor, FlamethrowerEntry_dtor, 0xc, c);
     }
     c = p->cap;
@@ -29,7 +30,7 @@ void Flamethrowers_Init(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = Memory_Alloc(c * 4, D_b_8033f788, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        p->arr = Memory_Alloc(c * 4, D_8033f788, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         E *e = &p->items[i];

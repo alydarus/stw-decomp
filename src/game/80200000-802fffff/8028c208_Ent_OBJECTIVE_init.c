@@ -2,7 +2,7 @@
 #include "match/ent_objective.h"
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern u8 sda13_m6ffc;
-extern char D_8033FC48[];
+char D_8033fc48[] = "entity_classes_objective.cpp";
 
 void fn_8015f5c4(struct Script **, const char *);
 void Sound_BuildEffectList(const char *, struct Script **, void *);
@@ -19,7 +19,7 @@ void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, const char *text, const char *
     e->kind = kind;
     e->triggers_needed = needed;
     if (e->triggers_needed != 0) {
-        e->x20 = Memory_Alloc(6, D_8033FC48, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        e->x20 = Memory_Alloc(6, D_8033fc48, "GC_HW2_Release_Prefix.h", 0x38, 4);
         if (e->kind == 1) {
             sda13_m6ffc = sda13_m6ffc + e->triggers_needed;
         }

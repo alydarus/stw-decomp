@@ -38,7 +38,7 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct L1_80331b3c : EntityInterface { int a, b; L1_80331b3c(int x, int y) { a = x; b = y; } virtual ~L1_80331b3c(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 struct Record {
     char p0[0x28];
     int target;
@@ -57,5 +57,5 @@ extern "C" L1_80331b3c *EntLoad_LADON_MESSAGE(char *self, Record **argp) {
         v = s->argument;
         break;
     }
-    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) L1_80331b3c(s->message, v);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) L1_80331b3c(s->message, v);
 }

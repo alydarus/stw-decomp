@@ -10,7 +10,7 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u16 capacity; u16 used; char *pool; void **item; char sprites[0x1c]; Rec slot[2]; u32 page_count; void **pages; } O;
 extern const K D_80303e80[2];
-extern char D_803375d8[];
+char D_803375d8[] = "spark_effects.cpp";
 extern void Spark_ctor(void);
 extern void Spark_dtor(void);
 extern int stricmp(void *, char *);

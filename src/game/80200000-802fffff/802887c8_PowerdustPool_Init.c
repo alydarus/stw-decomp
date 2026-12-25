@@ -11,7 +11,7 @@ typedef struct { int a, b; } S8;
 extern S8 sda_m60c0;
 extern S8 sda_m60b8;
 extern S8 sda_m60b0;
-extern char D_8033fae8[];
+char D_8033fae8[] = "powerdust.cpp";
 extern char D_8030f350[];
 extern void PowerdustParticle_ctor(void);
 extern void PowerdustParticle_dtor(void);

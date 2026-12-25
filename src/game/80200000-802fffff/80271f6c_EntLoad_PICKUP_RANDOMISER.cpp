@@ -39,7 +39,7 @@ extern u8 sda13_m6ffc;
 extern "C" u8 Pickup_IsSecretKind(int);
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Ent_PICKUP_RANDOMISER_init(Ent_PICKUP_RANDOMISER *, V *);
 typedef struct S80271f6c {
     char p0[0x38];
@@ -58,7 +58,7 @@ typedef struct S80271f6c {
 } S80271f6c;
 extern "C" Ent_PICKUP_RANDOMISER *EntLoad_PICKUP_RANDOMISER(char *self, S80271f6c **argp) {
     S80271f6c *s = *argp;
-    Ent_PICKUP_RANDOMISER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PICKUP_RANDOMISER;
+    Ent_PICKUP_RANDOMISER *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PICKUP_RANDOMISER;
     V v;
     v.v[0] = s->pickup_type;
     if (Pickup_IsSecretKind(v.v[0])) sda13_m6ffc++;

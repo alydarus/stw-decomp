@@ -23,7 +23,7 @@ struct Skeleton { char p0[0x67c]; Skeleton(int id, char *file); };    /* 0x8003b
 extern "C" {
 extern char D_8031b098[];
 extern char D_80318280[][64];
-extern char D_8031af98[];
+char D_8031af98[] = "character_variations_ps2.cpp";
 extern u8 sda_m7304;
 extern void *sda_m730c;
 extern void *sda_m7308;

@@ -24,7 +24,7 @@ static const char *const pre_8030d320[] = {
 "GC_HW2_Release_Prefix.h"
 };
 
-extern char D_8033E280[];
+extern char D_8033e280[];
 /* array header as in 80265eb0: data, two counters, capacity (8 when 0 is given); 4-byte entries */
 void *Memory_Alloc(u32, char *, const char *, int, u32);
 struct Array { void *data; int v4; int v8; int capacity; int v10; };
@@ -37,6 +37,6 @@ struct Array *__ct__10MusicQueueFi(void *self, unsigned capacity)
     array->v8 = zero;
     array->capacity = capacity ? capacity : 8;
     array->v10 = zero;
-    array->data = Memory_Alloc((array->capacity * 4 + 3) & 0xfffffffc, D_8033E280, "GC_HW2_Release_Prefix.h", 56, 4);
+    array->data = Memory_Alloc((array->capacity * 4 + 3) & 0xfffffffc, D_8033e280, "GC_HW2_Release_Prefix.h", 56, 4);
     return array;
 }

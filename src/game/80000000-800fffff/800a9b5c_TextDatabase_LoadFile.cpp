@@ -38,7 +38,7 @@ struct PackedFile {
 };
 typedef struct T { int a; } T;
 struct O { int language; int x4; char *x8; char *file_name; int key_text, keys; void *file_text; int text_text, texts; };
-extern char D_8031bc78[];
+char D_8031bc78[] = "text_database.cpp";
 extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
 extern "C" char *c_str__10UNI_STRINGFv(T *);
 extern "C" void __dt__10UNI_STRINGFv(T *, int);

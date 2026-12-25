@@ -46,7 +46,7 @@ struct L3_8033d3f8 : TriggerArea { L3_8033d3f8() { m28 = 2; m2c = 2; m30 = 1; } 
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 extern "C" void Ent_COUNTER_AREA_init(void *, int *);
 typedef struct S80271384b {
@@ -63,7 +63,7 @@ typedef struct S80271384b {
 } S80271384b;
 extern "C" L3_8033d3f8 *EntLoad_COUNTER_AREA(S80271384 *self, S80271384b **argp) {
     S80271384b *s = *argp;
-    void *p = operator new(sizeof(L3_8033d3f8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8033d3f8), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033d3f8 *o = new (p) L3_8033d3f8;
     int loc[6];
     loc[0] = s->counted;

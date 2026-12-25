@@ -43,7 +43,7 @@ struct L1_8033d11c : EntityInterface {
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Ent_APPLY_EFFECT_TO_CHARACTER_init(void *, int, int);
 typedef struct S80272190 {
     char p0[0x38];
@@ -53,7 +53,7 @@ typedef struct S80272190 {
 extern "C" L1_8033d11c *EntLoad_APPLY_EFFECT_TO_CHARACTER(char *self, S80272190 **argp) {
 
     S80272190 *s = *argp;
-    void *p = operator new(sizeof(L1_8033d11c), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L1_8033d11c), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8033d11c *o = new (p) L1_8033d11c;
     Ent_APPLY_EFFECT_TO_CHARACTER_init(o, s->character_id, s->effect);
     return o;

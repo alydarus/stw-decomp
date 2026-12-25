@@ -7,7 +7,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned long size_t;
-extern "C" char D_80311570[];
+extern "C" { char D_80311570[] = "gc_core_strings.cpp"; }
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" int Memory_Free(void *);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802df2c0

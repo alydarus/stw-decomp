@@ -38,7 +38,7 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct Ent_CAMERA_MARKER : EntityInterface { float a, b, c, d; Ent_CAMERA_MARKER() {} virtual ~Ent_CAMERA_MARKER(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 typedef struct S8026a310 {
     char p0[0xc];
     f32  x;
@@ -49,7 +49,7 @@ extern "C" Ent_CAMERA_MARKER *EntLoad_CAMERA_MARKER(char *self, S8026a310 **argp
     const S8026a310 *s = *argp;
     float u;
     float x; float y; float z;
-    Ent_CAMERA_MARKER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CAMERA_MARKER;
+    Ent_CAMERA_MARKER *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CAMERA_MARKER;
     y = s->y; z = s->z; x = s->x;
     o->a = x; o->b = y; o->c = z;
     o->d = u;

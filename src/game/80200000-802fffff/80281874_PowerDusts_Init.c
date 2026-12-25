@@ -3,7 +3,7 @@
 #include "include/shared/pixel_format_names.h"
 typedef struct { int w[10]; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char D_a_8033f9f0[];
+char D_8033f9f0[] = "se_power_dust.cpp";
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, void *, void *, int, int);
 void __destroy_new_array(void *, void *);
@@ -22,7 +22,7 @@ void PowerDusts_Init(S *p, int cap) {
         p->items = 0;
     }
     if (c) {
-        void *m = Memory_Alloc(c * 0x28 + 0x10, D_a_8033f9f0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        void *m = Memory_Alloc(c * 0x28 + 0x10, D_8033f9f0, "GC_HW2_Release_Prefix.h", 0x38, 4);
         p->items = __construct_new_array(m, PowerDust_ctor, PowerDust_dtor, 0x28, c);
     }
     c = p->cap;
@@ -31,7 +31,7 @@ void PowerDusts_Init(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = Memory_Alloc(c * 4, D_a_8033f9f0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        p->arr = Memory_Alloc(c * 4, D_8033f9f0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         PowerDust_Init(&p->items[i], i);

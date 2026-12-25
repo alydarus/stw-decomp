@@ -1,7 +1,7 @@
 /* 80225420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ShrinePool_Init */
 #include "match/sprite_store.h"
 extern const SheetUse sda2_m3b58;
-extern char D_80339b70[];
+char D_80339b70[] = "shrine_effects.cpp";
 extern void ShrineGlow_ctor(void);
 extern void ShrineGlow_dtor(void);
 extern int stricmp(const char *, const char *);

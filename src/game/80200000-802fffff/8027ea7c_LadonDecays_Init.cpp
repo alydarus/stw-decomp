@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; LadonDecay *arr; LadonDecay **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033f968[];
+char D_8033f968[] = "se_ladon_bits.cpp";
 extern "C" void LadonDecay_Init(LadonDecay *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void LadonDecays_Init(Pool *t, int n) {

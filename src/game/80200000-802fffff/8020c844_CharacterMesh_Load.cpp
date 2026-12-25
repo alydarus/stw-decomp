@@ -15,7 +15,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
-extern char D_80339688[];
+char D_80339688[] = "gc_character_display.cpp";
 /* buffered file reader (0x20 bytes, vptr at 0x1c) */
 struct PackedFile {
     int x0, x4;

@@ -25,7 +25,7 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "GC_HW2_Release_Prefix.h"
 };
-extern "C" char D_80337680[];
+extern "C" { char D_80337680[] = "plasma.cpp"; }
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C++" inline void *operator new[](unsigned long size, char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);

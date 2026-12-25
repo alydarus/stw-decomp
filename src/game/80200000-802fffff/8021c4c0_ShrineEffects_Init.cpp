@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; ShrineEffect *arr; ShrineEffect **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_803399a0[];
+char D_803399a0[] = "se_shrine.cpp";
 extern "C" void ShrineEffect_Init(ShrineEffect *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void ShrineEffects_Init(Pool *t, int n) {

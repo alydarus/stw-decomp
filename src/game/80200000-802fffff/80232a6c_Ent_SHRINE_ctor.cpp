@@ -15,7 +15,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern char D_8033bf90[];
+char D_8033bf90[] = "entity_classes_shrine.cpp";
 extern "C" void *Memory_Alloc(unsigned long, char *, const char *, int, int);
 inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 struct EntityBase { virtual void v0(); EntityBase() {} };

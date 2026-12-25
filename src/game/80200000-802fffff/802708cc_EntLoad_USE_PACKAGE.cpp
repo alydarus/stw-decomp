@@ -90,12 +90,12 @@ struct Ent_USE_PACKAGE : EntityInterface {
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" Ent_USE_PACKAGE *EntLoad_USE_PACKAGE(void *a, S **pp) {
     S *s;
     void *m;
     s = *pp;
-    m = operator new(sizeof(Ent_USE_PACKAGE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    m = operator new(sizeof(Ent_USE_PACKAGE), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_USE_PACKAGE *c = new (m) Ent_USE_PACKAGE();
     c->init(s);
     return c;
