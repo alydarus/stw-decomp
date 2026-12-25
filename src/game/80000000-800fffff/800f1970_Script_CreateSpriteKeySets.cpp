@@ -2,7 +2,6 @@
 //CPP
 #include "match/ctx.h"
 
-#pragma exceptions on
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct T16 { char p[0x10]; };
