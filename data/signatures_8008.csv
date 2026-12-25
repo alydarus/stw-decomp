@@ -90,8 +90,8 @@ addr,name,signature,cls
 800894fc,Pad_poll,void fn_800894fc(u8 clamp),clean
 80089950,fn_80089950,void fn_80089950(void),clean
 80089a14,PADStatus_ctor,void PADStatus_ctor(Object_80089a14 *p),clean
-80089a44,set_vec,"void fn_80089a44(struct PathBody *p, const f32 *v)",clean
-80089a94,fn_80089a94,void fn_80089a94(PathBody *p),clean
+80089a44,Path_OnWallContact,"void Path_OnWallContact(struct PathBody *p, const f32 *v)",clean
+80089a94,Path_OnWalkBlocked,void Path_OnWalkBlocked(PathBody *p),clean
 80089b18,Path_RequestKeepTarget,"void Path_RequestKeepTarget(Navigator *nav, int a, void *goal, int region, void *b)",clean
 80089b40,Path_Request,"u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, void *speed, const V4 *start)",clean
 80089d40,Path_RunSearch,"void Path_RunSearch(PathBody *o, int n, void *a, V3 *p, int s, int id, float f)",clean
@@ -486,7 +486,7 @@ addr,name,signature,cls
 800bbd88,DustEffects_StartSimpleDamageHit,"void DustEffects_StartSimpleDamageHit(struct Obj *o, const struct V4 *pos)",clean
 800bbf18,spawn_three,"void fn_800bbf18(struct Obj *o, void *a1, void *a2)",clean
 800bbff8,DustEffects_StartHitSparks,"void DustEffects_StartHitSparks(O *o, void *a, void *b)",clean
-800bc058,DustParticle_Init,"void DustParticle_Init(O *o, const T *t, V3 pos, P p, X *x)",clean
+800bc058,DustParticle_Init,"void DustParticle_Init(O *o, const T *t, V3 velocity, P p, X *x)",clean
 800bc18c,DustParticle_Update,"int DustParticle_Update(Particle *p, u8 age_it, f32 dt)",clean
 800bc448,V3_RotateX,"V3 *V3_RotateX(V3 *o, float a)",clean
 800bc4e4,Vec4_AssignCopy,"void __as__4Vec4FRC4Vec4(V800bc4e4 *ret, V800bc4e4 *o, const V800bc4e4 *v)",clean
@@ -511,7 +511,7 @@ addr,name,signature,cls
 800bd888,Display_LayoutParts,void Start__13UserInterfaceFv(UserInterface *ui),clean
 800bdc94,Display_Free,void Display_Free(UserInterface *ui),clean
 800bdd98,Display_Show,void Display_Show(UserInterface *ui),clean
-800bdf20,ScoreDisplay_ctor,void __ct__12ScoreDisplayFv(Hud *hud),clean
+800bdf20,ScoreDisplay_ctor,void __ct__12ScoreDisplayFv(ScoreDisplay *score),clean
 800bdfc8,ScoreDisplay_Init,"void ScoreDisplay_Init(Widget *o, Slot **tab, int first, u32 idx)",clean
 800be1d8,ScoreDisplay_LayoutNumbers,"void ScoreDisplay_LayoutNumbers(ScoreDisplay *score, void *slots, int first, unsigned index)",clean
 800be2fc,ScoreDisplay_LayoutBar,"void ScoreDisplay_LayoutBar(ScoreDisplay *score, SpriteSlot **tab, int i, u32 n)",clean
@@ -694,7 +694,7 @@ addr,name,signature,cls
 800da8b8,RigidBodyArray_Alloc,"void RigidBodyArray_Alloc(Array *a, int n, const char *name)",clean
 800da92c,RigidBodyArray_Free,void RigidBodyArray_Free(V *t),clean
 800da978,RigidBodyClipArray_Alloc,"void RigidBodyClipArray_Alloc(Array *a, int n, const char *name)",clean
-800da9ec,RigidBodyClip_ctor,void __ct__13RigidBodyClipFv(Object_800da9ec *p),clean
+800da9ec,RigidBodyClip_ctor,void __ct__13RigidBodyClipFv(AnimClip *clip),clean
 800dac7c,ReadRigidBodyKey,"Stream *ReadRigidBodyKey(Stream *s, void *to)",clean
 800dad1c,RigidBody_ctor,void __ct__9RigidBodyFv(Object_800dad1c *p),clean
 800dae90,Event_generic_player_killed,void fn_800dae90(char *a0),clean
@@ -708,7 +708,7 @@ addr,name,signature,cls
 800dc268,GameState_GoToScene,"void GameState_GoToScene(GameState *m, void *scene, u8 reset)",clean
 800dc2c8,GameState_Restart,"void GameState_Restart(GameState *m, u8 restart)",clean
 800dc340,GameState_SendSceneTriggers,void GameState_SendSceneTriggers(GameState *m),clean
-800dc374,sw_field,int fn_800dc374(GameState *game),clean
+800dc374,GameState_IsOver,int GameState_IsOver(GameState *game),clean
 800dc3bc,GameState_MissionSuccess,"void GameState_MissionSuccess(GameState *game, char *text)",clean
 800dc3d8,GameState_MissionFailed,"void GameState_MissionFailed(GameState *game, char *text)",clean
 800dc3f4,GameState_RequestQuit,void GameState_RequestQuit(GameState *game),clean
@@ -817,10 +817,10 @@ addr,name,signature,cls
 800e1534,Light_GetGlareColour,"void Light_GetGlareColour(Light_800e1534 *l, RGB8 *out)",clean
 800e1744,col3,void fn_800e1744(void *unused),clean
 800e177c,FUN_800e177c,void fn_800e177c(void *unused),clean
-800e1780,Zoom_Reset,void Zoom_Reset(Zoom *zoom),clean
-800e17a0,Zoom_Start,void Zoom_Start(Zoom *zoom),clean
-800e17bc,Zoom_Update,void Zoom_Update(Zoom *z),clean
-800e1848,Zoom_Apply,void Zoom_Apply(Zoom *effect),clean
+800e1780,ScreenFlash_Reset,void ScreenFlash_Reset(ScreenFlash *screen_flash),clean
+800e17a0,ScreenFlash_Start,void ScreenFlash_Start(ScreenFlash *screen_flash),clean
+800e17bc,ScreenFlash_Update,void ScreenFlash_Update(ScreenFlash *z),clean
+800e1848,ScreenFlash_Apply,void ScreenFlash_Apply(ScreenFlash *effect),clean
 800e1884,SlowDown_Reset,void SlowDown_Reset(SlowDown *slowDown),clean
 800e18a4,SlowDown_Start,void SlowDown_Start(SlowDown *slowDown),clean
 800e18cc,SlowDown_Update,void SlowDown_Update(SlowDown *f),clean
@@ -893,8 +893,8 @@ addr,name,signature,cls
 800e8020,TacticalModule_act_handler,void TacticalModule_act_handler(void *m),clean
 800e8040,TacticalModule_late_update_handler,void TacticalModule_late_update_handler(void),clean
 800e8060,TacticalModule_update_handler,void TacticalModule_update_handler(void *m),clean
-800e80c8,DebugPause_Reset,void DebugPause_Reset(DebugPause *pause),clean
-800e828c,DebugPause_CloseMenus,void DebugPause_CloseMenus(void *unused),clean
+800e80c8,GamePause_Reset,void GamePause_Reset(GamePause *pause),clean
+800e828c,GamePause_CloseMenus,void GamePause_CloseMenus(void *unused),clean
 800e86e8,QaText_Reset,void QaText_Reset(void *text),clean
 800e8708,QaText_Enable,void QaText_Enable(s8 *arg0),clean
 800e8714,QaText_Hide,void QaText_Hide(T_803a3028 *text),clean
@@ -1380,11 +1380,11 @@ addr,name,signature,cls
 800fd20c,IfActionList_DestroyItems,void IfActionList_DestroyItems(V *t),clean
 800fd284,IfActionList_ctor,"V *__ct__12IfActionListFi(V *t, unsigned c)",clean
 800fd2e8,IfActionList_Alloc,"void *Alloc__12IfActionListFUi(void *arg0, s32 arg1)",clean
-800fd314,FUN_800fd314,"V *fn_800fd314(V *t, short f)",clean
-800fd37c,FUN_800fd37c,"void fn_800fd37c(void *arg0, void *arg1)",clean
-800fd3a0,FUN_800fd3a0,void fn_800fd3a0(V *t),clean
-800fd418,FUN_800fd418,"V *__ct__13Elem_800fd418Fi(V *t, unsigned c)",clean
-800fd47c,FUN_800fd47c,"void *fn_800fd47c(void *arg0, s32 arg1)",clean
+800fd314,UnusedMenuList_dtor,"V *UnusedMenuList_dtor(V *t, short f)",clean
+800fd37c,UnusedMenuList_FreeData,"void UnusedMenuList_FreeData(void *arg0, void *arg1)",clean
+800fd3a0,UnusedMenuList_DestroyItems,void UnusedMenuList_DestroyItems(V *t),clean
+800fd418,UnusedMenuList_ctor,"V *__ct__14UnusedMenuListFi(V *t, unsigned c)",clean
+800fd47c,UnusedMenuList_Alloc,"void *Alloc__14UnusedMenuListFUi(void *arg0, s32 arg1)",clean
 800fd4a8,NumberWidgetList_dtor,"C *NumberWidgetList_dtor(C *block, short releaseBlock)",clean
 800fd510,NumberWidgetList_FreeData,"void NumberWidgetList_FreeData(void *arg0, void *arg1)",clean
 800fd534,NumberWidgetList_DestroyItems,void NumberWidgetList_DestroyItems(C *c),clean
@@ -1467,7 +1467,7 @@ addr,name,signature,cls
 800ff2d8,TextManager_GetLanguage,s32 TextManager_GetLanguage(s32 *arg0),clean
 800ff2e0,str_copy_end_b,"char *str_copy_end_b(char *to, const char *from)",clean
 800ff300,str_append,"void str_append(u8 *arg0, const char *from)",clean
-800ff334,FUN_800ff334,void fn_800ff334(s32 arg0),clean
+800ff334,SetFirstSpriteMaterial,void SetFirstSpriteMaterial(s32 arg0),clean
 800ff33c,SoundSystem_DisableCameraScale,void SoundSystem_DisableCameraScale(void),clean
 800ff348,MainCamera_SetTarget,"void MainCamera_SetTarget(void *unused, const void *v)",clean
 800ff370,MainCamera_SetEye,"void MainCamera_SetEye(void *unused, const void *v)",clean

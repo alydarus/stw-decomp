@@ -24,7 +24,7 @@ addr,name,signature,cls
 8010044c,cosf_inline,f32 cosf_inline(f32 x),clean
 80100470,sqrtf,f32 fn_80100470(f32 x),clean
 80100528,Math_WrapAngle,f32 Math_WrapAngle(f32 farg0),clean
-8010056c,FUN_8010056c,"void fn_8010056c(s16 *arg0, s16 arg1)",clean
+8010056c,Short_ctor,"void Short_ctor(s16 *arg0, s16 arg1)",clean
 80100574,idx_get,"void *fn_80100574(void **a, s32 i)",clean
 80100584,PackedFile_IsAtEnd,s32 IsAtEnd__10PackedFileFv(TextFile *f),clean
 8010059c,PackedFile_ctorOpen,"TextFile *__ct__10PackedFileFPCci(TextFile *f, void *name, s32 mode)",clean
@@ -437,9 +437,9 @@ addr,name,signature,cls
 80144774,TargetModule_classify_range,int TargetModule_classify_range(T_80144774 *o),clean
 801448c0,MeleeModule_can_hit_target_now,"u8 MeleeModule_can_hit_target_now(Ctl *c, u8 check, f32 value)",clean
 80144a10,MeleeModule_launch,s32 MeleeModule_launch(MeleeModule *host),clean
-80144b90,MeleeModule_walk_ascending,"s32 MeleeModule_walk_ascending(MeleeModule *m, AIAttackTable *p)",clean
-80144c2c,MeleeModule_try_attack_ascending,"u8 MeleeModule_try_attack_ascending(MeleeModule *o, AIAttackTable *t)",clean
-80144d90,MeleeModule_try_attack_descending,"u8 MeleeModule_try_attack_descending(MeleeModule *o, AIAttackTable *t)",clean
+80144b90,MeleeModule_choose_walk_direction,"s32 MeleeModule_choose_walk_direction(MeleeModule *m, AIAttackTable *p)",clean
+80144c2c,MeleeModule_try_attack_longest_first,"u8 MeleeModule_try_attack_longest_first(MeleeModule *o, AIAttackTable *t)",clean
+80144d90,MeleeModule_try_attack_shortest_first,"u8 MeleeModule_try_attack_shortest_first(MeleeModule *o, AIAttackTable *t)",clean
 80144f04,TargetModule_score_attack,"float TargetModule_score_attack(TargetModule *o, u8 k, Attacks *a)",clean
 801450b4,MeleeModule_state_target_down,s32 MeleeModule_state_target_down(MeleeModule *p),clean
 801452b8,MeleeModule_state_post_bash,void MeleeModule_state_post_bash(O *o),clean
@@ -447,7 +447,7 @@ addr,name,signature,cls
 80145720,MeleeModule_state_post_second_bash,void MeleeModule_state_post_second_bash(MeleeModule *s),clean
 80145b44,MeleeModule_state_wait_bash_end,void MeleeModule_state_wait_bash_end(MeleeModule *ai),clean
 80145e44,MeleeModule_state_wait_on_ground,s32 MeleeModule_state_wait_on_ground(MeleeModule *m),clean
-80145e98,fn_80145e98,"u8 fn_80145e98(MeleeModule *o, AIAttackTable *t)",clean
+80145e98,MeleeModule_try_attack,"u8 MeleeModule_try_attack(MeleeModule *o, AIAttackTable *t)",clean
 8014603c,MeleeModule_late_update,void MeleeModule_late_update(void),clean
 80146040,MeleeModule_reset_handler,void MeleeModule_reset_handler(void *m),clean
 80146060,MeleeModule_stop_handler,void MeleeModule_stop_handler(void *m),clean
@@ -781,7 +781,7 @@ addr,name,signature,cls
 80160a00,FxHandle_ctor,void __ct__8FxHandleFv(FxHandle *p),clean
 80161610,VolumeFade_ctor,void __ct__10VolumeFadeFv(Object_80161610 *p),clean
 80161c44,SoundEventSlot_ctor,void __ct__14SoundEventSlotFv(Object_80161c44 *p),clean
-80161d00,SoundGridSlot_ctor,void __ct__13SoundGridSlotFv(Object_80161d00 *p),clean
+80161d00,SoundGridSlot_ctor,void __ct__13SoundGridSlotFv(SoundGridSlot *p),clean
 80161de8,KindCharacterList_Clear,void KindCharacterList_Clear(CharList1e0 *l),clean
 80161df4,KindCharacterList_Add,"void KindCharacterList_Add(Registry *r, Character *c)",clean
 80161e30,KindCharacterList_Remove,"void KindCharacterList_Remove(O *o, Character *t)",clean
@@ -845,7 +845,7 @@ addr,name,signature,cls
 80165d10,CameraBlend_Start,"void CameraBlend_Start(S *o, const V4 *a, const V4 *b, const V3 *c, const V3 *d, int unk, f32 t, f32 sp, unsigned char flag)",clean
 8016602c,CameraState_UpdateBlend,"void CameraState_UpdateBlend(P *p, V4 *a, V4 *b)",clean
 801660fc,CameraBlend_Update,"bool CameraBlend_Update(Static_803a87cc *s, const V4 *p, V4 *a, V4 *b)",clean
-80166504,CameraMode5_Update,void fn_80166504(Cam *t),clean
+80166504,Camera_update_common,void Camera_update_common(Cam *t),clean
 80166678,CameraMode5_EditDebugAngle,void CameraMode5_EditDebugAngle(void),clean
 8016697c,EyeControl_Update,"void Update__10EyeControlFRC10FocusPointP4Vec4(Object_8016697c *p, int a, Arg2_8016697c *b)",clean
 801669a0,EyeControl_PushOut,void PushOut__10EyeControlFP4Vec4(void),clean
@@ -999,7 +999,7 @@ addr,name,signature,cls
 801720cc,Ent_CHARACTER_GetMaxHealth,s16 Ent_CHARACTER_GetMaxHealth(Object_801720cc *p),clean
 801720dc,Ent_CHARACTER_GetCharacter,struct Character *Ent_CHARACTER_GetCharacter(Object_801720dc *p),clean
 801720e4,Ent_CHARACTER_IsAlive,u8 Ent_CHARACTER_IsAlive(Object *o),clean
-80172114,EntityZone_add_entity,"void EntityZone_add_entity(S80172114 *z, E80172114 *e)",clean
+80172114,Ent_CHARACTER_add_order,"void Ent_CHARACTER_add_order(S80172114 *z, E80172114 *e)",clean
 80172138,Ent_CHARACTER_spawn_default,void Ent_CHARACTER_spawn_default(void *arg0),clean
 80172160,Ent_CHARACTER_spawn,"void Ent_CHARACTER_spawn(Spawner *p, int a, void *b)",clean
 80172270,Ent_CHARACTER_RespawnAt,"void Ent_CHARACTER_RespawnAt(OwnEntity *e, const V4 *p, f32 angle)",clean
@@ -1098,7 +1098,7 @@ addr,name,signature,cls
 80176028,Ent_PROPERTY_CHANGE_init,"void Ent_PROPERTY_CHANGE_init(AnimCompound *e, s32 a)",clean
 80176030,Ent_PROPERTY_CHANGE_Trigger,"void Ent_PROPERTY_CHANGE_Trigger(void *arg0, s32 arg1)",clean
 80176080,Ent_PROPERTY_CHANGE_apply,"void Ent_PROPERTY_CHANGE_apply(A *a, int u, B *b)",clean
-801763c8,Ent_PROPERTY_CHANGE_RELAY_init,"void Ent_PROPERTY_CHANGE_RELAY_init(HydraTarget *e, s32 a, void *b, s32 c)",clean
+801763c8,Ent_PROPERTY_CHANGE_RELAY_init,"void Ent_PROPERTY_CHANGE_RELAY_init(Ent_PROPERTY_CHANGE_RELAY *e, s32 change, void *target_ids, s32 target_count)",clean
 801763d8,Ent_PROPERTY_CHANGE_RELAY_Trigger,"void Ent_PROPERTY_CHANGE_RELAY_Trigger(O *o, int a)",clean
 80176544,Ent_TIMER_init,"void Ent_TIMER_init(Ent34 *e, const Ent34Setup *s)",clean
 80176560,Ent_TIMER_Start,void Ent_TIMER_Start(void *arg0),clean
@@ -1107,7 +1107,7 @@ addr,name,signature,cls
 80176690,Ent_TIMER_vm3,void Ent_TIMER_vm3(void *arg0),clean
 801766c4,Ent_TIMER_roll_time,void Ent_TIMER_roll_time(O801766c4 *o),clean
 80176788,Ent_MASTER_dtor,"JoinSquad *Ent_MASTER_dtor(JoinSquad *e, s16 del)",clean
-80176808,Ent_MASTER_init,"void Ent_MASTER_init(JoinSquad *e, s32 a, void *b, s32 c, s8 d)",clean
+80176808,Ent_MASTER_init,"void Ent_MASTER_init(Ent_MASTER *e, s32 id, void *b, s32 c, s8 d)",clean
 80176854,Ent_MASTER_resolve,void Ent_MASTER_resolve(void *unused),clean
 80176858,Ent_MASTER_OnMasterEnable,void Ent_MASTER_OnMasterEnable(S80176858 *t),clean
 801768e4,Ent_MASTER_OnMasterDisable,void Ent_MASTER_OnMasterDisable(Ent_MASTER *self),clean

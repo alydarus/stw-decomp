@@ -57,18 +57,18 @@ Shares below are of the 11,052 matched functions and of their code. A function c
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 1 | 0.0% | 0.0% |
 | `game_asm` | assembly in game code | 0 | 0.0% | 0.0% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 0 | 0.0% | 0.0% |
-| `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 152 | 1.4% | 1.2% |
+| `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 151 | 1.4% | 1.2% |
 
 Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 473 | 4.3% | 5.0% |
-| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 56 | 0.5% | 1.3% |
-| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 245 | 2.2% | 4.0% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 456 | 4.1% | 4.9% |
+| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 27 | 0.2% | 0.5% |
+| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 160 | 1.4% | 3.1% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 0 | 0.0% | 0.0% |
-| `unset_read` | reproduces the original reading a variable that is never set | 389 | 3.5% | 11.9% |
-| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 10,279 | 93.0% | 89.7% |
+| `unset_read` | reproduces the original reading a variable that is never set | 388 | 3.5% | 11.8% |
+| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 10,409 | 94.2% | 91.5% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 

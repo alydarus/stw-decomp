@@ -30,7 +30,7 @@ addr,name,signature,cls
 801885f8,SoundScript_LoadCharacter,void SoundScript_LoadCharacter(int id),clean
 801887ec,FUN_801887ec,void fn_801887ec(void),clean
 801887f0,fn_801887f0,void fn_801887f0(int id),clean
-80188858,FUN_80188858,void fn_80188858(u8 unused),clean
+80188858,Sound_UnloadBank,void Sound_UnloadBank(u8 bank),clean
 80188884,SoundScript_OnCharacterRecord,"int SoundScript_OnCharacterRecord(ScriptState *p, int arg)",clean
 80189528,SoundScript_OnFotgRecord,"int SoundScript_OnFotgRecord(ScriptState *e, int r)",clean
 80189890,SoundRecordList_Add,SoundRecord *SoundRecordList_Add(RecordList *l),clean
@@ -783,7 +783,7 @@ addr,name,signature,cls
 801cfbc4,TriggerArea_OnMasterEnable,void OnMasterEnable__11TriggerAreaFv(Trigger *trigger),clean
 801cfc08,TriggerArea_OnEnable,void OnEnable__11TriggerAreaFi(Trigger *trigger),clean
 801cfc4c,TriggerArea_reset,void reset__11TriggerAreaFi(Trigger *trigger),clean
-801cfc58,TriggerArea_set_x3c_x40,"void TriggerArea_set_x3c_x40(Ent_SQUAD_ACT_ATTACK_INANIMATE *e, s32 a, void *b)",clean
+801cfc58,TriggerArea_set_x3c_x40,"void TriggerArea_set_x3c_x40(TriggerArea *e, s32 box_count, void *boxes)",clean
 801cfc64,TriggerArea_vm34,void TriggerArea_vm34(void),clean
 801cfc68,EntLoad_SPATIAL_TRIGGER_helper1,"void EntLoad_SPATIAL_TRIGGER_helper1(Trigger *trigger, const TriggerRecord *record, int unused)",clean
 801cfcd4,Ent_SPATIAL_TRIGGER_Start,void Ent_SPATIAL_TRIGGER_Start(Trigger *trigger),clean
@@ -911,7 +911,7 @@ addr,name,signature,cls
 801d5954,Ent_SHOOTER_Start,void Ent_SHOOTER_Start(void),clean
 801d5958,Ent_SHOOTER_Stop,void Ent_SHOOTER_Stop(void),clean
 801d5a30,KillzoneLink_ctor,void __ct__12KillzoneLinkFv(Obj_801d5a30 *self),clean
-801d5c54,Ent_LADDER_init,"void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float ang, float xe0Value, float xe4Value, int m, int x94Value, int x98Value, char *text)",clean
+801d5c54,Ent_LADDER_init,"void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float ang, float sideStep, float xe4Value, int m, int numberValue, int lockState, char *text)",clean
 801d5e4c,Ent_LADDER_Start,void Ent_LADDER_Start(Squad *s),clean
 801d5ed0,Ent_LADDER_Trigger,"void fn_801d5ed0(TriggerArea *e, Entity *by)",clean
 801d5f3c,Ent_LADDER_Think,void Ent_LADDER_Think(Ent_LADDER *ladder),clean
@@ -1244,14 +1244,14 @@ addr,name,signature,cls
 801ed918,SwarmSlot_ctor,void __ct__9SwarmSlotFv(Obj_801ed918 *self),clean
 801ed924,PowerState_set_owner,"void PowerState_set_owner(PowerState *power, struct Character *owner)",clean
 801ed92c,PowerState_update,void PowerState_update(struct PowerState *power),clean
-801eda30,PowerState_add_rage,"s32 PowerState_add_rage(PowerState *power, s32 amount)",clean
-801eda98,PowerState_set_rage,"void PowerState_set_rage(PowerState *power, s16 value)",clean
-801edaa0,PowerState_clear_rage,void PowerState_clear_rage(PowerState *power),clean
-801edaac,PowerState_spend_rage,"void PowerState_spend_rage(PowerState *state, int cost)",clean
-801edb18,PowerState_is_rage_full,u8 PowerState_is_rage_full(const PowerState *power),clean
+801eda30,PowerState_add_power,"s32 PowerState_add_power(PowerState *power, s32 amount)",clean
+801eda98,PowerState_set_power,"void PowerState_set_power(PowerState *power, s16 value)",clean
+801edaa0,PowerState_clear_power,void PowerState_clear_power(PowerState *power),clean
+801edaac,PowerState_spend_power,"void PowerState_spend_power(PowerState *state, int cost)",clean
+801edb18,PowerState_is_power_ready,u8 PowerState_is_power_ready(const PowerState *power),clean
 801edb4c,PowerState_start_guard,void PowerState_start_guard(PowerState *power),clean
-801edb58,PowerState_enter_rage_mode,void PowerState_enter_rage_mode(PowerState *power),clean
-801edb64,PowerState_leave_rage_mode,void PowerState_leave_rage_mode(PowerState *power),clean
+801edb58,PowerState_begin_power_attack,void PowerState_begin_power_attack(PowerState *power),clean
+801edb64,PowerState_end_power_attack,void PowerState_end_power_attack(PowerState *power),clean
 801edb70,PowerState_start_falling_objects,void PowerState_start_falling_objects(PowerState *o),clean
 801edc04,PowerState_update_falling_objects,void PowerState_update_falling_objects(PowerState *o),clean
 801edda8,PowerState_is_guard_active,s32 PowerState_is_guard_active(PowerState *power),clean
@@ -1265,12 +1265,12 @@ addr,name,signature,cls
 801edf44,PowerMeter_add,"void PowerMeter_add(PowerState *power, int amount)",clean
 801edfc8,PowerMeter_unlock,void PowerMeter_unlock(PowerState *power),clean
 801edfd4,PowerMeter_lock_and_clear,void PowerMeter_lock_and_clear(PowerState *power),clean
-801edfe8,PowerState_start_rage,void PowerState_start_rage(PowerState *o),clean
-801ee234,Rage_is_active,s32 Rage_is_active(const PowerState *power),clean
-801ee260,PowerState_end_rage,void PowerState_end_rage(void *power),clean
-801ee280,PowerState_stop_rage,void PowerState_stop_rage(PowerState *power),clean
+801edfe8,PowerState_start_lightning,void PowerState_start_lightning(PowerState *o),clean
+801ee234,PowerState_is_lightning_active,s32 PowerState_is_lightning_active(const PowerState *power),clean
+801ee260,PowerState_end_lightning,void PowerState_end_lightning(void *power),clean
+801ee280,PowerState_stop_lightning,void PowerState_stop_lightning(PowerState *power),clean
 801ee2f0,PowerState_record_hit,"void PowerState_record_hit(PowerState *power, Character *unit)",clean
-801ee32c,PowerState_update_rage_timer,void PowerState_update_rage_timer(Beam *o),clean
+801ee32c,PowerState_update_lightning,void PowerState_update_lightning(Beam *o),clean
 801ee590,Swarm_start_on_target,"void Swarm_start_on_target(Swarm *o, Character *target, Character *owner)",clean
 801ee68c,Swarm_start_at,"void Swarm_start_at(Squad *q, const V4 *position, int leader, V4 *dir)",clean
 801ee8cc,Swarm_stop,void Swarm_stop(Squad *squad),clean
@@ -1309,8 +1309,8 @@ addr,name,signature,cls
 801f12e0,LeashEye_Reset,"void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t)",clean
 801f15a0,LeashEye_place_at_distance,"void LeashEye_place_at_distance(O *o, f32 t, V3 *a, const V3 *b)",clean
 801f172c,LeashEye_Update,"void LeashEye_Update(S *s, const In *in, V4 *out)",clean
-801f1b04,LeashEye_limit_distance,"void fn_801f1b04(Leash *leash, Character *who, Vec4 *to)",clean
-801f1b64,LeashEye_limit_distance_b,"void fn_801f1b64(Leash *l, Character *c, Vec4 *to)",clean
+801f1b04,LeashEye_follow_player_input,"void LeashEye_follow_player_input(Leash *leash, Character *who, Vec4 *to)",clean
+801f1b64,LeashEye_follow_input_and_turn,"void LeashEye_follow_input_and_turn(Leash *l, Character *c, Vec4 *to)",clean
 801f1c34,LeashEye_hold_offset,"void LeashEye_hold_offset(Leash *t, const V4 *P, V4 *E)",clean
 801f1e04,LeashEye_set_ramp_position,"void LeashEye_set_ramp_position(LeashEye *orbit, f32 step)",clean
 801f1e7c,LeashEye_smooth,"void LeashEye_smooth(char *p, f32 *out)",clean
@@ -1351,8 +1351,8 @@ addr,name,signature,cls
 801f3228,LeashEye_RequestTurnBehind,"int LeashEye_RequestTurnBehind(CameraOrbit *self, u8 value)",clean
 801f3450,LeashEye_update_turn,"void LeashEye_update_turn(Obj801f3450 *obj, void *arg, Vec801f3450 *v)",clean
 801f38d4,LeashEye_apply_stick,"int near__8LeashEyeFP1PPv(void *a, void *b, void *c)",clean
-801f39c0,LeashEye_apply_stick_x,"s32 LeashEye_apply_stick_x(CameraOrbit *orbit, void *unused, void *unused2, f32 input, f32 dead_zone)",clean
-801f3ab0,LeashEye_apply_stick_y,"s32 LeashEye_apply_stick_y(CameraOrbit *orbit, const void *target, void *out, f32 input, f32 dead_zone)",clean
+801f39c0,LeashEye_apply_distance_input,"s32 LeashEye_apply_distance_input(CameraOrbit *orbit, void *unused, void *unused2, f32 input, f32 dead_zone)",clean
+801f3ab0,LeashEye_apply_turn_input,"s32 LeashEye_apply_turn_input(CameraOrbit *orbit, const void *target, void *out, f32 input, f32 dead_zone)",clean
 801f3bb0,LeashEye_step_along_ramp,"void LeashEye_step_along_ramp(LeashEye *o, f32 p)",clean
 801f3f10,LeashEye_orbit,"void LeashEye_orbit(float t, CameraOrbit *o, const V3 *p, V4 *out)",clean
 801f4078,LeashEye_calc_turn_angle,"float LeashEye_calc_turn_angle(const CameraOrbit *o, const V3 *p, float f)",clean
