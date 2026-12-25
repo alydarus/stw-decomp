@@ -14,8 +14,8 @@ struct Ent_CHARACTER_GROUP : Shared_Ent_CHARACTER_GROUP {    /* vtable 0x8032C21
 };
 extern "C" void SpawnPointArray_Alloc(SpawnPointArray *, int n, const char *name);    /* allocates n entries */
 void Ent_CHARACTER_GROUP::init(int a, int b, u32 n, int c, u8 d) {
-    x1c = a;
-    x20 = b;
+    char_type = a;
+    active = b;
     point_count = n;
     x28 = c;
     x30 = d;

@@ -1,7 +1,7 @@
 /* Ent_BALLISTA3_CopyRecord @ 8018f6e8  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "include/shared/types.h"
 /* the part of a level record the ballista keeps at +0x44 (8018f648, 8026f994); names as in Ent_BALLISTA3 of match/ent_classes.h, and:
- * detach_trigger 801911f4; wreck_id: the entity that 8018f9b0 switches off and the explosion 8018fce0 switches on; body_name, world_index
+ * detach_trigger 801911f4; destroyed_master: the entity (a MASTER in the level files) that 8018f9b0 switches off and the explosion 8018fce0 switches on; body_name, world_index
  * 8018f864; flipbook_index 8018f9b0 (index into the flipbooks of 80359ce0) */
 typedef struct BallistaDesc {
     int kind;
@@ -16,7 +16,7 @@ typedef struct BallistaDesc {
     f32 reload_time;
     int attach_trigger, detach_trigger, load_count, reload_start_trigger, reload_end_trigger;
     f32 post_reload_delay;
-    int wreck_id;
+    int destroyed_master;
     u8 has_rigid_body;
     int body_name, world_index;
     u8 has_flipbook;
@@ -63,7 +63,7 @@ void Ent_BALLISTA3_CopyRecord(BallistaDesc *to, const BallistaDesc *from) {
     to->reload_start_trigger = from->reload_start_trigger;
     to->reload_end_trigger = from->reload_end_trigger;
     to->post_reload_delay = from->post_reload_delay;
-    to->wreck_id = from->wreck_id;
+    to->destroyed_master = from->destroyed_master;
     to->has_rigid_body = from->has_rigid_body;
     to->body_name = from->body_name;
     to->world_index = from->world_index;
