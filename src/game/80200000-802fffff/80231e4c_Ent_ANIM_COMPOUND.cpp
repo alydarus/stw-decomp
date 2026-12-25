@@ -2,7 +2,7 @@
    A thing that a trigger moves to its other place and back; the set-up 802319e8 and the functions before 80231e4c are in files of their own.
    As in its source file the static initialiser of the shared header constants and the table entry of the second base class (80232a64: this - 0x14,
    on to 80231f60) stand last. Class table 8033be60.
-   ORIGINAL READS UNSET VALUE where a clip is started (BodyClip::Play): f31 at 80232508, a fourth component left out. */
+   Where a clip is started (BodyClip::Play) the original uses a value that nothing has set (data/unset_reads.tsv): f31 at 80232508, a fourth component left out. */
 #include "match/ctx.h"
 #define ENTITY_DTOR_IN_PLACE
 #include "include/shared/entity_chain.h"

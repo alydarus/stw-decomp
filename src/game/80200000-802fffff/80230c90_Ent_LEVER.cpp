@@ -1,7 +1,7 @@
 /* Ent_LEVER @ 80230c90 .. 8023161f  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    The rest of the class (before 80230c90) is in files of its own. As in its source file the static initialiser of the shared header constants, the
    table entries of the second base classes (802315f8 .. 8023161f: this - 0x20 and - 0x24) stand last. Class table 8033bbdc.
-   ORIGINAL READS UNSET VALUE where a clip is started (BodyClip::Play): f31 at 80230f60 and 802310b0, a fourth component left out. */
+   Where a clip is started (BodyClip::Play) the original uses a value that nothing has set (data/unset_reads.tsv): f31 at 80230f60 and 802310b0, a fourth component left out. */
 #include "match/ctx.h"
 #include "include/shared/entity_chain.h"
 #include "include/shared/body_clip.h"
