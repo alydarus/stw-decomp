@@ -1,9 +1,10 @@
 /* 802468ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharacterBreaths_Init */
 #include "match/ctx.h"
+#include "include/shared/pixel_format_names.h"
 typedef unsigned char u8;
 typedef struct { u8 b0; char p1[3]; float f4; int i8; int pc; int i10; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char CharacterBreathEntry_dtor[], CharacterBreathEntry_ctor[], D_b_8033d678[], D_c_8030ba08[];
+extern char CharacterBreathEntry_dtor[], CharacterBreathEntry_ctor[], D_b_8033d678[];
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +21,7 @@ void CharacterBreaths_Init(S *p, int cap) {
         p->items = 0;
     }
     if (c) {
-        void *m = Memory_Alloc(c * 0x14 + 0x10, D_b_8033d678, D_c_8030ba08 + 0x172, 0x38, 4);
+        void *m = Memory_Alloc(c * 0x14 + 0x10, D_b_8033d678, "GC_HW2_Release_Prefix.h", 0x38, 4);
         p->items = __construct_new_array(m, CharacterBreathEntry_ctor, CharacterBreathEntry_dtor, 0x14, c);
     }
     c = p->cap;
@@ -29,7 +30,7 @@ void CharacterBreaths_Init(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = Memory_Alloc(c * 4, D_b_8033d678, D_c_8030ba08 + 0x172, 0x38, 4);
+        p->arr = Memory_Alloc(c * 4, D_b_8033d678, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         E *e = &p->items[i];

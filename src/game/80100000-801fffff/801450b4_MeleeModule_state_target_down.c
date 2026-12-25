@@ -4,7 +4,7 @@
 #include "match/melee_module.h"
 #include "match/target_module.h"
 #include "include/game_enums.h"
-extern char D_802FBAC8[];
+#include "include/shared/pixel_format_names.h"
 /* a character without the clip of ANIM_ATTACK_GROUND (the clips stand at +0xc, by animation number; +0x138 is 0x4b, started by 8014218c in state 0x11) stays away */
 typedef struct Skeleton { u8 x0[0xc]; void *anim_data[0x184]; } Skeleton;
 s32 MeleeModule_set_state(MeleeModule *, s32);
@@ -16,7 +16,7 @@ s32 MeleeModule_state_target_down(MeleeModule *p) {
         if (o->char_type == CT_ROMAN_ZOMBIE_WARRIOR && ((Skeleton *)p->base.host->anim.skeleton)->anim_data[0x4b] != 0) {
             c = p->base.manager;
             r_ = (struct Ring *)((char *)c + 8);
-            RING_POST((char *)c, 0x40, D_802FBAC8 + 0x172, s)
+            RING_POST((char *)c, 0x40, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
             s->arg = 1.8f;
             s->flag = 1;
             if (p->base.host->health.dist_sq < 4.0f) MeleeModule_set_state(p, 0x11);

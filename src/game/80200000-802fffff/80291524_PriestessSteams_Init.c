@@ -1,8 +1,9 @@
 /* 80291524 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH2 func PriestessSteams_Init */
 #include "match/ctx.h"
+#include "include/shared/pixel_format_names.h"
 typedef struct { int pad0[8]; int i20; int i24; int pad[4]; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char PriestessSteam_dtor[], PriestessSteam_ctor[], D_b_80342540[], D_c_80310150[];
+extern char PriestessSteam_dtor[], PriestessSteam_ctor[], D_b_80342540[];
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -19,7 +20,7 @@ void PriestessSteams_Init(S *p, int cap) {
         p->items = 0;
     }
     if (c) {
-        void *m = Memory_Alloc(c * 0x38 + 0x10, D_b_80342540, D_c_80310150 + 0x172, 0x38, 4);
+        void *m = Memory_Alloc(c * 0x38 + 0x10, D_b_80342540, "GC_HW2_Release_Prefix.h", 0x38, 4);
         p->items = __construct_new_array(m, PriestessSteam_ctor, PriestessSteam_dtor, 0x38, c);
     }
     c = p->cap;
@@ -28,7 +29,7 @@ void PriestessSteams_Init(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = Memory_Alloc(c * 4, D_b_80342540, D_c_80310150 + 0x172, 0x38, 4);
+        p->arr = Memory_Alloc(c * 4, D_b_80342540, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         E *e = &p->items[i];

@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "include/shared/combat_manager.h"
-extern char D_802FB8F8[];
+#include "include/shared/pixel_format_names.h"
 typedef struct Module { char p0[0x28]; CombatManager *manager; } Module;
 void PositionalModule_clear_melee_flag(Module *host) {
     CombatManager *c;
@@ -22,7 +22,7 @@ void PositionalModule_clear_melee_flag(Module *host) {
         for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];
             if (t_->isfree == 0 && t_->type == 0x2000) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } }
         r_ = &(*(struct Ring *)&c->ring);
-        RING_POST_R(0x2000, D_802FB8F8 + 0x172, s)
+        RING_POST_R(0x2000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
         *(u8 *)s = 0;
         s->flag = 1;
     }

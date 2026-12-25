@@ -1,6 +1,7 @@
 /* 800086bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func cat__FRC2WSRC2WS */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/pixel_format_names.h"
 
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -10,7 +11,6 @@ typedef struct Vec { H **data; u32 cap; u32 size; } Vec;
 extern Vec D_8034c1ac;
 extern S *sda_m7864;
 extern char D_80311570[];
-extern char D_802df2c0[];
 extern "C" void *Memory_Alloc(u32, char *, char *, int, int);
 extern "C" void Memory_Free(void *);
 static inline void push(Vec *v, H **h) {
@@ -22,7 +22,7 @@ static inline void push(Vec *v, H **h) {
         u32 i;
         v->cap *= 2;
         v->size = 0;
-        v->data = (H **)Memory_Alloc(w << 2, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+        v->data = (H **)Memory_Alloc(w << 2, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (i = 0; i < n; i++) {
             p = &v->data[v->size++];
             if (p) *p = old[i];
