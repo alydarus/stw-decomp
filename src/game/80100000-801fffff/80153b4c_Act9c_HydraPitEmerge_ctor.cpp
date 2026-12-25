@@ -73,4 +73,3 @@ Act9c_HydraPitEmerge::Act9c_HydraPitEmerge(Character *p) : Activity(p, 0x9c) {
     p->vel.z = 0.0f;
     p->vel.w = u;
 }
-void use_d(Character *p) { new Act9c_HydraPitEmerge(p); }

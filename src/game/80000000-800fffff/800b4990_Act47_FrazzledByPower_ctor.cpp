@@ -36,4 +36,3 @@ Act47_FrazzledByPower::Act47_FrazzledByPower(Character *o, Character *b, float f
     }
     if (((struct C0 *)o->power) && Rage_is_active(((struct C0 *)o->power))) PowerState_end_rage(((struct C0 *)o->power));
 }
-void use_d(Character *o, Character *b, float f) { new Act47_FrazzledByPower(o, b, f); }

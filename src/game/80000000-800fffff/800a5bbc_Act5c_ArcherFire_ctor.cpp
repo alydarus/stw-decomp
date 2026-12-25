@@ -212,4 +212,3 @@ Act5c_ArcherFire::Act5c_ArcherFire(Character *o, T *t, f32 f) : Activity(o, 0x5c
         Arrows_LaunchWithVelocity(D_803c76ec, &pos, o, &dir, moving(o), 0);
     }
 }
-void use_d(Character *o, T *t, f32 f) { new Act5c_ArcherFire(o, t, f); }

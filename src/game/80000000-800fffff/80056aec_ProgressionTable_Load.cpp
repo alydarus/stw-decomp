@@ -6,50 +6,23 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-extern void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 "); /* 0x0 */
-    sink("PIXEL_FORMAT_565 "); /* 0x12 */
-    sink("PIXEL_FORMAT_1555"); /* 0x24 */
-    sink("PIXEL_FORMAT_4444"); /* 0x36 */
-    sink("PIXEL_FORMAT_888 "); /* 0x48 */
-    sink("PIXEL_FORMAT_8888"); /* 0x5a */
-    sink("PIXEL_FORMAT_X888"); /* 0x6c */
-    sink("PIXEL_FORMAT_GREY"); /* 0x7e */
-    sink("PIXEL_FORMAT_DXT1"); /* 0x90 */
-    sink("PIXEL_FORMAT_DXT2"); /* 0xa2 */
-    sink("PIXEL_FORMAT_DXT3"); /* 0xb4 */
-    sink("PIXEL_FORMAT_DXT4"); /* 0xc6 */
-    sink("PIXEL_FORMAT_DXT5"); /* 0xd8 */
-    sink("PIXEL_FORMAT_COUNT"); /* 0xea */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1"); /* 0xfd */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3"); /* 0x11a */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5"); /* 0x137 */
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT"); /* 0x154 */
-    sink("<"); /* 0x172 */
-    sink(">"); /* 0x174 */
-    sink("="); /* 0x176 */
-    sink("<="); /* 0x178 */
-    sink(">="); /* 0x17b */
-    sink("!="); /* 0x17e */
-    sink("+"); /* 0x181 */
-    sink("-"); /* 0x183 */
-    sink("*"); /* 0x185 */
-    sink("/"); /* 0x187 */
-    sink(""); /* 0x189 */
-    sink("ENTITIES\\character_progression.txt"); /* 0x18a */
-    sink(" %n"); /* 0x1ad */
-    sink("%s%n"); /* 0x1b1 */
-    sink("SWORD"); /* 0x1b6 */
-    sink(" %d%s"); /* 0x1bc */
-    sink("OFF"); /* 0x1c2 */
-    sink("BOW"); /* 0x1c6 */
-    sink("SPEAR"); /* 0x1ca */
-    sink("AXE"); /* 0x1d0 */
-    sink("TWIN_SWORDS"); /* 0x1d4 */
-    sink("CHARACTER_PROG"); /* 0x1e0 */
-    sink(" %d"); /* 0x1ef */
-}
+/* the texts that stand before this function's own in the file, in the order of the DOL */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
+    "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = {
+    "<", ">", "=", "<=", ">=", "!=",
+};
+static const char *operatorName[4] = {
+    "+", "-", "*", "/",
+};
+static const char *earlierText[13] = {
+    "", "ENTITIES\\character_progression.txt", " %n", "%s%n", "SWORD", " %d%s", "OFF", "BOW", "SPEAR", "AXE",
+    "TWIN_SWORDS", "CHARACTER_PROG", " %d",
+};
 typedef unsigned char u8;
 struct PackedFile {
     PackedFile();

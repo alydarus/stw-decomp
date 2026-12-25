@@ -159,4 +159,3 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
     }
     Tactics_NotifyRoll(&c->health, &dst);
 }
-void use_d(Character *c, Character *t, u8 d, f32 a) { new Act1e_RollAround(c, t, d, a); }

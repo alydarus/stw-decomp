@@ -13,4 +13,3 @@ Act5b_ArcherAim::Act5b_ArcherAim(Character *o) : Activity(o, 91) {
     Character_SetHeldMissile(o, 8);
     loop(o, 0xdc);
 }
-void use_d(Character *o) { new Act5b_ArcherAim(o); }

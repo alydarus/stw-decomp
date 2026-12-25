@@ -20,4 +20,3 @@ Act07_Walk::Act07_Walk(Character *o, const V4 *p) : Activity(o, 7) {
         loopS(o, 0xb, o->health.stats->locomotion_speed);
     }
 }
-void use_d(Character *o, const V4 *p) { new Act07_Walk(o, p); }

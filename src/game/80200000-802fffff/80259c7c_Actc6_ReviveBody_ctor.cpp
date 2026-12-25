@@ -33,4 +33,3 @@ Actc6_ReviveBody::Actc6_ReviveBody(Character *o, unsigned char f) : Activity(o, 
     resume(o);
     if (!f) BurnAndGetUp();
 }
-void use_d(Character *o, unsigned char f) { new Actc6_ReviveBody(o, f); }

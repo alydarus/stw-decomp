@@ -41,4 +41,3 @@ Act95_HeldByHydra::Act95_HeldByHydra(Character *o, Character *p) : Activity(o, 0
     if (p->char_type == CT_HYDRA_MOTHERHEAD) SoundEvents_PlayOnCharacter(D_803af484, 0x7b, o);
     else SoundEvents_PlayOnCharacter(D_803af484, 0x7c, o);
 }
-void use_d(Character *o, Character *p) { new Act95_HeldByHydra(o, p); }

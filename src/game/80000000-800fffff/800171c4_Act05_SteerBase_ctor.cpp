@@ -14,4 +14,3 @@ Act05_SteerBase::Act05_SteerBase(Character *o, const V4 *p, int anim, float f) :
     x1c = 0;
     Start__15Act05_SteerBaseFif(this, anim, f);
 }
-void use_d(Character *o, const V4 *p, int anim, float f) { new Act05_SteerBase(o, p, anim, f); }

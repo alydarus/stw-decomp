@@ -41,4 +41,4 @@ template <class T> struct Pool {
     }
 };
 /* a user of the pool: makes the compiler keep the one copy that calls itself */
-extern "C" int *AddNumber(Pool<int> *pool, const int &n) { return pool->Add(n); }
+int *AddNumber(Pool<int> *pool, const int &n) { return pool->Add(n); }

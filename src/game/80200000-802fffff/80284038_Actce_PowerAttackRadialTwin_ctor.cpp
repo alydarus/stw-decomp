@@ -22,4 +22,3 @@ Actce_PowerAttackRadialTwin::Actce_PowerAttackRadialTwin(Character *o) : Activit
     x14 = 2.0f;
     Plasma_StartRadiusPower(D_803d6c24, o);
 }
-void use_d(Character *o) { new Actce_PowerAttackRadialTwin(o); }

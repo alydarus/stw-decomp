@@ -92,4 +92,3 @@ Actc6_SpawnClones::Actc6_SpawnClones(Character *o, u8 c) : Activity(o, 0xc6) {
     }
     spawned = 0;
 }
-void use_d(Character *o, u8 c) { new Actc6_SpawnClones(o, c); }

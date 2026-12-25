@@ -11,4 +11,3 @@ Act1f_Dodge::Act1f_Dodge(Character *o, unsigned char side, void *b, unsigned cha
     f14.b1 = 0;
     init(side, c && d, d);
 }
-void use_d(Character *o, unsigned char side, void *b, unsigned char c, int d) { new Act1f_Dodge(o, side, b, c, d); }

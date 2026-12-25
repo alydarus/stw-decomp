@@ -19,4 +19,3 @@ Act32_ZTargetBack::Act32_ZTargetBack(Character *o, const V4 *p) : Activity(o, 0x
     v.w = p->w;
     if (o->anim.clip_id != 0x1f) loopS(o, 0x1f, o->health.stats->locomotion_speed);
 }
-void use_d(Character *o, const V4 *p) { new Act32_ZTargetBack(o, p); }

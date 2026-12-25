@@ -41,4 +41,3 @@ Act06_Run::Act06_Run(Character *o, const V4 *p) : Activity(o, 6) {
         x11 = 0;
     }
 }
-void use_d(Character *o, const V4 *p) { new Act06_Run(o, p); }

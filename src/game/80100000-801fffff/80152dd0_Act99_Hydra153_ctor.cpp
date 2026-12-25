@@ -71,4 +71,3 @@ Act99_Hydra153::Act99_Hydra153(Character *a, u8 b, unsigned m) : Activity(a, 0x9
         setState(a, Rng_int(&sda_m6630, 2) + 0xc5, 5);
     }
 }
-void use_d(Character *a, u8 b, unsigned m) { new Act99_Hydra153(a, b, m); }
