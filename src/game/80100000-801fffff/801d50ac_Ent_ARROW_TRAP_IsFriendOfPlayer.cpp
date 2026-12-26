@@ -15,7 +15,7 @@ struct Entity {
     virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94();
     virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
     virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual void vc0();
+    virtual bool vc0();
     u16 id, x6;
     void *x8;
     Entity *parent;
@@ -23,7 +23,7 @@ struct Entity {
     Bits flags12;
 };
 extern "C" Entity *Entity_get_target_b(Entity *);    /* the entity with the number in id */
-/* vtable 0x80330A50, slot +0xbc */
-extern "C" void Ent_ARROW_TRAP_IsFriendOfPlayer(Entity *e) {
-    Entity_get_target_b(e)->vc0();
+/* vtable 0x80330A50, slot +0xbc; 801d585c returns the opposite of the result */
+extern "C" bool Ent_ARROW_TRAP_IsFriendOfPlayer(Entity *e) {
+    return Entity_get_target_b(e)->vc0();
 }

@@ -13,9 +13,10 @@ extern Mg D_8035b330;
 extern char sda_m6630;
 extern "C" W *EntityManager_get_entity_raw(void *, int);
 extern "C" u8 Entity_is_enabled_with_parents(W *);
-extern "C" void EntityManager_get_entity_mapped(void *, int);
+extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" u32 Rng_int(void *, int);
-extern "C" void Ent_MULTI_TRIGGER_GetMapped(O *o) {
+/* the entity that stands for this one: 8006a218 returns the result */
+extern "C" void *Ent_MULTI_TRIGGER_GetMapped(O *o) {
     u32 k;
     Mg *m;
     {
@@ -36,5 +37,5 @@ extern "C" void Ent_MULTI_TRIGGER_GetMapped(O *o) {
             break;
         }
     } while (!Entity_is_enabled_with_parents(EntityManager_get_entity_raw(&D_8035b330, o->ids[k])) && !EntityManager_get_entity_raw(&D_8035b330, o->ids[k])->f());
-    EntityManager_get_entity_mapped(&D_8035b330, o->ids[k]);
+    return EntityManager_get_entity_mapped(&D_8035b330, o->ids[k]);
 }

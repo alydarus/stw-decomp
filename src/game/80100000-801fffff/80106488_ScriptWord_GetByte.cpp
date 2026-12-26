@@ -4,13 +4,15 @@
 
 #pragma exceptions off
 typedef unsigned short u16;
-struct Ch { u16 c; Ch(u16 x) : c(x) {} };
+struct Ch { u16 c; Ch() {} Ch(const Ch &o) : c(o.c) {} };    /* 800088c0 writes it through a pointer from the caller */
+struct UNI_STRING;
+extern "C" Ch at__10UNI_STRINGCFUs(const UNI_STRING *, u16);
 struct UNI_STRING {
     void *b;
     UNI_STRING();
     UNI_STRING(const UNI_STRING &o, int s, u16 n);
     u16 len() const;
-    Ch at(u16 i) const;
+    Ch at(u16 i) const { return at__10UNI_STRINGCFUs(this, i); }
     bool toInt(int *v) const;
     ~UNI_STRING();
 };

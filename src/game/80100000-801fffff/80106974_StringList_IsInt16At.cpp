@@ -4,12 +4,14 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct WC { u16 c; WC(const WC &o); };
+struct WC { u16 c; WC(const WC &o); };    /* 800088c0 writes it through a pointer from the caller */
+struct UNI_STRING;
+extern "C" WC at__10UNI_STRINGCFUs(const UNI_STRING *, u16);
 struct UNI_STRING {
     void *p;
     UNI_STRING(const UNI_STRING &s, int a, u16 n);
     ~UNI_STRING();
-    WC at(u16 i) const;
+    WC at(u16 i) const { return at__10UNI_STRINGCFUs(this, i); }
     int len() const;
     bool toInt(int *v) const;
 };

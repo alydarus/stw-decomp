@@ -42,6 +42,6 @@ struct Order_UseBallista : CharacterOrder, Interface_80312664 {
     virtual void OnEnter(EntityInterface *);   /* 0x80037208 */
     virtual void OnLeave(EntityInterface *, CharacterOrder *);    /* 0x800372ec */
     virtual CharacterOrder *GetOrderToResume();                   /* 0x8003a33c */
-    virtual int GetBallista();                 /* 0x8003a344 */
+    virtual struct Ent_BALLISTA3 *GetBallista();                 /* 0x8003a344 */
 };
 Order_UseBallista::~Order_UseBallista() {}

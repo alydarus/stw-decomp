@@ -3,6 +3,6 @@
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 
-int EntityInterface::AsHittable() {
+HittableObject *EntityInterface::AsHittable() {
     return 0;
 }

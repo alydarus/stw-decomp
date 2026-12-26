@@ -9,7 +9,7 @@
    Arguments are not declared: most of these bodies read none. */
 struct HittableObject : UpdateListEntity {
     virtual ~HittableObject();
-    virtual int AsHittable();                   /* 0x8022a060 */
+    virtual struct HittableObject *AsHittable();                   /* 0x8022a060 */
     virtual int GetHealth();                    /* 0x80072e3c */
     virtual int GetTriggerKind();           /* +12c */
     virtual int CanBeHitByMelee();          /* +130 */
@@ -23,8 +23,8 @@ struct HittableObject : UpdateListEntity {
     virtual int IsPassable();               /* +150 */
     virtual int OnCharacterContact();       /* +154 0x8005eee8 */
     virtual int IsAttackTarget();           /* +158 */
-    virtual int AsInanimateObject();        /* +15c 0x8003b12c */
-    virtual int AsDestructable();           /* +160 0x80059018 */
+    virtual struct Ent_INANIMATE_OBJECT *AsInanimateObject();        /* +15c 0x8003b12c */
+    virtual struct Ent_DESTRUCTABLE *AsDestructable();           /* +160 0x80059018 */
     char p20[0x3c - 0x20];
 };
 /* the interfaces at +0x3c and +0x40, as in 802295e8; their own tables 8033a94c and 8033a940 are all 0 (pure) */
