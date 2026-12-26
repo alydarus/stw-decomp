@@ -102,7 +102,9 @@ python tools/put_dol.py original.iso my_game.iso
 The first command names the two sources you changed, says `D_80337544 is replaced (60 bytes, was 56)` and ends with `0 wrong`. The second makes a copy of
 your disc image with the new program in it; open it in Dolphin.
 
-@RESULT@
+*Tried in the game (Dolphin, level 1, 26 December 2026):* the hero runs with green flames behind him for as long as the test lasted. In memory entry 14
+of the table held the new list, and one fire used it, with 5 to 8 flames alive and at another place each time. Without a memory card and with the
+controller scripted; nobody has played it for longer.
 
 ## Good to know
 
