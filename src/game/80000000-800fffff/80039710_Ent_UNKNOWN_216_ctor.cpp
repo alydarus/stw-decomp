@@ -20,9 +20,9 @@ struct CharacterOrder : C2 {
         for (signed char i = 0; i < 6; i++) { a2c[i] = 1; b44[i] = 0; }
     }
 };
-struct D_80311fe0 : CharacterOrder {
+struct Ent_SUCK_POWER : CharacterOrder {
     
     virtual void f4();
-    D_80311fe0();
+    Ent_SUCK_POWER();
 };
-D_80311fe0::D_80311fe0() {  }
+Ent_SUCK_POWER::Ent_SUCK_POWER() {  }

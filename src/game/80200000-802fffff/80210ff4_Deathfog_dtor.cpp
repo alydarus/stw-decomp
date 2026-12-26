@@ -37,9 +37,9 @@ struct EntityInterface {
     u8 ent_flags;
 };
 /* vtable 0x80339744 */
-struct Entity_80339744 : EntityInterface {
+struct DeathfogBomb : EntityInterface {
     char p14[0x50 - 0x14];
-    virtual ~Entity_80339744() {}
+    virtual ~DeathfogBomb() {}
     virtual void f10(); /* 0x80211624 */ virtual void f14(); /* 0x80211628 */
     virtual void Trigger(EntityInterface *who); /* 0x8021162c */ virtual void f1C(); /* 0x80211634 */
     virtual void f20(); /* 0x80211638 */ virtual void OnEnable(); /* 0x8021163c */ virtual void OnDisable(); /* 0x80211640 */
@@ -59,7 +59,7 @@ struct Models20 { DeathfogModel model[20]; };
 /* constructor 0x802111b0 */
 struct Deathfog {
     char p0[0x14];
-    Entity_80339744 entity;
+    DeathfogBomb entity;
     DeathfogFlashModel x64, xc4;
     Models4 x124;
     Models20 x384, xf64;
