@@ -49,10 +49,10 @@ struct World {
 extern "C" {
 extern World D_80359ce0;
 extern char D_80361984[];
-extern char D_8031cb78[];
+char D_8031cb78[] = "rigid_body.cpp";
 extern M44 D_8034c0fc;
 extern s8 sda_m7939;
-extern int sda_m7100;
+int sda_m7100;
 File *Sections_GetCurrent(char *);
 int sprintf(char *, const char *, ...);
 void Sound_BuildEffectList(char *, void *, void *);

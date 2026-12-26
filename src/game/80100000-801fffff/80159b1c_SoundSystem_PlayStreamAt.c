@@ -24,9 +24,9 @@ extern int sda_m6630;
 
 extern u8 sda_m6cbd;
 
-extern SoundTrigger *sda_m6d94;
+SoundTrigger *sda_m6d94;
 
-extern SoundTrigger2D *sda_m6d98;
+SoundTrigger2D *sda_m6d98;
 
 /* one entry for each sound stream, as in 8015c424 */
 extern float D_803a9268[5];
@@ -101,7 +101,7 @@ static inline u8 play8(SoundTrigger2D *h) {
 
 typedef struct { float x, y, z, w; } V4;
 
-extern SoundTrigger *sda_m6d90;
+SoundTrigger *sda_m6d90;
 
 extern V4 D_803af468;
 

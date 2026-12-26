@@ -89,7 +89,7 @@ char *required_text;    /* texture_requirements.txt */
 E *v;
 u32 n;
 };
-extern char D_8031baa8[];
+char D_8031baa8[] = "particle_system_parser.cpp";
 extern char D_80359ce0[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);

@@ -12,9 +12,9 @@ typedef struct { u32 count; int kind; int used; void *sprites; } P;
 typedef struct { char p[0x60]; int kind; char p64[0x70 - 0x64]; int effect; signed char slot; char p75[3]; } El;
 typedef struct { El *items; int free; int list; int live; int size; float speed; float gravity; void *vtbl; } Q;
 typedef struct { P pool; P emitter; Q projectiles; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
-extern char D_8032f998[], D_8032f9b0[];
-extern char D_8032f950[];
-extern float D_803c8514[16];
+extern char __vt__10B_8032f998[], D_8032f9b0[];
+char D_8032f950[] = "projectiles.cpp";
+float D_803c8514[16];
 extern void __ct__8Matrix44Fv(void);
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
 struct ModelTint { char data[0x48]; ModelTint(); };
@@ -50,7 +50,7 @@ O *__ct__15HomingFireballsFv(O *o) {
     o->emitter.sprites = new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) ModelTint[n];
     for (i = 0; i < o->emitter.count; i++) {
     }
-    o->projectiles.vtbl = D_8032f998;
+    o->projectiles.vtbl = __vt__10B_8032f998;
     o->projectiles.items = 0;
     o->projectiles.free = 0;
     o->projectiles.list = 0;

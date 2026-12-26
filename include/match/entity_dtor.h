@@ -28,7 +28,7 @@ extern const char D_803145BC[];
 extern const char D_8032B2B8[];
 extern const char D_8031B858[];
 extern const char D_803301E8[];
-extern const char D_8033A0B0[];
+extern const char __vt__19Ent_POSITION_MARKER[];
 
 void Memory_Free(void *block);    /* heap free */
 
@@ -78,7 +78,7 @@ static inline void Entity_803301e8_dtor(Entity *e) {
 
 static inline void Entity_8033a0b0_dtor(Entity *e) {
     if (e != NULL) {
-        e->vtbl = D_8033A0B0;
+        e->vtbl = __vt__19Ent_POSITION_MARKER;
         Entity_dtor(e);
     }
 }

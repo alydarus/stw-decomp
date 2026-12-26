@@ -1,6 +1,6 @@
 /* 80272e48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_FORMATION_AREA_ctor */
 #include "match/ctx.h"
-/* constructor: vtables D_80314708, D_80316cf0 (base classes) then D_8033e5e0; field names are address names */
+/* constructor: vtables D_80314708, D_80316cf0 (base classes) then D_8033E5E0; field names are address names */
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { float x, y, z, w; } V4;
 typedef struct { u32 *d; u32 cap; u32 n; char p[8]; u8 f; } Vec;
@@ -23,7 +23,7 @@ typedef struct {
     int va0;
     int va4;
 } D;
-extern char D_80314708[], D_80316cf0[], D_8033e5e0[];
+extern char D_80314708[], D_80316cf0[], D_8033E5E0[];
 extern void PtrArray_Alloc_character_b(Vec *, int, const char *);
 static inline void clear(Vec *v) {
     u32 i;
@@ -41,7 +41,7 @@ D *Ent_FORMATION_AREA_ctor(D *o, const V4 *p, float k1, float k2, int a, int b, 
     o->v10 = 0;
     o->f12.a0 = 1;
     o->f12.a1 = 1;
-    o->vt = D_8033e5e0;
+    o->vt = D_8033E5E0;
     o->v.d = 0;
     o->v.cap = 0;
     clear(&o->v);

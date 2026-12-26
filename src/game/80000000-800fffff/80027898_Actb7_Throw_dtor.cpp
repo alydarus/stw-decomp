@@ -14,7 +14,7 @@ struct CharacterCalls {
 };
 struct T { ActivityData base; char p10[8]; Character *victim; u32 victim_uid; };
 extern "C" {
-extern char D_80311b5c[];
+extern char __vt__11Actb7_Throw[];
 extern char D_80311bac[];
 extern char D_80311bc0[];
 extern char D_803c6124[];
@@ -41,7 +41,7 @@ static inline Character *get(Character *w) {
 extern "C" T *Actb7_Throw_dtor(T *t) {
     if (t) {
         Character *w;
-        t->base.vtbl = D_80311b5c;
+        t->base.vtbl = __vt__11Actb7_Throw;
         t->base.owner->flags5d0.b4 = 0;
         if (valid(t) && t->base.flags.half.f6 == 2) {
             float v[3];    /* 80029264 stores three floats */

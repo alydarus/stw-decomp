@@ -6,7 +6,7 @@ typedef struct { char p0[8]; Seg **segs; } Tab;
 extern Tab *sda_m7b20[2];
 extern int sda_m6630;
 extern void *sda_m6a54;
-extern f32 sda_m7b14;
+f32 sda_m7b14 = 4.0f;
 int Rng_range(int *, int, int);
 void SpriteEffectsManager_StartDustLadonDecay_a(void *, V4 *);
 void SpriteEffectsManager_StartDustLadonDecay_b(void *, V4 *);

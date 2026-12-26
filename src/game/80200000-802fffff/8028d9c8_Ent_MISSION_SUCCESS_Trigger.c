@@ -10,6 +10,6 @@ typedef struct Entity_80340028 {
 extern char D_8038D3C8[];
 void GameState_MissionSuccess(void *, const char *);
 
-void Ent_MISSION_SUCCESS_Trigger(Entity_80340028 *e) {
+void Trigger__19Ent_MISSION_SUCCESSFP15EntityInterface(Entity_80340028 *e) {
     GameState_MissionSuccess(D_8038D3C8, e->text);
 }

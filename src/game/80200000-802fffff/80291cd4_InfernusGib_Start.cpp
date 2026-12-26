@@ -42,7 +42,7 @@ extern char D_80359ce0[];
 extern void *sda_m6a54;
 extern char *sda_m69c0;
 extern int sda_m6630;
-extern const int sda2_m2900[1];
+extern const int sda2_m2900[1] = { 5 };
 extern C3 sda2_m28f8;
 extern C4 sda2_m28f4;
 extern C4 sda2_m28f0;

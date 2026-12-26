@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; SejanusShield *arr; SejanusShield **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033d240[];
+char D_8033d240[] = "se_sejanus_shield.cpp";
 extern "C" void SejanusShield_Init(SejanusShield *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void SejanusShields_Init(Pool *t, int n) {

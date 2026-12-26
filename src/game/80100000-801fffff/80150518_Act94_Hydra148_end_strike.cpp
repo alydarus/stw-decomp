@@ -20,8 +20,8 @@ struct X { char p[0x54]; Bits8 f54; };
 struct G { char p[0xcc]; V4 goal[8]; V4 head_pos[7]; V4 mother_pos; float goal_radius[8]; float goal_limit[8]; char p2[0x30c - 0x20c]; X *head_entity[8]; };
 extern "C" G *HydraHeads_Get(void);
 extern V4 D_803a8a1c;
-extern float sda13_m7e24;
-extern float sda13_m7e28;
+extern float sda_m7e24;
+float sda_m7e28 = 22.7f;
 struct A1 : Activity { char p10[0x28 - 0x10]; int step; char p2c[0x38 - 0x2c]; s8 head_index; char p39[3]; H h; A1(); };
 extern "C" void Act94_Hydra148_end_strike(A1 *a) {
     if (a->h.valid()) FxHandle_stop(&a->h);
@@ -36,8 +36,8 @@ extern "C" void Act94_Hydra148_end_strike(A1 *a) {
             g->goal[k].y = s->y;
             g->goal[k].z = s->z;
             g->goal[k].w = s->w;
-            g->goal_radius[k] = sda13_m7e24;
-            g->goal_limit[k] = sda13_m7e28;
+            g->goal_radius[k] = sda_m7e24;
+            g->goal_limit[k] = sda_m7e28;
         } else {
             g->goal[k].x = g->mother_pos.x;
             g->goal[k].y = g->mother_pos.y;

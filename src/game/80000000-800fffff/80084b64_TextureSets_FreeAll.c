@@ -2,7 +2,7 @@
 typedef struct E22 { char p[4]; void *x4; void *x8; char q[4]; } E22;
 extern E22 D_80384bc8[];
 extern unsigned sda13_m73d0;
-extern void *sda13_m6550;
+extern void *sda_m6550;
 extern void Memory_Free(void *);
 extern void Memory_BeginTexturePalette(void);
 extern void Memory_EndTexturePalette(void);
@@ -19,6 +19,6 @@ void TextureSets_FreeAll(void) {
         *pp = (void *)z;
         Memory_EndTexturePalette();
     }
-    sda13_m6550 = 0;
+    sda_m6550 = 0;
     sda13_m73d0 = 0;
 }

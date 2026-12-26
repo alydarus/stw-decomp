@@ -35,10 +35,10 @@ static const char *const gap2_[] = {
 "Out of fragments in memory manager."
 };
 
-extern char D_8033e310[];
+char D_8033e310[] = "gc_memory_manager.cpp";
 extern u32 D_8044e550[];
 extern u32 D_80450c60[];
-extern u32 sda_m61ac;
+u32 sda_m61ac;
 extern int OSGetConsoleSimulatedMemSize(void);
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void Memory_Free(void *);

@@ -1,4 +1,4 @@
-/* 80174a0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_MULTIMANAGER_Think */
+/* 80174a0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Think__16Ent_MULTIMANAGERFv */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +11,7 @@ struct O {
 extern "C" GG D_8035b330;
 extern "C" u8 Entity_is_enabled(O *);
 extern "C" void EntityManager_trigger(GG *, int, void *);
-extern "C" void Ent_MULTIMANAGER_Think(O *o) {
+extern "C" void Think__16Ent_MULTIMANAGERFv(O *o) {
     unsigned i;
     if (!Entity_is_enabled(o)) return;
     for (i = 0; i < o->count; i++) {

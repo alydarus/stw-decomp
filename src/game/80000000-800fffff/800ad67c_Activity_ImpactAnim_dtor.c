@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct { ActivityData base; } O;
-extern char D_8031c1a4[];
+extern char __vt__19Activity_ImpactAnim[];
 extern char D_8031c1b8[];
 extern void ActorAnimView_CaptureBlendPose(char *);
 extern void MatrixBlock_StartClip(char *, char *);
@@ -27,7 +27,7 @@ static inline void seta(Character *e, float a) { if (e->yaw != a) e->yaw_changed
 O *Activity_ImpactAnim_dtor(O *o) {
     if (o) {
         Character *e;
-        o->base.vtbl = D_8031c1a4;
+        o->base.vtbl = __vt__19Activity_ImpactAnim;
         o->base.owner->flags233.b7 = 0;
         o->base.owner->phys_enabled = 1;
         o->base.owner->flags236.b5 = 0;

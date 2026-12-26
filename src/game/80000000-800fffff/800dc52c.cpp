@@ -42,7 +42,7 @@ static const char *unitText[9] = {
     "%s: %d", "%s: %.2d:%.2d", "%s: %d/%d",
 };
 extern "C" {
-extern char D_8031cb88[];            /* heap */
+char D_8031cb88[] = "objectives_manager.cpp";            /* heap */
 void *Memory_Alloc(unsigned long, char *, const char *, int, int);
 }
 inline void *operator new[](unsigned long size) { return Memory_Alloc(size, D_8031cb88, "GC_HW2_Release_Prefix.h", 0x38, 4); }

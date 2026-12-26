@@ -18,7 +18,7 @@ struct NamedOrder {     /* vtable 80313f40, destructor 8002f608 */
     char *name;
     struct Script *script;     /* released by the destructor */
 };
-extern char D_80311e48[];      /* "activities.cpp" */
+char D_80311e48[] = "activities.cpp";      /* "activities.cpp" */
 extern "C" {
 void memset(void *, int, int);
 void Sound_BuildEffectList(const char *, void *, void *);

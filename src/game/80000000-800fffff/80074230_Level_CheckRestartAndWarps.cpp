@@ -3,7 +3,7 @@ struct V { void **p; unsigned n; int pad[4]; };
 struct G { char pad0[0x2e]; unsigned char f2e; char pad1[0x14b - 0x2f]; unsigned char en[64]; };
 struct O { char pad[0x7c]; int s; };
 extern V g_vec;
-extern G g_game;
+G g_game;
 extern O g_obj;
 extern "C" void GameState_GoToScene(O *, void *, int);
 extern "C" void GameState_Restart(O *, int);

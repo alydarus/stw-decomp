@@ -38,7 +38,7 @@ struct V { int a, b; };
 extern "C" void Ent_CONVERSATION_init(Ent_CONVERSATION *, V *);
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 typedef struct S80270a04 {
     char p0[0x38];
     int  first;
@@ -46,7 +46,7 @@ typedef struct S80270a04 {
 } S80270a04;
 extern "C" Ent_CONVERSATION *EntLoad_CONVERSATION(char *self, S80270a04 **argp) {
     S80270a04 *s = *argp;
-    Ent_CONVERSATION *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CONVERSATION;
+    Ent_CONVERSATION *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CONVERSATION;
     V v;
     v.a = s->first;
     v.b = s->last;

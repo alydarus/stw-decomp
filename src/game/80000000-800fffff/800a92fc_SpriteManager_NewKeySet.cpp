@@ -2,6 +2,7 @@
 #include "match/ctx.h"
 #define KeySet Shared_KeySet    /* the class with the constructor is below */
 #include "match/key_set.h"
+#include "include/shared/pixel_format_names.h"
 
 extern "C" {
 #undef KeySet
@@ -11,7 +12,6 @@ typedef unsigned short u16;
 struct KeySet : SpriteManagerKeySet { KeySet(int kind); };
 typedef struct Pool { int p0; unsigned cnt; unsigned max; SpriteManagerKeySet *tab[1]; } Pool;
 typedef struct H { SpriteManagerKeySet *o; u16 idx; } H;
-extern char D_802f5710[];
 extern char D_8031bc60[];
 extern void *Memory_Alloc(int, char *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char *heap, char *file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
@@ -20,7 +20,7 @@ static inline void body(Pool *pl, H *h, int z) {
     int off = i;
     SpriteManagerKeySet *o;
     for (; pl->tab[i] != 0; i++) off += 4;
-    o = new (D_8031bc60, D_802f5710 + 0x172, 0x33, 4) KeySet(0x7fffffff);
+    o = new (D_8031bc60, "GC_HW2_Release_Prefix.h", 0x33, 4) KeySet(0x7fffffff);
     pl->tab[i] = o;
     o->screen = 0;
     h->o = o;

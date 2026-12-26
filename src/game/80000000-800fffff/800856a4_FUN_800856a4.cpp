@@ -3,10 +3,10 @@
 #include "match/ctx.h"
 
 typedef float f32;
-extern "C" int sda13_m7ec8;    /* number of the current entry */
+extern "C" { int sda_m7ec8 = -1; }    /* number of the current entry */
 struct Values {
     char p0[4];
     f32 value[1];    /* length unknown */
     void Set(f32 v);
 };
-void Values::Set(f32 v) { value[sda13_m7ec8] = v; }
+void Values::Set(f32 v) { value[sda_m7ec8] = v; }

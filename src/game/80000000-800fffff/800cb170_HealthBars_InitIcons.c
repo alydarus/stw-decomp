@@ -5,7 +5,7 @@ typedef struct { SpriteSlot *p; int idx; } S;
 typedef struct { short x, y; } S2;
 typedef struct { char pad[0xc]; S2 m; } G;
 extern G D_8038d1b4;
-extern float sda2_m67e8;
+extern const float sda2_m67e8 = -40.0f;
 typedef struct {
     char p0[8]; S s8;
     char p10[0x44 - 0x10]; char power_bar[0x8c - 0x44]; S s8c;

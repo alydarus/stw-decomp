@@ -39,8 +39,8 @@ struct Act {
     int state;
 };
 extern "C" {
-extern s8 sda_m7246;
-extern s8 sda_m7247;
+s8 sda_m7246;
+s8 sda_m7247;
 void Character_TakeFallDamage(Character *, f32);
 void Character_TakeSimpleDamage(Character *, int, void *);
 void Land__17Actcd_TurnToStoneFv(Act *o);

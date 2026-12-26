@@ -18,10 +18,10 @@ static const char *earlierText[2] = {
     "Unknown DVD code %d\n",
 };
 struct Entry { char p0[0x58]; };
-extern "C" char D_803115D0[];
+extern "C" char D_803115d0[];
 extern "C" void *Memory_Alloc(u32 size, char *type, const char *file, int line, u32 align);
 /* the pool of 8000e0d0; its element there is the Entry of 0x58 bytes */
 template <class T> struct Pool { T *AllocArray(u32 count); };
 template <> Entry *Pool<Entry>::AllocArray(u32 count) {
-    return (Entry *)Memory_Alloc((count * sizeof(Entry) + 3) & ~3, D_803115D0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    return (Entry *)Memory_Alloc((count * sizeof(Entry) + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

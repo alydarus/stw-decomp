@@ -28,7 +28,7 @@ void SoundDef2D_Init(float, float, float, float, float, float, float, void *, ch
 SoundRecord *SoundRecordList_Add(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
-extern int sda13_m61a0;
+extern int sda_m61a0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fed08
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -103,17 +103,17 @@ template <class T> struct List {
     T *push() {
         Node<T> *n;
         if (tail) {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             n = new (D_8032e2c8) Node<T>(tail);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             tail->next = n;
             tail = n;
         } else {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             n = new (D_8032e2c8) Node<T>(0);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             head = n;
             tail = n;
         }
@@ -135,17 +135,17 @@ template <class T> struct BList {
     void push(const T &v) {
         Node<T> *nd;
         if (tail) {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             nd = new (D_8032e2c8) Node<T>(tail);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             tail->next = nd;
             tail = nd;
         } else {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             nd = new (D_8032e2c8) Node<T>(0);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             head = nd;
             tail = nd;
         }
@@ -155,17 +155,17 @@ template <class T> struct BList {
     T *add() {
         Node<T> *nd;
         if (tail) {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             nd = new (D_8032e2c8) Node<T>(tail);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             tail->next = nd;
             tail = nd;
         } else {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             nd = new (D_8032e2c8) Node<T>(0);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             head = nd;
             tail = nd;
         }
@@ -180,7 +180,7 @@ struct ReverbEntry { u16 name; u8 b7 : 1, b6 : 1, timed : 1, r : 5; u8 reverb; i
 struct InstanceEntry { u16 name; int instance; u8 on; InstanceEntry() : name(0xffff), on(0) {} };
 struct SampleEntry { u16 name; int kind; int index; SampleEntry() : name(0xffff), kind(0xffff), index(0) {} };
 struct SN { char *name; u16 x4; char p6[6]; SN *next; };
-extern int sda13_m6db8;
+extern int sda_m6db8;
 extern List<ReverbEntry> sda13_m6d54;
 extern List<InstanceEntry> sda13_m6d2c;
 extern List<BankEntry> sda13_m6d4c;
@@ -191,9 +191,12 @@ extern SN *sda13_m6d6c;
 extern SN *sda13_m6cb0;
 struct Q { int a, b; };
 extern Q sda13_m6d5c;
-extern int sda13_m6d00, sda13_m6d04, sda13_m6d08, sda13_m6d0c, sda13_m6d10;
-extern int sda13_m6d14, sda13_m6d18, sda13_m6d1c, sda13_m6d20, sda13_m6d24;
-extern Tbl sda13_m6e20, sda13_m6e28, sda13_m6e48, sda13_m6e40, sda13_m6e50, sda13_m6e78, sda13_m6e68, sda13_m6e70, sda13_m6e60, sda13_m6e58, sda13_m6e38;
+extern int sda13_m6d00, sda13_m6d04, sda_m6d08, sda13_m6d0c, sda13_m6d10;
+extern int sda13_m6d18, sda13_m6d1c, sda13_m6d24;
+int sda13_m6d14;
+int sda13_m6d20;
+extern Tbl sda13_m6e28, sda13_m6e48, sda13_m6e40, sda13_m6e50, sda13_m6e78, sda13_m6e68, sda13_m6e70, sda13_m6e60, sda13_m6e58, sda13_m6e38;
+Tbl sda13_m6e20;
 struct TE { char *name; u32 type; u32 sub; };
 extern TE D_80324238[];
 extern MusicTrack D_803c0d10[];
@@ -207,7 +210,7 @@ extern NE D_80337770[], D_80337be0[];
 struct GE { u8 used; char p1[3]; int type; int id; short arg; char pe[2]; };
 struct G { Tbl t0; Tbl t1; GE e[(0x910 - 0x10) / 0x10]; int c910; int c914; };
 extern G D_803af484;
-extern int sda13_m6b18;
+int sda13_m6b18;
 extern "C" u8 SoundTrigger_Equals(SoundTrigger *, SoundTrigger *);
 extern "C" char *strcpy(char *, char *);
 extern "C" u8 SoundDef3D_Equals(void *, void *);
@@ -218,17 +221,17 @@ struct SNL {
     SN2 *push() {
         SN2 *n;
         if (tail) {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             n = new (D_8032e2c8) SN2(tail);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             tail->next = n;
             tail = n;
         } else {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             n = new (D_8032e2c8) SN2(0);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             head = n;
             tail = n;
         }

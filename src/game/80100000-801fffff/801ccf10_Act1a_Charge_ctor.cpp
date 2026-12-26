@@ -26,7 +26,7 @@ static inline void Play(Character *o, int anim, float start_t, int ahead) {
 }
 struct B8i { bool b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 #include "include/sound.h"
-extern "C" V4 D_803ca9c4;
+extern "C" { V4 D_803ca9c4; }
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, Character *);

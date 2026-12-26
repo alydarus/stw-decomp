@@ -74,7 +74,7 @@ struct Skeleton { char p0[4]; int n; };
 struct E { char p0[4]; u16 max; u16 cnt; void *pad8; void **xc; char x10[4]; inline void emit(const OwnV4 &base, const struct Src &s); };
 extern "C" H sda_m71c0;
 extern "C" H sda_m71b8;
-extern "C" f32 sda_m7e98;
+extern "C" { f32 sda_m7e98 = 4.0f; }
 struct Cf0 { u8 a; u16 b; u16 c; f32 d; int e; f32 f; u8 g; Cf0() {} Cf0(const Cf0 &s) : a(s.a), b(s.b), c(s.c), d(s.d), e(s.e), f(s.f), g(s.g) {} };
 struct Src { Cf0 cfg; H *pos; H *dir; Src(const Cf0 &c, H *a, H *b) : cfg(c), pos(a), dir(b) {} };
 extern "C" Cf0 D_8038d084;

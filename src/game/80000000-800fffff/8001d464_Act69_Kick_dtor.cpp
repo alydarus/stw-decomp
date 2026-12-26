@@ -16,9 +16,9 @@ struct Act69_Kick : Activity {    /* vtable 0x80311930 */
     int savedHealthMode;
     Target *target;
     Bits8 x40;
+    virtual ~Act69_Kick();    /* first: the compiler writes the class table 80311930 with this source */
     virtual void Update();    /* 0x8001d4ec */
     virtual void AnimEnded();    /* 0x8001d8c0 */
-    virtual ~Act69_Kick();
 };
 Act69_Kick::~Act69_Kick() {
     owner->flags236.b5 = 0;

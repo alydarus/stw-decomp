@@ -11,13 +11,13 @@ typedef struct Path {
     char p62[0x70 - 0x62];
     Ref *self;
 } Path;
-extern s32 sda13_m7ec8;
+extern s32 sda_m7ec8;
 void fn_800856b8(s32);
 
 void Path_ClearSearch(Path *path) {
     if (path->self->slot != -1) {
         path->heap->count = 0;
-        fn_800856b8(sda13_m7ec8);
+        fn_800856b8(sda_m7ec8);
     }
     path->link_count = 0;
 }

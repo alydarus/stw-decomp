@@ -9,8 +9,8 @@ extern "C" void Memory_Free(void *);
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void CopyBytes(void *, void *, u32);
 extern "C" u32 Random_next(u32 *);
-extern char D_803115d0[];
-extern "C" int sda_m61a0;
+char D_803115d0[] = "gc_libs_buffers.cpp";
+extern "C" { int sda_m61a0; }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {

@@ -374,9 +374,9 @@
 80224b54	141	register	f31 read at 80224c6c, saved register, never written in the function	src/game/80200000-802fffff/80224b54.cpp
 80225a1c	59	register	f31 read at 80225ad0, saved register, never written in the function	src/game/80200000-802fffff/80225a1c.c
 80225b28	142	register	f29 read at 80225c10, saved register, never written in the function	src/game/80200000-802fffff/80225b28_fn_80225b28.cpp
-80227d20	164	register	f31 read at 80227e54, saved register, never written in the function	src/game/80200000-802fffff/80227d20.cpp
-8022803c	57	register	f31 read at 802280c4, saved register, never written in the function	src/game/80200000-802fffff/8022803c.cpp
-80228128	65	register	f31 read at 802281d0, saved register, never written in the function	src/game/80200000-802fffff/80228128.cpp
+80227d20	164	register	f31 read at 80227e54, saved register, never written in the function	src/game/80200000-802fffff/80227cfc_Ent_ANIMATION.cpp
+8022803c	57	register	f31 read at 802280c4, saved register, never written in the function	src/game/80200000-802fffff/80227cfc_Ent_ANIMATION.cpp
+80228128	65	register	f31 read at 802281d0, saved register, never written in the function	src/game/80200000-802fffff/80227cfc_Ent_ANIMATION.cpp
 80229938	36	stack	ORIGINAL READS UNSET VALUE: 8022998c..a8 sets xyz only; 8021d5ac/cc read both w values (sp+0x14 and sp+0x24).	src/game/80200000-802fffff/80229938_fn_80229938.cpp
 80229b70	203	register	f31 read at 80229c8c, saved register, never written in the function	src/game/80200000-802fffff/80229b70.cpp
 80229e9c	85	stack	P4 gv (0,1.5,0): .w copied from never-set float (DOL stfs f4 0xc(r3), f4 never written) | ORIGINAL READS AN UNSET VALUE: the vector is copied from a V4(x, y, z) temporary whose w was never set (the DOL * stores f4, which nothing writes); a PC port should set w.	src/game/80200000-802fffff/80229e9c___sinit_b_80229e9c_cpp.cpp
@@ -388,9 +388,9 @@
 8023019c	60	register	f31 read at 80230230, saved register, never written in the function	src/game/80200000-802fffff/8023019c.cpp
 80230354	15	register	f3 read at 80230388, no parameter of the function; 2 of 2 direct callers leave the register alone	src/game/80200000-802fffff/80230354_fn80230354e.cpp
 80230a0c	161	register	f31 read at 80230bf4, saved register, never written in the function	src/game/80200000-802fffff/80230a0c.c
-80230ec8	65	register	f31 read at 80230f60, saved register, never written in the function	src/game/80200000-802fffff/80230ec8.cpp
-80230fcc	86	register	f31 read at 802310b0, saved register, never written in the function	src/game/80200000-802fffff/80230fcc.cpp
-80232440	149	register	f31 read at 80232508, saved register, never written in the function	src/game/80200000-802fffff/80232440.cpp
+80230ec8	65	register	f31 read at 80230f60, saved register, never written in the function	src/game/80200000-802fffff/80230c90_Ent_LEVER.cpp
+80230fcc	86	register	f31 read at 802310b0, saved register, never written in the function	src/game/80200000-802fffff/80230c90_Ent_LEVER.cpp
+80232440	149	register	f31 read at 80232508, saved register, never written in the function	src/game/80200000-802fffff/80231e4c_Ent_ANIM_COMPOUND.cpp
 80236728	124	stack	ORIGINAL READS UNSET VALUES: 802368d0 supplies no float; 80237330 stores residual f1 as actor+0x30.	src/game/80200000-802fffff/80236728_fn_80236728.c
 80236b1c	157	register	f31 read at 80236c38, saved register, never written in the function	src/game/80200000-802fffff/80236b1c.cpp
 80237278	54	register	f1 read at 80237330, no parameter of the function; 2 of 2 direct callers leave the register alone	src/game/80200000-802fffff/80237278.c

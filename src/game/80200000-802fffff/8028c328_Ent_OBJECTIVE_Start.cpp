@@ -1,4 +1,4 @@
-/* Ent_OBJECTIVE_Start @ 8028c328  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Start__13Ent_OBJECTIVEFv @ 8028c328  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 /* Entity type 66 reset: state and trigger count back to 0, announce set, then the fifth virtual of its script. */
 #include "match/ctx.h"
@@ -24,7 +24,7 @@ struct Ent_OBJECTIVE {
     Script *script;
 };
 extern "C" {
-void Ent_OBJECTIVE_Start(Ent_OBJECTIVE *e) {
+void Start__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *e) {
     e->state = 0;
     e->triggers = 0;
     e->announce = 1;

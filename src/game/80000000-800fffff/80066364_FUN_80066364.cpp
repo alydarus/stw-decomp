@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 /* classes as in 800661c4, which registers this destructor for the object at 0x8035a138 */
 extern "C" {
-extern int sda_m7580;    /* how many lights are active */
+int sda_m7580;    /* how many lights are active */
 void HwLights_Free(int id);
 void Memory_Free(void *);
 }

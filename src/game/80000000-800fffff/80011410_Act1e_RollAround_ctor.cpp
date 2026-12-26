@@ -72,7 +72,7 @@ struct Act1e_RollAround : Activity {
 };
 extern "C" char D_803c8678[];
 extern "C" f32 sda_m7528;
-extern "C" f32 sda_m7fd8;
+extern "C" { f32 sda_m7fd8 = 2.0f; }
 extern "C" void Tactics_NotifyAttackAllowed(void *, int, int);
 extern "C" void Burns_ExtinguishSoon(void *, Character *, f32);
 extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);

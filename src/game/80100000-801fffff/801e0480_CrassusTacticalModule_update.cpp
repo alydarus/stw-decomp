@@ -71,7 +71,7 @@ static const char *earlierText[4] = { "%s_Trigger_Medusa", "%s_m%d", "%s_Medusa"
 extern PowerTask D_803cc540;
 extern char D_8035b330[];
 extern V D_8038b5dc;
-extern f32 sda_m7d10;
+f32 sda_m7d10 = 5.0f;
 extern "C" void CrassusTacticalModule_read_notes(CrassusTacticalModule *);
 extern "C" void Hints_SetBossSituation(void *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);

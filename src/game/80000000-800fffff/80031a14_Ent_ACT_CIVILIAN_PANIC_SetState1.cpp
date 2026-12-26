@@ -22,7 +22,7 @@ struct H : FxHandle {
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
-extern float sda2_m7c40;
+extern const float sda2_m7c40 = 1.0f;
 extern char sda13_m6630;
 extern "C" int Rng_int(void *, int);
 struct O { char p[0x20]; Character *owner; char q[0x6c - 0x24]; int state, prev_state; float timer; H h; };

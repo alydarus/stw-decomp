@@ -3,10 +3,10 @@
 #include "match/ctx.h"
 #define SOUND_BIT bool    /* the DOL stores the comparison without a mask */
 #include "include/sound.h"
+#include "include/shared/pixel_format_names.h"
 
 extern "C" u8 sda_m6cbd;
-extern "C" char D_8032e2b0[];
-extern "C" char D_802feb78[];
+extern "C" { char D_8032e2b0[] = "game_sound_generic.cpp"; }
 extern "C" void *MusicTrackList_GetOrAdd(void *);
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
 static inline void ct(SampleNode *e, void *n, SampleNode *prev) {
@@ -21,12 +21,12 @@ extern "C" void MusicTrack_Init(float priority, float volume, float fadeIn, floa
     l->samples = 0;
     n = MusicTrackList_GetOrAdd(key);
     if (l->last != 0) {
-        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
+        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (e) ct(e, n, l->last);
         l->last->next = e;
         l->last = e;
     } else {
-        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
+        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (e) ct(e, n, 0);
         l->first = e;
         l->last = e;

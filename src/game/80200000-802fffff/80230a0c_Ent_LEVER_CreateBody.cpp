@@ -2,6 +2,7 @@
 #include "match/ctx.h"
 #define Order_PullLever Shared_Order_PullLever    /* its class, with the constructor, is below */
 #include "match/character_orders.h"
+#include "include/shared/pixel_format_names.h"
 
 extern "C" {
 #undef Order_PullLever
@@ -58,8 +59,7 @@ extern void *Memory_Alloc(unsigned, char *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char * heap, char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
 struct Order_PullLever : Shared_Order_PullLever { Order_PullLever(const V4 *, float, void *); };
 extern char D_8038d280[];
-extern char D_8033bbc0[];
-extern char D_80309a18[];
+char D_8033bbc0[] = "entity_classes_lever.cpp";
 void Ent_LEVER_CreateBody(O *o)
 {
   M44 m;
@@ -130,7 +130,7 @@ void Ent_LEVER_CreateBody(O *o)
     p.x = qx;
   }
   {
-    void *r = new (D_8033bbc0, D_80309a18 + 0x172, 0x33, 4) Order_PullLever((const V4 *)(&p), o->yaw, o);
+    void *r = new (D_8033bbc0, "GC_HW2_Release_Prefix.h", 0x33, 4) Order_PullLever((const V4 *)(&p), o->yaw, o);
     o->order = r;
   }
   ((Order_PullLever *)o->order)->maker = o;

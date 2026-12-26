@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-// variant 0: sda13_m6c50.b = 1;         sda
+// variant 0: D_80479030.b = 1;         sda
 struct V3 { f32 x, y, z; };
 struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct S30 { P *p; };
@@ -15,7 +15,7 @@ struct W4 { u32 w; int pad[3]; };
 struct K { char pad[0x1c]; int checkpoint; char pad1[0x34c - 0x20]; W4 snapshot; char pad2[0x10]; };
 extern W4 D_80457414;
 struct SB { int w; u8 b; };
-extern SB sda13_m6c50;
+SB D_80479030;
 static inline void set(SB *q) { q->w = 0; q->b = 1; }
 struct Q { char pad[0x10a]; u8 b10a; char pad2[0x10]; };
 extern Q D_803a64dc;
@@ -42,8 +42,8 @@ extern "C" void Ent_CHECKPOINT_Restore(T *t) {
     if (D_80457414.w) {
         EntityManager_restore_state(D_8035b330, 1);
         Character_RestoreSnapshot(sda13_m7708, &D_80457414);
-        sda13_m6c50.b = 1;
-        sda13_m6c50.w = 0;
+        D_80479030.b = 1;
+        D_80479030.w = 0;
     } else if (D_803a7b14.snapshot.w) {
         EntityManager_restore_state(D_8035b330, 0);
         Character_RestoreSnapshot(sda13_m7708, &D_803a7b14.snapshot);

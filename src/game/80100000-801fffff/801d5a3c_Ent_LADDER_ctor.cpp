@@ -15,7 +15,7 @@ struct UserArray {
     void Reset() { El e; cnt = 0; e.a = 0; e.b = 0; for (unsigned i = 0; i < n; i++) p[i] = e; }
     void Allocate(unsigned int, int);
 };
-extern int sda_m7d20;
+int sda_m7d20 = 10;
 struct Ent_LADDER : TriggerArea {
     char p44[0x9c - 0x44]; int x9c, xa0; UserArray arr;
     Ent_LADDER(); virtual ~Ent_LADDER();

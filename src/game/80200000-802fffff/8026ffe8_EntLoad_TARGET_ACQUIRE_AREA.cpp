@@ -19,14 +19,14 @@ typedef struct S8026ffe8b {
     s32 alliance_group;
 } S8026ffe8b;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-extern char D_8033E328[];
+extern char D_8033e328[];
 
 void *fn_8026ffe8(char *arg0, S8026ffe8a *arg1) {
     void *var_r0;
     S8026ffe8b *temp_r31;
 
     temp_r31 = (S8026ffe8b *)arg1->x0;
-    var_r0 = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_TARGET_ACQUIRE_AREA(arg1->reserved_count, (u8) (temp_r31->hold_first != 0), (u8) (temp_r31->awake != 0), temp_r31->alliance_group, temp_r31->formation_area_id, temp_r31->target_id);
+    var_r0 = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_TARGET_ACQUIRE_AREA(arg1->reserved_count, (u8) (temp_r31->hold_first != 0), (u8) (temp_r31->awake != 0), temp_r31->alliance_group, temp_r31->formation_area_id, temp_r31->target_id);
     return var_r0;
 }
 }

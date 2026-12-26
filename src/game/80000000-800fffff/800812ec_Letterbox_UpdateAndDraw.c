@@ -22,8 +22,8 @@ extern u16 sda_m7ff2;
 extern void *sda_m7444;
 extern int sda_m7458;
 extern int sda_m744c;
-extern int sda_m73e4;
-extern int sda_m73e8;
+int sda13_m73e4;
+int sda_m73e8;
 typedef struct { u8 r, g, b, a; } GXColor;
 extern GXColor sda2_m2148;
 extern void Camera_SetupView(S *);
@@ -57,9 +57,9 @@ void Letterbox_UpdateAndDraw(void) {
     u16 w;
     int m;
     Camera_SetupView(&D_803849c8);
-    if (sda_m73e4 != 0) {
-        sda_m73e8 += sda_m73e4;
-        if (sda_m73e8 == 0 || sda_m73e8 == 0x40) sda_m73e4 = 0;
+    if (sda13_m73e4 != 0) {
+        sda_m73e8 += sda13_m73e4;
+        if (sda_m73e8 == 0 || sda_m73e8 == 0x40) sda13_m73e4 = 0;
     }
     if (sda_m73e8 == 0) return;
     fn_8008154c(&D_803849c8);

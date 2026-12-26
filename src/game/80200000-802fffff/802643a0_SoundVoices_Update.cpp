@@ -13,7 +13,7 @@ typedef unsigned short u16;
 struct AxVoice { char p0[0x146]; u16 state; };
 #include "include/sound.h"
 extern "C" {
-extern float sda_m7b58;
+float sda_m7b58 = 20.0f;
 extern float D_8033e250[];
 void SoundStream_Play(SoundStream *, void *, int);
 void SoundVoice_Play(SoundVoice *, void *);

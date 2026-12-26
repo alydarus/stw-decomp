@@ -7,7 +7,7 @@ typedef struct RM {
     u8 sample_pattern[12][2]; u8 vfilter[7];
 } RM;
 extern RM *sda_m7ff8;
-extern s32 sda_m78f8;
+s32 sda_m78f8;
 extern u16 sda_m7ff4;
 extern u16 sda_m7ff2;
 extern RM D_8034AD80;

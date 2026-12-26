@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "match/entity_dtor.h"
 
-extern const char D_80339744[];
+extern const char __vt__15Entity_80339744[];
 
 Entity *DeathfogBomb_dtor(Entity *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_80339744;
+        self->vtbl = __vt__15Entity_80339744;
         Entity_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

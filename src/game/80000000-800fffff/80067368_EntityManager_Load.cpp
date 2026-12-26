@@ -40,7 +40,7 @@ extern char D_80361984[];
 extern char D_803c1e58[];
 extern char D_8038d3c8[];
 extern char D_803d843c[];
-extern void *sda_m602c;
+void *sda_m602c;
 extern void *sda_m6030;
 extern u8 sda_m6ffc;
 extern int sda_m7f1c;

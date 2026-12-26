@@ -4,7 +4,8 @@
 typedef struct { int *data; int next; int prev; int room; int count; } Arr;    /* blocklist.h */
 /* struct Menu of 8010e688: name, the lists of its widgets and actions and a third list, one action per button, the pools */
 typedef struct { int name; Arr lists[3]; int buttons[10]; int pools; char *vtbl; } Menu;
-extern char D_80322dbc[], D_80323258[], D_802fa548[];
+extern char D_80322dbc[], D_802fa548[];
+char D_80323258[] = "fe_menu.cpp";
 extern void __ct__10UNI_STRINGFv(Menu *);
 extern void *Memory_Alloc(int, char *, char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548

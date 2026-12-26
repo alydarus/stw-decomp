@@ -18,8 +18,8 @@ struct Vec4 {
     f32 Length() const { return My_sqrtf(x * x + y * y + z * z); }
 };
 struct Object { char p0[0x24]; Vec4 orbit_pos; };
-extern u8 D_80479086;
-extern f32 D_80479088;
+u8 D_80479086;
+f32 D_80479088;
 
 extern "C" void OrbitEye_Update(Object *o, const Vec4 *from, Vec4 *out) {
     if (D_80479086) {

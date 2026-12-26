@@ -12,7 +12,9 @@ struct C4 { unsigned char r, g, b, a; };
 struct O {  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual unsigned v8(); char p4[0x10]; int text_height; void *text; int text_handle; };
 struct M { char p[0xc]; void *xc; };
 extern "C" M D_80361bf8;
-extern "C" float sda2_m6928, sda2_m6794, sda2_m68d0;
+extern "C" float sda2_m6928;
+extern "C" { extern const float sda2_m6794 = 0.8f; }
+extern "C" { extern const float sda2_m68d0 = 16.0f; }
 extern "C" int __cvt_fp2unsigned(float);
 extern "C" int Font_PrintText(void *, void *, V3 *, S8 *, C4 *, int, int, float, float);
 extern "C" int Font_GetRunCount(void *, int);

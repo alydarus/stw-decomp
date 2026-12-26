@@ -6,7 +6,7 @@
 typedef unsigned long size_t;
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char sda_m7e90;
+char sda_m7e90 = 85;
 inline void *operator new(size_t s) { return operator new(s, &sda_m7e90, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* shared header string tables and the texts of the earlier functions of this file; the linker kept only the strings,
    which open the file's pool at 0x802f6288 (same block as in 800d16a0) */
@@ -25,7 +25,7 @@ extern "C" {
 extern char D_80361bf8[];
 extern char D_803a7ed0[], D_8038b774[];
 extern int sda_m7010;
-extern u32 sda_m7508;
+extern u32 sda13_m7508;
 extern char *TextManager_GetText(void *, int, int);
 extern void *SoundTables_Pick2D(int, int);
 extern void FxHandle2D_attach(void *, void *);
@@ -172,7 +172,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
         menu->restart = 0;
     }
     if (sda_m7010 != 3 && sda_m7010 != 4) {
-        if (sda_m7508 != 0x1e && sda_m7508 != 0x1f) {
+        if (sda13_m7508 != 0x1e && sda13_m7508 != 0x1f) {
             {
                 MenuItem **line = &menu->pause_lines.items[i++];
                 *line = menu->exit = new MenuText(TextManager_GetText(D_80361bf8, OPTION_EXIT, 0), 1, PauseMenus_OpenExit);

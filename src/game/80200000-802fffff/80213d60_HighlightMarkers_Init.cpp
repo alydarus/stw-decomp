@@ -26,7 +26,7 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "GC_HW2_Release_Prefix.h"
 };
-extern "C" char D_803398c8[];
+extern "C" { char D_803398c8[] = "se_highlight.cpp"; }
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void Memory_Free(void *);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
@@ -41,7 +41,7 @@ struct M4 { float m[16]; M4() {
     m[8] = 0.0f; m[9] = 0.0f; m[10] = 1.0f; m[11] = 0.0f;
     m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f; } };
 extern M4 D_803dfa6c;
-extern float sda_m65c0;
+float sda_m65c0;
 struct A1 { HighlightMarker *p; void set(u32 n) { if (p) { __destroy_new_array(p, (void *)HighlightMarker_dtor); p = 0; } if (n) p = (HighlightMarker *)__construct_new_array(Alloc(n * 0x1cc + ARRAY_HEADER), (void *)HighlightMarker_ctor, (void *)HighlightMarker_dtor, 0x1cc, n); } };
 struct A2 { HighlightMarker **p; void set(u32 n) { if (p) { Memory_Free(p); p = 0; } if (n) p = (HighlightMarker **)Alloc(n * 4); } };
 struct HighlightMarkers { int x0; int x4; A1 x8; A2 xc; void Init(int n); };

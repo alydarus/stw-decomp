@@ -63,7 +63,7 @@ void __dt__10UNI_STRINGFv(Str *, int);
 char *Memory_Alloc(u32, char *, const char *, int, int);
 }
 extern char D_803115f0[];
-extern char D_8033f620[];
+char D_8033f620[] = "gc_morph_targets.cpp";
 static inline char *cpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
     return d - 1;

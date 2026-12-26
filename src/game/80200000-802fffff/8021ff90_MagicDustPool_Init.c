@@ -1,7 +1,7 @@
 /* 8021ff90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MagicDustPool_Init */
 #include "match/sprite_store.h"
 extern const SheetUse sda2_m3cf0;
-extern char D_80339a20[];
+char D_80339a20[] = "twinkle_effect.cpp";
 extern void MagicDustEffect_ctor(void);
 extern void MagicDustEffect_dtor(void);
 extern int stricmp(const char *, const char *);

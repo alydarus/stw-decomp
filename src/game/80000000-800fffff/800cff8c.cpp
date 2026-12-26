@@ -27,7 +27,7 @@ extern TextPrinter D_80361bf8;
 extern Colour D_8035b330[];
 extern Game D_803a64dc;
 extern Clock D_80360434;
-extern Flags sda13_m7068;
+Flags D_80478c18;
 extern Mode D_8038d3c8;
 extern void *D_804575a0[];
 void TextManager_RemoveText(TextPrinter *, int text, int font);    /* takes a text away */
@@ -94,7 +94,7 @@ struct Rollers {
     u8 MayShowThird() {
         u8 may = 0;
         u8 quiet = 0;
-        if (!roller[0].text && !roller[1].text && !sda13_m7068.b && !sda13_m7068.a && (D_8038d3c8.state == 0 || D_8038d3c8.state == 6))
+        if (!roller[0].text && !roller[1].text && !D_80478c18.b && !D_80478c18.a && (D_8038d3c8.state == 0 || D_8038d3c8.state == 6))
             quiet = 1;
         if (quiet && !D_804575a0[0]) may = 1;
         return may;

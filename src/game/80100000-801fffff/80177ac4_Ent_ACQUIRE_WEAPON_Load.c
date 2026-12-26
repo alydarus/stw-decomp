@@ -7,7 +7,7 @@ typedef struct { char p[0x14]; unsigned weapon; u8 given; } O;
 extern G D_80358f58;
 extern u8 sda_m7304, sda_m7eb0;
 extern void PlayerProgress_EnableWeapon(void *, int);
-u8 *Ent_ACQUIRE_WEAPON_Load(O *o, u8 *p) {
+u8 *Load__18Ent_ACQUIRE_WEAPONFPUc(O *o, u8 *p) {
     Character *x;
     o->given = *p != 0;
     if (o->given) {

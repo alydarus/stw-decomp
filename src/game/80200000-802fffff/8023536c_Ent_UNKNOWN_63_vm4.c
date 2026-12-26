@@ -4,7 +4,7 @@ u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK fn_80066840(void *);
 M2C_UNK Entity_remove_from_update_list(void *);
 
-void fn_8023536c(void *arg0) {
+void Start__9Ent_TORCHFv(void *arg0) {
     if (Entity_is_enabled_with_parents(arg0) != 0) {
         fn_80066840(arg0);
         return;

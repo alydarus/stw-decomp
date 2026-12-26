@@ -2,7 +2,7 @@
 /* Virtual function: +0x7c of the class table 80338784. */
 #include "match/ctx.h"
 #include "match/entity_dtor.h"
-extern const char D_80338784[];
+extern const char __vt__19Order_DeathGigantes[];
 extern const char D_803388E4[];    /* the class the five orders of this unit share */
 static inline void Order_803388e4_dtor(Entity *order) {
     if (order != NULL) {
@@ -12,7 +12,7 @@ static inline void Order_803388e4_dtor(Entity *order) {
 }
 void Order_DeathGigantes_dtor(Entity *order) {
     if (order != NULL) {
-        order->vtbl = D_80338784;
+        order->vtbl = __vt__19Order_DeathGigantes;
         Order_803388e4_dtor(order);
     }
 }

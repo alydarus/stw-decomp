@@ -71,7 +71,7 @@ struct V4 {
 extern "C" {
 extern V4 D_80385ab4;
 extern V4 D_80385ac4;
-extern short sda_m7358;
+short sda_m7358;
 struct NearNode;    /* 8 bytes: node number and flags, distance (8008c534) */
 extern void Path_CollectCellNodes(u32, u32, short, u32 *, NearNode **, u8);
 extern void SortNearNodes(const V4 *, short, u8, u32, struct NearNode *, int);

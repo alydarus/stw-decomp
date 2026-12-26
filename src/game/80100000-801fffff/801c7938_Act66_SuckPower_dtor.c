@@ -9,7 +9,7 @@ typedef struct { char p[0xc]; float x; char p10[0xc]; float y; char p20[0xc]; fl
 struct PowerState { char p[0x1a]; s16 h1a; };
 struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 b624; char p625[3]; u8 b628; };
 struct O { ActivityData base; void *anim_slot; };
-extern char D_8032ff14[];
+extern char __vt__15Act66_SuckPower[];
 extern M D_803ca968;
 extern char D_8035b330[];
 extern void EntityManager_spawn_pickup(char *, struct Character *, V4 *, int, int, void *, int, int, void *);
@@ -29,7 +29,7 @@ struct O *Act66_SuckPower_dtor(struct O *p) {
         V4 t;
         float w;
         struct Character *e;
-        p->base.vtbl = D_8032ff14;
+        p->base.vtbl = __vt__15Act66_SuckPower;
         e = p->base.owner;
         if (e->power->h1a != 0) {
             M *m = getM(e);

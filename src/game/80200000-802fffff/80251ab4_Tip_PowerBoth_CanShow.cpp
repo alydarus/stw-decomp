@@ -16,7 +16,7 @@ extern float g_f;
 extern "C" void Tip_RaiseUseCount(S *, int);
 extern "C" u8 PlayerProgress_HasPowerAttack(void *, int);
 extern "C" u8 PowerState_is_power_ready(void *);
-int Tip_PowerBoth_CanShow(S *s) {
+extern "C" int CanShow__13Tip_PowerBothFv(S *s) {
     Tip_RaiseUseCount(s, g_G.h75e);
     Tip_RaiseUseCount(s, g_G.h760);
     if (s->m1c) return 0;

@@ -37,7 +37,7 @@ extern f32 D_804482b4[4], D_804482c4[4], D_804482d4[4], D_804482e4[4];
 #define outPos (*(V4 *)D_804482d4)
 #define outTarget (*(V4 *)D_804482e4)
 extern "C" {
-extern f32 sda_m7c28;
+extern f32 D_80478058;
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
 extern void MinotaurSpecial_SnapToGrid(MinotaurSpecial *, V4 *, V4 *);
@@ -79,11 +79,11 @@ void MinotaurSpecial_PlanNextRun(MinotaurSpecial *o, const V4 *p)
     if (o->side & 0xc) {
         float cz = centre.z;
         A.x = p[0].x;
-        A.z = cz - 0.1667f * sda_m7c28;
+        A.z = cz - 0.1667f * D_80478058;
         B.x = p[1].x;
-        B.z = cz + 0.1667f * sda_m7c28;
+        B.z = cz + 0.1667f * D_80478058;
     } else {
-        w = 0.1667f * sda_m7c28;
+        w = 0.1667f * D_80478058;
         A.x = centre.x - w;
         A.z = p[0].z;
         B.x = centre.z + w;     /* z, not x: DOL 802401c8 lfs f1, 8(r30) */
@@ -105,8 +105,8 @@ void MinotaurSpecial_PlanNextRun(MinotaurSpecial *o, const V4 *p)
     tz = P.z;       /* z first: DOL 8024029c..802402a4 */
     ty = P.y;
     tx = P.x;
-    if (d2 < sda_m7c28 * sda_m7c28) return;
-    if (d2 < sda_m7c28 * sda_m7c28) return;     /* tested twice in the DOL: 802402ac blt, 802402b0 blt */
+    if (d2 < D_80478058 * D_80478058) return;
+    if (d2 < D_80478058 * D_80478058) return;     /* tested twice in the DOL: 802402ac blt, 802402b0 blt */
     if ((me - pos).LenSqXZ() < 30.0f) return;
     outPos = pos;
     outTarget.x = tx;

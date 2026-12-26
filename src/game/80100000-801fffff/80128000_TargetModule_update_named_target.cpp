@@ -38,7 +38,9 @@ struct O {
 };
 extern "C" {
 extern A *sda_m7708;
-extern float sda2_m6298, sda2_m6240, sda2_m6218, sda2_m6214;
+extern float sda2_m6298, sda2_m6240;
+extern const float sda2_m6214 = 36.0f;
+extern const float sda2_m6218 = 400.0f;
 void Tactics_LeaveGroup(void *, A *);
 void TargetModule_find_target_near_named(O *);
 void TargetModule_find_target_near_hero(O *);

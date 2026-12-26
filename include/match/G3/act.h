@@ -28,8 +28,8 @@ struct NV { float x, y, z, w; };
 struct NG { char p[0x20]; B8 f20; char p1[0xcc - 0x21]; NV v[15]; NV v1bc; float f1cc[8]; float f1ec[8]; char p2[0x30c - 0x20c]; NX *x30c[1]; char p3[0x354 - 0x310]; int x354; };
 extern "C" NG *HydraHeads_Get(void);
 extern NV D_803a8a1c;
-extern float sda13_m7e24;
-extern float sda13_m7e28;
+extern float sda_m7e24;
+extern float sda_m7e28;
 static inline void setx(s8 k) {
     NG *g = (NG *)((char *)HydraHeads_Get() + k * 4);
     NX *x = g->x30c[0];
@@ -45,8 +45,8 @@ static inline void setv(s8 k) {
         g->v[k].y = s->y;
         g->v[k].z = s->z;
         g->v[k].w = s->w;
-        g->f1cc[k] = sda13_m7e24;
-        g->f1ec[k] = sda13_m7e28;
+        g->f1cc[k] = sda_m7e24;
+        g->f1ec[k] = sda_m7e28;
     } else {
         g->v[k].x = g->v1bc.x;
         g->v[k].y = g->v1bc.y;

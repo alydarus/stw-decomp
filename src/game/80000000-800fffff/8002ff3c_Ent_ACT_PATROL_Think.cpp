@@ -80,8 +80,9 @@ typedef struct Order {
 } Order;
 extern char D_8035b330[];
 extern f32 D_80360434[];
-extern int sda_m7030;
-extern const f32 sda2_m7c70, sda2_m7c78;
+int sda_m7030;
+extern const f32 sda2_m7c70;
+extern const f32 sda2_m7c78 = 9.0f;
 extern "C" O *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Ent_ACT_PATROL_StartWait(Order *);
 extern "C" u8 StepToPoint__4WalkFP2V3fbii(int *, V4 *, f32, int, int, int);

@@ -1,4 +1,4 @@
-/* 8001d4ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act69_Kick_Update */
+/* 8001d4ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__10Act69_KickFv */
 /* Field names: target_angular_velocity (battlestats_generated.h); character_generated.h; frames_to_impact
    (AnimMeta_parse 8003def8). */
 //CPP
@@ -40,7 +40,7 @@ extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
 extern K D_80360434;
-extern f32 sda_m7fbc;
+f32 sda_m7fbc = 0.1f;
 f32 SetMoveGoal__8ActivityFRC4Vec4(O *, OwnV4 *);
 void Character_RumbleShort(void *);
 }
@@ -82,7 +82,7 @@ static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
 inline void A::setAngle(f32 v) { v = wrap(v); if (yaw != v) yaw_changed = 1; yaw = v; }
 /* whole turns in an angle, rounded */
 static inline int turns(f32 a) { return rnd(a / 6.2831855f); }
-extern "C" void Act69_Kick_Update(O *o)
+extern "C" void Update__10Act69_KickFv(O *o)
 {
     if (o->base.flags.byte.hi.b2) return;
     Character *a = o->base.owner;

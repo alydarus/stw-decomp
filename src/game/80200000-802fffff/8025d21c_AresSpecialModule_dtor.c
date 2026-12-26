@@ -5,10 +5,10 @@ typedef unsigned char u8;
 typedef struct T { Character *e[0x32]; } T;
 typedef struct TT { char p[0xc8]; void *leader; } TT;    /* Ares of match/ares.h */
 typedef struct O { void *vp; char p4[0x78]; Bits8 f7c; } O;
-extern char D_8033e1b0[];
-extern char D_8031ccf0[];
-extern char D_8031cd00[];
-extern u8 sda_m627a;
+extern char __vt__17AresSpecialModule[];
+extern char __vt__10B_8031ccf0[];
+extern char __vt__10A_8031cd00[];
+u8 sda13_m627a;
 extern TT *sda_m62a8;
 extern void Character_TakeImpact(Character *, int, void *, int, int);
 static inline O *body(O *o, int z) {
@@ -16,8 +16,8 @@ static inline O *body(O *o, int z) {
         int off;
         T *t;
         int i;
-        o->vp = D_8033e1b0;
-        sda_m627a--;
+        o->vp = __vt__17AresSpecialModule;
+        sda13_m627a--;
         if (o->f7c.b0) {
             t = (T *)sda_m62a8;
             i = z;
@@ -29,8 +29,8 @@ static inline O *body(O *o, int z) {
             }
         }
         if (o != 0) {
-            o->vp = D_8031ccf0;
-            if (o != 0) o->vp = D_8031cd00;
+            o->vp = __vt__10B_8031ccf0;
+            if (o != 0) o->vp = __vt__10A_8031cd00;
         }
     }
     return o;

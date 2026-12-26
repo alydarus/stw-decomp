@@ -11,9 +11,9 @@ typedef unsigned int u32;
 typedef float f32;
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
 struct Act05_SteerBase : Activity {    /* vtable 0x803118B8 */
+    virtual ~Act05_SteerBase();    /* first: the compiler writes the class table 803118b8 with this source */
     virtual void Update();    /* 0x80017ab8 */
     virtual void AnimEnded();    /* 0x80017754 */
-    virtual ~Act05_SteerBase();
 };
 Act05_SteerBase::~Act05_SteerBase() {
     byte().hi.b2 = 1;

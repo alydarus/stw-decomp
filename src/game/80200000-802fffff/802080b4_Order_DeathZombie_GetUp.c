@@ -8,7 +8,7 @@ typedef struct Skeleton { char p[4]; int x4; char p8[0x61c]; u8 b624s[16]; } Ske
 typedef struct O { char p[0x20]; Character *owner; char p24[0x39]; u8 b5d; } O;
 extern char D_803d8450[];
 extern void Activities_StartGetUp(ActivityData *);
-extern float sda2_m42a8;
+extern const float sda2_m42a8 = 0.75f;
 static inline El *getm(Character *q, int c) {
     u8 idx;
     if (q->anim.skeleton == 0) return (El *)D_803d8450;

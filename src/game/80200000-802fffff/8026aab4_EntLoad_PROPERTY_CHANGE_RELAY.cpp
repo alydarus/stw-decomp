@@ -13,7 +13,7 @@ typedef struct Record {
     int target_count;
 } Record;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-extern char D_8033E328[];
+extern char D_8033e328[];
 
 int Ent_PROPERTY_CHANGE_RELAY_init(void *, s32, char *, s32);
 
@@ -22,7 +22,7 @@ void *EntLoad_PROPERTY_CHANGE_RELAY(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = (Record *)context->record;
-    entity = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PROPERTY_CHANGE_RELAY;
+    entity = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PROPERTY_CHANGE_RELAY;
     Ent_PROPERTY_CHANGE_RELAY_init(entity, record->property, manager->data + record->targets, record->target_count);
     return entity;
 }

@@ -1,10 +1,10 @@
 /* AresFirePool_ctor @ 80260a38  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ares_fire_effect.h"
-extern char D_8032E8BC[];    /* class table of the base */
-extern char D_8033E1E8[];
+extern char __vt__2Fx[];    /* class table of the base */
+extern char __vt__10T_8033e1e8[];
 AresFirePool *__ct__12AresFirePoolFv(AresFirePool *pool) {
-    pool->vtbl = D_8032E8BC;
-    pool->vtbl = D_8033E1E8;
+    pool->vtbl = __vt__2Fx;
+    pool->vtbl = __vt__10T_8033e1e8;
     pool->items = 0;
     pool->active = 0;
     pool->store.group = 0;

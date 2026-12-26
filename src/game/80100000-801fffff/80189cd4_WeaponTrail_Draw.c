@@ -25,7 +25,7 @@ extern P D_80361d40[];
 extern char D_803849c8[];
 extern Mtx D_803848a8;
 extern Q *sda_m6afc;
-extern void *sda_m7440;
+void *sda_m7440;
 extern int sda_m744c;
 extern void View_ClassifyBoxes(void *, E *, int);
 extern void TextureSet_Bind(void *, int);

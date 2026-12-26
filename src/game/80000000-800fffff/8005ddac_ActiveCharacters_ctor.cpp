@@ -13,7 +13,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 /* array new of this file: memory name at 0x80316af8, 4-byte alignment */
-extern "C" char D_80316af8[];
+extern "C" { char D_80316af8[] = "active_characters.cpp"; }
 extern "C" void *Memory_Alloc(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return Memory_Alloc(n, D_80316af8, "GC_HW2_Release_Prefix.h", 56, 4); }
 /* constructor 8003fa74, destructor 8004036c */

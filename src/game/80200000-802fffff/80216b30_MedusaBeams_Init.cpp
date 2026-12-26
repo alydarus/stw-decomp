@@ -27,7 +27,7 @@ struct Pool { char pad[16]; int cap; int cnt; MedusaBeamEffect *arr; MedusaBeamE
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_803398f8[];
+char D_803398f8[] = "se_medusa_beam.cpp";
 extern "C" void MedusaBeamEffect_Init(MedusaBeamEffect *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void MedusaBeams_Init(Pool *t, int n) {

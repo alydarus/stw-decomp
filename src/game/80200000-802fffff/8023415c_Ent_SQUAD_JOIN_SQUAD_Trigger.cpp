@@ -9,7 +9,7 @@ extern char D_8035b330[];
 extern "C" E *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Squad_AddCharacter(int *, Character *, int);
 extern "C" void Entity_trigger_self(T *);
-void Ent_SQUAD_JOIN_SQUAD_Trigger(T *t) {
+extern "C" void Trigger__20Ent_SQUAD_JOIN_SQUADFP15EntityInterface(T *t) {
     E *a = EntityManager_get_entity_mapped(D_8035b330, t->v14);
     E *b = EntityManager_get_entity_mapped(D_8035b330, t->v18);
     int *target = b->v30;

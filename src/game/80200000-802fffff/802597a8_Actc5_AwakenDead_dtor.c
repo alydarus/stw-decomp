@@ -6,14 +6,14 @@
 struct Flags235 { u8 : 4; u8 b3 : 1; u8 : 3; };
 struct Flags5d0 { u8 : 4; u8 b3 : 1; u8 : 3; };
 struct Global { char pad0[0xe4]; u8 ve4; };
-extern char D_8033DFB8[];
+extern char D_8033dfb8[];
 extern struct Global *sda13_m62a8;
 void *__dt__8ActivityFv(struct ActivityData *, int);
 
 struct ActivityData *Actc5_AwakenDead_dtor(struct ActivityData *obj)
 {
     if (obj != 0) {
-        obj->vtbl = D_8033DFB8;
+        obj->vtbl = D_8033dfb8;
         obj->owner->flags5d0.b4 = 0;
         obj->owner->flags235.b4 = 0;
         sda13_m62a8->ve4 = 0;

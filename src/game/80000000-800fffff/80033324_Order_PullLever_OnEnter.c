@@ -1,4 +1,4 @@
-/* Order_PullLever_OnEnter @ 80033324  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+/* OnEnter__15Order_PullLeverFP15EntityInterface @ 80033324  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    In the class table at 0x80313750. */
 /* Field names: reaction_codes, reaction_params (8002ecd4) */
 #include "match/ctx.h"
@@ -18,7 +18,7 @@ typedef struct {
     u8 started;
 } Order;
 
-void Order_PullLever_OnEnter(Order *o, Order *from) {
+void OnEnter__15Order_PullLeverFP15EntityInterface(Order *o, Order *from) {
     Character *c;
     int i;
     for (i = 0; i < 6; i++) {

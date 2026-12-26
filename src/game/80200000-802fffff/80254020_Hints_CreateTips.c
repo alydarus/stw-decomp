@@ -1,7 +1,7 @@
 /* 80254020 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Hints_CreateTips */
 #include "match/hints.h"
 extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
-extern char D_8033d8f0[];
+char D_8033d8f0[] = "tutorial.cpp";
 extern char D_8033d920[];
 extern char D_8033d940[];
 extern char D_8033d960[];

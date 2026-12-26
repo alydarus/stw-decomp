@@ -38,7 +38,7 @@ static inline float Sqrt(float x) {
         return x;
     }
 }
-extern float sda13_m7f70;
+float sda13_m7f70 = 0.5f;
 struct V4 {
     float x, y, z, w;
     V4() {}

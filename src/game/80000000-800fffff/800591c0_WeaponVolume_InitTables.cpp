@@ -12,7 +12,7 @@ P D_80351918[40];
 int D_80351b98[60];
 int D_80351c88[8];
 Rc D_80351ca8[0x55];
-extern unsigned char sda13_m760a;
+unsigned char sda13_m760a;
 extern "C" void WeaponVolume_SetPoint(P *, float, float, float, float);
 extern "C" void WeaponVolume_InitTables(void) {
     int i, j;

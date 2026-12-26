@@ -12,7 +12,7 @@ struct Colour {
 };
 
 struct Line;
-extern Line *sda_m7040;
+Line *sda_m7040;
 struct Line {
     Line *next;
     char text[0x80];

@@ -13,7 +13,7 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; char *pool; void **item; char sprites[0x1c]; Rec sheet; u32 page_count; } O;
 extern const K sda2_m4150;
-extern char D_803396b8[];
+char D_803396b8[] = "flash_effects.cpp";
 extern void FlashEffect_ctor(void);
 extern void FlashEffect_dtor(void);
 extern int stricmp(void *, char *);

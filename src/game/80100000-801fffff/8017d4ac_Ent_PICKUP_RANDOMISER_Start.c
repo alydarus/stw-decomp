@@ -8,7 +8,7 @@ typedef struct {
     int drops;
 } Object_8017d4ac;
 
-void Ent_PICKUP_RANDOMISER_Start(Object_8017d4ac *p) {
+void Start__21Ent_PICKUP_RANDOMISERFv(Object_8017d4ac *p) {
     p->uses = 0;
     p->drops = 0;
 }

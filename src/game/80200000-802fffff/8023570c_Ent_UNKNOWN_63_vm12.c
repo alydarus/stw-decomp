@@ -3,6 +3,6 @@
 M2C_UNK Entity_set_enabled(void *, s32);
 s32 Entity_is_start_enabled(void *);
 
-void fn_8023570c(void *arg0) {
+void reset__9Ent_TORCHFi(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_start_enabled(arg0));
 }

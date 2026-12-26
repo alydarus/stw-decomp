@@ -80,8 +80,8 @@ struct Single : O { char x4[0x28 - 4]; f32 time; s32 index; f32 fraction;    /* 
 struct Mgr3c { char x0[0x3c]; O *camera_data; };
 struct Mgr24 { char x0[0x24]; O *camera_data; };
 struct Mgr20 { char x0[0x20]; O *camera_data; };
-extern Mgr3c D_803C2AC0;
-extern Mgr24 D_803C2B00;
+Mgr3c D_803C2AC0;
+Mgr24 D_803C2B00;
 extern Mgr20 D_803C2B28;
 extern "C" void fn_80066840(void *);
 extern "C" void Ent_ANIMATED_CAMERA_DATA_Trigger(Single *p) {

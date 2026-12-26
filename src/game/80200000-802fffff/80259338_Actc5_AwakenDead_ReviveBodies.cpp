@@ -42,7 +42,7 @@ struct Cell { char p0[0x100]; Character *first; char p104[0xc]; };
 struct Grid { Cell cell[40][40]; Character *&First(u32 i, u32 j) { return cell[i][j].first; } };
 extern "C" {
 extern Grid *sda_m7538;
-extern float sda_m7b70;
+float sda_m7b70 = 0.1f;
 extern char D_804494e8[];    /* the bone of a unit that holds nothing */
 extern char D_8035b330[];
 int EntityManager_spawn_pickup(void *, Character *, const void *, int, int, Character *, u8, int, const void *);

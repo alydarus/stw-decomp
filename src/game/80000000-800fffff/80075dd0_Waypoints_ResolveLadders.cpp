@@ -22,7 +22,7 @@ struct E { u16 a, b; int x4; };
 struct EL { E *p; u32 n; E &operator[](u32 i) { return p[i]; } };
 struct Q { char p[0x1a]; F8 f1a; char p1b; int entity; };
 struct QL { Q *p; u32 n; };
-extern EL sda_m7348;
+EL sda_m7348;
 extern QL sda_m733c;
 extern char D_8035b330[];
 extern "C" {

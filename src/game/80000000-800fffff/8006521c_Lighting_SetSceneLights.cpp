@@ -52,7 +52,7 @@ struct O {
     int sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; int ambient; V4 ambient_colour; int x3c; int x40; int filler_light; u8 r48, g49, b4a, a4b;
 };
 static inline void SetC(O *o, int r, int g, int b, int al) { o->r48 = r; o->g49 = g; o->b4a = b; o->a4b = al; }
-extern "C" f32 sda_m7f28;
+extern "C" { f32 sda_m7f28 = -1e+03f; }
 extern "C" double atan2(double, double);
 extern "C" void HwLights_SetMode(int, int);
 extern "C" void HwLights_SetDirection(int, V4 *);

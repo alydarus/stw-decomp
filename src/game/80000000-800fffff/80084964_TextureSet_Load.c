@@ -27,7 +27,7 @@ static const char *const pre_[] = {
 };
 extern char D_80318248[];
 extern T D_80384bc8[];
-extern int sda_m73d0;
+int sda13_m73d0;
 extern void Memory_BeginTexturePalette(void);
 extern void Memory_EndTexturePalette(void);
 extern char *strcpy(char *, const char *);
@@ -53,7 +53,7 @@ u32 TextureSet_Load(char *name, T **out) {
         strcpy(buf + strlen(buf) - 4, ".tpl");
     }
     if (strchr(buf, '.') == 0) strcat(buf, ".tpl");
-    *out = &D_80384bc8[sda_m73d0++];
+    *out = &D_80384bc8[sda13_m73d0++];
     (*out)->x4 = 0;
     LoadingBar_Update();
     TEXGetPalette(&(*out)->x4, buf);

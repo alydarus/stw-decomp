@@ -12,8 +12,8 @@ extern "C" u8 Entity_is_enabled(O *);
 extern "C" W *EntityManager_get_entity_mapped(G *, int);
 extern "C" u8 Entity_is_enabled_with_parents(W *);
 extern "C" void EntityManager_trigger(G *, int, O *);
-extern "C" void Ent_PROXIMITY_MONITOR_Think(O *o);
-void Ent_PROXIMITY_MONITOR_Think(O *o) {
+extern "C" void Think__21Ent_PROXIMITY_MONITORFv(O *o);
+void Think__21Ent_PROXIMITY_MONITORFv(O *o) {
     W *a, *b;
     V3 *pa, *pb;
     float d2;

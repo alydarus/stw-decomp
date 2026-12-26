@@ -21,7 +21,7 @@ extern "C" void FxHandle_stop(H *);
 struct N { char p0[0x30]; N *next; char p1[0x18]; H h; H *hp; char p3[4]; u8 g0:1, g1:1, g2:1, g3:1, g4:1, g5:1, g6:1, g7:1; char p4[0xb]; int w70; s8 c74; char p5[3]; };
 struct T { char p0[0x20]; N *ent; N *free; N *head; int used; u32 cnt; };
 #define Z(t, o) (*(int *)((char *)(t) + (o)) = 0)
-extern void *sda13_m6a54; extern char D_8038d9e0[]; extern int sda13_m6948;
+extern void *sda13_m6a54; extern char D_8038d9e0[]; extern int sda_m6948;
 extern "C" u8 SpriteEffectsManager_IsValidHandle(void *, int); extern "C" void SpriteEffectsManager_RemoveEffect(void *, int *); extern "C" void Lights_TurnOff(void *, u8);
 static inline void lnk(T *t, int z) { u32 i; for (i = z; i < t->cnt - 1; i++) t->ent[i].next = &t->ent[i + 1]; }
 extern "C" void HomingFireballs_Reset(T *t) {
@@ -43,6 +43,6 @@ extern "C" void HomingFireballs_Reset(T *t) {
     Z(t, 0x18);
     Z(t, 0x50);
     Z(t, 0x48);
-    sda13_m6948 = 0;
+    sda_m6948 = 0;
 }
 

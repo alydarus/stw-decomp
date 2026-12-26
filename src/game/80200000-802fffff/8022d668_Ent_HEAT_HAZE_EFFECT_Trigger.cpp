@@ -2,7 +2,7 @@
 /* Virtual function: +0x18 of the class table 8033b520 (Ent_HEAT_HAZE_EFFECT). */
 #include "match/ctx.h"
 struct Ent_HEAT_HAZE_EFFECT { char p0[0x14]; bool on; };
-extern "C" void Ent_HEAT_HAZE_EFFECT_Trigger(Ent_HEAT_HAZE_EFFECT *self) { self->on = !self->on; }
+extern "C" void Trigger__20Ent_HEAT_HAZE_EFFECTFP15EntityInterface(Ent_HEAT_HAZE_EFFECT *self) { self->on = !self->on; }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "match/as_ent_classes.h"

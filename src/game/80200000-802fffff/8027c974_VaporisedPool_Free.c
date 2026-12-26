@@ -1,9 +1,9 @@
 /* 8027c974 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func VaporisedPool_Free */
 #include "match/ctx.h"
 typedef struct { int n; char *p; } Arr;
-extern Arr sda13_m613c;
-extern Arr sda13_m6134;
-extern int sda13_m6a98;
+Arr gA_80479b44;
+Arr gA_80479b4c;
+extern int sda_m6a98;
 void __destroy_new_array(void *, void *);
 void VaporisedParticle_dtor(void);
 void Memory_Free(void *);
@@ -15,7 +15,7 @@ static inline void clr(Arr *a) {
         del(a->p);
         a->p = 0;
         a->n = 0;
-        sda13_m6a98--;
+        sda_m6a98--;
     }
 }
 void VaporisedPool_Free(S *s) {
@@ -28,7 +28,7 @@ void VaporisedPool_Free(S *s) {
         s->pc = 0;
     }
     SpriteStore_Free(s->s10);
-    clr(&sda13_m613c);
-    clr(&sda13_m6134);
+    clr(&gA_80479b44);
+    clr(&gA_80479b4c);
 }
 

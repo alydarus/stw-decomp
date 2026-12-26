@@ -1,6 +1,6 @@
 /* FUN_8017d9fc @ 8017d9fc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern char D_8032E05C[];
+extern char D_8032e05c[];
 extern char D_80316CD0[];
 extern char D_80316CC4[];
 extern char D_80316CF0[];
@@ -11,7 +11,7 @@ M2C_UNK Memory_Free(Ent5c *);
 
 Ent5c *__dt__6PickupFv(Ent5c *arg0, s16 arg1) {
     if (arg0 != NULL) {
-        arg0->vtbl = D_8032E05C;
+        arg0->vtbl = D_8032e05c;
         if (&arg0->m != 0) {
             arg0->m.vtbl = D_80316CD0;
             if (&arg0->m != NULL) {

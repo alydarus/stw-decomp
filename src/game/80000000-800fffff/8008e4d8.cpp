@@ -136,9 +136,9 @@ struct Node { V4 pos; char p10[8]; short area; u8 active : 1; u8 rest : 7; char 
 struct Hit { u16 node, edge; f32 dist; };
 extern "C" {
 extern Cell (*sda_m7538)[40];
-extern u8 sda_m735a;
+u8 D_80478926;
 extern short sda_m7358;
-extern f32 sda_m7ec0;
+f32 sda_m7ec0 = 2.0f;
 void Path_CollectCellNodes(u32 cx, u32 cz, short area, u32 *count, Hit **hits, u8 fromPlayer);
 }
 static inline Node *GetNode(int i) { return &((Node *)sda_m733c.p)[i]; }
@@ -160,7 +160,7 @@ void Path_CollectCellNodes(u32 cx, u32 cz, short area, u32 *count, Hit **hits, u
                 if (flat < 1.0f && high < 6.25f) {
                     dist = My_sqrtf(d.LenSqXZ());
                 } else {
-                    if (sda_m735a && D_80385ad4.Dot(d) < 0.0f) continue;
+                    if (D_80478926 && D_80385ad4.Dot(d) < 0.0f) continue;
                     if (high > flat) continue;
                     dist = My_sqrtf(high + flat);
                     d *= 1.0f / dist;

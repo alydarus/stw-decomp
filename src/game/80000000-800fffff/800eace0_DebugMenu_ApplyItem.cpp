@@ -126,9 +126,9 @@ extern void *D_804575a0[];
 extern Character *sda13_m7708;
 extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;
 extern Checkpoint *sda13_m6030;
-extern float sda13_m7e08;
-extern u8 sda13_m65fa;
-extern u8 sda13_m7068;
+float sda_m7e08 = 0.9998477f;
+u8 sda13_m65fa;
+extern u8 D_80478c18;
 extern "C" {
 int DebugMenu_SyncLinkedItems(DebugMenu *, int, int);
 void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
@@ -239,7 +239,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[KeepReset] = 0;
         menu->on[KeepOff] = 0;
         menu->on[KeepByLos] = 0;
-        sda13_m7e08 = cos(0.7853982f);
+        sda_m7e08 = cos(0.7853982f);
     }
     if (item == EnemiesOnly) menu->on[FriendsOnly] = 0;
     if (item == FriendsOnly) menu->on[EnemiesOnly] = 0;
@@ -432,7 +432,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         else Video_SetScreenOffset(0, 0);
     }
     if (menu->on[SingleStep]) {
-        sda13_m7068 = 0;
+        D_80478c18 = 0;
         menu->wait = 2;
     }
     if (item == CrossOnBone && !menu->on[CrossOnBone]) {
@@ -513,7 +513,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (DebugMenu_IsItemOnPage(menu, WorldSpawn) || DebugMenu_IsItemOnPage(menu, DebugLines) || item == LevelReset
         || item == LevelReset2 || item == LevelSoftReload || item == LevelHardReload)
-        ((bool *)&sda13_m7068)[2] = !((bool *)&sda13_m7068)[2];
+        ((bool *)&D_80478c18)[2] = !((bool *)&D_80478c18)[2];
     if (item == ToggleUi) {
         if (menu->on[item]) Stop__7DisplayFv(sda13_m7504);
         else Display_Show(sda13_m7504);

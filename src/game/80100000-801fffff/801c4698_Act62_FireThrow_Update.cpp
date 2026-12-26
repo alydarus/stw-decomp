@@ -1,4 +1,4 @@
-/* 801c4698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act62_FireThrow_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c4698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__15Act62_FireThrowFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
    skeleton_generated.h; owner, id and target of the activity as in gc_types.h and 801c9b90. yaw_changed is set with
    every new yaw (8001001c). */
@@ -43,7 +43,10 @@ extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
 extern f32 fabsf_ptr(f32 *);
-extern f32 sda2_m4e30, sda2_m4e28, sda2_m4e00, sda2_m4dfc;
+extern f32 sda2_m4e30;
+extern const f32 sda2_m4dfc = 30.0f;
+extern const f32 sda2_m4e00 = 4.0f;
+extern const f32 sda2_m4e28 = 0.05f;
 extern void Fireballs_LaunchAtBone(void *, V4 *, Character *, Obj *, int, int, f32);
 extern void Fireballs_LaunchAtEntity(void *, V4 *, Character *, VO *, int, f32);
 extern void Fireballs_LaunchWithVelocity(void *, V4 *, Character *, V4 *, int);
@@ -64,7 +67,7 @@ static inline int bflag(Character *o, f32 z)
     return f;
 }
 
-extern "C" void Act62_FireThrow_Update(S *s)
+extern "C" void Update__15Act62_FireThrowFv(S *s)
 {
     static u8 cnt = 0;
     Character *o = s->base.owner;

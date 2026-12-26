@@ -36,7 +36,7 @@ typedef struct {
 } O;
 extern int D_80351b98[];
 extern M44 D_803c60d8;
-extern const float sda2_m56d0;
+extern const float sda2_m56d0 = 0.016f;
 extern void WeaponTrailPath_Reset(void *);
 extern void WeaponTrailPath_AddKey(void *, float *, float *, u32);
 extern void WeaponVolume_world_points_single(int *, float *, M44 *);

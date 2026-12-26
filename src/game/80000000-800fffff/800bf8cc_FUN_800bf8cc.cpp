@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 struct Texts { char p0[0x3c]; };    /* fonts and text databases, see 0x800765fc */
-extern "C" Texts D_80361BF8;
+extern "C" { Texts D_80361BF8; }
 extern "C" void TextManager_RemoveText(Texts *, int handle, u32 font);    /* gives a text sprite back */
 /* a text sprite, -1: none */
 struct TextHandle {

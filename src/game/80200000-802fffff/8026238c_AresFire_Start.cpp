@@ -91,7 +91,7 @@ extern int D_80351b98[];
 extern BP *D_8033e234[];
 extern void *sda_m6a54;
 extern R sda_m6630;
-extern f32 sda_m7b60;
+f32 sda_m7b60 = 2.0f;
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 void SpriteEffectsManager_ClearHandle(void *, int *);

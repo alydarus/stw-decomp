@@ -27,7 +27,7 @@ extern EffectsManager *sda_m69c0;
 extern SpriteEffectsManager *sda_m6a54;
 extern WeaponTrails D_803c6124x;
 extern "C" {
-extern int sda_m7920;
+int sda_m7920;
 extern float sda_m7528;
 extern GXColor sda2_m7098;
 extern PF D_80365d8c;
@@ -36,7 +36,7 @@ extern E750 D_803d6c24[3];
 extern char D_80455eec[], D_803c6124[], D_803c76ec[], D_80448bc0[], D_8038f4f4[], D_803c8678[], D_803d5988[], D_8038d6b8[], D_8038d3c8[], D_803a871c[];
 extern GS D_8035b330;
 extern OP D_803a64dc;
-extern CS D_803d837c;
+CS D_803d837c;
 extern AU D_80447ecc;
 extern DT D_80360434;
 long long OSGetTime(void);   /* OSGetTime: OSTime is signed (the DOL divides with __div2i) */

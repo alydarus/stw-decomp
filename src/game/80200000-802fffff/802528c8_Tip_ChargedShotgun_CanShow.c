@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 /* a hint that is never shown on its own: both ways answer no */
 typedef struct { char p0[0x1c]; u8 shown; } Tip;
-int Tip_ChargedShotgun_CanShow(Tip *hint) {
+int CanShow__18Tip_ChargedShotgunFv(Tip *hint) {
     if (hint->shown) return 0;
     return 0;
 }

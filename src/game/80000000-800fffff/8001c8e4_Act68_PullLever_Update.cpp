@@ -44,7 +44,7 @@ void SoundSystem_PlayCharacterSound(Character *, int, int);
 double cos(double);
 double sin(double);
 double __frsqrte(double);
-extern f32 sda_m7fc0;
+f32 sda_m7fc0 = 0.1f;
 }
 extern f32 D_804782E0[16];
 extern f32 D_80360434[];

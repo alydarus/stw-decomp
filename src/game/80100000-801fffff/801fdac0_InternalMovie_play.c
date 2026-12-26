@@ -18,16 +18,16 @@ extern S88 D_80449c44[];
 extern S88 D_80449aa0;
 extern S8C D_80449b2c[];
 extern char D_8044e3c8[];
-extern char D_803375b8[];
+char D_803375b8[] = "gc_internal_movie_interface.cpp";
 typedef struct { char p[0x98]; int **pad; } Ctl;    /* points to the number of the pad in use */
 extern Ctl D_80365d8c;
 extern Pad D_80385970[];
 extern Pad D_80385940[];
 extern char D_80318074[];
-extern int sda13_m744c;
-extern void *sda13_m7458;
-extern int sda13_m7454;
-extern Rm *sda13_m7ff8;
+extern int sda_m744c;
+extern void *sda_m7458;
+extern int sda_m7454;
+extern Rm *sda_m7ff8;
 char *strcat(char *, const char *);
 u32 strlen(const char *);
 int stricmp(const char *, const char *);
@@ -88,10 +88,10 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static inline void FreeCur(void) {
-    if (sda13_m744c) {
-        if (sda13_m744c) {
-            RenderState_SetTevMode(sda13_m744c);
-            sda13_m744c = 0;
+    if (sda_m744c) {
+        if (sda_m744c) {
+            RenderState_SetTevMode(sda_m744c);
+            sda_m744c = 0;
         }
     }
     InternalMovie_setup_gx();
@@ -137,8 +137,8 @@ void InternalMovie_play(const char *name, int unused) {
     if (!THPSimpleOpen(path)) OSPanic("gc_internal_movie_interface.cpp", 0x187, "THPSimpleOpen fail");
     THPSimpleGetVideoInfo(&sz);
     THPSimpleGetAudioInfo(&inf);
-    x = (sda13_m7ff8->w - sz.w) >> 1;
-    y = (sda13_m7ff8->h - sz.h) >> 1;
+    x = (sda_m7ff8->w - sz.w) >> 1;
+    y = (sda_m7ff8->h - sz.h) >> 1;
     buf = Memory_Alloc(THPSimpleCalcNeedMemory(), D_803375b8, "gc_internal_movie_interface.cpp", 0x195, 0x20);
     if (!buf) OSPanic("gc_internal_movie_interface.cpp", 0x199, "Can't allocate the memory\n");
     THPSimpleSetBuffer(buf);
@@ -156,7 +156,7 @@ void InternalMovie_play(const char *name, int unused) {
         fn_80006b18();
         Video_BeginFrame();
         if (THPSimpleDecode(frame) == 1) OSPanic("gc_internal_movie_interface.cpp", 0x1c1, "Something wrong with video.");
-        THPSimpleDrawCurrentFrame(sda13_m7ff8, x, y, sz.w, sz.h);
+        THPSimpleDrawCurrentFrame(sda_m7ff8, x, y, sz.w, sz.h);
         tick++;
         while (VIGetRetraceCount() < tick) VIWaitForRetrace();
         Video_SwapBuffers();
@@ -175,8 +175,8 @@ void InternalMovie_play(const char *name, int unused) {
     Memory_Free(buf);
     THPSimpleQuit();
     VIWaitForRetrace();
-    sda13_m7458 = 0;
-    sda13_m7454 = 0;
+    sda_m7458 = 0;
+    sda_m7454 = 0;
     FreeCur();
     GXLoadTexMtxImm(D_80318074, 0x1e, 1);
     GXSetTexCoordGen2(0, 1, 4, 0x1e, 0, 0x7d);

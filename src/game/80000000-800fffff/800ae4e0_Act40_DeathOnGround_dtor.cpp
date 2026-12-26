@@ -15,9 +15,9 @@ struct ImpactBase : Activity { virtual void Update() = 0; virtual void AnimEnded
     virtual ~ImpactBase() { WHOLE_BYTE(owner->state30c) = 0; }
 };
 struct Activity_DeathOnGround : ImpactBase {    /* vtable 0x8031C17C */
+    virtual ~Activity_DeathOnGround();    /* first: the compiler writes the class table 8031c17c with this source */
     virtual void Update();    /* 0x800ae378 */
     virtual void AnimEnded();    /* 0x800ae37c */
-    virtual ~Activity_DeathOnGround();
 };
 Activity_DeathOnGround::~Activity_DeathOnGround() {
 }

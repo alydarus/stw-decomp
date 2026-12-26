@@ -5,7 +5,7 @@ u8 PowerState_is_meter_over_threshold(struct PowerState *);
 extern Hints D_80448BC0;
 extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
 void Tip_RaiseUseCount(Tip *tip, u32 count);
-s32 Tip_ChargedAttack_CanShow(Tip *tip) {
+s32 CanShow__17Tip_ChargedAttackFv(Tip *tip) {
     Tip_RaiseUseCount(tip, D_80448BC0.charged_attacks);
     if (tip->shown != 0) {
         return 0;

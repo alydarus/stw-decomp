@@ -8,13 +8,13 @@ struct T { char p[8]; char flag; float f; };
 extern "C" DD D_8038d9e0;
 extern "C" C4 sda13_m7ff0;
 extern "C" T D_80360434;
-extern "C" void *sda13_m6d88;
+extern "C" void *sda_m6d88;
 extern "C" void Glow_Stop(void *);
 extern "C" void RageMusic_Stop(void *);
 extern "C" void SceneLighting_EndRage(void *unused) {
     void *g;
     Glow_Stop(D_8038d9e0.x1160);
-    g = sda13_m6d88;
+    g = sda_m6d88;
     D_8038d9e0.c2 = D_8038d9e0.c1;
     sda13_m7ff0 = D_8038d9e0.c2;
     D_80360434.flag = 0;

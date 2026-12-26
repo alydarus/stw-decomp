@@ -106,8 +106,8 @@ static inline void cp3(V4 *p, const V4 &v) { p->x = v.x; p->y = v.y; p->z = v.z;
 static inline f32 Lead(Character *t) { f32 k = 1.5f; if (t->char_type == 0x1f) k = 2.0f; return k; }
 static inline void Mul(V4 *o, const V4 *a, f32 k) { o->set(a->x * k, a->y * k, a->z * k); }
 
-extern "C" f32 sda_m7fd4;
-extern "C" f32 sda_m7fd0;
+extern "C" { f32 sda_m7fd4 = 0.5f; }
+extern "C" { f32 sda_m7fd0 = 2.0f; }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline bool Has(PlayerProgress *h) { bool b = h->x0.b0; return b; }

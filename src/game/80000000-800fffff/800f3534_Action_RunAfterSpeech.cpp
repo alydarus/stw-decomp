@@ -11,15 +11,15 @@ struct Action {
     virtual void Run(int a, int b);    /* 0x800f4614 */
 };
 extern "C" {
-extern int sda_m6fe8;
-extern int sda_m6fec;
-extern Action *sda_m6ff0;    /* waits for the sound */
+int sda13_m6fe8;
+int sda13_m6fec;
+Action *sda13_m6ff0;    /* waits for the sound */
 u8 SoundStreams_IsPlaying(int);
 }
 extern "C" void Action_RunAfterSpeech() {
-    if (sda_m6ff0 && !SoundStreams_IsPlaying(1)) {
-        Action *action = sda_m6ff0;
-        sda_m6ff0 = 0;
-        action->Run(sda_m6fec, sda_m6fe8);
+    if (sda13_m6ff0 && !SoundStreams_IsPlaying(1)) {
+        Action *action = sda13_m6ff0;
+        sda13_m6ff0 = 0;
+        action->Run(sda13_m6fec, sda13_m6fe8);
     }
 }

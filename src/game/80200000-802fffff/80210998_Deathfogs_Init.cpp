@@ -1,6 +1,7 @@
 /* 80210998 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__9DeathfogsFi */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/pixel_format_names.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete[](void *p) { Memory_Free(p); }
 
@@ -29,8 +30,7 @@ struct Deathfogs { int x0; int x4; Deathfog *x8; Deathfog **xc; void Init(int n)
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_80359ce0[];
-extern char D_80339728[];
-extern char D_80306988[];
+char D_80339728[] = "se_deathfog.cpp";
 extern "C" P8 *Table_get_word(char *, int);
 extern "C" void Entity_set_enabled(void *, int);
 static inline void setp(P8 *d, char *base, int id) {
@@ -44,7 +44,7 @@ template <class T> static inline void rs(T *&p, u32 n) {
         delete[] p;
         p = 0;
     }
-    if (n) p = new (D_80339728, D_80306988 + 0x172, 0x38, 4) T[n];
+    if (n) p = new (D_80339728, "GC_HW2_Release_Prefix.h", 0x38, 4) T[n];
 }
 inline void Deathfog::setup(int i) {
     int j;

@@ -30,11 +30,11 @@ typedef struct O
   u8 ownerOctant;
 } O;
 extern float sda2_m6298;
-extern float sda2_m6240;
-extern float sda2_m6288;
+extern const float sda2_m6240 = 1.0f;
+extern const float sda2_m6288 = 144.0f;
 extern float sda2_m623c;
-extern float sda2_m6238;
-extern float sda2_m628c;
+extern const float sda2_m6238 = 1.5f;
+extern const float sda2_m628c = 5.0f;
 extern float D_80360434[];
 extern int sda_m6630;
 u8 TargetModule_is_candidate(O *, Character *);

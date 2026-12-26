@@ -3,7 +3,7 @@
    of the owner is copied three times. goal_area is the first word of the battle stats, OUTER_MELEE_DIST, shortened by 1 down to 3. */
 #include "match/ctx.h"
 #include "match/steering_helper.h"
-extern const void *const D_8031CD00[];    /* vtable of the Module base */
+extern const void *const __vt__10A_8031cd00[];    /* vtable of the Module base */
 extern const void *const D_8031CD10[];
 void SteeringHelper_update_handler(void);
 void SteeringHelper_stop_handler(void);
@@ -17,7 +17,7 @@ static inline void CopyPosition(f32 *to, const f32 *from) {
 }
 
 SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, Character *owner, struct TargetModule *navigator) {
-    s->vtbl = D_8031CD00;
+    s->vtbl = __vt__10A_8031cd00;
     s->update_cb = 0;
     s->late_update_cb = 0;
     s->run_cb = SteeringHelper_update_handler;

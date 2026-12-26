@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; HydraGib *arr; HydraGib **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033d6a8[];
+char D_8033d6a8[] = "se_hydra_gib.cpp";
 extern "C" void HydraGib_Init(HydraGib *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void HydraGibs_Init(Pool *t, int n) {

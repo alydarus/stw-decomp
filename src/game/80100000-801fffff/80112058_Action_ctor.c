@@ -7,9 +7,9 @@ typedef struct PoolSmall {
     s32 x8;
     const void *vtbl;
 } PoolSmall;
-extern char D_80322E58[];
+extern char __vt__6FeBase[];
 void __ct__6ActionFv(PoolSmall *e) {
-    e->vtbl = D_80322E58;
+    e->vtbl = __vt__6FeBase;
     e->x0 = 0;
     e->x4 = 0;
     e->x8 = 0;

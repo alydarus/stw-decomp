@@ -176,7 +176,7 @@ extern Attacks D_803a314c[];
 extern NameTable sda_m6b90;    /* attacks */
 extern NameTable sda_m6b98;    /* constants */
 extern NameTable sda_m6ba0;    /* ways of flanking */
-extern bool sda_m6b88;         /* the last word ended its line */
+extern bool D_804790f8;         /* the last word ended its line */
 float BattleParser_ReadFloat(void *, File *, u8, u8 *);
 int BattleParser_ReadInt(void *, File *, u8, u8 *);
 char *BattleParser_ReadWord(void *, File *, u8, u8 *);
@@ -727,7 +727,7 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
             break;
         }
         }
-        if (!sda_m6b88) {
+        if (!D_804790f8) {
             while (file->at != file->last && file->Get() != '\n') {}
         }
     } while (file->at != file->last);

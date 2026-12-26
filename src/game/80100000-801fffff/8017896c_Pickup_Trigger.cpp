@@ -77,7 +77,7 @@ extern T2 D_803a7ed0;
 extern char D_803af484[];
 extern char D_8035b330[];
 extern O *sda_m7708;
-extern int sda_m7508;
+extern int sda13_m7508;
 extern char *sda_m69c0;
 extern const float sda2_m5814, sda2_m5810;
 extern "C" void SoundSystem_PlayAt(int, V4 *, int);
@@ -223,7 +223,7 @@ extern "C" void Pickup_Trigger(S *s, Ent *e) {
             int k;
             SoundSystem_PlayStreamAt(0x71, &pos);
             PlayerProgress_AddSecret(sda_m7708->progress);
-            k = (sda_m7508 - 1) * 3 + s->type - 60;
+            k = (sda13_m7508 - 1) * 3 + s->type - 60;
             if (D_803a7ed0.gallery_pages[k] == 0) {
                 D_803a7ed0.gallery_pages[k] = 3;
                 Score_AddXp(sda_m7708->progress->score, 3, 0x1f4, 0x57, 0, 0, 0);

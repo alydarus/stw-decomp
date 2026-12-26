@@ -44,7 +44,7 @@ typedef struct Lighting {
     PointLights point_lights;
     SlotLight slot_light;
 } Lighting;
-extern s32 sda13_m6608;
+extern s32 sda_m6608;
 void Lighting_SetSceneLights(Lighting *, void *);
 void PointLights_init(PointLights *);
 void FlashLight_Init(SlotLight *);
@@ -53,7 +53,7 @@ void HwLights_ClearSelection();
 s32 AmbientSlots_Alloc();
 
 void Lighting_Init(Lighting *l, void *arg1) {
-    sda13_m6608 = 0;
+    sda_m6608 = 0;
     HwLights_ClearSelection();
     l->sun = HwLights_Alloc();
     l->ambient = AmbientSlots_Alloc();

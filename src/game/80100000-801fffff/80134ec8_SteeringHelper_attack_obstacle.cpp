@@ -14,7 +14,7 @@ struct Fb { char p[0x24c]; Bits8 f24c; };
 struct L { char p[0xfc]; Fb *owner; };
 struct Ai { char p[0x3c]; Bits8 f3c; };
 struct O { char p[0x24]; Character *owner; L *manager; Ai *navigator; char p30[0x50 - 0x30]; Character *target; };
-extern f32 sda_m7e38;
+f32 sda_m7e38 = 0.6f;
 extern char *sda_m7538;
 extern "C" {
 void TargetModule_mark_attack_started(Ai *, int);

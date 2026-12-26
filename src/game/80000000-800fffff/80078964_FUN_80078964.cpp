@@ -1,4 +1,4 @@
-/* 80078964 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5TableFv */
+/* 80078964 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5TableFv; 800789c4 func __ct__14FontTableEntryFv */
 //CPP
 #include "match/ctx.h"
 
@@ -19,3 +19,4 @@ Table::Table() {
     x8 = xc = x10 = 0;
     x0 = 0;
 }
+FontTableEntry::FontTableEntry() {}

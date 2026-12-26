@@ -7,6 +7,6 @@ typedef struct {
     u8 given;
 } Object_801779f8;
 
-void Ent_ACQUIRE_WEAPON_vm3(Object_801779f8 *p) {
+void vm3__18Ent_ACQUIRE_WEAPONFv(Object_801779f8 *p) {
     p->given = 0;
 }

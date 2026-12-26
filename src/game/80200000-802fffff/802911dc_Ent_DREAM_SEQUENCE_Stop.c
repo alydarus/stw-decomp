@@ -3,6 +3,6 @@
    which the match first recorded it as; the call target is the game's own function. */
 typedef struct Ent Ent;
 void Entity_set_enabled(Ent *e, int enabled);
-void Ent_DREAM_SEQUENCE_Stop(Ent *e) {
+void Stop__18Ent_DREAM_SEQUENCEFv(Ent *e) {
     Entity_set_enabled(e, 0);
 }

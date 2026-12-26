@@ -15,8 +15,8 @@ typedef struct E {
     char p6d[3];
     struct E *next;
 } E;
-extern float sda_m66bc;
-extern E *sda_m66c0;
+float sda_m66bc;
+E *sda_m66c0;
 extern double cos(double);
 extern double sin(double);
 extern void DrawList_AddTransformed(E *, void *);

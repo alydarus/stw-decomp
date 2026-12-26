@@ -3,6 +3,6 @@
 M2C_UNK Entity_set_enabled(void *, s32);
 s32 Entity_is_start_enabled(void *);
 
-void fn_80231978(void *arg0) {
+void reset__15Ent_LIGHTSOURCEFi(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_start_enabled(arg0));
 }

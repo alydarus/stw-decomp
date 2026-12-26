@@ -40,7 +40,7 @@ static const char *const pre_8030daf8[] = {
 struct Ent_COMPOSITE_HEALTH { char pad0[152]; Ent_COMPOSITE_HEALTH(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern "C" void Ent_COMPOSITE_HEALTH_init(Ent_COMPOSITE_HEALTH *, int, int, int, int, int);
 extern "C" void Order_SetReactions(Ent_COMPOSITE_HEALTH *, char *, char *);
 extern "C" void Ent_CHARACTER_add_order(void *, Ent_COMPOSITE_HEALTH *);
@@ -58,7 +58,7 @@ typedef struct S80271ec0b {
 } S80271ec0b;
 extern "C" Ent_COMPOSITE_HEALTH *EntLoad_COMPOSITE_HEALTH(S80271ec0 *self, S80271ec0b **argp) {
     S80271ec0b *s = *argp;
-    Ent_COMPOSITE_HEALTH *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_COMPOSITE_HEALTH;
+    Ent_COMPOSITE_HEALTH *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_COMPOSITE_HEALTH;
     Ent_COMPOSITE_HEALTH_init(o, s->entity1, s->entity2, s->entity3, s->entity4, s->entity5);
     void *d = ((void **)self->xc)[s->spawn_point];
     Order_SetReactions(o, s->reaction_codes, s->reaction_params);

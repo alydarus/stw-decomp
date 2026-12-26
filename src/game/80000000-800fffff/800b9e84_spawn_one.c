@@ -7,7 +7,7 @@ struct Cfg { char d[0x20]; };
 struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };
 extern char gRng[8];
-extern struct Cfg gCfg;
+struct Cfg gCfg;
 extern float Rng_float(void *);
 extern void DustParticle_Init(void *, void *, struct V3 *, struct Cfg *, struct Sub *);
 void fn_800b9e84(struct Obj *o, void *arg) {

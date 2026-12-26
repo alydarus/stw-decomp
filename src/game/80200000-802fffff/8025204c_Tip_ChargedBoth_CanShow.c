@@ -10,7 +10,7 @@ extern float sda13_m8000;
 struct T { char pad0[0x10]; u32 slot; u32 frames; char pad18[4]; u8 v1c; };
 void Tip_RaiseUseCount(struct T *, int);
 u8 PowerState_is_meter_over_threshold(void *);
-int Tip_ChargedBoth_CanShow(struct T *t) {
+int CanShow__15Tip_ChargedBothFv(struct T *t) {
     struct G *g;
     Tip_RaiseUseCount(t, D_80448bc0.v762);
     Tip_RaiseUseCount(t, D_80448bc0.v764);

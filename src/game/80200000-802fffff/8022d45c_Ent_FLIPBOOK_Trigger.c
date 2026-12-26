@@ -6,6 +6,6 @@ typedef struct S8022d45c {
 } S8022d45c;
 M2C_UNK Flipbook_Resume(void *);
 
-void Ent_FLIPBOOK_Trigger(S8022d45c *arg0) {
+void Trigger__12Ent_FLIPBOOKFP15EntityInterface(S8022d45c *arg0) {
     Flipbook_Resume(arg0->effect);
 }

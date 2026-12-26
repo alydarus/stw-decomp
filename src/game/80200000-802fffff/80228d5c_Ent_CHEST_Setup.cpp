@@ -33,7 +33,7 @@ struct D;
 struct D : Base, S1 { char pad[0x44]; float v84, v88, v8c, v90; int pad3; Src blk; char pad2[0x18]; void *order; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033A788[];
+char D_8033a788[] = "entity_classes_chest.cpp";
 extern "C" double cos(double); extern "C" double sin(double);
 struct V4;
 struct Order_Kick : Shared_Order_Kick { Order_Kick(const V4 &, float, int, void *); };
@@ -48,7 +48,7 @@ extern "C" void setup__9Ent_CHESTFRC5Setup(D *self, const Src *s) {
     self->v84 += x * sn + z * cs;
     self->v88 += x;
     self->v8c += x * -cs + z * sn;
-    void *o = new (D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4) Order_Kick(*(const V4 *)&self->blk.a0, self->blk.a4, 0x11a, (S1 *)self);
+    void *o = new (D_8033a788, "GC_HW2_Release_Prefix.h", 0x33, 4) Order_Kick(*(const V4 *)&self->blk.a0, self->blk.a4, 0x11a, (S1 *)self);
     self->order = o;
     ((Order_Kick *)self->order)->maker = self;
 }

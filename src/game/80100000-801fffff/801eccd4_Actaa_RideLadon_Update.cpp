@@ -42,11 +42,11 @@ extern M44 D_803cc7d0;
 extern M44 D_8034c0fc;
 extern char D_803af484[];
 extern char D_803c76ec[];
-extern signed char sda13_m673c;
-extern int sda13_m6740;
+signed char sda13_m673c;
+int sda13_m6740;
 extern char *sda13_m7708;
-extern signed char sda13_m7939;
-extern const float sda2_m4920;
+extern signed char sda_m7939;
+extern const float sda2_m4920 = -1.0f;
 extern const float sda2_m4928;
 extern const float sda2_m4978;
 void SetMoveGoal__8ActivityFRC4Vec4(E *, void *);
@@ -112,9 +112,9 @@ extern "C" void Actaa_RideLadon_Update(E *e)
     c.m[1][3] = sda2_m4978;
     c.m[2][3] = sda2_m4978;
     e->activity.owner->xform = c;
-    if (!sda13_m7939) {
+    if (!sda_m7939) {
       Ident(&D_8034c0fc);
-      sda13_m7939 = 1;
+      sda_m7939 = 1;
     }
     a = D_8034c0fc;
     o = e->activity.owner;

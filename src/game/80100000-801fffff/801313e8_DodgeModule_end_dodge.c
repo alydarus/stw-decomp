@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
-extern char D_802FB158[];
+#include "include/shared/pixel_format_names.h"
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x100 - 0xe0]; s32 class_id; } Mgr;
 typedef struct Module {
     char p0[0x28]; Mgr *manager; Character *host; char p30[0x38 - 0x30]; s16 priority; char p3a[0x48 - 0x3a]; f32 cooldown;
@@ -17,7 +17,7 @@ void DodgeModule_end_dodge(Module *p, u8 flag) {
     if (flag) {
         c = p->manager;
         r_ = &c->ring;
-        RING_POST_R(0x100, D_802FB158 + 0x172, s)
+        RING_POST_R(0x100, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
         *(s32 *)s = 0;
         s->sender = p->manager->class_id;
         s->flag = 1;

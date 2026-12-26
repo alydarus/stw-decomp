@@ -35,8 +35,8 @@ extern "C" u32 Rng_percent(void *);
 extern "C" void EntityManager_spawn_pickup(void *, A *, V4 *, int, int, void *, int, int, void *);
 extern "C" char D_8035b330[];
 extern "C" char sda_m6630;
-extern "C" void Ent_PICKUP_RANDOMISER_Trigger(O *o, A *a);
-void Ent_PICKUP_RANDOMISER_Trigger(O *o, A *a) {
+extern "C" void Trigger__21Ent_PICKUP_RANDOMISERFP15EntityInterface(O *o, A *a);
+void Trigger__21Ent_PICKUP_RANDOMISERFP15EntityInterface(O *o, A *a) {
     if (Entity_is_enabled(o) && o->uses < o->max_uses) {
         o->uses++;
         if (o->uses <= o->first_uses) {

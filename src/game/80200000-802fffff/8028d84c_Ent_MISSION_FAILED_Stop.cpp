@@ -1,4 +1,4 @@
-/* Ent_MISSION_FAILED_Stop @ 8028d84c  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Stop__18Ent_MISSION_FAILEDFv @ 8028d84c  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 /* Entity type 73 (vtable 80340148): the fifth virtual of its effect (+0x14, as in its destructor 8028d758). */
 #include "match/ctx.h"
@@ -16,7 +16,7 @@ struct Ent_MISSION_FAILED {
     int x18;
 };
 extern "C" {
-void Ent_MISSION_FAILED_Stop(Ent_MISSION_FAILED *e) {
+void Stop__18Ent_MISSION_FAILEDFv(Ent_MISSION_FAILED *e) {
     if (e->effect != NULL) {
         e->effect->v5();
     }

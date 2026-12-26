@@ -6,7 +6,7 @@ typedef unsigned short u16;
 struct StringData { u16 refs; };
 struct StringNode { StringData *data; };
 struct UNI_STRING { StringNode *node; UNI_STRING &operator=(const UNI_STRING &other); };
-extern "C" StringData *sda13_m7864;    /* lowest unused string block */
+extern "C" { StringData *sda13_m7864; }    /* lowest unused string block */
 UNI_STRING &UNI_STRING::operator=(const UNI_STRING &other) {
     other.node->data->refs++;
     if (node->data->refs-- == 0) {

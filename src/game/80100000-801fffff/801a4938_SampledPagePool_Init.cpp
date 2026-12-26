@@ -21,7 +21,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
-extern "C" char D_8032ea68[];
+extern "C" { char D_8032ea68[] = "sampled_effects.cpp"; }
 extern "C" char D_8038b774[];
 extern "C" void __ct__10SpritePageFv(void);
 extern "C" void __dt__10SpritePageFv(void);

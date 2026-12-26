@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 extern char *sda13_m69c0;
-extern char D_80323998[];
+extern char __vt__17Acta3_HydraBreath[];
 /* destructor of the Hydra head hit-react activity: frees its handle (+0x18), tells the boss object (80155e18,
  * 8014abe8) and clears the owner's battle mode */
 typedef struct HitReactAct {
@@ -20,7 +20,7 @@ HitReactAct *Acta3_HydraBreath_dtor(HitReactAct *a) {
     Character *o2;
 
     if (a != NULL) {
-        a->activity.vtbl = D_80323998;
+        a->activity.vtbl = __vt__17Acta3_HydraBreath;
         o = a->activity.owner;
         o->flags233.b6 = 1;
         o->flags233.b7 = 0;

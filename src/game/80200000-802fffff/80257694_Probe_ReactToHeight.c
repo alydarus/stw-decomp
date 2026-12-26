@@ -9,8 +9,8 @@ typedef struct {
     BF flags; BF flags4d; char p4e[2]; f32 height_step, height_sum, next_height_test, height_clear_at, ceiling_height;
 } T;
 typedef struct { f32 x0, x4; } A;
-extern const float sda2_m31f0;
-extern const float sda2_m3200;
+extern const float sda2_m31f0 = 10.025f;
+extern const float sda2_m3200 = 1.0f;
 extern const float sda2_m320c;
 static inline f32 clampf(f32 v, Q *q) { if (v < q->min_height) v = q->min_height; else if (v > q->max_height) v = q->max_height; return v; }
 static inline f32 clampf2(f32 v, Q *q) { if (v < q->min_height) return q->min_height; if (v > q->max_height) return q->max_height; return v; }

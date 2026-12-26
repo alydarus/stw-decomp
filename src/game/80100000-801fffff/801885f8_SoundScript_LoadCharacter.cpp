@@ -129,8 +129,8 @@ extern char D_803a912c[];
 extern int D_803a92b8[4];
 extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
-extern u8 sda_m6cbc, sda_m6cbd;
-extern A10 *sda_m6c94;
+extern u8 sda13_m6cbc, sda_m6cbd;
+A10 *sda_m6c94;
 extern A8 *sda_m6d88;
 extern void *sda_m6d84;
 extern "C" {

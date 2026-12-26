@@ -18,7 +18,7 @@ extern "C" char D_802edc2c[];
 extern "C" char D_804575a0[];
 extern "C" char D_803a8674[];
 extern "C" char D_8035a138[];
-extern "C" int sda_m6ac8;
+extern "C" int sda13_m6ac8;
 extern "C" {
 void EntityManager_log(O *, char *);
 void Entity_remove_from_update_list(N *);
@@ -78,7 +78,7 @@ extern "C" void EntityManager_Free(O *o) {
     o->pickup_manager = 0;
     o->x3ed8 = 0;
     Lighting_Clear(D_8035a138);
-    BallistaArray_Free(&sda_m6ac8);
+    BallistaArray_Free(&sda13_m6ac8);
     o->cutscene = 0;
     o->xa = 0;
     while (o->text_index_count != 0) o->text_index_count--;

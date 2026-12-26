@@ -7,7 +7,8 @@ typedef struct { char p0[4]; float f; } GG;
 typedef struct { char p[0x20]; Character *c; char q[0x34 - 0x24]; char r[0x54 - 0x34]; u8 engaged, at_first; char s[2]; float x58; float timer; float delay; char t[0x74 - 0x64]; Q *area; } O;
 extern char D_80360434[];
 extern char sda13_m6630;
-extern float sda2_m4c2c, sda2_m4c30;
+extern float sda2_m4c2c;
+extern const float sda2_m4c30 = 2.0f;
 extern void Ent_ACT_GUARD_walk_to_post(O *);
 extern float Rng_float(char *);
 void Ent_ACT_GUARD_think_idle(O *o) {

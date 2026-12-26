@@ -8,7 +8,7 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct NegPickupShot { char p[0x4c]; NegPickupShot(); };
 struct Ent_NEG_PICKUP;
-extern Ent_NEG_PICKUP *sda_m6b50;
+Ent_NEG_PICKUP *sda_m6b50;
 struct Ent_NEG_PICKUP : UpdateListEntity {
     NegPickupShot arr[6]; int x1e8, x1ec; u8 c0:1, c1:1; int x1f4;
     Ent_NEG_PICKUP(); virtual ~Ent_NEG_PICKUP();

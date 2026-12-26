@@ -14,10 +14,10 @@ struct FrameTask {    /* vtable 0x8032369C; all of them hang in one list */
     FrameTask(void *owner, void (*call)(FrameTask *));
     virtual ~FrameTask();
 };
-extern FrameTask *sda_m7078;    /* the list */
+extern FrameTask *gHead_80478c08;    /* the list */
 inline FrameTask::FrameTask(void *owner_, void (*call_)(FrameTask *)) : owner(owner_), call(call_) {
-    next = sda_m7078;
-    sda_m7078 = this;
+    next = gHead_80478c08;
+    gHead_80478c08 = this;
 }
 struct Handle {
     int x0, sound;

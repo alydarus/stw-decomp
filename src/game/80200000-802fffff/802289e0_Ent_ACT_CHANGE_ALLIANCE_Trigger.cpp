@@ -15,7 +15,7 @@ extern "C" void Character_SetAllianceGroup(Character *, int);
 extern "C" void Entity_trigger_self(O *);
 extern "C" Obj *EntityManager_get_entity_mapped(void *, int);
 extern "C" int Alliance_GetGroupForType(void *, int, int);
-extern "C" void Ent_ACT_CHANGE_ALLIANCE_Trigger(O *o) {
+extern "C" void Trigger__23Ent_ACT_CHANGE_ALLIANCEFP15EntityInterface(O *o) {
     Obj *obj = EntityManager_get_entity_mapped(D_8035b330, o->character_id);
     if (!obj) return;
     Character *u = obj->v42();

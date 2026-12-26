@@ -10,8 +10,8 @@ extern Mat D_803509d8;
 extern E D_80350a18[0xf0];
 extern E D_80351918[0x28];
 #endif
-extern short g1_80478670;
-extern short g2_80478674;
+short g1_80478670;
+short g2_80478674;
 extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void __ct__17WeaponVolumePointFv(void);
 extern "C" void __ct__4Vec4Fv(void);

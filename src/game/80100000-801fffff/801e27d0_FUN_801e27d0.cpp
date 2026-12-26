@@ -13,10 +13,10 @@ private:
 public:
     virtual ~FrameTask();
 };
-extern FrameTask *sda13_m7078;
+extern FrameTask *gHead_80478c08;
 inline FrameTask::FrameTask(void *owner_, void (*call_)(FrameTask *)) : owner(owner_), call(call_) {
-    next = sda13_m7078;
-    sda13_m7078 = this;
+    next = gHead_80478c08;
+    gHead_80478c08 = this;
 }
 extern "C" void RangeTask_update_handler(FrameTask *);
 /* task with a count and a range of 20 (its work is 0x801e2838) */

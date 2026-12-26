@@ -5,13 +5,13 @@
 typedef struct MenuItem { void *vtable; } MenuItem;
 typedef struct Menu { void *vtable; } Menu;
 typedef struct MenuListBox { void *vtable; char p4[0x20]; MenuLines lines; } MenuListBox;
-extern char D_8031c3d0[];    /* class tables: MenuItem */
-extern char D_8031c220[];    /* the gap */
-extern char D_8031c328[];    /* the text of the objective */
-extern char D_8031c280[];    /* a list box */
-extern char D_8031c360[];    /* a text */
-extern char D_8031c2b8[];    /* a choice */
-extern char D_8031c2f0[];    /* a volume */
+extern char __vt__8MenuItem[];    /* class tables: MenuItem */
+extern char __vt__7MenuGap[];    /* the gap */
+extern char __vt__8TextItem[];    /* the text of the objective */
+extern char __vt__11MenuListBox[];    /* a list box */
+extern char __vt__8MenuText[];    /* a text */
+extern char __vt__10MenuChoice[];    /* a choice */
+extern char __vt__10MenuVolume[];    /* a volume */
 extern char D_8031c26c[];    /* Menu */
 extern char D_8031c258[];    /* the screen that moves the picture */
 extern char D_8038b774[];
@@ -22,7 +22,7 @@ extern void Free__9PageArrayFv(SpriteSlot **);
 static inline void DeleteItem(MenuItem *item, char *vtable) {
     if (item != 0) {
         item->vtable = vtable;
-        if (item != 0) item->vtable = D_8031c3d0;
+        if (item != 0) item->vtable = __vt__8MenuItem;
         Memory_Free(item);
     }
 }
@@ -41,57 +41,57 @@ static inline void DeletePositionMenu(Menu *screen) {
 }
 static inline void DeleteListBox(MenuListBox *box) {
     if (box != 0) {
-        box->vtable = D_8031c280;
+        box->vtable = __vt__11MenuListBox;
         if (&box->lines != 0) IntArray_Free(&box->lines);
-        if (box != 0) box->vtable = D_8031c3d0;
+        if (box != 0) box->vtable = __vt__8MenuItem;
         Memory_Free(box);
     }
 }
 InGameMenu *PauseMenus_dtor(InGameMenu *menu, short free_it) {
     if (menu != 0) {
         unsigned i;
-        DeleteItem(menu->gap, D_8031c220);
-        DeleteItem(menu->objective_text, D_8031c328);
+        DeleteItem(menu->gap, __vt__7MenuGap);
+        DeleteItem(menu->objective_text, __vt__8TextItem);
         DeleteListBox((MenuListBox *)menu->objectives);
         DeleteListBox((MenuListBox *)menu->commands);
-        DeleteItem(menu->pause_title, D_8031c360);
-        DeleteItem(menu->show_commands, D_8031c360);
-        DeleteItem(menu->show_options, D_8031c360);
+        DeleteItem(menu->pause_title, __vt__8MenuText);
+        DeleteItem(menu->show_commands, __vt__8MenuText);
+        DeleteItem(menu->show_options, __vt__8MenuText);
         if (menu->exit) {
-            DeleteItem(menu->exit, D_8031c360);
+            DeleteItem(menu->exit, __vt__8MenuText);
             menu->exit = 0;
         }
-        DeleteItem(menu->resume, D_8031c360);
+        DeleteItem(menu->resume, __vt__8MenuText);
         DeleteMenu(menu->pause_menu);
-        DeleteItem(menu->commands_title, D_8031c360);
-        DeleteItem(menu->commands_back, D_8031c360);
-        DeleteItem(menu->exit_question, D_8031c360);
-        DeleteItem(menu->exit_no, D_8031c360);
-        DeleteItem(menu->exit_yes, D_8031c360);
+        DeleteItem(menu->commands_title, __vt__8MenuText);
+        DeleteItem(menu->commands_back, __vt__8MenuText);
+        DeleteItem(menu->exit_question, __vt__8MenuText);
+        DeleteItem(menu->exit_no, __vt__8MenuText);
+        DeleteItem(menu->exit_yes, __vt__8MenuText);
         DeleteMenu(menu->exit_menu);
         if (menu->restart) {
-            DeleteItem(menu->restart, D_8031c360);
+            DeleteItem(menu->restart, __vt__8MenuText);
             menu->restart = 0;
         }
-        DeleteItem(menu->progress_lost, D_8031c360);
-        DeleteItem(menu->restart_question, D_8031c360);
-        DeleteItem(menu->restart_no, D_8031c360);
-        DeleteItem(menu->restart_yes, D_8031c360);
+        DeleteItem(menu->progress_lost, __vt__8MenuText);
+        DeleteItem(menu->restart_question, __vt__8MenuText);
+        DeleteItem(menu->restart_no, __vt__8MenuText);
+        DeleteItem(menu->restart_yes, __vt__8MenuText);
         DeleteMenu(menu->restart_menu);
-        DeleteItem(menu->subtitles, D_8031c2b8);
+        DeleteItem(menu->subtitles, __vt__10MenuChoice);
         if (menu->tutorial) {
-            DeleteItem(menu->tutorial, D_8031c2b8);
+            DeleteItem(menu->tutorial, __vt__10MenuChoice);
             menu->tutorial = 0;
         }
-        DeleteItem(menu->music_volume, D_8031c2f0);
-        DeleteItem(menu->voice_volume, D_8031c2f0);
-        DeleteItem(menu->effect_volume, D_8031c2f0);
-        DeleteItem(menu->cutscene_volume, D_8031c2f0);
-        DeleteItem(menu->camera, D_8031c2b8);
-        DeleteItem(menu->aim_camera, D_8031c2b8);
-        DeleteItem(menu->vibration, D_8031c2b8);
-        DeleteItem(menu->options_back, D_8031c360);
-        DeleteItem(menu->options_title, D_8031c360);
+        DeleteItem(menu->music_volume, __vt__10MenuVolume);
+        DeleteItem(menu->voice_volume, __vt__10MenuVolume);
+        DeleteItem(menu->effect_volume, __vt__10MenuVolume);
+        DeleteItem(menu->cutscene_volume, __vt__10MenuVolume);
+        DeleteItem(menu->camera, __vt__10MenuChoice);
+        DeleteItem(menu->aim_camera, __vt__10MenuChoice);
+        DeleteItem(menu->vibration, __vt__10MenuChoice);
+        DeleteItem(menu->options_back, __vt__8MenuText);
+        DeleteItem(menu->options_title, __vt__8MenuText);
         DeleteMenu(menu->options_menu);
         DeleteMenu(menu->commands_menu);
         DeletePositionMenu(menu->position_menu);

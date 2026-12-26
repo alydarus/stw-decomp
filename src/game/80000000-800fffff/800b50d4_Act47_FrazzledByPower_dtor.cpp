@@ -39,9 +39,9 @@ struct Act47_FrazzledByPower : Activity {    /* vtable 0x8031C0B4 */
     f32 x1c;
     int state;
     Link link;
+    virtual ~Act47_FrazzledByPower();    /* first: the compiler writes the class table 8031c0b4 with this source */
     virtual void Update();    /* 0x800b4bd8 */
     virtual void AnimEnded();    /* 0x800b4e24 */
-    virtual ~Act47_FrazzledByPower();
 };
 Act47_FrazzledByPower::~Act47_FrazzledByPower() {
     if (link.def && link.IsAlive()) FxHandle_stop(&link);

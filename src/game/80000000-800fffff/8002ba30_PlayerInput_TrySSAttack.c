@@ -10,8 +10,8 @@ typedef struct S { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; Q **pa
 extern T D_80385940[];
 extern T D_80385970[];
 extern char D_803af484[];
-extern void *sda_m6d84;
-extern float sda2_m7cc0;
+void *sda_m6d84;
+extern const float sda2_m7cc0 = 10.0f;
 extern float sda2_m7cf8;
 extern u8 Pad_MeterAttackTriggerHeld(int);
 extern u8 PowerState_is_meter_over_threshold(void *);

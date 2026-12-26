@@ -93,7 +93,7 @@ struct HighlightMarker {
     Matrix matrix[3];
     Matrix *MatrixAt(int i) { Matrix *first = matrix; return first + i; }
 };
-extern Vec4 bladeAngle_803dfaac[3];
+Vec4 bladeAngle_803dfaac[3];
 extern Color bladeColor_80306f08[3];
 extern Color bladeColor_80306f14[3];
 extern "C" void HighlightMarker_Start(HighlightMarker *b, const Vec3 *pos, int kind);

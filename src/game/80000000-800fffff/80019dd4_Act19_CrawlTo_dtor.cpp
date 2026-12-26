@@ -20,8 +20,8 @@ struct Act0e_MoveTo : Activity {    /* vtable 0x803118A4, its own destructor is 
     }
 };
 struct Act19_CrawlTo : Act0e_MoveTo {    /* vtable 0x8031187C */
+    virtual ~Act19_CrawlTo();    /* first: the compiler writes the class table 8031187c with this source */
     virtual void Update();    /* 0x80019e70 */
     virtual void AnimEnded();    /* 0x80019eb0 */
-    virtual ~Act19_CrawlTo();
 };
 Act19_CrawlTo::~Act19_CrawlTo() { owner->flags234.b1 = 0; }

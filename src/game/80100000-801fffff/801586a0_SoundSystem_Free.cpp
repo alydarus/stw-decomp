@@ -73,21 +73,35 @@ struct A34 { Node *x0_unused; List<8> l; char pc[4]; u8 x10; u8 r11 : 1; u8 b40 
 struct A44 { char p0[5]; u8 b80 : 1; u8 r5 : 7; u8 x6; char p7; List<8> l; char p10[0x44 - 0x10]; };
 struct A2c { List<8> l; u8 x8; u8 r9 : 1; u8 b40 : 1; u8 r9b : 6; char pa[0x2c - 0xa]; };
 struct A38 { List<8> l; u8 x8; char p9[0x38 - 9]; };
-extern u8 sda13_m6cbd, sda13_m6cbf, sda13_m6cb4;
+extern u8 sda13_m6cbd, sda13_m6cb4;
+u8 sda_m6cbf;
 extern void *sda13_m6cb8;
-extern char *sda13_m6c94;
-extern Hold *sda13_m6d88;
-extern void *sda13_m6d84;
-extern int sda13_m6cfc;
-extern void *sda13_m6d9c; extern void *sda13_m6d98; extern void *sda13_m6d94; extern void *sda13_m6d90; extern void *sda13_m6d8c;
-extern int sda13_m6d24, sda13_m6d20, sda13_m6d1c, sda13_m6d18, sda13_m6d14;
-extern int sda13_m6d10, sda13_m6d0c, sda13_m6d08, sda13_m6d04, sda13_m6d00;
-extern u8 sda13_m6cf8[5];
+extern char *sda_m6c94;
+extern Hold *sda_m6d88;
+extern void *sda_m6d84;
+int sda_m6cfc;
+extern void *sda_m6d9c; extern void *sda_m6d98; extern void *sda_m6d94; extern void *sda_m6d90; extern void *sda_m6d8c;
+extern int sda13_m6d20, sda13_m6d14;
+int sda13_m6d18;
+int sda13_m6d1c;
+int sda13_m6d24;
+int sda13_m6d00;
+int sda13_m6d04;
+int sda_m6d08;
+int sda13_m6d0c;
+int sda13_m6d10;
+extern u8 sda_m6cf8[5];
 extern int D_803a9240[5], D_803a9254[5], D_803a910c[5], D_803a9218[5], D_803a922c[5];
 extern float D_803a9268[5], D_803a927c[5];
 extern char D_803a912c[], D_803af484[];
-extern Grid sda13_m6e78, sda13_m6e70, sda13_m6e68, sda13_m6e60, sda13_m6e58, sda13_m6e50, sda13_m6e48, sda13_m6e40,
-    sda13_m6e38, sda13_m6e30, sda13_m6e28, sda13_m6e20, sda13_m6e18, sda13_m6e10, sda13_m6e08, sda13_m6e00, sda13_m6df8;
+extern Grid sda13_m6e48, sda13_m6e40, sda13_m6e38, sda13_m6e30, sda13_m6e28, sda13_m6e20, sda13_m6e10, sda13_m6e08, sda13_m6e00, sda13_m6df8;
+Grid sda13_m6e18;
+Grid sda13_m6e50;
+Grid sda13_m6e58;
+Grid sda13_m6e60;
+Grid sda13_m6e68;
+Grid sda13_m6e70;
+Grid sda13_m6e78;
 extern BufList sda13_m6cb0;
 extern u8 sda13_m7e10;
 extern A30 D_803c0d10[0x46];
@@ -125,30 +139,30 @@ extern "C" void SoundSystem_Free(void) {
         SoundSystem_StopAll();
         sda13_m6cb4 = 0;
         sda13_m6cb8 = 0;
-        if (sda13_m6cbf) {
+        if (sda_m6cbf) {
             LgSnd_Resume();
-            sda13_m6cbf = 0;
+            sda_m6cbf = 0;
         }
-        if (sda13_m6c94) {
-            delete sda13_m6c94;
-            sda13_m6c94 = 0;
+        if (sda_m6c94) {
+            delete sda_m6c94;
+            sda_m6c94 = 0;
         }
-        if (sda13_m6d88) {
-            RageMusic_Stop(sda13_m6d88);
-            delete sda13_m6d88;
-            sda13_m6d88 = 0;
+        if (sda_m6d88) {
+            RageMusic_Stop(sda_m6d88);
+            delete sda_m6d88;
+            sda_m6d88 = 0;
         }
-        if (sda13_m6d84) {
-            __dt__13WeaponReverbsFv(sda13_m6d84, 1);
-            sda13_m6d84 = 0;
+        if (sda_m6d84) {
+            __dt__13WeaponReverbsFv(sda_m6d84, 1);
+            sda_m6d84 = 0;
         }
         QueueSet_Clear(D_803a912c);
-        sda13_m6cfc = 0;
-        sda13_m6d9c = 0;
-        sda13_m6d98 = 0;
-        sda13_m6d94 = 0;
-        sda13_m6d90 = 0;
-        sda13_m6d8c = 0;
+        sda_m6cfc = 0;
+        sda_m6d9c = 0;
+        sda_m6d98 = 0;
+        sda_m6d94 = 0;
+        sda_m6d90 = 0;
+        sda_m6d8c = 0;
         sda13_m6d24 = 0;
         sda13_m6d20 = 0;
         sda13_m6d1c = 0;
@@ -156,7 +170,7 @@ extern "C" void SoundSystem_Free(void) {
         sda13_m6d14 = 0;
         for (i = 0; i < 5; i ++) {
             D_803a9240[i] = 0;
-            sda13_m6cf8[i] = 0;
+            sda_m6cf8[i] = 0;
             D_803a9254[i] = 0;
             D_803a9268[i] = 0.0f;
             D_803a927c[i] = 0.0f;
@@ -212,7 +226,7 @@ extern "C" void SoundSystem_Free(void) {
         }
         sda13_m6d10 = 0;
         sda13_m6d0c = 0;
-        sda13_m6d08 = 0;
+        sda_m6d08 = 0;
         sda13_m6d04 = 0;
         sda13_m6d00 = 0;
         SoundNameList_DeleteAll(sda13_m6d6c);

@@ -4,11 +4,11 @@
 struct A { int a[3]; void *vtbl; };
 struct A2 : A { };
 struct W { ActivityData base; };
-extern "C" char D_803117B8[];
+extern "C" char __vt__15Act6d_StandWait[];
 extern "C" void __dt__8ActivityFv(W *, int);
 extern "C" W *fn_800137dc(W *t) {
     if (t) {
-        t->base.vtbl = D_803117B8;
+        t->base.vtbl = __vt__15Act6d_StandWait;
         t->base.owner->flags236.b5 = 0;
         __dt__8ActivityFv(t, 0);
     }

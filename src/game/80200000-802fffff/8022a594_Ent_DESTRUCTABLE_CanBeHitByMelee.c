@@ -1,6 +1,6 @@
 /* Ent_DESTRUCTABLE_CanBeHitByMelee @ 8022a594 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) ((u8*)tab + i*0x1c)[off] gives lbzx with folded index */
 #include "match/ent_destructable.h"
-extern DestructableKind *sda13_m64a0;
+DestructableKind *sda13_m64a0;
 u8 HittableObject_IsAlive(Ent_DESTRUCTABLE *);
 s32 Ent_DESTRUCTABLE_CanBeHitByMelee(Ent_DESTRUCTABLE *self) {
     s32 can = 0;

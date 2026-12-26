@@ -1,6 +1,7 @@
 /* 80228864 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Trigger__10Ent_DAMAGEFv */
 //CPP
 #include "match/ctx.h"
+struct EntityInterface;
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
@@ -65,9 +66,9 @@ Entity *EntityManager_get_entity_mapped(EntityManager *, int id);
 struct Ent_DAMAGE : Entity {
     char p4[0x14 - 4];
     int target, x18;
-    void Trigger();     /* +0x18 */
+    void Trigger(EntityInterface *);     /* +0x18 */
 };
-void Ent_DAMAGE::Trigger() {
+void Ent_DAMAGE::Trigger(EntityInterface *) {
     if (!Entity_parent_allows(this)) return;
     Responder *s = EntityManager_get_entity_mapped(&D_8035b330, target)->vb4();
     if (s) {

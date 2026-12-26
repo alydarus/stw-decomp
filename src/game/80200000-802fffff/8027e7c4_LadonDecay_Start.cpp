@@ -27,7 +27,7 @@ SAME_SIZE(Decay, LadonDecay);
 SAME_OFFSET(Decay, handles, LadonDecay, handles);
 extern Tb *sda_m7b20[2];
 /* 4.0, a stored value and not a number in the code: the DOL loads it through r13 (8027e844) and divides 1.0 by it at run time */
-extern float sda_m7b18;
+float sda_m7b18 = 4.0f;
 extern void *sda_m6a54;
 static inline V3 operator-(const V3 &a, const V3 &b) { return V3(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline V3 operator/(const V3 &a, float d) { float k = 1.0f / d; return V3(a.x * k, a.y * k, a.z * k); }

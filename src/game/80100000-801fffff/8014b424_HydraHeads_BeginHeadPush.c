@@ -4,7 +4,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x24c]; V4 v[8]; u8 f[1]; } O;
-extern float sda_m7e20, sda2_m5dc0;
+extern float sda2_m5dc0;
+float sda_m7e20 = 0.666f;
 void HydraHeads_BeginHeadPush(O *o, s8 i, V4 *out, V4 **tab) {
     float zero = sda2_m5dc0;
     out[i].x = zero;

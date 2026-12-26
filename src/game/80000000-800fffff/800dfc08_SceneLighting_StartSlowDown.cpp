@@ -10,7 +10,7 @@ struct O { char p[0x112c]; char slowDown[0x1168 - 0x112c]; unsigned char glow_ac
 extern "C" DD D_8038d9e0;
 extern "C" C4 sda13_m7ff0;
 extern "C" T D_80360434;
-extern "C" void *sda13_m6d88;
+extern "C" void *sda_m6d88;
 extern "C" void Glow_Stop(void *);
 extern "C" void RageMusic_Stop(void *);
 extern "C" void SlowDown_Start(void *);
@@ -21,7 +21,7 @@ extern "C" void SceneLighting_StartSlowDown(O *o) {
         sda13_m7ff0 = D_8038d9e0.c2;
         D_80360434.flag = 0;
         D_80360434.f = 1.0f;
-        if (sda13_m6d88) RageMusic_Stop(sda13_m6d88);
+        if (sda_m6d88) RageMusic_Stop(sda_m6d88);
     }
     SlowDown_Start(o->slowDown);
 }

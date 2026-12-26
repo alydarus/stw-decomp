@@ -17,7 +17,7 @@ struct F { char p0[8]; char *end; char pc[0x14 - 0xc]; char *cur; char p18[4];
 typedef struct Str { char *p; } Str;
 typedef struct S { u8 x0; char p1[3]; s16 x4, x6, x8, xa; } S;
 extern char D_802f48f0[];
-extern char D_80311618[];
+extern char __vt__8TextFile[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" void strcat(char *, const char *);
 extern "C" void __ct__10PackedFileFv(F *);
@@ -114,7 +114,7 @@ extern "C" u8 Parser_ReadTextureInfo(void *self, char *name, S *out) {
     strcat(path, ".txt");
     ok = 0;
     __ct__10PackedFileFv((F *)fb);
-    *(char **)&fb[7] = D_80311618;
+    *(char **)&fb[7] = __vt__8TextFile;
     __ct__10UNI_STRINGFPCc(&s, path);
     r = ((F *)fb)->open(c_str__10UNI_STRINGFv(&s), 0);
     __dt__10UNI_STRINGFv(&s, -1);
@@ -142,7 +142,7 @@ extern "C" u8 Parser_ReadTextureInfo(void *self, char *name, S *out) {
         out->xa = v;
         Close__10PackedFileFv((F *)fb);
     }
-    *(char **)&fb[7] = D_80311618;
+    *(char **)&fb[7] = __vt__8TextFile;
     __dt__10PackedFileFv((F *)fb, 0);
     return ok;
 }

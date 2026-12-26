@@ -6,8 +6,8 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern u8 D_803caaec[];
-extern u8 D_803cab44[];
+extern u8 D_803CAAEC[];
+extern u8 D_803CAB44[];
 extern u32 D_8038ca98[];
 extern Character *sda_m7708;
 extern u32 sda_m68a8;
@@ -28,7 +28,7 @@ static inline Character *pick(Character **c) {
     for (k = 0; k < 6; k++) {
         Character *e;
         e = c[k];
-        if (e && Rng_percent(&sda_m6630) < D_803cab44[k]) return e;
+        if (e && Rng_percent(&sda_m6630) < D_803CAB44[k]) return e;
     }
     return 0;
 }
@@ -49,7 +49,7 @@ static inline void act(const Character *o, const Character *e) {
     }
 }
 void Speech_react_to_kill(Character *o) {
-    if (D_803caaec[o->char_type] != 1) {
+    if (D_803CAAEC[o->char_type] != 1) {
         if (!sda_m68a8) {
             Character *c[6];
             int i;
@@ -57,7 +57,7 @@ void Speech_react_to_kill(Character *o) {
             for (i = 0; i < sda_m7708->nearby_count; i++) {
                 Character *x;
                 x = sda_m7708->nearby.items[i];
-                if (x != o) c[D_803caaec[x->char_type]] = x;
+                if (x != o) c[D_803CAAEC[x->char_type]] = x;
             }
             act(o, pick(c));
         }

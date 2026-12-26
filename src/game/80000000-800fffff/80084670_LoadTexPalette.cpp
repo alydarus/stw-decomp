@@ -66,7 +66,7 @@ void DCFlushRange(void *, u32);
 void OSPanic(const char *, int, const char *, ...);
 }
 extern char D_803115f0[];
-extern char D_80318248[];
+char D_80318248[] = "gc_texture_file.cpp";
 extern char D_802f3a00[];
 static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->failed = 0; *(char **)&f[7] = D_803115f0; }
 struct A { char p[8]; char *data; char p0c[0x23 - 0xc]; u8 relocated; };

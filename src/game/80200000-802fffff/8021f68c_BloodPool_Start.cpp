@@ -55,7 +55,7 @@ struct Mtx {
     }
 };
 struct Out { V4 p; Col c; f32 time; char p18[0x30 - 0x18]; Mtx m; int state;    /* 8021fab0 */ };
-extern "C" f32 sda_m7c78;
+extern "C" { f32 sda_m7c78 = 0.01f; }
 static inline V3 cross(const V3 &a, const V3 &b) {
     return V3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }

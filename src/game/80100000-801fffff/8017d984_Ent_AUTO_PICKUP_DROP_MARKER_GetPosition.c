@@ -7,6 +7,6 @@ typedef struct {
     int pos;
 } Object_8017d984;
 
-void *Ent_AUTO_PICKUP_DROP_MARKER_GetPosition(Object_8017d984 *p) {
+void *GetPosition__27Ent_AUTO_PICKUP_DROP_MARKERFv(Object_8017d984 *p) {
     return &p->pos;
 }

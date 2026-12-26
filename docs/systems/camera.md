@@ -238,7 +238,7 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
 ## 6. Limits
 
 - The map ends at +-319.95 m for eye and target (8016598c).
-- One shake, one blend, one running ET_CAMERA (sda_m6b70).
+- One shake, one blend, one running ET_CAMERA (sda13_m6b70).
 - The view distance is not a camera number; see fog in `rendering.md`.
 - The camera feeds back into the game: characters outside the view are skipped in some code, and the listening point for sounds is a quarter of the way from the hero to
   the camera (`sound.md`). Changes of the camera can change the course of a fight (noted in the port's `COOP.md`; not checked here).

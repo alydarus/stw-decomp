@@ -3,7 +3,8 @@
 #include "match/A/ctx_A.h"
 struct S { int a, b; };
 extern struct S sda13_m6ac8;
-extern short sda13_m6ad0, sda13_m6acc;
+short sda13_m6acc;
+short sda13_m6ad0;
 extern char D_803C62D0[];
 void BallistaArray_dtor(void);
 void __register_global_object(void *, void *, void *);

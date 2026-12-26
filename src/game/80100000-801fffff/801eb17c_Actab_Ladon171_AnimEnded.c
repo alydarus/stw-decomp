@@ -5,7 +5,8 @@
 #include "include/shared/character.h"
 typedef float f32;
 typedef unsigned char u8;
-extern const f32 sda2_m4978, sda2_m4928, sda2_m4908;
+extern const f32 sda2_m4978, sda2_m4928;
+extern const f32 sda2_m4908 = 0.05f;
 extern int sda_m6630;
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);

@@ -103,7 +103,7 @@ void ActiveCharacters_RumbleLong(ActorList *);
 void CameraState_Shake(char *, int);
 }
 static inline bool Shielded(const Character *a) { return (u32)a->ladder != 0 && !a->flags56c.b2; }
-extern "C" void Ent_EARTHQUAKE_Trigger(Ent_EARTHQUAKE *t) {
+extern "C" void Trigger__14Ent_EARTHQUAKEFP15EntityInterface(Ent_EARTHQUAKE *t) {
     if (!Entity_parent_allows(t)) return;
     Cam *cam = EntityManager_get_entity_mapped(D_8035b330, t->camera);
     const V4 eye = *cam->pos();

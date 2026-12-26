@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern u8 sda_m6cbd;
-extern u8 sda_m6dba;
+extern u8 D_80478ec6;
 extern char sda_m6630[8];
 extern int Rng_percent(void *);
 extern int Rng_int(void *, int);
@@ -35,7 +35,7 @@ static inline SoundStream *chan(SoundStreamChannel *v) {
 }
 static inline void setp(SoundStreamChannel *v, float a, float b) { if (v) FadeTo__5VoiceFff(v->voice, a, b); }
 void SoundTrigger2D_Play(SoundTrigger2D *o) {
-    if (sda_m6cbd && !sda_m6dba && o->samples) {
+    if (sda_m6cbd && !D_80478ec6 && o->samples) {
         if (roll(o->chance)) {
             SoundStream *c = 0;
             float f = o->priority;

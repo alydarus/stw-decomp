@@ -3,15 +3,15 @@
 typedef unsigned char u8;
 typedef struct { char p0[0x8]; float x8; float xc; float x10; float x14; float x18; float x1c; float x20; float x24; } CamS;
 #include "match/camera_orbit.h"
-extern char D_80325220[];
+extern char __vt__10EyeControl[];
 extern char D_80331db0[];
-extern float sda_m7ce0;
+float sda_m7ce0 = -0.25f;
 extern void Ramp_ctor(void *);
 extern void Probe_ctor(void *);
 extern void Ramp_set_angle(void *, float);
 extern void Ramp_set_by_x(void *, float, float, float);
 CameraOrbit *__ct__8LeashEyeFv(CameraOrbit *o) {
-    o->vtbl = D_80325220;
+    o->vtbl = __vt__10EyeControl;
     o->pos_z = 0.0f;
     o->pos_y = 0.0f;
     o->pos_x = 0.0f;

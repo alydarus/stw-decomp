@@ -21,14 +21,15 @@ static const char *const pre_aram[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "gc_aram.cpp"
 };
-extern int sda13_p, sda13_l, sda13_m61c8;
+extern int sda13_p, sda13_l;
+int sda_m61c8;
 void OSPanic(const char *, int, const char *, ...);
 int Aram_AllocSound(int n) {
     int start;
     int sz = (n + 31) & ~31;
-    sda13_m61c8 = sz;
-    if (sda13_p + sda13_m61c8 >= sda13_l) OSPanic("gc_aram.cpp", 0x2f, "ARAM FULL");
+    sda_m61c8 = sz;
+    if (sda13_p + sda_m61c8 >= sda13_l) OSPanic("gc_aram.cpp", 0x2f, "ARAM FULL");
     start = sda13_p;
-    sda13_p = start + sda13_m61c8;
+    sda13_p = start + sda_m61c8;
     return start;
 }

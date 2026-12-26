@@ -1,4 +1,4 @@
-/* 8028c45c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func Ent_OBJECTIVE_Think */
+/* 8028c45c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func Think__13Ent_OBJECTIVEFv */
 //CPP
 #include "match/ent_objective.h"
 
@@ -6,8 +6,8 @@
 struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct TM { f32 a, dt, pad[2]; };
 extern TM D_80360434;
-extern f32 sda13_m6070;
-extern int sda13_m7010;
+f32 sda13_m6070;
+extern int sda_m7010;
 extern char *g_stats;
 extern char D_80361bf8[], D_8035b330[];
 extern "C" {
@@ -24,12 +24,12 @@ void Entity_remove_from_update_list(Ent_OBJECTIVE *);
 static inline void snd(u32 h) {
     if (h) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, h), 1);
 }
-extern "C" void Ent_OBJECTIVE_Think(Ent_OBJECTIVE *t) {
+extern "C" void Think__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *t) {
     switch (t->step) {
     case 0:
         if (t->message) {
             sda13_m6070 = 1.0f + D_80360434.a;
-            if (sda13_m7010 == 3) {
+            if (sda_m7010 == 3) {
                 TextPair_Show(g_stats + 0x1c20, t->message, 0);
             } else {
                 Show__8MessagesFPCciUif(g_stats + 0x1ac8, t->message, 3, 0, 0.0f);

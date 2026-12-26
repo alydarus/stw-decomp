@@ -1,4 +1,4 @@
-/* 80033308 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_PullLever_ResetState */
+/* 80033308 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ResetState__15Order_PullLeverFv */
 /* Field names: order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 //CPP
 #include "match/ctx.h"
@@ -16,7 +16,7 @@ struct Order_8031362c {
     char p1d[0x20 - 0x1d];
     int owner;
 };
-extern "C" void Order_PullLever_ResetState(Order_8031362c *o) {
+extern "C" void ResetState__15Order_PullLeverFv(Order_8031362c *o) {
     o->order_flags.b7 = 0;
     o->owner = 0;
     o->x4 = 0;

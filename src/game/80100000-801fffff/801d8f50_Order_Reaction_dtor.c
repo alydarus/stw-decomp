@@ -2,10 +2,10 @@
 /* Virtual function: +0x7c of the class table 803311fc. */
 #include "match/ctx.h"
 #include "match/entity_dtor.h"
-extern const char D_803311FC[];
+extern const char __vt__14Order_Reaction[];
 void Order_Reaction_dtor(Entity *order) {
     if (order != NULL) {
-        order->vtbl = D_803311FC;
+        order->vtbl = __vt__14Order_Reaction;
         Entity_803145bc_dtor(order);
     }
 }

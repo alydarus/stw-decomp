@@ -48,7 +48,7 @@ static inline u8 bone(Character *o) {
 }
 static inline C3 col(Character *o) { return (*(C3 *)&o->health.stats->gore_colour_r); }
 static inline void emit(Character *o, int b, V3 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, &o->pos)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, o, b, v, 8, c, 1, 0); }
-extern "C" void Ent_APPLY_EFFECT_TO_CHARACTER_Trigger(T *t) {
+extern "C" void Trigger__29Ent_APPLY_EFFECT_TO_CHARACTERFP15EntityInterface(T *t) {
     Character *o = EntityManager_get_entity_mapped(D_8035b330, t->character_id)->get();
     if (o) {
         switch (t->effect) {

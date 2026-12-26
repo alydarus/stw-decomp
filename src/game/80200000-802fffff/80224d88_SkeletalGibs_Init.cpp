@@ -27,7 +27,7 @@ struct Pool { int cap; int cnt; SkeletalGib *arr; SkeletalGib **ptrs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_80339b50[];
+char D_80339b50[] = "se_skeletal_gib.cpp";
 extern "C" void SkeletalGib_Init(SkeletalGib *, int);
 extern "C" void Memory_Free(void *);
 extern "C" void SkeletalGibs_Init(Pool *t, int n) {

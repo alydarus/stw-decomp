@@ -1,9 +1,9 @@
 /* 8017e9e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundTrigger2D_Init */
 #include "match/ctx.h"
 #include "include/sound.h"
+#include "include/shared/pixel_format_names.h"
 extern u8 sda_m6cbd;
 extern char D_8032e2b0[];
-extern char D_802feb78[];
 extern void *SoundStream_Load(void *);
 extern void *Memory_Alloc(int, char *, char *, int, int);
 static inline void ct(SampleNode *e, void *n, SampleNode *prev) {
@@ -18,12 +18,12 @@ void SoundTrigger2D_Init(SoundTrigger2D *l, void *key, u8 chance, float priority
     l->samples = 0;
     n = SoundStream_Load(key);
     if (l->last != 0) {
-        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
+        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (e) ct(e, n, l->last);
         l->last->next = e;
         l->last = e;
     } else {
-        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
+        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (e) ct(e, n, 0);
         l->first = e;
         l->last = e;

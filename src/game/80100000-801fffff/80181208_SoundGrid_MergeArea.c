@@ -32,7 +32,7 @@ struct B {
     struct Col g[1];
 };
 struct GridCell { char p[5]; u8 group[1]; };    /* number of its group, for each activity */
-extern f32 sda_m7dd0;
+f32 sda_m7dd0 = 2.0f;
 static inline u32 cvt(f32 v) { return (u32)(int)v; }
 void SoundGrid_MergeArea(struct GridCell *a, int i, struct GridCell *s, struct B *b) {
     u8 k = s->group[i];

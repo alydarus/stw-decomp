@@ -22,7 +22,7 @@ extern "C" W *EntityManager_get_entity_mapped(char *, int);
 extern "C" void EffectsManager_StartExplosion(char *, V4 *, int, float);
 extern "C" void CameraState_ShakeAt(char *, int, V4 *);
 extern "C" void Grid_Blast(void *, V4 *, float, int, V4 *, bool, void *, int);
-extern "C" void Ent_EXPLOSION_Trigger(O *o) {
+extern "C" void Trigger__13Ent_EXPLOSIONFP15EntityInterface(O *o) {
     if (Entity_is_enabled(o)) {
         V4 v;
         V4 s;

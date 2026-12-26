@@ -2,12 +2,12 @@
 //CPP
 #include "match/ctx.h"
 
-extern signed char sda13_m78d8;
-extern int sda13_m78dc;
-extern signed char sda13_m78d0;
-extern unsigned sda13_m78d4;
-extern unsigned sda13_m7900;
-extern unsigned sda13_m78fc;
+signed char sda13_m78d8;
+int sda13_m78dc;
+signed char sda13_m78d0;
+unsigned sda13_m78d4;
+unsigned sda13_m7900;
+unsigned sda_m78fc;
 extern "C" void GXGetGPStatus(unsigned char *, char *, char *, char *, char *);
 extern "C" unsigned GXGetOverflowCount(void);
 extern "C" void OSReport(const char *, ...);
@@ -76,7 +76,7 @@ extern "C" void GP_CheckHang(void) {
     t = GXGetOverflowCount();
     if (ok && t == sda13_m78d4) {
         sda13_m78dc = sda13_m78dc + 1;
-        if ((unsigned)sda13_m78dc >= sda13_m78fc) {
+        if ((unsigned)sda13_m78dc >= sda_m78fc) {
             OSReport("---------WARNING : HANG AT HIGH WATERMARK----------\n");
             GP_ReportHang();
             OSPanic("gc_link_first.cpp", 0x503, "Halting program");

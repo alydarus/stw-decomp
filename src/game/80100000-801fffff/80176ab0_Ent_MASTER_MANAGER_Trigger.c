@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 typedef struct T { char p[0x14]; int st; } T;
 void *Entity_get_target(T *); void Entity_set_enabled(void *, int); unsigned char Entity_is_enabled_with_parents(void *);
-void Ent_MASTER_MANAGER_Trigger(T *t) {
+void Trigger__18Ent_MASTER_MANAGERFP15EntityInterface(T *t) {
   void *r = Entity_get_target(t);
   switch (t->st) {
   case 1: Entity_set_enabled(r, 1); break;

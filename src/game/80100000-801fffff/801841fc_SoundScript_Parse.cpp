@@ -11,7 +11,7 @@ typedef int (*CB)(ScriptState *, int);
 extern "C" {
 extern char D_8032e2c8[];
 extern char D_803afdf4[];
-extern int sda13_m61a0;
+extern int sda_m61a0;
 extern List sda13_m6cb0;
 extern int sda13_m6cc4;
 extern float sda13_m8000;
@@ -118,9 +118,9 @@ static inline void mkname(char *d, char *s)
 
 static inline Node *newnode(Node *prev)
 {
-    int save = sda13_m61a0;
+    int save = sda_m61a0;
     Node *n;
-    sda13_m61a0 = 0x20;
+    sda_m61a0 = 0x20;
     n = (Node *)Memory_Alloc(sizeof(Node), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n) {
         n->name = 0;
@@ -128,15 +128,15 @@ static inline Node *newnode(Node *prev)
         n->prev = prev;
         n->next = 0;
     }
-    sda13_m61a0 = save;
+    sda_m61a0 = save;
     return n;
 }
 
 static inline Node *newtail(void)
 {
-    int save = sda13_m61a0;
+    int save = sda_m61a0;
     Node *n;
-    sda13_m61a0 = 0x20;
+    sda_m61a0 = 0x20;
     n = (Node *)Memory_Alloc(sizeof(Node), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n) {
         Node *p = sda13_m6cb0.tail;
@@ -145,7 +145,7 @@ static inline Node *newtail(void)
         n->prev = p;
         n->next = 0;
     }
-    sda13_m61a0 = save;
+    sda_m61a0 = save;
     return n;
 }
 static inline void findn(char *name, int *pi, u8 *pf)

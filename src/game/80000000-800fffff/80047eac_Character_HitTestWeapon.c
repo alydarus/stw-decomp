@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 typedef struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; int hit_bone[4]; float hitbox_cfg[4]; char p668[0x10]; s8 hit_bone_count; char p679[7]; int body_hit_bone; } Skeleton;
 extern M44 D_8034fec0;
-extern float sda13_m7f74;
+float sda13_m7f74 = 0.5f;
 extern f32 D_804782E0[];
 extern const float sda2_m7a54;
 extern double __frsqrte(double);

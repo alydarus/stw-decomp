@@ -1,4 +1,4 @@
-/* Actbc_StreamedAnim_AnimEnded @ 801da5ec  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* AnimEnded__18Actbc_StreamedAnimFv @ 801da5ec  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ai_character.h"
 /* Actbc_EffectLoadWait: waits until the cutscene animation file is loaded (loaded is set by the callback 801da584), hands it
@@ -25,7 +25,7 @@ void SoundSystem_Update(void);
 void Actbc_StreamedAnim_start_chunk(Actbc *);
 void Finish__18Actbc_StreamedAnimFv(Actbc *);
 int FileStream_ReadNext(void *, u8 *, s32, void (*)(void), Actbc *, s32, s32);
-void Actbc_StreamedAnim_AnimEnded(Actbc *p) {
+void AnimEnded__18Actbc_StreamedAnimFv(Actbc *p) {
     Character *q;
     s32 base;
     s32 clip;

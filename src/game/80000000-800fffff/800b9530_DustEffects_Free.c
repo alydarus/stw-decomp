@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int n; char *p; } H;
 typedef struct { char p[8]; void *x8; void *xc; char sprites[4]; } O;
-extern int sda_m6a98;
+int sda_m6a98;
 extern H sda_m7230;
 extern H sda_m7228;
 extern H sda_m7220;

@@ -33,7 +33,7 @@ void ListData(void **list) {
 extern Vec4 D_80448254, D_80448264, D_80448274;
 extern Box D_80448284;
 #endif
-extern float sda_m7c28;
+extern float D_80478058;
 extern "C" {
 void MinotaurSpecial_GetArenaBox(Box *);
 double atan2(double, double);
@@ -60,7 +60,7 @@ void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *
     MinotaurSpecial_GetArenaBox(box);
     float angle = atan2(D_80448274.x - pos->x, D_80448274.z - pos->z);
     u8 side = Side(Wrap(angle, 6.2831855f));
-    float reach = sda_m7c28 * c->reach;
+    float reach = D_80478058 * c->reach;
     float x0, z0;
     z0 = pos->z - reach;
     x0 = pos->x - reach;

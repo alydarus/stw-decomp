@@ -1,4 +1,4 @@
-/* 80033a1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_Kick_ResetState */
+/* 80033a1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ResetState__10Order_KickFv */
 //CPP
 #include "match/ctx.h"
 
@@ -17,7 +17,7 @@ struct Order_80313394 {
     char p24[0x70 - 0x24];
     u8 started;
 };
-extern "C" void Order_Kick_ResetState(Order_80313394 *o) {
+extern "C" void ResetState__10Order_KickFv(Order_80313394 *o) {
     o->started = 0;
     o->owner = 0;
     o->x4 = 0;

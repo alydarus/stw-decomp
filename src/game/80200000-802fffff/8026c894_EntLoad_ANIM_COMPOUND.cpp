@@ -46,7 +46,7 @@ struct L1 : EntityInterface {
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
-extern char D_8033E328[];
+extern char D_8033e328[];
 struct Sx { virtual void s0(); Sx() {} };
 struct Ent_ANIM_COMPOUND : EntityInterface, Sx { char pad[0x9c - 0x18]; int m9c, ma0, ma4, ma8, mac; Ent_ANIM_COMPOUND() { m9c = 0; ma0 = 0; ma4 = 0; ma8 = 0; mac = 0; } virtual ~Ent_ANIM_COMPOUND(); };
 struct V4 { float x, y, z, w; };
@@ -58,7 +58,7 @@ extern "C" void *strlen(void *);
 extern "C" void Ent_ANIM_COMPOUND_Setup(void *, Desc *, void *);
 extern "C" Ent_ANIM_COMPOUND *EntLoad_ANIM_COMPOUND(T *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(sizeof(Ent_ANIM_COMPOUND), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_ANIM_COMPOUND), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ANIM_COMPOUND *o = new (p) Ent_ANIM_COMPOUND;
     bool b = s->placed != 0;
     int k = s->part_mode;

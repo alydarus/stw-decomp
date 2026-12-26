@@ -33,8 +33,8 @@ struct Particle {
     f32 sizeDecay;
     V3 vel;
 };
-extern f32 sda_m7bc0;
-extern f32 sda_m7bbc;
+f32 sda_m7bc0 = 0.5f;
+f32 sda_m7bbc = 0.5f;
 
 /* 802492a8: advance one billboard particle: drift + fade in/out, write its vertex; returns still alive */
 extern "C" bool GassedParticle_Update(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)

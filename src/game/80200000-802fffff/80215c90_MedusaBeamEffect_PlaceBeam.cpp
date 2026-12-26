@@ -42,11 +42,11 @@ struct Matrix {
 };
 /* the shared identity matrix, filled in on first use */
 extern "C" Matrix D_8034c0fc;
-extern "C" s8 sda13_m7939;
+extern "C" s8 sda_m7939;
 static inline const Matrix &Identity() {
-    if (!sda13_m7939) {
+    if (!sda_m7939) {
         D_8034c0fc.SetIdentity();
-        sda13_m7939 = 1;
+        sda_m7939 = 1;
     }
     return D_8034c0fc;
 }

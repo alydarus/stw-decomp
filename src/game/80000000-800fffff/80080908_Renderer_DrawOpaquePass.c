@@ -39,18 +39,18 @@ typedef struct Bk
   int x4;
   int x8;
 } Bk;
-extern s8 sda_m73fe;
-extern s8 sda_m73f8;
-extern u8 sda_m73ff;
-extern void *sda_m73fc;
-extern char *sda_m742c;
+s8 sda_m73fe;
+s8 sda_m73f8;
+u8 sda_m73ff;
+void *sda_m73fc;
+extern char *D_80478854;
 extern int sda_m744c;
-extern Mat *sda_m7444;
+Mat *sda_m7444;
 extern Mat *sda_m7458;
 extern const char sda2_m6f30[4];
 extern const char sda2_m6f2c[4];
 extern const char sda2_m6f28[4];
-extern const float sda2_m6f24;
+extern const float sda2_m6f24 = 1.0f;
 extern St D_803a64dc;
 extern char D_803849c8[];
 extern char D_803848a8[];
@@ -126,9 +126,9 @@ void Renderer_DrawOpaquePass(void *unused1, int unused2)
     sda_m73fc = 0;
     sda_m73f8 = 1;
   }
-  if (sda_m742c > sda_m73fc)
+  if (D_80478854 > sda_m73fc)
   {
-    sda_m73fc = sda_m742c;
+    sda_m73fc = D_80478854;
   }
   Profiler_Mark(sda2_m6f30, 0);
   if (D_803a64dc.x111 == 0)

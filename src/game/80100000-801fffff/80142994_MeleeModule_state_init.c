@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "match/melee_module.h"
-extern char D_802FBAC8[];
+#include "include/shared/pixel_format_names.h"
 /* posts message 0x80 (argument -1) on the control ring and sets mode 1 */
 void MeleeModule_state_init(MeleeModule *host) {
     struct Ring *r_ = (struct Ring *)((char *)host->base.manager + 8);
@@ -10,7 +10,7 @@ void MeleeModule_state_init(MeleeModule *host) {
     s8 i_;
     s8 st_;
     s32 k_;
-    RING_POST((char *)host->base.manager, 0x80, D_802FBAC8 + 0x172, s)
+    RING_POST((char *)host->base.manager, 0x80, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
     s->arg = -1.0f;
     s->flag = 1;
     host->state = 1;

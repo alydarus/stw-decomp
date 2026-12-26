@@ -8,7 +8,7 @@ typedef struct { char p[0x64]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 
 typedef struct EmitterGroup { SpritePool pools[2]; char emitter[1]; } EmitterGroup;
 extern char D_8038d9e0[];
 extern const RGB sda2_m4fdc, sda2_m4fd8;
-extern float sda2_m4fd4;
+extern const float sda2_m4fd4 = 3.0f;
 extern void *sda_m6a54;
 extern E *ProjectileEmitter_LaunchAtEntity(void *, const void *pos, void *obj, void *target, u8 bit, const void *flags, float f);
 extern u8 LightList_AddTemporary(void *, E *, const RGB *, int, void *, float, float);

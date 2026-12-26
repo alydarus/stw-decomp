@@ -38,7 +38,7 @@ static const char *earlierText[18] = {
     "app_dirt",
     "GC_HW2_Release_Prefix.h",
 };
-extern "C" char D_8033d618[];
+extern "C" { char D_8033d618[] = "dirt_plume.cpp"; }
 extern "C" char D_8038b774[];
 extern "C" void __ct__10SpritePageFv(void);
 extern "C" void __dt__10SpritePageFv(void);

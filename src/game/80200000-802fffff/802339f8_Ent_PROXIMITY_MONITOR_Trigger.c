@@ -15,7 +15,7 @@ typedef struct Ent_PROXIMITY_MONITOR {
 void Entity_toggle_active(Ent_PROXIMITY_MONITOR *);
 u8 Entity_is_enabled(Ent_PROXIMITY_MONITOR *);
 
-void Ent_PROXIMITY_MONITOR_Trigger(Ent_PROXIMITY_MONITOR *self) {
+void Trigger__21Ent_PROXIMITY_MONITORFP15EntityInterface(Ent_PROXIMITY_MONITOR *self) {
     if (Entity_is_enabled(self) != 0) {
         Entity_toggle_active(self);
         if (self->active != 0) {

@@ -36,7 +36,7 @@ typedef struct O {
 } O;
 extern u8 SlotList_Next(O *, P **);
 extern double atan2(double, double);
-extern float sda_m7ce4;
+float sda_m7ce4 = -1.0f;
 int Formation_place_grid_b(O *o) {
     u8 done = 0;
     float w;

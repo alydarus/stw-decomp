@@ -55,7 +55,9 @@ char p8[8];
 int stage;
 };
 extern "C" {
-extern const f32 sda2_m6ab4, sda2_m6ac0, sda2_m6aa4;
+extern const f32 sda2_m6ab4;
+extern const f32 sda2_m6aa4 = 0.05f;
+extern const f32 sda2_m6ac0 = 1.0f;
 void ActorAnimView_CaptureBlendPose(int *);
 void MatrixBlock_StartClip(int *, int *);
 u8 IsBodyAboveGround__17Actcd_TurnToStoneFv(S *);

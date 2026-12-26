@@ -9,7 +9,7 @@ typedef void (*FP)();
 struct Ent { char pad[0x18]; float x; char pad2[0x98 - 0x1c]; };
 extern Ent D_803A314C[];
 struct Node { Node *next; void *b; FP fn; char *vt; };
-extern Node *sda13_m7078;
+extern Node *gHead_80478c08;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = ZombieTacticalModule_update_handler; z = ZombieTacticalModule_late_update_handler; f1 = ZombieTacticalModule_act_handler; f2 = ZombieTacticalModule_stop_handler; f3 = ZombieTacticalModule_reset_handler; n = 13; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
@@ -33,7 +33,7 @@ struct ZombieTacticalModule : C_803236c8 { float m84; char pad88[4]; float m8c, 
 ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
     p->vt = D_8032369C; p->b = b; p->fn = ZombieTacticalModule_frame_task_handler;
-    p->next = sda13_m7078; sda13_m7078 = p;
+    p->next = gHead_80478c08; gHead_80478c08 = p;
     p->vt = D_80323690;
     m84 = 8.0f * Rng_float(&sda13_m6630);
     m90 = 100.0f; m8c = 100.0f;

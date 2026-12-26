@@ -27,7 +27,7 @@ static const char *const pre_[] = {
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Gb { char pad[0x753]; Bits f; };
 extern Gb D_80448BC0;
-extern void *D_80448804[20];
+void *D_80448804[20];
 struct Sub { char pad[0x52]; short s52; };
 struct V4 { float x, y, z, w; };
 struct Own { virtual const char *name(); char pad4[0x10]; V4 v14; char pad24[0xa0]; int c4; char pad_c8[0x248]; Sub *s310; };

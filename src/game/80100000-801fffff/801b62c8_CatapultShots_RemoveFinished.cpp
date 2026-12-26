@@ -93,7 +93,7 @@ struct O {
 typedef struct { char p0[0x14]; O *free; O *list; int live; } M;
 extern char D_8038d9e0[];
 extern void *sda13_m6a54;
-extern int sda13_m6948;
+extern int sda_m6948;
 extern char *sda13_m7538;
 extern "C" {
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
@@ -148,7 +148,7 @@ static inline void Rel(M *m, O *o, void *pool) {
     if (o->sound.def && Valid(&o->sound)) FxHandle_stop(&o->sound);
     if (o->sound2 && o->sound2->def && Valid(o->sound2)) FxHandle_stop(o->sound2);
     o->landed = 0;
-    sda13_m6948--;
+    sda_m6948--;
     o->next = m->free;
     m->free = o;
     m->live--;

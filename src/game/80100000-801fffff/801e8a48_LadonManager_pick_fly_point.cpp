@@ -4,7 +4,13 @@
 
 
 #include "match/FP/study/fps.h"
-extern "C" const f32 sda2_m4938, sda2_m4968, sda2_m4934, sda2_m4930, sda2_m492c, sda2_m4928, sda2_m4924;
+extern "C" { extern const f32 sda2_m4924 = 25.0f; }
+extern "C" { extern const f32 sda2_m4928 = 1.0f; }
+extern "C" { extern const f32 sda2_m4930 = 35.0f; }
+extern "C" { extern const f32 sda2_m4934 = 120.0f; }
+extern "C" { extern const f32 sda2_m4938 = 60.0f; }
+extern "C" { extern const f32 sda2_m492c = 80.0f; }
+extern "C" { extern const f32 sda2_m4968 = 20.0f; }
 struct P {
 char p[0x14];
 f32 x, y, z;

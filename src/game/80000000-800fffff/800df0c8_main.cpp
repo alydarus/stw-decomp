@@ -2,8 +2,8 @@
 extern char D_80360000[];
 extern char D_80361984[];
 extern char D_80365d8c[];
-extern void *sda13_m70ac;
-extern int sda13_m70b0;
+void *sda13_m70ac;
+int sda13_m70b0;
 extern "C" unsigned char Sections_Step(void *);
 extern "C" void System_LoadResources(void *, int, void *);
 extern "C" void System_OnSectionSwitchStart(void *);

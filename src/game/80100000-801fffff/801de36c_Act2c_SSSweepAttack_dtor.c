@@ -3,13 +3,13 @@
 #include "match/ai_character.h"
 /* rage attack (activity whose constructor 801de44c / 801de530 blocks the rage meter with 801edfd4): the end lets it fill again */
 typedef struct Act { Bits8 x0; u8 x1[3]; Character *owner; int id; const void *vtbl; u8 x10[0x70 - 0x10]; u8 slow_motion[1]; } Act;
-extern char D_803316FC[];
+extern char D_803316fc[];
 void PowerMeter_unlock(void *);
 void SlowMotion_dtor(u8 *, int);
 void __dt__10AttackBaseFv(Act *, int);
 Act *Act2c_SSSweepAttack_dtor(Act *p) {
     if (p != 0) {
-        p->vtbl = D_803316FC;
+        p->vtbl = D_803316fc;
         p->owner->health.attack_state = 0;
         p->owner->flags5d0.b3 = 0;
         p->owner->flags235.b4 = 0;

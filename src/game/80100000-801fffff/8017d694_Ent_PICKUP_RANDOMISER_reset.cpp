@@ -7,7 +7,7 @@ struct VT {
     virtual int v2();
 };
 extern "C" {
-void Ent_PICKUP_RANDOMISER_reset(char **arg0) {
+void reset__21Ent_PICKUP_RANDOMISERFi(char **arg0) {
     ((VT *)arg0)->v2();
 }
 

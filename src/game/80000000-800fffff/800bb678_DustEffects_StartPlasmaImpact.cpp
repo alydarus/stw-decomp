@@ -6,7 +6,7 @@ typedef unsigned short u16;
 struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} V3 &operator*=(float k) { x *= k; y *= k; z *= k; return *this; } };
 struct O { char p[4]; u16 h4; u16 h6; char p8[4]; void **tab; char sprites[4]; };
 extern "C" int sda_m6630;
-extern "C" float sda_m7e94;
+extern "C" { float sda_m7e94 = 1e+01f; }
 extern "C" char D_8038d03c[];
 extern "C" float Rng_float(void *);
 extern "C" void DustParticle_Init(void *, const void *, V3 *, void *, void *);

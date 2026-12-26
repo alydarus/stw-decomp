@@ -1,4 +1,4 @@
-/* 801c6e94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act64_Levitate_AnimEnded; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c6e94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimEnded__14Act64_LevitateFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
    activity as in gc_types.h. */
 #include "match/ctx.h"
@@ -11,7 +11,9 @@ typedef struct A {
     char p1b1[0x234 - 0x1b1]; BF flags234; char p235[0x240 - 0x235]; u8 hang_time;
 } A;
 typedef struct S { char p0[4]; A *owner; char p8[0x58 - 8]; BF flags; } S;
-extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
+extern const f32 sda2_m4e30, sda2_m4e28;
+extern const f32 sda2_m4dc4 = 0.125f;
+extern const f32 sda2_m4e2c = 1.0f;
 extern int sda_m6630;
 void ActorAnimView_CaptureBlendPose(int *);
 void MatrixBlock_StartClip(int *, int *);
@@ -43,7 +45,7 @@ static inline u8 TryF5(S *s) {
     }
     return 0;
 }
-void Act64_Levitate_AnimEnded(S *s) {
+void AnimEnded__14Act64_LevitateFv(S *s) {
     A *a;
     if (s->flags.b) {
         a = s->owner;

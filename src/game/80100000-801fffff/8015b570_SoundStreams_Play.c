@@ -8,19 +8,19 @@ typedef struct Node { void *source; int x4; struct Node *next; } Node;
 typedef struct Ent { Node *first; int x4; u8 cnt; } Ent;
 typedef struct Tbl { u16 x0; u16 stride; Ent *e; } Tbl;
 extern u8 sda13_m6cbd;
-extern int sda13_m6cdc;
-extern u8 sda13_m6cc0;
-extern float sda13_m6cd0;
-extern float sda13_m6cd8;
+int sda_m6cdc;
+extern u8 sda_m6cc0;
+float sda_m6cd0;
+float sda_m6cd8;
 extern Tbl sda13_m6e08;
 extern Tbl sda13_m6e30;
 extern Tbl sda13_m6e18;
 extern Tbl sda13_m6e20;
 extern Tbl sda13_m6e10;
-extern MusicTrack *sda13_m6d8c;
-extern SoundTrigger2D *sda13_m6d98;
-extern SoundTrigger *sda13_m6d94;
-extern SoundTrigger *sda13_m6d90;
+extern MusicTrack *sda_m6d8c;
+extern SoundTrigger2D *sda_m6d98;
+extern SoundTrigger *sda_m6d94;
+extern SoundTrigger *sda_m6d90;
 extern int sda13_m6630;
 extern struct { char p[8]; Tbl t; } D_803af484;
 extern struct { char p[0x14]; float volume2; } D_8044ab24;
@@ -48,9 +48,9 @@ static inline void *Pick(Tbl *t, int row, int col) {
 }
 
 static inline void Vol(void) {
-    if (!sda13_m6cc0 && D_8044ab24.volume2 > 0.0f) {
-        VolumeFade_Start(D_803afe30, 3, __cvt_fp2unsigned(sda13_m6cd0), D_803a92a4.volume3 * sda13_m6cd8);
-        VolumeFade_Start(D_803afe30 + 0x10, 1, __cvt_fp2unsigned(sda13_m6cd0), D_803a92a4.volume1 * sda13_m6cd8);
+    if (!sda_m6cc0 && D_8044ab24.volume2 > 0.0f) {
+        VolumeFade_Start(D_803afe30, 3, __cvt_fp2unsigned(sda_m6cd0), D_803a92a4.volume3 * sda_m6cd8);
+        VolumeFade_Start(D_803afe30 + 0x10, 1, __cvt_fp2unsigned(sda_m6cd0), D_803a92a4.volume1 * sda_m6cd8);
     }
 }
 
@@ -64,67 +64,67 @@ void SoundStreams_Play(u32 a, int b, void *c)
     case 0:
         break;
     case 1:
-        if (sda13_m6cdc) {
+        if (sda_m6cdc) {
             music = Pick(&sda13_m6e08, a, 0);
-            sda13_m6d8c = music;
+            sda_m6d8c = music;
             music->volume = music->full_volume;
             if (music->channel) MusicStream_SetVolume(music->channel->stream, music->volume);
-            MusicTrack_Play(sda13_m6d8c);
+            MusicTrack_Play(sda_m6d8c);
         }
         break;
     case 2:
         if (a & 0x80000000) {
             a &= 0x7fffffff;
             speech = Pick(&sda13_m6e30, a, 0);
-            sda13_m6d98 = speech;
+            sda_m6d98 = speech;
             speech->volume = speech->full_volume;
             if (speech->channel) {
                 SoundStream *p = speech->channel->voice;
                 p->volume = speech->volume;
                 SoundVoice_ApplyLevel(p);
             }
-            SoundTrigger2D_Play(sda13_m6d98);
+            SoundTrigger2D_Play(sda_m6d98);
         } else {
             Vol();
             speech = Pick(&sda13_m6e18, a, 0);
-            sda13_m6d98 = speech;
+            sda_m6d98 = speech;
             speech->volume = speech->full_volume;
             if (speech->channel) {
                 SoundStream *p = speech->channel->voice;
                 p->volume = speech->volume;
                 SoundVoice_ApplyLevel(p);
             }
-            SoundTrigger2D_Play(sda13_m6d98);
+            SoundTrigger2D_Play(sda_m6d98);
         }
         break;
     case 3:
         if ((a & 0xc0000000) == 0xc0000000) {
-            sda13_m6d94 = Pick(&D_803af484.t, a & 0x3fffffff, 0);
+            sda_m6d94 = Pick(&D_803af484.t, a & 0x3fffffff, 0);
         } else if (a & 0x80000000) {
-            sda13_m6d94 = Pick(&sda13_m6e20, (a >> 16) & 0x7fff, a & 0xffff);
+            sda_m6d94 = Pick(&sda13_m6e20, (a >> 16) & 0x7fff, a & 0xffff);
         } else {
-            sda13_m6d94 = Pick(&sda13_m6e10, a, 0);
+            sda_m6d94 = Pick(&sda13_m6e10, a, 0);
             Vol();
         }
-        s = sda13_m6d94;
+        s = sda_m6d94;
         s->volume = s->full_volume;
         if (s->channel) {
             SoundStream *p = s->channel->voice;
             p->volume = s->volume;
             SoundVoice_ApplyLevel(p);
         }
-        Play__12SoundTriggerFRC6Vectori(sda13_m6d94, c, b);
+        Play__12SoundTriggerFRC6Vectori(sda_m6d94, c, b);
         break;
     case 4:
         s = Pick(&sda13_m6e10, a, 0);
-        sda13_m6d90 = s;
+        sda_m6d90 = s;
         s->volume = s->full_volume;
         if (s->channel) {
             SoundStream *p = s->channel->voice;
             p->volume = s->volume;
             SoundVoice_ApplyLevel(p);
         }
-        Play__12SoundTriggerFRC6Vectori(sda13_m6d90, c, b);
+        Play__12SoundTriggerFRC6Vectori(sda_m6d90, c, b);
         break;
     }
 }

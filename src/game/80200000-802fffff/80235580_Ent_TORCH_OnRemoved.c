@@ -1,4 +1,4 @@
-/* 80235580 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_TORCH_OnRemoved */
+/* 80235580 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnRemoved__9Ent_TORCHFv */
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef struct { int a; void *x4; int c, d; } E;
@@ -18,6 +18,6 @@ static inline void body(O *o, unsigned z) {
         if (o->sounds[j].x4) FxHandle_stop(&o->sounds[j]);
     }
 }
-void Ent_TORCH_OnRemoved(O *o) {
+void OnRemoved__9Ent_TORCHFv(O *o) {
     body(o, 0);
 }

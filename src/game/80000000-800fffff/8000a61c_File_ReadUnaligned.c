@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { char p0[0x3c]; int position; } F;
-extern const float sda2_m7fd0;
+extern const float sda2_m7fd0 = 2.915e-42f;
 extern void LoadingBar_Update(void);
 extern void OSCheckActiveThreads(void);
 extern int Dvd_ReadBlocking(F *, void *, int, int);

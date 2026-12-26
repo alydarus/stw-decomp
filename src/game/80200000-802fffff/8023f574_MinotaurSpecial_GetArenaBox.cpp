@@ -25,13 +25,13 @@ static f32 D_80448284[8];      /* +0x9c output box */
 extern f32 D_80448234[4], D_80448244[4], D_80448284[8];
 #endif
 extern "C" {
-extern f32 sda_m7c28;
+extern f32 D_80478058;
 extern f32 sda2_m36e0;
 void MinotaurSpecial_GetArenaBox(V4 *o);
 }
 void MinotaurSpecial_GetArenaBox(V4 *o)
 {
-    V4 e(sda_m7c28, 0.0f, sda_m7c28);
+    V4 e(D_80478058, 0.0f, D_80478058);
     V4 mx = *(V4 *)D_80448244 - e;
     V4 mn = *(V4 *)D_80448234 + e;
     o[0] = mn;   /* ORIGINAL READS UNSET VALUE: mn.w never set before this copy (fix for PC port) */

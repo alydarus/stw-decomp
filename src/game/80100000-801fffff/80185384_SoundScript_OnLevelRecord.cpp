@@ -29,7 +29,7 @@ void SoundDef2D_Init(float, float, float, float, float, float, float, void *, ch
 SoundRecord *SoundRecordList_Add(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
-extern int sda13_m61a0;
+extern int sda_m61a0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fed08
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -93,17 +93,17 @@ template <class T> struct List {
     T *push() {
         Node<T> *n;
         if (tail) {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             n = new (D_8032e2c8) Node<T>(tail);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             tail->next = n;
             tail = n;
         } else {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             n = new (D_8032e2c8) Node<T>(0);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             head = n;
             tail = n;
         }
@@ -115,17 +115,17 @@ template <class T> struct BList {
     void push(const T &v) {
         Node<T> *nd;
         if (tail) {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             nd = new (D_8032e2c8) Node<T>(tail);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             tail->next = nd;
             tail = nd;
         } else {
-            int t = sda13_m61a0;
-            sda13_m61a0 = 0x20;
+            int t = sda_m61a0;
+            sda_m61a0 = 0x20;
             nd = new (D_8032e2c8) Node<T>(0);
-            sda13_m61a0 = t;
+            sda_m61a0 = t;
             head = nd;
             tail = nd;
         }
@@ -141,20 +141,21 @@ struct ReverbEntry { u16 name; u8 b7 : 1, b6 : 1, timed : 1, r : 5; u8 reverb; i
 struct InstanceEntry { u16 name; int instance; u8 on; InstanceEntry() : name(0xffff), on(0) {} };
 struct SampleEntry { u16 name; int kind; int index; SampleEntry() : name(0xffff), kind(0xffff), index(0) {} };
 struct SN { char *name; u16 x4; char p6[6]; SN *next; };
-extern int sda13_m6db8;
+int sda_m6db8;
 extern List<ReverbEntry> sda13_m6d54;
 extern List<InstanceEntry> sda13_m6d2c;
 extern List<BankEntry> sda13_m6d4c;
 extern List<BankEntry> sda13_m6d3c;
 extern List<EnableEntry> sda13_m6d44;
 extern List<SampleEntry> sda13_m6d64;
-extern SN *sda13_m6d6c;
+SN *sda13_m6d6c;
 extern SN *sda13_m6cb0;
 struct Q { int a, b; };
-extern Q sda13_m6d5c;
-extern int sda13_m6d00, sda13_m6d04, sda13_m6d08, sda13_m6d0c, sda13_m6d10;
+Q sda13_m6d5c;
+extern int sda13_m6d00, sda13_m6d04, sda_m6d08, sda13_m6d0c, sda13_m6d10;
 extern int sda13_m6d14, sda13_m6d18, sda13_m6d1c, sda13_m6d20, sda13_m6d24;
-extern Tbl sda13_m6e08, sda13_m6e18, sda13_m6e10, sda13_m6df8, sda13_m6e00;
+extern Tbl sda13_m6e08, sda13_m6e18, sda13_m6df8, sda13_m6e00;
+Tbl sda13_m6e10;
 extern char *D_80324238[];
 extern MusicTrack D_803c0d10[];
 extern SoundTrigger2D D_803bf8b4[];
@@ -196,7 +197,7 @@ inline void findk2(ScriptState *p, u8 &k)
 extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
 {
     if (p->section_count) {
-        sda13_m6db8 = p->section_count;
+        sda_m6db8 = p->section_count;
         p->section_count = 0;
         return arg;
     }
@@ -349,8 +350,8 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->range_squared = 0.0f;
                 strlen(p->file);
                 /* ORIGINAL FAULT: the first volume stands where the priority belongs (compare 80186b84). */
-                SoundTrigger2D_Init(&D_803bf8b4[sda13_m6d08], p->file, p->chance, e->volume, e->volume, p->fade_in, p->fade_out, p->delay, p->x2a0, e->flags, p->x7);
-                e->sound = SoundTrigger2D_PickSample(&D_803bf8b4[sda13_m6d08]);
+                SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], p->file, p->chance, e->volume, e->volume, p->fade_in, p->fade_out, p->delay, p->x2a0, e->flags, p->x7);
+                e->sound = SoundTrigger2D_PickSample(&D_803bf8b4[sda_m6d08]);
                 if (!p->has_index[p->kind]) {
                     e->index = sda13_m6d20++;
                     p->last_index[p->kind] = e->index;
@@ -358,11 +359,11 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 } else {
                     e->index = p->last_index[p->kind];
                 }
-                sda13_m6e18.l[e->index * sda13_m6e18.n].push(&D_803bf8b4[sda13_m6d08]);
-                sda13_m6d08++;
+                sda13_m6e18.l[e->index * sda13_m6e18.n].push(&D_803bf8b4[sda_m6d08]);
+                sda_m6d08++;
             } else {
                 strlen(p->file);
-                SoundTrigger2D_AddSample(&D_803bf8b4[sda13_m6d08 - 1], p->file, p->x7);
+                SoundTrigger2D_AddSample(&D_803bf8b4[sda_m6d08 - 1], p->file, p->x7);
             }
         } else if (p->kind == 4 || p->kind == 3) {
             if (p->new_settings) {

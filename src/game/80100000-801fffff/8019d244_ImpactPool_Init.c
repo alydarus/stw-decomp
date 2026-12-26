@@ -13,7 +13,7 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; char *pool; void **item; char sprites[0x1c]; Rec sheet; u32 page_count; } O;
 extern const K sda2_m5340;
-extern char D_8032e920[];
+char D_8032e920[] = "environment_effects.cpp";
 extern void ImpactEffect_ctor(void);
 extern void __dt__12ImpactEffectFv(void);
 extern int stricmp(void *, char *);

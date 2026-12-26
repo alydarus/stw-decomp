@@ -30,9 +30,9 @@ struct Material {
     u8 priority;
 };
 extern "C" {
-extern int sda_m7434;
-extern int sda_m7438;
-extern int sda_m7edc;
+int sda_m7434;
+int sda_m7438;
+int sda_m7edc = -1;
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
 int stricmp(const char *, const char *);

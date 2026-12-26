@@ -17,12 +17,12 @@ typedef struct P { char *x0; } P;
 extern u8 sda_m6cbd;
 extern u8 sda_m6cbf;
 extern u8 sda_m6cc0;
-extern u8 sda_m6dba;
+extern u8 D_80478ec6;
 extern u8 sda_m6dbb;
-extern u8 sda_m6c88;
-extern u8 sda_m6cb4;
+u8 sda_m6c88;
+extern u8 sda13_m6cb4;
 extern u8 sda_m7e10;
-extern VO *sda_m6cb8;
+extern VO *sda13_m6cb8;
 extern int sda_m6c9c;
 extern float sda_m6cf0, sda_m6cec, sda_m6ce8;
 extern u8 sda_m6cf8[5];
@@ -88,7 +88,7 @@ static inline void clr(void) {
 void SoundSystem_StopAll(void) {
     u32 i;
     if (sda_m6cbd) {
-    sda_m6dba = 0;
+    D_80478ec6 = 0;
     sda_m6dbb = 0;
     save();
     Announcer_enable();
@@ -127,15 +127,15 @@ void SoundSystem_StopAll(void) {
         SoundTrigger_Stop(sda_m6d90);
         sda_m6d90 = 0;
     }
-    if (sda_m6cb4) {
-        if (sda_m6cb8) {
+    if (sda13_m6cb4) {
+        if (sda13_m6cb8) {
             V3 z;
             z.x = sda2_m5cb0;
             z.y = sda2_m5cb0;
             z.z = sda2_m5cb0;
-            sda_m6cb8->v3(&z, 0);
+            sda13_m6cb8->v3(&z, 0);
         }
-        sda_m6cb4 = 0;
+        sda13_m6cb4 = 0;
     }
     LgSnd_Update();
     sda_m7e10 = 1;

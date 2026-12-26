@@ -27,7 +27,7 @@ static char chain_[0xc]; static Pan t4_;
 extern "C" Cfg D_80365d8c;
 extern "C" Pad D_80385970[];
 extern "C" Pad D_80385940[];
-extern "C" s8 sda_m6c2b;
+extern "C" { s8 sda_m6c2b; }
 extern "C" u8 sda_m7ffc;
 extern "C" u16 sda_m7ff4;
 extern "C" f32 sda_m7e08;

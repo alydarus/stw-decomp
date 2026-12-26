@@ -81,7 +81,7 @@ union WGPipe {
     f32 f32;
 };
 #define GXFIFO (*(WGPipe *)0xcc008000)
-extern f32 D_803e2640[256];     /* cos table */
+f32 D_803e2640[256];     /* cos table */
 extern f32 D_803e2a40[256];     /* sin table */
 extern TexSlot D_803662e4[];
 extern char D_803669c4[];
@@ -91,11 +91,13 @@ struct Cam { char p0[0x1c]; V3 pos; };
 extern Cam D_803849c8;          /* camera (position at 0x1c) */
 struct Gfx { char p0[0x114]; u8 off; };
 extern Gfx D_803a64dc;          /* off = drawing disabled */
-extern void *sda_m6550;           /* last loaded texture */
-extern u32 sda_m6548, sda_m7c64; /* texture slot range drawn here */
+void *sda_m6550;           /* last loaded texture */
+u32 sda_m6548;
+u32 sda_m7c64 = 1000; /* texture slot range drawn here */
 extern int sda_m744c;           /* current TEV mode */
 extern void *sda_m7458;
-extern f32 sda_m7c70, sda_m7c6c; /* fade start / end, in sprite sizes */
+f32 sda_m7c6c = 2.0f;
+f32 sda_m7c70 = 4.0f; /* fade start / end, in sprite sizes */
 extern "C" {
 double cos(double);
 double sin(double);

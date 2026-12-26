@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
-extern char D_802FB328[];
+#include "include/shared/pixel_format_names.h"
 typedef struct Mgr { char p0[8]; struct Ring ring; } Mgr;
 typedef struct Navigator {
     char p0[0x24]; Character *owner; Mgr *manager; void *target; char p30[0x80 - 0x30]; s32 named_target; char p84[0xa4 - 0x84];
@@ -19,7 +19,7 @@ void ArchiIdleModule_init(Module *host) {
         s8 i_;
         s8 st_;
         s32 k_;
-        RING_POST_R(0x800000, D_802FB328 + 0x172, s)
+        RING_POST_R(0x800000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
         *(void **)s = c->target;
         s->sender = 2;
         s->flag = 1;

@@ -18,9 +18,9 @@ struct BowActivity : Activity { virtual ~BowActivity(); };    /* vtable 0x8031BC
 struct Act1b_ReadyStance : BowActivity {    /* vtable 0x803116A4 */
     int x10;
     AnimHold hold;
+    virtual ~Act1b_ReadyStance();    /* first: the compiler writes the class table 803116a4 with this source */
     virtual void Update();    /* 0x8000eef8 */
     virtual void AnimEnded();    /* 0x8000f4b0 */
-    virtual ~Act1b_ReadyStance();
 };
 Act1b_ReadyStance::~Act1b_ReadyStance() {
     owner->flags236.b5 = 0;

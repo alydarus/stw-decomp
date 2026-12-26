@@ -104,9 +104,9 @@ extern "C" {
 extern void *D_803cc924[];
 extern char D_8035b330[];
 extern G D_803a9268;
-extern unsigned sda_m6048;
-extern unsigned sda_m6044;
-extern S *sda_m6d8c;
+unsigned sda_m6048;
+unsigned sda_m6044;
+S *sda_m6d8c;
 void SoundStreams_Stop(int);
 B *Ent_PRELOAD_ANIM_STREAM_GetActive(void);
 unsigned char Ent_PRELOAD_ANIM_STREAM_IsDone(B *);

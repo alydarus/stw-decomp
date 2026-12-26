@@ -6,14 +6,14 @@ typedef struct Ent_SET_CONTROL {
     int mode;                   /* 0x14 */
     EntityIdSpan targets;       /* 0x18 */
 } Ent_SET_CONTROL;
-extern char D_8033F3DC[];       /* its class table, and that of the base */
+extern char __vt__11L1_8033f3dc[];       /* its class table, and that of the base */
 extern char D_80316CF0[];
 void EntityIdSpan_Clear(EntityIdSpan *);
 void Memory_Free(void *);
 
 Ent_SET_CONTROL *Ent_SET_CONTROL_dtor(Ent_SET_CONTROL *self, s16 free_it) {
     if (self != NULL) {
-        self->entity.vtbl = D_8033F3DC;
+        self->entity.vtbl = __vt__11L1_8033f3dc;
         if (&self->targets != 0) {
             EntityIdSpan_Clear(&self->targets);
         }

@@ -15,7 +15,7 @@ extern "C" void Memory_Free(void *);
 struct P { char **data; u32 n; P() : data(0), n(0) {} ~P() { NameArray_Free(this); } static void operator delete(void *p) { Memory_Free(p); } };
 struct S { P *a; char p4[0x150]; P *b; };
 struct G { char p[0x1fc]; u32 x[0x55]; };
-extern "C" char D_80325100[];
+extern "C" { char D_80325100[] = "character_names.cpp"; }
 extern "C" int D_80361bf8[];
 extern "C" char *D_8031bc8c[];
 extern "C" G D_80358f58;

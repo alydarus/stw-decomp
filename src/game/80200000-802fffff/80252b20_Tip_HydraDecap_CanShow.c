@@ -6,7 +6,7 @@ extern struct G D_80448bc0;
 extern u32 D_80449338[];
 extern float sda13_m8000;
 struct T { char pad0[0x10]; u32 slot; u32 frames; char pad18[4]; u8 v1c; };
-int Tip_HydraDecap_CanShow(struct T *t) {
+int CanShow__14Tip_HydraDecapFv(struct T *t) {
     struct G *g;
     if (t->v1c) return 0;
     g = &D_80448bc0;

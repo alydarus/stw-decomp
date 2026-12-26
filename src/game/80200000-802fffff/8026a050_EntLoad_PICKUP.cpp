@@ -43,7 +43,7 @@ struct Desc { int kind; V4 p; float a, b, c; int pad; int x2c; bool x30; int x34
 struct Pickup { Pickup(); void init(Desc *); char p[0x13c]; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char D_8033E328[];
+extern char D_8033e328[];
 extern u8 sda_m6ffc;
 extern float sda2_m2f28;
 extern "C" u8 Pickup_IsSecretKind(int);
@@ -65,7 +65,7 @@ extern "C" Pickup *EntLoad_PICKUP(void *u, A *a) {
     d.x38 = 0;
     d.x3c = 1;
     d.x3d = 0;
-    Pickup *x = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) Pickup;
+    Pickup *x = new (D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4) Pickup;
     x->init(&d);
     return x;
 }

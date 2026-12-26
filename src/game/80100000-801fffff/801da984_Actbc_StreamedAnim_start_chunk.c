@@ -17,8 +17,8 @@ extern f32 D_804782E0[16];
 enum { CUTSCENE_CLIP = 0x180 };    /* 801da5ec starts clip 0x180 + idx on the owner */
 extern Anim *D_803cc934[];
 extern char __ct__4QuatFv[];
-extern Pth **sda13_m7790;
-extern const float sda2_m4bf0;
+Pth **sda13_m7790;
+extern const float sda2_m4bf0 = 0.05f;
 void memset(void *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(Actbc_StreamedAnim *, V3 *);
 short BattleTable_FindAnimFile(u32, int);

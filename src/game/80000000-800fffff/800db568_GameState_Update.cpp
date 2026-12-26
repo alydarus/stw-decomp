@@ -54,21 +54,21 @@ typedef struct { char p[0x109]; u8 x109; } DebugMenu;
 typedef struct { char p[0x10]; f32 real; } Clock;             /* seconds since the last frame */
 typedef struct { char p[0x18]; u32 number; } Checkpoint;
 extern "C" {
-extern s8 sda_m70e4;       /* sda_m70e8 is set */
-extern f32 sda_m70e8;      /* seconds without a button; the game stops itself after 120 */
+s8 sda_m70e4;       /* sda_m70e8 is set */
+f32 sda_m70e8;      /* seconds without a button; the game stops itself after 120 */
 extern Player *sda_m7708;
-extern u32 sda_m7508;      /* number of the level */
+extern u32 sda13_m7508;      /* number of the level */
 extern void *sda_m7504;
 extern u8 sda_m7068[2];
 extern u16 sda_m7ff4;
 extern void *sda_m74e0;      /* the front end, 0: none */
 extern int sda_m7010;      /* 3: arena */
-extern u8 sda_m70e3;       /* the score went into the arena's high score table (800f1cf8) */
+u8 sda_m70e3;       /* the score went into the arena's high score table (800f1cf8) */
 extern Checkpoint *sda_m6030;    /* the last one reached */
 extern u8 sda_m6ffc;       /* secrets of the level; m6ffb: found, m7004: kills, m7000: time */
-extern int sda_m7004;
-extern u8 sda_m6ffb;
-extern f32 sda_m7000;
+int sda_m7004;
+u8 sda_m6ffb;
+f32 sda_m7000;
 extern const TextBox sda2_m66e8;
 extern const Colour sda2_m66e0;
 extern Game D_80365d8c;
@@ -144,7 +144,7 @@ extern "C" void GameState_Update(GameState *game) {
     if (over) {
         Game *g;
         D_80365d8c.xc8 = 1;
-        if (sda_m7508 != 0x1f) {
+        if (sda13_m7508 != 0x1f) {
             if (D_8038d9e0.slow_down.active == 0) {
                 PadList *pads;
                 SceneLighting_HideLetterbox(&D_8038d9e0);
@@ -174,7 +174,7 @@ extern "C" void GameState_Update(GameState *game) {
         g = &D_80365d8c;
         if (game->no_end_screen == 0 && game->title_text == -1) {
             EntityManager *entities;
-            if (sda_m7508 == 0x1f) {
+            if (sda13_m7508 == 0x1f) {
                 PadList *pads;
                 Stop__7DisplayFv(sda_m7504);
                 Character_Freeze(sda_m7708, 1);
@@ -203,7 +203,7 @@ extern "C" void GameState_Update(GameState *game) {
                     } else {
                         u8 level;
                         u8 *last = &D_803a7ed0.max_level;
-                        level = sda_m7508;
+                        level = sda13_m7508;
                         *last = MaxByteRef(&level, last);
                         sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
                     }
@@ -231,7 +231,7 @@ extern "C" void GameState_Update(GameState *game) {
                 break;
             }
             case 3:
-                if (sda_m7508 != 0xe || sda_m6030 == 0 || sda_m6030->number < 0x50)
+                if (sda13_m7508 != 0xe || sda_m6030 == 0 || sda_m6030->number < 0x50)
                     sprintf(title, TextManager_GetText(&D_80361bf8, PLAYER_KILLED, 0));
                 else
                     sprintf(title, TextManager_GetText(&D_80361bf8, PLAYER_KILLED_ARES, 0));

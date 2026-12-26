@@ -52,7 +52,7 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 struct T { char p[0x14c]; V4 x14c[1]; V4 Pos(int i) const { return x14c[i]; } };
-extern "C" f32 sda_m7e18;
+extern "C" { f32 sda_m7e18 = 2.0f; }
 extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void HydraHeads_PullToGoal(T *t, u8 idx, Character *e, V4 *out, V4 *p, f32 r, f32 lim) {
     V4 v = *p - e->pos;

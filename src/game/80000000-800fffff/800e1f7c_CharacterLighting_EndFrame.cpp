@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-extern u8 sda_m7092;    /* counted since the last call */
-extern u8 sda_m7e6f;    /* limit */
-extern u8 sda_m7e70;    /* step of the limit */
+u8 sda_m7092;    /* counted since the last call */
+u8 sda_m7e6f = 5;    /* limit */
+u8 sda_m7e70 = 5;    /* step of the limit */
 extern "C" u8 CharacterLighting_EndFrame() {
     u8 count = sda_m7092;
     u8 limit = sda_m7e6f;

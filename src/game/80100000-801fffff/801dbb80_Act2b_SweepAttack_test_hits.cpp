@@ -66,7 +66,7 @@ struct Act2b_SweepAttack {
 extern Matrix D_803cc428;
 extern int D_80351b98[];
 extern char D_803af484[];
-extern float sda_m7d18;
+float sda_m7d18 = 0.5f;
 extern "C" {
 double cos(double);
 double sin(double);

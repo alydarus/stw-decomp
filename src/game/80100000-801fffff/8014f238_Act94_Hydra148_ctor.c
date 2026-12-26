@@ -36,7 +36,11 @@ typedef struct {
 typedef struct { struct Bits8 b; } OB;
 extern char D_80311958[], D_80323a74[], D_803af484[];
 extern Character *sda_m7708;
-extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38, sda2_m5d74, sda2_m5d0c, sda2_m5d08;
+extern const f32 sda2_m5dc0, sda2_m5db8;
+extern const f32 sda2_m5d08 = 1000.0f;
+extern const f32 sda2_m5d0c = 20.0f;
+extern const f32 sda2_m5d38 = 0.05f;
+extern const f32 sda2_m5d74 = 8.0f;
 R *HydraHeads_Get(void);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);

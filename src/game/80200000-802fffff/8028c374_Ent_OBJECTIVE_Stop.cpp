@@ -1,4 +1,4 @@
-/* Ent_OBJECTIVE_Stop @ 8028c374  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Stop__13Ent_OBJECTIVEFv @ 8028c374  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 /* Entity type 66: the fifth virtual of its script, when it has one. */
 #include "match/ctx.h"
@@ -24,7 +24,7 @@ struct Ent_OBJECTIVE {
     Script *script;
 };
 extern "C" {
-void Ent_OBJECTIVE_Stop(Ent_OBJECTIVE *e) {
+void Stop__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *e) {
     if (e->script != NULL) {
         e->script->v5();
     }

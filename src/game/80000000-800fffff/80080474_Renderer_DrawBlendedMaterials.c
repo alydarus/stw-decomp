@@ -99,7 +99,7 @@ extern u32 sda_m7404;
 extern Mat *sda_m7458;
 extern int sda_m7424;
 extern TT *sda_m7428;
-extern int sda_m744c;
+int sda_m744c;
 extern u32 sda_m7434;
 extern void GXSetCullMode(int);
 extern void GXSetBlendMode(int, int, int, int);

@@ -9,7 +9,7 @@ struct Q { char p[0x5c]; W *eye; };
 struct O { char p0[0x1c]; Q *state; char p20[8]; int minus_turns; char p2c[0x18]; float minus_x; char p48[4]; float minus_z; };
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" double sda2_m5b88;
+extern "C" { extern const double sda2_m5b88 = -0.7853981852531433; }
 extern "C" void FollowProbe_turn_candidate_minus(O *o, const V3 *a, V4 *b) {
     float x = o->minus_x;
     float c = (float)cos(sda2_m5b88);

@@ -46,7 +46,7 @@ typedef struct O {
     u32 steps, ranks, per_rank;
 } O;
 extern void Formation_get_row_offset(O *, f32, f32, u8 *);
-extern f32 sda2_m4840;
+extern const f32 sda2_m4840 = 2.0f;
 void Formation_setup_rows(O *o, f32 s) {
     u8 flag;
     f32 dx, dz, len, k, f, t, kk;

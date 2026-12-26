@@ -12,7 +12,7 @@ struct UserArray {
     u32 size;
     void Allocate(u32 n, int);
 };
-extern "C" char D_80330de0[];    /* "entity_classes_ladder.cpp" */
+extern "C" { char D_80330de0[] = "entity_classes_ladder.cpp"; }    /* "entity_classes_ladder.cpp" */
 extern "C" void *Memory_Alloc(u32, const char *, const char *, int, int);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x80302248 */
 static const char *pixelFormatName[18] = {

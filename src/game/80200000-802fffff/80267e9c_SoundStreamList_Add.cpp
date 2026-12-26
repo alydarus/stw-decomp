@@ -22,7 +22,7 @@ static const char *emuStreamStateName[5] = {
     "EMU_STREAM_STATE_NOT_PLAYING", "EMU_STREAM_STATE_CACHING", "EMU_STREAM_STATE_PLAYING",
     "EMU_STREAM_STATE_PLAYED", "EMU_STREAM_STATE_FAILED",
 };
-extern char D_8033e2e8[];
+char D_8033e2e8[] = "gc_lg_snd_streams.cpp";
 extern char D_8030d4b0[];
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4); }

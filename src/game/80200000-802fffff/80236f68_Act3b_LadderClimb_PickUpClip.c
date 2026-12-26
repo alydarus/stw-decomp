@@ -4,7 +4,7 @@
 #include "match/ladder_climb.h"
 typedef unsigned char u8;
 extern char D_803af484[];
-extern float sda_m7c38;
+float sda_m7c38 = 0.05f;
 extern u8 Act3b_LadderClimb_NeedsRightLegClip(Act3b_LadderClimb *);
 extern int LadderClips_AscendRightLeg(Act3b_LadderClimb *);
 extern int LadderClips_AscendLeftLeg(Act3b_LadderClimb *);

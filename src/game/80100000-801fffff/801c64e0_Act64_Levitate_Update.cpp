@@ -1,4 +1,4 @@
-/* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act64_Levitate_Update__FP1O; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__14Act64_LevitateFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
    the activity as in gc_types.h and 801c9b90; radius, height, speed, angle and turn as in the constructor 801c5c08. */
 //CPP
@@ -70,10 +70,10 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern float D_80360434[];
 extern char sda_m6630;
-extern f32 sda_m7d50;
-extern f32 sda_m7d4c;
-extern f32 sda_m7d48;
-extern f32 sda_m7d44;
+f32 sda_m7d50 = 0.1f;
+f32 sda_m7d4c = 0.8f;
+f32 sda_m7d48 = 0.9f;
+f32 sda_m7d44 = 0.95f;
 extern "C" float Rng_float(void *);
 extern "C" float fabsf_ptr(float *);
 extern "C" double cos(double);

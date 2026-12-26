@@ -3,6 +3,6 @@
 extern char D_80358F58[];
 M2C_UNK ActiveCharacters_FreeCorpses(void *);
 
-void Ent_REMOVE_ALL_CORPSES_Trigger(void) {
+void Trigger__22Ent_REMOVE_ALL_CORPSESFP15EntityInterface(void) {
     ActiveCharacters_FreeCorpses((D_80358F58));
 }

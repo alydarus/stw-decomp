@@ -41,7 +41,7 @@ static const char *earlierText[24] = {
     "_MM_HYDRA_RAILCAM_NOFADE",
     "_MM_HYDRA_RAILCAM-MED",
 };
-extern char D_80323858[];
+char D_80323858[] = "hydra2.cpp";
 extern "C" void *Memory_Alloc(unsigned long, char *, const char *, int, int);
 inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) {

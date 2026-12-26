@@ -1,4 +1,4 @@
-/* Ent_ACT_RESURRECT_Think @ 80208254  EXACT GC/2.7 -O4,s -relax_pointers -str pool (arity_trim:trim40:1) - worker B */
+/* Think__17Ent_ACT_RESURRECTFv @ 80208254  EXACT GC/2.7 -O4,s -relax_pointers -str pool (arity_trim:trim40:1) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
@@ -9,7 +9,7 @@ struct Obj { char pad0[0x20]; struct Character *character; };
 void Activities_StartGetUp(ActivitySlot *);
 void fn_8002ebcc();
 
-void Ent_ACT_RESURRECT_Think(struct Obj *obj)
+void Think__17Ent_ACT_RESURRECTFv(struct Obj *obj)
 {
     struct Character *character = obj->character;
     int activity = character->activity.data.id;

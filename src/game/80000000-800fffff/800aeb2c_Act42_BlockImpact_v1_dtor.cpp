@@ -15,9 +15,9 @@ struct ImpactBase : Activity { virtual void Update() = 0; virtual void AnimEnded
     virtual ~ImpactBase() { WHOLE_BYTE(owner->state30c) = 0; }
 };
 struct Activity_BlockImpact : ImpactBase {    /* vtable 0x8031C168 */
+    virtual ~Activity_BlockImpact();    /* first: the compiler writes the class table 8031c168 with this source */
     virtual void Update();    /* 0x800ae93c */
     virtual void AnimEnded();    /* 0x800ae9fc */
-    virtual ~Activity_BlockImpact();
 };
 Activity_BlockImpact::~Activity_BlockImpact() {
     owner->flags5d0.b1 = 0;

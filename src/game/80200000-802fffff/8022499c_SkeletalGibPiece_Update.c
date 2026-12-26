@@ -8,7 +8,7 @@ typedef struct { u8 r, g, b, a; } C4;
 typedef struct { float m[4][4]; } M44;
 typedef struct { char p[0xc]; C4 c; char p10[4]; M44 m; V4 pos; V3 vel; float spin; float scale; float angle; } O;
 extern float sda_m7528;
-extern const float sda2_m3ba0;   /* DOL sda2 pool constant (0.99 damping) */
+extern const float sda2_m3ba0 = 0.99f;   /* DOL sda2 pool constant (0.99 damping) */
 extern void Matrix_from_euler(M44 *, float, float, float);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 static inline float wrap(float a) { return a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f); }

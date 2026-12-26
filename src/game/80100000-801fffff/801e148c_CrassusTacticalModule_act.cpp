@@ -16,7 +16,14 @@ struct V {
 extern "C" {
 extern PowerTask D_803cc540;
 extern char D_80448bc0[];
-extern float sda2_m4b34, sda2_m4ae8, sda2_m4ae4, sda2_m4ae0, sda2_m4b28, sda2_m4b1c, sda2_m4b2c, sda2_m4b30;
+extern float sda2_m4ae0;
+extern const float sda2_m4ae8 = 36.0f;
+extern const float sda2_m4b1c = 0.5f;
+extern const float sda2_m4ae4 = 3.0f;
+extern const float sda2_m4b28 = 0.25f;
+extern const float sda2_m4b2c = 1.0f;
+extern const float sda2_m4b30 = 25.0f;
+extern const float sda2_m4b34 = 2.0f;
 extern float Ent_MEDUSA_BLAST_GetTimeLeft(BlastEntity *);
 extern void Activities_StartPowerRecharge(ActivityData *, Character *, int);
 extern void SteeringHelper_set_goals(SteeringHelper *, V *, V *, int);

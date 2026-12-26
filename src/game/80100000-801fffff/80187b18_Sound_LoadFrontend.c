@@ -77,7 +77,7 @@ extern char D_803afe08[];
 extern int D_803a92b8[4];
 extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
-extern u8 sda_m6cbc;
+u8 sda13_m6cbc;
 extern char *strcpy(char *, const char *);
 extern void memset(void *, int, int);
 extern char *LevelPak_GetName(void);
@@ -113,6 +113,6 @@ void Sound_LoadFrontend(void) {
     }
     if (stricmp(LevelPak_GetName(), "fe_splash") && stricmp(LevelPak_GetName(), "fe_load")) SoundScript_LoadLevel();
     strcpy(D_803af43c, buf);
-    sda_m6cbc = 1;
+    sda13_m6cbc = 1;
     D_803a92b8[0] = 0;
 }

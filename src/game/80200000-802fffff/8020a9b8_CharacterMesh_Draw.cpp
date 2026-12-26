@@ -28,7 +28,7 @@ extern Opt D_803a64dc;
 extern Matrix44 D_803848a8;
 extern char D_80338aa0[];
 extern int sda_m744c;
-extern void *sda_m743c;
+void *sda_m743c;
 extern void __ct__8Matrix44Fv(void);
 extern int fn_802c3060(void *, void (*)(void), void *, int, int);
 extern void RenderState_apply(void *);

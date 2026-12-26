@@ -73,8 +73,8 @@ struct Character {
 };
 extern "C" {
 extern char *D_803396a4[];
-extern u8 sda_m74fc;
-extern int sda_m65f8;
+u8 sda_m74fc;
+int sda_m65f8;
 extern Model D_803debd8;
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);

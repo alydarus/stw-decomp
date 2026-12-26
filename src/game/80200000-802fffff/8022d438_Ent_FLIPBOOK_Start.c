@@ -6,6 +6,6 @@ typedef struct S8022d438 {
 } S8022d438;
 M2C_UNK Flipbook_Restart(void *);
 
-void Ent_FLIPBOOK_Start(S8022d438 *arg0) {
+void Start__12Ent_FLIPBOOKFv(S8022d438 *arg0) {
     Flipbook_Restart(arg0->effect);
 }

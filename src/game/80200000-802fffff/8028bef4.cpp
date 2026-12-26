@@ -30,7 +30,7 @@ extern "C" void *__construct_new_array(void *block, void *ctor, void *dtor, unsi
 extern "C" void __construct_array(void *a, void *ctor, void *dtor, unsigned long sz, unsigned long n);
 extern "C" void __ct__9ModelTintFv(void);   /* element constructors */
 extern "C" void __ct__4Vec4Fv(void);
-extern "C" char D_8033fc30[];
+extern "C" { char D_8033fc30[] = "plasma_discrete.cpp"; }
 static const char *pre = "PIXEL_FORMAT_555 \0PIXEL_FORMAT_565 \0PIXEL_FORMAT_1555\0PIXEL_FORMAT_4444\0PIXEL_FORMAT_888 \0PIXEL_FORMAT_8888\0PIXEL_FORMAT_X888\0PIXEL_FORMAT_GREY\0PIXEL_FORMAT_DXT1\0PIXEL_FORMAT_DXT2\0PIXEL_FORMAT_DXT3\0PIXEL_FORMAT_DXT4\0PIXEL_FORMAT_DXT5\0PIXEL_FORMAT_COUNT\0COMPRESSED_PIXEL_FORMAT_DXT1\0COMPRESSED_PIXEL_FORMAT_DXT3\0COMPRESSED_PIXEL_FORMAT_DXT5\0COMPRESSED_PIXEL_FORMAT_COUNT";   /* TU string pool head */
 struct BF { u8 f:1; };
 struct PL { unsigned int n; int x4, x8; void *xc; char p10[0x14]; BF b24; char p25[3]; char a28[0x64][0x10]; char a668[0x64][0x10]; };

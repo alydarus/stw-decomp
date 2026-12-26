@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 void Ent_PF_LINKER_set_links(void *, s32);
 
-void Ent_PF_LINKER_pf_off(void *arg0) {
+void pf_off__13Ent_PF_LINKERFi(void *arg0) {
     Ent_PF_LINKER_set_links(arg0, 1);
 }

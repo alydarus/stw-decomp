@@ -1,11 +1,9 @@
-/* SquadAct_dtor @ 80170764  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
-//CPP
-#include "include/shared/entity_base.h"
+/* SquadAct_dtor @ 80170764  EXACT GC/2.7 -O4,s - alydarus (AI-generated: Claude Opus 5.6)
+   Slot +0x7c of the class table 8032b2b8. The class declares its destructor first, so the compiler writes the table with this source. */
+#include "match/ctx.h"
+#define SQUAD_ACT_OWN_DTOR
+#include "include/shared/order_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    short a, b; int c, d; virtual ~EntityInterface() { c = 0; d = 0; } };
-struct Order : EntityInterface { virtual ~Order() {} };    /* vtable 0x80311D24 */
-struct SquadAct : Order { virtual void Trigger(EntityInterface *who); /* 0x80170514 */ virtual ~SquadAct(); };
+
 SquadAct::~SquadAct() {}

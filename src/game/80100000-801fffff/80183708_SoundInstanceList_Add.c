@@ -6,7 +6,7 @@ typedef struct { N *x0; N *x4; } L;
 extern char sda_m6d6c;
 extern struct { N *x0; N *x4; } sda_m6d34;
 extern int sda_m61a0;
-extern char D_8032e2c8[];
+char D_8032e2c8[] = "game_sound_loading.cpp";
 extern char D_802fed08[];
 extern int SoundNameList_Find(char *, void *);
 extern void *Memory_Alloc(int, void *, char *, int, int);

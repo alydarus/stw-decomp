@@ -14,7 +14,7 @@ typedef struct Actc0 {
 } Actc0;
 typedef struct Effects { char p0[0x148]; char flamethrowers[0x1f8 - 0x148]; char sparks[0x208 - 0x1f8]; char steams[1]; } Effects;
 extern Effects *sda13_m69c0;
-extern char D_8032FEEC[];
+extern char __vt__17Actc0_FlameAttack[];
 void __dt__8ActivityFv(Actc0 *, s32);
 void WorldSparks_StopSoftly(char *, s32 *);
 void Flamethrowers_Stop(char *, s32 *);
@@ -22,7 +22,7 @@ void Steams_Stop(char *, s32 *);
 
 Actc0 *Actc0_FlameAttack_dtor(Actc0 *a) {
     if (a != NULL) {
-        a->vtbl = D_8032FEEC;
+        a->vtbl = __vt__17Actc0_FlameAttack;
         if (a->effect_a != -1) {
             Flamethrowers_Stop(sda13_m69c0->flamethrowers, &a->effect_a);
         }

@@ -3,7 +3,7 @@
 M2C_UNK Entity_trigger_target(void *, void *);
 u8 Entity_is_enabled(void *);
 
-void fn_801776f0(void *arg0, void *arg1) {
+void Trigger__13Ent_PF_LINKERFP15EntityInterface(void *arg0, void *arg1) {
     if (Entity_is_enabled(arg0) != 0) {
         Entity_trigger_target(arg0, arg1);
     }

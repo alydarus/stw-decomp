@@ -7,11 +7,11 @@
 typedef struct Activity801ce18c {
     ActivityData base;
 } Activity801ce18c;
-extern char D_8032FE88[];
+extern char __vt__15Actd2_PlantBomb[];
 void __dt__8ActivityFv(Activity801ce18c *, int);
 Activity801ce18c *Actd2_PlantBomb_dtor(Activity801ce18c *act) {
     if (act != NULL) {
-        act->base.vtbl = D_8032FE88;
+        act->base.vtbl = __vt__15Actd2_PlantBomb;
         act->base.owner->flags5d0.b3 = 0;
         __dt__8ActivityFv(act, 0);
     }

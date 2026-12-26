@@ -4,7 +4,8 @@
 typedef unsigned char u8;
 extern unsigned sda_m68a8;
 extern Character *sda_m7708;
-extern float sda_m8000, sda2_m4d10;
+extern float sda_m8000;
+extern const float sda2_m4d10 = 144.0f;
 extern unsigned __cvt_fp2unsigned(float);
 extern u8 SoundStreams_IsPlaying(int);
 extern u8 SoundStreams_IsStarting(int);

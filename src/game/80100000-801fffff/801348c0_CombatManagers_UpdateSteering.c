@@ -3,7 +3,7 @@
 #include "include/shared/combat_manager.h"
 extern char D_8035B330[];
 extern char D_80360000[];
-extern s32 sda13_m69a4;
+s32 sda13_m69a4;
 extern s32 sda13_m6998;
 extern f32 sda13_m7528;
 extern char D_80448BC0[];

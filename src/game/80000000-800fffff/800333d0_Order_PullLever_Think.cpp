@@ -1,4 +1,4 @@
-/* 800333d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_PullLever_Think */
+/* 800333d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Think__15Order_PullLeverFv */
 /* Field names: the lever as 80231288 tests it: lock_kind 1 wants a key, 2 a character of type 0xe; locked; use_once: only one use */
 /* squad_filter: 8002eb34 compares both. */
 //CPP
@@ -91,7 +91,7 @@ static inline int getId(P *p) {
     }
     return id;
 }
-extern "C" void Order_PullLever_Think(Order *a) {
+extern "C" void Think__15Order_PullLeverFv(Order *a) {
     Character *o;
     u8 c;
     c = a->started;

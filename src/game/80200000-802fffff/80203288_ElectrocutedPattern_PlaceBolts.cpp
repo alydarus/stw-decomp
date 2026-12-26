@@ -31,7 +31,7 @@ struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; u8 flag
 /* class table 803376fc: bolts between the bones of one character (80203140); for the first 30 frames the two ends move along the line through the bones, by a share that grows with the frame count */
 struct Pattern_32c { int x0; Character *owner; u8 delay; };
 extern "C" int D_8033768c[];
-extern "C" f32 sda_m7cb8;
+extern "C" { f32 sda_m7cb8 = 0.3f; }
 extern "C" void ElectrocutedPattern_PlaceBolts(Pattern_32c *self, f32 *width, Bolt *bolts, u8 count) {
     *width = 0.2f;
     for (int i = 0; i < count; i++) {

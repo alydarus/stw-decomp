@@ -165,8 +165,8 @@ struct MeleeModule {
 struct GamePause { u8 paused; u8 x1; };    /* 800e80c8 */
 extern "C" {
 extern GamePause sda_m7068;
-extern s8 sda_m6f19;
-extern u8 sda_m6f1a;
+s8 sda_m6f19;
+u8 sda_m6f1a;
 extern char sda_m6630;
 float Rng_float(char *);
 void MeleeModule_set_state(MeleeModule *, int);

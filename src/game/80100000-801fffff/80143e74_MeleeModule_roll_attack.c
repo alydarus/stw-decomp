@@ -18,7 +18,9 @@ extern int Rng_int(int *, int);
 extern T *AttackTable_get(Character *);
 extern void Debug_Printf(const char *, ...);
 extern void fn_8007bb7c(void);
-extern f32 sda2_m5f34, sda2_m5f14, sda2_m5f4c;
+extern f32 sda2_m5f34;
+extern const f32 sda2_m5f14 = 2.5f;
+extern const f32 sda2_m5f4c = 1.0f;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fbac8
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

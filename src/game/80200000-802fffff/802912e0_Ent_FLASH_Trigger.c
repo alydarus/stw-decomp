@@ -9,6 +9,6 @@ typedef struct G_8038d9e0 {
 extern G_8038d9e0 D_8038d9e0;
 void ScreenFlash_Start(u8 *p);
 
-void Ent_FLASH_Trigger(void) {
+void Trigger__9Ent_FLASHFP15EntityInterface(void) {
     ScreenFlash_Start(D_8038d9e0.x114c);
 }

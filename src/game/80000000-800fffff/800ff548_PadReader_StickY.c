@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_80385970[];
-extern const f32 sda2_m6354;
+extern const f32 sda2_m6354 = -56.0f;
 f32 StickY__9PadReaderFv(char *p) {
     char *a = *(char **)p;
     char *b = *(char **)a;

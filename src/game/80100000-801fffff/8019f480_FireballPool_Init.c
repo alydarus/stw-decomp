@@ -10,7 +10,7 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u32 x4; int x8; char *xc; void **item; char sprites[0x1c]; Rec slot[2]; } O;
 extern const K D_80300978[2];
-extern char D_8032e970[];
+char D_8032e970[] = "fireball_effects.cpp";
 extern void FireballEffect_ctor(void);
 extern void FireballEffect_dtor(void);
 extern int stricmp(void *, char *);

@@ -9,8 +9,8 @@ struct Prov { virtual void v0(); virtual void v1(); virtual void v2(); virtual v
 struct Cam { char pad0[0x1c]; Prov *prov; Character *tgt; f32 ox, oy, oz; char pad30[4]; int mode; };
 struct Out { V4 p; f32 yaw; };
 extern Character *sda13_m7708;
-extern s8 sda13_m6c5c;
-extern f32 sda13_m6c60;
+s8 sda13_m6c5c;
+f32 sda13_m6c60;
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void fn_80163a2c(const Cam *t, Out *o) {

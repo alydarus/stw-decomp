@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Entity_remove_from_update_list(void *);
 
-void fn_802353b4(void *e) {
+void Stop__9Ent_TORCHFv(void *e) {
     Entity_remove_from_update_list(e);
 }

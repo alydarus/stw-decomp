@@ -25,7 +25,7 @@ struct O {
 };
 extern "C" void *sda_m7708;
 extern "C" float sda_m7528;
-extern "C" float sda_m7df0;
+extern "C" { float sda_m7df0 = 4.5f; }
 extern "C" char D_80359ce0[];
 extern "C" int *Table_get_word(void *, int);
 extern "C" void Entity_set_enabled(O *, int);

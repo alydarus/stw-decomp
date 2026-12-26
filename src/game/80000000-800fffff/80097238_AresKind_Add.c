@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0xc8]; void *leader; } Band;
 extern Band *sda_m62a8;
-extern float sda2_m6c88;
+extern const float sda2_m6c88 = 0.95f;
 extern char D_803c6124[];
 extern void CharacterKind_GetScale(AresKind *, int, float *);
 extern void Reset__4AresFv(Band *);

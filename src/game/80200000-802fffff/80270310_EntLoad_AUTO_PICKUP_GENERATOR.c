@@ -11,7 +11,7 @@ typedef struct S80270310 {
 } S80270310;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern u8 sda13_m6ffc;
-extern char D_8033E328[];
+extern char D_8033e328[];
 
 void *__ct__25Ent_AUTO_PICKUP_GENERATORFUiUcUii(void *, s32, s32, s32, s32);
 u8 Pickup_IsSecretKind(s32);
@@ -22,7 +22,7 @@ void *EntLoad_AUTO_PICKUP_GENERATOR(char *arg0, S80270310 **arg1) {
     S80270310 *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = Memory_Alloc(sizeof(Ent_AUTO_PICKUP_GENERATOR), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(sizeof(Ent_AUTO_PICKUP_GENERATOR), (D_8033e328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__25Ent_AUTO_PICKUP_GENERATORFUiUcUii(var_r31, temp_r30->marker_count, temp_r30->drops, temp_r30->period, temp_r30->pickup_kind);
     }
