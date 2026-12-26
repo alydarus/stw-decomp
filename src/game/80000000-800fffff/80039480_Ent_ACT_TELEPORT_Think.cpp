@@ -23,7 +23,7 @@ static inline void Finish(Order *o) {
     Entity_trigger_target_as_self(o);
     if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
-extern "C" void Ent_ACT_TELEPORT_Think(Order *o) {
+extern "C" void Think__16Ent_ACT_TELEPORTFv(Order *o) {
     ActivityData *anim = &o->owner->activity.data;
     if (anim->flags.half.f2) {
         if (anim->id != 193) {

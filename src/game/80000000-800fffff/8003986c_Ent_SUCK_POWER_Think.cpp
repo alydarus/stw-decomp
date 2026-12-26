@@ -88,7 +88,7 @@ struct Ent_SUCK_POWER {
     }
 };
 
-extern "C" void Ent_SUCK_POWER_Think(Ent_SUCK_POWER *g)
+extern "C" void Think__14Ent_SUCK_POWERFv(Ent_SUCK_POWER *g)
 {
     if (g->had_no_power) {
         g->release();

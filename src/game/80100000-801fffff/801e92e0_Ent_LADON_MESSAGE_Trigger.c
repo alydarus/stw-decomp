@@ -16,7 +16,7 @@ extern struct LadonManager *sda13_m6800;
 u8 Entity_parent_allows(struct LadonMessage *);
 void LadonManager_handle_message(struct LadonManager *, u32, u32);
 
-void Ent_LADON_MESSAGE_Trigger(struct LadonMessage *message) {
+void Trigger__12LadonMessageFP15EntityInterface(struct LadonMessage *message) {
     if (Entity_parent_allows(message)) {
         LadonManager_handle_message(sda13_m6800, message->type, message->arg);
     }

@@ -5,7 +5,7 @@ u8 Ent_COUNTER_AREA_IsCounted(void *, void *);
 void Ent_COUNTER_AREA_CountUp(void *, void *);
 void Ent_COUNTER_AREA_CountDown(void *, void *);
 
-void Ent_COUNTER_AREA_OnCharacterCross(void *arg0, void *arg1, u8 arg2) {
+void OnCharacterCross__16Ent_COUNTER_AREAFP9CharacterUc(void *arg0, void *arg1, u8 arg2) {
     if ((Entity_is_enabled(arg0) != 0) && (Ent_COUNTER_AREA_IsCounted(arg0, arg1) != 0)) {
         if (arg2 != 0) {
             Ent_COUNTER_AREA_CountUp(arg0, arg1);

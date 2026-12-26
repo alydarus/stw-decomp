@@ -75,7 +75,7 @@ struct VT {
     virtual int v70();
 };
 extern "C" {
-void Ent_HEALTH_BAR_OnDisable(char **arg0) {
+void OnDisable__14Ent_HEALTH_BARFi(char **arg0) {
     ((VT *)arg0)->v70();
 }
 

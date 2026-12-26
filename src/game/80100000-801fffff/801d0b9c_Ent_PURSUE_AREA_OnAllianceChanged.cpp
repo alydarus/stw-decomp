@@ -8,6 +8,6 @@
 typedef unsigned char u8;
 struct Character;
 struct TriggerArea { void check_crossing(Character *b, unsigned char f); };
-extern "C" void Ent_PURSUE_AREA_OnAllianceChanged(TriggerArea *a, Character *b) {
+extern "C" void OnAllianceChanged__15Ent_PURSUE_AREAFPviUc(TriggerArea *a, Character *b) {
     a->check_crossing(b, 1);
 }

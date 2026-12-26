@@ -28,4 +28,4 @@ static inline void body(PursueArea *area, Character *c, int enter, int zero) {
         }
     }
 }
-void Ent_PURSUE_AREA_OnCharacterCross(PursueArea *area, Character *c, int enter) { body(area, c, enter, 0); }
+void OnCharacterCross__15Ent_PURSUE_AREAFP9CharacterUc(PursueArea *area, Character *c, int enter) { body(area, c, enter, 0); }

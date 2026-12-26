@@ -3,7 +3,7 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Ent_INTENSE_LIGHTSOURCE_TurnOff(void *);
 
-void Ent_INTENSE_LIGHTSOURCE_Stop(void *arg0) {
+void Stop__23Ent_INTENSE_LIGHTSOURCEFv(void *arg0) {
     if (Entity_is_enabled_with_parents(arg0) != 0) {
         Ent_INTENSE_LIGHTSOURCE_TurnOff(arg0);
     }

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK fn_80066840(void *);
 
-void Ent_HYDRA_TRIPWIRE_Start(void *e) {
+void Start__18Ent_HYDRA_TRIPWIREFv(void *e) {
     fn_80066840(e);
 }

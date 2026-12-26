@@ -21,7 +21,7 @@ static inline void Restart(Character *u) {
     u->activity.data.flags.half.f4 = 1;
     u->activity.data.flags.half.f11 = 1;
 }
-extern "C" void Ent_ACT_DETECT_DAMAGE_vm78(O *o, int a, int b, int c) {
+extern "C" void OnDamage__21Ent_ACT_DETECT_DAMAGEFP15EntityInterfaceiiP15EntityInterface(O *o, int a, int b, int c) {
     if (o->character) {
         o->character->order_cur->v76(a, b, c, o->owner);
     } else if (o->object) {

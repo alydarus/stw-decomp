@@ -15,6 +15,6 @@ struct Entity {
     virtual bool vbc();
 };
 /* vtable 0x80330A50, slot +0xc0 */
-extern "C" bool Ent_ARROW_TRAP_IsEnemyOfPlayer(Entity *e) {
+extern "C" bool IsEnemyOfPlayer__14Ent_ARROW_TRAPFv(Entity *e) {
     return !e->vbc();
 }

@@ -15,6 +15,6 @@ struct Entity {
     virtual bool vc0();
 };
 /* vtable 0x80330B7C, slot +0xbc */
-extern "C" bool Ent_SHOOTER_IsFriendOfPlayer(Entity *e) {
+extern "C" bool IsFriendOfPlayer__11Ent_SHOOTERFv(Entity *e) {
     return !e->vc0();
 }

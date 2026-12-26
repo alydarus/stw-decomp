@@ -4,7 +4,7 @@ u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, s32);
 u8 Entity_parent_allows(void *);
 
-void Ent_ARROW_TRAP_Trigger(void *arg0) {
+void Trigger__14Ent_ARROW_TRAPFP15EntityInterface(void *arg0) {
     if (Entity_parent_allows(arg0) != 0) {
         Entity_set_enabled(arg0, Entity_is_enabled_with_parents(arg0) == 0);
     }

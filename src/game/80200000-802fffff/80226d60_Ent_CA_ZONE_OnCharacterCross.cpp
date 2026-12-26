@@ -120,7 +120,7 @@ struct Ent_CA_ZONE {
 
 extern "C" void CombatManager_PostOctant(CombatManager *m, u8 arg, u8 on);
 
-extern "C" void Ent_CA_ZONE_OnCharacterCross(Ent_CA_ZONE *s, Character *c, u8 on)
+extern "C" void OnCharacterCross__11Ent_CA_ZONEFP9CharacterUc(Ent_CA_ZONE *s, Character *c, u8 on)
 {
     if (c != 0 && c->combat_mgr != 0) {
         if (s->mode == 0)

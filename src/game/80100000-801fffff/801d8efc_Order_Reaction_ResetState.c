@@ -14,7 +14,7 @@ typedef struct Reaction {
 
 int Order_get_default_reaction(Reaction *, int);
 
-void Order_Reaction_ResetState(Reaction *reaction)
+void ResetState__14Order_ReactionFv(Reaction *reaction)
 {
     reaction->timer = 2.5f;
     reaction->target = NULL;

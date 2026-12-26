@@ -24,7 +24,7 @@ extern float sda2_m4cb8;
 extern const float sda2_m4c9c = 1.5f;
 }
 static inline bool cnt(S *s) { return (unsigned int)s->misses++ >= 3u; }
-extern "C" void Ent_SHOOTER_Think(S *s) {
+extern "C" void Think__11Ent_SHOOTERFv(S *s) {
     bool go;
     bool c;
     Character *e;

@@ -15,7 +15,7 @@ typedef struct World { char p0[0x74]; EffectPool effects; } World;
 extern World *sda_m69c0;
 extern int MedusaBeams_Alloc(EffectPool *, int);
 extern f32 MedusaBeamEffect_StartRise(MedusaBeamEffect *, const Vec4 *at, f32 time);
-void fn_80098dc8(void) {
+void Trigger__15Ent_MEDUSA_BEAMFP15EntityInterface(void) {
     Vec4 at;
     World *world;
     int i;

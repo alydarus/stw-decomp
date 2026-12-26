@@ -2,14 +2,16 @@
  * Both 80156248 and 801562d0 restore parent tables 803301e8 and 8031b858 before 80316cf0.
  * Vtable 0x80323fb8 holds this function at +0x7c (destructor). The table is stored by the constructor 0x8014c1c4, whose only
  * caller 0x8026d724 is case 105 of the entity loader switch at 0x80067ad0 (table 0x80316e24). */
-//CPP
-#include "include/shared/entity_base.h"
+/* Class table 80323fb8: the class declares its destructor first, so the compiler writes the table with this source. */
+#include "match/ctx.h"
+#include "include/shared/trigger_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    short a, b; int c, d; virtual ~EntityInterface() { c = 0; d = 0; } };
-struct UpdateListEntity : EntityInterface { virtual ~UpdateListEntity() {} };    /* vtable 0x8031B858 */
-struct TriggerArea : UpdateListEntity { virtual void OnMasterEnable(); /* 0x801cfbc4 */ virtual void OnEnable(int); /* 0x801cfc08 */ virtual void reset(int); /* 0x801cfc4c */ virtual ~TriggerArea() {} };    /* vtable 0x803301E8 */
-struct Ent_HYDRA_TRIPWIRE : TriggerArea { virtual void Start(); /* 0x8014c2fc */ virtual ~Ent_HYDRA_TRIPWIRE(); };
+
+struct Ent_HYDRA_TRIPWIRE : TriggerArea {
+    virtual ~Ent_HYDRA_TRIPWIRE();
+    virtual void Start();                             /* +10 8014c2fc */
+    virtual void Think();                             /* +120 8014c31c */
+    virtual void OnCharacterCross(Character *, u8);   /* +12c 8014c380 */
+};
 Ent_HYDRA_TRIPWIRE::~Ent_HYDRA_TRIPWIRE() {}

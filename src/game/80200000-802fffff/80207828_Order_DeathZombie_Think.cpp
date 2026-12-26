@@ -76,7 +76,7 @@ void fn_8001e79c(ActivityData *, int);
 void fn_80020ddc(ActivityData *, const V3 *);
 void Activities_StartDeathStanding_v1(ActivityData *, void *, const int *);
 void Order_DeathZombie_GetUp(Knockdown *);
-void Order_DeathZombie_Think(Knockdown *k);
+void Think__17Order_DeathZombieFv(Knockdown *k);
 }
 /* forgets the fighter's combo that was running */
 static inline void StopCombo(Character *f) {
@@ -104,7 +104,7 @@ static inline void StartNext(Knockdown *k) {
         fn_8002ebcc(k);
     }
 }
-void Order_DeathZombie_Think(Knockdown *k) {
+void Think__17Order_DeathZombieFv(Knockdown *k) {
     Character *f;
     s8 state = k->state;
     if (state != Dead) {

@@ -11,7 +11,7 @@ typedef struct {
     u8 x90;
 } Object_80035cec;
 
-void Ent_ACT_DETECT_DAMAGE_ResetState(Object_80035cec *p) {
+void ResetState__21Ent_ACT_DETECT_DAMAGEFv(Object_80035cec *p) {
     p->entity = 0;
     p->character = 0;
     p->object = 0;

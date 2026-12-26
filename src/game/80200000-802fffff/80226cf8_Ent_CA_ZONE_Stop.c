@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK ResetState__11TriggerAreaFv(void *);
 
-void Ent_CA_ZONE_Stop(void *trigger) {
+void Stop__11Ent_CA_ZONEFv(void *trigger) {
     ResetState__11TriggerAreaFv(trigger);
 }

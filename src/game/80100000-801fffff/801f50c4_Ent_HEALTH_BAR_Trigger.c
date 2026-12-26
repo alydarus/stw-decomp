@@ -3,6 +3,6 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, s32);
 
-void Ent_HEALTH_BAR_Trigger(void *arg0) {
+void Trigger__14Ent_HEALTH_BARFP15EntityInterface(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_enabled_with_parents(arg0) == 0);
 }

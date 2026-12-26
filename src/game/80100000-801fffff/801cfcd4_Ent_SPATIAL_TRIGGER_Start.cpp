@@ -17,7 +17,7 @@ struct Trigger : EntityInterface {
 extern "C" {
 void fn_80066840(Trigger *);
 
-void Ent_SPATIAL_TRIGGER_Start(Trigger *trigger) {
+void Start__19Ent_SPATIAL_TRIGGERFv(Trigger *trigger) {
     trigger->count = 0;
     trigger->enabledFrame = 0;
     trigger->pendingArg = NULL;

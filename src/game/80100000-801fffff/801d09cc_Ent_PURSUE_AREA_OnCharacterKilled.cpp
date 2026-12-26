@@ -21,4 +21,4 @@ static inline void body(PursueArea *area, void *a) {
         }
     }
 }
-extern "C" void Ent_PURSUE_AREA_OnCharacterKilled(PursueArea *area, void *a) { body(area, a); }
+extern "C" void OnCharacterKilled__15Ent_PURSUE_AREAFi(PursueArea *area, void *a) { body(area, a); }

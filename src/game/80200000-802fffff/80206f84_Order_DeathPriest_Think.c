@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Order_Death_Think(void *);
 
-void Order_DeathPriest_Think(void *o) {
+void Think__17Order_DeathPriestFv(void *o) {
     Order_Death_Think(o);
 }

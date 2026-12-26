@@ -28,7 +28,7 @@ static inline M44 *getm(Character *q, int c) {
     return &q->anim.bone_matrices[idx];
 }
 static inline void set3(V3 *t, float x, float y, float z) { t->x = x; t->y = y; t->z = z; }
-void Order_DeathGigantes_Think(O *o) {
+void Think__19Order_DeathGigantesFv(O *o) {
     Character *e = o->owner;
     if (e->death_trigger_pending == 0 && e->flags233.b3 && !o->b58) {
         M44 *m;

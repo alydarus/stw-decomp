@@ -24,6 +24,6 @@ struct Entity {
 };
 extern "C" Entity *Entity_get_target_b(Entity *);    /* the entity with the number in id */
 /* vtable 0x80330A50, slot +0xbc; 801d585c returns the opposite of the result */
-extern "C" bool Ent_ARROW_TRAP_IsFriendOfPlayer(Entity *e) {
+extern "C" bool IsFriendOfPlayer__14Ent_ARROW_TRAPFv(Entity *e) {
     return Entity_get_target_b(e)->vc0();
 }

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_INTENSE_LIGHTSOURCE_TurnOff(void *);
 
-void Ent_INTENSE_LIGHTSOURCE_OnDisable(void *r3) {
+void OnDisable__23Ent_INTENSE_LIGHTSOURCEFi(void *r3) {
     Ent_INTENSE_LIGHTSOURCE_TurnOff(r3);
 }

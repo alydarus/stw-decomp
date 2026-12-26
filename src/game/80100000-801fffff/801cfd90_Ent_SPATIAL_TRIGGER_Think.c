@@ -26,7 +26,7 @@ void EntityManager_trigger(EntityManager *, int, void *);
 u8 Entity_parent_allows(Trigger *);
 void Entity_remove_from_update_list(Trigger *);
 
-void Ent_SPATIAL_TRIGGER_Think(Trigger *trigger) {
+void Think__19Ent_SPATIAL_TRIGGERFv(Trigger *trigger) {
     EntityManager *manager;
 
     if (Entity_parent_allows(trigger)) {

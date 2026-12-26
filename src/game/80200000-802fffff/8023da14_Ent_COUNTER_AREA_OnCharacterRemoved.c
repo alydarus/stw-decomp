@@ -10,7 +10,7 @@ u8 Entity_is_enabled(void *entity);
 u8 Ent_COUNTER_AREA_IsCounted(void *entity, Character *character);
 void Ent_COUNTER_AREA_CountDown(void *entity, Character *character);
 
-void Ent_COUNTER_AREA_OnCharacterRemoved(void *entity, Character *character)
+void OnCharacterRemoved__16Ent_COUNTER_AREAFi(void *entity, Character *character)
 {
     if (Entity_is_enabled(entity) && !((character->flags233 >> 4) & 1) && Ent_COUNTER_AREA_IsCounted(entity, character)) {
         Ent_COUNTER_AREA_CountDown(entity, character);

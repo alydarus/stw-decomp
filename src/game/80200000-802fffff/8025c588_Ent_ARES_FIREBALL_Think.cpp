@@ -53,7 +53,7 @@ void Ent_ARES_FIREBALL_Move(AresFireball *o);
 void Light__5BurnsFP9CharactersfPv(M *m, Character *p, short s, float f, void *c);
 }
 
-extern "C" void Ent_ARES_FIREBALL_Think(Fireball *o) {
+extern "C" void Think__17Ent_ARES_FIREBALLFv(Fireball *o) {
     static f32 lim = 10.0f;
     o->elapsed += D_80360434.x4;
     if (o->elapsed > lim) Ent_ARES_FIREBALL_Finish(o, 0);

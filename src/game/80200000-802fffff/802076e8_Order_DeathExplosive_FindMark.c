@@ -36,7 +36,7 @@ void *EntityManager_find_by_name(char *, char *, int);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 /* 8020724c tests the result and triggers its target. */
-void *Order_DeathExplosive_FindMark(O80338364 *t) {
+void *FindMark__20Order_DeathExplosiveFv(O80338364 *t) {
     char loc[56];
     strcpy(loc, t->name);
     strcat(loc, "_mark");

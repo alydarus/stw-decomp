@@ -2,4 +2,4 @@
 /* Virtual function: +0x14c of the class table 80338364. */
 #include "match/ctx.h"
 typedef struct { char p0[0x58]; int target; } Obj_80338364;
-void Order_DeathExplosive_SetTarget(Obj_80338364 *self, int value) { self->target = value; }
+void SetTarget__20Order_DeathExplosiveFv(Obj_80338364 *self, int value) { self->target = value; }

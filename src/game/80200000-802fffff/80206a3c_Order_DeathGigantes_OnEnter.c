@@ -31,7 +31,7 @@ void Squad_RemoveCharacter(void *, void *);
 void SoundEvents_PlayOnCharacter(void *, int, void *);
 int CharactersVaporised_Start(void *, int, f32, void *);
 
-void Order_DeathGigantes_OnEnter(struct Obj *obj)
+void OnEnter__19Order_DeathGigantesFP15EntityInterface(struct Obj *obj)
 {
     struct Character *actor;
     Tactics_NotifyAttackersTargetGone(((char *)&obj->actor->health));
