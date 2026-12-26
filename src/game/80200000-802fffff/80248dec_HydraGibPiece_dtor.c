@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "match/entry_dtor.h"
 
-extern const char D_8033D6BC[];
+extern const char __vt__13HydraGibPiece[];
 
 StaticModel *__dt__13HydraGibPieceFv(StaticModel *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_8033D6BC;
+        self->vtbl = __vt__13HydraGibPiece;
         Entry_800640a4_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

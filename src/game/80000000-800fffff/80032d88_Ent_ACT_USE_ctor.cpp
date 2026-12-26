@@ -20,13 +20,13 @@ struct CharacterOrder : C2 {
         for (signed char i = 0; i < 6; i++) { a2c[i] = 1; b44[i] = 0; }
     }
 };
-struct D_80313778 : CharacterOrder {
+struct __vt__10D_80313778 : CharacterOrder {
     
     virtual void f4();
     int entity_id; void *entity; unsigned char x5c, ready;
-    D_80313778();
+    __vt__10D_80313778();
 };
-D_80313778::D_80313778() {  }
+__vt__10D_80313778::__vt__10D_80313778() {  }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(D_80313778, Shared_Ent_ACT_USE);
+SAME_SIZE(__vt__10D_80313778, Shared_Ent_ACT_USE);

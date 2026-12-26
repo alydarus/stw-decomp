@@ -1,10 +1,10 @@
 /* Ent_SAMPLED_EFFECT_dtor @ 802347e8 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) free(ptr) forwarded arg */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-/* destructor: D_8033CA34 / D_80316CF0 are the vtables of the class and its base; Memory_Free frees memory.
+/* destructor: __vt__18Ent_SAMPLED_EFFECT / D_80316CF0 are the vtables of the class and its base; Memory_Free frees memory.
    Field names are address names. */
 extern char D_80316CF0[];
-extern char D_8033CA34[];
+extern char __vt__18Ent_SAMPLED_EFFECT[];
 extern int sda13_m6a94;
 void PointerBuffer_dtor(void *);
 void Vec4Buffer_dtor(void *);
@@ -16,7 +16,7 @@ struct Obj *Ent_SAMPLED_EFFECT_dtor(struct Obj *obj, int flags)
 {
     if (obj != 0) {
         struct Part *part;
-        obj->vtable = D_8033CA34;
+        obj->vtable = __vt__18Ent_SAMPLED_EFFECT;
         part = obj->part;
         /* the three null tests are those of `if (part) delete part;` with the destructor inlined */
         if (part != 0 && part != 0) {

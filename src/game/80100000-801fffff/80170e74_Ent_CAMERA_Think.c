@@ -11,7 +11,7 @@ typedef struct { char p[0x44]; unsigned int frame; } World;
 extern World D_8035b330;
 extern float D_80360434[];
 extern char D_8038d9e0[];
-extern O *sda_m6b70;
+extern O *sda13_m6b70;
 extern void Entity_remove_from_update_list(O *);
 extern void EntityManager_trigger(void *, unsigned int, O *);
 extern void Entity_trigger_target(O *, O *);
@@ -33,7 +33,7 @@ static inline void flush(G *g) {
 }
 void Ent_CAMERA_Think(O *o) {
     if (D_803a87cc[0]) {
-        if (sda_m6b70 != o) {
+        if (sda13_m6b70 != o) {
             Entity_remove_from_update_list(o);
             o->done = 1;
         }
@@ -54,7 +54,7 @@ void Ent_CAMERA_Think(O *o) {
         Entity_trigger_target(o, o);
         o->done = 1;
     }
-    if (sda_m6b70 != o) {
+    if (sda13_m6b70 != o) {
         Entity_remove_from_update_list(o);
         o->done = 1;
         return;

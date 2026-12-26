@@ -13,14 +13,14 @@ void __ct__11BlockModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHe
 float Rng_float(char *);
 extern char sda13_m6630;
 PowerTask D_803CC540;
-extern PowerTask *sda13_m7078;
+extern PowerTask *gHead_80478c08;
 PowerBlockModule *__ct__16PowerBlockModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper(PowerBlockModule *m, CombatManager *manager, Character *host, TargetModule *navigator, SteeringHelper *steering) {
     __ct__11BlockModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelperiPFv_vPFv_vPFv_vPFv_vPFv_v(m, manager, host, navigator, steering, 17, HeroBlockModule_reset_handler, HeroBlockModule_act_handler, HeroBlockModule_update_handler, 0, HeroBlockModule_stop_handler);
     m->block.base.vtbl = D_803317AC;
     Character *o = m->block.base.host;
     D_803CC540.owner = o;
-    D_803CC540.next = sda13_m7078;
-    sda13_m7078 = &D_803CC540;
+    D_803CC540.next = gHead_80478c08;
+    gHead_80478c08 = &D_803CC540;
     o->combat_mgr->power_task = &D_803CC540;
     D_803CC540.guard_min = 0.1f;
     D_803CC540.flags.b0 = 0; D_803CC540.flags.b1 = 0; D_803CC540.flags.b2 = 0; D_803CC540.flags.b3 = 0; D_803CC540.flags.b5 = 0; D_803CC540.flags.b6 = 0;

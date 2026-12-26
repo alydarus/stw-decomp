@@ -43,7 +43,7 @@ s8 sda_m73fe;
 s8 sda_m73f8;
 u8 sda_m73ff;
 void *sda_m73fc;
-extern char *sda_m742c;
+extern char *D_80478854;
 extern int sda_m744c;
 Mat *sda_m7444;
 extern Mat *sda_m7458;
@@ -126,9 +126,9 @@ void Renderer_DrawOpaquePass(void *unused1, int unused2)
     sda_m73fc = 0;
     sda_m73f8 = 1;
   }
-  if (sda_m742c > sda_m73fc)
+  if (D_80478854 > sda_m73fc)
   {
-    sda_m73fc = sda_m742c;
+    sda_m73fc = D_80478854;
   }
   Profiler_Mark(sda2_m6f30, 0);
   if (D_803a64dc.x111 == 0)

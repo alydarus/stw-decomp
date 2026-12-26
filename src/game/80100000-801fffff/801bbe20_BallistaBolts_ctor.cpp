@@ -44,7 +44,7 @@ static const char *const pre_[] = {
 "GC_HW2_Release_Prefix.h"
 };
 
-extern char D_8032f998[];
+extern char __vt__10B_8032f998[];
 extern char D_8032f9d8[];
 
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
@@ -65,7 +65,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->sprites = new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) ModelTint[n];
     for (i = 0; i < t->count; i++) {
     }
-    t->vtbl = D_8032f998;
+    t->vtbl = __vt__10B_8032f998;
     {
     float a = (3e+01f);
     float b = (0.0f);

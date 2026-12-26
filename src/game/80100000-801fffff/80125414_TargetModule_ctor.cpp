@@ -9,12 +9,12 @@ extern char TargetModule_reset_handler[];
 extern char TargetModule_stop_handler[];
 extern char TargetModule_update_handler[];
 extern char D_80130000[];
-extern char D_8031cd00[];
+extern char __vt__10A_8031cd00[];
 extern char D_80320000[];
 extern char D_80323488[];
 extern "C" void TargetModule_init(TargetModule *);
 extern "C" TargetModule *TargetModule_ctor(TargetModule *m, struct CombatManager *manager, Character *owner) {
-    m->vtbl = D_8031cd00;
+    m->vtbl = __vt__10A_8031cd00;
     m->update_cb = 0;
     m->late_update_cb = 0;
     m->run_cb = TargetModule_update_handler;

@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "match/entry_dtor.h"
 
-extern const char D_80339738[];
+extern const char __vt__13DeathfogModel[];
 
 StaticModel *__dt__13DeathfogModelFv(StaticModel *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_80339738;
+        self->vtbl = __vt__13DeathfogModel;
         Entry_800640a4_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

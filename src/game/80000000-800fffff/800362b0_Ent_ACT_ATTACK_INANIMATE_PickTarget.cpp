@@ -68,7 +68,7 @@ struct D0 { char p0[0x28]; float offset_z; char p2c[8]; float travel; };
 struct Skeleton { char p0[0xd0]; D0 *attack1_anim; };
 struct O { char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
 
-extern E *sda13_m6450;
+extern E *sda13_head;
 extern "C" u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(E *, V4 *, float *, Character *);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -97,7 +97,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
     E *best;
     float bd;
     if (o->object && o->object->health) flag = 0;
-    e = sda13_m6450;
+    e = sda13_head;
     best = 0;
     bd = 10000.0f;
     for (; e; e = e->next) {
@@ -139,7 +139,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
             t->walk_state = 0;
         }
     } else if (flag) {
-        for (e = sda13_m6450; e; e = e->next) {
+        for (e = sda13_head; e; e = e->next) {
             if (e->health) {
                 V4 d = *e->pos() - o->owner->pos; V4 *pd = &d;
                 float l = d.len2();

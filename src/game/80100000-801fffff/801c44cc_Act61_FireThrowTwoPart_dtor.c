@@ -7,11 +7,11 @@
 typedef struct Activity801c44cc {
     ActivityData base;
 } Activity801c44cc;
-extern char D_8032FF8C[];
+extern char __vt__22Act61_FireThrowTwoPart[];
 void __dt__8ActivityFv(Activity801c44cc *, int);
 Activity801c44cc *Act61_FireThrowTwoPart_dtor(Activity801c44cc *act) {
     if (act != NULL) {
-        act->base.vtbl = D_8032FF8C;
+        act->base.vtbl = __vt__22Act61_FireThrowTwoPart;
         act->base.owner->flags236.b5 = 0;
         __dt__8ActivityFv(act, 0);
     }

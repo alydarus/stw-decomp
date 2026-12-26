@@ -4,7 +4,7 @@
 
 extern char D_803662e4[];
 
-extern unsigned sda13_m7438;
+extern unsigned sda_m7438;
 
 extern unsigned strlen(char *);
 
@@ -24,7 +24,7 @@ int Find__7PageSetFPCc(void *t, char *s) {
 
     else { k = strlen(s) - 7; strcpy(buf, s + k); }
 
-    for (i = 0; i < sda13_m7438; i++) {
+    for (i = 0; i < sda_m7438; i++) {
 
         if (stricmp(buf, D_803662e4 + 8 + i * 0x14) == 0) return i;
 

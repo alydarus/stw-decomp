@@ -9,8 +9,8 @@ extern u32 sda_m68a8;
 extern Character *sda_m7708;
 extern float sda_m8000;
 extern char sda_m6630;
-extern u8 D_803caaec[];
-extern u8 D_803cab44[];
+extern u8 D_803CAAEC[];
+extern u8 D_803CAB44[];
 extern u32 D_8038ca98[];
 extern int Rng_percent(void *);
 extern u32 __cvt_fp2unsigned(float);
@@ -26,7 +26,7 @@ static inline Character *pick(Character **c) {
     for (k = 0; k < 6; k++) {
         Character *e;
         e = c[k];
-        if (e && Rng_percent(&sda_m6630) < D_803cab44[k]) return e;
+        if (e && Rng_percent(&sda_m6630) < D_803CAB44[k]) return e;
     }
     return 0;
 }
@@ -47,7 +47,7 @@ void Speech_react_to_hit(Character *self) {
     for (i = 0; i < sda_m7708->nearby_count; i++) {
         Character *x;
         x = sda_m7708->nearby.items[i];
-        if (x != self) c[D_803caaec[x->char_type]] = x;
+        if (x != self) c[D_803CAAEC[x->char_type]] = x;
     }
     act(pick(c));
 }

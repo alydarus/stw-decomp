@@ -1,5 +1,5 @@
 /* 80062420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ModelDatabase_LoadStaticModels */
-/* Field names: level goes to sda_m7508, the number of the level (800db568) */
+/* Field names: level goes to sda13_m7508, the number of the level (800db568) */
 //CPP
 #include "match/ctx.h"
 #include "match/level.h"
@@ -42,7 +42,7 @@ extern char D_803d843c[];
 extern const u32 sda2_m7254;
 extern const u32 sda2_m7258;
 u32 sda_m7f38 = 20;
-extern u32 sda_m7508;
+extern u32 sda13_m7508;
 extern Level *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
@@ -150,7 +150,7 @@ void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)
     char *data = align(m->data, sda2_m7254);
     rd(&st, data, size);
     st.Close();
-    sda_m7508 = h->level;
+    sda13_m7508 = h->level;
     StaticModelArray_Alloc(m, h->count, "static models");
     u32 n = m->count;
     data -= start;

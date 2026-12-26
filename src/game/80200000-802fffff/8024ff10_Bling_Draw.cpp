@@ -25,9 +25,9 @@ extern void *sda_m62f0;
 extern void *sda_m62ec, *sda_m62e8, *sda_m62e4, *sda_m62e0;
 s8 sda_m62d0;
 f32 sda_m62d4;
-extern u8 sda_m62d8, sda_m62d9, sda_m62da, sda_m62db, sda_m62dc;
+extern u8 sda13_m62d8, sda_m62d9, sda_m62da, sda_m62db, sda_m62dc;
 extern Color sda_m7ff0;
-extern ColorS10 sda_m7ba0, sda_m7ba8;
+extern ColorS10 sda_m7ba0, gB_804780d8;
 extern f32 sda_m7bac, sda_m7bb0, sda_m7bb4;
 extern u16 sda_m7bb8;
 extern int sda_m73e8;
@@ -143,7 +143,7 @@ static inline void DrawBright(f32 a1, f32 a2) {
     GXFlush();
 }
 static inline void SetFadeColor() {
-    ColorPair color = *(ColorPair *)&sda_m7ba8;
+    ColorPair color = *(ColorPair *)&gB_804780d8;
     GXSetTevColorS10(2, &color);
 }
 static inline void CopyScreen(Textures *work) {
@@ -200,7 +200,7 @@ extern "C" void Bling_Draw() {
         GXSetScissor(0, sda_m73e8, 0x200, sda_m7bb8 - sda_m73e8 * 2);
         GXSetBlendMode(1, 4, 5, 5);
         GXLoadTexObj(&work->pass[0], 6);
-        sda_m7ba8.a = (u8)(0xff - sda_m7ff0.a * 2);
+        gB_804780d8.a = (u8)(0xff - sda_m7ff0.a * 2);
         SetFadeColor();
         GXSetNumTexGens(1);
         GXSetTexCoordGen2(0, 1, 4, 0x3c, 0, 0x7d);
@@ -221,7 +221,7 @@ extern "C" void Bling_Draw() {
         GXFlush();
     }
     CopyScreen(work);
-    if (sda_m62d8 && sda_m791c == 0) {
+    if (sda13_m62d8 && sda_m791c == 0) {
         int i;
         for (i = 0; i < 3; i++) {
             Bling_DrawBlurPass(0.00390625f, 1.0f / (f32)sda_m7bb8);
@@ -251,7 +251,7 @@ extern "C" void Bling_Draw() {
         GXSetZMode(1, 3, 0);
         GXSetBlendMode(1, 4, 5, 5);
         z = 0.005f * (f32)sda_m73e8 / 64.0f - 1.0f;
-        sda_m7ba8.a = (u8)(sda_m73e8 * 2 - 1);
+        gB_804780d8.a = (u8)(sda_m73e8 * 2 - 1);
         SetFadeColor();
         GXSetNumTexGens(1);
         GXSetTexCoordGen2(0, 1, 4, 0x3c, 0, 0x7d);
@@ -307,12 +307,12 @@ extern "C" void Bling_Draw() {
     GXLoadTexObj(&work->pass[4], 7);
     GXSetViewport(0.0f, 0.0f, 256.0f, (f32)sda_m7bb8, 0.0f, 1.0f);
     GXSetScissor(0, sda_m73e8, 0x100, sda_m7bb8 - sda_m73e8 * 2);
-    if (sda_m62d8 && sda_m791c == 0) Bling_DrawFinalPass_a(0.0f, 0.5f);
+    if (sda13_m62d8 && sda_m791c == 0) Bling_DrawFinalPass_a(0.0f, 0.5f);
     else Bling_DrawFinalPass_b(0.0f, 0.5f);
     GXLoadTexObj(&work->pass[2], 5);
     GXSetViewport(256.0f, 0.0f, 256.0f, (f32)sda_m7bb8, 0.0f, 1.0f);
     GXSetScissor(0x100, sda_m73e8, 0x100, sda_m7bb8 - sda_m73e8 * 2);
-    if (sda_m62d8 && sda_m791c == 0) Bling_DrawFinalPass_a(0.5f, 1.0f);
+    if (sda13_m62d8 && sda_m791c == 0) Bling_DrawFinalPass_a(0.5f, 1.0f);
     else Bling_DrawFinalPass_b(0.5f, 1.0f);
     Video_SetViewportForTile();
     GXSetScissor(0, 0, 0x200, sda_m7bb8);
@@ -328,10 +328,10 @@ extern "C" void Bling_Draw() {
     sda_m7bac = 1.0f;
     sda_m7bb0 = 1.0f;
     sda_m7bb4 = 1.0f;
-    sda_m7ba8.a = 0;
-    sda_m7ba8.b = 0;
-    sda_m7ba8.g = 0;
-    sda_m7ba8.r = 0;
+    gB_804780d8.a = 0;
+    gB_804780d8.b = 0;
+    gB_804780d8.g = 0;
+    gB_804780d8.r = 0;
     sda_m7ba0.r = sda2_m32cc.r;
     sda_m7ba0.g = sda2_m32cc.g;
     sda_m7ba0.b = sda2_m32cc.b;

@@ -10,7 +10,7 @@ typedef struct T {
     char p0[0x14]; void **vtbl; u16 target_id, uid; int x1c, parent; u16 set_control_id; F8 ent_flags; char p27[0x64 - 0x27];
     Sub s1; Sub s2; char a1[0x98 * 4]; char a2[0x98 * 0x14]; char a3[0x98 * 0x14];
 } T;
-extern void *D_80314708[], *D_80316cf0[], *D_80339744[], *D_80316cc4[], *D_80316cd0[], *D_80339868[];
+extern void *D_80314708[], *D_80316cf0[], *__vt__15Entity_80339744[], *D_80316cc4[], *D_80316cd0[], *D_80339868[];
 extern M D_8034c0fc;
 extern signed char sda_m7939;
 extern void __ct__13DeathfogModelFv(void);
@@ -46,7 +46,7 @@ T *__ct__8DeathfogFv(T *t) {
     t->set_control_id = 0;
     t->ent_flags.a0 = 1;
     t->ent_flags.a1 = 1;
-    t->vtbl = D_80339744;
+    t->vtbl = __vt__15Entity_80339744;
     initSub(&t->s1);
     initSub(&t->s2);
     __construct_array(t->a1, __ct__13DeathfogModelFv, __dt__13DeathfogModelFv, 0x98, 4);

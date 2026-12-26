@@ -30,7 +30,7 @@ struct O {
 struct G { char p0[0x74]; float x, y, z; };
 extern G D_803849c8;
 extern int sda_m662c;
-extern u8 sda_m70a1;
+extern u8 D_80478bdf;
 extern "C" float Random_float(int *);
 extern "C" void M44_PreMultiply(M44 *, void *);
 extern "C" void DrawList_AddTransformed(E *, C4 *);
@@ -67,8 +67,8 @@ extern "C" void Light_Draw(O *o, void *p, float dt)
     setT(&m, o->pos_x, o->pos_y, o->pos_z);
     {
         C4 c(o->red, o->green, o->blue, a);
-        o->e[sda_m70a1].setCol(c);
+        o->e[D_80478bdf].setCol(c);
     }
-    o->e[sda_m70a1].m = m;
-    DrawList_AddTransformed(&o->e[sda_m70a1], &o->e[sda_m70a1].col);
+    o->e[D_80478bdf].m = m;
+    DrawList_AddTransformed(&o->e[D_80478bdf], &o->e[D_80478bdf].col);
 }

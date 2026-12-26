@@ -21,10 +21,10 @@ typedef struct PointLights {
     Vec4 flame_colours[256];
     u16 fixed_used;
 } PointLights;
-extern s32 sda13_m7580;         /* how many lights are active */
+extern s32 sda_m7580;         /* how many lights are active */
 void HwLights_Free(s32 id);
 
 void PointLight_ReleaseId(PointLight *light) {
-    sda13_m7580--;
+    sda_m7580--;
     HwLights_Free(light->id);
 }

@@ -27,7 +27,7 @@ typedef struct A {
 } A;
 typedef struct OB { Bits8 b; } OB;
 typedef struct T6 { char p[6]; u16 x6; } T6;
-extern char D_80311958[], D_8031c0f0[];
+extern char D_80311958[], __vt__25Activity_SSCenteredVictim[];
 extern OwnM44 D_8038cc50;
 extern int D_80351b98[];
 extern void WeaponVolume_world_points_single(Ani *, OwnM44 *, OwnM44 *);
@@ -95,7 +95,7 @@ A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Character *o, 
     float pi;
     init0(s, o, 0, 1);
     s->id = 0x45;
-    s->vt = D_8031c0f0;
+    s->vt = __vt__25Activity_SSCenteredVictim;
     s->attacker = 0;
     o->state30c.b0 = 1;
     ((OB *)s)->b.b1 = 0;

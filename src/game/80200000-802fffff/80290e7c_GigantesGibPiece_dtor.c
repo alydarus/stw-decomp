@@ -7,7 +7,7 @@ typedef struct Obj {
     u8 p0[8];
     const void *vtbl;
 } Obj;
-extern const char D_803407A8[];
+extern const char __vt__16GigantesGibPiece[];
 extern const char D_80316CD0[];
 extern const char D_80316CC4[];
 void Memory_Free(void *);
@@ -27,7 +27,7 @@ static inline void Base1_destroy(Obj *o) {
 
 Obj *__dt__16GigantesGibPieceFv(Obj *o, s16 del) {
     if (o != NULL) {
-        o->vtbl = D_803407A8;
+        o->vtbl = __vt__16GigantesGibPiece;
         Base1_destroy(o);
         if (del > 0) {
             Memory_Free(o);

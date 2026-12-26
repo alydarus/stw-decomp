@@ -22,8 +22,8 @@ extern "C" {
 extern const K sda2_m6a28;
 char D_8031c1d0[] = "dust_effects.cpp";
 extern int sda13_m6630;
-extern T8 sda13_m7198, sda13_m71a0, sda13_m71b8, sda13_m71c0, sda13_m71c8, sda13_m71d0, sda13_m71d8, sda13_m71e0,
-    sda13_m71e8, sda13_m71f0, sda13_m71f8, sda13_m7200, sda13_m7208, sda13_m7210, sda13_m7218, sda13_m7220, sda13_m7228, sda13_m7230;
+extern T8 gB_80478ae8, gA_80478ae0, sda13_m71b8, sda13_m71c0, gB_80478ab8, gA_80478ab0, gA_80478aa8, gB_80478aa0,
+    gA_80478a98, gA_80478a90, gA_80478a88, sda13_m7200, gA_80478a78, D_80478a70, sda13_m7218, gA_80478a60, gA_80478a58, gA_80478a50;
 void DustParticle_ctor(void);
 void DustParticle_dtor(void);
 void __ct__4Vec4Fv(void *);
@@ -127,18 +127,18 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     for (int a = 0; a < 0x10; a++) {
         __as__4Vec4FRC4Vec4((V4c *)&a1[a], *V3_RotateY(V4c(0.0f, 1.0f + Rng_float(&sda13_m6630), 3.0f * Rng_float(&sda13_m6630) + 3.0f), 0.39269909f * (f32)a + -3.1415927f));
     }
-    PointCloud_Init(&sda13_m7220, 0x10, a1);
+    PointCloud_Init(&gA_80478a60, 0x10, a1);
     __construct_array(a2, __ct__4Vec4Fv, 0, 0x10, 0x10);
     for (int a = 0; a < 0x10; a++) {
         __as__4Vec4FRC4Vec4((V4c *)&a2[a], *V3_RotateY(V4c(0.0f, Rng_float(&sda13_m6630), 2.0f * Rng_float(&sda13_m6630) + 8.0f), 0.39269909f * (f32)a + -3.1415927f));
     }
-    PointCloud_Init(&sda13_m7210, 0x10, a2);
+    PointCloud_Init(&D_80478a70, 0x10, a2);
     for (int a = 0; a < 8; a++) {
         f32 z = 1.0f + Rng_float(&sda13_m6630);
         f32 y = 1.0f + Rng_float(&sda13_m6630);
         __as__4Vec4FRC4Vec4((V4c *)&a3[a], *V3_RotateY(V4c(0.0f, y, z), 0.78539819f * (f32)a + -3.1415927f));
     }
-    PointCloud_Init(&sda13_m7208, 8, a3);
+    PointCloud_Init(&gA_80478a78, 8, a3);
     V4c s1(0.0f, 0.25f, 0.0f);
     PointCloud_Init(&sda13_m7200, 1, &s1);
     f32 T, B, Z, A;
@@ -147,7 +147,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     Z = 0.0f;
     T = 10.0f;
     V4c t1[24] = {  V4c(A, Z, A), V4c(A, A, A), V4c(A, B, A), V4c(B, Z, A), V4c(B, A, A), V4c(B, B, A), V4c(A, Z, B), V4c(A, A, B), V4c(A, B, B), V4c(B, Z, B), V4c(B, A, B), V4c(B, B, B), V4c(Z, Z, A), V4c(Z, B, A), V4c(Z, T, A), V4c(Z, Z, B), V4c(Z, B, B), V4c(Z, T, B), V4c(A, Z, Z), V4c(A, B, Z), V4c(A, T, Z), V4c(B, Z, Z), V4c(B, B, Z), V4c(B, T, Z)  };
-    PointCloud_Init(&sda13_m71d8, 0x18, t1);
+    PointCloud_Init(&gA_80478aa8, 0x18, t1);
     f32 P2, Q2, R2, Z2, N2;
     N2 = -0.5f;
     P2 = 0.5f;
@@ -155,7 +155,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     R2 = 0.75f;
     Q2 = 1.5f;
     V4c t2[24] = {  V4c(N2, Z2, N2), V4c(N2, R2, N2), V4c(N2, Q2, N2), V4c(P2, Z2, N2), V4c(P2, R2, N2), V4c(P2, Q2, N2), V4c(N2, Z2, P2), V4c(N2, R2, P2), V4c(N2, Q2, P2), V4c(P2, Z2, P2), V4c(P2, R2, P2), V4c(P2, Q2, P2), V4c(Z2, Z2, N2), V4c(Z2, R2, N2), V4c(Z2, Q2, N2), V4c(Z2, Z2, P2), V4c(Z2, R2, P2), V4c(Z2, Q2, P2), V4c(N2, Z2, Z2), V4c(N2, R2, Z2), V4c(N2, Q2, Z2), V4c(P2, Z2, Z2), V4c(P2, R2, Z2), V4c(P2, Q2, Z2)  };
-    PointCloud_Init(&sda13_m71e0, 0x18, t2);
+    PointCloud_Init(&gB_80478aa0, 0x18, t2);
     PointCloud_Init(&sda13_m71c0, 0x1e, 0);
     PointCloud_Init(&sda13_m71b8, 0x1e, 0);
     V4 a20[20];
@@ -165,19 +165,19 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
         f32 y = 5.0f * Rng_float(&sda13_m6630);
         __as__4Vec4FRC4Vec4((V4c *)&a20[a], *V3_RotateY(V4c(0.0f, y, z), 0.31415927f * (f32)a + -3.1415927f));
     }
-    PointCloud_Init(&sda13_m71f8, 0x14, a20);
+    PointCloud_Init(&gA_80478a88, 0x14, a20);
     for (int a = 0; a < 8; a++) {
         f32 z = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
         f32 y = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
         __as__4Vec4FRC4Vec4((V4c *)&a4[a], *V3_RotateY(V4c(0.0f, y, z), 0.78539819f * (f32)a + -3.1415927f));
     }
-    PointCloud_Init(&sda13_m71f0, 8, a4);
+    PointCloud_Init(&gA_80478a90, 8, a4);
     for (int a = 0; a < 8; a++) {
         f32 z = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
         f32 y = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
         __as__4Vec4FRC4Vec4((V4c *)&a5[a], *V3_RotateY(V4c(0.0f, y, z), 0.78539819f * (f32)a + -3.1415927f));
     }
-    PointCloud_Init(&sda13_m71e8, 8, a5);
+    PointCloud_Init(&gA_80478a98, 8, a5);
     for (int a = 0; a < 4; a++) {
         f32 z = 5.0f * Rng_float(&sda13_m6630);
         f32 y = 5.0f * Rng_float(&sda13_m6630);
@@ -185,9 +185,9 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     }
     PointCloud_Init(&sda13_m7218, 4, a6);
     V4c s3(0.0f, -0.25f, 0.0f);
-    PointCloud_Init(&sda13_m7230, 1, &s3);
+    PointCloud_Init(&gA_80478a50, 1, &s3);
     V4c s4(0.0f, -1.0f, 0.0f);
-    PointCloud_Init(&sda13_m7228, 1, &s4);
+    PointCloud_Init(&gA_80478a58, 1, &s4);
     __construct_array(c1, __ct__4Vec4Fv, 0, 0x10, 0x10);
     for (int a = 0; a < 4; a++) {
         f32 r = 0.78539819f * (f32)a;
@@ -197,7 +197,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
             e->y *= 0.5f;
         }
     }
-    PointCloud_Init(&sda13_m71d0, 0x10, c1);
+    PointCloud_Init(&gA_80478ab0, 0x10, c1);
     __construct_array(d1, __ct__4Vec4Fv, 0, 0x10, 0x10);
     for (int a = 0; a < 4; a++) {
         f32 y = 0.5f * (f32)a + 0.25f;
@@ -205,7 +205,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
             __as__4Vec4FRC4Vec4((V4c *)&d1[b + a * 4], V4c(0.0f, y, 0.0f));
         }
     }
-    PointCloud_Init(&sda13_m71c8, 0x10, d1);
+    PointCloud_Init(&gB_80478ab8, 0x10, d1);
     __construct_array(c2, __ct__4Vec4Fv, 0, 0x10, 0x10);
     for (int a = 0; a < 4; a++) {
         f32 r = 0.78539819f * (f32)a;
@@ -215,7 +215,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
             e->y *= 0.5f;
         }
     }
-    PointCloud_Init(&sda13_m71a0, 0x10, c2);
+    PointCloud_Init(&gA_80478ae0, 0x10, c2);
     __construct_array(d2, __ct__4Vec4Fv, 0, 0x10, 0x10);
     for (int a = 0; a < 4; a++) {
         f32 y = 0.5f * (f32)a + 0.25f;
@@ -223,7 +223,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
             __as__4Vec4FRC4Vec4((V4c *)&d2[b + a * 4], V4c(0.0f, y, 0.0f));
         }
     }
-    PointCloud_Init(&sda13_m7198, 0x10, d2);
+    PointCloud_Init(&gB_80478ae8, 0x10, d2);
     if (m.q) {
         del(m.q);
         m.q = 0;

@@ -14,7 +14,7 @@ typedef struct Fe {
     char p0[0xa4]; int leaving; Sub *screen; u8 materials_loaded; char pad[3]; int xb0; char pb4[4]; int answer, choice, choice2; char pc4[8];    /* 800ee928 */
     f32 stickX, stickY; char pd4; u8 repeated;
 } Fe;
-extern u8 sda_m6ff4;
+extern u8 sda13_m6ff4;
 extern Fe *sda_m74e0;
 extern int sda_m6ff8;
 extern Gfx D_80365d8c;
@@ -74,7 +74,7 @@ void Frontend_open_section(Fe *fe) {
     V4 v2;
     Col c;
     void *p;
-    sda_m6ff4 = 1;
+    sda13_m6ff4 = 1;
     Debug_Printf("FRONT_END::open_section()\n");
     LoadingBar_Init();
     fn_80007678(0x100000);
@@ -123,10 +123,10 @@ void Frontend_open_section(Fe *fe) {
         Frontend_ShowGameValues(fe);
         Frontend_ShowOptions(fe);
         Frontend_SetFakeInt(fe, 0x51, 2);
-        sda_m6ff4 = 0;
+        sda13_m6ff4 = 0;
         MenuPage_Enter(fe->screen->menu, 0);
     } else {
-        sda_m6ff4 = 0;
+        sda13_m6ff4 = 0;
     }
     Memory_PrintReport();
     FileStream_OnLevelLoaded();

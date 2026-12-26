@@ -8,9 +8,9 @@ struct FrameTask {
     virtual ~FrameTask();
     void operator delete(void *) {}    /* nothing is freed in the DOL */
 };
-extern FrameTask *D_80478c08;
+extern FrameTask *gHead_80478c08;
 inline FrameTask::~FrameTask() {
-    for (FrameTask **link = &D_80478c08; *link; link = &(*link)->next) {
+    for (FrameTask **link = &gHead_80478c08; *link; link = &(*link)->next) {
         if (*link == this) {
             *link = next;
             break;

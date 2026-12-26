@@ -7,7 +7,7 @@ struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 :
 struct Ent { char pad[0x18]; float x; char pad2[0x98 - 0x1c]; };
 extern Ent D_803A314C[];
 struct Node { Node *next; int b; FP fn; char *vt; };
-extern Node *sda13_m7078;
+extern Node *gHead_80478c08;
 struct TargetModule;
 struct SteeringHelper;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;

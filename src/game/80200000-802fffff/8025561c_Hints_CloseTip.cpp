@@ -9,7 +9,7 @@ public:
     virtual void Close();
 };
 struct GamePause { u8 paused; u8 x1; };    /* 800e80c8; x1 is set while a tip is shown (802556d0) */
-extern GamePause sda13_m7068;
+extern GamePause D_80478c18;
 extern Character *sda13_m7708;
 extern void *sda13_m7504;
 extern char D_8038D9E0[];
@@ -25,6 +25,6 @@ extern "C" void Hints_CloseTip(Hints *hints) {
         hints->shown_time = 0.0f;
         hints->presses = 0;
         hints->current = 0;
-        sda13_m7068.x1 = 0;
+        D_80478c18.x1 = 0;
     }
 }

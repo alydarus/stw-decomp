@@ -38,7 +38,7 @@ C D_80385634[64];
 C D_80385734[64];
 extern C D_80318260[];
 extern volatile u32 sda13_m739c; // VOLATILE-OK: the ARQ completion (interrupt) callback MatrixBlock_TransferDone lowers it through Profiler_AramTransferDone, writer 0x80088e60
-extern int sda13_m73a8;
+extern int sda_m73a8;
 extern "C" int OSGetTick(void);
 extern "C" void GXSetDrawSync(u16);
 extern "C" {
@@ -69,7 +69,7 @@ static inline void mark(const C *s, int ch) {
         else D_80385734[n] = *s;
         int t = OSGetTick();
         u32 m = D_80385328[ch];
-        D_80385334[ch][m] = t - sda13_m73a8;
+        D_80385334[ch][m] = t - sda_m73a8;
         if (ch == 0) GXSetDrawSync((u16)(m + PROFILER_SYNC));
         D_80385328[ch]++;
     }

@@ -5,12 +5,12 @@
 typedef struct Options { char p0[0x2c]; u8 vibration; } Options;
 int sda13_m7388;    /* frames the motor still runs */
 extern f32 sda13_m8000;    /* frames per second */
-extern Options D_803A7ED0;
+extern Options options_803a7ed0;
 void PADControlMotor(int, int);
 
 void Rumble_StartHalfSecond(void) {
     f32 rate, seconds;
-    if (D_803A7ED0.vibration != 0 && sda13_m7388 == 0) {
+    if (options_803a7ed0.vibration != 0 && sda13_m7388 == 0) {
         PADControlMotor(0, 1);
     }
     rate = sda13_m8000;    /* read before the constant, as in the DOL */

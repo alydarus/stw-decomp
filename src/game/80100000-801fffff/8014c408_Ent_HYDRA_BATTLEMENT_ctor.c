@@ -5,7 +5,7 @@ extern char D_80314708[];
 extern char D_80316CF0[];
 extern char D_8031B858[];
 extern char D_803301E8[];
-extern char D_80323E80[];
+extern char __vt__20Ent_HYDRA_BATTLEMENT[];
 /* Fields of the trigger area as in 801cf764 and 801cfa70; box_count, boxes: 801cfc58. */
 typedef struct Ent_HYDRA_BATTLEMENT {
     Entity entity;
@@ -50,7 +50,7 @@ Ent_HYDRA_BATTLEMENT *__ct__20Ent_HYDRA_BATTLEMENTFiPfi(Ent_HYDRA_BATTLEMENT *e,
     e->direction = -1;
     e->once = -1;
     e->condition = -1;
-    e->entity.vtbl = D_80323E80;
+    e->entity.vtbl = __vt__20Ent_HYDRA_BATTLEMENT;
     e->once = 2;
     e->direction = 0;
     e->condition = 0;

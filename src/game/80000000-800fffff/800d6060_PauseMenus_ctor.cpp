@@ -25,7 +25,7 @@ extern "C" {
 extern char D_80361bf8[];
 extern char D_803a7ed0[], D_8038b774[];
 extern int sda_m7010;
-extern u32 sda_m7508;
+extern u32 sda13_m7508;
 extern char *TextManager_GetText(void *, int, int);
 extern void *SoundTables_Pick2D(int, int);
 extern void FxHandle2D_attach(void *, void *);
@@ -172,7 +172,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
         menu->restart = 0;
     }
     if (sda_m7010 != 3 && sda_m7010 != 4) {
-        if (sda_m7508 != 0x1e && sda_m7508 != 0x1f) {
+        if (sda13_m7508 != 0x1e && sda13_m7508 != 0x1f) {
             {
                 MenuItem **line = &menu->pause_lines.items[i++];
                 *line = menu->exit = new MenuText(TextManager_GetText(D_80361bf8, OPTION_EXIT, 0), 1, PauseMenus_OpenExit);

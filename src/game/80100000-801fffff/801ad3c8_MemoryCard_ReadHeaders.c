@@ -5,13 +5,13 @@ typedef struct { int w[6]; } S;
 extern Ent D_803c7588[6];
 extern S D_80301630;
 typedef void (*CardDone)(int);
-extern CardDone sda_m699c;
+extern CardDone sda13_m699c;
 extern int sda_m6998;
 extern void GcMemoryCard_ReadHeaders(S *);
 void MemoryCard_ReadHeaders(CardDone v) {
     int i;
     S s;
-    sda_m699c = v;
+    sda13_m699c = v;
     sda_m6998 = 5;
     for (i = 0; i < 6; i++) {
         D_803c7588[i].a = 0;

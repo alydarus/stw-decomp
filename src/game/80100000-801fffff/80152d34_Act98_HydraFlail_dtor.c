@@ -2,13 +2,13 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "match/ai_character.h"
-extern char D_80323A38[];
+extern char __vt__16Act98_HydraFlail[];
 /* activity destructor: restores the owner's state bits and health mode, then 80048ac4(owner, 9) */
 void Character_SetAllianceGroup(Character *, int);
 void __dt__8ActivityFv(ActivityData *, int);
 ActivityData *Act98_HydraFlail_dtor(ActivityData *p) {
     if (p != 0) {
-        p->vtbl = D_80323A38;
+        p->vtbl = __vt__16Act98_HydraFlail;
         p->owner->flags233.b6 = 1;
         p->flags.half.f2 = 1;
         p->flags.half.f1 = 1;

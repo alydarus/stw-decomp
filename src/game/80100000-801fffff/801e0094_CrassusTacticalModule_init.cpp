@@ -35,10 +35,10 @@ struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct V { float x, y, z, w; };
 V D_8038B5DC;
-extern EntityInterface *D_803CC4C4[8];
+extern EntityInterface *D_803cc4c4[8];
 /* the character with its virtuals: the first one gives the name */
 struct Named { virtual const char *name(); char pad4[0x10]; V pos; };
-extern Character *sda13_m6838;
+extern Character *sda_m6838;
 extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     char buf[0x100];
     m->base.state = 1;
@@ -53,17 +53,17 @@ extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     for (signed char j = 0; j < 8; j++) {
         sprintf(buf, "%s_m%d", ((Named *)m->base.tactical.base.host)->name(), j + 1);
         EntityInterface *p = EntityManager_find_by_name(D_8035B330, buf, 1);
-        D_803CC4C4[j] = p;
-        if (D_803CC4C4[j] == 0) {
+        D_803cc4c4[j] = p;
+        if (D_803cc4c4[j] == 0) {
             m->place_count = j;
             break;
         }
     }
-    for (signed char k = m->place_count; k < 8; k++) D_803CC4C4[k] = 0;
+    for (signed char k = m->place_count; k < 8; k++) D_803cc4c4[k] = 0;
     if (m->trigger == 0 || m->place_count == 0) {
-        sda13_m6838 = 0;
+        sda_m6838 = 0;
     } else {
-        sda13_m6838 = m->base.tactical.base.host;
+        sda_m6838 = m->base.tactical.base.host;
         D_80448BC0.f.b1 = 1;
     }
     sprintf(buf, "%s_Medusa", ((Named *)m->base.tactical.base.host)->name());

@@ -39,11 +39,11 @@ struct Ent_NEG_PICKUP : UpdateListEntity {    /* vtable 0x8032DCE4 */
     virtual void OnMasterEnable(); /* 0x8017b750 */ virtual void OnMasterDisable(); /* 0x8017b78c */
     virtual void OnEnable(int); /* 0x8017b840 */ virtual void OnDisable(int); /* 0x8017b87c */
 };
-extern Ent_NEG_PICKUP *sda13_m6b50;    /* the only one there is */
+extern Ent_NEG_PICKUP *sda_m6b50;    /* the only one there is */
 extern "C" void Memory_Free(void *);    /* frees memory */
 inline void operator delete(void *p) { Memory_Free(p); }
 Ent_NEG_PICKUP::~Ent_NEG_PICKUP() {
-    sda13_m6b50 = 0;
+    sda_m6b50 = 0;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

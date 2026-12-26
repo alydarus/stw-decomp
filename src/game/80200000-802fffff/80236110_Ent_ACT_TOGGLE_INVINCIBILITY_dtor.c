@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "match/entity_dtor.h"
 
-extern const char D_8033CDC0[];
+extern const char __vt__10C_8033cdc0[];
 
 Entity *Ent_ACT_TOGGLE_INVINCIBILITY_dtor(Entity *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_8033CDC0;
+        self->vtbl = __vt__10C_8033cdc0;
         Entity_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

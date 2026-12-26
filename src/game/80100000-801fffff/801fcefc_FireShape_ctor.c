@@ -7,7 +7,7 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { u16 h0; char p2[2]; V3 *x4; u16 *x8; u8 bc; } O;
 extern char D_80337530[];
 extern char D_803039a0[];
-extern int sda_m6a94;
+extern int sda13_m6a94;
 extern void *Memory_Alloc(int, char *, char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void __ct__4Vec3Fv(void);
@@ -45,7 +45,7 @@ O *__ct__9FireShapeFUsPC2V4Uc(O *o, u16 n, const V4 *src, u8 f) {
         d->z = z;
         o->x8[i] = i;
     }
-    sda_m6a94++;
+    sda13_m6a94++;
     o->bc = f;
     return o;
 }

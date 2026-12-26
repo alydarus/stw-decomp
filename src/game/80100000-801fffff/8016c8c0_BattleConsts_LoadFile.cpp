@@ -24,10 +24,10 @@ struct FS : PackedFile {
 };
 struct UNI_STRING { char *p; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 extern "C" char D_803c5b88[];
-extern "C" bool sda_m6b88;
+extern "C" bool D_804790f8;
 struct KT { char *p; u8 x4; char pad[3]; };
 extern "C" KT sda_m6ba8, sda_m6b98;
-extern "C" char D_80311618[];
+extern "C" char __vt__8TextFile[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" void strcat(char *, const char *);
 extern "C" void WeaponVolume_InitTables(void);
@@ -70,7 +70,7 @@ static inline u8 isid(char c) {
 static inline char *tokid(PackedFile *s, u8 cm, u8 *ok) {
     char c;
     char *p;
-    sda_m6b88 = 0;
+    D_804790f8 = 0;
     p = D_803c5b88;
     *p = get(s);
     while (!s->eof()) {
@@ -80,7 +80,7 @@ static inline char *tokid(PackedFile *s, u8 cm, u8 *ok) {
                 *ok = 0;
                 return 0;
             }
-            if (!sda_m6b88) {
+            if (!D_804790f8) {
                 while (!s->eof() && get(s) != '\n') {}
             }
         }
@@ -93,7 +93,7 @@ static inline char *tokid(PackedFile *s, u8 cm, u8 *ok) {
         p++;
         *p = get(s);
     }
-    { s8 k = *p; *p = 0; sda_m6b88 = k == '\n'; }
+    { s8 k = *p; *p = 0; D_804790f8 = k == '\n'; }
     return D_803c5b88;
 }
 static inline void openPath(PackedFile *st, char *path) {

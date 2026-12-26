@@ -14,5 +14,5 @@ struct M0 { char d[8]; };
 struct StaticModel : M0 { virtual ~StaticModel() {} };
 struct StaticModelInstance : StaticModel { virtual ~StaticModelInstance() {} };
 struct Ent_USE_MARKER : TriggerArea { char pad[0x34]; StaticModelInstance m; char pad2[0xb0 - 0x44 - sizeof(StaticModelInstance)]; Ent_USE_MARKER *next; virtual ~Ent_USE_MARKER(); };
-extern Ent_USE_MARKER *sda13_m6908;
-Ent_USE_MARKER::~Ent_USE_MARKER() { if (sda13_m6908 == this) sda13_m6908 = next; else { Ent_USE_MARKER *p = sda13_m6908; while (p->next != this) p = p->next; p->next = next; } }
+extern Ent_USE_MARKER *sda_m6908;
+Ent_USE_MARKER::~Ent_USE_MARKER() { if (sda_m6908 == this) sda_m6908 = next; else { Ent_USE_MARKER *p = sda_m6908; while (p->next != this) p = p->next; p->next = next; } }

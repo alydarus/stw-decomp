@@ -7,7 +7,7 @@ struct C { virtual void v0(V4 *); };
 struct Cam {
     int mode; char pad4[0x3d - 4]; u8 f3d; char pad3e[0x58 - 0x3e]; A *a; B *b; C *c; char pad64[4]; V4 d68; V4 d78;
 };
-extern u8 D_803A64DC[];
+extern u8 g_game[];
 extern "C" f32 *CameraFocus_GetPosition(A *);
 extern "C" void CameraMode5_EditDebugAngle();
 extern "C" void LeashEye_draw_debug(B *);
@@ -24,7 +24,7 @@ extern "C" void Camera_update_common(Cam *t) {
     } else {
         t->b->v0((char *)t->a + 4, &sp8);
     }
-    if (D_803A64DC[0x69] == 0) {
+    if (g_game[0x69] == 0) {
         t->b->v1(&sp8);
         t->b->v2(&sp8);
     }

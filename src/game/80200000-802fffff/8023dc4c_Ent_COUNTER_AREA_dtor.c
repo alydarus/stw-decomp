@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "match/entity_dtor.h"
 
-extern const char D_8033D3F8[];
+extern const char __vt__11L3_8033d3f8[];
 
 Entity *Ent_COUNTER_AREA_dtor(Entity *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_8033D3F8;
+        self->vtbl = __vt__11L3_8033d3f8;
         Entity_803301e8_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

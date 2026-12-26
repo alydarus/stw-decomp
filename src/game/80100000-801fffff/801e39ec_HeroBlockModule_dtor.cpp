@@ -9,10 +9,10 @@ struct FrameTask {
     virtual ~FrameTask();
     void Remove();
 };
-extern "C" FrameTask *sda_m7078;
+extern "C" FrameTask *gHead_80478c08;
 inline void FrameTask::Remove() {
     FrameTask **link;
-    for (link = &sda_m7078; *link; link = &(*link)->next) {
+    for (link = &gHead_80478c08; *link; link = &(*link)->next) {
         if (*link == this) {
             *link = next;
             break;

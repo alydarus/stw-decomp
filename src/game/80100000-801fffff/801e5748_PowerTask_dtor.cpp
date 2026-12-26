@@ -9,10 +9,10 @@ struct FrameTask {
     virtual ~FrameTask();
     void operator delete(void *) {}    /* the DOL has no delete test: the task is a static object */
 };
-extern "C" FrameTask *sda_m7078;
+extern "C" FrameTask *gHead_80478c08;
 inline FrameTask::~FrameTask() {
     FrameTask **link;
-    for (link = &sda_m7078; *link; link = &(*link)->next) {
+    for (link = &gHead_80478c08; *link; link = &(*link)->next) {
         if (*link == this) {
             *link = next;
             break;

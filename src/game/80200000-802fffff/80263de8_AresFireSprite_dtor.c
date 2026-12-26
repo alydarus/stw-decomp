@@ -6,11 +6,11 @@
 #include "match/ctx.h"
 #include "match/entry_dtor.h"
 
-extern const char D_8033E244[];
+extern const char __vt__14AresFireSprite[];
 
 StaticModel *__dt__14AresFireSpriteFv(StaticModel *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_8033E244;
+        self->vtbl = __vt__14AresFireSprite;
         Entry_800640a4_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

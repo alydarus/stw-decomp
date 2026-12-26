@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 /* 800c723c: posts a framed panel: 4 vertices of sprite 34 around the screen origin D_8038d1b4[2], 5 corner vertices
-   (sprites 30..33 by sda_m7508, then 29), then clears the 26 text entries and gives each a vertex pair (sprite 25).
+   (sprites 30..33 by sda13_m7508, then 29), then clears the 26 text entries and gives each a vertex pair (sprite 25).
    Shape from the Xbox twin 0x190c20. Evidence for the grey-area forms:
    - c0 is a plain C4 pointer for the width / height reads: the DOL loads sprite 34 .r/.g/.b/.a at 800c7280..800c72a0 and
      loads them again for the first vertex at 800c72ac/800c72bc/800c733c/800c734c (same view as 800d2194, 800c0240).
@@ -41,7 +41,7 @@ struct S2 { s16 x, y; };
 extern "C" const C4 D_802f60a8[];
 extern "C" S2 D_8038d1b4[];
 extern "C" const float sda2_m68cc;
-extern "C" u32 sda_m7508;
+extern "C" u32 sda13_m7508;
 static inline Hd *first(Q *q, u32 &k, const C4 *c0, f32 x, f32 y, u32 w, u32 ht)
 {
     k = q->x4 + 0x16;
@@ -86,7 +86,7 @@ void Radar_Init(Q *q, Hd **p, int idx, u32 n)
 
         Hd *hb;
         int a, b, c, d;
-        if (sda_m7508 == 3) { a = 0x1f; b = 0x1e; c = 0x21; d = 0x20; }
+        if (sda13_m7508 == 3) { a = 0x1f; b = 0x1e; c = 0x21; d = 0x20; }
         else { a = 0x1e; b = 0x21; c = 0x20; d = 0x1f; }
         u32 w2, h2;
         const C4 *cc;

@@ -7,7 +7,7 @@ struct RGBA { u8 r, g, b, a; };
 struct Blk { int w[16]; };
 struct Slot { char p[0x14]; RGBA col; int x18; Blk m; };
 struct A { Blk *x0; u8 b4; char p5[0x2a8 - 5]; u8 used[1]; };
-extern "C" int D_8031afb8[];
+extern "C" int trailBone_8031afb8[];
 extern "C" char sda_m662c;
 extern "C" void Random_range(char *, int, int);
 static inline void setcol(Slot *s, RGBA c) { s->col.r = c.r; s->col.g = c.g; s->col.b = c.b; s->col.a = c.a; }
@@ -30,5 +30,5 @@ extern "C" void ItemList_Show(A *a, int i, u8 flag) {
     }
     s = (Slot *)((char *)a + i * 0x54);
     setcol(s, c);
-    s->m = a->x0[D_8031afb8[i]];
+    s->m = a->x0[trailBone_8031afb8[i]];
 }

@@ -13,7 +13,7 @@ struct T { short x0; u16 x2; En *x4; };
 struct H { virtual void d0(); virtual void d1(); virtual void d2(); virtual void v14(V3 *, int); int x4; SoundRecord *x8; };
 struct R { int a, b; };
 extern "C" u8 sda_m6cbd;
-extern "C" u8 sda_m7d38;
+extern "C" u8 sda13_m7d38;
 extern "C" T sda_m6e30;
 extern "C" R sda_m6630;
 extern "C" SoundRecord *sda_m6d74;
@@ -33,7 +33,7 @@ static inline SoundTrigger2D *pick(L *p, int r) {
 extern "C" void Announcer_play_line(int idx);
 void Announcer_play_line(int idx) {
     if (sda_m6cbd == 0) return;
-    if (sda_m7d38 == 0) return;
+    if (sda13_m7d38 == 0) return;
     if (SoundStreams_IsPlaying(2)) return;
     if (SoundStreams_IsStarting(2)) return;
     {

@@ -1,11 +1,11 @@
 /* ResizeSimpleAction_dtor @ 800f84ec  EXACT with GC/2.7 -O4,s -str pool (clone of template t3.cpp @ 800f506c) */
 #include "match/ctx.h"
 struct V { int a[3]; void *vtbl; };
-extern "C" char D_80323310[];
+extern "C" char __vt__18ResizeSimpleAction[];
 extern "C" void __dt__6ActionFv(V *, int);
 extern "C" V *ResizeSimpleAction_dtor(V *t, short f) {
     if (t) {
-        t->vtbl = D_80323310;
+        t->vtbl = __vt__18ResizeSimpleAction;
         __dt__6ActionFv(t, 0);
         if (f > 0) operator delete(t);
     }

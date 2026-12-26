@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "match/entity_dtor.h"
 
-extern const char D_8033F2B8[];
+extern const char __vt__10D_8033f2b8[];
 
 Entity *Ent_HYDRA_TARGET_dtor(Entity *self, s16 flags) {
     if (self != NULL) {
-        self->vtbl = D_8033F2B8;
+        self->vtbl = __vt__10D_8033f2b8;
         Entity_8033a0b0_dtor(self);
         if (flags > 0) {
             Memory_Free(self);

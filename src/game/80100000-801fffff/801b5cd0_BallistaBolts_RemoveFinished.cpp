@@ -185,7 +185,7 @@ extern char D_8038d9e0[];
 
 extern void *sda13_m6a54;
 
-extern int sda13_m6948;
+extern int sda_m6948;
 
 extern char *sda13_m7538;
 
@@ -299,7 +299,7 @@ static inline void Rel(M *m, O *o, void *pool) {
 
     o->landed = 0;
 
-    sda13_m6948--;
+    sda_m6948--;
 
     o->next = m->free;
 

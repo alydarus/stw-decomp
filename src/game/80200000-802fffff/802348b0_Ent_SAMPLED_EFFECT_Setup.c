@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct O { char p[0x14]; char *name; V4 pos; char p28[8]; int handle; FxHandle *sound; PointCloud *cloud; } O;
 char D_8033ca10[] = "entity_classes_sampled_effect.cpp";
-extern int sda_m6a94;
+extern int sda13_m6a94;
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -52,7 +52,7 @@ static inline PointCloud *mctor(PointCloud *m, V4 *pts, u16 n) {
         setv(d, pts[i].x, pts[i].y, pts[i].z);
         m->indices[i] = i;
     }
-    sda_m6a94++;
+    sda13_m6a94++;
     return m;
 }
 void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n) {

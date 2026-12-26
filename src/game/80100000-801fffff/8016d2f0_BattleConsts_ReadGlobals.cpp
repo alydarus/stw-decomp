@@ -10,7 +10,7 @@ struct S {
 };
 struct KT { int x0; };
 extern "C" char D_803c5b88[];
-extern "C" bool sda_m6b88;
+extern "C" bool D_804790f8;
 extern "C" KT sda_m6ba8;
 extern "C" KT sda_m6b98;
 extern "C" int atoi(char *);
@@ -33,7 +33,7 @@ static inline u8 isid(char c) {
 static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
     char *p = D_803c5b88;
     char c;
-    sda_m6b88 = 0;
+    D_804790f8 = 0;
     *p = get(s);
     while (s->cur != s->limit) {
         if (*p == '#') {
@@ -42,7 +42,7 @@ static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
                 *ok = 0;
                 return 0;
             }
-            if (!sda_m6b88) {
+            if (!D_804790f8) {
                 while (s->cur != s->limit && get(s) != '\n') {}
             }
         }
@@ -55,7 +55,7 @@ static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
         p++;
         *p = get(s);
     }
-    { s8 k = *p; *p = 0; sda_m6b88 = k == '\n'; }
+    { s8 k = *p; *p = 0; D_804790f8 = k == '\n'; }
     return D_803c5b88;
 }
 static inline u8 isnum(char c) {
@@ -66,7 +66,7 @@ static inline u8 isnum(char c) {
 static inline int num(void *a, S *s, u8 cm, u8 *ok) {
     char *p = D_803c5b88;
     char c;
-    sda_m6b88 = 0;
+    D_804790f8 = 0;
     *p = get(s);
     while (s->cur != s->limit) {
         if (*p == '#') {
@@ -75,7 +75,7 @@ static inline int num(void *a, S *s, u8 cm, u8 *ok) {
                 *ok = 0;
                 return -1;
             }
-            if (!sda_m6b88) {
+            if (!D_804790f8) {
                 while (s->cur != s->limit && get(s) != '\n') {}
             }
         }
@@ -88,7 +88,7 @@ static inline int num(void *a, S *s, u8 cm, u8 *ok) {
         p++;
         *p = get(s);
     }
-    { int k = *p; *p = 0; sda_m6b88 = k == '\n'; }
+    { int k = *p; *p = 0; D_804790f8 = k == '\n'; }
     return atoi(D_803c5b88);
 }
 static inline int kw(void *a, S *s, u8 cm, u8 *ok) {
@@ -159,7 +159,7 @@ extern "C" void BattleConsts_ReadGlobals(O *o, S *s) {
             ver = rnum(o, s);
             break;
         }
-        if (!sda_m6b88) {
+        if (!D_804790f8) {
             while (s->cur != s->limit && get(s) != '\n') {
             }
         }

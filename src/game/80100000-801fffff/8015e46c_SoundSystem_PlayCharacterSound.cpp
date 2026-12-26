@@ -71,8 +71,8 @@ struct Table { u16 x0; u16 columns; Entry *entry;
 struct Player { virtual void d0(); virtual void d1(); virtual void d2(); virtual void Play(const V4 *, const Character *); int x4; SoundRecord *request; };
 extern "C" u8 sda13_m6cbd;
 extern "C" Table sda13_m6e20, sda13_m6e28;
-extern "C" SoundRecord *sda13_m6d7c;
-extern "C" Player *sda13_m6d78;
+extern "C" SoundRecord *sda_m6d7c;
+extern "C" Player *sda_m6d78;
 extern "C" void SoundSystem_StartPooled3D(SoundTrigger *, const V4 *, const Character *);
 
 // snd: the DOL copies the incoming id (r4) into r31 only after the enable-flag test (mr r31,r4 at +0x24) and still
@@ -96,20 +96,20 @@ extern "C" void SoundSystem_PlayCharacterSound(const Character *c, u32 snd0, int
     if (snd < 0xf) {
         SoundTrigger *s = sda13_m6e20.Pick(t, snd);
         if (!s) return;
-        sda13_m6d7c->index = 0x80000000 | ((t << 16) + snd);
-        sda13_m6d7c->b2 = 0;
-        sda13_m6d7c->starts = 1;
-        sda13_m6d7c->sound = s;
-        sda13_m6d7c->group = 3;
-        sda13_m6d7c->priority = s->priority;
-        sda13_m6d7c->falloff = s->falloff;
-        sda13_m6d7c->volume = s->full_volume;
-        sda13_m6d7c->range_squared = s->range_squared;
+        sda_m6d7c->index = 0x80000000 | ((t << 16) + snd);
+        sda_m6d7c->b2 = 0;
+        sda_m6d7c->starts = 1;
+        sda_m6d7c->sound = s;
+        sda_m6d7c->group = 3;
+        sda_m6d7c->priority = s->priority;
+        sda_m6d7c->falloff = s->falloff;
+        sda_m6d7c->volume = s->full_volume;
+        sda_m6d7c->range_squared = s->range_squared;
         if (s->falloff != 0.0f) {
-            f32 v = s->priority; f32 len = D_8044ac18.Position().Distance(pos); sda13_m6d7c->priority = v - len * s->falloff;
+            f32 v = s->priority; f32 len = D_8044ac18.Position().Distance(pos); sda_m6d7c->priority = v - len * s->falloff;
         }
-        sda13_m6d78->request = sda13_m6d7c;
-        sda13_m6d78->Play(&pos, c);
+        sda_m6d78->request = sda_m6d7c;
+        sda_m6d78->Play(&pos, c);
     } else {
         SoundTrigger *s = sda13_m6e28.Pick(t, snd - 0xf);
         if (s) SoundSystem_StartPooled3D(s, &pos, c);

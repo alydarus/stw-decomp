@@ -10,7 +10,7 @@ extern H4 sda2_m32cc;
 
 extern float sda2_m32c4;
 
-extern H4 sda_m7ba8, sda_m7ba0;
+extern H4 gB_804780d8, sda_m7ba0;
 
 extern float sda_m7bb4, sda_m7bb0, sda_m7bac;
 
@@ -30,13 +30,13 @@ void Bling_ResetColour(void) {
 
     sda_m7bb4 = sda2_m32c4;
 
-    sda_m7ba8.s[3] = 0;
+    gB_804780d8.s[3] = 0;
 
-    sda_m7ba8.s[2] = 0;
+    gB_804780d8.s[2] = 0;
 
-    sda_m7ba8.s[1] = 0;
+    gB_804780d8.s[1] = 0;
 
-    sda_m7ba8.s[0] = 0;
+    gB_804780d8.s[0] = 0;
 
     sda_m7ba0.s[0] = sda2_m32cc.s[0];
 

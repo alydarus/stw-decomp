@@ -49,7 +49,7 @@ extern Tuning D_803c2e54;
 extern char D_803c1e58[];
 extern char D_803c8678[];
 extern Obj *sda13_m7708;
-extern f32 sda13_m7704;
+extern f32 sda_m7704;
 extern char *sda13_m7504;
 extern int sda13_m6630;
 extern const float sda2_m796c;
@@ -220,7 +220,7 @@ static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret
             u8 k = o->stats->missile_defence;
             if (k != 0) hp = (int)((f32)hp * ((100.0f - (f32)k) / 100.0f));
         }
-        if (IsPlayer(o)) hp = Round(sda13_m7704 * (f32)(int)((f32)hp * D_803c2e54.x2d28 + 0.5f));
+        if (IsPlayer(o)) hp = Round(sda_m7704 * (f32)(int)((f32)hp * D_803c2e54.x2d28 + 0.5f));
     }
     return hp;
 }

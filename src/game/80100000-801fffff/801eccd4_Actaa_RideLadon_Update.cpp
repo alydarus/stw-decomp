@@ -45,7 +45,7 @@ extern char D_803c76ec[];
 signed char sda13_m673c;
 int sda13_m6740;
 extern char *sda13_m7708;
-extern signed char sda13_m7939;
+extern signed char sda_m7939;
 extern const float sda2_m4920;
 extern const float sda2_m4928;
 extern const float sda2_m4978;
@@ -112,9 +112,9 @@ extern "C" void Actaa_RideLadon_Update(E *e)
     c.m[1][3] = sda2_m4978;
     c.m[2][3] = sda2_m4978;
     e->activity.owner->xform = c;
-    if (!sda13_m7939) {
+    if (!sda_m7939) {
       Ident(&D_8034c0fc);
-      sda13_m7939 = 1;
+      sda_m7939 = 1;
     }
     a = D_8034c0fc;
     o = e->activity.owner;

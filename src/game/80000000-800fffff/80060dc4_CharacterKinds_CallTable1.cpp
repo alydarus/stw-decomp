@@ -6,11 +6,11 @@ typedef unsigned char u8;
 struct O { virtual void v0(); };
 extern O *D_803595d0[];
 int sda_m75c0;    /* index of the entry being run */
-extern u8 sda_m75c2;     /* number of entries */
+extern u8 cnt_804786be;     /* number of entries */
 extern "C" void CharacterMesh_UpdateViewTexMatrix();
 extern "C" void fn_8020a188();
 extern "C" void CharacterKinds_CallTable1() {
     CharacterMesh_UpdateViewTexMatrix();
-    for (sda_m75c0 = 0; sda_m75c0 < sda_m75c2; sda_m75c0++) D_803595d0[sda_m75c0]->v0();
+    for (sda_m75c0 = 0; sda_m75c0 < cnt_804786be; sda_m75c0++) D_803595d0[sda_m75c0]->v0();
     fn_8020a188();
 }

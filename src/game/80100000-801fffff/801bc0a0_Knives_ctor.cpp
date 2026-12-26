@@ -23,7 +23,7 @@ typedef struct { u32 count; int kind; int used; void *sprites; } P;
 typedef struct { Projectile *items; int free; int list; int live; int size; float speed; float gravity; void *vtbl; } Q;
 typedef struct { void *x0; } R;
 typedef struct { P pool; P emitter; Q projectiles; R *vectors; P pool3; int next3; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
-extern char D_8032f998[], D_8032f9fc[];
+extern char __vt__10B_8032f998[], D_8032f9fc[];
 extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void __ct__8Matrix44Fv(void);
@@ -62,7 +62,7 @@ O *__ct__6KnivesFv(O *o) {
     o->emitter.sprites = new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) ModelTint[n];
     for (i = 0; i < o->emitter.count; i++) {
     }
-    o->projectiles.vtbl = D_8032f998;
+    o->projectiles.vtbl = __vt__10B_8032f998;
     o->projectiles.items = 0;
     o->projectiles.free = 0;
     o->projectiles.list = 0;

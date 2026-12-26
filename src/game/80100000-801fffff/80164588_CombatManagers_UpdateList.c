@@ -7,7 +7,7 @@ typedef struct N { struct N *next; int x4; void (*cb)(struct N *); } N;
 typedef struct CombatModule { char p[8]; void (*f8)(struct CombatModule *); int xc; void (*f10)(struct CombatModule *); char p14[0x38 - 0x14]; short priority; } CombatModule;
 typedef struct { CombatManager *x0; } O;
 typedef struct { char p[0x13904]; u16 a; char p6[0x1390c - 0x13906]; u16 c; char pe[0x13912 - 0x1390e]; u16 b; } BIG;
-extern N *sda_m7078;
+extern N *gHead_80478c08;
 extern BIG D_8038f4f4;
 extern void CombatManagers_UpdateActive(O *);
 extern void UpdateTargets__14CombatManagersFv(O *);
@@ -51,7 +51,7 @@ static inline void fin(O *o) { CombatManager *e;
             CombatManager_LateUpdateModules(e);
         }
 }
-static inline void cbs(void) { N *n; for (n = sda_m7078; n != 0; n = n->next) n->cb(n); }
+static inline void cbs(void) { N *n; for (n = gHead_80478c08; n != 0; n = n->next) n->cb(n); }
 void CombatManagers_UpdateList(O *o)
 {
     cbs();

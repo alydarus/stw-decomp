@@ -2,8 +2,8 @@
    In the class table at 0x8032b780. */
 #include "match/ctx.h"
 
-extern int D_80479110;
+extern int sda13_m6b70;
 
 void Ent_CAMERA_Start(void) {
-    D_80479110 = 0;
+    sda13_m6b70 = 0;
 }

@@ -3,9 +3,9 @@
 extern char D_8035B330[];
 extern char D_8032369C[];
 extern char D_80331738[];
-extern s32 sda13_m7078;
+extern s32 gHead_80478c08;
 extern s32 sda13_m69c0;
-extern s32 sda13_m7010;
+extern s32 sda_m7010;
 /* looks up entity id k mod n of the table at +0x18 (length +0x1c) in the world */
 typedef struct IdTable { u8 x0[0x18]; s32 *ids; u32 count; } IdTable;
 //@ 80177288 Ent_MULTI_TRIGGER_GetMappedAt

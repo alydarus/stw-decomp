@@ -9,15 +9,15 @@ struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEnti
 struct HittableObject : UpdateListEntity { char p20[0x38 - 0x20]; int x38; HittableObject() { x38 = 0; } virtual ~HittableObject(); };
 struct Vec4 { char p[0x10]; Vec4(); };
 struct Ent_INANIMATE_OBJECT;
-extern Ent_INANIMATE_OBJECT *sda_m6450;
+extern Ent_INANIMATE_OBJECT *sda13_head;
 struct Ent_INANIMATE_OBJECT : HittableObject {
     char p3c[0x44 - 0x3c]; float x44; char p48[0x50 - 0x48]; int x50, x54, x58, x5c; char p60[8];
     Vec4 arr[0xc]; char p128[0x60]; Ent_INANIMATE_OBJECT *x188; Ent_INANIMATE_OBJECT *x18c;
     Ent_INANIMATE_OBJECT(); virtual ~Ent_INANIMATE_OBJECT();
 };
 Ent_INANIMATE_OBJECT::Ent_INANIMATE_OBJECT() : x50(0), x54(0), x58(0), x5c(0) {
-    x18c = sda_m6450;
-    sda_m6450 = this;
+    x18c = sda13_head;
+    sda13_head = this;
     x44 = 0.0f;
     x188 = 0;
 }

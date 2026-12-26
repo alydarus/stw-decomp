@@ -74,8 +74,8 @@ int Rng_int(Random *, int top);  /* 0 to top */
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 extern "C" {
 extern u8 sda_m6cbd;          /* sound is on */
-extern u8 sda_m6dba;          /* sound is paused */
-extern SoundStreamChannel **sda_m6db0;
+extern u8 D_80478ec6;          /* sound is paused */
+extern SoundStreamChannel **D_80478ed0;
 extern Random sda_m6630;
 extern Matrix D_8044ac18;     /* the camera */
 }
@@ -111,7 +111,7 @@ static inline void *Pick(SampleNode *s, int n) {
 }
 void SoundTrigger::Play(const Vector &at, int kind) {
     if (sda_m6cbd && samples) {
-        if (!sda_m6dba) {
+        if (!D_80478ec6) {
             u8 go;
             u8 c = chance;
             if (c == 100) go = 1;
@@ -127,15 +127,15 @@ void SoundTrigger::Play(const Vector &at, int kind) {
                     /* the DOL has this block twice, for a held channel and for none (0x8017f82c and 0x8017f878) */
                     group = kind;
                     switch (kind) {
-                    case 4: channel = sda_m6db0[0]; break;
-                    case 3: channel = sda_m6db0[1]; break;
+                    case 4: channel = D_80478ed0[0]; break;
+                    case 3: channel = D_80478ed0[1]; break;
                     }
                     if (channel) voice = channel->voice;
                 } else {
                     group = kind;
                     switch (kind) {
-                    case 4: channel = sda_m6db0[0]; break;
-                    case 3: channel = sda_m6db0[1]; break;
+                    case 4: channel = D_80478ed0[0]; break;
+                    case 3: channel = D_80478ed0[1]; break;
                     }
                     if (channel) voice = channel->voice;
                 }

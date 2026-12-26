@@ -3,7 +3,7 @@
 typedef unsigned int u32;
 typedef struct { char p[0x3c]; char path[0x13c - 0x3c]; u32 next_offset; void (*callback)(); void *address; void *callback_arg; int length; u32 result; } E;
 extern E D_8032ebc0[10];
-extern u32 sda_m6960;
+extern u32 sda13_m6960;
 extern char *strcpy(char *, const char *);
 extern int stricmp(const char *, const char *);
 extern int DVDConvertPathToEntrynum(const char *);
@@ -29,14 +29,14 @@ int FileStream_ReadNext(const char *path, void *a, int b, void (*c)(), void *d, 
     for (p = buf; *p; p++) {
         if (*p == 0x5c) *p = 0x2f;
     }
-    for (i = 0; i < sda_m6960; i++) {
+    for (i = 0; i < sda13_m6960; i++) {
         if (stricmp(D_8032ebc0[i].path, buf) == 0) break;
     }
     e = &D_8032ebc0[i];
-    if (i == sda_m6960) {
-        if (sda_m6960 == 10) return 0;
+    if (i == sda13_m6960) {
+        if (sda13_m6960 == 10) return 0;
         strcpy(e->path, buf);
-        sda_m6960++;
+        sda13_m6960++;
         DVDFastOpen(DVDConvertPathToEntrynum(e->path), e);
         e->next_offset = 0;
         e->callback = 0;

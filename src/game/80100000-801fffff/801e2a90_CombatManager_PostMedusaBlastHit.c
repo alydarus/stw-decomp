@@ -5,7 +5,7 @@
 #include "match/combat_manager.h"
 #include "match/B/ringm.h"
 
-extern char D_80302AC0[];
+extern char D_80302ac0[];
 void CombatManager_PostMedusaBlastHit(CombatManager *manager, struct BlastEntity *blast) {
     if (manager->active != 0) {
         struct Ring *r_ = (struct Ring *)&manager->ring;
@@ -13,7 +13,7 @@ void CombatManager_PostMedusaBlastHit(CombatManager *manager, struct BlastEntity
         s8 i_;
         s8 st_;
         s32 k_;
-        RING_POST_R(0x1000000, &D_80302AC0[0x1a2], s)    /* "+++...Failed to find a message??????" */
+        RING_POST_R(0x1000000, &D_80302ac0[0x1a2], s)    /* "+++...Failed to find a message??????" */
         ((MsgSlot *)s)->arg.blast = blast;
         ((MsgSlot *)s)->arg2.on = 1;
         s->flag = 1;

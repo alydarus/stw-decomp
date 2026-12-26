@@ -5,13 +5,13 @@
 /* constructor-like: sets the table pointer at +0xc, two flag bits of the owner (+4), then calls fn_80022bbc;
    field names are address names */
 struct Flags236 { u8 : 2; u8 b5 : 1; u8 : 2; u8 b2 : 1; u8 : 2; };
-extern char D_8033DF7C[];
+extern char __vt__19Actc7_AresPowerJump[];
 void *__dt__8ActivityFv(struct ActivityData *, int);
 
 struct ActivityData *Actc7_AresPowerJump_dtor(struct ActivityData *obj)
 {
     if (obj != 0) {
-        obj->vtbl = D_8033DF7C;
+        obj->vtbl = __vt__19Actc7_AresPowerJump;
         obj->owner->flags236.b2 = 1;
         obj->owner->flags236.b5 = 1;
         __dt__8ActivityFv(obj, 0);
