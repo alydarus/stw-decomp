@@ -8,7 +8,7 @@ BOOL _MetroTRK_Has_Framing; // UNUSED
 u8 TRK_Use_BBA;
 
 /* CTOR8: first 8 bytes of the DOL TU pool (80310b98) */
-void strpad_fn(void (*f)(const char*))
+void strpad_glue_fn(void (*f)(const char*))
 {
 	f("\0END%s\n");
 }
