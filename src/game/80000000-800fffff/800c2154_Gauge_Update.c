@@ -1,4 +1,4 @@
-/* 800c2154 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Gauge_Update */
+/* 800c2154 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Gauge_Update; polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -17,6 +17,7 @@ static inline int rnd(f32 t) {
     if (t >= 0.0f) return (int)(0.5f + t);
     return (int)(t - 0.5f);
 }
+/* polish: the last two vertices are written through P4 (x, y, z, w at +0xc), not as f32 + u32 at +0xc. The w store forms the vertex address again in its own block, as the DOL does (one shared pointer for all four stores is 11 words shorter). */
 void Gauge_Update(Bar *o) {
     Em *e;
     u32 kk;
@@ -64,8 +65,8 @@ void Gauge_Update(Bar *o) {
         k = o->n + 2;
         { Em *pp = o->em; u32 qq = k >> 4; k -= k & ~15; e = &pp[qq]; }
         kk = k * 16;
-        { f32 *v = (f32 *)((char *)e->buf + e->idx * 16 + kk); v[0] = x; v[1] = y; v[2] = 0.0f; *(u32 *)((char *)e->buf + e->idx * 16 + kk + 0xc) = hi << 16 | o->col; }
+        { P4 *v = (P4 *)((char *)e->buf + e->idx * 16 + kk); v->x = x; v->y = y; v->z = 0.0f; } { P4 *v = (P4 *)((char *)e->buf + e->idx * 16 + kk); v->w = hi << 16 | o->col; }
         x = (f32)(o->x - (lo >> 1));
-        { Em *f = e; k++; if (k == 16) { k = 0; f++; } { Em *e = f; { f32 *v = (f32 *)((char *)e->buf + e->idx * 16 + k * 16); v[0] = x; v[1] = y; v[2] = 0.0f; *(u32 *)((char *)e->buf + e->idx * 16 + k * 16 + 0xc) = lo << 16 | o->col; } } }
+        { Em *f = e; k++; if (k == 16) { k = 0; f++; } { Em *e = f; { P4 *v = (P4 *)((char *)e->buf + e->idx * 16 + k * 16); v->x = x; v->y = y; v->z = 0.0f; } { P4 *v = (P4 *)((char *)e->buf + e->idx * 16 + k * 16); v->w = lo << 16 | o->col; } } }
     }
 }
