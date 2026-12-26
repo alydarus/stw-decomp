@@ -1,4 +1,4 @@
-/* AreaAttack_HitCharacters @ 800ddb6c  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.3 Astra; starting draft: upstream context best clean draft) */
+/* AreaAttack_HitCharacters @ 800ddb6c  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.3 Astra; starting draft: upstream context best clean draft); polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5) */
 /* GC 800ddc90, 800ddcb4 and 800ddcc0-800ddccc give the byte strides and
  * the head pointer at +0x100. The grid lookup has no separate bounds check.
  * The offset is formed before the grid base is loaded (800ddcc0-800ddcc8), so the
@@ -25,6 +25,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+struct Cell { char p0[0x100]; Character *first; };    /* cell of the collision grid, as in 801cad60 and 80071c04 (+0x100 heads the list) */
 
 
 
@@ -75,7 +76,7 @@ extern "C" void AreaAttack_HitCharacters(Area *area)
     u32 maxZ = (u32)(int)(320.0f + hi.z) >> 4;
     for (u32 x = (u32)(int)(320.0f + lo.x) >> 4; x <= maxX; ++x) {
         for (u32 z = minZ; z <= maxZ; ++z) {
-            Character *body = *(Character **)(sda_m7538 + x * 0x2a80 + z * 0x110 + 0x100);
+            Character *body = ((Cell *)(sda_m7538 + x * 0x2a80 + z * 0x110))->first;
             while (body) {
                 if (area->f3c.b0 && !((1u << body->alliance_group) & D_8038ca98[(u8)area->alliance_group])) {
                     body = body->link.next;
