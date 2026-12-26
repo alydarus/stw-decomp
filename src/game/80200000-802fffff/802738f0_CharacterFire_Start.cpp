@@ -78,7 +78,7 @@ struct C5 { u16 a:5; u16 b:5; u16 c:5; u16 d:1; };
 #ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80275820, which constructs them */
 static C5 gc[5];
 static M44 D_804535e4;          /* fallback matrix */
-static V4 D_80453624;           /* x and y scale the ring */
+static struct { f32 x, y, z, w; } D_80453624;    /* x and y scale the ring; 80275820 sets it, so this file writes no initialiser */
 static SL a0[5];
 static SL a1[3];
 static SL a2[3];
