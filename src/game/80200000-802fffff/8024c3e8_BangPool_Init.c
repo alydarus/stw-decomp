@@ -12,7 +12,6 @@ typedef struct { char *name; int sprites; } Kind;
 typedef struct { int key; int sprites; } Need;
 typedef struct { int count; char *need; } NeedList;
 typedef struct { char p0[4]; u16 capacity; u16 count; char *items; void **active; char store[0x1c]; Sprite sprite[2]; u32 pages; } O;
-extern const Kind D_8030c388[2];
 extern char D_8033d740[];
 extern void BangEffect_ctor(void);
 extern void BangEffect_dtor(void);
@@ -28,8 +27,11 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
 "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4",
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
-"COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_projectile", "app_smoke", "GC_HW2_Release_Prefix.h"
+"COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
+/* the sprite sheets of the pool and how many sprites of each an item takes */
+const Kind D_8030c388[2] = { { "app_projectile", 32 }, { "app_smoke", 2 } };
+static const char *const post_[] = { "GC_HW2_Release_Prefix.h" };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void BangPool_Init(O *o, u16 key, const SpriteArray *sprites) {
     int off;

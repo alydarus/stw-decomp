@@ -9,7 +9,6 @@ typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; char *pool; void **item; char sprites[0x1c]; Rec slot[2]; u32 page_count; void **pages; } O;
-extern const K D_80306288[2];
 char D_80338a48[] = "sirjanus_deathfog_effect.cpp";
 extern void DeathfogField_ctor(void);
 extern void DeathfogField_dtor(void);
@@ -28,8 +27,11 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
 "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4",
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
-"COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_smoke", "app_glowballs", "GC_HW2_Release_Prefix.h"
+"COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
+/* the sprite sheets of the pool and how many sprites of each an item takes */
+const K D_80306288[2] = { { "app_smoke", 80 }, { "app_glowballs", 40 } };
+static const char *const post_[] = { "GC_HW2_Release_Prefix.h" };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void DeathfogPool_Init(O *o, u16 key, const Cfg *cfg) {
     int off;

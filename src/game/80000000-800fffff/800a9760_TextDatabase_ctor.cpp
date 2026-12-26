@@ -33,7 +33,6 @@ struct String { int a; };
 struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
 struct Text { int language; int x4; char *strings; int file_name, key_text, keys, file_text, text_text, texts; };
 extern char D_8031bcc0[];
-extern char *D_8031bc8c[];    /* the language names */
 extern char D_80361984[];
 extern char D_802f59a0[];
 extern "C" void __ct__10UNI_STRINGFPCc(String *, char *);
@@ -53,18 +52,11 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-/* text of the functions that come before this one in the file, in pool order from 0x802f5b12 */
-static const char *earlierText[9] = {
-    "English",
-    "French",
-    "German",
-    "Italian",
-    "Spanish",
-    "Japanese",
-    "Polish",
-    "Czech",
-    " ",
+/* the languages: folder names in the text and font files, by the number of the language; the ninth is English again */
+char *D_8031bc8c[9] = {
+    "English", "French", "German", "Italian", "Spanish", "Japanese", "Polish", "Czech", "English",
 };
+static const char *earlierText[1] = { " " };
 /* copies s to d */
 static inline void StrCopy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);

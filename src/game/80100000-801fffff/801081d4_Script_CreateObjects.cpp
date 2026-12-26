@@ -14,10 +14,10 @@ static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1",
     "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-static const char *comparisonName[6] = {
+extern "C" const char *D_80323264[6] = {
     "<", ">", "=", "<=", ">=", "!=",
 };
-static const char *operatorName[4] = {
+extern "C" const char *D_8032327c[4] = {
     "+", "-", "*", "/",
 };
 static const char *earlierText[108] = {
@@ -36,7 +36,6 @@ static const char *earlierText[108] = {
     "FORMAT_CARD", "LOAD", "SAVE", "LOAD_CONFIG", "SAVE_CONFIG", "DELETE_SAVE", "PLAY_MPEG", "PLAY_LOOPED_MPEG",
     "PLAY_FULLSCREEN_MPEG", "STOP_MPEG", "STOP_SPEECH", "PLAY", "STREAM", "CHECK_REMOVAL", "END_CHECK", "$", "SPEAK",
 };
-extern const char *D_8032327c[4];    /* operatorName */
 
 struct Text;
 struct String { Text *text; };    /* counted wide string (80007f3c, 80007d68, 80007e84, 80007fb4) */
