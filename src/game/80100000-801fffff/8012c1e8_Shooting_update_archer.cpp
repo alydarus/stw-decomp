@@ -12,7 +12,7 @@
  *   then Character_IsShotClear (Xbox 0xb25c0) when the flag is set, then the aim (800221ac, Xbox 0x8cfc0);
  * - 0x5b: activity bits 0x20 or 0x40, read from the owner (Xbox 0xb2ac6 reads them from the owner too), the
  *   timer test, then the shot (8002220c, Xbox 0x8cfe0) with the time of Xbox 0xb2340 (stored at +0xc and
- *   reloaded) and the count of Xbox 0xb22e0 (BattleStats missile_rof times 0.1, Rng_int on sda_m6630);
+ *   reloaded) and the count of Xbox 0xb22e0 (BattleStats missile_interval_tenths times 0.1, Rng_int on sda_m6630);
  *   failing Character_IsShotClear sets +8 to 10 and returns 0.
  * Rng_float/Rng_int take the generator's address in r3 (8015e8dc, 80206100/80206120 forward it). */
 /* Review (GPT-6.2 Astra): GC 80022228/58 forward the target pointer. 80022180/800221e0/80022250 read activity+0x80. The signed rate is the shared BattleStats byte +0x6a (extsb at 8012c3f8). */
@@ -82,7 +82,7 @@ struct T_8012c1e8 {
     }
     void update_shots()
     {
-        f32 k = 0.1f * (s8)owner->health.stats->missile_rof;
+        f32 k = 0.1f * (s8)owner->health.stats->missile_interval_tenths;
         if (k > 0.0f)
             shots = Rng_int(&sda_m6630, sda_m8000 * k) + 1;
         else

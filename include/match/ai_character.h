@@ -10,7 +10,7 @@
  * +0x34c health_mode (Health.mode); +0x353 melee_limit: how many may attack it hand to hand, from member_count (800a1650, 80140e48);
  *   +0x355 shooter_count (8012bdcc); +0x428 token_count: attackers entered in the six melee places (80140e48)
  * +0x42c member_count: characters placed in its eight groups (800a13dc); +0x430 flags430 / +0x434 attacker_num_sum: sum of their
- *   EFFECTIVE_ATTACKER_NUM, b0 = at least IDEAL_MIN_ATTACKERS, b1 = twice that (80125968); +0x438 rival: farthest of them (800a026c)
+ *   EFFECTIVE_ATTACKER_NUM, b0 = at least IDEAL_MIN_ATTACKERS, b1 = twice that (80125968); +0x438 farthest_attacker: farthest of them (800a026c)
  * +0x43c next, +0x444 group, +0x445 slot: place in the target's groups (800a13dc, 800a2594); +0x44c flags44c (80138374)
  * +0x450 path (Path of 8008ad54), +0x4fb has_goal (800ed4c0; Path +0xab, set by 8008cd7c)
  * +0x520 crowd, +0x52c next_in_crowd: group of characters, 0x20 bytes {first, key, index, count, max_count, attackers from

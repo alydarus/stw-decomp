@@ -29,7 +29,7 @@ O *Activity_ImpactAnim_dtor(O *o) {
         Character *e;
         o->base.vtbl = __vt__19Activity_ImpactAnim;
         o->base.owner->flags233.b7 = 0;
-        o->base.owner->phys_enabled = 1;
+        o->base.owner->gravity_enabled = 1;
         o->base.owner->flags236.b5 = 0;
         e = o->base.owner;
         if (e->anim.clip_id == 0x90) {

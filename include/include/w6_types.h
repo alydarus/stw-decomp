@@ -22,7 +22,7 @@ struct BattleStats {
     float walk_start_delay; /* 0x024 [D] WALK_START_DELAY (0x61) */
     float locomotion_speed; /* 0x028 [D] LOCOMOTION_SPEED (0x62) */
     float attack_speed; /* 0x02c [D] ATTACK_SPEED (0x63) */
-    float block_danger_range_sq; /* 0x030 [D] BLOCK_DANGER_RANGE (0x72), squared by 8016e894 */
+    float block_danger_range_sq; /* 0x030 [D] BLOCK_DANGER_RANGE (0x72) */
     float gore_cloud; /* 0x034 [D] GORE_CLOUD (0x87) */
     float gore_spurt; /* 0x038 [D] GORE_SPURT (0x86) */
     uchar gore_colour_r; /* 0x03c [D] GORE_COLOUR (0x88) */
@@ -52,7 +52,7 @@ struct BattleStats {
     uchar missile_skill; /* 0x067 [D] MISSILE_SKILL (0x75) */
     uchar missile_damage; /* 0x068 [D] MISSILE_DAMAGE (0x76) */
     uchar missile_defence; /* 0x069 [D] MISSILE_DEFENCE (0x77) */
-    char missile_rof; /* 0x06a [D] MISSILE_ROF (0x7e) */
+    char missile_interval_tenths; /* 0x06a [D] MISSILE_ROF (0x7e) */
     uchar armour_value; /* 0x06b [D] ARMOUR_VALUE (0x78) */
     uchar flanking_type; /* 0x06c [D] FLANKING_TYPE (0x79) */
     uchar secondary_flanking_type; /* 0x06d [D] SECONDARY_FLANKING_TYPE (0x7a) */
@@ -63,7 +63,7 @@ struct BattleStats {
     uchar prefered_time_in_melee; /* 0x072 [D] PREFERED_TIME_IN_MELEE (0x80) */
     uchar ideal_min_attackers; /* 0x073 [D] IDEAL_MIN_ATTACKERS (0x81) */
     uchar effective_attacker_num; /* 0x074 [D] EFFECTIVE_ATTACKER_NUM (0x82) */
-    char attack_selection_num_frames; /* 0x075 [D] ATTACK_SELECTION_NUM_FRAMES (0x83) */
+    char attack_checks_per_frame; /* 0x075 [D] ATTACK_SELECTION_NUM_FRAMES (0x83) */
     uchar experience; /* 0x076 [D] EXPERIENCE (0x84) */
     uchar flags_77; /* 0x077 [D] bit-field byte */
     uchar flags_78; /* 0x078 [D] bit-field byte */
@@ -178,7 +178,7 @@ struct Character {
     float grav_y; /* 0x038 [D] -30.0 set by ctor */
     float grav_z; /* 0x03c [D]  */
     uchar _pad_040[0x4];
-    uchar phys_enabled; /* 0x044 [I] ctor sets 1 */
+    uchar gravity_enabled; /* 0x044 [I] ctor sets 1 */
     uchar _pad_045[0x3];
     float basis_xx; /* 0x048 [I] ctor sets (1,0,0,1) */
     float basis_xz; /* 0x04c [I]  */

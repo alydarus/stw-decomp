@@ -1,6 +1,6 @@
 /* 80012874 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__10Act1e_RollFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
-/* Character+0x44 is phys_enabled in include/character_generated.h. GC 80040bec tests it before integrating motion. */
+/* Character+0x44 is gravity_enabled in include/character_generated.h. GC 80040bec tests it before integrating motion. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
@@ -18,5 +18,5 @@ struct Act1e_Roll : Activity {    /* vtable 0x80311654 */
 };
 Act1e_Roll::~Act1e_Roll() {
     owner->flags233.b7 = 0;
-    owner->phys_enabled = 1;
+    owner->gravity_enabled = 1;
 }

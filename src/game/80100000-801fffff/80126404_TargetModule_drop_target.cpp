@@ -8,7 +8,7 @@
  * count and updates both threshold bits. GC 801264a0..8012651c keeps the target in r7.
  * BattleStats::effective_attacker_num is uchar in battlestats_generated.h but used as s8 here
  * (GC extsb at 801264b0, Xbox movsx at 0xc5e70). The comparison is unsigned on both platforms.
- * Grey area: infer get_rival() for the read and a direct clear from DropTarget in context/801265e4.md:335.
+ * Grey area: infer get_farthest_attacker() for the read and a direct clear from DropTarget in context/801265e4.md:335.
  * GC 80126530..48 repeats at 8012749c, 801276cc and 80128160. The bytes do not establish const qualification. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -39,7 +39,7 @@ struct Crowd {
 
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
-    Character *get_rival() const { return health.rival; }
+    Character *get_farthest_attacker() const { return health.farthest_attacker; }
     Crowd *get_crowd() { return (Crowd *)crowd; }
     HealthFns *get_health() { return (HealthFns *)&health; }
 };
@@ -84,8 +84,8 @@ void TargetModule_drop_target(TargetModule *o)
         o->target->get_health()->lower_attacker_num(o->owner->health.stats->effective_attacker_num);
         o->f74.b6 = 1;
         o->scan_timer = 0.0f;
-        if (o->target->get_rival() == o->owner) {
-            o->target->health.rival = 0;
+        if (o->target->get_farthest_attacker() == o->owner) {
+            o->target->health.farthest_attacker = 0;
         }
     }
     o->f74.b0 = 1;

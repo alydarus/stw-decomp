@@ -18,7 +18,7 @@ struct AnimPlayer {
 struct Character {
     char p0[0x14];
     Vec4 pos;
-    char p24[0x20]; u8 phys_enabled; char p45[0xb]; f32 yaw; char p54[0x68];
+    char p24[0x20]; u8 gravity_enabled; char p45[0xb]; f32 yaw; char p54[0x68];
     Bits *progress; char pc0[4]; int char_type; char pc8[0x18];
     AnimPlayer anim; char p1b4[0x10];
     u8 yawChanged; char p1c5[0x43]; Vec4 moveGoal; char p218[0x1b];
@@ -50,7 +50,7 @@ void Activity::SetMoveGoal(const Vec4 &goal) { owner->SetMoveGoal(goal); }
 SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, set, Shared_AnimPlayer, skeleton) && AT(AnimPlayer, frame, Shared_AnimPlayer, frame) && AT(AnimPlayer, time, Shared_AnimPlayer, time) &&
     AT(AnimPlayer, speed, Shared_AnimPlayer, speed) && AT(AnimPlayer, loopStart, Shared_AnimPlayer, loop_start) && AT(AnimPlayer, loopEnd, Shared_AnimPlayer, loop_length) &&
     AT(AnimPlayer, loopEndFrame, Shared_AnimPlayer, loop_end_frame) && AT(AnimPlayer, id, Shared_AnimPlayer, clip_id) && AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
-SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, phys_enabled, Shared_Character, phys_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, gravity_enabled, Shared_Character, gravity_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
     AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
     AT(Character, yawChanged, Shared_Character, yaw_changed) && AT(Character, moveGoal, Shared_Character, move_goal) && AT(Character, flags233, Shared_Character, flags233) &&
     AT(Character, flags234, Shared_Character, flags234) && AT(Character, flags235, Shared_Character, flags235) && AT(Character, flags236, Shared_Character, flags236) &&

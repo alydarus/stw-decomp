@@ -11,7 +11,7 @@ void Order_Death_UpdateGrounded(O *o) {
     if (o->f2 && !o->f0 && o->owner->corpse_time > sda2_m42c0) {
         if ((void *)o->owner != sda13_m7708 && !o->f4) {
             o->f0 = 1;
-            OnActorFinished__13Ent_CHARACTERFP9CharacterUc(((void *)o->owner->spawner), o->owner, 0);
+            OnActorFinished__13Ent_CHARACTERFP9CharacterUc(((void *)o->owner->spawn_point), o->owner, 0);
             switch (o->owner->char_type) {
             case 0x39: case 0xf: o->f7 = 0; break;
             default: o->f7 = 1;

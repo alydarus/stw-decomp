@@ -34,7 +34,7 @@ typedef struct Character {
     V4 pos;                         /* 0x014 */
     V4 vel;                         /* 0x024 p += v dt + g dt^2 / 2 (80040bec) */
     V4 gravity;                     /* 0x034 y = -30 */
-    u8 phys_enabled;                /* 0x044 0: no gravity, 80040bec moves by the speed alone */
+    u8 gravity_enabled;             /* 0x044 0: 80040bec moves by the speed alone */
     u8 x45[3];
     f32 sin_yaw;                    /* 0x048 (80040bec) */
     f32 cos_yaw;                    /* 0x04c */
@@ -50,7 +50,7 @@ typedef struct Character {
     struct PlayerProgress *progress;    /* 0x0bc player only */
     struct PowerState *power;       /* 0x0c0 power bar and rage meter */
     int char_type;                  /* 0x0c4 CharacterType, 0 = Spartan */
-    struct SpawnDef *spawner;       /* 0x0c8 the spawn point (Ent_CHARACTER) that made it (table 8032c0f4) */
+    struct SpawnDef *spawn_point;   /* 0x0c8 the spawn point (Ent_CHARACTER) that made it (table 8032c0f4) */
     u8 xcc[0xe0 - 0xcc];
     AnimPlayer anim;                /* 0x0e0 */
     struct Skeleton **weapon_anims; /* 0x1c0 one set for each weapon (800441f8, 80056090) */

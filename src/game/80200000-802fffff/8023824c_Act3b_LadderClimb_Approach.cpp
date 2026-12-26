@@ -186,7 +186,7 @@ extern "C" u8 Act3b_LadderClimb_Approach(Act3b_LadderClimb *a) {
         s2 = (float)sin(heading);
         perSecond = PerSecond(m);
         a->base.owner->flags233.b7 = 1;
-        a->base.owner->phys_enabled = 0;
+        a->base.owner->gravity_enabled = 0;
         {
             Character *f = a->base.owner;
             V4 carried;

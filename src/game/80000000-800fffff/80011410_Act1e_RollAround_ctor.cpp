@@ -121,7 +121,7 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
     if (dir_) setanim(c, 0x26, 1);
     else setanim(c, 0x27, 1);
     c->flags233.b7 = 1;
-    c->phys_enabled = 0;
+    c->gravity_enabled = 0;
     if (has) {
         /* aim: distance to the target, leap speed over the animation length */
         f32 dx, dy, dz, ww, d2, dur;

@@ -71,7 +71,7 @@ struct Character : EntityInterface {
     int progress;
     int power;
     int char_type;
-    int spawner;
+    int spawn_point;
     char pcc[0xe0 - 0xcc];
     ActorAnimView m0e0;
     char p230[0x232 - 0x230];
@@ -210,7 +210,7 @@ Character::Character() : char_type(0x55) {
     f308.a4 = 0;
     f234.a0 = 0;
     hang_time = 0;
-    spawner = 0;
+    spawn_point = 0;
     Activities_InitSlot(m24c, this);
     m0e0.xe8.x = 0.0f;
     m0e0.xe8.y = 1.0f;
@@ -350,7 +350,7 @@ SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, goal_area) && AT(S450, f76, Sha
 SAME_LAYOUT(Own, AT(Own, o, Shared_CellLink, self) && AT(Own, a, Shared_CellLink, cell) && AT(Own, b, Shared_CellLink, prev) &&
     AT(Own, c, Shared_CellLink, next) && sizeof(Own) == sizeof(Shared_CellLink));
 SAME_LAYOUT(Character, AT(Character, sin_yaw, Shared_Character, sin_yaw) && AT(Character, xform, Shared_Character, xform) && AT(Character, progress, Shared_Character, progress) &&
-    AT(Character, power, Shared_Character, power) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, spawner, Shared_Character, spawner) &&
+    AT(Character, power, Shared_Character, power) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, spawn_point, Shared_Character, spawn_point) &&
     AT(Character, m0e0, Shared_Character, anim) && AT(Character, alliance_group, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
     AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) && AT(Character, f236, Shared_Character, flags236) &&
     AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) &&

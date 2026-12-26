@@ -122,7 +122,7 @@ struct Ch : EntityInterface {
     PlayerProgress *progress;
     PowerState *power;
     int char_type;
-    int spawner;
+    int spawn_point;
     char pcc[0x188 - 0xcc];
     Skeleton *skeleton;
     Mtx44 *bones;

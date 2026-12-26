@@ -170,7 +170,7 @@ the same kind of helper, or the GC or Xbox build shows it; cite that address. A 
 is not evidence, and neither is "it only matches this way".
 
 **Plain getters in the AI / message family (2026-12-19).** A small `const` member that only returns one field, such as
-`Rival()` or `Mode()`, is accepted in this family (80126404 8012af04 801265e4 801271a0 80128000 80140e48 8013f270).
+`FarthestAttacker()` (then called `Rival()`) or `Mode()`, is accepted in this family (80126404 8012af04 801265e4 801271a0 80128000 80140e48 8013f270).
 Evidence: in 8013f270 the getter `Mode()` changes the instruction count (456 as in the DOL, 453 with the field read
 directly), so this code does use such getters. This replaces the stricter reading given earlier the same day in PR #144.
 

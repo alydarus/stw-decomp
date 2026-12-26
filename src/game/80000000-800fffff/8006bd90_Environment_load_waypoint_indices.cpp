@@ -6,7 +6,7 @@
 
 
 #include "match/ctx.h"
-/* Loads the map grid file: reads its size (big-endian), then the 40 x 40 cells, and notes the largest cell value. */
+/* Loads the map grid file: reads its size (little-endian), then the 40 x 40 cells, and notes the largest cell value. */
 
 typedef unsigned char u8;
 typedef unsigned int u32;

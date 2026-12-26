@@ -132,7 +132,7 @@ Leap2::Leap2(Character *c, Character *t, f32) : Activity(c, 30) {
     if (t) has = 1;
     dir = 1;
     c->flags233.b7 = 1;
-    c->phys_enabled = 0;
+    c->gravity_enabled = 0;
     if (c->flags239.b6) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
     SoundSystem_PlayCharacterSound(c, 0x2c, -1);
     if (wrap(Heading(c) - c->yaw, 6.2831855f) > 0.0f) dir = 0;

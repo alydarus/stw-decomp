@@ -57,7 +57,7 @@ typedef struct Health {
     Bits8 flags120;                 /* 0x120 b0: attacker_num_sum >= IDEAL_MIN_ATTACKERS, b1: twice that (80125968) */
     u8 x121[3];
     unsigned int attacker_num_sum;  /* 0x124 sum of their EFFECTIVE_ATTACKER_NUM (80126404) */
-    struct Character *rival;        /* 0x128 the farthest of them: 800a0130 picks him, 80125968 lets him go when a nearer one comes */
+    struct Character *farthest_attacker; /* 0x128 800a0130 picks him, 80125968 lets him go when a nearer one comes */
     /* its own place around the character it attacks */
     struct Character *group_next;   /* 0x12c (800a2608) */
     struct Character *group_prev;   /* 0x130 */

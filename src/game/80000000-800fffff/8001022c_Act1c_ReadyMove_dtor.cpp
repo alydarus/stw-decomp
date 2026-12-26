@@ -1,5 +1,5 @@
 /* 8001022c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Act1c_ReadyMoveFv */
-/* Field names: phys_enabled (character_generated.h). */
+/* Field names: gravity_enabled (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -30,7 +30,7 @@ struct Act1c_ReadyMove : BowActivity {    /* vtable 0x80311690 */
 };
 Act1c_ReadyMove::~Act1c_ReadyMove() {
     ((CharacterFns *)owner)->EndLock();
-    owner->phys_enabled = 1;
+    owner->gravity_enabled = 1;
     owner->flags5d0.b1 = 0;
     owner->state30c.b7 = 0;
     if (x14 == 2) {

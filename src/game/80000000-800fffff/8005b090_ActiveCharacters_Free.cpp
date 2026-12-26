@@ -7,7 +7,7 @@
 typedef unsigned char u8; typedef unsigned int u32;
 struct W { char p[0x50]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual ~W(); };
 struct G { int x0; u8 b4; };
-struct O { char p[8]; char x8[4]; u32 xc; int x10; char order[0x24 - 0x14]; W *x24[0x20]; u32 kind_count; int kinds[0x55]; int per_kind[0x55]; int per_type[0x55];
+struct O { char p[8]; char x8[4]; u32 xc; int x10; char spawned_in_post_update[0x24 - 0x14]; W *x24[0x20]; u32 kind_count; int kinds[0x55]; int per_kind[0x55]; int per_type[0x55];
     short h4a4, h4a6, h4a8, h4aa, h4ac, h4ae; char p4b0[8]; int first_free, last_free, free_count, first_corpse; int *corpse_link;
     void clear() {
         for (u32 i = 0; i < kind_count; i++) {
@@ -37,7 +37,7 @@ void ActiveCharacters_Free(O *o) {
     EntityManager_Free(D_8035b330);
     if (o->xc != 0) {
         CharacterArray_Free(o->x8);
-        Free__11EffectArrayFv(o->order);
+        Free__11EffectArrayFv(o->spawned_in_post_update);
     }
     o->clear();
     for (int k = 0; k < 0x55; k++) {
