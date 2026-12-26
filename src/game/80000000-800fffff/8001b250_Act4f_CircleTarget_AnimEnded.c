@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK NextOrIdle__18Act4f_CircleTargetFv(void *);
 
-void Act4f_CircleTarget_AnimEnded(void *arg0) {
+void AnimEnded__18Act4f_CircleTargetFv(void *arg0) {
     NextOrIdle__18Act4f_CircleTargetFv(arg0);
 }

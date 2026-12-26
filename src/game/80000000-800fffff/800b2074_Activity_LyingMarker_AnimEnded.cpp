@@ -44,7 +44,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
     MatrixBlock_StartClip(&owner->anim, &owner->anim);
 }
 
-extern "C" void Activity_LyingMarker_AnimEnded(OwnActivity *a)
+extern "C" void AnimEnded__20Activity_LyingMarkerFv(OwnActivity *a)
 {
     Character *owner = a->base.owner;
     float end = clip_end(owner, owner->anim.clip_id);

@@ -24,7 +24,7 @@ static inline void Play(Character *u, int anim, f32 speed, bool loop) {
     }
     MatrixBlock_StartClip(&u->anim, &u->anim);
 }
-extern "C" void Act5f_AxeThrowRelease_AnimEnded(ActivityData *o) {
+extern "C" void AnimEnded__21Act5f_AxeThrowReleaseFv(ActivityData *o) {
     if (o->owner->anim.clip_id == 221) {
         Character_SetHeldMissile(o->owner, 2);
         o->flags.half.f1 = 1;

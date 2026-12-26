@@ -14,7 +14,7 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void Act33_RunToAttack_Update(O *o) {
+void Update__17Act33_RunToAttackFv(O *o) {
     Character *e;
     V4 t;
     V4 v;

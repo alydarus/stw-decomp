@@ -15,11 +15,11 @@ struct Activity {
     }
     void Init(int a0, int a1, u8 a2);
 };
-struct D_803117cc : Activity {
+struct Act00_FrameWait_v1 : Activity {
     virtual void d0();
-    D_803117cc(Character *o, int a, u8 b);
+    Act00_FrameWait_v1(Character *o, int a, u8 b);
 };
-D_803117cc::D_803117cc(Character *o, int a, u8 b) : Activity(o, 0) { Init(a, 0, b); }
+Act00_FrameWait_v1::Act00_FrameWait_v1(Character *o, int a, u8 b) : Activity(o, 0) { Init(a, 0, b); }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

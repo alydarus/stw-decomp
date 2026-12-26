@@ -1,4 +1,5 @@
 /* 80016620 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__10Act37_JumpFv */
+/* Class table 803117e0: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -24,11 +25,11 @@ struct CharacterFns : Character {
     }
 };
 struct Act37_Jump : Activity {    /* vtable 0x803117E0 */
+    virtual ~Act37_Jump();
     int x10;
     FxHandle fx;
     virtual void Update();    /* 0x80015b7c */
     virtual void AnimEnded();    /* 0x80016174 */
-    virtual ~Act37_Jump();
 };
 Act37_Jump::~Act37_Jump() {
     Stop(&fx);

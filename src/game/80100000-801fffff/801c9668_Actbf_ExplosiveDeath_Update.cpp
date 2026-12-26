@@ -112,7 +112,7 @@ struct Actbf_ExplosiveDeath {
     void run_to_target();
 };
 
-extern "C" void Actbf_ExplosiveDeath_Update(Actbf_ExplosiveDeath *s) {
+extern "C" void Update__20Actbf_ExplosiveDeathFv(Actbf_ExplosiveDeath *s) {
     s16 hp;
 
     s->get_target();

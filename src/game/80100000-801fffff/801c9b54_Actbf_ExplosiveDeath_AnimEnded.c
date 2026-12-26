@@ -4,7 +4,7 @@
 /* restarts the owner's animation from frame 0 */
 void MatrixBlock_StartClip(u8 *, u8 *);
 
-void Actbf_ExplosiveDeath_AnimEnded(ActivityData *a) {
+void AnimEnded__20Actbf_ExplosiveDeathFv(ActivityData *a) {
     u8 *anim;
     Character *o;
 

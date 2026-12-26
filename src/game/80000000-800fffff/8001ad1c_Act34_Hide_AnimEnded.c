@@ -8,7 +8,7 @@ typedef struct {
     u8 x0_2 : 1;
 } Object_8001ad1c;
 
-void Act34_Hide_AnimEnded(Object_8001ad1c *p) {
+void AnimEnded__10Act34_HideFv(Object_8001ad1c *p) {
     p->x0_2 = 1;
     p->x0_1 = 1;
 }

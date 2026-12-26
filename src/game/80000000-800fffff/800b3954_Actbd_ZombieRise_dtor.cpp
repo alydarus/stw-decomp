@@ -1,4 +1,5 @@
 /* 800b3954 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__19Activity_ZombieRiseFv */
+/* Class table 8031c0dc: the class declares its destructor first, so the compiler writes the table with this source. */
 /* Character fields from character_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in
  * hand (cleared after the shot). */
 //CPP
@@ -37,11 +38,11 @@ struct World_m69c0 { char p0[0x1a8]; int rising_zombies; };
 extern World_m69c0 *sda_m69c0;
 extern "C" void ZombiesRising_Stop(int *, int *);
 struct Activity_ZombieRise : Activity {    /* vtable 0x8031C0DC */
+    virtual ~Activity_ZombieRise();
     int x10;
     Link link;
     virtual void Update();    /* 0x800b3a04 */
     virtual void AnimEnded();    /* 0x800b3b68 */
-    virtual ~Activity_ZombieRise();
 };
 Activity_ZombieRise::~Activity_ZombieRise() {
     if (link.def) FxHandle_stop(&link);

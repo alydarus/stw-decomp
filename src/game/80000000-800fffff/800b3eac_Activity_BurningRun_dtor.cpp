@@ -1,4 +1,5 @@
 /* 800b3eac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__19Activity_BurningRunFv */
+/* Class table 8031c0c8: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -33,6 +34,7 @@ struct Link : FxHandle {
     }
 };
 struct Activity_BurningRun : Activity {    /* vtable 0x8031C0C8 */
+    virtual ~Activity_BurningRun();
     Weapon *weapon;
     u32 weaponNumber;
     f32 x18;
@@ -41,7 +43,6 @@ struct Activity_BurningRun : Activity {    /* vtable 0x8031C0C8 */
     Link link;
     virtual void Update();    /* 0x800b4154 */
     virtual void AnimEnded();    /* 0x800b485c */
-    virtual ~Activity_BurningRun();
 };
 Activity_BurningRun::~Activity_BurningRun() {
     if (owner->char_type == 21) owner->flags239.b0 = 1;

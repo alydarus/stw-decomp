@@ -38,11 +38,11 @@ struct OwnActivity { void *p0; Character *actor; char p8[0x20 - 8]; int state; }
 extern "C" {
 void Character_ApplyDamage(Character *, int, Character *, int);
 void fn_80046ad0(Character *);
-void Activity_BurningRun_AnimEnded(OwnActivity *a);
+void AnimEnded__19Activity_BurningRunFv(OwnActivity *a);
 }
 static inline float ClipLength(const Character *a) { return a->anim.skeleton->anim_data[a->anim.clip_id]->length; }
 /* kind 0x15 stays at the last moment of its animation and is hurt; the others start over */
-void Activity_BurningRun_AnimEnded(OwnActivity *a) {
+void AnimEnded__19Activity_BurningRunFv(OwnActivity *a) {
     Character *actor = a->actor;
     if (actor->char_type == 0x15) {
         float end = ClipLength(actor) - 0.001f;

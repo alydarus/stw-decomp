@@ -1,4 +1,5 @@
 /* 800b1d94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__22Activity_ArrowOnGroundFv */
+/* Class table 8031c12c: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -15,9 +16,9 @@ struct ImpactBase : Activity { virtual void Update() = 0; virtual void AnimEnded
     virtual ~ImpactBase() { WHOLE_BYTE(owner->state30c) = 0; }
 };
 struct Activity_ArrowOnGround : ImpactBase {    /* vtable 0x8031C12C */
+    virtual ~Activity_ArrowOnGround();
     virtual void Update();    /* 0x800b1794 */
     virtual void AnimEnded();    /* 0x800b195c */
-    virtual ~Activity_ArrowOnGround();
 };
 Activity_ArrowOnGround::~Activity_ArrowOnGround() {
     owner->flags234.b1 = 0;

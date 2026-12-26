@@ -15,7 +15,7 @@ typedef struct {
     int frames, frame;
 } OwnActivity;
 
-void Act0c_Crouch_Update(OwnActivity *a) {
+void Update__12Act0c_CrouchFv(OwnActivity *a) {
     Character *c = a->owner;
     if (!c->flags236.b5 && !c->flags236.b3) c->flags236.b5 = 1;
     if (a->frame == a->frames) {

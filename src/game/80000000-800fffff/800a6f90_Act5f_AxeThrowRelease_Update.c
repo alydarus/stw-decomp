@@ -59,7 +59,7 @@ static inline int Round(float v) {
 }
 static inline float Wrap(float a) { return a - 6.2831855f * (float)Round(a / 6.2831855f); }
 /* turns an archer towards his target and lets the arrow go when the animation gets there */
-void Act5f_AxeThrowRelease_Update(Act5f_AxeThrowRelease *s) {
+void Update__21Act5f_AxeThrowReleaseFv(Act5f_AxeThrowRelease *s) {
     Character *t;
     if (sda_m729e == 0) {
         sda_m729f = 0;

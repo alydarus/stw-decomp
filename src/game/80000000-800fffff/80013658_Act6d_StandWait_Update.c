@@ -15,7 +15,7 @@ typedef struct {
     int frames, frame;
 } OwnActivity;
 
-void Act6d_StandWait_Update(OwnActivity *a) {
+void Update__15Act6d_StandWaitFv(OwnActivity *a) {
     Character *c = a->owner;
     if (!c->flags236.b5 && !c->flags236.b3) c->flags236.b5 = 1;
     if (a->frames <= 0) return;

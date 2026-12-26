@@ -45,7 +45,7 @@ void CameraState_SetAimHeading(G *, f32);
 void BowActivity_UpdateArrowEffect(O *);
 }
 
-extern "C" void Act1c_ReadyMove_Update(O *o) {
+extern "C" void Update__15Act1c_ReadyMoveFv(O *o) {
     Character *a;
     V3 d;
     u8 r = 0;

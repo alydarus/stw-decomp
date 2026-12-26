@@ -29,7 +29,7 @@ struct A1 : Activity {
     A1();
 };
 
-extern "C" void Actc1_Teleport_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__14Actc1_TeleportFv(A1 *a) {
     Character *o = a->owner;
     switch (o->anim.clip_id) {
     case 0xcf:

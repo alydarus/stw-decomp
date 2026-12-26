@@ -1,4 +1,5 @@
 /* 8002e324 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__14CharacterOrderFv */
+/* Class table 803145bc: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/entity_base.h"
@@ -23,7 +24,7 @@ struct Order : EntityInterface {
 };
 /* vtable 803145bc */
 struct CharacterOrder : Order {
-    virtual void Trigger(EntityInterface *who);    /* 0x8002eb34 */
     virtual ~CharacterOrder();
+    virtual void Trigger(EntityInterface *who);    /* 0x8002eb34 */
 };
 CharacterOrder::~CharacterOrder() {}

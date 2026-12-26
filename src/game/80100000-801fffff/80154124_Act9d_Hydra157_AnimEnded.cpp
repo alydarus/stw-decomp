@@ -4,7 +4,7 @@
 
 #include "match/G2/act3.h"
 struct A1 : Activity { A1(); };
-extern "C" void Act9d_Hydra157_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__14Act9d_Hydra157Fv(A1 *a) {
     Character *o = a->owner;
     if (o->anim.clip_id == 0xb6) loop(o, 0xe6);
     else rewind(o);

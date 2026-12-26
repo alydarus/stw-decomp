@@ -48,7 +48,7 @@ static inline void set_angle(Character *o, f32 v) {
 static inline void delta(const Character *from, const Character *to, f32 *dx, f32 *dz) {
     *dx = to->pos.x - from->pos.x; *dz = to->pos.z - from->pos.z;
 }
-extern "C" void Act67_NpcAttack_Update(Ac *a) {
+extern "C" void Update__15Act67_NpcAttackFv(Ac *a) {
     Character *o;
     bool ok;
     f32 dx, dz;

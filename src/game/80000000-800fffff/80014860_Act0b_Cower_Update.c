@@ -15,7 +15,7 @@ typedef struct {
     int frames, frame;
 } OwnActivity;
 
-void Act0b_Cower_Update(OwnActivity *a) {
+void Update__11Act0b_CowerFv(OwnActivity *a) {
     Character *c = a->owner;
     if (!c->flags236.b5 && !c->flags236.b3) c->flags236.b5 = 1;
     if (a->frame == a->frames) {

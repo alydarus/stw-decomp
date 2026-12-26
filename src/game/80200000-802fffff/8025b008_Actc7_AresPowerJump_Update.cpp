@@ -63,7 +63,7 @@ extern "C" double atan2(double, double);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Actc7_AresPowerJump *, f32 *);
 
 /* leap/charge controller: moves the owner towards goal at jump_speed, timed by the frame bytes of the current anim, and turns it that way */
-extern "C" void Actc7_AresPowerJump_Update(Actc7_AresPowerJump *s) {
+extern "C" void Update__19Actc7_AresPowerJumpFv(Actc7_AresPowerJump *s) {
     Character *o;
     AnimClip *q;
     o = s->base.owner;

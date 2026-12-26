@@ -44,7 +44,7 @@ static inline AnimClip *cur_move(Character *owner)
     return owner->anim.skeleton->anim_data[owner->anim.clip_id];
 }
 
-extern "C" void Act2d_SSSweepSequence_Update(Act2d_SSSweepSequence *attack)
+extern "C" void Update__21Act2d_SSSweepSequenceFv(Act2d_SSSweepSequence *attack)
 {
     AnimClip *move;
     Character *owner;

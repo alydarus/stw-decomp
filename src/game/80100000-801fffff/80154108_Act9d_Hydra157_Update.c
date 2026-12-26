@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 typedef struct { int x0; Character *target; } Object;
 
-void Act9d_Hydra157_Update(Object *o, f32 w) {
+void Update__14Act9d_Hydra157Fv(Object *o, f32 w) {
     Character *t = o->target;
     t->vel.x = 0.0f;
     t->vel.y = 0.0f;

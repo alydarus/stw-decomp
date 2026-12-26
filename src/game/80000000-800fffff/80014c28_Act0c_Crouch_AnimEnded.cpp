@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void Act0c_Crouch_AnimEnded(ActivityData *a) {
+extern "C" void AnimEnded__12Act0c_CrouchFv(ActivityData *a) {
     int st = a->owner->anim.clip_id;
     if (!Rng_int(&gRnd, 3)) {
         unsigned char ok = 0;

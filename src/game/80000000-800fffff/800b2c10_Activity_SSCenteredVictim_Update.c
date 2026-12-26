@@ -52,7 +52,7 @@ static inline M44 *bone_mtx(Character *c, int v)
     return &c->anim.bone_matrices[k];
 }
 
-void Activity_SSCenteredVictim_Update(Hold *h)
+void Update__25Activity_SSCenteredVictimFv(Hold *h)
 {
     int anim_id;
     if (h->target->activity.data.id != 0x26 || h->target->anim.clip_id == 0x1a) h->done = 1;

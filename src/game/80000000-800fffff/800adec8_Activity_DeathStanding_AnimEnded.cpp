@@ -46,7 +46,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
 
 extern "C" void fn_80046ad0(Character *);
 
-extern "C" void Activity_DeathStanding_AnimEnded(OwnActivity *a)
+extern "C" void AnimEnded__22Activity_DeathStandingFv(OwnActivity *a)
 {
     Character *owner = a->base.owner;
     int state = owner->anim.clip_id;

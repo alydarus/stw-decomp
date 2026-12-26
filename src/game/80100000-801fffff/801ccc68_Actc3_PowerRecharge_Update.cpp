@@ -26,7 +26,7 @@ static inline void set_angle(Character *o, f32 a) {
     if (o->yaw != a) o->yaw_changed = 1;
     o->yaw = a;
 }
-extern "C" void Actc3_PowerRecharge_Update(Ac *a) {
+extern "C" void Update__19Actc3_PowerRechargeFv(Ac *a) {
     if (a->at010 != 0 && a->at014 != a->at010->uid) a->at010 = 0;
     if (a->at010 != 0) {
         f32 ang = heading_to(a->base.owner, a->at010);

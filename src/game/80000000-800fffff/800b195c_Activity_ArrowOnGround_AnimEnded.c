@@ -25,7 +25,7 @@ static inline void setState(Character *a, int s, float d, float e, int loop) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-void Activity_ArrowOnGround_AnimEnded(O *o) {
+void AnimEnded__22Activity_ArrowOnGroundFv(O *o) {
     Character *a = o->base.owner;
     u8 ok = 0;
     if (a->flags23a.b1 && !a->flags233.b3) ok = 1;

@@ -39,7 +39,7 @@ static inline void replay(ActivityData *o) {
     fn_80046ad0(o->owner);
 }
 
-extern "C" void Activity_ArrowDeath_AnimEnded(ActivityData *o) {
+extern "C" void AnimEnded__19Activity_ArrowDeathFv(ActivityData *o) {
     switch (o->owner->anim.clip_id) {
     case 0xb9:
         replay(o);

@@ -75,8 +75,8 @@ struct O {
     u8 landed;
     u8 frozen;
 };
-extern "C" void Act90_KilledToStone_Update(O *o);
-void Act90_KilledToStone_Update(O *o)
+extern "C" void Update__19Act90_KilledToStoneFv(O *o);
+void Update__19Act90_KilledToStoneFv(O *o)
 {
     if (o->timer <= 0.0f) {
         Tactics_NotifyAttackAllowed(&o->base.owner->health, 1, 1);

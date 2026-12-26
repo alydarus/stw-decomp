@@ -18,7 +18,7 @@ typedef struct {
 } OwnActivity;
 extern f32 D_80360434[];
 
-void Act0d_Celebrate_Update(OwnActivity *a) {
+void Update__15Act0d_CelebrateFv(OwnActivity *a) {
     Character *c = a->owner;
     if (!c->flags236.b5 && !c->flags236.b3) c->flags236.b5 = 1;
     if (a->mode) return;

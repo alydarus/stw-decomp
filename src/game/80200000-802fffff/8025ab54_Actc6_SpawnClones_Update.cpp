@@ -26,8 +26,8 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
-extern "C" void Actc6_SpawnClones_Update(Actc6_SpawnClones *o);
-void Actc6_SpawnClones_Update(Actc6_SpawnClones *o) {
+extern "C" void Update__17Actc6_SpawnClonesFv(Actc6_SpawnClones *o);
+void Update__17Actc6_SpawnClonesFv(Actc6_SpawnClones *o) {
     if (!o->is_clone) {
         if (o->spawned) return;
         if (!o->spawns) return;

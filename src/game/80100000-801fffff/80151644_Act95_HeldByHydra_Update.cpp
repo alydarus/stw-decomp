@@ -42,7 +42,7 @@ static inline const OwnM44 &matrix(const OwnEntity *q, int value) {
     return q->bone_matrices[bone_index(q->skeleton, value)];
 }
 
-extern "C" void Act95_HeldByHydra_Update(O *o) {
+extern "C" void Update__17Act95_HeldByHydraFv(O *o) {
     if (!sda_m6e9c) {
         sda_m6ea0 = 16;
         sda_m6e9c = 1;

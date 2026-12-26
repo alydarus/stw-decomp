@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void Act5d_AxeThrowReady_AnimEnded(Activity *a) {
+extern "C" void AnimEnded__19Act5d_AxeThrowReadyFv(Activity *a) {
     Character *o;
     int st;
     do {

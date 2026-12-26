@@ -26,4 +26,4 @@ static inline void Play(Character *a, int motion, int loop) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-extern "C" void fn_80084370(Activity *p) { Play(p->owner, 0, 0); }
+extern "C" void AnimEnded__19Actca_StandAirborneFv(Activity *p) { Play(p->owner, 0, 0); }
