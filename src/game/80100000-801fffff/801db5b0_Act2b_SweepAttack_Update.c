@@ -30,7 +30,7 @@ void CombatActivity_CheckBlocked(Attack *);
 void Act2b_SweepAttack_turn_to_target(Attack *);
 void Act2b_SweepAttack_update_charge(Attack *);
 void CombatActivity_StartWeaponTrail(Attack *);
-void CombatActivity_AimAndStepToTarget(Attack *);
+void CombatActivity_FollowTarget(Attack *);
 void CombatActivity_SetState3(Attack *);
 void CombatActivity_PlaySwingSound(Attack *);
 u8 Act2b_SweepAttack_test_hits(Attack *, int);
@@ -56,7 +56,7 @@ void Act2b_SweepAttack_Update(Attack *attack)
     case 2:
         CombatActivity_StartWeaponTrail(attack);
         if (attack->swing) {
-            CombatActivity_AimAndStepToTarget(attack);
+            CombatActivity_FollowTarget(attack);
         }
         if (attack->base.owner->anim.time >= 0.05f * (f32)move->meta.impact.start_pain) {
             CombatActivity_SetState3(attack);
@@ -65,7 +65,7 @@ void Act2b_SweepAttack_Update(Attack *attack)
         break;
     case 3:
         if (attack->swing && attack->base.flags.half.f6 == 3) {
-            CombatActivity_AimAndStepToTarget(attack);
+            CombatActivity_FollowTarget(attack);
         }
         Act2b_SweepAttack_test_hits(attack, 0);
         if (attack->base.owner->anim.time >= move->meta.impact.impact_time) {

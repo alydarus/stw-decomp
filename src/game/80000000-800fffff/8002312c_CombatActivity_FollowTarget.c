@@ -1,4 +1,4 @@
-/* 8002312c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_AimAndStepToTarget */
+/* 8002312c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_FollowTarget */
 /* Field names: flags233 (character_generated.h); flags3e (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -30,7 +30,7 @@ static inline int nearest(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void sub(V4 *d, const V3 *a, const V3 *b, float w) { set4(d, a->x - b->x, a->y - b->y, a->z - b->z, w); }
-void CombatActivity_AimAndStepToTarget(Walk *o) {
+void CombatActivity_FollowTarget(Walk *o) {
     Character *e = o->base.owner;
     AnimTable *table = (AnimTable *)e->anim.skeleton;
     AnimClip *t = table->anim_data[e->anim.clip_id];

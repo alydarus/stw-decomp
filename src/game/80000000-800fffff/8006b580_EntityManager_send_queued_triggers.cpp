@@ -1,4 +1,4 @@
-/* EntityManager_flush_and_restore_checkpoint @ 8006b580  EXACT GC/2.7 - AI-generated (Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* EntityManager_send_queued_triggers @ 8006b580  EXACT GC/2.7 - AI-generated (Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Evidence: EntityManager_trigger (80066f40) puts (id, value) in the same ring through 80066ff4 while the byte at +0x3ed0 is set and otherwise calls
    the same virtual; this function empties that ring. Earlier note:
  * Flushes the deferred message queue: two parallel ring arrays (receiver id, value) of 2000 entries. Each message is
@@ -45,13 +45,13 @@ struct Dispatch {
     u8 deferring;
     u8 pd1;
     u8 ready;
-    u8 updating_or_flushing;
+    u8 flushing;
 };
 
 extern "C" {
 extern Character *sda_m7708;
 extern Cutscene D_8038d3c8;
-u8 GameState_BlocksTriggers(Cutscene *);
+u8 GameState_IsOver(Cutscene *);
 void Ent_CHECKPOINT_Restore(UpdateObject *);
 }
 
@@ -61,7 +61,7 @@ static inline void step(u32 &i) {
 }
 
 static inline void deliver(Dispatch *d, u32 id, u32 value) {
-    if (id && !sda_m7708->flags233.b1 && !GameState_BlocksTriggers(&D_8038d3c8) && d->ready && d->enabled) {
+    if (id && !sda_m7708->flags233.b1 && !GameState_IsOver(&D_8038d3c8) && d->ready && d->enabled) {
         if (d->deferring) {
             d->ids[d->tail] = id;
             d->values[d->tail] = value;
@@ -72,14 +72,14 @@ static inline void deliver(Dispatch *d, u32 id, u32 value) {
     }
 }
 
-extern "C" void EntityManager_flush_and_restore_checkpoint(Dispatch *d, UpdateObject *arg) {
+extern "C" void EntityManager_send_queued_triggers(Dispatch *d, UpdateObject *arg) {
     d->deferring = 0;
-    d->updating_or_flushing = 1;
+    d->flushing = 1;
     while (d->head != d->tail) {
         deliver(d, d->ids[d->head], d->values[d->head]);
         step(d->head);
     }
     Ent_CHECKPOINT_Restore(arg);
     d->deferring = 1;
-    d->updating_or_flushing = 0;
+    d->flushing = 0;
 }

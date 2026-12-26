@@ -1,6 +1,6 @@
 /* 8004c5d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMissileHit */
 /* Field names: battlestats_generated.h; character_generated.h; bone_map (skeleton_generated.h); activity_id (8003fa74
-   +0x24c..0x2cc); spawn_point (80044474 stores the class 8032c0f4 object that made the character). */
+   +0x24c..0x2cc); spawner (80044474 stores the class 8032c0f4 object that made the character). */
 //CPP
 #include "match/ctx.h"
 #include "match/anim_clip.h"
@@ -32,7 +32,7 @@ typedef struct Mtx { f32 m[16]; } Mtx;
 typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *owner; char p24[0x80 - 0x24]; char swarm[4]; } Cnt;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
-    char p4[2]; u16 uid; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawn_point; char pcc[0x188 - 0xcc];
+    char p4[2]; u16 uid; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawner; char pcc[0x188 - 0xcc];
     Tbl *skeleton; Mtx *bone_matrices; char p190[0x198 - 0x190]; f32 anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x233 - 0x1b0];
     Bits b233; Bits b234; Bits b235; char p236[0x23a - 0x236]; Bits b23a; char p23b[0x24c - 0x23b]; Bits b24c[2];
     char p24e[0x254 - 0x24e]; int activity_id; char p258[0x310 - 0x258]; Cfg *stats; char p314[0x31a - 0x314]; s16 health_hp;
@@ -342,7 +342,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
             CharacterNames_MakeName(D_803c1e58, buf, o->char_type, o->uid);
             s = buf;
         }
-        HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawn_point, s, fn_80049518(o), o->stats->max_health, sv, r);
+        HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawner, s, fn_80049518(o), o->stats->max_health, sv, r);
     }
     Character_SpawnBloodSpurt(o, dir, dead, type);
     kd = hard;
@@ -431,7 +431,7 @@ SAME_LAYOUT(Cfg, AT(Cfg, mass, Shared_BattleStats, mass) && AT(Cfg, impact_level
     AT(Cfg, experience, Shared_BattleStats, experience) && AT(Cfg, b77, Shared_BattleStats, flags77) && AT(Cfg, b78, Shared_BattleStats, flags78) &&
     AT(Cfg, p79, Shared_BattleStats, flags79) && AT(Cfg, b7a, Shared_BattleStats, flags7a) && AT(Cfg, b7b, Shared_BattleStats, flags7b));
 SAME_LAYOUT(Obj, AT(Obj, uid, Shared_Character, uid) && AT(Obj, progress, Shared_Character, progress) && AT(Obj, power, Shared_Character, power) &&
-    AT(Obj, char_type, Shared_Character, char_type) && AT(Obj, spawn_point, Shared_Character, spawn_point) && AT(Obj, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Obj, char_type, Shared_Character, char_type) && AT(Obj, spawner, Shared_Character, spawner) && AT(Obj, skeleton, Shared_Character, anim.skeleton) &&
     AT(Obj, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Obj, anim_time, Shared_Character, anim.time) && AT(Obj, anim_id, Shared_Character, anim.clip_id) &&
     AT(Obj, b233, Shared_Character, flags233) && AT(Obj, b234, Shared_Character, flags234) && AT(Obj, b235, Shared_Character, flags235) &&
     AT(Obj, b23a, Shared_Character, flags23a) && AT(Obj, b24c, Shared_Character, activity) && AT(Obj, activity_id, Shared_Character, activity.data.id) &&

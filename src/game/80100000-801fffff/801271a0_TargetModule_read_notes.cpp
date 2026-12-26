@@ -25,7 +25,7 @@ struct Crowd { Character *first; char p4[8]; u16 count; char pe[2]; u8 b10; char
 /* BattleStats::flags77 with its two-bit members (battle_stats_bits.h) */
 struct Flags77 { u8 unblockable_attacks : 2, explosive : 2, uninterruptible_attacks : 2, quick_retaliate : 1, instant_collision : 1; };
 /* getter, also used by 801265e4 */
-static inline Character *FarthestAttacker(Character *c) { return c->health.farthest_attacker; }
+static inline Character *Rival(Character *c) { return c->health.rival; }
 class Thing {
 public:
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
@@ -123,7 +123,7 @@ static inline void DropTarget(TargetModule *o) {
         t->health.flags120.b1 = t->health.attacker_num_sum >= t->health.stats->ideal_min_attackers * 2;
         o->flags74.b6 = 1;
         o->scan_timer = 0.0f;
-        if (FarthestAttacker(o->target) == o->owner) o->target->health.farthest_attacker = 0;
+        if (Rival(o->target) == o->owner) o->target->health.rival = 0;
     }
     o->flags74.b0 = 1;
     o->prev_target = o->target;

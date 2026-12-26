@@ -31,7 +31,7 @@ struct Owner {
     char p104[0x120 - 0x104];
     u8 c80 : 1, c40 : 1;
     char p121[7];
-    Character *farthest_attacker;
+    Character *rival;
 };
 extern "C" Character *Group_Refresh(AttackGroup *, u8 i, int);
 extern "C" void fn_800a2548(Owner *, s8 i);
@@ -60,7 +60,7 @@ extern "C" void Tactics_RefreshAllGroups(Owner *o)
     }
     if (best != 0) {
         if (o->c40) CombatManager_LeaveMelee(best->id, o->owner, 1);
-        else o->farthest_attacker = best;
+        else o->rival = best;
     }
     o->next_group = 0;
 }
@@ -70,4 +70,4 @@ extern "C" void Tactics_RefreshAllGroups(Owner *o)
 SAME_LAYOUT(Character, AT(Character, dist_sq, Shared_Character, health.dist_sq) && AT(Character, state, Shared_Character, health.slot) && AT(Character, id, Shared_Character, combat_mgr));
 SAME_LAYOUT(AttackGroup, AT(AttackGroup, character, Shared_AttackGroup, leader) && AFTER(AttackGroup, p4, Shared_AttackGroup, flags) && sizeof(AttackGroup) == sizeof(Shared_AttackGroup));
 SAME_LAYOUT(Owner, AT(Owner, owner, Shared_Health, owner) && AT(Owner, next_group, Shared_Health, next_group) && AT(Owner, slot, Shared_Health, groups) &&
-    AFTER(Owner, p104, Shared_Health, flags120) && AT(Owner, farthest_attacker, Shared_Health, farthest_attacker));
+    AFTER(Owner, p104, Shared_Health, flags120) && AT(Owner, rival, Shared_Health, rival));

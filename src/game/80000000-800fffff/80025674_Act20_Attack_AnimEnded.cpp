@@ -1,5 +1,5 @@
 /* 80025674 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func AnimEnded__12Act20_AttackFv */
-/* Field names: attack_speed (battlestats_generated.h); gravity_enabled, stats, yaw (character_generated.h). */
+/* Field names: attack_speed (battlestats_generated.h); gravity_enabled (shared/character.h); stats, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

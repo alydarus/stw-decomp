@@ -41,7 +41,7 @@ void SoundEvents_PlayOnCharacter(Tab *t, int idx, Player *p);
 void AreaAttack_MarkHit(O *p, void *a);
 }
 
-static inline void set_owner(O *o, Character *p) {
+static inline void set_target(O *o, Character *p) {
     o->owner = p;
     if (p)
         o->owner_uid = p->uid;
@@ -100,7 +100,7 @@ extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *
     o->hit_count = 0;
     o->landed_count = 0;
     if (p) {
-        set_owner(o, p);
+        set_target(o, p);
         o->alliance_group = o->owner->alliance_group;
         AreaAttack_MarkHit(o, o->owner);
     } else {

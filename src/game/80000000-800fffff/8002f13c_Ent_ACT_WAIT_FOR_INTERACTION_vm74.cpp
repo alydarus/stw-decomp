@@ -1,5 +1,5 @@
 /* Ent_ACT_WAIT_FOR_INTERACTION_vm74 @ 8002f13c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* Field names: spawn_point (80044474 stores the class 8032c0f4 object that made the character). */
+/* Field names: spawner (80044474 stores the class 8032c0f4 object that made the character). */
 /* class: the loader switch of 80067ad0 sends entity type 196 to 802712c4, which builds the class of vtable 80314324;
    Xbox switch 138791, case 137d89, names type 196 ET_ACT_WAIT_FOR_INTERACTION.
    vm74: slot +0x128 of that table. */
@@ -28,7 +28,7 @@ extern "C" void Character_ClearUseObject(Character *);
 /* undoes what the order put on the display and on the player */
 extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm74(Ent_ACT_WAIT_FOR_INTERACTION *o) {
     if (o->shown) {
-        Radar_UnmarkInteraction(sda_m7504->radar, o->owner->spawn_point);
+        Radar_UnmarkInteraction(sda_m7504->radar, o->owner->spawner);
         o->shown = 0;
         if (o->offered) {
             Character_ClearUseObject(sda_m7708);

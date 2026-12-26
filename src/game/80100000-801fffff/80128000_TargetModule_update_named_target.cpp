@@ -9,7 +9,7 @@
 
 #include "match/ctx.h"
 // Picks the opponent of a fighter again: lets go of the old one (o->x2c) when the hit unit is gone, or works out whether
-// it is near enough to fight. FarthestAttacker() and its use are those of 801271a0.
+// it is near enough to fight. Rival() and its use are those of 801271a0.
 
 
 typedef unsigned char u8;
@@ -22,9 +22,9 @@ struct R { char p0[0x73]; u8 ideal_min_attackers; s8 effective_attacker_num; }; 
 struct A {
     char p0[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0x233 - 0x20]; F8 flags233;
     char p234[0x310 - 0x234]; R *stats; char p314[0x31a - 0x314]; short hp; char p31c[4]; float dist_sq;
-    char p324[0x352 - 0x324]; F8 flags352; char p353[0x430 - 0x353]; F8 flags430; char p431[3]; u32 attacker_num_sum; struct A *farthest_attacker;
+    char p324[0x352 - 0x324]; F8 flags352; char p353[0x430 - 0x353]; F8 flags430; char p431[3]; u32 attacker_num_sum; struct A *rival;
     char p43c[0x520 - 0x43c]; Q *crowd;
-    A *FarthestAttacker() const { return farthest_attacker; }
+    A *Rival() const { return rival; }
 };
 struct B {
     char p0[0x128]; F8 flags128;
@@ -81,7 +81,7 @@ void TargetModule_update_named_target(O *o) {
             t->flags430.a1 = t->attacker_num_sum >= t->stats->ideal_min_attackers * 2;
             o->flags74.a6 = 1;
             o->scan_timer = 0.0f;
-            if (o->target->FarthestAttacker() == o->owner) o->target->farthest_attacker = 0;
+            if (o->target->Rival() == o->owner) o->target->rival = 0;
         }
         o->flags74.a0 = 1;
         o->prev_target = o->target;
@@ -135,5 +135,5 @@ SAME_LAYOUT(R, AT(R, ideal_min_attackers, Shared_BattleStats, ideal_min_attacker
 SAME_LAYOUT(A, AT(A, pos_x, Shared_Character, pos.x) && AT(A, pos_z, Shared_Character, pos.z) && AT(A, flags233, Shared_Character, flags233) &&
     AT(A, stats, Shared_Character, health.stats) && AT(A, hp, Shared_Character, health.hp) && AT(A, dist_sq, Shared_Character, health.dist_sq) &&
     AT(A, flags352, Shared_Character, health.flags42) && AT(A, flags430, Shared_Character, health.flags120) && AT(A, attacker_num_sum, Shared_Character, health.attacker_num_sum) &&
-    AT(A, farthest_attacker, Shared_Character, health.farthest_attacker) && AT(A, crowd, Shared_Character, crowd));
+    AT(A, rival, Shared_Character, health.rival) && AT(A, crowd, Shared_Character, crowd));
 SAME_LAYOUT(B, AT(B, flags128, Shared_CombatManager, flags128));

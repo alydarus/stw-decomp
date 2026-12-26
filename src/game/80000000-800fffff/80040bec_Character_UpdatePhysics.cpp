@@ -4,7 +4,7 @@
    The integration is Xbox 0xac960, a thiscall on the block at Character+0x14 (pos, vel, grav, enable byte): written as the
    method Phys::integrate(float dt), inlined here. Grey-area call (CONTRIBUTING "Rulings"): its local h = 0.5 * dt * dt is
    the value 0xac960 computes first and stores to the stack (0xac97b..0xac991) before both products.
-   Field names pos/vel/grav/gravity_enabled from include/include/character_generated.h; the rest are offsets.
+   Field names pos/vel/grav/phys_enabled from include/include/character_generated.h; the rest are offsets.
    Callees: cos/sin are the MSL 802d17a8/802d1d10; Character_UpdateCollisions is the C++ Character_UpdateCollisions__FP9Characterf, hence the struct name O. */
 /* Field names: activity, yaw (character_generated.h); yaw_cos, yaw_sin (80040bec: sine and cosine of the yaw);
    moveGoal (80041ecc). */
@@ -41,9 +41,9 @@ struct Phys {
     V4 pos;                 /* 0x14 */
     V4 vel;                 /* 0x24 */
     V4 grav;                /* 0x34 */
-    u8 gravity_enabled;        /* 0x44 */
+    u8 phys_enabled;        /* 0x44 */
     void integrate(float dt) {
-        if (gravity_enabled) {
+        if (phys_enabled) {
             float h = 0.5f * dt * dt;
             pos += vel * dt + grav * h;
             vel += grav * dt;

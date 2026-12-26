@@ -93,7 +93,7 @@ struct PositionalModule {
     Character *foe;
     char p40[8];
     u8 ready : 1;
-    u8 retaliate_now : 1;
+    u8 scan : 1;
 };
 
 } // namespace
@@ -109,7 +109,7 @@ extern "C" void PositionalModule_try_take_melee_slot(PositionalModule *w)
         Character *f = w->foe;
         if (f->health.count < f->health.melee_limit) {
             w->ready = 1;
-        } else if (w->retaliate_now) {
+        } else if (w->scan) {
             CombatManager *mb;
             f32 v;
             f32 top = 0.0f;
@@ -125,7 +125,7 @@ extern "C" void PositionalModule_try_take_melee_slot(PositionalModule *w)
                 }
             }
         }
-        w->retaliate_now = 0;
+        w->scan = 0;
     }
     if (!w->ready)
         return;

@@ -169,9 +169,9 @@ extern "C" void TargetModule_set_target(O *o, Character *t, u8 flag, f32 f) {
         f32 g;
         if (flag && t->health.flags120.b1) b = 1;
         g = Tactics_GetFarthestDistSq(&t->health);
-        if (b && t->health.farthest_attacker) CombatManager_LeaveMelee(t->health.farthest_attacker->combat_mgr, t, 1);
+        if (b && t->health.rival) CombatManager_LeaveMelee(t->health.rival->combat_mgr, t, 1);
         ((S &)o->target->health).Gain(o->owner->health.stats->effective_attacker_num);
-        if (b && o->owner->health.flags42.b4 && (!t->health.farthest_attacker || f > g)) o->target->health.farthest_attacker = o->owner;
+        if (b && o->owner->health.flags42.b4 && (!t->health.rival || f > g)) o->target->health.rival = o->owner;
     }
     {
         Character *c = o->target;

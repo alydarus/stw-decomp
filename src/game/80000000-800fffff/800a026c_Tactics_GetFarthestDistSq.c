@@ -6,7 +6,7 @@
 
 f32 Tactics_GetFarthestDistSq(struct Health *health)
 {
-    struct Character *best = health->farthest_attacker;
+    struct Character *best = health->rival;
     if (best) {
         return best->health.dist_sq;
     }

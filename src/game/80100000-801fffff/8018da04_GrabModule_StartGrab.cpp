@@ -102,9 +102,9 @@ extern "C" void GrabModule_StartGrab(Ctl *c)
     if (busy(c->manager->owner)) {
         Character *pl = sda_m7708;
         if (allied(c->host->alliance_group, pl->alliance_group) || Rng_float(&sda_m6630) < 0.15f)
-            Activities_StartThrow(&c->host->activity, c->victim, sda_m7708->spawn_point);
+            Activities_StartThrow(&c->host->activity, c->victim, sda_m7708->spawner);
         else if (sda_m7708->enemy_count)
-            Activities_StartThrow(&c->host->activity, c->victim, ((CharacterFns *)sda_m7708)->member(sda_m7708->enemy_count - 1)->spawn_point);
+            Activities_StartThrow(&c->host->activity, c->victim, ((CharacterFns *)sda_m7708)->member(sda_m7708->enemy_count - 1)->spawner);
         else
             Activities_StartThrow(&c->host->activity, c->victim, 0);
         c->qualifyingPlayerNotes = 0;

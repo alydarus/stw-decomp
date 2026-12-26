@@ -57,7 +57,7 @@ struct Clock { float now, step; char p8[8]; };
 extern Clock D_80360434;
 extern "C" {
 void CombatActivity_SetState5(Act27_PowerAttackCentered *);
-void CombatActivity_AimAndStepToTarget(Act27_PowerAttackCentered *);
+void CombatActivity_FollowTarget(Act27_PowerAttackCentered *);
 void CombatActivity_SetState3(Act27_PowerAttackCentered *);
 void CombatActivity_SetState4(Act27_PowerAttackCentered *);
 u8 Act27_PowerAttackCentered_HitsVictim(Act27_PowerAttackCentered *);
@@ -147,11 +147,11 @@ void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s) {
     motion = ((Fighter *)f)->Current();
     switch (s->base.flags.half.f6) {
     case 2:
-        if (s->follow_flags.b0) CombatActivity_AimAndStepToTarget(s);
+        if (s->follow_flags.b0) CombatActivity_FollowTarget(s);
         if (s->base.owner->anim.time >= (float)motion->meta.impact.start_pain * 0.05f) CombatActivity_SetState3(s);
         break;
     case 3:
-        if (s->follow_flags.b0 && s->base.flags.half.f6 == 3) CombatActivity_AimAndStepToTarget(s);
+        if (s->follow_flags.b0 && s->base.flags.half.f6 == 3) CombatActivity_FollowTarget(s);
         if (s->base.owner->anim.time >= motion->meta.impact.impact_time) {
             if (Act27_PowerAttackCentered_HitsVictim(s)) {
                 CombatActivity_SetState4(s);

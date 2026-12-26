@@ -187,7 +187,7 @@ extern void *g_effects;
 extern void *sda13_m62a8;
 extern char D_803af484[], D_803a871c[], D_8038d9e0[];
 extern "C" {
-    void CombatActivity_AimAndStepToTarget(T *);
+    void CombatActivity_FollowTarget(T *);
     u8 PowerState_is_power_ready(C0 *);
     u8 PlayerProgress_HasPowerAttack(void *, int);
     u8 PowerAttackCentered_CheckVictimResists(T *, f32 *, u8 *);
@@ -285,7 +285,7 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
     if (!HasVictim(t)) t->f3a.a0 = 0;
     switch (t->f) {
     case 0: {
-        if (t->f3a.a0) CombatActivity_AimAndStepToTarget(t);
+        if (t->f3a.a0) CombatActivity_FollowTarget(t);
         f32 lim;
         lim = 0.0f;
         if (t->victim) {

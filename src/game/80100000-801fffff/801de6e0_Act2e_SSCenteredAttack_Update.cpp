@@ -155,7 +155,7 @@ struct Act2e_SSCenteredAttack : ActivityData {
 };
 
 extern "C" {
-void CombatActivity_AimAndStepToTarget(Act2e_SSCenteredAttack *t);
+void CombatActivity_FollowTarget(Act2e_SSCenteredAttack *t);
 void CombatActivity_SetState3(Act2e_SSCenteredAttack *t);
 void CombatActivity_SetState4(Act2e_SSCenteredAttack *t);
 void CombatActivity_SetState5(Act2e_SSCenteredAttack *t);
@@ -201,13 +201,13 @@ extern "C" void Act2e_SSCenteredAttack_Update(Act2e_SSCenteredAttack *t)
         break;
     case 2:
         if (t->track.b0)
-            CombatActivity_AimAndStepToTarget(t);
+            CombatActivity_FollowTarget(t);
         if (t->owner->anim.time >= 0.05f * (f32)clip->meta.impact.start_pain)
             CombatActivity_SetState3(t);
         break;
     case 3: {
         if (t->track.b0)
-            CombatActivity_AimAndStepToTarget(t);
+            CombatActivity_FollowTarget(t);
         f32 time = t->owner->anim.time;
         f32 last = clip->meta.impact.impact_time;
         if (time >= last) {

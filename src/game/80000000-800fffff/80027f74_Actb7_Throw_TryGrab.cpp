@@ -12,7 +12,7 @@
  * Xbox 0x72655, 0x7266c and 0x72681 subtract the three distance vectors; 0x1ad550 returns x*x + z*z.
  * fn_80012ad0: GC 0x80027fa8 passes the address of +0x20, and 0x80012ad0 reads the float through r3.
  * Actb7_Throw_TurnSideways: GC 0x80027fc0..0x80027fd4 passes the activity and comparison result; 0x80029658 tests its low byte.
- * CombatActivity_AimAndStepToTarget: GC 0x80027fdc passes the activity and 0x8002315c reads its owner at +4.
+ * CombatActivity_FollowTarget: GC 0x80027fdc passes the activity and 0x8002315c reads its owner at +4.
  * fn_802d1ea0: GC 0x800280c8..0x800280d0 passes dx and dz; 0x802d1eac forwards them to 0x802cf290, which saves f2/f1 as doubles.
  * SoundSystem_PlayCharacterSound: GC 0x80028464..0x8002846c supplies sound 0x2e and type -1; 0x8015e4a8 reads the default type from the owner.
  * clr_set: GC 0x800287a4 passes the activity; 0x800288f0 reads its target at +0x18.
@@ -62,7 +62,7 @@ extern int D_80351b98[];
 extern u32 D_80479650;
 f32 fabsf_ptr(f32 *p);
 void Actb7_Throw_TurnSideways(A *s, u8 rev);
-void CombatActivity_AimAndStepToTarget(A *s);
+void CombatActivity_FollowTarget(A *s);
 void WeaponVolume_world_points(void *a0, int kind, V3 *out, const f32 *m);
 u8 PowerState_is_lightning_active(char *p);
 double atan2(double, double);
@@ -106,7 +106,7 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
     if (fabsf_ptr(&e->offset.x) > 0.1f) {
         Actb7_Throw_TurnSideways(s, e->offset.x < 0.0f);
     } else {
-        CombatActivity_AimAndStepToTarget(s);
+        CombatActivity_FollowTarget(s);
     }
     if (s->x0_6 != 1) {
         return;

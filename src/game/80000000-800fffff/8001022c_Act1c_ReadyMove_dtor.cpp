@@ -1,5 +1,5 @@
 /* 8001022c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Act1c_ReadyMoveFv */
-/* Field names: gravity_enabled (character_generated.h). */
+/* Field names: gravity_enabled (shared/character.h). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"

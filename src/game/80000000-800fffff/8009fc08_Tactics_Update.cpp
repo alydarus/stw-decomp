@@ -70,7 +70,7 @@ struct O {
   void *member_count;
   BF flags120;
   char p121[0x128 - 0x121];
-  void *farthest_attacker;
+  void *rival;
 };
 extern "C" {
 extern float D_80360434[3];
@@ -164,7 +164,7 @@ void Tactics_Update(O *o)
     }
   }
   if (o->member_count) {
-    if (!o->farthest_attacker || o->flags120.b1) Tactics_RefreshAllGroups(o);
+    if (!o->rival || o->flags120.b1) Tactics_RefreshAllGroups(o);
     else Tactics_RefreshGroup(o, (s8)o->next_group, 0);
   }
   o->next_group++;

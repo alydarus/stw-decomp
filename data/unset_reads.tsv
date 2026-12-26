@@ -13,9 +13,9 @@
 8001c8e4	378	register	f31 read at 8001ca48, saved register, never written in the function	src/game/80000000-800fffff/8001c8e4_Act68_PullLever_Update.cpp
 8001d064	256	register	f31 read at 8001d288, saved register, never written in the function	src/game/80000000-800fffff/8001d064_Act69_Kick_ctor.cpp
 8001d9ac	215	register	f31 read at 8001dbb8, saved register, never written in the function	src/game/80000000-800fffff/8001d9ac_Act6a_Ignite_ctor.cpp
-8002312c	198	register	f31 read at 80023250, saved register, never written in the function	src/game/80000000-800fffff/8002312c_CombatActivity_AimAndStepToTarget.c
+8002312c	198	register	f31 read at 80023250, saved register, never written in the function	src/game/80000000-800fffff/8002312c_CombatActivity_FollowTarget.c
 80024138	469	register	f0 read at 800243a0, not a parameter register, never written before the read	src/game/80000000-800fffff/80024138_CombatActivity_UpdateCharge.cpp
-800273e0	78	stack	ORIGINAL READS UNSET VALUES: GC 80027434..3c sets only dir.xyz; case 1 reads dir.w at 800dd994 and stores it at 800dd998.	src/game/80000000-800fffff/800273e0_Act21_ShieldBash_StartAreaAttack.cpp
+800273e0	78	stack	ORIGINAL READS UNSET VALUES: GC 80027434..3c sets only dir.xyz; case 1 reads dir.w at 800dd994 and stores it at 800dd998.	src/game/80000000-800fffff/800273e0_Act21_ShieldBash_SpawnEffect.cpp
 80028d90	309	register	f31 read at 80029120, saved register, never written in the function	src/game/80000000-800fffff/80028d90_Actb7_Throw_Release.cpp
 80029318	187	register	f25 read at 800295b4, saved register, never written in the function	src/game/80000000-800fffff/80029318_Actb7_Throw_PredictTarget.cpp
 8002add4	370	register	f31 read at 8002aff8, saved register, never written in the function	src/game/80000000-800fffff/8002add4_PlayerInput_UpdateMovement.cpp

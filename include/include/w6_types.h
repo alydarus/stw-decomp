@@ -22,7 +22,7 @@ struct BattleStats {
     float walk_start_delay; /* 0x024 [D] WALK_START_DELAY (0x61) */
     float locomotion_speed; /* 0x028 [D] LOCOMOTION_SPEED (0x62) */
     float attack_speed; /* 0x02c [D] ATTACK_SPEED (0x63) */
-    float block_danger_range_sq; /* 0x030 [D] BLOCK_DANGER_RANGE (0x72) */
+    float block_danger_range_sq; /* 0x030 [D] BLOCK_DANGER_RANGE (0x72), squared by 8016e894 */
     float gore_cloud; /* 0x034 [D] GORE_CLOUD (0x87) */
     float gore_spurt; /* 0x038 [D] GORE_SPURT (0x86) */
     uchar gore_colour_r; /* 0x03c [D] GORE_COLOUR (0x88) */
@@ -52,7 +52,7 @@ struct BattleStats {
     uchar missile_skill; /* 0x067 [D] MISSILE_SKILL (0x75) */
     uchar missile_damage; /* 0x068 [D] MISSILE_DAMAGE (0x76) */
     uchar missile_defence; /* 0x069 [D] MISSILE_DEFENCE (0x77) */
-    char missile_interval_tenths; /* 0x06a [D] MISSILE_ROF (0x7e) */
+    char missile_rof; /* 0x06a [D] MISSILE_ROF (0x7e) */
     uchar armour_value; /* 0x06b [D] ARMOUR_VALUE (0x78) */
     uchar flanking_type; /* 0x06c [D] FLANKING_TYPE (0x79) */
     uchar secondary_flanking_type; /* 0x06d [D] SECONDARY_FLANKING_TYPE (0x7a) */

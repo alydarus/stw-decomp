@@ -31,7 +31,7 @@ extern "C" char D_803c8678[];
 extern "C" void ActiveCharacters_UpdatePhysics(M *);
 extern "C" void ActiveCharacters_ResolveWorldCollision(M *);
 extern "C" void ActiveCharacters_PostUpdate(M *);
-extern "C" void ActiveCharacters_UpdatePostUpdateSpawns(M *);
+extern "C" void ActiveCharacters_UpdateSpawnedThisFrame(M *);
 
 static inline short room(M *m) { return (short)(m->max_active - m->min_free) - (short)m->active; }
 
@@ -87,5 +87,5 @@ extern "C" void ActiveCharacters_Update(M *m) {
     m->in_update = 1;
     ActiveCharacters_PostUpdate(m);
     m->in_update = 0;
-    if (m->spawned_in_post_update_count > 0) ActiveCharacters_UpdatePostUpdateSpawns(m);
+    if (m->spawned_in_post_update_count > 0) ActiveCharacters_UpdateSpawnedThisFrame(m);
 }

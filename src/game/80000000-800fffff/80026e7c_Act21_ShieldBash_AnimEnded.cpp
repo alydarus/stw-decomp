@@ -1,5 +1,5 @@
 /* 80026e7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func AnimEnded__16Act21_ShieldBashFv */
-/* Field names: gravity_enabled (character_generated.h). */
+/* Field names: gravity_enabled (shared/character.h). */
 //CPP
 #include "match/ctx.h"
 

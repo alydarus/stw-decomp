@@ -47,7 +47,7 @@ typedef struct BattleStats {
     u8 missile_skill;                   /* 0x67 MISSILE_SKILL (0x75) */
     u8 missile_damage;                  /* 0x68 MISSILE_DAMAGE (0x76) */
     u8 missile_defence;                 /* 0x69 MISSILE_DEFENCE (0x77) */
-    s8 missile_interval_tenths;         /* 0x6a MISSILE_ROF (0x7e) longest wait between two shots in tenths of a second (8012cc24) */
+    s8 missile_rof;                     /* 0x6a MISSILE_ROF (0x7e) longest wait between two shots in tenths of a second (8012cc24) */
     u8 armour_value;                    /* 0x6b ARMOUR_VALUE (0x78) */
     u8 flanking_type;                   /* 0x6c FLANKING_TYPE (0x79) */
     u8 secondary_flanking_type;         /* 0x6d SECONDARY_FLANKING_TYPE (0x7a) */

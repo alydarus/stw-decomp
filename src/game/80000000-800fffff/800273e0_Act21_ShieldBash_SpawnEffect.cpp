@@ -1,4 +1,4 @@
-/* Act21_ShieldBash_StartAreaAttack @ 800273e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.2 Astra; Xbox partner 0x70600)
+/* Act21_ShieldBash_SpawnEffect @ 800273e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.2 Astra; Xbox partner 0x70600)
    AI-generated. Sets mask 0x04 in +0x3a; unless the owner's state is 0x64, aims a unit z vector by the owner's
    yaw, backs the owner position off by half of it and hands both to AreaAttack_Start.
    Xbox 0x70600: `or byte [esi+0x3a],0x20`, `cmp [owner+0x17c],0x64`, V4(0,0,1) via the 3-float ctor 0x1ad190,
@@ -40,10 +40,10 @@ extern "C" {
 extern f32 sda_m7fb8;
 extern char D_8038d6b8[];
 void AreaAttack_Start(void *, const V4 *, Character *, int, V4 *, u16);
-void Act21_ShieldBash_StartAreaAttack(Ctl *c);
+void Act21_ShieldBash_SpawnEffect(Ctl *c);
 }
 
-void Act21_ShieldBash_StartAreaAttack(Ctl *c)
+void Act21_ShieldBash_SpawnEffect(Ctl *c)
 {
     c->f5 = 1;
     if (c->base.owner->anim.clip_id == 0x64)

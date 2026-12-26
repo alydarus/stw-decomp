@@ -74,7 +74,7 @@ void Act20_Attack_UpdateChainWindow(Attack *, AnimClip *);
 void CombatActivity_DropTargetKeepGoal(Attack *);
 void CombatActivity_CheckBlocked(Attack *);
 void CombatActivity_StartWeaponTrail(Attack *);
-void CombatActivity_AimAndStepToTarget(Attack *);
+void CombatActivity_FollowTarget(Attack *);
 void SetState6_Recoil__14CombatActivityFv(Attack *);
 void CombatActivity_PlaySwingSound(Attack *);
 void Act20_Attack_HitGroundSlamArea(Attack *);
@@ -98,7 +98,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     switch (a->fl.h6) {
     case 2:
         CombatActivity_StartWeaponTrail(a);
-        if (a->f3a.b0) CombatActivity_AimAndStepToTarget(a);
+        if (a->f3a.b0) CombatActivity_FollowTarget(a);
         if (!(a->blow_flags & 0x100) && a->f3a.b0 && a->tgt) {
             Character *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
@@ -122,7 +122,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
         break;
     case 3:
         if (w->meta.impact.type == 1) {
-            if (a->f3a.b0 && a->fl.h6 == 3) CombatActivity_AimAndStepToTarget(a);
+            if (a->f3a.b0 && a->fl.h6 == 3) CombatActivity_FollowTarget(a);
             a->f70.b0 |= Test__4BlowFUc(a, a->blow_flags);
             if (a->owner->t1 >= w->meta.impact.impact_time) {
                 a->fl.h6 = 4;
