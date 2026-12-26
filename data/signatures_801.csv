@@ -1128,8 +1128,8 @@ addr,name,signature,cls
 80177074,Ent_MULTI_TRIGGER_dtor,"Ent148 *Ent_MULTI_TRIGGER_dtor(Ent148 *e, s16 del)",clean
 801770f4,Ent_MULTI_TRIGGER_init,"void Ent_MULTI_TRIGGER_init(Ent148 *e, s32 a, s32 b)",clean
 80177124,Ent_MULTI_TRIGGER_add_target,"void Ent_MULTI_TRIGGER_add_target(WordList *p, s32 v)",clean
-80177144,Ent_MULTI_TRIGGER_GetMapped,void Ent_MULTI_TRIGGER_GetMapped(O *o),clean
-80177288,Ent_MULTI_TRIGGER_GetMappedAt,"void Ent_MULTI_TRIGGER_GetMappedAt(IdTable *p, u32 k)",clean
+80177144,Ent_MULTI_TRIGGER_GetMapped,void *Ent_MULTI_TRIGGER_GetMapped(O *o),clean
+80177288,Ent_MULTI_TRIGGER_GetMappedAt,"void *Ent_MULTI_TRIGGER_GetMappedAt(IdTable *p, u32 k)",clean
 801772d0,Ent_MULTI_TRIGGER_GetPosition,char *Ent_MULTI_TRIGGER_GetPosition(const Ent_TYPE_148 *self),clean
 80177330,Ent_MULTI_TRIGGER_Start,void Ent_MULTI_TRIGGER_Start(Object_80177330 *p),clean
 8017733c,Ent_MULTI_TRIGGER_Trigger,"void Ent_MULTI_TRIGGER_Trigger(O *o, void *a)",clean

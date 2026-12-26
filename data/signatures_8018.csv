@@ -757,7 +757,7 @@ addr,name,signature,cls
 801ce1e4,Actd2_PlantBomb_Update,void Actd2_PlantBomb_Update(D *a),clean
 801ce7e4,Actd2_PlantBomb_AnimEnded,void Actd2_PlantBomb_AnimEnded(Act_801ce7e4 *a),clean
 801ce93c,Order_Death_SetTarget,void Order_Death_SetTarget(void),clean
-801ce940,Order_Death_FindMark,int Order_Death_FindMark(void),clean
+801ce940,Order_Death_FindMark,void *Order_Death_FindMark(void),clean
 801ce948,Order_Death_GetTarget,int Order_Death_GetTarget(void),clean
 801ce950,Order_Death_IsTimeUp,int Order_Death_IsTimeUp(void),clean
 801ceaac,SpeechGroups_init_at_start,void SpeechGroups_init_at_start(void),clean
@@ -898,7 +898,7 @@ addr,name,signature,cls
 801d4bcc,Ent_SHOOTER_set_target,"void Ent_SHOOTER_set_target(Ent_SHOOTER *shooter, Character *target, f32 *time, f32 weight)",clean
 801d4bf8,Ent_SHOOTER_clear_target,void Ent_SHOOTER_clear_target(Ent_SHOOTER *shooter),clean
 801d4c20,Ent_SHOOTER_Think,void Ent_SHOOTER_Think(S *s),clean
-801d50ac,Ent_ARROW_TRAP_IsFriendOfPlayer,void Ent_ARROW_TRAP_IsFriendOfPlayer(Entity *e),clean
+801d50ac,Ent_ARROW_TRAP_IsFriendOfPlayer,bool Ent_ARROW_TRAP_IsFriendOfPlayer(Entity *e),clean
 801d50dc,Ent_ARROW_TRAP_Trigger,void Ent_ARROW_TRAP_Trigger(void *arg0),clean
 801d5530,Ent_ARROW_TRAP_OnMasterEnable,void Ent_ARROW_TRAP_OnMasterEnable(Ent_ARROW_TRAP *trap),clean
 801d5580,Ent_ARROW_TRAP_OnMasterDisable,void Ent_ARROW_TRAP_OnMasterDisable(Ent_ARROW_TRAP *trap),clean

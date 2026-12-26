@@ -606,7 +606,7 @@ addr,name,signature,cls
 800d1e4c,MenuButton_Draw,"void MenuButton_Draw(O *o, V3 *p)",clean
 800d1f14,MenuButton_Hide,void MenuButton_Hide(O_800d1e4c *o),clean
 800d1f58,MenuButton_Select,void MenuButton_Select(Caller *caller),clean
-800d1f80,MenuButton_GetWidth,void MenuButton_GetWidth(O *o),clean
+800d1f80,MenuButton_GetWidth,unsigned MenuButton_GetWidth(O *o),clean
 800d2008,MenuCaption_ctor,"TextEntry *__ct__8TextItemFPCcf(TextEntry *entry, char *text, f32 scale)",clean
 800d205c,MenuCaption_SetText,"void MenuCaption_SetText(O_800d2064 *o, char *text)",clean
 800d2064,MenuCaption_Draw,"void MenuCaption_Draw(O_800d2064 *o, V4 *p)",clean
@@ -857,7 +857,7 @@ addr,name,signature,cls
 800e35f8,LadonEffects_Remove,"void LadonEffects_Remove(P *p, int idx)",clean
 800e36a4,LadonEffects_StopEmitting,"void LadonEffects_StopEmitting(Object *o, int i)",clean
 800e36bc,LadonEffects_StartEmitting,"void LadonEffects_StartEmitting(Object *o, int i)",clean
-800e36d4,LadonEffects_TouchesSphere,"void LadonEffects_TouchesSphere(TrackSet *set, s32 index, V *point, f32 radius)",clean
+800e36d4,LadonEffects_TouchesSphere,"int LadonEffects_TouchesSphere(TrackSet *set, s32 index, V *point, f32 radius)",clean
 800e3704,LadonEffects_Init,"void LadonEffects_Init(O *o, int key, const Cfg *cfg)",clean
 800e38f8,LadonEffects_Free,void LadonEffects_Free(S800e38f8 *o),clean
 800e39ec,LadonEffects_Reset,void LadonEffects_Reset(TrackSet *set),clean

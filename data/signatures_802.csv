@@ -113,7 +113,7 @@ addr,name,signature,cls
 802074c0,Order_DeathExplosive_OnEnter,void Order_DeathExplosive_OnEnter(struct Obj *obj),clean
 80207644,Order_DeathExplosive_OnLeave,void Order_DeathExplosive_OnLeave(void),clean
 80207648,Order_DeathExplosive_ResetState,void Order_DeathExplosive_ResetState(Order_DeathExplosive *order),clean
-802076e8,Order_DeathExplosive_FindMark,void Order_DeathExplosive_FindMark(O80338364 *t),clean
+802076e8,Order_DeathExplosive_FindMark,void *Order_DeathExplosive_FindMark(O80338364 *t),clean
 802077d8,Order_DeathZombie_ResetState,void Order_DeathZombie_ResetState(Obj_80338204 *self),clean
 80207828,Order_DeathZombie_Think,void Order_DeathZombie_Think(Knockdown *k),clean
 802080b4,Order_DeathZombie_GetUp,void Order_DeathZombie_GetUp(O *o),clean
@@ -586,7 +586,7 @@ addr,name,signature,cls
 8022a050,Ent_CHEST_GetActionReach,f32 GetActionReach__9Ent_CHESTFv(Ent_CHEST *self),clean
 8022a058,HittableObject_StartAimPulse,void StartAimPulse__14HittableObjectFv(void),clean
 8022a05c,HittableObject_StopAimPulse,void StopAimPulse__14HittableObjectFv(void),clean
-8022a060,HittableObject_AsHittable,void AsHittable__14HittableObjectFv(void),clean
+8022a060,HittableObject_AsHittable,struct HittableObject *AsHittable__14HittableObjectFv(struct HittableObject *self),clean
 8022a128,Ent_COLLISION_init,"void Ent_COLLISION_init(S8022a128 *arg0, s32 arg1, s8 arg2)",clean
 8022a138,Ent_COLLISION_Start,void Start__13Ent_COLLISIONFv(S8022a138 *self),clean
 8022a19c,Ent_COLLISION_Trigger,void Trigger__13Ent_COLLISIONFP15EntityInterface(Entity_8033A968 *entity),clean
@@ -635,8 +635,8 @@ addr,name,signature,cls
 8022b6c0,Ent_DESTRUCTABLE_GetUseRadius,f32 Ent_DESTRUCTABLE_GetUseRadius(Ent_DESTRUCTABLE *self),clean
 8022b6d0,Ent_DESTRUCTABLE_GetTriggerKind,int Ent_DESTRUCTABLE_GetTriggerKind(void),clean
 8022b6d8,Ent_DESTRUCTABLE_IsAttackTarget,int Ent_DESTRUCTABLE_IsAttackTarget(void),clean
-8022b6e0,Ent_DESTRUCTABLE_AsDestructable,void Ent_DESTRUCTABLE_AsDestructable(void),clean
-8022b6e4,Ent_DESTRUCTABLE_AsHittable,void Ent_DESTRUCTABLE_AsHittable(void),clean
+8022b6e0,Ent_DESTRUCTABLE_AsDestructable,struct Ent_DESTRUCTABLE *Ent_DESTRUCTABLE_AsDestructable(struct Ent_DESTRUCTABLE *self),clean
+8022b6e4,Ent_DESTRUCTABLE_AsHittable,struct HittableObject *Ent_DESTRUCTABLE_AsHittable(struct HittableObject *self),clean
 8022b6e8,Ent_DESTRUCTABLE_GetCounterValue,int Ent_DESTRUCTABLE_GetCounterValue(Ent_DESTRUCTABLE *self),clean
 8022b6f0,Ent_DESTRUCTABLE_Use,void Ent_DESTRUCTABLE_Use(char **arg0),clean
 8022b8ac,DestructableTypes_ctor,"void DestructableTypes_ctor(S8022b8ac *arg0, void *arg1, s32 arg2, s32 unused)",clean
@@ -684,9 +684,9 @@ addr,name,signature,cls
 8022e668,Ent_INANIMATE_OBJECT_Save,"u8 *Ent_INANIMATE_OBJECT_Save(Ent_INANIMATE_OBJECT *self, u8 *buf, int *room)",clean
 8022e6a8,Ent_INANIMATE_OBJECT_Setup,"void Ent_INANIMATE_OBJECT_Setup(Ent_INANIMATE_OBJECT *o, V4 *pos, int health, u32 delay, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name)",clean
 8022e830,Ent_INANIMATE_OBJECT_ResolveLinks,void Ent_INANIMATE_OBJECT_ResolveLinks(void *entity),clean
-8022e914,Ent_INANIMATE_OBJECT_CanBeHitByMelee,void Ent_INANIMATE_OBJECT_CanBeHitByMelee(void *arg0),clean
-8022e934,Ent_INANIMATE_OBJECT_CanBeHitByMissile,void Ent_INANIMATE_OBJECT_CanBeHitByMissile(void *arg0),clean
-8022e954,Ent_INANIMATE_OBJECT_CanBeHitByFire,void Ent_INANIMATE_OBJECT_CanBeHitByFire(void *arg0),clean
+8022e914,Ent_INANIMATE_OBJECT_CanBeHitByMelee,s32 Ent_INANIMATE_OBJECT_CanBeHitByMelee(void *arg0),clean
+8022e934,Ent_INANIMATE_OBJECT_CanBeHitByMissile,s32 Ent_INANIMATE_OBJECT_CanBeHitByMissile(void *arg0),clean
+8022e954,Ent_INANIMATE_OBJECT_CanBeHitByFire,s32 Ent_INANIMATE_OBJECT_CanBeHitByFire(void *arg0),clean
 8022e974,Ent_INANIMATE_OBJECT_GetMaxHealth,int Ent_INANIMATE_OBJECT_GetMaxHealth(Ent_INANIMATE_OBJECT *self),clean
 8022e97c,Ent_INANIMATE_OBJECT_MakeRoundAttackPoints,"void Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(Ent_INANIMATE_OBJECT *o, f32 r, f32 from, f32 to)",clean
 8022eb18,Ent_INANIMATE_OBJECT_MakeBoxAttackPoints,"void Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(Ed *e, float w, float h, u32 flags)",clean
@@ -702,7 +702,7 @@ addr,name,signature,cls
 8022f994,Ent_INANIMATE_OBJECT_GetTriggerKind,int Ent_INANIMATE_OBJECT_GetTriggerKind(void),clean
 8022f99c,Ent_INANIMATE_OBJECT_Trigger,void Trigger__20Ent_INANIMATE_OBJECTFP15EntityInterface(O *o),clean
 8022fa18,Ent_INANIMATE_OBJECT_IsAttackTarget,int Ent_INANIMATE_OBJECT_IsAttackTarget(Obj_8033b8d8 *self),clean
-8022fa2c,Ent_INANIMATE_OBJECT_AsInanimateObject,void Ent_INANIMATE_OBJECT_AsInanimateObject(void),clean
+8022fa2c,Ent_INANIMATE_OBJECT_AsInanimateObject,struct Ent_INANIMATE_OBJECT *Ent_INANIMATE_OBJECT_AsInanimateObject(struct Ent_INANIMATE_OBJECT *self),clean
 8022fb8c,Ent_KICKABLE_Setup,"void setup__12Ent_KICKABLEFRC5Setup(O *o, const P *p)",clean
 8022fc78,Ent_KICKABLE_CreateBody,void Ent_KICKABLE_CreateBody(O *o),clean
 8022fee4,Ent_KICKABLE_Stop,void Stop__12Ent_KICKABLEFv(void *t),clean
@@ -1079,7 +1079,7 @@ addr,name,signature,cls
 80245334,CharacterBreathPool_Stop,"void CharacterBreathPool_Stop(void *l, int idx)",clean
 80245354,CharacterBreathPool_StopElement,"void CharacterBreathPool_StopElement(Pool_80245354 *l, int idx)",clean
 80245400,CharacterBreathPool_StopEmitting,"void CharacterBreathPool_StopEmitting(EffectPool *pool, int index)",clean
-80245418,CharacterBreathPool_TouchesSphere,"void CharacterBreathPool_TouchesSphere(S80245418 *arg0, s32 arg1, void *arg2, f32 r)",clean
+80245418,CharacterBreathPool_TouchesSphere,"u8 CharacterBreathPool_TouchesSphere(S80245418 *arg0, s32 arg1, void *arg2, f32 r)",clean
 80245448,CharacterBreathPool_Init,"void CharacterBreathPool_Init(Pool *pool, int amount, const SpriteArray *sprites)",clean
 80245638,CharacterBreathPool_Free,void CharacterBreathPool_Free(O *o),clean
 80245800,CharacterBreathPool_Update,"void CharacterBreathPool_Update(struct CharacterBreathPool *list, int arg, f32 dt)",clean
@@ -1774,7 +1774,7 @@ addr,name,signature,cls
 8027a39c,HydrafireSprites_Init,"void HydrafireSprites_Init(Sprites *t, int amount, const Owner *owner)",clean
 8027a684,HydrafirePool_Stop,"void HydrafirePool_Stop(S8027a684 *arg0, s32 arg1)",clean
 8027a6b0,HydrafirePool_StopEmitting,"void HydrafirePool_StopEmitting(EffectPool *pool, int index)",clean
-8027a6c8,HydrafirePool_TouchesSphere,"void HydrafirePool_TouchesSphere(S8027a6c8 *arg0, s32 arg1, void *arg2, f32 r)",clean
+8027a6c8,HydrafirePool_TouchesSphere,"u8 HydrafirePool_TouchesSphere(S8027a6c8 *arg0, s32 arg1, void *arg2, f32 r)",clean
 8027a6f8,HydrafirePool_Init,"void HydrafirePool_Init(EffectPool8 *o, int key, const SpriteSheetList *cfg)",clean
 8027a8e8,HydrafirePool_Free,void HydrafirePool_Free(O *o),clean
 8027aab0,HydrafirePool_Update,"void HydrafirePool_Update(struct HydrafirePool *list, int arg, f32 dt)",clean
