@@ -1,5 +1,5 @@
 /* 80025674 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func AnimEnded__12Act20_AttackFv */
-/* Field names: attack_speed (battlestats_generated.h); gravity_enabled (shared/character.h); stats, yaw (character_generated.h). */
+/* Field names: attack_speed (battlestats_generated.h); phys_enabled, stats, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -33,7 +33,7 @@ struct Act20_Attack : Activity {
             q->flags5d0.b7 = q->flags5d0.b5 = q->flags5d0.b6 = 0;
         }
         x74 = 0;
-        owner->gravity_enabled = 1;
+        owner->phys_enabled = 1;
     }
     void AnimEnded();
 };
@@ -77,7 +77,7 @@ void Act20_Attack::AnimEnded() {
         byte().hi.b2 = 1;
         byte().hi.b1 = 1;
         ((H16 *)this)->h6 = 8;
-        owner->gravity_enabled = 1;
+        owner->phys_enabled = 1;
         rewind(owner);
         break;
     }

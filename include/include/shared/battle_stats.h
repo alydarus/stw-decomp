@@ -58,7 +58,7 @@ typedef struct BattleStats {
     u8 prefered_time_in_melee;          /* 0x72 PREFERED_TIME_IN_MELEE (0x80) */
     u8 ideal_min_attackers;             /* 0x73 IDEAL_MIN_ATTACKERS (0x81) */
     s8 effective_attacker_num;          /* 0x74 EFFECTIVE_ATTACKER_NUM (0x82) */
-    u8 attack_checks_per_frame;         /* 0x75 ATTACK_SELECTION_NUM_FRAMES (0x83) 9 minus the value in the file (8016e894): the number of attacks looked at in one frame (8014411c) */
+    u8 attack_selection_num_frames;     /* 0x75 ATTACK_SELECTION_NUM_FRAMES (0x83) 9 minus the value in the file (8016e894): the number of attacks looked at in one frame (8014411c) */
     u8 experience;                      /* 0x76 EXPERIENCE (0x84) */
     Bits8 flags77;                      /* 0x77 bit-field byte */
     Bits8 flags78;                      /* 0x78 bit-field byte */

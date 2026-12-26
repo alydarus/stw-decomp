@@ -41,7 +41,7 @@ void Act2b_SweepAttack_AnimEnded(S *s) {
         s->base.flags.half.f2 = 1;
         s->base.flags.half.f1 = 1;
         s->base.flags.half.f6 = 8;
-        s->base.owner->gravity_enabled = 1;
+        s->base.owner->phys_enabled = 1;
         restart(s->base.owner);
         break;
     case 0x1a:

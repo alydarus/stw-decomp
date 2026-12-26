@@ -118,7 +118,7 @@ static const char *earlierText[100] = {
     "Starting entity system\n",
     "Stopping entity system\n",
 };
-/* 80066ff4 writes head at +0x3ec8. 800670c0 advances tail at +0x3ecc and sets in_character_think around 8005c81c. */
+/* 80066ff4 writes head at +0x3ec8. 800670c0 advances tail at +0x3ecc and sets in_tick around 8005c81c. */
 struct EntityManager {
     char p0[0x40];
     f32 clock;
@@ -127,7 +127,7 @@ struct EntityManager {
     u32 data[2000];
     u32 head, tail;
     u8 deferring;
-    u8 in_character_think;
+    u8 in_tick;
 };
 extern char D_803d837c[];
 extern "C" {
@@ -139,7 +139,7 @@ extern "C" void EntityManager_reset(EntityManager *m) {
     m->head = 0;
     m->tail = 0;
     m->deferring = 0;
-    m->in_character_think = 0;
+    m->in_tick = 0;
     m->clock = 0.0f;
     m->frames = 0;
     SceneLightingState_Reset(D_803d837c);

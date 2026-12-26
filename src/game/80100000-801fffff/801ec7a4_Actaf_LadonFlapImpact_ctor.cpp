@@ -16,7 +16,7 @@ Actaf_LadonFlapImpact::Actaf_LadonFlapImpact(Character *o) : Activity(o, 0xaf) {
     o->flags236.b6 = 0;
     o->flags233.b7 = 1;
     o->flags235.b6 = 1;
-    ((Character *)o)->gravity_enabled = 1;
+    ((Character *)o)->phys_enabled = 1;
     ((Character *)o)->gravity.x = 0.0f;
     ((Character *)o)->gravity.y = -30.0f;
     ((Character *)o)->gravity.z = 0.0f;

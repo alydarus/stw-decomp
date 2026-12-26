@@ -33,7 +33,7 @@ void Act2c_SSSweepAttack_AnimEnded(ActivityData *o) {
         o->flags.half.f2 = 1;
         o->flags.half.f1 = 1;
         o->flags.half.f6 = 8;
-        o->owner->gravity_enabled = 1;
+        o->owner->phys_enabled = 1;
         {
             Character *b = o->owner;
             b->anim.time = 0.0f;

@@ -1,5 +1,5 @@
 /* 80026e7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func AnimEnded__16Act21_ShieldBashFv */
-/* Field names: gravity_enabled (shared/character.h). */
+/* Field names: phys_enabled (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -23,7 +23,7 @@ void Act21_ShieldBash::AnimEnded() {
         byte().hi.b2 = 1;
         byte().hi.b1 = 1;
         ((H16 *)this)->h6 = 8;
-        owner->gravity_enabled = 1;
+        owner->phys_enabled = 1;
         break;
     }
     case 0x1a:

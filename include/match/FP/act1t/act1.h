@@ -9,7 +9,7 @@ struct V4 { float x, y, z, w; };
    The xNN spelling stays for the files that still use it. */
 struct Sp { char p[0x10]; union { float x10, target_angular_velocity; }; char p14[0x28 - 0x14]; float speed; char p2c[0x78 - 0x2c]; B8 x78; };
 struct Character {
-    char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; union { unsigned char x44, gravity_enabled; }; char pad45[0x50 - 0x45]; union { float x50, yaw; }; char pad54[0x58 - 0x54]; union { float x58, prev_pos_x; }; union { float x5c, prev_pos_y; }; union { float x60, prev_pos_z; }; char pad64[0xbc - 0x64];
+    char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; union { unsigned char x44, phys_enabled; }; char pad45[0x50 - 0x45]; union { float x50, yaw; }; char pad54[0x58 - 0x54]; union { float x58, prev_pos_x; }; union { float x5c, prev_pos_y; }; union { float x60, prev_pos_z; }; char pad64[0xbc - 0x64];
     union { B8 *xbc, *progress; }; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; union { int xc4, char_type; }; char padc8[0xe0 - 0xc8];
     Tm tm; char pad2[0x188 - 0xf0]; union { char *x188, *skeleton; }; union { char *x18c, *bone_matrices; }; char pad2b[0x194 - 0x190];
     int n; float t1; float t2; float t3; float t4; int n2; int state; B8 f1b0;

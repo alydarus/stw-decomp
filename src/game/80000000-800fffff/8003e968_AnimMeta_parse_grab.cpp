@@ -1662,7 +1662,7 @@ extern "C" void AnimMeta_parse_grab(AnimClip *a, char *text, int index) {    /* 
     }
     {
         f32 z0 = 0.0f;
-        a->meta.grab.displacement_to_grab = My_sqrtf(fz * fz + (fx * fx + z0));
+        a->meta.grab.travel_to_grab = My_sqrtf(fz * fz + (fx * fx + z0));
     }
     a->meta.grab.busy = 0;
 }

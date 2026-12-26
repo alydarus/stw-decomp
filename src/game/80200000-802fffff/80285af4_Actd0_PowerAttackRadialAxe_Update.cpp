@@ -103,7 +103,7 @@ static inline void bone(Character *o, f32 *mm) {
     if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
     else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
-static inline unsigned IsHostileGroup(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
+static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 static inline u8 held(Character *q) {
     u8 c = 0;
     if (q->health.mode == 2 || q->health.mode == 3) c = 1;
@@ -186,7 +186,7 @@ extern "C" void Actd0_PowerAttackRadialAxe_Update(T *t) {
                 if (q != t->base.owner && !q->flags234.b0 && !q->flags233.b3) {
                     d = V4(q->pos.x - pos.x, q->pos.y - pos.y, q->pos.z - pos.z, w);
                     if (!(fabsf_ptr(d.y) > 2.0f)) {
-                        if (!IsHostileGroup(q->alliance_group, t->base.owner->alliance_group) || held(q)) {
+                        if (!ally(q->alliance_group, t->base.owner->alliance_group) || held(q)) {
                             imp.x = 0.0f;
                             imp.y = 6.0f;
                             imp.z = 0.0f;

@@ -10,4 +10,4 @@
 struct Tactics : Health {
     void ResetAttackSelectionFrames();
 };
-void Tactics::ResetAttackSelectionFrames() { attack_selection_frames = stats->attack_checks_per_frame; }
+void Tactics::ResetAttackSelectionFrames() { attack_selection_frames = stats->attack_selection_num_frames; }

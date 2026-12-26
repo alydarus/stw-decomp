@@ -7,7 +7,7 @@ typedef unsigned int u32;
 extern "C" char D_802edc2c[];
 struct W { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); };
 struct Entity { char p[0x18]; Entity *next; };
-struct EntityManager { char p[0xc]; W **entities; u32 count; Entity *update_list; char p18[0x30 - 0x18]; u32 loaded_count; u32 first_free; char p38[0x3ed2 - 0x38]; u8 started; u8 updating_or_flushing; };
+struct EntityManager { char p[0xc]; W **entities; u32 count; Entity *update_list; char p18[0x30 - 0x18]; u32 loaded_count; u32 first_free; char p38[0x3ed2 - 0x38]; u8 started; u8 flushing; };
 extern "C" char D_804575a0[];
 extern "C" void EntityManager_log(EntityManager *, const char *);
 extern "C" void Entity_remove_from_update_list(Entity *);
@@ -19,17 +19,17 @@ static inline void freeall(Entity *n) {
         n = nx;
     }
 }
-extern "C" void EntityManager_stop(EntityManager *o, u8 keep_entity_state) {
+extern "C" void EntityManager_stop(EntityManager *o, u8 keep) {
     u32 i;
     o->started = 0;
-    o->updating_or_flushing = 0;
+    o->flushing = 0;
     EntityManager_log(o, &D_802edc2c[0x8f8]);    /* "Stopping entity system\n" */
     freeall(o->update_list);
     Cutscene_ClearCurrent(D_804575a0);
     for (i = 0; i < o->count; i++) {
         if (o->entities[i] != 0) o->entities[i]->v3();
     }
-    if (!keep_entity_state) {
+    if (!keep) {
         for (i = 0; i < o->loaded_count; i++) {
             if (o->entities[i] != 0) o->entities[i]->v35();
         }

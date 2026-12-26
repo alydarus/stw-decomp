@@ -14,7 +14,7 @@ void Act3b_LadderClimb_LetGo(ActivityData *o) {
     o->owner->flags236.b6 = 0;
     o->owner->flags236.b2 = 1;
     f233(o->owner);
-    o->owner->gravity_enabled = 1;
+    o->owner->phys_enabled = 1;
     setv(o->owner, 0.0f, w);
     o->owner->ladder = 0;
     o->owner->flags56c.b2 = 0;

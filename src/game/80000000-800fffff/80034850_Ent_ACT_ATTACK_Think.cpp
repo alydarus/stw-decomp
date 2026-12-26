@@ -28,7 +28,7 @@ void Activities_StartCombatReady(Bits8 *);
 void Entity_trigger_self(O *);
 void Character_SetOrder(Character *, void *, int);
 }
-static inline u8 is_dying(Character *t) {
+static inline u8 isDead(Character *t) {
     u8 r = 0;
     if (!t->flags233.b1 && t->health.hp == 0) r = 1;
     return r;
@@ -62,7 +62,7 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         }
         if (!t) {
             Character *t2 = EntityManager_get_entity_mapped(D_8035b330, o->target)->get();
-            if (t2 && !t2->flags233.b1 && !is_dying(t2)) {
+            if (t2 && !t2->flags233.b1 && !isDead(t2)) {
                 CombatManager_SetTarget(a, o->target, 0, 1);
             } else if (t2 != sda_m7708) {
                 if (o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1) flag = 1;

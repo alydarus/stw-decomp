@@ -30,7 +30,7 @@ typedef struct ClipGrab {
     unsigned char busy : 1, type : 7;
     unsigned char frames_to_grab;
     unsigned char start_grab, end_grab;
-    float displacement_to_grab;
+    float travel_to_grab;
     float grab_time;
     unsigned char weapon;                   /* the parser stores it unsigned */
     signed char x3d;

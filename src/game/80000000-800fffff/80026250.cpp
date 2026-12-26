@@ -87,17 +87,17 @@ struct Blow {
     char p8[0x18 - 8];
     Character *target;
     char p1c[4];
-    Character *contacted[MOST];
-    u8 contact_count;
+    Character *hit[MOST];
+    u8 hitCount;
     char p35[3];
     u8 blocked;
     u8 kills;
     Bits x3a;
     char p3b[0x4c - 0x3b];
     char trail[4];
-    u8 HasContacted(Character *f) const {
-        for (int i = 0; i < contact_count; i++) {
-            if (contacted[i] == f) return 1;
+    u8 HasHit(Character *f) const {
+        for (int i = 0; i < hitCount; i++) {
+            if (hit[i] == f) return 1;
         }
         return 0;
     }
@@ -150,13 +150,13 @@ u8 Blow::Test(u8 flags) {
         else if (i < fighter->nearCount) other = fighter->near[i];
         else other = 0;
         if (!other) break;
-        if (HasContacted(other)) continue;
+        if (HasHit(other)) continue;
         if (other->flags234.b1 && fighter->move != 0x40 && fighter->move != 0x4b) continue;
         int where;
-        if (other->model && contact_count < MOST && Character_HitTestWeapon(other, &points, &where, fighter)) {
+        if (other->model && hitCount < MOST && Character_HitTestWeapon(other, &points, &where, fighter)) {
             touched = 1;
-            contacted[contact_count] = other;
-            contact_count++;
+            hit[hitCount] = other;
+            hitCount++;
             if (Character_IsWeaponClash(other, fighter)) {
                 blocked++;
                 Character_PlayWeaponClashSound(fighter, other);

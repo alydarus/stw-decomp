@@ -7,7 +7,7 @@
    active, max_active, min_free: 8005c9d0 clears corpses while max_active - min_free - active is under 10; 8005bf10 adds one to active.
    char_type, flags233, flags234, flags239, flags23a, progress, activity, health: character_generated.h.
    reserved: characters below this index never go to the free list (8005af3c, second argument).
-   corpse_time: 8005c25c starts it at 0. spawned_in_post_update_count: length of the list at +0x14 that 8005cf8c walks; in_update brackets the 8005ce28 call. */
+   corpse_time: 8005c25c starts it at 0. order_count: length of the list at +0x14 that 8005cf8c walks; in_update brackets the 8005ce28 call. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -22,7 +22,7 @@ struct Obj {
     virtual void Remove(Character *);
 };
 typedef struct M {
-    char p0[8]; Character *characters; char pc[0x1c - 0xc]; int spawned_in_post_update_count; u8 in_update; char p21[0xa8 - 0x21]; Obj *kinds[0x55]; char p1fc[0x4a4 - 0x1fc];
+    char p0[8]; Character *characters; char pc[0x1c - 0xc]; int order_count; u8 in_update; char p21[0xa8 - 0x21]; Obj *kinds[0x55]; char p1fc[0x4a4 - 0x1fc];
     short corpse_count; u16 reserved; char p4a8[2]; u16 max_active; u16 min_free; u16 active; char p4b0[8]; Character *first_free; Character *last_free; int free_count; Character *first_corpse; Character **corpse_link;
 } M;
 extern "C" void Character_Deactivate(Character *);
@@ -83,9 +83,9 @@ extern "C" void ActiveCharacters_Update(M *m) {
     }
     ActiveCharacters_UpdatePhysics(m);
     ActiveCharacters_ResolveWorldCollision(m);
-    m->spawned_in_post_update_count = 0;
+    m->order_count = 0;
     m->in_update = 1;
     ActiveCharacters_PostUpdate(m);
     m->in_update = 0;
-    if (m->spawned_in_post_update_count > 0) ActiveCharacters_UpdateSpawnedThisFrame(m);
+    if (m->order_count > 0) ActiveCharacters_UpdateSpawnedThisFrame(m);
 }

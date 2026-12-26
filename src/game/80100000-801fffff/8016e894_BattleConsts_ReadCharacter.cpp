@@ -752,6 +752,6 @@ SAME_LAYOUT(Character, AT(Character, outerMeleeDist, Shared_BattleStats, outer_m
     AT(Character, armourValue, Shared_BattleStats, armour_value) && AT(Character, flankingType, Shared_BattleStats, flanking_type) && AT(Character, secondaryFlankingType, Shared_BattleStats, secondary_flanking_type) &&
     AT(Character, battlePriority, Shared_BattleStats, battle_priority) && AT(Character, commanderLevel, Shared_BattleStats, commander_level) && AT(Character, surroundingSkill, Shared_BattleStats, surrounding_skill) &&
     AT(Character, preferredPosRef, Shared_BattleStats, preferred_pos_ref) && AT(Character, preferedTimeInMelee, Shared_BattleStats, prefered_time_in_melee) && AT(Character, idealMinAttackers, Shared_BattleStats, ideal_min_attackers) &&
-    AT(Character, effectiveAttackerNum, Shared_BattleStats, effective_attacker_num) && AT(Character, attackChecksPerFrame, Shared_BattleStats, attack_checks_per_frame) && AT(Character, experience, Shared_BattleStats, experience) &&
+    AT(Character, effectiveAttackerNum, Shared_BattleStats, effective_attacker_num) && AT(Character, attackChecksPerFrame, Shared_BattleStats, attack_selection_num_frames) && AT(Character, experience, Shared_BattleStats, experience) &&
     AFTER(Character, experience, Shared_BattleStats, flags77) && AT(Character, characterScale, Shared_BattleStats, character_scale) && AT(Character, valuesRead, Shared_BattleStats, keyword_count) &&
     AFTER(Character, valuesRead, Shared_BattleStats, flags82) && sizeof(Character) == sizeof(Shared_BattleStats));

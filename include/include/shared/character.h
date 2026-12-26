@@ -34,7 +34,7 @@ typedef struct Character {
     V4 pos;                         /* 0x014 */
     V4 vel;                         /* 0x024 p += v dt + g dt^2 / 2 (80040bec) */
     V4 gravity;                     /* 0x034 y = -30 */
-    u8 gravity_enabled;             /* 0x044 0: 80040bec moves by the speed alone */
+    u8 phys_enabled;                /* 0x044 0: no gravity, 80040bec moves by the speed alone */
     u8 x45[3];
     f32 sin_yaw;                    /* 0x048 (80040bec) */
     f32 cos_yaw;                    /* 0x04c */

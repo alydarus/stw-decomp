@@ -63,7 +63,7 @@ struct BattleStats {
     uchar prefered_time_in_melee; /* 0x072 [D] PREFERED_TIME_IN_MELEE (0x80) */
     uchar ideal_min_attackers; /* 0x073 [D] IDEAL_MIN_ATTACKERS (0x81) */
     uchar effective_attacker_num; /* 0x074 [D] EFFECTIVE_ATTACKER_NUM (0x82) */
-    char attack_checks_per_frame; /* 0x075 [D] ATTACK_SELECTION_NUM_FRAMES (0x83) */
+    char attack_selection_num_frames; /* 0x075 [D] ATTACK_SELECTION_NUM_FRAMES (0x83) */
     uchar experience; /* 0x076 [D] EXPERIENCE (0x84) */
     uchar flags_77; /* 0x077 [D] bit-field byte */
     uchar flags_78; /* 0x078 [D] bit-field byte */
@@ -178,7 +178,7 @@ struct Character {
     float grav_y; /* 0x038 [D] -30.0 set by ctor */
     float grav_z; /* 0x03c [D]  */
     uchar _pad_040[0x4];
-    uchar gravity_enabled; /* 0x044 [I] ctor sets 1 */
+    uchar phys_enabled; /* 0x044 [I] ctor sets 1 */
     uchar _pad_045[0x3];
     float basis_xx; /* 0x048 [I] ctor sets (1,0,0,1) */
     float basis_xz; /* 0x04c [I]  */
