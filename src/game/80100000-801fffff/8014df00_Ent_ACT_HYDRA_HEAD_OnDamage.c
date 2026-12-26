@@ -43,7 +43,7 @@ inline static void act(A *a, int u, int v, int x)
 }
 
 inline static Character *geto(A *a) { Character *o = a->host; return o; }
-void Ent_ACT_HYDRA_HEAD_OnDamage(A *a, int unused, int x, int k, Character *q)
+void OnDamage__18Ent_ACT_HYDRA_HEADFP15EntityInterfaceiiP15EntityInterface(A *a, int unused, int x, int k, Character *q)
 {
   Character *o = geto(a);
   if (o->health.mode == 2)

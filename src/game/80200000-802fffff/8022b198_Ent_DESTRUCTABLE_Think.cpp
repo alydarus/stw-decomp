@@ -32,7 +32,7 @@ static inline void Set(V4 *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 struct VC0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void f(void *); };
-void Ent_DESTRUCTABLE_Think(Ent_DESTRUCTABLE *o) {
+void Think__16Ent_DESTRUCTABLEFv(Ent_DESTRUCTABLE *o) {
     V4 p;
     V4 s;
     f32 half = 0.5f;

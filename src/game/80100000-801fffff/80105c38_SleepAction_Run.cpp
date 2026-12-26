@@ -26,7 +26,7 @@ struct SleepAction {
     int pc;
     int steps;
 };
-void SleepAction_Run(SleepAction *action, Widget *a, MenuPage *b) {
+extern "C" void Run__11SleepActionFPvPv(SleepAction *action, Widget *a, MenuPage *b) {
     Widget *widget = action->widget ? action->widget : a;
     widget->sleep = action->steps;
     if (action->next) {

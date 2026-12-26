@@ -12,7 +12,7 @@ struct Ent_DESTRUCTABLE {
 u8 Entity_is_enabled_with_parents(struct Ent_DESTRUCTABLE *);
 void Ent_DESTRUCTABLE_EnableCollision(struct Ent_DESTRUCTABLE *);
 
-void Ent_DESTRUCTABLE_OnMasterEnable(struct Ent_DESTRUCTABLE *entity) {
+void OnMasterEnable__16Ent_DESTRUCTABLEFv(struct Ent_DESTRUCTABLE *entity) {
     if (Entity_is_enabled_with_parents(entity) && entity->counter) {
         Ent_DESTRUCTABLE_EnableCollision(entity);
     }

@@ -1,4 +1,4 @@
-/* 80103cd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ResizeAction_Run__FP1CP1NP1L; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80103cd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Run__12ResizeActionFPvPv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 80103fe8, 801042dc, 801044c8, 801046a4 compute the pre-start sentinel as an address, never dereferenced here. */
 /* 800ef4bc draws x/y, width/height, angle and colour. 800f47d4 adds each step until its target and fires the corresponding action at +b8..+c8. */
 //CPP
@@ -135,7 +135,7 @@ static inline void inc(It *it) {
     }
 }
 
-void ResizeAction_Run(C *c, N *b, L *d) {
+extern "C" void Run__12ResizeActionFPvPv(C *c, N *b, L *d) {
     N *last = 0;
     It e1;
     It e2;

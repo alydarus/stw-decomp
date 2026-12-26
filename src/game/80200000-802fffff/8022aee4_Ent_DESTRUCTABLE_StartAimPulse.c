@@ -2,6 +2,6 @@
 #include "match/ent_destructable.h"
 void ModelTint_Enable(struct Flipbook *);
 
-void Ent_DESTRUCTABLE_StartAimPulse(Ent_DESTRUCTABLE *self) {
+void StartAimPulse__16Ent_DESTRUCTABLEFv(Ent_DESTRUCTABLE *self) {
     ModelTint_Enable(self->model);
 }

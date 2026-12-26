@@ -4,7 +4,7 @@ void Flipbook_PlayOnce(struct Flipbook *, u8);
 void Entity_set_enabled(Ent_DESTRUCTABLE *, M2C_UNK);    /* Entity_set_enabled */
 void Ent_DESTRUCTABLE_DisableCollision(Ent_DESTRUCTABLE *);
 /* reads a little-endian word from the stream; returns the stream after it */
-u8 *Ent_DESTRUCTABLE_Load(Ent_DESTRUCTABLE *self, u8 *in) {
+u8 *Load__16Ent_DESTRUCTABLEFPUc(Ent_DESTRUCTABLE *self, u8 *in) {
     self->health = in[0];
     self->health = self->health | (in[1] << 8);
     self->health = self->health | (in[2] << 0x10);

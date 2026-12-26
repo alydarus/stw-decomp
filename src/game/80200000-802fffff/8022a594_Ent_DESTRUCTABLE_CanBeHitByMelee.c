@@ -2,7 +2,7 @@
 #include "match/ent_destructable.h"
 DestructableKind *sda13_m64a0;
 u8 HittableObject_IsAlive(Ent_DESTRUCTABLE *);
-s32 Ent_DESTRUCTABLE_CanBeHitByMelee(Ent_DESTRUCTABLE *self) {
+s32 CanBeHitByMelee__16Ent_DESTRUCTABLEFv(Ent_DESTRUCTABLE *self) {
     s32 can = 0;
     if (HittableObject_IsAlive(self) != 0) {
         const u8 *hit = &sda13_m64a0[self->setup.kind].hit_by_melee;

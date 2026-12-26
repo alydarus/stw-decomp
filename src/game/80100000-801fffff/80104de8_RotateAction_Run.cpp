@@ -1,4 +1,4 @@
-/* 80104de8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RotateAction_Run__FP1CP1NP1L; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80104de8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Run__12RotateActionFPvPv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 80104f48, 8010508c, 801051b8, 801052d4 compute the pre-start sentinel as an address, never dereferenced here. */
 /* 800ef4bc draws x/y, width/height, angle and colour. 800f47d4 adds each step until its target and fires the corresponding action at +b8..+c8. */
 //CPP
@@ -120,7 +120,7 @@ static inline void inc(It *it) {
     }
 }
 
-void RotateAction_Run(C *c, N *b, L *d) {
+extern "C" void Run__12RotateActionFPvPv(C *c, N *b, L *d) {
     N *last = 0;
     It e1;
     It e2;

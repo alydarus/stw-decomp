@@ -99,7 +99,7 @@ extern int Rng_range(int *, int, int);
 extern void fn_8001e9c0(S *, int, int);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState0(T *);
 extern void Ent_ACT_CIVILIAN_PATROL_WalkToTarget(T *, A *);
-extern void Ent_ACT_PATROL_Think(T *);
+extern void Think__14Ent_ACT_PATROLFv(T *);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState1(T *);
 inline static V4 *set3(V4 *d, f32 x, f32 y, f32 z)
 {
@@ -309,13 +309,13 @@ void Think__23Ent_ACT_CIVILIAN_PATROLFv(T *t)
       if (t->stand_time > D_80360434[1])
       {
         t->stand_time -= D_80360434[1];
-        Ent_ACT_PATROL_Think(t);
+        Think__14Ent_ACT_PATROLFv(t);
       }
       else
       {
         t->stand_time = 0.0f;
         if (t->owner->flags236.a3)
-          Ent_ACT_PATROL_Think(t);
+          Think__14Ent_ACT_PATROLFv(t);
         else
           Ent_ACT_CIVILIAN_PATROL_SetState1(t);
       }

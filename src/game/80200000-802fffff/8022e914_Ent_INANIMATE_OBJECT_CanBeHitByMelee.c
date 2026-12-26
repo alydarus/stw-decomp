@@ -3,6 +3,6 @@
 s32 HittableObject_IsAlive(void *);
 
 /* 8006e838 tests the result. */
-s32 Ent_INANIMATE_OBJECT_CanBeHitByMelee(void *arg0) {
+s32 CanBeHitByMelee__20Ent_INANIMATE_OBJECTFv(void *arg0) {
     return HittableObject_IsAlive(arg0);
 }

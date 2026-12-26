@@ -3,6 +3,6 @@
 s32 HittableObject_IsAlive(void *);
 
 /* 8006f200 tests the result. */
-s32 Ent_INANIMATE_OBJECT_CanBeHitByFire(void *arg0) {
+s32 CanBeHitByFire__20Ent_INANIMATE_OBJECTFv(void *arg0) {
     return HittableObject_IsAlive(arg0);
 }

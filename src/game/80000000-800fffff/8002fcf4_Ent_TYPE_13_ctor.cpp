@@ -20,12 +20,12 @@ struct CharacterOrder : C2 {
         for (signed char i = 0; i < 6; i++) { a2c[i] = 1; b44[i] = 0; }
     }
 };
-struct D_80313ca8 : CharacterOrder {
+struct Ent_ACT_PATROL : CharacterOrder {
     char p54[4]; float x58; int x5c; char p60[4]; int x64; char p68[13]; unsigned char x75; char p76[22]; int x8c;
     virtual void f4();
-    D_80313ca8();
+    Ent_ACT_PATROL();
 };
-D_80313ca8::D_80313ca8() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; x75 = 0; }
+Ent_ACT_PATROL::Ent_ACT_PATROL() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; x75 = 0; }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(D_80313ca8, Shared_Ent_ACT_PATROL);
+SAME_SIZE(Ent_ACT_PATROL, Shared_Ent_ACT_PATROL);

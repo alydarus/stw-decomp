@@ -15,7 +15,7 @@ typedef struct Reset54 {
     s32 look_target;
     s32 detector;
 } Reset54;
-void Ent_ACT_HYDRA_HEAD_ResetState(Reset54 *arg0) {
+void ResetState__18Ent_ACT_HYDRA_HEADFv(Reset54 *arg0) {
     f32 temp_f0;
 
     temp_f0 = (0.0f);

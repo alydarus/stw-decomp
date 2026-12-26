@@ -2,7 +2,7 @@
 /* Virtual function: +0x90 of the class table 8033acb8 (Ent_DESTRUCTABLE). */
 #include "match/ent_destructable.h"
 /* saves four bytes of state, low byte first: *room is the space left in the buffer */
-u8 *Ent_DESTRUCTABLE_Save(Ent_DESTRUCTABLE *self, u8 *buf, int *room) {
+u8 *Save__16Ent_DESTRUCTABLEFPUcPi(Ent_DESTRUCTABLE *self, u8 *buf, int *room) {
     *room -= 4;
     buf[0] = self->health;
     buf[1] = self->health >> 8;

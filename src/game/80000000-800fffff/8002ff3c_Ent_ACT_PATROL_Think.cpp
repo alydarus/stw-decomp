@@ -98,7 +98,7 @@ static inline u8 chk(Character *g)
     if (*g->enemy_dist2.items < sda2_m7c78) return 1;
     return attacker_in_front_of(g, *((void **)g->enemies.items), sda2_m7c70);
 }
-extern "C" void Ent_ACT_PATROL_Think(Order *s)
+extern "C" void Think__14Ent_ACT_PATROLFv(Order *s)
 {
     u8 act = 0;
     Character *g = s->owner;

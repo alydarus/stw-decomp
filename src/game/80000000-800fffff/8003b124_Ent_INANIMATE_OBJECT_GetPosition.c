@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } position;
 } Object_8003b124;
 
-void *Ent_INANIMATE_OBJECT_GetPosition(Object_8003b124 *p) {
+void *GetPosition__20Ent_INANIMATE_OBJECTFv(Object_8003b124 *p) {
     return &p->position;
 }

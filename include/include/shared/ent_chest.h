@@ -2,31 +2,8 @@
  * The table comes out in the source that defines the first one, vm34 (802295e8), together with the five this-adjusting stubs. */
 #ifndef SHARED_ENT_CHEST_H
 #define SHARED_ENT_CHEST_H
-#include "include/shared/entity_chain.h"
+#include "include/shared/hittable_chain.h"
 
-/* The slots +12c .. +160 belong to HittableObject or to a class between it and Ent_CHEST (the tables of the two interfaces follow them).
-   80228be8 and 80228cac install no table for it, so the four that Ent_CHEST does not replace are known only from the table 0x8033A7A4.
-   Arguments are not declared: most of these bodies read none. */
-struct HittableObject : UpdateListEntity {
-    virtual ~HittableObject();
-    virtual struct HittableObject *AsHittable();                   /* 0x8022a060 */
-    virtual int GetHealth();                    /* 0x80072e3c */
-    virtual int GetTriggerKind();           /* +12c */
-    virtual int CanBeHitByMelee();          /* +130 */
-    virtual int CanBeHitByMissile();        /* +134 */
-    virtual int CanBeHitByFire();           /* +138 */
-    virtual void StartAimPulse();           /* +13c 0x8022a058 */
-    virtual void StopAimPulse();            /* +140 0x8022a05c */
-    virtual f32 GetNearestHitPoint();       /* +144 */
-    virtual void TakeDamage();              /* +148 */
-    virtual u8 TakeHit(void *, u8, u8);          /* +14c */
-    virtual int IsPassable();               /* +150 */
-    virtual int OnCharacterContact();       /* +154 0x8005eee8 */
-    virtual int IsAttackTarget();           /* +158 */
-    virtual struct Ent_INANIMATE_OBJECT *AsInanimateObject();        /* +15c 0x8003b12c */
-    virtual struct Ent_DESTRUCTABLE *AsDestructable();           /* +160 0x80059018 */
-    char p20[0x3c - 0x20];
-};
 /* the interfaces at +0x3c and +0x40, as in 802295e8; their own tables 8033a94c and 8033a940 are all 0 (pure) */
 struct Part_8033a908 {
     virtual void OnActionImpact() = 0;

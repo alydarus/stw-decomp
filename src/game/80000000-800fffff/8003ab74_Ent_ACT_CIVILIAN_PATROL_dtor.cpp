@@ -11,16 +11,20 @@ inline void operator delete(void *p) { Memory_Free(p); }
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 /* vtable 80313ca8 */
-struct Order_80313ca8 : CharacterOrder {
-    virtual ~Order_80313ca8() {}
+struct Ent_ACT_PATROL : CharacterOrder {    /* vtable 0x80313ca8 */
+    virtual ~Ent_ACT_PATROL() {}
+    virtual void ResetState();                        /* +94 8002fe14 */
+    virtual void Think();                             /* +120 8002ff3c */
+    virtual void OnEnter(EntityInterface *);          /* +124 8002fe84 */
+    virtual void OnLeave(EntityInterface *, CharacterOrder *);/* +128 80030390 */
+    virtual void OnReplaced();                        /* +12c 8002fe44 */
 };
 /* vtable 80313b5c */
-struct Ent_ACT_CIVILIAN_PATROL : Order_80313ca8 {
+struct Ent_ACT_CIVILIAN_PATROL : Ent_ACT_PATROL {
     virtual ~Ent_ACT_CIVILIAN_PATROL();
     virtual void ResetState();                        /* +94 8003057c */
     virtual void Think();                             /* +120 800306d4 */
     virtual void OnEnter(EntityInterface *);          /* +124 800305ac */
     virtual void OnLeave(EntityInterface *, CharacterOrder *);/* +128 80030698 */
-    virtual void OnReplaced();                        /* +12c 8002fe44 */
 };
 Ent_ACT_CIVILIAN_PATROL::~Ent_ACT_CIVILIAN_PATROL() {}

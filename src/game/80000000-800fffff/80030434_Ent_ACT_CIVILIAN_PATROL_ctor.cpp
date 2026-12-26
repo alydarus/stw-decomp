@@ -13,12 +13,12 @@ struct CharacterOrder : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50
     CharacterOrder() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~CharacterOrder(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-struct M_80313ca8 : CharacterOrder {
+struct Ent_ACT_PATROL : CharacterOrder {
     char p54[4]; float x58; int x5c; char p60[4]; int x64; char p68[0x75 - 0x68]; u8 b75; char p76[0x8c - 0x76]; int x8c;
-    M_80313ca8() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; b75 = 0; }
-    virtual ~M_80313ca8();
+    Ent_ACT_PATROL() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; b75 = 0; }
+    virtual ~Ent_ACT_PATROL();
 };
-struct Ent_ACT_CIVILIAN_PATROL : M_80313ca8 {
+struct Ent_ACT_CIVILIAN_PATROL : Ent_ACT_PATROL {
     char p90[0xc0 - 0x90]; int xc0;
     Ent_ACT_CIVILIAN_PATROL();
     virtual ~Ent_ACT_CIVILIAN_PATROL();

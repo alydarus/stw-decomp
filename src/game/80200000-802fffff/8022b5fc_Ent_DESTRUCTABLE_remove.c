@@ -3,7 +3,7 @@
 s32 Entity_set_enabled(void *, s32);
 M2C_UNK Ent_DESTRUCTABLE_DisableCollision(void *);
 
-void Ent_DESTRUCTABLE_remove(void *arg0) {
+void remove__16Ent_DESTRUCTABLEFi(void *arg0) {
     Entity_set_enabled(arg0, 0);
     Ent_DESTRUCTABLE_DisableCollision(arg0);
 }
