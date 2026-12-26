@@ -1098,7 +1098,7 @@ addr,name,signature,cls
 80067ad0,EntityManager_LoadPassOne,"void EntityManager_LoadPassOne(O *p, Src *s)",clean
 8006901c,EntityManager_LoadPassTwo,void EntityManager_LoadPassTwo(EntityManager *o),clean
 80069bd4,EntityManager_start,void EntityManager_start(EntityManager *m),clean
-80069df0,EntityManager_stop,"void EntityManager_stop(EntityManager *o, u8 keep_entity_state)",clean
+80069df0,EntityManager_stop,"void EntityManager_stop(EntityManager *o, u8 keep)",clean
 80069f20,EntityManager_Free,void EntityManager_Free(O *o),clean
 8006a174,EntityManager_restore_enabled,void EntityManager_restore_enabled(struct EntityManager *m),clean
 8006a1b4,EntityManager_reset,void EntityManager_reset(EntityManager *m),clean
