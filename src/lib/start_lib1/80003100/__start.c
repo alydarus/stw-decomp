@@ -143,7 +143,7 @@ _goto_skip_init_bba:
 #endif // clang-format on
 }
 
-ASM static void __init_registers(void)
+ASM void __init_registers(void)
 {
 #ifdef __MWERKS__ // clang-format off
 	nofralloc
