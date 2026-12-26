@@ -13,7 +13,7 @@ typedef struct {
     int owner; int x24; int x28; int reaction_codes[6]; short h44[6]; int squad_filter; int ballista_id; int killzone_id; int target_mode; int target_uid;
     int x64; float place[4];
 } O;
-extern char D_80314708[], D_80316cf0[], D_80311d24[], __vt__14CharacterOrder[], D_80312a80[];
+extern char D_80314708[], D_80316cf0[], __vt__5Order[], __vt__14CharacterOrder[], D_80312a80[];
 static inline void lp(O *o, int z) {
     s8 i;
     for (i = z; i < 6; i++) {
@@ -31,7 +31,7 @@ O *Ent_ACT_KILLZONE_BALLISTA3_ctor(O *o, int a, int b, int c, int d) {
     o->h10 = 0;
     o->b12.a = 1;
     o->b12.b = 1;
-    o->vt = D_80311d24;
+    o->vt = __vt__5Order;
     o->type = 0x42;
     o->b1c.a = 1;
     o->b1c.c = 0;

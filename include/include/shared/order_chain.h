@@ -6,13 +6,22 @@
 #include "include/shared/entity_chain.h"
 
 struct Order : EntityInterface {    /* vtable 0x80311D24 */
+#ifdef ORDER_OWN_DTOR
+    virtual ~Order();
+#else
     virtual ~Order() {}
+#endif
+    virtual void Think() = 0;                   /* +120 */
     virtual void ResetState();                  /* +94 8002e3dc */
     virtual u8 IsLastingAct();                  /* +cc 8002e3e0 */
 };
 struct CharacterOrder : Order {     /* vtable 0x803145BC */
-    virtual void Trigger(EntityInterface *);    /* +18 8002eb34 */
+#ifdef CHARACTER_ORDER_OWN_DTOR
+    virtual ~CharacterOrder();
+#else
     virtual ~CharacterOrder() {}
+#endif
+    virtual void Trigger(EntityInterface *);    /* +18 8002eb34 */
 #include "include/shared/character_order_slots.h"
 };
 struct SquadAct : Order {           /* vtable 0x8032B2B8 */

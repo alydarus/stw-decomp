@@ -39,7 +39,7 @@ extern u8 SoundStreams_IsStarting(int);
 extern void Ent_GENERIC_CHAT_MANAGER_play_end(Ent_GENERIC_CHAT_MANAGER *chat);
 extern void Debug_Printf(const char *, ...);
 
-void Ent_GENERIC_CHAT_MANAGER_Think(Ent_GENERIC_CHAT_MANAGER *chat) {
+void Think__24Ent_GENERIC_CHAT_MANAGERFv(Ent_GENERIC_CHAT_MANAGER *chat) {
     if (SoundStreams_IsPlaying(3)) return;
     if (SoundStreams_IsStarting(3)) return;
     if (chat->state == 1) {

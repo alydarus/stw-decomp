@@ -37,8 +37,8 @@ static const char *const pre_8030daf8[] = {
 };
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
-struct L1_80311d24 : EntityInterface { int m14, m18; unsigned char g1c_0:1, g1c_1:1, g1c_2:1, g1c_3:1, g1c_4:1, g1c_5:1, g1c_6:1, g1c_7:1; L1_80311d24() { m18 = 55; g1c_0 = 1; g1c_2 = 0; } virtual ~L1_80311d24(); };
-struct SquadAct : L1_80311d24 { int m20, m24; u8 m28; SquadAct() { m28 = 0; m24 = 0; } virtual ~SquadAct(); };
+struct Order : EntityInterface { int m14, m18; unsigned char g1c_0:1, g1c_1:1, g1c_2:1, g1c_3:1, g1c_4:1, g1c_5:1, g1c_6:1, g1c_7:1; Order() { m18 = 55; g1c_0 = 1; g1c_2 = 0; } virtual ~Order(); };
+struct SquadAct : Order { int m20, m24; u8 m28; SquadAct() { m28 = 0; m24 = 0; } virtual ~SquadAct(); };
 struct L3_8033ef34 : SquadAct { char pad[0x30]; int m5c, m60, m64, m68; float m6c; int m70, m74; float m78;
   L3_8033ef34(int a, int b, int c, int d, int e, float f, int g, float i, int h) { m20 = a; m5c = b; m60 = c; m64 = d; m68 = e; m6c = f; m70 = g; m78 = i; m74 = h; } virtual ~L3_8033ef34(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);

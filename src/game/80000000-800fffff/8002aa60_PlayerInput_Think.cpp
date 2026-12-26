@@ -50,7 +50,7 @@ void FxHandle_stop(FxHandle *);                     /* stops it */
 u8 PowerState_is_guard_active(void *combat);
 u8 PowerState_is_lightning_active(void *combat);
 u8 fn_80264810(SoundVoice *);
-void PlayerInput_Think(PlayerInput *in);
+void Think__11PlayerInputFv(PlayerInput *in);
 }
 enum { ATTACK_BUFFER_EMPTY = 4, ACTIVITY_IDLE_LOCOMOTION = 10, SOUND_AURA_END = 123 };
 static inline u8 IsAlive(FxHandle *h) {
@@ -68,7 +68,7 @@ static inline u8 IsAlive(FxHandle *h) {
     return alive;
 }
 /* Reads the pad of a player and lets the actions take it in their order of importance. */
-void PlayerInput_Think(PlayerInput *in) {
+void Think__11PlayerInputFv(PlayerInput *in) {
     in->pad = (Pad **)in->player->progress->input;
     if ((*in->pad)->port < 0) {
         in->attack_buffer = ATTACK_BUFFER_EMPTY;

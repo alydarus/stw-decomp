@@ -3,7 +3,7 @@
 #include "include/shared/entity.h"
 extern char D_80314708[];
 extern char D_80316CF0[];
-extern char D_8031B858[];
+extern char __vt__16UpdateListEntity[];
 extern char D_803301E8[];
 extern char __vt__20Ent_HYDRA_BATTLEMENT[];
 /* Fields of the trigger area as in 801cf764 and 801cfa70; box_count, boxes: 801cfc58. */
@@ -36,7 +36,7 @@ Ent_HYDRA_BATTLEMENT *__ct__20Ent_HYDRA_BATTLEMENTFiPfi(Ent_HYDRA_BATTLEMENT *e,
     e->entity.set_control_id = 0;
     e->entity.ent_flags.b0 = 1;
     e->entity.ent_flags.b1 = 1;
-    e->entity.vtbl = D_8031B858;
+    e->entity.vtbl = __vt__16UpdateListEntity;
     e->active = 0;
     e->next = 0;
     e->prev = 0;

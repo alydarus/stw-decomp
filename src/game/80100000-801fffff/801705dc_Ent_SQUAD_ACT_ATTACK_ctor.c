@@ -27,7 +27,7 @@ typedef struct SquadAct {
 } SquadAct;
 extern char D_80314708[];
 extern char D_80316CF0[];
-extern char D_80311D24[];
+extern char __vt__5Order[];
 extern char D_8032B2B8[];
 extern char __vt__20Ent_SQUAD_ACT_ATTACK[];
 SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -40,7 +40,7 @@ SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->set_control_id = 0;
     arg0->b0 = 1;
     arg0->b1 = 1;
-    arg0->vtbl = D_80311D24;
+    arg0->vtbl = __vt__5Order;
     arg0->kind = 0x25;
     arg0->c0 = 1;
     arg0->c2 = 0;

@@ -1,24 +1,10 @@
 /* 8002e3e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__5OrderFv */
 //CPP
+/* Class table 80311d24: the class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ORDER_OWN_DTOR
+#include "include/shared/order_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
-typedef unsigned short u16;
-/* vtable 80316cf0 */
-struct EntityInterface : EntityBase {
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() {
-        x8 = 0;
-        xc = 0;
-    }
-    u16 x4;     /* a halfword: sth 0x8003331c, lhz in 800341b4 */
-    int x8, xc;
-};
-/* vtable 80311d24 */
-struct Order : EntityInterface {
-    virtual ~Order();
-};
 Order::~Order() {}

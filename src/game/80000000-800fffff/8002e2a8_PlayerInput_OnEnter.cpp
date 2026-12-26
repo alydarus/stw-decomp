@@ -14,7 +14,7 @@ struct Order_80311bd8 {
     int state;
 };
 extern "C" void Score_StartClock(void *);
-extern "C" void PlayerInput_OnEnter(Order_80311bd8 *o) {
+extern "C" void OnEnter__11PlayerInputFP15EntityInterface(Order_80311bd8 *o) {
     o->state = 4;
     Score_StartClock(&o->owner->progress->score);
 }
