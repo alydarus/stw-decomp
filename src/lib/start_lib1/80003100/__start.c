@@ -1,6 +1,7 @@
 /* matched in files of their own before, listed in this unit since:
    8000314c __get_debug_bba: polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   80003140 __set_debug_bba: polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+   80003140 __set_debug_bba: polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   800032b0 __init_registers: polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* 80003100 EXACT GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH (s) func __check_pad3 from __start.c */
 #include "refs/pikmin2/include/types.h"
 #undef DECL_SECT
