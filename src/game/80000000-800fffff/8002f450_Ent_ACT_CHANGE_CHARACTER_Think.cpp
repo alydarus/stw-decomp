@@ -1,4 +1,4 @@
-/* Ent_ACT_CHANGE_CHARACTER_Think @ 8002f450  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__24Ent_ACT_CHANGE_CHARACTERFv @ 8002f450  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: character_generated.h; squad_filter (8002eb34 compares both); order_default (80044474); order_flags
    (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* class: the loader switch of 80067ad0 sends entity type 205 to 80271990, which builds the class of vtable 8031408c;
@@ -23,7 +23,7 @@ static inline void Finish(Order *o) {
     Entity_trigger_self(o);
     if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
-extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(Order *o) {
+extern "C" void Think__24Ent_ACT_CHANGE_CHARACTERFv(Order *o) {
     Character *u = o->owner;
     ActivityData *anim = &u->activity.data;
     if (u->activity.data.flags.half.f2) {

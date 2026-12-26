@@ -1,4 +1,4 @@
-/* Ent_ACT_PURSUE_Think @ 800350ec  EXACT GC/2.7 (165/165 words) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* Think__14Ent_ACT_PURSUEFv @ 800350ec  EXACT GC/2.7 (165/165 words) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Rewrite of the hacked source. Ent_ACT_PURSUE update: resolve the target once (cached), test it, steer the pawn's navigator
    towards it and refresh the last seen position. Xbox partner 0x95320; the target resolution is the Xbox
    method 0x951f0 (void, re-read of +0x6c after it), written here as the inline member Ent_ACT_PURSUE::update_target().
@@ -88,7 +88,7 @@ inline void Ent_ACT_PURSUE::update_target()
     }
 }
 
-extern "C" void Ent_ACT_PURSUE_Think(Ent_ACT_PURSUE *c) {
+extern "C" void Think__14Ent_ACT_PURSUEFv(Ent_ACT_PURSUE *c) {
     u8 busy = 0;
     if (c->pawn->activity.data.flags.half.f2 || c->pawn->activity.data.flags.half.f1) busy = 1;
     if (!busy) return;

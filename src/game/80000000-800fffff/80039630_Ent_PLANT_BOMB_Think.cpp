@@ -48,10 +48,12 @@ struct Order {
         if (!flags.b1 && c->order_cur == this)
             Character_SetOrder(c, ((void *)c->order_default), 1);
     }
+};
+struct Ent_PLANT_BOMB : Order {
     void Think();
 };
 
-void Order::Think()
+void Ent_PLANT_BOMB::Think()
 {
     Character *c = owner;
     if (((const CurActivity &)c->activity.data).done()) {

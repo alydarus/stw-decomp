@@ -1,4 +1,4 @@
-/* Ent_ACT_IDLE_Think @ 80032744  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__12Ent_ACT_IDLEFv @ 80032744  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Class: the loader switch of 80067ad0 sends entity type 10 to 80269b8c, which builds this class (vtable
    803138c4); the Xbox build names type 10 ET_ACT_IDLE. Think: slot +0x120, the only activity call of 80043dc8,
    whose text is "CHARACTER::think.  Activity has no owning character". */
@@ -71,7 +71,7 @@ static inline float TurnLeft(Character *a) {
     a->steer_turn = turn;
     return turn;
 }
-void Ent_ACT_IDLE_Think(Order *t) {
+void Think__12Ent_ACT_IDLEFv(Order *t) {
     Character *a = t->actor;
     int changed = 0;
     int anim;

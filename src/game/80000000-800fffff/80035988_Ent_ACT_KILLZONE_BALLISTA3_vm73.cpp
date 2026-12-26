@@ -1,4 +1,4 @@
-/* Ent_ACT_KILLZONE_BALLISTA3_vm73 @ 80035988  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnEnter__26Ent_ACT_KILLZONE_BALLISTA3FP15EntityInterface @ 80035988  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: walk_activity, walk_state (800ed910 / 800edea0: walk to a place, last activity id and step). */
 /* Class: the loader switch of 80067ad0 sends entity type 160 to 8026fd00, which builds this class (vtable
    80312a80); the Xbox build names type 160 ET_ACT_KILLZONE_BALLISTA3. vm73: slot +0x124 of that vtable. */
@@ -38,7 +38,7 @@ static inline void SetIdle(Character *c) {
 }
 extern char D_8035b330[];
 extern "C" Actor *EntityManager_get_entity_mapped(void *, u32);
-extern "C" void Ent_ACT_KILLZONE_BALLISTA3_vm73(Ent_ACT_KILLZONE_BALLISTA3 *o) {
+extern "C" void OnEnter__26Ent_ACT_KILLZONE_BALLISTA3FP15EntityInterface(Ent_ACT_KILLZONE_BALLISTA3 *o) {
     if (o->target) o->place = *EntityManager_get_entity_mapped(D_8035b330, o->target)->v36();
     else o->place = o->owner->pos;
     SetIdle(o->owner);

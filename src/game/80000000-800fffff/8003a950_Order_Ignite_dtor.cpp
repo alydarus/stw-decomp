@@ -1,23 +1,15 @@
-/* Order_Ignite_dtor @ 8003a950  EXACT with GC/2.7 -O4,s -str pool (clone of template t4.cpp @ 80033280) */
+/* Order_Ignite_dtor @ 8003a950  EXACT GC/2.7 -O4,s -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   Slot +0x7c of the class table 803134e0. The class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
-struct S { void *vt; int a; int b; int c; };
-extern "C" char __vt__12Order_Ignite[], D_803145BC[], D_80311D24[], D_80316CF0[];
-extern "C" void Memory_Free(S *);
-extern "C" S *Order_Ignite_dtor(S *t, short f) {
-    if (t) {
-        t->vt = __vt__12Order_Ignite;
-        if (t) {
-            t->vt = D_803145BC;
-            if (t) {
-                t->vt = D_80311D24;
-                if (t) {
-                    t->vt = D_80316CF0;
-                    t->b = 0;
-                    t->c = 0;
-                }
-            }
-        }
-        if (f > 0) Memory_Free(t);
-    }
-    return t;
-}
+#include "include/shared/order_chain.h"
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
+
+struct Order_Ignite : CharacterOrder {
+    virtual ~Order_Ignite();
+    virtual void ResetState();                  /* +94 80033760 */
+    virtual void Think();                       /* +120 800337f8 */
+    virtual void OnEnter(EntityInterface *);    /* +124 80033774 */
+    virtual void OnLeave(EntityInterface *, CharacterOrder *);/* +128 800337cc */
+};
+Order_Ignite::~Order_Ignite() {}

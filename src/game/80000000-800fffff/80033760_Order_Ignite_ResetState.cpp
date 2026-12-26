@@ -1,4 +1,4 @@
-/* 80033760 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_Ignite_ResetState */
+/* 80033760 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ResetState__12Order_IgniteFv */
 //CPP
 #include "match/ctx.h"
 
@@ -17,7 +17,7 @@ struct Order_803134e0 {
     char p24[0x6c - 0x24];
     u8 started;
 };
-extern "C" void Order_Ignite_ResetState(Order_803134e0 *o) {
+extern "C" void ResetState__12Order_IgniteFv(Order_803134e0 *o) {
     o->started = 0;
     o->owner = 0;
     o->x4 = 0;

@@ -1,4 +1,4 @@
-/* Order_Ignite_OnEnter @ 80033774  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+/* OnEnter__12Order_IgniteFP15EntityInterface @ 80033774  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    In the class table at 0x80313604. */
 /* Field names: reaction_codes, reaction_params (8002ecd4) */
 #include "match/ctx.h"
@@ -16,7 +16,7 @@ typedef struct {
     u16 reaction_params[6];
 } Order;
 
-void Order_Ignite_OnEnter(Order *o, Order *from) {
+void OnEnter__12Order_IgniteFP15EntityInterface(Order *o, Order *from) {
     int i;
     for (i = 0; i < 6; i++) {
         o->reaction_codes[i] = from->reaction_codes[i];

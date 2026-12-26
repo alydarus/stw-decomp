@@ -1,4 +1,4 @@
-/* Order_Ignite_Think @ 800337f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair) */
+/* Think__12Order_IgniteFv @ 800337f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair) */
 /* Field names: activity, flags239, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
    order_default (80044474); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* Xbox pair 0x91a60 (vtable 0x295014, same slot as GC vtable 80313600): first pass starts the owner's animation object */
@@ -28,7 +28,7 @@ struct Order {
     }
 };
 
-extern "C" void Order_Ignite_Think(Order *self) {
+extern "C" void Think__12Order_IgniteFv(Order *self) {
     if (!self->started && self->owner->activity.data.flags.half.f1) {
         Activities_StartIgnite(&self->owner->activity, self->clip, self->impact, self->position);
         self->started = 1;

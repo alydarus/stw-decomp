@@ -1,4 +1,4 @@
-/* Ent_ACT_ATTACK_INANIMATE_Think @ 800367e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__24Ent_ACT_ATTACK_INANIMATEFv @ 800367e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: health: +0x34 of a hittable object (80072e3c returns it) */
 /* Field names: order_cur, skeleton (character_generated.h); squad_filter (8002eb34 compares both); order_default
    (80044474); walk (800ed910 / 800edea0: walk to a place, last activity id and step); slot_pos, slot_yaw, stand_pos
@@ -52,7 +52,7 @@ static inline void rot(V3 *v, float a) {
     v->x = v->x * sn + v->z * cs;
     v->z = x * -cs + v->z * sn;
 }
-void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
+void Think__24Ent_ACT_ATTACK_INANIMATEFv(S *s) {
     Q *q = s->object;
     if (q == 0) {
         if (s->target == 0 && Ent_ACT_ATTACK_INANIMATE_PickTarget(s)) return;

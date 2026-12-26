@@ -1,4 +1,4 @@
-/* Ent_ACT_ATTACK_INANIMATE_vm73 @ 80036cf4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnEnter__24Ent_ACT_ATTACK_INANIMATEFP15EntityInterface @ 80036cf4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: walk_activity, walk_state (800ed910 / 800edea0: walk to a place, last activity id and step). */
 /* Class: the loader switch of 80067ad0 sends entity type 99 to 8026d22c, which builds this class (vtable
    8031269c); the Xbox build names type 99 ET_ACT_ATTACK_INANIMATE. vm73: slot +0x124 of that vtable. */
@@ -30,7 +30,7 @@ static inline void SetIdle(Character *c) {
 }
 extern char D_8035b330[];
 extern "C" Actor *EntityManager_get_entity_mapped(void *, u32);
-extern "C" void Ent_ACT_ATTACK_INANIMATE_vm73(Ent_ACT_ATTACK_INANIMATE *o) {
+extern "C" void OnEnter__24Ent_ACT_ATTACK_INANIMATEFP15EntityInterface(Ent_ACT_ATTACK_INANIMATE *o) {
     SetIdle(o->owner);
     if (o->target) o->user = EntityManager_get_entity_mapped(D_8035b330, o->target)->v43()->v85();
     else o->user = 0;

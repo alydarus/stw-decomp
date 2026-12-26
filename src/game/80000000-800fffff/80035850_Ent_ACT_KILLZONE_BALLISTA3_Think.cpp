@@ -1,4 +1,4 @@
-/* Ent_ACT_KILLZONE_BALLISTA3_Think @ 80035850  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__26Ent_ACT_KILLZONE_BALLISTA3Fv @ 80035850  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: killzone_id, target_mode, target_uid: they reach 80038f24 through 80191928; post: the place it walks to first */
 /* Field names: carried_object (character_generated.h); activity_flags (8003fa74 +0x24c..0x2cc); walk (800ed910 /
    800edea0: walk to a place, last activity id and step). */
@@ -24,7 +24,7 @@ static inline bool Near(const Vec &a, const Vec &b, f32 e) {
     if (b.z < a.z - e || b.z > a.z + e) return false;
     return true;
 }
-extern "C" void Ent_ACT_KILLZONE_BALLISTA3_Think(O *o) {
+extern "C" void Think__26Ent_ACT_KILLZONE_BALLISTA3Fv(O *o) {
     Character *u = o->owner;
     if (u->activity_flags.b5 || u->activity_flags.b6) {
         if (!Near(o->post, u->pos, 0.3f)) {

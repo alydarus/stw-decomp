@@ -1,4 +1,4 @@
-/* Ent_COLLISION_Start @ 8022a138  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Start__13Ent_COLLISIONFv @ 8022a138  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 typedef struct S8022a138 {
     char p0[0x14];
@@ -11,7 +11,7 @@ extern char sda13_m70d8;
 M2C_UNK Entity_set_enabled(S8022a138 *, int);    /* Entity_set_enabled */
 M2C_UNK CollisionGroups_Disable(void *, s32);
 M2C_UNK CollisionGroups_Enable(void *, s32);
-void Ent_COLLISION_Start(S8022a138 *self) {
+void Start__13Ent_COLLISIONFv(S8022a138 *self) {
     if (self->start_enabled != 0) {
         CollisionGroups_Enable((&sda13_m70d8), self->group);
     } else {

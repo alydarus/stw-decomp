@@ -61,7 +61,7 @@ static inline f32 Wrap(f32 a) {
    and a declared local passed to it in case 4 (coloured after them: DOL f28) */
 static inline f32 RandAng(f32 h) { return Wrap(h + 3.14159274f * (0.5f - Rng_float(&sda13_m6630))); }
 
-void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
+extern "C" void Think__22Ent_ACT_CIVILIAN_PANICFv(Act *o)
 {
     u8 f;
     f32 w;   /* ORIGINAL READS UNSET VALUE: never written; set4(&o->tgt, .., w) stores it (DOL stfs f31, 0x68(r31), f31 only saved / restored) (fix for PC port) */

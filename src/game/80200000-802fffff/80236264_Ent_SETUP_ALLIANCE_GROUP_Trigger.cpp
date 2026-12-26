@@ -1,4 +1,4 @@
-/* Ent_SETUP_ALLIANCE_GROUP_Trigger @ 80236264  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Trigger__24Ent_SETUP_ALLIANCE_GROUPFP15EntityInterface @ 80236264  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 80236178 initializes the 18 per-group overrides and group. 800ab3c0 updates both alliance rows. */
 /* Xbox pair 0x12f040 (thiscall, ret 4): after the base trigger test (0x1159b0, GC 800669d8, this only), for alliance groups 1..17 */
 /* it maps the entity's group +0x26 and the other group (0x9afa0, GC 800ab310), reads their relation (0x9aec0, GC 800ab230), */
@@ -20,7 +20,7 @@ extern "C" int Alliance_GetDefaultRelation(u32 *t, u8 a, u8 b);
 extern "C" int Alliance_RelationOrDefault(u32 *t, int v);
 extern "C" void Alliance_SetRelation(u32 *t, u8 a, u8 b, u8 m);
 
-extern "C" void Ent_SETUP_ALLIANCE_GROUP_Trigger(Ent *self, u32 on) {
+extern "C" void Trigger__24Ent_SETUP_ALLIANCE_GROUPFP15EntityInterface(Ent *self, u32 on) {
     if (Entity_is_enabled(self) && on) {
         for (u32 otherGroupId = 1; otherGroupId < 0x12; otherGroupId++) {
             u8 group = Alliance_GetGroupForType(D_8038ca98, self->group, 0x55);

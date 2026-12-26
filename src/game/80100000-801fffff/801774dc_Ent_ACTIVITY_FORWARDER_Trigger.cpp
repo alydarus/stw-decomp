@@ -1,4 +1,4 @@
-/* Ent_ACTIVITY_FORWARDER_Trigger @ 801774dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
+/* Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface @ 801774dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
  * Slot 4 of the vtable at 8032c850. Xbox pair 0x1284f0: for a non-null entity whose slot 42 (+0xb0,
  * VO::s42 from include/match/N1/vt.h; Xbox +0xa8) gives a character, take this object's name in the entity
  * manager's name table (D_8035b330 +0x3c, plus this+0x14; Xbox [0x343ccc] + [ebx+0x14]) and compare it with stricmp
@@ -41,7 +41,7 @@ extern "C" void EntityManager_send_f68(EntityManager *m, int uid, T8032c850 *o);
 extern "C" Entity *Character_GetQueuedOrder(Character *c, s8 i);
 extern "C" void EntityManager_trigger(EntityManager *m, int idx, Entity *e);
 
-extern "C" void Ent_ACTIVITY_FORWARDER_Trigger(T8032c850 *self, Entity *e) {
+extern "C" void Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface(T8032c850 *self, Entity *e) {
     char *name;
     Character *c;
     if (e == 0) return;

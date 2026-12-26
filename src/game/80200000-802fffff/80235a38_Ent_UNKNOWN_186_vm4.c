@@ -14,7 +14,7 @@ void Entity_set_enabled(Toggle *, int);
 CharacterEntity *EntityManager_get_entity_raw(void *, int);
 
 /* starts switched on when the character has the mode already */
-void fn_80235a38(Toggle *self) {
+void Start__18Ent_ACT_TOGGLE_VIPFv(Toggle *self) {
     CharacterEntity *character = EntityManager_get_entity_raw(D_8035B330, self->character_id);
     int on = 1;
     const u8 *default_mode = &D_803C2E54[character->group->char_type].default_battle_mode;

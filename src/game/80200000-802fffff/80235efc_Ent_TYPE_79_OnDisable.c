@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_ACT_TOGGLE_INVINCIBILITY_EnabledChanged(void *);
 
-void fn_80235efc(void *o) {
+void OnDisable__28Ent_ACT_TOGGLE_INVINCIBILITYFi(void *o) {
     Ent_ACT_TOGGLE_INVINCIBILITY_EnabledChanged(o);
 }

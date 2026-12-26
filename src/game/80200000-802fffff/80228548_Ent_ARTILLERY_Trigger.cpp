@@ -1,4 +1,4 @@
-/* 80228548 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ARTILLERY_Trigger; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80228548 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Trigger__13Ent_ARTILLERYFP15EntityInterface; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 80228514 sets the two IDs resolved by 8006a218. 801b8b2c takes the
    launch position and target. 80228534 resets +30 to zero and +34 to one.
    80228604 increments +30 without a bound. 80228578 and 80228588 toggle +34.
@@ -43,7 +43,7 @@ extern "C" u8 Entity_is_enabled(Entity_8033A428 *);
 extern "C" Entity *EntityManager_get_entity_mapped(void *, int);
 extern "C" void CatapultShots_LaunchAtEntity(MissilePool *, const Vec4 *, Entity_8033A428 *, Entity *, u8, float);
 
-extern "C" void Ent_ARTILLERY_Trigger(Entity_8033A428 *entity) {
+extern "C" void Trigger__13Ent_ARTILLERYFP15EntityInterface(Entity_8033A428 *entity) {
     if (!Entity_is_enabled(entity)) return;
     if (!entity->ready) {
         entity->ready = 1;

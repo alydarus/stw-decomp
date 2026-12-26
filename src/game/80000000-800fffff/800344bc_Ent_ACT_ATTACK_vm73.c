@@ -1,4 +1,4 @@
-/* Ent_ACT_ATTACK_vm73 @ 800344bc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnEnter__14Ent_ACT_ATTACKFP15EntityInterface @ 800344bc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: char_type, combat_mgr, flags352 (character_generated.h); named_target_uid (match/target_module.h);
    battle_mode_a, battle_mode_b (800e7c18 (combat manager +0x134 / +0x138)); navigator, steering (combat manager as in
    800e51bc). */
@@ -50,7 +50,7 @@ static inline E *alloc(Q *q) {
     return 0;
 }
 
-void Ent_ACT_ATTACK_vm73(O *o) {
+void OnEnter__14Ent_ACT_ATTACKFP15EntityInterface(O *o) {
     int st;
     TargetModule *p;
     CombatManager *ch;

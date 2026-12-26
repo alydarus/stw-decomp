@@ -1,4 +1,4 @@
-/* 802274c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_HEALTH_MONITOR_Think; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 802274c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Think__18Ent_HEALTH_MONITORFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 8026c364 passes the threshold, two booleans and an entity ID to 8022748c.
    In 802274c4, +20 and +24 bracket a crossing of Character::health.hp
    (character_generated.h +310, health_generated.h +a). +28 selects the direction,
@@ -43,7 +43,7 @@ extern "C" OwnEntity *EntityManager_get_entity_mapped(void *, int);
 extern "C" void EntityManager_trigger(void *, int, Entity_80339F80 *);
 extern "C" void Entity_remove_from_update_list(Entity_80339F80 *);
 
-extern "C" void Ent_HEALTH_MONITOR_Think(Entity_80339F80 *entity) {
+extern "C" void Think__18Ent_HEALTH_MONITORFv(Entity_80339F80 *entity) {
     if (Entity_is_enabled(entity)) {
         Character *character = EntityManager_get_entity_mapped(D_8035b330, entity->entityId)->v42();
         if (character && !character->flags233.b0) {

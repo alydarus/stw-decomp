@@ -1,4 +1,4 @@
-/* Ent_ACT_PATHFIND_TO_POINT_Think @ 800355e0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__25Ent_ACT_PATHFIND_TO_POINTFv @ 800355e0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: activity, flags239, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
    order_default (80044474); end_activity (80048e18 takes it as the activity to start at the end); move_style
    (800ed910); walk (800ed910 / 800edea0: walk to a place, last activity id and step); order_flags
@@ -30,7 +30,7 @@ static inline void Finish(O *o) {
     Entity_trigger_self(o);
     if (!o->order_flags.b6 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
-extern "C" void Ent_ACT_PATHFIND_TO_POINT_Think(O *o) {
+extern "C" void Think__25Ent_ACT_PATHFIND_TO_POINTFv(O *o) {
     Character *u = o->owner;
     if (u->Moving() && StepToMovingPoint__4WalkFP6Entitybii(u->walk, o->destination, 0, o->move_style, o->end_activity)) Finish(o);
 }

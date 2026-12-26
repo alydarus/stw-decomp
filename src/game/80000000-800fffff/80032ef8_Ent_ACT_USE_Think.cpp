@@ -1,4 +1,4 @@
-/* Ent_ACT_USE_Think @ 80032ef8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__11Ent_ACT_USEFv @ 80032ef8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: carried_object, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
    order_default (80044474); walk (800ed910 / 800edea0: walk to a place, last activity id and step). */
 /* Class: the loader switch of 80067ad0 sends entity type 22 to 8026a618, which builds this class (vtable
@@ -24,8 +24,8 @@ static inline u8 chk(Character *a) {
     if (a->f24c.a2 || a->f24c.a1) r = 1;
     return r;
 }
-extern "C" void Ent_ACT_USE_Think(O *o);
-void Ent_ACT_USE_Think(O *o) {
+extern "C" void Think__11Ent_ACT_USEFv(O *o);
+void Think__11Ent_ACT_USEFv(O *o) {
     V4 t;
     V4 *p;
     Character *a;

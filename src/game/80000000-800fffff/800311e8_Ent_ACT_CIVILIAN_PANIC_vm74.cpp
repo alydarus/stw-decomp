@@ -1,4 +1,4 @@
-/* Ent_ACT_CIVILIAN_PANIC_vm74 @ 800311e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnLeave__22Ent_ACT_CIVILIAN_PANICFP15EntityInterfaceP14CharacterOrder @ 800311e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: path_active, path_last_point (800ecdbc). */
 /* Class: the loader switch of 80067ad0 sends entity type 165 to 8026ff48, which builds this class (vtable
    80313a10); the Xbox build names type 165 ET_ACT_CIVILIAN_PANIC. vm74: slot +0x128 of that vtable. */
@@ -32,6 +32,6 @@ static inline void RemoveBody(Character *c) {
     c->path.flags77.b1 = 0;
     c->path.target = 0;
 }
-extern "C" void Ent_ACT_CIVILIAN_PANIC_vm74(Ent_ACT_CIVILIAN_PANIC *o) {
+extern "C" void OnLeave__22Ent_ACT_CIVILIAN_PANICFP15EntityInterfaceP14CharacterOrder(Ent_ACT_CIVILIAN_PANIC *o) {
     RemoveBody(o->owner);
 }

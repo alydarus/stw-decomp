@@ -16,7 +16,7 @@ extern "C" void Entity_trigger_self(char *);
 extern "C" void Entity_set_enabled(char *, bool);
 extern "C" VO *EntityManager_get_entity_mapped(char *, int);
 
-void Ent_ACT_TOGGLE_VIP_Trigger(char *entityData)
+extern "C" void Trigger__18Ent_ACT_TOGGLE_VIPFP15EntityInterface(char *entityData)
 {
     Action *action = reinterpret_cast<Action *>(entityData);
     VO *entity = EntityManager_get_entity_mapped(D_8035B330, action->entityId);

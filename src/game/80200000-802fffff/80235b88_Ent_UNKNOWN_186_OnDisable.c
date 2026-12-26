@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_ACT_TOGGLE_VIP_EnabledChanged(void *);
 
-void fn_80235b88(void *o) {
+void OnDisable__18Ent_ACT_TOGGLE_VIPFi(void *o) {
     Ent_ACT_TOGGLE_VIP_EnabledChanged(o);
 }

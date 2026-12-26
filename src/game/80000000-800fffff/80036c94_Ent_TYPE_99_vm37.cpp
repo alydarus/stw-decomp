@@ -1,4 +1,4 @@
-/* 80036c94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80036c94 */
+/* 80036c94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ResetState__24Ent_ACT_ATTACK_INANIMATEFv */
 /* Field names: walk_activity, walk_state (800ed910 / 800edea0: walk to a place, last activity id and step); slot
    (8022f000 fills them, 8022f274 gives the slot back). */
 //CPP
@@ -20,7 +20,7 @@ static inline void SetIdle(Character *c) {
     c->walk_state = 0;
 }
 extern "C" void Ent_INANIMATE_OBJECT_ReleaseAttackPoint(void *, int);
-extern "C" void fn_80036c94(Order_8031269c *o) {
+extern "C" void ResetState__24Ent_ACT_ATTACK_INANIMATEFv(Order_8031269c *o) {
     if (o->slot) {
         Ent_INANIMATE_OBJECT_ReleaseAttackPoint(o->user, o->slot);
         if (o->owner) SetIdle(o->owner);

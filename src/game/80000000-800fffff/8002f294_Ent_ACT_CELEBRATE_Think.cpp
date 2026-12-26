@@ -1,4 +1,4 @@
-/* Ent_ACT_CELEBRATE_Think @ 8002f294  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__17Ent_ACT_CELEBRATEFv @ 8002f294  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: activity, flags239, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
    order_default (80044474); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* class: the loader switch of 80067ad0 sends entity type 84 to 8026cafc, which builds the class of vtable 803141d8;
@@ -22,7 +22,7 @@ static inline void Finish(Order *o) {
     Entity_trigger_self(o);
     if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
-extern "C" void Ent_ACT_CELEBRATE_Think(Order *o) {
+extern "C" void Think__17Ent_ACT_CELEBRATEFv(Order *o) {
     ActivityData *anim = &o->owner->activity.data;
     if (anim->flags.half.f2 || anim->flags.half.f1) {
         if (!o->started) {

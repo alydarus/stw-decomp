@@ -1,4 +1,4 @@
-/* Ent_ACTIVITY_SPAWN_ZOMBIE_vm74 @ 800341b4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnLeave__25Ent_ACTIVITY_SPAWN_ZOMBIEFP15EntityInterfaceP14CharacterOrder @ 800341b4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: flags233 (character_generated.h). */
 /* Class: the loader switch of 80067ad0 sends entity type 174 to 8027048c, which builds this class (vtable
    803130fc); the Xbox build names type 174 ET_ACTIVITY_SPAWN_ZOMBIE; 800227f0 (zombie rise) runs from here. vm74:
@@ -28,7 +28,7 @@ struct Ent_ACTIVITY_SPAWN_ZOMBIE {
     u8 started;
 };
 extern "C" void fn_800227f0(ActivityData *, int);
-extern "C" void Ent_ACTIVITY_SPAWN_ZOMBIE_vm74(Ent_ACTIVITY_SPAWN_ZOMBIE *o) {
+extern "C" void OnLeave__25Ent_ACTIVITY_SPAWN_ZOMBIEFP15EntityInterfaceP14CharacterOrder(Ent_ACTIVITY_SPAWN_ZOMBIE *o) {
     Character *c = o->owner;
     if (c->char_type == 20 && !c->flags233.b1 && c->activity.data.id == 189 && !o->x4) {
         ((ActivityDataFns &)c->activity.data).Restart();

@@ -1,4 +1,4 @@
-/* Ent_ACT_PATHFIND_TO_POINT_vm74 @ 800356b0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnLeave__25Ent_ACT_PATHFIND_TO_POINTFP15EntityInterfaceP14CharacterOrder @ 800356b0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: path_active, path_last_point (800ecdbc). */
 /* Class: the loader switch of 80067ad0 sends entity type 103 to 8026d540, which builds this class (vtable
    80312bcc); the Xbox build names type 103 ET_ACT_PATHFIND_TO_POINT. vm74: slot +0x128 of that vtable. */
@@ -32,6 +32,6 @@ static inline void RemoveBody(Character *c) {
     c->path.flags77.b1 = 0;
     c->path.target = 0;
 }
-extern "C" void Ent_ACT_PATHFIND_TO_POINT_vm74(Ent_ACT_PATHFIND_TO_POINT *o) {
+extern "C" void OnLeave__25Ent_ACT_PATHFIND_TO_POINTFP15EntityInterfaceP14CharacterOrder(Ent_ACT_PATHFIND_TO_POINT *o) {
     RemoveBody(o->owner);
 }

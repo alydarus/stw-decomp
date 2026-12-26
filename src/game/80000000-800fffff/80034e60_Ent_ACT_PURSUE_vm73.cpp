@@ -1,4 +1,4 @@
-/* Ent_ACT_PURSUE_vm73 @ 80034e60  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* OnEnter__14Ent_ACT_PURSUEFP15EntityInterface @ 80034e60  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: path_active, path_last_point (800ecdbc). */
 /* Class: the loader switch of 80067ad0 sends entity type 42 to 8026b3d8, which builds this class (vtable
    80312d18); the Xbox build names type 42 ET_ACT_PURSUE. vm73: slot +0x124 of that vtable. */
@@ -32,6 +32,6 @@ static inline void RemoveBody(Character *c) {
     c->path.flags77.b1 = 0;
     c->path.target = 0;
 }
-extern "C" void Ent_ACT_PURSUE_vm73(Ent_ACT_PURSUE *o) {
+extern "C" void OnEnter__14Ent_ACT_PURSUEFP15EntityInterface(Ent_ACT_PURSUE *o) {
     RemoveBody(o->owner);
 }

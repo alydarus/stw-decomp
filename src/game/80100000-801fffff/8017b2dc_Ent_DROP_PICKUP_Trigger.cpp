@@ -1,4 +1,4 @@
-/* Ent_DROP_PICKUP_Trigger @ 8017b2dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Trigger__15Ent_DROP_PICKUPFP15EntityInterface @ 8017b2dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Rewrite of a tricked match. Slot +0x18 (EntityInterface::Trigger, include/entity_iface_803145bc.h) of the vtable
  * 0x8032de10 (8032de28 holds 8017b2dc). When the other entity has a character (slot +0xb0, called twice as in the DOL)
  * and Rng_int(100) does not exceed +0x14: if the entity at +0x28 is set and its slot +0xd8 (u8, clrlwi. at 8017b364)
@@ -57,7 +57,7 @@ int EntityManager_spawn_pickup(char *mgr, EntityInterface *e, const V *v, int k,
 void Entity_trigger_target(EntityInterface *self, EntityInterface *other);
 }
 
-extern "C" void Ent_DROP_PICKUP_Trigger(Ent_8032de10 *t, EntityInterface *e)
+extern "C" void Trigger__15Ent_DROP_PICKUPFP15EntityInterface(Ent_8032de10 *t, EntityInterface *e)
 {
     if (e != 0 && e->GetCharacter() != 0) {
     Character *c = (Character *)e->GetCharacter();

@@ -1,7 +1,7 @@
-/* Ent_MAN_COUNTER_OnDisable @ 80173838  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* OnDisable__15Ent_MAN_COUNTERFi @ 80173838  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 M2C_UNK Entity_remove_from_update_list(void *);
 
-void Ent_MAN_COUNTER_OnDisable(void *e) {
+void OnDisable__15Ent_MAN_COUNTERFi(void *e) {
     Entity_remove_from_update_list(e);
 }

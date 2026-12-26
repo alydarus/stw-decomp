@@ -1,4 +1,4 @@
-/* Ent_REPOSITION_CHARACTER_Think @ 80035b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__24Ent_REPOSITION_CHARACTERFv @ 80035b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: flags239 (character_generated.h); squad_filter (8002eb34 compares both); order_default (80044474);
    order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* Class: the loader switch of 80067ad0 sends entity type 68 to 8026c2e0, which builds this class (vtable
@@ -55,7 +55,7 @@ extern "C" {
 void Activities_StartMoveIntoPlace(ActivityData *, Place *, f32);
 Actor *EntityManager_get_entity_mapped(void *, int);
 }
-extern "C" void Ent_REPOSITION_CHARACTER_Think(Order *o) {
+extern "C" void Think__24Ent_REPOSITION_CHARACTERFv(Order *o) {
     if (!o->entity) o->entity = EntityManager_get_entity_mapped(D_8035b330, o->target);
     ((ActivityDataFns &)o->owner->activity.data).Restart();
     Activities_StartMoveIntoPlace(&o->owner->activity.data, o->entity->v36(), o->heading);

@@ -1,4 +1,4 @@
-/* Ent_ACTIVITY_SPAWN_ZOMBIE_Think @ 80034250  EXACT GC/2.7 -O4,s -str pool (lift.py) - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__25Ent_ACTIVITY_SPAWN_ZOMBIEFv @ 80034250  EXACT GC/2.7 -O4,s -str pool (lift.py) - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: flags23a, order_cur (character_generated.h); squad_filter (8002eb34 compares both); activity_flags2
    (8003fa74 +0x24c..0x2cc); order_default (80044474). */
 /* Class: the loader switch of 80067ad0 sends entity type 174 to 8027048c, which builds this class (vtable
@@ -26,7 +26,7 @@ typedef struct Order {
 void fn_800227f0(ActivityData *, int);
 void Character_SetOrder(Character *, void *, int);
 void Entity_trigger_self(Order *, int);
-void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Order *ent, int arg) {
+void Think__25Ent_ACTIVITY_SPAWN_ZOMBIEFv(Order *ent, int arg) {
     Character *chr;
     ActivityData *rise = &ent->owner->activity.data;
     if (!rise->flags.half.f2) {

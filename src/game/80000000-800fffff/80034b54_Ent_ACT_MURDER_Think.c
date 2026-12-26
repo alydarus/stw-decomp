@@ -1,4 +1,4 @@
-/* Ent_ACT_MURDER_Think @ 80034b54  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__14Ent_ACT_MURDERFv @ 80034b54  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: health_hp (character_generated.h); death_on_ground (80021034 = Activities_StartDeathOnGround);
    activity_id (8003fa74 +0x24c..0x2cc). */
 /* Class: the loader switch of 80067ad0 sends entity type 38 to 8026b098, which builds this class (vtable
@@ -19,7 +19,7 @@ static inline void setb(Character *e) {
     e->activity.data.flags.half.f4 = 1;
     e->activity.data.flags.half.f11 = 1;
 }
-void Ent_ACT_MURDER_Think(O *o) {
+void Think__14Ent_ACT_MURDERFv(O *o) {
     Character *e;
     o->owner->flags236.b0 = 1;
     if (o->owner->flags233.b1) return;

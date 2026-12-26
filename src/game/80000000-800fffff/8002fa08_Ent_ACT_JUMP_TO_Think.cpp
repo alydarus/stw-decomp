@@ -1,4 +1,4 @@
-/* Ent_ACT_JUMP_TO_Think @ 8002fa08  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Think__15Ent_ACT_JUMP_TOFv @ 8002fa08  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: flags239, order_cur, yaw (character_generated.h); squad_filter (8002eb34 compares both);
    activity_flags, activity_id (8003fa74 +0x24c..0x2cc); order_default (80044474); end_activity (80048e18 takes it as
    the activity to start at the end); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
@@ -112,7 +112,7 @@ extern "C" void Entity_trigger_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" double atan2(double, double);
 extern "C" void fn_80021bfc(Bits8 *, V3 *);
-extern "C" void Ent_ACT_JUMP_TO_Think(Order *s) {
+extern "C" void Think__15Ent_ACT_JUMP_TOFv(Order *s) {
     Character *a = s->owner;
     u8 ok = 0;
     if (a->activity.data.flags.half.f2 || a->activity.data.flags.half.f1) ok = 1;
