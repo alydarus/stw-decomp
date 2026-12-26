@@ -27,7 +27,7 @@ static inline void flag(Ent_ACT_GUARD *order, Character *q, int on, int off, int
     p->flags74.b2 = off;
     CombatManager_SetTarget(order->owner->combat_mgr, a, b, c);
 }
-void Ent_ACT_GUARD_OnLeave(Ent_ACT_GUARD *order) {
+void OnLeave__13Ent_ACT_GUARDFP15EntityInterfaceP14CharacterOrder(Ent_ACT_GUARD *order) {
     Character *q;
     CharacterList_Remove(order->area->characters, order->owner);
     Formation_remove_member(order->area->formation_area->orbit, order->owner);

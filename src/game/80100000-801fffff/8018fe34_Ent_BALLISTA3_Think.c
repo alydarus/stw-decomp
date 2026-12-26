@@ -5,7 +5,7 @@ M2C_UNK Ent_BALLISTA3_UpdateAimPoints(void *);
 M2C_UNK Ent_BALLISTA3_UpdateTimers(void *);
 M2C_UNK Ent_BALLISTA3_UpdateAmmoDisplay(void *);
 
-void Ent_BALLISTA3_Think(void *arg0) {
+void Think__13Ent_BALLISTA3Fv(void *arg0) {
     Ent_BALLISTA3_TurnToInput(arg0);
     Ent_BALLISTA3_UpdateAimPoints(arg0);
     Ent_BALLISTA3_UpdateTimers(arg0);

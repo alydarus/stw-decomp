@@ -2,6 +2,6 @@
    In the class table at 0x8032e570. */
 #include "match/ctx.h"
 
-f32 Ent_BALLISTA3_GetUseRadius(void) {
+f32 GetUseRadius__13Ent_BALLISTA3Fv(void) {
     return 0.3f;
 }

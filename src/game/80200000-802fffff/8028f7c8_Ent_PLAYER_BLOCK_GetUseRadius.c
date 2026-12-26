@@ -2,4 +2,4 @@
 /* Virtual function: +0xac of the class table 80340628. */
 #include "match/ctx.h"
 typedef struct { char p0[0x4c]; f32 use_radius; } Obj_80340628;
-f32 Ent_PLAYER_BLOCK_GetUseRadius(Obj_80340628 *self) { return self->use_radius; }
+f32 GetUseRadius__16Ent_PLAYER_BLOCKFv(Obj_80340628 *self) { return self->use_radius; }

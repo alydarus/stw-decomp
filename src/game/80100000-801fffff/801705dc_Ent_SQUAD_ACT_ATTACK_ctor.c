@@ -29,7 +29,7 @@ extern char D_80314708[];
 extern char D_80316CF0[];
 extern char D_80311D24[];
 extern char D_8032B2B8[];
-extern char D_8032B18C[];
+extern char __vt__20Ent_SQUAD_ACT_ATTACK[];
 SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->vtbl = D_80314708;
     arg0->vtbl = D_80316CF0;
@@ -47,7 +47,7 @@ SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->vtbl = D_8032B2B8;
     arg0->x28 = 0;
     arg0->manager = 0;
-    arg0->vtbl = D_8032B18C;
+    arg0->vtbl = __vt__20Ent_SQUAD_ACT_ATTACK;
     arg0->squad_id = arg1;
     arg0->target_id = arg3;
     arg0->attack_kind = arg2;

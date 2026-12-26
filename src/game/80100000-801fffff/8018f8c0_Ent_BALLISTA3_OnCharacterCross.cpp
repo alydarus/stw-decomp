@@ -58,7 +58,7 @@ void *TextManager_GetText(char *, int, int);
 void Character_SetUseObject(O *, Ent_BALLISTA3 *, void *);
 void Character_ClearUseObject(O *);
 }
-extern "C" void Ent_BALLISTA3_OnCharacterCross(Ent_BALLISTA3 *p, O *o, u8 on) {
+extern "C" void OnCharacterCross__13Ent_BALLISTA3FP9CharacterUc(Ent_BALLISTA3 *p, O *o, u8 on) {
     if (Entity_is_enabled(p) != 0) {
         if (o != 0) {
             if (on != 0) {

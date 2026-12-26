@@ -16,7 +16,7 @@ typedef struct {
     u8 starts_over;
 } Order;
 
-void Ent_ACT_PATROL_OnReplaced(Order *o) {
+void OnReplaced__23Ent_ACT_CIVILIAN_PATROLFv(Order *o) {
     Character *c;
     if (o->starts_over) {
         o->waypoint = 0;

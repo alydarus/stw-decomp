@@ -14,7 +14,7 @@ typedef struct {
     void *waypoint;
 } Order;
 
-void Ent_ACT_CIVILIAN_PATROL_ResetState(Order *o) {
+void ResetState__23Ent_ACT_CIVILIAN_PATROLFv(Order *o) {
     Character *c;
     o->waypoint = 0;
     o->waited = 0.0f;

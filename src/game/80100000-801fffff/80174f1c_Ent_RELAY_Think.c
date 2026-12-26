@@ -24,7 +24,7 @@ typedef struct {
 extern char D_8035b330[];
 void EntityManager_trigger(void *manager, u32 id, Entity *who);
 
-void Ent_RELAY_Think(Relay *self) {
+void Think__9Ent_RELAYFv(Relay *self) {
     u32 i;
     for (i = 0; i < self->handles.count; i++) {
         if (!self->triggered.data[i] && self->frameCounts.data[i] <= self->frame) {

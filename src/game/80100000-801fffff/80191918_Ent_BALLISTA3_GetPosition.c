@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } usePoint;    /* 80190204 */
 } Object_80191918;
 
-void *Ent_BALLISTA3_GetPosition(Object_80191918 *p) {
+void *GetPosition__13Ent_BALLISTA3Fv(Object_80191918 *p) {
     return &p->usePoint;
 }

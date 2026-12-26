@@ -3,4 +3,4 @@
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
 typedef struct { char p0[0x3c]; Vec4 pos; } Obj_80340628;
-Vec4 *Ent_PLAYER_BLOCK_GetPosition(Obj_80340628 *self) { return &self->pos; }
+Vec4 *GetPosition__16Ent_PLAYER_BLOCKFv(Obj_80340628 *self) { return &self->pos; }

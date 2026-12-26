@@ -4,7 +4,7 @@
 
 typedef struct { char p0[0x24]; u32 count; char p28[0x10]; u8 *flags; char p3c[4]; int frame, x44, who; } Object;
 
-void Ent_RELAY_OnRemoved(Object *o) {
+void OnRemoved__9Ent_RELAYFv(Object *o) {
     u32 i;
     o->x44 = 0;
     o->frame = 0;

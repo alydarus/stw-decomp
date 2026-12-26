@@ -2,6 +2,6 @@
    In the class table at 0x8032e5bc. */
 typedef struct { char p0[0xc4]; int shotsPerLoad; } Object;
 
-int Ent_BALLISTA3_GetMaxAmmo(Object *o) {
+int GetMaxHealth__13Ent_BALLISTA3Fv(Object *o) {
     return o->shotsPerLoad * 10;
 }

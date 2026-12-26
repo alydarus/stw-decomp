@@ -51,7 +51,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033e328[];
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
 struct P;
-struct L3_8032fc7c : TriggerArea { float position[4], offset[4]; unsigned char turned; float heading; int x6c; float x70, x74; int key_rule, x7c, refused_target; char *text; int x88, condition, name, alliance_group, x98; void *user; int state; float start; int xa8; unsigned char without_shot; L3_8032fc7c() {} virtual ~L3_8032fc7c(); void set(P *); };
+struct Ent_SET_USE_TARGET : TriggerArea { float position[4], offset[4]; unsigned char turned; float heading; int x6c; float x70, x74; int key_rule, x7c, refused_target; char *text; int x88, condition, name, alliance_group, x98; void *user; int state; float start; int xa8; unsigned char without_shot; Ent_SET_USE_TARGET() {} virtual ~Ent_SET_USE_TARGET(); void set(P *); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { int x0, x4, version; V3 pos; float yaw; char q[0x38 - 0x1c]; int box_count; int x3c; int boxes; int mode; int turned; int key_rule; int condition; int x54; int name; int alliance_group; int x60; int refused_target; int marker_id; int x6c; int text_database; int x74; int text_name; float delay, hold; V3 v84; int clip_id; };
@@ -61,7 +61,7 @@ extern "C" int EntityManager_find_text_database(char *, int);
 extern "C" char *TextManager_FindText(char *, void *, int);
 extern "C" void TriggerArea_set_boxes(void *, int, void *);
 struct T { char p[0x38]; char *data; char *names; };
-extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
+extern "C" Ent_SET_USE_TARGET *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     S *s = *argp;
     P d;
     V4 t, u;
@@ -85,12 +85,12 @@ extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     d.o = s->alliance_group;
     d.q = 0;
     if ((unsigned)s->version >= 2) d.q = s->clip_id;
-    void *p = operator new(sizeof(L3_8032fc7c), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_8032fc7c *o = new (p) L3_8032fc7c;
+    void *p = operator new(sizeof(Ent_SET_USE_TARGET), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_SET_USE_TARGET *o = new (p) Ent_SET_USE_TARGET;
     o->set(&d);
     TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(L3_8032fc7c, Shared_Ent_SET_USE_TARGET);
+SAME_SIZE(Ent_SET_USE_TARGET, Shared_Ent_SET_USE_TARGET);

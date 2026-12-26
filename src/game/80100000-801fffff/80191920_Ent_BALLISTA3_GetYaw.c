@@ -7,6 +7,6 @@ typedef struct {
     f32 yaw;
 } Object_80191920;
 
-f32 Ent_BALLISTA3_GetYaw(Object_80191920 *p) {
+f32 GetYaw__13Ent_BALLISTA3Fv(Object_80191920 *p) {
     return p->yaw;
 }

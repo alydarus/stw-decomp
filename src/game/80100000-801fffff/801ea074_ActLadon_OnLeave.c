@@ -25,7 +25,7 @@ extern char D_803d5988[];
 extern void EffectSet_stop_volley(void *);
 extern void EffectSet_stop_bomb(void *);
 extern void LadonDecays_Remove(void *, int *);
-void ActLadon_OnLeave(ActLadon *o) {
+void OnLeave__8ActLadonFP15EntityInterfaceP14CharacterOrder(ActLadon *o) {
     LadonManager *g;
     o->a = 0;
     g = sda_m6800;

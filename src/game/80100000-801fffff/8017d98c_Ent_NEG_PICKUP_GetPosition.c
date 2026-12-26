@@ -7,6 +7,6 @@ typedef struct {
     int shot_pos;
 } Object_8017d98c;
 
-void *Ent_NEG_PICKUP_GetPosition(Object_8017d98c *p) {
+void *GetPosition__14Ent_NEG_PICKUPFv(Object_8017d98c *p) {
     return &p->shot_pos;
 }

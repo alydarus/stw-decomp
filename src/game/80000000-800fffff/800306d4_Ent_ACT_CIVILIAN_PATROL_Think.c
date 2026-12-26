@@ -201,7 +201,7 @@ static inline void check(T *t, A *b)
         }
       }
 }
-void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
+void Think__23Ent_ACT_CIVILIAN_PATROLFv(T *t)
 {
   s8 i;
   int k;

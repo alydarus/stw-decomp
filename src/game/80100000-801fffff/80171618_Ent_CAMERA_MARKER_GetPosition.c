@@ -7,6 +7,6 @@ typedef struct {
     int pos;
 } Object_80171618;
 
-void *Ent_CAMERA_MARKER_GetPosition(Object_80171618 *p) {
+void *GetPosition__17Ent_CAMERA_MARKERFv(Object_80171618 *p) {
     return &p->pos;
 }

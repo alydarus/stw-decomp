@@ -15,6 +15,6 @@ struct Ent_ACT_CIVILIAN_PATROL {
     Attached *chat_manager;
 };
 extern "C" void Ent_GENERIC_CHAT_MANAGER_clear_state(Attached *);
-extern "C" void Ent_ACT_CIVILIAN_PATROL_vm74(Ent_ACT_CIVILIAN_PATROL *o) {
+extern "C" void OnLeave__23Ent_ACT_CIVILIAN_PATROLFP15EntityInterfaceP14CharacterOrder(Ent_ACT_CIVILIAN_PATROL *o) {
     if (o->chat_manager && o->chatting) Ent_GENERIC_CHAT_MANAGER_clear_state(o->chat_manager);
 }

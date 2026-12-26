@@ -21,7 +21,7 @@ extern "C" void HydraHeads_OnHeadRegrown(HydraHeads *, u8);
 extern "C" void Activities_StartHydra165(ActivityData *, int);
 extern "C" HydraHeads *HydraHeads_Get();
 
-extern "C" void HydraSeveredHead_Think(HydraSeveredHead *guide)
+extern "C" void Think__16HydraSeveredHeadFv(HydraSeveredHead *guide)
 {
     ActivityData *activity = &guide->actor->activity.data;
     if (activity->flags.half.f1 || activity->flags.half.f2) {

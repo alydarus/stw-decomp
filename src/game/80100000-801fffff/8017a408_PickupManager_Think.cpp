@@ -114,7 +114,7 @@ static inline void stop(E *e) {
         }
     }
 }
-extern "C" void PickupManager_Think(O *o) {
+extern "C" void Think__13PickupManagerFv(O *o) {
     V3 d;
     f32 a, b, c, t;
     V3 *pd = &d;

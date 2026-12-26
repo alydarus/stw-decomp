@@ -24,7 +24,7 @@ struct ActRideLadon { char p0[0x20]; Character *owner; char p24[0x30]; int ladon
 extern "C" EntityCalls *EntityManager_get_entity_mapped(EntityManager *, int id);
 extern "C" void Activities_StartRideLadon(ActivitySlot *, Character *);
 /* vtable 0x803318A4, slot +0x120 */
-extern "C" void ActRideLadon_Think(ActRideLadon *o) {
+extern "C" void Think__12ActRideLadonFv(ActRideLadon *o) {
     if (!o->ladon)
         o->ladon = EntityManager_get_entity_mapped(&D_8035b330, o->ladonId)->GetCharacter();
     Character *owner = o->owner;

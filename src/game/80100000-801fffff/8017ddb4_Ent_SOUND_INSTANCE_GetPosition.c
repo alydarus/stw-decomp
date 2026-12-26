@@ -7,6 +7,6 @@ typedef struct {
     int position;
 } Object_8017ddb4;
 
-void *Ent_SOUND_INSTANCE_GetPosition(Object_8017ddb4 *p) {
+void *GetPosition__18Ent_SOUND_INSTANCEFv(Object_8017ddb4 *p) {
     return &p->position;
 }

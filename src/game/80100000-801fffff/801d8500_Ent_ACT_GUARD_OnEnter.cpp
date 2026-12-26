@@ -26,7 +26,7 @@ extern "C" void CharacterList_Add(char *, Character *);
 extern "C" void Formation_add_member(char *, Character *);
 extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
-extern "C" void Ent_ACT_GUARD_OnEnter(Ent_ACT_GUARD *order) {
+extern "C" void OnEnter__13Ent_ACT_GUARDFP15EntityInterface(Ent_ACT_GUARD *order) {
     fn_80066840(order->area);
     order->timer = 2.0f + Rng_float(&sda_m6630);
     order->delay = 0.0f;
