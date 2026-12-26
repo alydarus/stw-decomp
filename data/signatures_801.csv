@@ -1001,7 +1001,7 @@ addr,name,signature,cls
 801720e4,Ent_CHARACTER_IsAlive,u8 Ent_CHARACTER_IsAlive(Object *o),clean
 80172114,Ent_CHARACTER_add_order,"void Ent_CHARACTER_add_order(S80172114 *z, E80172114 *e)",clean
 80172138,Ent_CHARACTER_spawn_default,void Ent_CHARACTER_spawn_default(void *arg0),clean
-80172160,Ent_CHARACTER_spawn,"void Ent_CHARACTER_spawn(Spawner *p, int a, void *b)",clean
+80172160,Ent_CHARACTER_spawn,"void Ent_CHARACTER_spawn(Ent_CHARACTER *p, int a, void *b)",clean
 80172270,Ent_CHARACTER_RespawnAt,"void Ent_CHARACTER_RespawnAt(OwnEntity *e, const V4 *p, f32 angle)",clean
 80172638,SpawnerBase_init,"void SpawnerBase_init(SpawnerBase *spawner, const SpawnerSetup *setup)",clean
 801726f0,SpawnerBase_resolve,void SpawnerBase_resolve(T *t),clean

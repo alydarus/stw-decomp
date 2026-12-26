@@ -832,7 +832,7 @@ addr,name,signature,cls
 80234714,Ent_WORLDSPAWN_ANIM_Trigger,void Ent_WORLDSPAWN_ANIM_Trigger(struct Obj *obj),clean
 802347e8,Ent_SAMPLED_EFFECT_dtor,"struct Obj *Ent_SAMPLED_EFFECT_dtor(struct Obj *obj, int flags)",clean
 802348b0,Ent_SAMPLED_EFFECT_Setup,"void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n)",clean
-80234abc,Ent_GENERIC_CHAT_MANAGER_ResolveLinks,void Ent_GENERIC_CHAT_MANAGER_ResolveLinks(void *entity),clean
+80234abc,Ent_SAMPLED_EFFECT_ResolveLinks,void Ent_SAMPLED_EFFECT_ResolveLinks(void *entity),clean
 80234ac0,Ent_SAMPLED_EFFECT_Prepare,"void Ent_SAMPLED_EFFECT_Prepare(S80234ac0 *arg0, s32 arg1)",clean
 80234b04,Ent_SAMPLED_EFFECT_vm4,void fn_80234b04(SampledEffect *effect),clean
 80234b9c,Ent_SAMPLED_EFFECT_Stop,void Ent_SAMPLED_EFFECT_Stop(Ent_SAMPLED_EFFECT *t),clean

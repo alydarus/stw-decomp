@@ -995,7 +995,7 @@ addr,name,signature,cls
 800614dc,ModelDatabase_LoadFlipbooks,void ModelDatabase_LoadFlipbooks(Set *t),clean
 8006199c,ModelDatabase_LoadRigidBodies,void ModelDatabase_LoadRigidBodies(T *t),clean
 80061e04,ModelDatabase_LoadInstancedGeometry,void ModelDatabase_LoadInstancedGeometry(T *t),clean
-80062420,ModelDatabase_LoadStaticModels,"void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)",clean
+80062420,ModelDatabase_LoadStaticModels,"void ModelDatabase_LoadStaticModels(ModelDatabase *m, int materialBase)",clean
 80062af0,Table_get_word,"void *Table_get_word(Table *t, int i)",clean
 80062b00,ModelDatabase_Load,void ModelDatabase_Load(M *m),clean
 800632a0,ModelDatabase_Free,void ModelDatabase_Free(ModelDatabase *db),clean
@@ -1096,9 +1096,9 @@ addr,name,signature,cls
 80067334,EntityManager_unlink_update_list,"void EntityManager_unlink_update_list(EntityManager *m, Entity *e)",clean
 80067368,EntityManager_Load,void EntityManager_Load(O *o),clean
 80067ad0,EntityManager_LoadPassOne,"void EntityManager_LoadPassOne(O *p, Src *s)",clean
-8006901c,EntityManager_LoadPassTwo,void EntityManager_LoadPassTwo(Ent_VOICEOVER *o),clean
+8006901c,EntityManager_LoadPassTwo,void EntityManager_LoadPassTwo(EntityManager *o),clean
 80069bd4,EntityManager_start,void EntityManager_start(EntityManager *m),clean
-80069df0,EntityManager_stop,"void EntityManager_stop(EntityManager *o, u8 keep)",clean
+80069df0,EntityManager_stop,"void EntityManager_stop(EntityManager *o, u8 keep_entity_state)",clean
 80069f20,EntityManager_Free,void EntityManager_Free(O *o),clean
 8006a174,EntityManager_restore_enabled,void EntityManager_restore_enabled(struct EntityManager *m),clean
 8006a1b4,EntityManager_reset,void EntityManager_reset(EntityManager *m),clean
