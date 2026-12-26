@@ -17,7 +17,7 @@
     virtual f32 GetYaw();                                                                   /* +0a8 8002e4a8 */
     virtual f32 GetUseRadius();                                                             /* +0ac 8002e4b0 */
     virtual void *GetCharacter();                                                           /* +0b0 80012ac8 */
-    virtual int AsHittable();                                                               /* +0b4 8002e450 */
+    virtual struct HittableObject *AsHittable();                                                               /* +0b4 8002e450 */
     virtual u8 IsPlayer();                                                                  /* +0b8 8002e4b8 */
     virtual u8 IsFriendOfPlayer();                                                          /* +0bc 8002e4c0 */
     virtual u8 IsEnemyOfPlayer();                                                           /* +0c0 8002e4c8 */

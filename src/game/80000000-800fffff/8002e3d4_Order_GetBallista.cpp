@@ -3,6 +3,6 @@
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 
-int CharacterOrder::GetBallista() {
+Ent_BALLISTA3 *CharacterOrder::GetBallista() {
     return 0;
 }

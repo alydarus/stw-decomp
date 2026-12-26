@@ -31,7 +31,7 @@ struct Order_UseBallista : Order_803145bc_fields, Interface_80312664 {
     virtual void OnEnter(EntityInterface *);   /* 0x80037208 */
     virtual void OnLeave(EntityInterface *, CharacterOrder *);    /* 0x800372ec */
     virtual CharacterOrder *GetOrderToResume();        /* 0x8003a33c */
-    virtual int GetBallista();                     /* 0x8003a344 */
+    virtual struct Ent_BALLISTA3 *GetBallista();                     /* 0x8003a344 */
 };
 
 void Order_UseBallista::notify(int who, int time, f32 w) {

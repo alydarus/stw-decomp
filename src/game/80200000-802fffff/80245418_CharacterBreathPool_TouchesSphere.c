@@ -4,8 +4,9 @@ typedef struct S80245418 {
     char p0[0x8];
     char *x8;
 } S80245418;
-M2C_UNK CharacterBreathEffect_TouchesSphere(void *, void *, f32);
+u8 CharacterBreathEffect_TouchesSphere(void *, void *, f32);
 
-void CharacterBreathPool_TouchesSphere(S80245418 *arg0, s32 arg1, void *arg2, f32 r) {
-    CharacterBreathEffect_TouchesSphere(arg0->x8 + (arg1 * 0x370), arg2, r);
+/* +0x24 of the class table; 80194284 returns what this entry returns. */
+u8 CharacterBreathPool_TouchesSphere(S80245418 *arg0, s32 arg1, void *arg2, f32 r) {
+    return CharacterBreathEffect_TouchesSphere(arg0->x8 + (arg1 * 0x370), arg2, r);
 }

@@ -67,7 +67,7 @@ struct EntityInterface : EntityBase {
     virtual f32 GetYaw();                            /* +0a8 8002e4a8: returns a float constant (lfs f1 / Xbox fld) */
     virtual f32 GetUseRadius();                            /* +0ac 8002e4b0: returns a float constant (lfs f1 / Xbox fld) */
     virtual void *GetCharacter();                          /* +0b0 80012ac8: returns 0; callers test the result unsigned (cmplwi) */
-    virtual int AsHittable();                            /* +0b4 8002e450: returns 0; Xbox xor eax */
+    virtual struct HittableObject *AsHittable();                            /* +0b4 8002e450: returns 0; Xbox xor eax */
     virtual u8 IsPlayer();                             /* +0b8 8002e4b8: returns 0; Xbox xor al */
     virtual u8 IsFriendOfPlayer();                             /* +0bc 8002e4c0: returns 0; Xbox xor al */
     virtual u8 IsEnemyOfPlayer();                             /* +0c0 8002e4c8: returns 0; Xbox xor al */
@@ -109,7 +109,7 @@ struct CharacterOrder : EntityInterface {
     virtual void UpdateDetector(EntityInterface *, u8);      /* +13c 8002eccc: Xbox ret 8; override 8014e118 reads +0x5a0.. of the first, clrlwi on the second */
     virtual void OnDetectorAttached(EntityInterface *, u8);      /* +140 8002ecd0: Xbox ret 8; override 8014e0f4 writes +0x239 of the first, clrlwi on the second */
     virtual void OnDetectorAimedAt();                           /* +144 8002e3d0: empty; Xbox ret */
-    virtual int GetBallista();                            /* +148 8002e3d4: returns 0; Xbox xor eax */
+    virtual struct Ent_BALLISTA3 *GetBallista();                            /* +148 8002e3d4: returns 0; Xbox xor eax */
 };
 
 #endif

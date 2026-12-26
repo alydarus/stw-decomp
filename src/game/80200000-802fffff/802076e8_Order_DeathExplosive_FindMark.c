@@ -32,12 +32,13 @@ typedef struct O80338364 {
 } O80338364;
 
 extern char D_8035B330[];
-void EntityManager_find_by_name(char *, char *, int);
+void *EntityManager_find_by_name(char *, char *, int);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
-void Order_DeathExplosive_FindMark(O80338364 *t) {
+/* 8020724c tests the result and triggers its target. */
+void *Order_DeathExplosive_FindMark(O80338364 *t) {
     char loc[56];
     strcpy(loc, t->name);
     strcat(loc, "_mark");
-    EntityManager_find_by_name(D_8035B330, loc, 1);
+    return EntityManager_find_by_name(D_8035B330, loc, 1);
 }

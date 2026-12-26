@@ -11,4 +11,4 @@
     virtual void UpdateDetector(EntityInterface *, u8);                                     /* +13c 8002eccc */
     virtual void OnDetectorAttached(EntityInterface *, u8);                                 /* +140 8002ecd0 */
     virtual void OnDetectorAimedAt();                                                       /* +144 8002e3d0 */
-    virtual int GetBallista();                                                              /* +148 8002e3d4 */
+    virtual struct Ent_BALLISTA3 *GetBallista();                                                              /* +148 8002e3d4 */
