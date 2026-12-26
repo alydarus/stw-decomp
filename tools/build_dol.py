@@ -255,15 +255,17 @@ def study(job):
     return key, refs
 
 
-def know(U, jobs):
+def know(U, jobs, fresh=False):
     """(references of the unchanged version of every unit, keys of changed units). The unchanged version is kept in build/link/base"""
     cur, base = os.path.join(OUT, 'obj'), os.path.join(OUT, 'base'); os.makedirs(base, exist_ok=True)
     store = os.path.join(OUT, 'base.pkl'); K = pickle.load(open(store, 'rb')) if os.path.exists(store) else {}
     for k in list(K):
         if k not in U: del K[k]
     data = lambda p: open(p, 'rb').read()
-    there = lambda k: k in K and os.path.exists(os.path.join(base, k + '.o'))
+    there = lambda k: k in K and k not in gone and os.path.exists(os.path.join(base, k + '.o'))
+    gone = {k for k in K if not {r['addr'] for r in U[k][3]} <= {r[0] for r in K[k]}}      # functions have moved into this source
     todo = [k for k in U if not (there(k) and data(os.path.join(cur, k + '.o')) == data(os.path.join(base, k + '.o')))]
+    if fresh: gone |= set(todo)
     changed = set()
     if todo:
         print('comparing %d objects with main.dol' % len(todo), flush=True); work = [(k, U[k], os.path.join(cur, k + '.o')) for k in todo]
@@ -715,10 +717,9 @@ def main():
     a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     pads = [tuple(int(x, 16) for x in p.split(':')) for p in a.pad]
     if any(z % 32 for _, z in pads): sys.exit('--pad: the size must be a multiple of 0x20')
-    if a.fresh: shutil.rmtree(os.path.join(OUT, 'base'), ignore_errors=True)
     U = units([r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv'))) if r['status'] == 'exact'])
     extra = {'add%d' % i: (os.path.relpath(s, REPO).replace('\\', '/'), '2.7', verify.GAME_FLAGS, []) for i, s in enumerate(a.add)}
-    compile_units({**U, **extra}, a.j); refs, changed = know(U, a.j)
+    compile_units({**U, **extra}, a.j); refs, changed = know(U, a.j, a.fresh)
     if changed: print('changed: ' + ', '.join(U[k][0] for k in sorted(changed)))
     orig = Original(verify.settings()[1]); M = Model(U, refs, orig)
     if a.report:
