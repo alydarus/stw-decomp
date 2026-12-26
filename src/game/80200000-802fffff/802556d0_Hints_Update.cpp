@@ -26,7 +26,7 @@ extern "C" {
 extern Sm *sda_m7500;
 extern Character *sda_m7708;
 extern void *sda_m7504;
-extern int sda_m7010;
+int sda_m7010;
 extern GamePause sda_m7068;
 extern G7ed D_803a7ed0;
 extern G3c8 D_8038d3c8;

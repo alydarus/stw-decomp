@@ -6,7 +6,7 @@ typedef unsigned char u8;
 struct O { virtual void v0(); };
 extern O *D_803595d0[];
 int sda_m75c0;    /* index of the entry being run */
-extern u8 cnt_804786be;     /* number of entries */
+u8 cnt_804786be;     /* number of entries */
 extern "C" void CharacterMesh_UpdateViewTexMatrix();
 extern "C" void fn_8020a188();
 extern "C" void CharacterKinds_CallTable1() {

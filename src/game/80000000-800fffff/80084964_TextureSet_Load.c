@@ -27,7 +27,7 @@ static const char *const pre_[] = {
 };
 extern char D_80318248[];
 extern T D_80384bc8[];
-extern int sda13_m73d0;
+int sda13_m73d0;
 extern void Memory_BeginTexturePalette(void);
 extern void Memory_EndTexturePalette(void);
 extern char *strcpy(char *, const char *);

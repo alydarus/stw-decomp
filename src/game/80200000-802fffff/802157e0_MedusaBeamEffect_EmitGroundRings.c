@@ -3,7 +3,8 @@
 typedef unsigned char u8;
 typedef struct { char p[0x5bc]; u8 b; char p1[3]; float f; char q[0x5c - 8]; } E0;
 typedef struct { char p[0x30]; float f30; int next_glow; int glow_interval; int glows; } O;
-extern float sda2_m3f80, sda2_m3f70;
+extern float sda2_m3f80;
+extern const float sda2_m3f70 = 1.0f;
 int MedusaBeamEffect_EmitGroundRings(O *o, float dt, u8 flag) {
     o->f30 = o->f30 - dt;
     if (o->f30 <= 0.0f) {

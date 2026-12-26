@@ -43,7 +43,7 @@ extern Game D_80365d8c;
 extern E D_80385970[];
 extern const SpriteUv D_802f60a8[];
 extern int sda_m7118;
-extern G *sda_m7500;
+G *sda_m7500;
 extern float sda2_m6928;
 extern float sda2_m68d0;
 extern float sda2_m6750;

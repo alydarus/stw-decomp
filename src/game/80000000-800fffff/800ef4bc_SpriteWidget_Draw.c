@@ -73,10 +73,10 @@ typedef struct L
   char b[16];
 } L;
 extern G *sda_m74e0;
-extern f32 sda2_m6330;
+extern const f32 sda2_m6330 = 65536.0f;
 extern f32 sda2_m635c;
-extern f32 sda2_m632c;
-extern f32 sda2_m6328;
+extern const f32 sda2_m632c = 256.0f;
+extern const f32 sda2_m6328 = 360.0f;
 extern u8 Math_RoundToByte(f32);
 extern void *V3_Set(L *, f32, f32, f32);
 extern E16 *First__11SpriteBlockFv(E8 *);

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern f32 sda_m61f4;
-extern f32 sda_m61f8;
+f32 sda_m61f8;
 struct Obj { char pad0[4]; f32 v4; };
 
 void MusicStream_FadeTo(struct Obj *obj, f32 a, f32 b)

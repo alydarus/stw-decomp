@@ -31,7 +31,7 @@ static inline void rel(void **x, int z) {
         OSRestoreInterrupts(lk);
     }
 }
-extern unsigned char sda_m6227;
+unsigned char sda_m6227;
 void SoundVoices_Pause(void) {
     unsigned i, j, k, m;
     int lk;

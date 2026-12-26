@@ -55,8 +55,8 @@ typedef struct T
 extern T D_803dff94;
 extern const C4 sda2_m3e88;
 extern const float sda2_m3e84;
-extern const float sda2_m3e80;
-extern const float sda2_m3e7c;
+extern const float sda2_m3e80 = 0.5f;
+extern const float sda2_m3e7c = 128.0f;
 extern void PriestessShield_PlaceRings(S *, C4, float);
 extern void PriestessShield_PlaceRingsFading(S *, C4, float);
 extern u8 PriestessShield_UpdateBuildUp(S *);

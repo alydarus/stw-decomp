@@ -4,7 +4,7 @@
 typedef struct Node { struct Node *next; void *x4; int value; } Node;
 typedef struct List { int x0, x4; Node *tail; } List;
 typedef struct Key { int value; int list; } Key;
-extern Node *D_80478854;        /* next unused node of the pool */
+Node *D_80478854;        /* next unused node of the pool */
 extern List D_80367224[];
 
 static inline void Append(List *l, Node *n) { l->tail->next = n; l->tail = n; }

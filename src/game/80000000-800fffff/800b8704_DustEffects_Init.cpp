@@ -22,8 +22,14 @@ extern "C" {
 extern const K sda2_m6a28;
 char D_8031c1d0[] = "dust_effects.cpp";
 extern int sda13_m6630;
-extern T8 gB_80478ae8, gA_80478ae0, sda13_m71b8, sda13_m71c0, gB_80478ab8, gA_80478ab0, gA_80478aa8, gB_80478aa0,
-    gA_80478a98, gA_80478a90, gA_80478a88, sda13_m7200, gA_80478a78, D_80478a70, sda13_m7218, gA_80478a60, gA_80478a58, gA_80478a50;
+extern T8 gB_80478ae8, sda13_m71b8, sda13_m71c0, gA_80478ab0, gB_80478aa0, gA_80478a90, gA_80478a88, sda13_m7200, D_80478a70, sda13_m7218, gA_80478a60;
+T8 gA_80478a58;
+T8 gA_80478ae0;
+T8 gB_80478ab8;
+T8 gA_80478aa8;
+T8 gA_80478a98;
+T8 gA_80478a78;
+T8 gA_80478a50;
 void DustParticle_ctor(void);
 void DustParticle_dtor(void);
 void __ct__4Vec4Fv(void *);

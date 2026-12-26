@@ -3,7 +3,7 @@
 typedef struct V4 { f32 x, y, z, w; } V4;
 /* one entry for each sound stream, as in 8015c424 */
 s32 D_803A922C[5];
-extern void *groupPlayer_803a910c[5];
+void *groupPlayer_803a910c[5];
 extern V4 groupPlace_803a90bc[5];
 typedef struct Ctl8 { void *x0; s32 x4; } Ctl8;
 void RageMusic_Start(Ctl8 *arg0) {

@@ -3,7 +3,7 @@
 extern char D_8035B330[];
 extern char D_8032369C[];
 extern char D_80331738[];
-extern s32 gHead_80478c08;
+s32 gHead_80478c08;
 extern s32 sda13_m69c0;
 extern s32 sda_m7010;
 //@ 80174c9c Load__16Ent_MULTIMANAGERFPUc

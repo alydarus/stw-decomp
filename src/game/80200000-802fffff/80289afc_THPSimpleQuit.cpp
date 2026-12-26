@@ -8,8 +8,8 @@ int OSDisableInterrupts(void);             /* 0x80297d50 */
 int OSRestoreInterrupts(int level);        /* 0x80297d78 */
 void *AIRegisterDMACallback(void *);       /* 0x802a5754 */
 }
-extern void *sda13_m6098;    /* the callback that was there before */
-extern int sda13_m60a0;
+void *sda13_m6098;    /* the callback that was there before */
+int sda13_m60a0;
 extern "C" void THPSimpleQuit(void) {
     LCDisable();
     int level = OSDisableInterrupts();

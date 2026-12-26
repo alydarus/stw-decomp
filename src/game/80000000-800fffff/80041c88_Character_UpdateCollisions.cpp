@@ -10,8 +10,8 @@ typedef unsigned char u8;
 extern "C" double __frsqrte(double);
 extern float D_804782E0[16];
 #define SQRTF_IP(x)     if (x > 0.0f) {         double guess = __frsqrte((double)x);         guess = .5 * guess * (3.0 - guess * guess * x);         guess = .5 * guess * (3.0 - guess * guess * x);         guess = .5 * guess * (3.0 - guess * guess * x);         x = (float)(x * guess);     } else if (x < 0.0) {         x = D_804782E0[0];     } else {         float tmp = x;         int bits = *(int *)&tmp;         int cls;         switch (bits & 0x7f800000) {         case 0x7f800000:             if (bits & 0x7fffff) cls = 1; else cls = 2;             break;         case 0:             if (bits & 0x7fffff) cls = 5; else cls = 3;             break;         default:             cls = 4;             break;         }         if (cls == 1) x = D_804782E0[0];     }
-extern float sda2_m7a90;
-extern float sda2_m7a5c;
+extern const float sda2_m7a90 = 100.0f;
+extern const float sda2_m7a5c = 10.0f;
 typedef struct Character Character;
 extern void Character_CollideWithNeighbour(Character *, float, float);
 void Character_UpdateCollisions(Character *o, float dt) {

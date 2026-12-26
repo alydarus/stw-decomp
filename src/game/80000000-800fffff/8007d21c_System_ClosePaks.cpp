@@ -4,7 +4,8 @@
 
 
 /* m7464 is the 8000a760 result that 8007d00c keeps; nothing else reads or writes m7468 through r13 */
-extern void *sda_m7468, *sda_m7464;
+extern void *sda_m7464;
+void *sda_m7468;
 extern "C" void Pak_Close(void *);
 static inline void Release(void *&p) {
     if (p) {

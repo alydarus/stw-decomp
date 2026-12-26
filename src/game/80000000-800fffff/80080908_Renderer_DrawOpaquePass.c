@@ -50,7 +50,7 @@ extern Mat *sda_m7458;
 extern const char sda2_m6f30[4];
 extern const char sda2_m6f2c[4];
 extern const char sda2_m6f28[4];
-extern const float sda2_m6f24;
+extern const float sda2_m6f24 = 1.0f;
 extern St D_803a64dc;
 extern char D_803849c8[];
 extern char D_803848a8[];

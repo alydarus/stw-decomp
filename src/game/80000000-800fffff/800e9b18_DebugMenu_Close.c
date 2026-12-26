@@ -10,7 +10,7 @@ extern G D_80358f58;
 typedef struct { char p0[0x50]; char current_request[4]; } Q50;
 extern Q50 D_803a871c;
 extern char D_8031d160[][64];
-extern u8 sda_m7cc0;
+u8 sda_m7cc0 = 1;
 extern void DebugMenu_ReleaseText(O *);
 extern void Character_Freeze(Character *, int);
 extern void Take__11CameraStateFP11ModeRequest(void *, void *);

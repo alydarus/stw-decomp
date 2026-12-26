@@ -48,7 +48,7 @@ struct O {
 struct G { int x; char p[0x40]; };
 extern "C" {
 extern G D_803c76ec;
-extern int D_802f56c0[5];
+extern const int D_802f56c0[5] = { 6, 0, 5, 0, 5 };
 s8 sda_m72a9;
 u8 sda_m72aa;
 void Arrows_LaunchAtBone(G *, V4 *, Character *, void *, int, u8, u8 *, float);

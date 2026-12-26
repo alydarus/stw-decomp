@@ -64,7 +64,9 @@ struct S {
     f32 blocked_time;
 };
 extern f32 D_80360434[];
-extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
+extern const f32 sda2_m7ea0;
+extern const f32 sda2_m7e3c = 0.15f;
+extern const f32 sda2_m7e78 = 0.010000001f;
 extern "C" double atan2(double, double);
 extern "C" void PlayIdle__18Act4f_CircleTargetFv(S *);
 extern "C" u8 Act4f_CircleTarget_TurnTo(S *, f32);

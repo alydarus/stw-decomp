@@ -1,7 +1,7 @@
 /* 80241714 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MinotaurSpecial_IsLinedUp */
 #include "match/ctx.h"
 typedef unsigned char u8;
-extern float sda2_m3688;
+extern const float sda2_m3688 = 1.5f;
 extern float fabsf_ptr(float *);
 int MinotaurSpecial_IsLinedUp(void *u, float *a, float *b, u8 f) {
     float dz, dx;

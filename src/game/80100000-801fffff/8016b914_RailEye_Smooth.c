@@ -1,7 +1,7 @@
 /* RailEye_Smooth @ 8016b914  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-extern const f32 sda2_m58d4;
+extern const f32 sda2_m58d4 = -1.0f;
 void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *spring, f32 max_step, char *params, f32 *target, f32 *out);
 void RailEye_Smooth(char *p, f32 *out) {
     f32 tmp[4];

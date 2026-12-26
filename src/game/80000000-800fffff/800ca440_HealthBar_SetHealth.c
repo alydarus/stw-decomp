@@ -16,7 +16,7 @@ typedef struct S
   u8 flash;
   u8 colour;
 } S;
-extern const float sda2_m6860;
+extern const float sda2_m6860 = 60.0f;
 
 void HealthBar_SetHealth(S *s, u32 n)
 {

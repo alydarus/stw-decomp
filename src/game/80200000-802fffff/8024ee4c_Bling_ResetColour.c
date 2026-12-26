@@ -8,11 +8,13 @@ typedef struct { short s[4]; } H4;
 
 extern H4 sda2_m32cc;
 
-extern float sda2_m32c4;
+extern const float sda2_m32c4 = 1.0f;
 
 extern H4 gB_804780d8, sda_m7ba0;
 
-extern float sda_m7bb4, sda_m7bb0, sda_m7bac;
+float sda_m7bac = 1.0f;
+float sda_m7bb0 = 1.0f;
+float sda_m7bb4 = 1.0f;
 
 extern u8 sda_m62dc, sda_m62db, sda_m62da;
 

@@ -1,8 +1,8 @@
 /* 80214450 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MagicDusts_Free */
 #include "match/ctx.h"
 typedef struct { int n; char *p; } Arr;
-extern Arr sda13_m65b0;
-extern Arr sda13_m65a8;
+Arr sda13_m65b0;
+Arr sda13_m65a8;
 extern int sda_m6a98;
 void __destroy_new_array(void *, void *);
 void MagicDust_dtor(void);

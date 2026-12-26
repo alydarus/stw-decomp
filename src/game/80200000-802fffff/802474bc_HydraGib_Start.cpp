@@ -29,8 +29,8 @@ extern f32 D_804782E0[16];
 extern "C" int sda_m6630;
 extern "C" char *sda_m69c0;
 extern "C" char *sda_m6a54;
-extern "C" f32 D_8030bd28[5];
-extern "C" int D_8030bd3c[5];
+extern "C" { extern const f32 D_8030bd28[5] = { 1.0f, 0.8f, 0.6f, 0.4f, 0.2f }; }
+extern "C" { extern const int D_8030bd3c[5] = { 5, 4, 3, 2, 1 }; }
 extern "C" char D_80359ce0[];
 extern "C" f32 Rng_float(int *);
 extern "C" int Rng_range(int *, int, int);

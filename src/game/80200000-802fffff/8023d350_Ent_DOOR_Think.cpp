@@ -16,7 +16,7 @@ extern "C" {
 extern char D_8038d280[];
 extern char D_8035b330[];
 extern D D_80360434[];
-extern f32 sda_m7c30;
+f32 sda_m7c30 = 2.0f;
 extern char sda_m70d8;
 void EntityManager_trigger(void *, int, void *);
 void RigidBody_Reset(Q *);

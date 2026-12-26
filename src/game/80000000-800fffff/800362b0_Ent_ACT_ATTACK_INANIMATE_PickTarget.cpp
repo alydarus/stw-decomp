@@ -68,7 +68,7 @@ struct D0 { char p0[0x28]; float offset_z; char p2c[8]; float travel; };
 struct Skeleton { char p0[0xd0]; D0 *attack1_anim; };
 struct O { char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
 
-extern E *sda13_head;
+E *sda13_head;
 extern "C" u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(E *, V4 *, float *, Character *);
 extern "C" double cos(double);
 extern "C" double sin(double);

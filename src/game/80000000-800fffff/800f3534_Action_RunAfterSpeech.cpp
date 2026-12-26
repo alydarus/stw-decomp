@@ -11,9 +11,9 @@ struct Action {
     virtual void Run(int a, int b);    /* 0x800f4614 */
 };
 extern "C" {
-extern int sda13_m6fe8;
-extern int sda13_m6fec;
-extern Action *sda13_m6ff0;    /* waits for the sound */
+int sda13_m6fe8;
+int sda13_m6fec;
+Action *sda13_m6ff0;    /* waits for the sound */
 u8 SoundStreams_IsPlaying(int);
 }
 extern "C" void Action_RunAfterSpeech() {

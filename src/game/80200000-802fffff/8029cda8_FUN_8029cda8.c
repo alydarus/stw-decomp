@@ -3,7 +3,7 @@
    order found here): lbl_80479da0 is __AXART3DDopplerScale. */
 #include "match/ctx.h"
 
-extern f32 lbl_80479da0;
+f32 lbl_80479da0;
 
 void AXARTSet3DDopplerScale(f32 scale) {
     lbl_80479da0 = scale;

@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern f32 sda_m7020;
 extern f32 sda_m7e50;
-extern f32 sda_m7e4c;
-extern f32 sda_m701c;
+f32 sda_m7e4c = 1.0f;
+f32 sda_m701c;
 void EntLoad_TYPE_85_helper2(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     sda_m7020 = farg0;
     sda_m7e50 = farg1;

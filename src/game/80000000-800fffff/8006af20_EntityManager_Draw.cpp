@@ -8,7 +8,7 @@ struct EntityManager {
     char p0[0x3ee4];
     void *pickup_manager;
 };
-extern char sda13_m6ac8[8];    /* pointer and count */
+char sda13_m6ac8[8];    /* pointer and count */
 extern "C" {
 void PickupManager_Draw(void *);
 void UseMarkers_Draw(void);

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { void **src; u32 n; } G;
-extern G sda13_m7598;
+G sda13_m7598;
 void **sda13_m7590;
 extern char D_4cd0[0x40];
 extern void *EntityManager_find_entity(char *, void *);

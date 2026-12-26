@@ -5,7 +5,7 @@
 typedef struct Options { char p0[0x2c]; u8 vibration; } Options;
 int sda13_m7388;    /* frames the motor still runs */
 extern f32 sda13_m8000;    /* frames per second */
-extern Options options_803a7ed0;
+Options options_803a7ed0;
 void PADControlMotor(int, int);
 
 void Rumble_StartHalfSecond(void) {

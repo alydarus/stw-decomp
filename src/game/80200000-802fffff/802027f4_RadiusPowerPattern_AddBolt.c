@@ -107,7 +107,7 @@ typedef struct
 } Hit;
 extern int sda_m6630;
 extern const float sda2_m43ac;
-extern const float sda2_m4358;
+extern const float sda2_m4358 = 12.0f;
 extern void *sda_m7538;
 extern char *sda_m69c0;
 extern float Rng_float(int *);

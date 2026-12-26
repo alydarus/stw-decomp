@@ -73,8 +73,8 @@ typedef struct
 extern int sda_m662c;
 extern G *sda_m74e0;
 extern float sda2_m635c;
-extern float sda2_m6314;
-extern float sda2_m62f8;
+extern const float sda2_m6314 = 3.1415927f;
+extern const float sda2_m62f8 = 180.0f;
 extern float sda2_m6330;
 extern float sda2_m632c;
 extern float sda2_m6328;

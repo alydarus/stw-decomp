@@ -20,7 +20,7 @@ extern int D_80351b98[];
 extern char D_80455eec[], D_8038d9e0[], D_803a871c[], D_803d6c24[], D_803af484[];
 extern char *sda_m69c0;
 extern void *sda_m62a8;
-extern float sda2_m2ba8;
+extern const float sda2_m2ba8 = 1.0f;
 extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 extern void Stop__9ParticlesFv(char *);

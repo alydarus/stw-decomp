@@ -7,7 +7,7 @@ int sda13_m78dc;
 signed char sda13_m78d0;
 unsigned sda13_m78d4;
 unsigned sda13_m7900;
-extern unsigned sda_m78fc;
+unsigned sda_m78fc;
 extern "C" void GXGetGPStatus(unsigned char *, char *, char *, char *, char *);
 extern "C" unsigned GXGetOverflowCount(void);
 extern "C" void OSReport(const char *, ...);

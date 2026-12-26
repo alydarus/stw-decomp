@@ -93,7 +93,7 @@ struct O {
 typedef struct { char p0[0x34]; O *free; O *list; int live; char p40[0x58 - 0x40]; char pool3[0x14]; char trail[4]; } M;
 extern char D_8038d9e0[];
 extern void *sda13_m6a54;
-extern int sda_m6948;
+int sda_m6948;
 extern int sda13_m7538;
 extern char *sda13_m69c0;
 void WorldEffects_StartSejanusFireballExplosion(void *, O *, int);

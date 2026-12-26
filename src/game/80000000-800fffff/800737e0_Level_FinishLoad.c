@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct Work { char p0[0xcc]; char xcc[4]; } Work;
-extern Work gx_80365d8c;
+Work gx_80365d8c;
 extern char D_803a8210[];
 void Camera_update_view_matrix(Work *);
 void fn_8007fc34(char *);

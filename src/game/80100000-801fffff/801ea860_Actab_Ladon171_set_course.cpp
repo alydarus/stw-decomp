@@ -72,7 +72,7 @@ struct O {
     f32 time, distance, pitch, roll, yaw;    /* as in 801eb470 */
     Bits8 f28;
 };
-extern "C" Path D_803cc81c;
+extern "C" { Path D_803cc81c; }
 extern "C" { f32 sda_m7cf8 = 2.0f; }
 extern "C" f32 sda_m7cf4;
 extern "C" { f32 sda_m6794; }

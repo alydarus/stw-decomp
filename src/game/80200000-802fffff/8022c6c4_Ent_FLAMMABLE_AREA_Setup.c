@@ -9,7 +9,7 @@ typedef struct { V4 v; int a[6]; } In;
 typedef struct { char p[0x44]; V4 v; int a[6]; PointCloud *hull; } O;
 char D_8033b2a0[] = "entity_classes_flammable_area.cpp";
 
-extern int sda13_m6a94;
+int sda13_m6a94;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80309048
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

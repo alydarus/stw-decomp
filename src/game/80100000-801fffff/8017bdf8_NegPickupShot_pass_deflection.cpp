@@ -33,7 +33,7 @@ struct PartIter {
     }
 };
 extern Pool *sda_m6b50;
-extern float sda2_m5818;
+extern const float sda2_m5818 = 1.0f;
 extern "C" void NegPickupShot_pass_deflection(NegPickupShot *o)
 {
     if (!o->marked) return;

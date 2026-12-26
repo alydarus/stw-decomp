@@ -3,7 +3,7 @@
 typedef struct { float x, y, z, w; } V3;
 extern const SheetUse sda2_m2cf8;
 extern float sda2_m2ce0;
-extern float sda2_m2cdc;
+extern const float sda2_m2cdc = -1.0f;
 typedef struct { int a, b; } S8;
 extern S8 sda_m613c;
 extern S8 sda_m6134;

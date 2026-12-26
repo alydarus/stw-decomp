@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
-extern float sda2_m6d70;
+extern const float sda2_m6d70 = 0.5f;
 int IsSlopeWalkable(V3 *a, V3 *b) {
     float ay = a->y;
     float by = b->y;

@@ -11,7 +11,7 @@ struct RenderMode { int viTVmode; u16 fbWidth, efbHeight, xfbHeight, viXOrigin, 
 extern "C" RenderMode *sda_m7ff8;
 struct Screen { char p0[0xb4]; f32 fade; };
 extern "C" u8 sda13_m6ff4;
-extern "C" u8 sda_m78f4;
+extern "C" { u8 sda_m78f4; }
 extern "C" Screen *sda13_m74e0;
 extern "C" int sda_m78f8;    /* current video mode: 2 progressive, 20 EURGB60 */
 extern "C" void Video_SetupRenderMode();

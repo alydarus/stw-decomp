@@ -2,7 +2,7 @@
    In the class table at 0x8032b780. */
 #include "match/ctx.h"
 
-extern int sda13_m6b70;
+int sda13_m6b70;
 
 void Ent_CAMERA_Start(void) {
     sda13_m6b70 = 0;

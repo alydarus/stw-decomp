@@ -50,8 +50,8 @@ struct Player { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 extern "C" {
 int Rng_int(char *, int);    /* random number up to n */
 extern char sda13_m6630;
-extern SoundRecord *sda_m6d7c;
-extern Player *sda_m6d78;
+SoundRecord *sda_m6d7c;
+Player *sda_m6d78;
 extern Matrix D_8044ac18;    /* the view */
 extern f32 D_804782E0[16];
 void SoundSystem_StartPooled3D(void *, V4 *, Character *);    /* plays a sound at a position */

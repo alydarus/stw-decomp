@@ -19,9 +19,9 @@ extern char D_803c76ec[];
 extern int D_80302220[];
 u8 sda_m6874;
 extern float sda_m8000;
-extern float sda2_m4cb4;
+extern const float sda2_m4cb4 = 1.0f;
 extern float sda2_m4cb8;
-extern float sda2_m4c9c;
+extern const float sda2_m4c9c = 1.5f;
 }
 static inline bool cnt(S *s) { return (unsigned int)s->misses++ >= 3u; }
 extern "C" void Ent_SHOOTER_Think(S *s) {

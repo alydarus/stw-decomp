@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef struct { u8 *base; u32 n; } Tab;
-extern Tab sda13_m70d8;
+Tab sda13_m70d8;
 typedef struct { char p[8]; u32 x8; u32 xc; } Q;
 int HullSet_CheckPlatformPlane(void *t, Q *q) {
     u32 f = q->xc;

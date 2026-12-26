@@ -46,7 +46,7 @@ signed char sda13_m673c;
 int sda13_m6740;
 extern char *sda13_m7708;
 extern signed char sda_m7939;
-extern const float sda2_m4920;
+extern const float sda2_m4920 = -1.0f;
 extern const float sda2_m4928;
 extern const float sda2_m4978;
 void SetMoveGoal__8ActivityFRC4Vec4(E *, void *);

@@ -5,8 +5,8 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 #include "match/camera_state.h"
-extern "C" const float sda2_m5e10;
-extern "C" const float sda2_m5e0c;
+extern "C" { extern const float sda2_m5e10 = -0.00005f; }
+extern "C" { extern const float sda2_m5e0c = 0.00005f; }
 extern "C" V4 CameraProbe_MoveOneUnit(FollowProbe *, V4 *, V4 *, u8);
 static inline bool isZero(const V4 *v) {
     float lo, hi;

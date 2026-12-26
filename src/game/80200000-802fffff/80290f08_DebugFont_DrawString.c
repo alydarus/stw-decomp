@@ -9,8 +9,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u32 sda_m5ff8;
-extern u8 *sda13_m5ffc;
+u32 sda_m5ff8;
+u8 *sda13_m5ffc;
 extern void *D_803407c0[][8];
 void DebugFont_DrawString(short *x, short *y, char *s) {
     u8 *dst;

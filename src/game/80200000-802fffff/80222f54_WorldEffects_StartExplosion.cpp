@@ -64,7 +64,7 @@ extern "C" void SpriteEffectsManager_StartImpactExplosionMode1(void *, const V3 
 extern "C" void SpriteEffectsManager_StartImpactExplosionMode2(void *, const V3 *, f32, f32);
 extern "C" void SpriteEffectsManager_StartImpactExplosionMode3(void *, const V3 *, f32, f32);
 extern "C" const float sda2_m3c10;
-extern "C" const float sda2_m3bf0;
+extern "C" { extern const float sda2_m3bf0 = 0.16666667f; }
 extern "C" const float sda2_m3bec;
 static inline void setzxy(V4 *v, f32 x, f32 y, f32 z) { v->z = z; v->x = x; v->y = y; }
 static inline void setxyz(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }

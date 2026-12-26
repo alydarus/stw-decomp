@@ -2,7 +2,7 @@
    Its address is taken at 0x80006ba8, in Dvd_ReadBlocking. */
 #include "match/ctx.h"
 
-extern int sda_m78e8;
+int sda_m78e8;
 
 void Dvd_ReadCallback(int p) {
     sda_m78e8 = p;

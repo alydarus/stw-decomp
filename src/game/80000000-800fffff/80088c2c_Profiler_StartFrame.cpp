@@ -6,7 +6,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" int D_80385328[3];
 extern "C" { int sda13_m739c; }
-extern "C" u32 sda13_m73a0, sda_m73a8;
+extern "C" { u32 sda13_m73a0; }
+extern "C" { u32 sda_m73a8; }
 struct Colour { u8 r, g, b, a; };
 extern "C" const Colour sda2_m6dc0;    /* black */
 extern "C" u32 OSGetTick();    /* reads the time base register */

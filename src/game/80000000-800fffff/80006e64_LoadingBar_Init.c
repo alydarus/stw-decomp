@@ -7,8 +7,8 @@ extern u32 Memory_GetFreeBytes(void);
 extern u32 Aram_GetSoundBytes(void);
 extern u32 Aram_GetAnimBytes(void);
 extern s64 OSGetTime(void);
-extern u32 sda_m78cc;
-extern u32 sda_m78c8;
+u32 sda_m78cc;
+u32 sda_m78c8;
 void LoadingBar_Init(void) {
     u32 t = OSGetConsoleSimulatedMemSize();
     t -= Memory_GetFreeBytes();

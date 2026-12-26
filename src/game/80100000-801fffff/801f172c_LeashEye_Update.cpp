@@ -9,7 +9,9 @@ typedef unsigned char u8;
 typedef float f32;
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
-extern "C" const f32 sda2_m47cc, sda2_m47d8, sda2_m47a0;
+extern "C" const f32 sda2_m47d8;
+extern "C" { extern const f32 sda2_m47a0 = 1.0f; }
+extern "C" { extern const f32 sda2_m47cc = 0.01f; }
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;

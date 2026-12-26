@@ -38,7 +38,8 @@ typedef struct O {
 } O;
 extern Character *sda_m7708;
 extern f32 sda_m8000;
-extern const f32 sda2_m6298, sda2_m6290;
+extern const f32 sda2_m6298;
+extern const f32 sda2_m6290 = 2.0f;
 void Tactics_LeaveGroup(Health *, Character *);
 u8 Character_IsBystanderNear(Character *, Character *);
 u8 TargetModule_can_attack(O *, Character *, int, int, f32);

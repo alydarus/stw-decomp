@@ -9,8 +9,8 @@ typedef struct Clock { char p0[8]; u8 slowed; char p9[3]; float scale; } Clock;
 extern Screen D_8038d9e0;
 extern Clock D_80360434;
 extern Colour sda_m7ff0;          /* colour that the screen fades with */
-extern void *sda_m6d88;
-extern const float sda2_m65c8;
+void *sda_m6d88;
+extern const float sda2_m65c8 = 0.3f;
 extern void Glow_Start(void *);
 extern void RageMusic_Start(void *);
 static inline void SetFade(const Colour *c) {

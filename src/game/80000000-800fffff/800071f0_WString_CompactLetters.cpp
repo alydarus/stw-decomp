@@ -86,7 +86,7 @@ extern Pool<u16 *> D_8034c18c;
 extern u16 *sda_m7864;
 extern u16 *sda_m7868;
 u16 *sda_m786c;
-extern int sda_m7fe8;
+int sda_m7fe8 = 8192;
 
 /* heap sort of the live blocks by address, lowest first */
 static inline void sift(u16 ***a, u32 root, u32 n) {

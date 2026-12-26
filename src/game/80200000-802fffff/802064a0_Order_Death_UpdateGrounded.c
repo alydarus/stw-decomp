@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-extern float sda2_m42c0;
+extern const float sda2_m42c0 = 2.0f;
 extern void *sda13_m7708;
 extern void OnActorFinished__13Ent_CHARACTERFP9CharacterUc(void *, void *, int);
 extern void Order_Death_Finish(void *);

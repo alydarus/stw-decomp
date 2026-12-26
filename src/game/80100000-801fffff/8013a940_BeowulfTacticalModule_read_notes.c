@@ -49,7 +49,7 @@ typedef struct O
   int step;
   f32 limit;
 } O;
-extern f32 sda2_m6008;
+extern const f32 sda2_m6008 = 3.0f;
 inline static int has_(Q *q, int f)
 {
   f = q->pump_mask & f;

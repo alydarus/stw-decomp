@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern s8 sda13_m698a;
 extern char *sda_m6988;
-extern s32 sda_m6970;
-extern s32 sda_m696c;
+s32 sda_m6970;
+s32 sda_m696c;
 void *CopyBytes(void *, void *, M2C_UNK);
 M2C_UNK MemoryCard_Poll();
 

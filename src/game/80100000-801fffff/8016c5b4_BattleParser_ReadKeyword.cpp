@@ -10,7 +10,7 @@ struct S {
 };
 struct KT { int x0; };
 extern "C" char D_803c5b88[];
-extern "C" bool D_804790f8;
+extern "C" { bool D_804790f8; }
 extern "C" KT sda_m6ba8;
 extern "C" u16 NameHashTable_Find(KT *, char *);
 static inline char get(S *s) {

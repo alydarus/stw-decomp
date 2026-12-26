@@ -126,7 +126,7 @@ extern void *D_804575a0[];
 extern Character *sda13_m7708;
 extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;
 extern Checkpoint *sda13_m6030;
-extern float sda_m7e08;
+float sda_m7e08 = 0.9998477f;
 u8 sda13_m65fa;
 extern u8 D_80478c18;
 extern "C" {

@@ -30,7 +30,7 @@ struct O {
 struct G { char p0[0x74]; float x, y, z; };
 extern G D_803849c8;
 extern int sda_m662c;
-extern u8 D_80478bdf;
+u8 D_80478bdf;
 extern "C" float Random_float(int *);
 extern "C" void M44_PreMultiply(M44 *, void *);
 extern "C" void DrawList_AddTransformed(E *, C4 *);

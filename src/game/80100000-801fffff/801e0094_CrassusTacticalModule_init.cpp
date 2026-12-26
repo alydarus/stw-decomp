@@ -35,10 +35,10 @@ struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct V { float x, y, z, w; };
 V D_8038B5DC;
-extern EntityInterface *D_803cc4c4[8];
+EntityInterface *D_803cc4c4[8];
 /* the character with its virtuals: the first one gives the name */
 struct Named { virtual const char *name(); char pad4[0x10]; V pos; };
-extern Character *sda_m6838;
+Character *sda_m6838;
 extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     char buf[0x100];
     m->base.state = 1;

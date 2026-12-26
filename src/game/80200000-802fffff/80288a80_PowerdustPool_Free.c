@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 // variant 0: a->p = 0;         a->n = 0;   
 typedef struct { int n; char *p; } Arr;
-extern Arr sda13_m60c0;
-extern Arr sda13_m60b8;
-extern Arr sda13_m60b0;
+Arr sda13_m60c0;
+Arr sda13_m60b8;
+Arr sda13_m60b0;
 extern int sda_m6a98;
 void __destroy_new_array(void *, void *);
 void PowerdustParticle_dtor(void);

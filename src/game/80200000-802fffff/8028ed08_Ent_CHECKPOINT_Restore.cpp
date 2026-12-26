@@ -15,7 +15,7 @@ struct W4 { u32 w; int pad[3]; };
 struct K { char pad[0x1c]; int checkpoint; char pad1[0x34c - 0x20]; W4 snapshot; char pad2[0x10]; };
 extern W4 D_80457414;
 struct SB { int w; u8 b; };
-extern SB D_80479030;
+SB D_80479030;
 static inline void set(SB *q) { q->w = 0; q->b = 1; }
 struct Q { char pad[0x10a]; u8 b10a; char pad2[0x10]; };
 extern Q D_803a64dc;

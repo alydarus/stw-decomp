@@ -15,11 +15,11 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[4] = { "%s_Trigger_Medusa", "%s_m%d", "%s_Medusa", "%s_Stopwatch" };
 extern int sda_m6630;
 extern float sda2_m4b38;
-extern float sda2_m4ad8;
-extern float sda2_m4b24;
-extern float sda2_m4ad4;
-extern float sda2_m4ad0;
-extern float sda2_m4acc;
+extern const float sda2_m4ad8 = 64.0f;
+extern const float sda2_m4b24 = 5.0f;
+extern const float sda2_m4ad4 = -1.0f;
+extern const float sda2_m4ad0 = 0.9f;
+extern const float sda2_m4acc = 0.1f;
 extern float sda2_m4b1c;
 extern void InfernusMeleeModule_read_notes(InfernusMeleeModule *);
 extern void InfernusMeleeModule_set_state(InfernusMeleeModule *, int);

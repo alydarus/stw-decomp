@@ -4,7 +4,7 @@ typedef struct S80266898 {
     char p0[0x4];
     f32 x4;
 } S80266898;
-extern f32 sda_m61f4;
+f32 sda_m61f4;
 void MusicStream_SetVolume(S80266898 *arg0, f32 farg0) {
     sda_m61f4 = (f32) (0.0f);
     arg0->x4 = farg0;

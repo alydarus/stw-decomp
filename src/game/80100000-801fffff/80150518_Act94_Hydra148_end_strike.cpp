@@ -21,7 +21,7 @@ struct G { char p[0xcc]; V4 goal[8]; V4 head_pos[7]; V4 mother_pos; float goal_r
 extern "C" G *HydraHeads_Get(void);
 extern V4 D_803a8a1c;
 extern float sda_m7e24;
-extern float sda_m7e28;
+float sda_m7e28 = 22.7f;
 struct A1 : Activity { char p10[0x28 - 0x10]; int step; char p2c[0x38 - 0x2c]; s8 head_index; char p39[3]; H h; A1(); };
 extern "C" void Act94_Hydra148_end_strike(A1 *a) {
     if (a->h.valid()) FxHandle_stop(&a->h);

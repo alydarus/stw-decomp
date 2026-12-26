@@ -77,7 +77,7 @@ extern char D_803afe08[];
 extern int D_803a92b8[4];
 extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
-extern u8 sda13_m6cbc;
+u8 sda13_m6cbc;
 extern char *strcpy(char *, const char *);
 extern void memset(void *, int, int);
 extern char *LevelPak_GetName(void);

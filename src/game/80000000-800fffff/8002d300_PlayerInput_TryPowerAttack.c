@@ -18,7 +18,7 @@ T *sda_m77d8;
 extern u8 sda_m7068[2];
 extern int sda_m6630;
 extern void *sda_m7708;
-extern float sda2_m7c9c;
+extern const float sda2_m7c9c = 6.0f;
 extern float sda2_m7c98;
 void *Character_FindEnemyForPowerAttack(Character *, void *, float);
 void Activities_StartPowerAttackCentered_v2(void *, void *);

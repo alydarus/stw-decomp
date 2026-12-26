@@ -44,7 +44,7 @@ extern "C" void GXSetDrawSync(u16);
 extern "C" {
 extern char D_803849c8[];
 extern G D_803a64dc;
-extern u32 sda_m73a4;
+u32 sda_m73a4;
 extern void *sda_m7444;
 extern int sda_m744c;
 extern float sda2_m6dbc;

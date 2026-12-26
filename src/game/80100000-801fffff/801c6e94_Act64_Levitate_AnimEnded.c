@@ -11,7 +11,9 @@ typedef struct A {
     char p1b1[0x234 - 0x1b1]; BF flags234; char p235[0x240 - 0x235]; u8 hang_time;
 } A;
 typedef struct S { char p0[4]; A *owner; char p8[0x58 - 8]; BF flags; } S;
-extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
+extern const f32 sda2_m4e30, sda2_m4e28;
+extern const f32 sda2_m4dc4 = 0.125f;
+extern const f32 sda2_m4e2c = 1.0f;
 extern int sda_m6630;
 void ActorAnimView_CaptureBlendPose(int *);
 void MatrixBlock_StartClip(int *, int *);

@@ -20,7 +20,8 @@ struct V4 {
 struct NegPickupShot { V4 pos; V4 vel; };
 extern "C" f32 D_80360434[];  /* [1] is the frame time */
 static inline f32 FrameTime() { return D_80360434[1]; }
-extern "C" f32 sda13_m7ddc, sda13_m7de0;
+extern "C" { f32 sda13_m7ddc = 2.0f; }
+extern "C" { f32 sda13_m7de0 = 2.0f; }
 
 extern "C" void NegPickupShot_reflect(NegPickupShot *o, V4 *n)
 {

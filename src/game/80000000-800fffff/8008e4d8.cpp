@@ -136,7 +136,7 @@ struct Node { V4 pos; char p10[8]; short area; u8 active : 1; u8 rest : 7; char 
 struct Hit { u16 node, edge; f32 dist; };
 extern "C" {
 extern Cell (*sda_m7538)[40];
-extern u8 D_80478926;
+u8 D_80478926;
 extern short sda_m7358;
 f32 sda_m7ec0 = 2.0f;
 void Path_CollectCellNodes(u32 cx, u32 cz, short area, u32 *count, Hit **hits, u8 fromPlayer);

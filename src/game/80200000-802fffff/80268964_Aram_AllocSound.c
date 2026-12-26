@@ -21,7 +21,8 @@ static const char *const pre_aram[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "gc_aram.cpp"
 };
-extern int sda13_p, sda13_l, sda_m61c8;
+extern int sda13_p, sda13_l;
+int sda_m61c8;
 void OSPanic(const char *, int, const char *, ...);
 int Aram_AllocSound(int n) {
     int start;

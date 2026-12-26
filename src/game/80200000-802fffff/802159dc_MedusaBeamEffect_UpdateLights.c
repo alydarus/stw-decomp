@@ -18,7 +18,7 @@ typedef struct {
     char p4c[0x1b0 - 0x4c];
     Em em[4];
 } T;
-extern f32 D_80307240[4];
+extern const f32 D_80307240[4] = { 0.0f, 16.0f, 26.0f, 199.0f };
 extern R D_80307250[4];
 extern int sda_m6630;
 extern f32 sda2_m3f80;

@@ -2,7 +2,8 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 extern float sda_m6cf0, sda_m6cec, sda_m6ce8;
-extern u8 sda_m6dbb, D_80478ec6;
+extern u8 sda_m6dbb;
+u8 D_80478ec6;
 /* mixer at 8044ab24: {word, volume} channels from +8; restores the three saved volumes (80263f98 applies each) */
 typedef struct { int p; float f; } Ob;
 typedef struct Mixer { u8 x0[8]; Ob ch[4]; } Mixer;

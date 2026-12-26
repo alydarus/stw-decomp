@@ -2,7 +2,7 @@
    Its address is taken at 0x800ab914, in Aram_Store. */
 #include "match/ctx.h"
 
-extern u8 sda_m726a;
+u8 sda_m726a;
 
 void Aram_StoreDone(void) {
     sda_m726a = 1;

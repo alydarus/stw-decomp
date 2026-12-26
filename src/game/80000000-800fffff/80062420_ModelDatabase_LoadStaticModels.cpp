@@ -42,7 +42,7 @@ extern char D_803d843c[];
 extern const u32 sda2_m7254;
 extern const u32 sda2_m7258;
 u32 sda_m7f38 = 20;
-extern u32 sda13_m7508;
+u32 sda13_m7508;
 extern Level *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);

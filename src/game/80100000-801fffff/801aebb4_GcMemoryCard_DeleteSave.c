@@ -1,6 +1,7 @@
 /* 801aebb4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func GcMemoryCard_DeleteSave */
 #include "match/ctx.h"
-extern int sda_m6984, sda_m6980; extern void *sda_m6974; extern const char *sda_m7d70;
+int sda_m6980;
+int sda_m6984; extern void *sda_m6974; extern const char *sda_m7d70;
 extern int CARDProbeEx(int, void *, void *);
 extern int CARDMount(int, void *, void (*)(int, int));
 extern int CARDCheck(int);

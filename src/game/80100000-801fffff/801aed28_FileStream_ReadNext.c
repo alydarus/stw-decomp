@@ -3,7 +3,7 @@
 typedef unsigned int u32;
 typedef struct { char p[0x3c]; char path[0x13c - 0x3c]; u32 next_offset; void (*callback)(); void *address; void *callback_arg; int length; u32 result; } E;
 extern E D_8032ebc0[10];
-extern u32 sda13_m6960;
+u32 sda13_m6960;
 extern char *strcpy(char *, const char *);
 extern int stricmp(const char *, const char *);
 extern int DVDConvertPathToEntrynum(const char *);

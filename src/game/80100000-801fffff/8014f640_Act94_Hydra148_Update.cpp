@@ -38,7 +38,7 @@ extern "C" {
 extern char D_803af484[];
 extern V3 D_803a8a1c;
 extern f32 D_80360434[];
-extern f32 sda_m7e24;
+f32 sda_m7e24 = 14.0f;
 R *HydraHeads_Get(void);
 u8 Act94_Hydra148_is_target_in_reach(O *);
 void Act94_Hydra148_start_strike(O *);

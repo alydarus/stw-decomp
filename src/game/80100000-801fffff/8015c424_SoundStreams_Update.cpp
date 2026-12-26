@@ -60,7 +60,8 @@ extern u8 sda_m6cbd;            /* sound on */
 extern u8 sda_m6cc0;
 f32 sda_m6cd4;
 extern int sda_m6cdc;
-extern S *sda_m6d9c, *sda_m6d8c, *sda_m6d98, *sda_m6d94, *sda_m6d90;
+extern S *sda_m6d8c, *sda_m6d98, *sda_m6d94, *sda_m6d90;
+S *sda_m6d9c;
 Lis *sda_m6ca4;
 extern Lis *sda_m6ca0;
 extern u8 sda_m6cf8[5];

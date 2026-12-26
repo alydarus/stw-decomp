@@ -18,7 +18,7 @@ extern int sda2_m8000;
 extern C3 sda_m7ff0;
 extern G *sda_m7ff8;
 u8 sda_m7ffb = 1;
-extern u8 sda_m738a;
+u8 sda_m738a;
 extern void * sda_m792c;
 extern void * sda_m7930;
 extern void * sda_m7934;
