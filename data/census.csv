@@ -2650,7 +2650,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800c17d0,271,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800c1c0c,191,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800c1f08,147,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800c2154,206,0,0,0,0,0,0,0,0,1,0,0,0,clean,named+raw,raw_fields=2 sites
+800c2154,206,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800c248c,18,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800c24d4,23,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800c2530,122,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -2903,7 +2903,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800dd810,25,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800dd874,5,0,0,0,0,0,0,0,1,0,0,0,0,clean,unnamed,
 800dd888,185,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800ddb6c,251,0,0,0,0,0,0,0,0,1,0,0,1,clean,named+raw,raw_fields=2 sites; unset_read=reads unset
+800ddb6c,251,0,0,0,0,0,0,0,0,0,0,0,1,clean,named,unset_read=reads unset
 800ddf58,10,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800ddf80,15,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800ddfbc,13,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
