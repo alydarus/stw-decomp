@@ -47,7 +47,6 @@ file,struct,class,reason
 80142e18,D,Character,listed
 80143d3c,Actor80143d3c,CombatManager,shape
 80144338,Mgr,Character,listed
-80176594,Entity,Entity,name
 80176970,Entity,Entity,name
 801780bc,Entity,Entity,name
 8017a32c,Entity,Entity,name
@@ -88,15 +87,9 @@ file,struct,class,reason
 8020daf8,Character,Character,name
 8022ae44,Entity,Entity,name
 8022c658,Entity,Entity,name
-8022d714,Entity,Entity,name
 8022e0fc,Entity,Entity,name
-8022e270,Entity,Entity,name
 8022fe48,Entity,Entity,name
 802300d0,Entity,Entity,name
-80230ddc,Entity,Entity,name
-80231188,Entity,Entity,name
-80231204,Entity,Entity,name
-80231380,Entity,Entity,name
 8024bbb4,Move,CombatManager,listed
 8025de68,Fighter,Character,listed
 80272488,Entity,Entity,name

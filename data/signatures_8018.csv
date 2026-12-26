@@ -705,8 +705,8 @@ addr,name,signature,cls
 801c4140,Act61_FireThrowTwoPart_Update,void Act61_FireThrowTwoPart_Update(O *o),clean
 801c4398,Act61_FireThrowTwoPart_AnimEnded,void Act61_FireThrowTwoPart_AnimEnded(A1 *a),clean
 801c44cc,Act61_FireThrowTwoPart_dtor,Activity801c44cc *Act61_FireThrowTwoPart_dtor(Activity801c44cc *act),clean
-801c4698,Act62_FireThrow_Update,void Act62_FireThrow_Update(S *s),clean
-801c4abc,Act62_FireThrow_AnimEnded,void Act62_FireThrow_AnimEnded(ActivityData *p),clean
+801c4698,Act62_FireThrow_Update,void Update__15Act62_FireThrowFv(S *s),clean
+801c4abc,Act62_FireThrow_AnimEnded,void AnimEnded__15Act62_FireThrowFv(ActivityData *p),clean
 801c4bfc,HoverBase_dtor,OwnActivity *__dt__9HoverBaseFv(OwnActivity *activity),clean
 801c4c60,HoverBase_hover_height,"f32 hover_height__9HoverBaseFiPvii(Cam *s, u8 follow, const V4 *v, u8 fast, u8 low)",clean
 801c5274,Act63_PowerballVolley_dtor,O *Act63_PowerballVolley_dtor(O *o),clean
@@ -717,7 +717,7 @@ addr,name,signature,cls
 801c62b8,Act64_Levitate_push_from_others,"void Act64_Levitate_push_from_others(Act64_Levitate *o, V3 *out)",clean
 801c64e0,Act64_Levitate_Update,void Act64_Levitate_Update(O *o),clean
 801c6d34,Act64_Levitate_pick_turn_rate,void Act64_Levitate_pick_turn_rate(O *o),clean
-801c6e94,Act64_Levitate_AnimEnded,void Act64_Levitate_AnimEnded(S *s),clean
+801c6e94,Act64_Levitate_AnimEnded,void AnimEnded__14Act64_LevitateFv(S *s),clean
 801c740c,Act65_PowerDrain_Update,void Act65_PowerDrain_Update(Act65_PowerDrain *c),clean
 801c7694,Act65_PowerDrain_AnimEnded,void Act65_PowerDrain_AnimEnded(Act65 *p),clean
 801c7938,Act66_SuckPower_dtor,struct O *Act66_SuckPower_dtor(struct O *p),clean
@@ -784,7 +784,7 @@ addr,name,signature,cls
 801cfc08,TriggerArea_OnEnable,void OnEnable__11TriggerAreaFi(Trigger *trigger),clean
 801cfc4c,TriggerArea_reset,void reset__11TriggerAreaFi(Trigger *trigger),clean
 801cfc58,TriggerArea_set_x3c_x40,"void TriggerArea_set_x3c_x40(TriggerArea *e, s32 box_count, void *boxes)",clean
-801cfc64,TriggerArea_vm34,void TriggerArea_vm34(void),clean
+801cfc64,TriggerArea_vm34,void vm34__11TriggerAreaFv(void),clean
 801cfc68,EntLoad_SPATIAL_TRIGGER_helper1,"void EntLoad_SPATIAL_TRIGGER_helper1(Trigger *trigger, const TriggerRecord *record, int unused)",clean
 801cfcd4,Ent_SPATIAL_TRIGGER_Start,void Ent_SPATIAL_TRIGGER_Start(Trigger *trigger),clean
 801cfd40,Ent_SPATIAL_TRIGGER_Trigger,void Ent_SPATIAL_TRIGGER_Trigger(void *arg0),clean
@@ -797,7 +797,7 @@ addr,name,signature,cls
 801d0044,Ent_SPATIAL_TRIGGER_OnExplosion,void Ent_SPATIAL_TRIGGER_OnExplosion(Ent_SPATIAL_TRIGGER *trigger),clean
 801d00d0,Ent_SPATIAL_TRIGGER_Load,"u8 *Ent_SPATIAL_TRIGGER_Load(Object *o, u8 *in)",clean
 801d00f0,Ent_SPATIAL_TRIGGER_Save,"u8 *Ent_SPATIAL_TRIGGER_Save(Object *o, u8 *out, int *left)",clean
-801d01a4,TriggerArea_OnCharacterCross,void TriggerArea_OnCharacterCross(void),clean
+801d01a4,TriggerArea_OnCharacterCross,void OnCharacterCross__11TriggerAreaFP9CharacterUc(void),clean
 801d02e0,Ent_FORMATION_AREA_resolve,void Ent_FORMATION_AREA_resolve(Ent_FORMATION_AREA *area),clean
 801d0348,Ent_TARGET_ACQUIRE_AREA_resolve,void Ent_TARGET_ACQUIRE_AREA_resolve(Ent_TARGET_ACQUIRE_AREA *area),clean
 801d03d0,Ent_TARGET_ACQUIRE_AREA_OnMasterEnable,void Ent_TARGET_ACQUIRE_AREA_OnMasterEnable(void *trigger),clean
@@ -1022,8 +1022,8 @@ addr,name,signature,cls
 801da398,Ent_ACT_KILLZONE_target_mode,int target_mode__16Ent_ACT_KILLZONEFv(Ent_ACT_KILLZONE *self),clean
 801da3a0,Actbc_StreamedAnim_ctor,"O *__ct__18Actbc_StreamedAnimFP9CharacterPvi(O *o, A *a, void *c, int d)",clean
 801da584,Actbc_StreamedAnim_on_read_done,"s32 Actbc_StreamedAnim_on_read_done(u32 a, s32 x, s32 last, Actbc *p)",clean
-801da5e8,Actbc_StreamedAnim_Update,void Actbc_StreamedAnim_Update(void),clean
-801da5ec,Actbc_StreamedAnim_AnimEnded,void Actbc_StreamedAnim_AnimEnded(Actbc *p),clean
+801da5e8,Actbc_StreamedAnim_Update,void Update__18Actbc_StreamedAnimFv(void),clean
+801da5ec,Actbc_StreamedAnim_AnimEnded,void AnimEnded__18Actbc_StreamedAnimFv(Actbc *p),clean
 801da984,Actbc_StreamedAnim_start_chunk,void Actbc_StreamedAnim_start_chunk(Actbc_StreamedAnim *self),clean
 801db518,flag_update_event,"int Pick__17Act2b_SweepAttackFiPUc(OwnActivity *activity, int event, u8 *out)",clean
 801db5b0,Act2b_SweepAttack_Update,void Act2b_SweepAttack_Update(Attack *attack),clean

@@ -315,8 +315,8 @@ addr,name,signature,cls
 800a551c,Act5a_ArcherStand_Update,void Act5a_ArcherStand_Update(OwnActivity *a),clean
 800a5544,Act5a_ArcherStand_AnimEnded,void Act5a_ArcherStand_AnimEnded(Activity *a),clean
 800a563c,Act5a_ArcherStand_dtor,W *Act5a_ArcherStand_dtor(W *t),clean
-800a580c,Act5b_ArcherAim_Update,void Act5b_ArcherAim_Update(O *o),clean
-800a5a40,Act5b_ArcherAim_AnimEnded,void Act5b_ArcherAim_AnimEnded(Activity *a),clean
+800a580c,Act5b_ArcherAim_Update,void Update__15Act5b_ArcherAimFv(O *o),clean
+800a5a40,Act5b_ArcherAim_AnimEnded,void AnimEnded__15Act5b_ArcherAimFv(Activity *a),clean
 800a667c,Act5d_AxeThrowReady_Update,void Act5d_AxeThrowReady_Update(OwnActivity *a),clean
 800a66a4,Act5d_AxeThrowReady_AnimEnded,void Act5d_AxeThrowReady_AnimEnded(Activity *a),clean
 800a679c,Act5d_AxeThrowReady_dtor,W *Act5d_AxeThrowReady_dtor(W *t),clean
@@ -328,8 +328,8 @@ addr,name,signature,cls
 800a73f8,Act5f_AxeThrowRelease_AnimEnded,void Act5f_AxeThrowRelease_AnimEnded(ActivityData *o),clean
 800a7500,Act5f_AxeThrowRelease_dtor,Act *Act5f_AxeThrowRelease_dtor(Act *a),clean
 800a76b8,Act60_GiveOrderToFire_dtor,ActivityData *Act60_GiveOrderToFire_dtor(ActivityData *a),clean
-800a7cd0,Activity_BallistaGetOn_Update,void Activity_BallistaGetOn_Update(void),clean
-800a7f48,Activity_BallistaGetOff_Update,void Activity_BallistaGetOff_Update(void),clean
+800a7cd0,Activity_BallistaGetOn_Update,void Update__22Activity_BallistaGetOnFv(void),clean
+800a7f48,Activity_BallistaGetOff_Update,void Update__23Activity_BallistaGetOffFv(void),clean
 800a7fa4,Activity_BallistaUse_ctor,"O *__ct__20Activity_BallistaUseFP9CharacterPv(O *o, Character *a, void *v)",clean
 800a80fc,Activity_BallistaUse_dtor,struct OwnActivity *Activity_BallistaUse_dtor(struct OwnActivity *p),clean
 800a8204,Activity_BallistaUse_Update,void Activity_BallistaUse_Update(Act_800a8204 *a),clean
@@ -401,11 +401,11 @@ addr,name,signature,cls
 800addfc,NextHeadChopDeathAnimFront,int NextHeadChopDeathAnimFront(void *unused),clean
 800ade24,NextHeadChopDeathAnimBack,int NextHeadChopDeathAnimBack(void *unused),clean
 800adec8,Activity_DeathStanding_AnimEnded,void Activity_DeathStanding_AnimEnded(OwnActivity *a),clean
-800ae378,Activity_DeathOnGround_Update,void Activity_DeathOnGround_Update(void),clean
-800ae37c,Activity_DeathOnGround_AnimEnded,void Activity_DeathOnGround_AnimEnded(A1 *a),clean
+800ae378,Activity_DeathOnGround_Update,void Update__22Activity_DeathOnGroundFv(void),clean
+800ae37c,Activity_DeathOnGround_AnimEnded,void AnimEnded__22Activity_DeathOnGroundFv(A1 *a),clean
 800ae6fc,Activity_BlockImpact_Start,"void Start__20Activity_BlockImpactFPC2V4P9Characteriii(S *s, V3 *pos, Character *t, u8 c, u16 k, int m)",clean
-800ae93c,Act42_BlockImpact_v1_update,void fn_800ae93c(Ac16 *a),clean
-800ae9fc,Activity_BlockImpact_AnimEnded,void Activity_BlockImpact_AnimEnded(A1 *a),clean
+800ae93c,Act42_BlockImpact_v1_update,void Update__20Activity_BlockImpactFv(Ac16 *a),clean
+800ae9fc,Activity_BlockImpact_AnimEnded,void AnimEnded__20Activity_BlockImpactFv(A1 *a),clean
 800aedc0,Activity_ImpactInAir_Start,"void Start__20Activity_ImpactInAirFPC2V4P9CharacterPC2V4iii(Act_800aedc0 *a, const V4 *from, Character *attacker, const V4 *vel, u8 by_mass, u16 half20, int word24)",clean
 800af584,Activity_ImpactInAir_SetFirstAnim,"void Activity_ImpactInAir_SetFirstAnim(s32 *arg0, s32 arg1)",clean
 800af5b0,Activity_ImpactInAir_Update,void Activity_ImpactInAir_Update(Knockdown *k),clean
@@ -423,7 +423,7 @@ addr,name,signature,cls
 800b205c,Activity_LyingMarker_Update,void Activity_LyingMarker_Update(Object_800b205c *p),clean
 800b2074,Activity_LyingMarker_AnimEnded,void Activity_LyingMarker_AnimEnded(OwnActivity *a),clean
 800b2230,Activity_GetUp_PlayGetUp,void Activity_GetUp_PlayGetUp(ActivityData *f),clean
-800b25d4,Activity_GetUp_Update,void Activity_GetUp_Update(Faller *f),clean
+800b25d4,Activity_GetUp_Update,void Update__14Activity_GetUpFv(Faller *f),clean
 800b2828,Activity_SSCenteredVictim_ctor,"A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Character *o, Character *t)",clean
 800b2c10,Activity_SSCenteredVictim_Update,void Activity_SSCenteredVictim_Update(Hold *h),clean
 800b2e64,Activity_SSCenteredVictim_AnimEnded,void Activity_SSCenteredVictim_AnimEnded(A *s),clean
@@ -433,7 +433,7 @@ addr,name,signature,cls
 800b3fa8,Activity_BurningRun_PickTurn,void PickTurn__19Activity_BurningRunFv(O *o),clean
 800b4154,Activity_BurningRun_Update,void Activity_BurningRun_Update(O *o),clean
 800b485c,Activity_BurningRun_AnimEnded,void Activity_BurningRun_AnimEnded(OwnActivity *a),clean
-800b4e24,Act47_FrazzledByPower_AnimEnded,void Act47_FrazzledByPower_AnimEnded(T *t),clean
+800b4e24,Act47_FrazzledByPower_AnimEnded,void AnimEnded__21Act47_FrazzledByPowerFv(T *t),clean
 800b51c4,Activity_GassedCower_ctor,"O *__ct__20Activity_GassedCowerFP9Character(O *o, Character *a)",clean
 800b5370,Activity_GassedCower_dtor,W *Activity_GassedCower_dtor(W *t),clean
 800b53c8,Activity_GassedCower_Update,void Activity_GassedCower_Update(OwnActivity *a),clean

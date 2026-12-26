@@ -118,18 +118,18 @@ addr,name,signature,cls
 8028bbe0,Particles_Start,"void Particles_Start(Particles *p, const V4 *v, f32 f)",clean
 8028bc64,Particles_InitParticle,"void Particles_InitParticle(P *p, int i)",clean
 8028c208,Ent_OBJECTIVE_init,"void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, const char *text, const char *name, const char *message, u8 kind, u8 needed, u32 target0, u32 target1, u32 target2, u32 target3, u32 target4, u32 target5, u32 target6, u32 target7, u32 target8, u32 target9)",clean
-8028c328,Ent_OBJECTIVE_Start,void Ent_OBJECTIVE_Start(Ent_OBJECTIVE *e),clean
-8028c374,Ent_OBJECTIVE_Stop,void Ent_OBJECTIVE_Stop(Ent_OBJECTIVE *e),clean
-8028c45c,Ent_OBJECTIVE_Think,void Ent_OBJECTIVE_Think(Ent_OBJECTIVE *t),clean
-8028ca80,Ent_OBJECTIVE_OnMasterEnable,void Ent_OBJECTIVE_OnMasterEnable(void *obj),clean
-8028caa0,Ent_OBJECTIVE_OnMasterDisable,void Ent_OBJECTIVE_OnMasterDisable(void *obj),clean
-8028cac0,Ent_OBJECTIVE_OnEnable,void Ent_OBJECTIVE_OnEnable(void *obj),clean
-8028cae0,Ent_OBJECTIVE_OnDisable,void Ent_OBJECTIVE_OnDisable(void *obj),clean
-8028cb00,Ent_OBJECTIVE_minus,void Ent_OBJECTIVE_minus(Ent_OBJECTIVE *e),clean
-8028cb34,Ent_OBJECTIVE_reset,void Ent_OBJECTIVE_reset(char **arg0),clean
+8028c328,Ent_OBJECTIVE_Start,void Start__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *e),clean
+8028c374,Ent_OBJECTIVE_Stop,void Stop__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *e),clean
+8028c45c,Ent_OBJECTIVE_Think,void Think__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *t),clean
+8028ca80,Ent_OBJECTIVE_OnMasterEnable,void OnMasterEnable__13Ent_OBJECTIVEFv(void *obj),clean
+8028caa0,Ent_OBJECTIVE_OnMasterDisable,void OnMasterDisable__13Ent_OBJECTIVEFv(void *obj),clean
+8028cac0,Ent_OBJECTIVE_OnEnable,void OnEnable__13Ent_OBJECTIVEFi(void *obj),clean
+8028cae0,Ent_OBJECTIVE_OnDisable,void OnDisable__13Ent_OBJECTIVEFi(void *obj),clean
+8028cb00,Ent_OBJECTIVE_minus,void minus__13Ent_OBJECTIVEFi(Ent_OBJECTIVE *e),clean
+8028cb34,Ent_OBJECTIVE_reset,void reset__13Ent_OBJECTIVEFi(char **arg0),clean
 8028cb60,Ent_OBJECTIVE_EnabledChanged,void Ent_OBJECTIVE_EnabledChanged(struct Obj *obj),clean
 8028cc0c,Ent_OBJECTIVE_Deactivate,void Deactivate__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *e),clean
-8028cd94,Ent_OBJECTIVE_Load,"u8 *Ent_OBJECTIVE_Load(Ent_OBJECTIVE *e, u8 *from)",clean
+8028cd94,Ent_OBJECTIVE_Load,"u8 *Load__13Ent_OBJECTIVEFPUc(Ent_OBJECTIVE *e, u8 *from)",clean
 8028d0e0,Ent_CUTSCENE_init,"void Ent_CUTSCENE_init(Cutscene *o, const CutsceneRecord *src, const char *start, const char *end)",clean
 8028d178,Ent_CUTSCENE_SetPlayerWeapon,"void Ent_CUTSCENE_SetPlayerWeapon(Cutscene *o, u32 v)",clean
 8028d180,Ent_CUTSCENE_Start,void Ent_CUTSCENE_Start(Ent_CUTSCENE *self),clean
@@ -139,16 +139,13 @@ addr,name,signature,cls
 8028d50c,Ent_CUTSCENE_End,void Ent_CUTSCENE_End(Cutscene *o),clean
 8028d568,WeaponKind_FromSetting,s32 WeaponKind_FromSetting(u32 x),clean
 8028d7f4,Ent_MISSION_FAILED_init,"void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *e, const char *text, void *unused)",clean
-8028d84c,Ent_MISSION_FAILED_Stop,void Ent_MISSION_FAILED_Stop(Ent_MISSION_FAILED *e),clean
-8028d884,Ent_MISSION_FAILED_Trigger,void Ent_MISSION_FAILED_Trigger(Ent_MISSION_FAILED *o),clean
-8028d954,Ent_MISSION_SUCCESS_dtor,"Entity *Ent_MISSION_SUCCESS_dtor(Entity *e, s16 del)",clean
+8028d84c,Ent_MISSION_FAILED_Stop,void Stop__18Ent_MISSION_FAILEDFv(Ent_MISSION_FAILED *e),clean
+8028d884,Ent_MISSION_FAILED_Trigger,void Trigger__18Ent_MISSION_FAILEDFP15EntityInterface(Ent_MISSION_FAILED *o),clean
 8028d9bc,Ent_MISSION_SUCCESS_init,"void Ent_MISSION_SUCCESS_init(Entity_80340028 *e, const char *text, void *unused)",clean
-8028d9c4,Ent_MISSION_SUCCESS_Stop,void Ent_MISSION_SUCCESS_Stop(void),clean
-8028d9c8,Ent_MISSION_SUCCESS_Trigger,void Ent_MISSION_SUCCESS_Trigger(Entity_80340028 *e),clean
-8028da58,Ent_SWITCH_LEVEL_dtor,"Entity *Ent_SWITCH_LEVEL_dtor(Entity *e, s16 del)",clean
-8028dac0,Ent_SWITCH_LEVEL_Trigger,void Ent_SWITCH_LEVEL_Trigger(Entity_8033FF08 *e),clean
-8028ddb0,Ent_EXPERIENCE_dtor,"Entity *Ent_EXPERIENCE_dtor(Entity *e, s16 del)",clean
-8028de18,Ent_EXPERIENCE_Trigger,void Ent_EXPERIENCE_Trigger(Entity_803402A0 *e),clean
+8028d9c4,Ent_MISSION_SUCCESS_Stop,void Stop__19Ent_MISSION_SUCCESSFv(void),clean
+8028d9c8,Ent_MISSION_SUCCESS_Trigger,void Trigger__19Ent_MISSION_SUCCESSFP15EntityInterface(Entity_80340028 *e),clean
+8028dac0,Ent_SWITCH_LEVEL_Trigger,void Trigger__16Ent_SWITCH_LEVELFP15EntityInterface(Entity_8033FF08 *e),clean
+8028de18,Ent_EXPERIENCE_Trigger,void Trigger__14Ent_EXPERIENCEFP15EntityInterface(Entity_803402A0 *e),clean
 8028e338,Ent_MOCAP_ENTITY_Stop,void Ent_MOCAP_ENTITY_Stop(Ent *e),clean
 8028e35c,Ent_MOCAP_ENTITY_Trigger,void Ent_MOCAP_ENTITY_Trigger(void *arg0),clean
 8028e39c,Ent_MOCAP_ENTITY_ResetState,void Ent_MOCAP_ENTITY_ResetState(Ent *e),clean
@@ -206,13 +203,11 @@ addr,name,signature,cls
 80290ff0,DebugFont_SetFrameBuffer,void DebugFont_SetFrameBuffer(void *arg0),clean
 80290ff8,dbg_printf,"void fn_80290ff8(short x, short y, const char *fmt, ...)",clean
 802910a4,Video_FillFrameBuffer,void Video_FillFrameBuffer(int i),clean
-80291170,Ent_DREAM_SEQUENCE_dtor,"Entity *Ent_DREAM_SEQUENCE_dtor(Entity *e, s16 del)",clean
-802911d8,Ent_DREAM_SEQUENCE_Start,void Ent_DREAM_SEQUENCE_Start(void),clean
-802911dc,Ent_DREAM_SEQUENCE_Stop,void Ent_DREAM_SEQUENCE_Stop(Ent *e),clean
-80291200,Ent_DREAM_SEQUENCE_OnEnable,void Ent_DREAM_SEQUENCE_OnEnable(void),clean
-80291204,Ent_DREAM_SEQUENCE_OnDisable,void Ent_DREAM_SEQUENCE_OnDisable(void),clean
-80291278,Ent_FLASH_dtor,"Entity *Ent_FLASH_dtor(Entity *e, s16 del)",clean
-802912e0,Ent_FLASH_Trigger,void Ent_FLASH_Trigger(void),clean
+802911d8,Ent_DREAM_SEQUENCE_Start,void Start__18Ent_DREAM_SEQUENCEFv(void),clean
+802911dc,Ent_DREAM_SEQUENCE_Stop,void Stop__18Ent_DREAM_SEQUENCEFv(Ent *e),clean
+80291200,Ent_DREAM_SEQUENCE_OnEnable,void OnEnable__18Ent_DREAM_SEQUENCEFi(void),clean
+80291204,Ent_DREAM_SEQUENCE_OnDisable,void OnDisable__18Ent_DREAM_SEQUENCEFi(void),clean
+802912e0,Ent_FLASH_Trigger,void Trigger__9Ent_FLASHFP15EntityInterface(void),clean
 802913f4,PriestessSteams_Free,void PriestessSteams_Free(struct S *p),clean
 802914a8,PriestessSteams_Reset,void PriestessSteams_Reset(Pool *s),clean
 80291524,PriestessSteams_Init,"void PriestessSteams_Init(S *p, int cap)",clean
@@ -1256,7 +1251,7 @@ addr,name,signature,cls
 802d1ee0,pow,"double pow(double x, double y)",clean
 802d2124,cosf,float cosf(float x),clean
 802d2148,sqrt,double sqrt(double x),clean
-802d2168,strnicmp,"int strnicmp(char*str1, char*str2, int n)",clean
+802d2168,strnicmp,"int strnicmp(char* str1, char* str2, int n)",clean
 802d2188,stricmp,"int stricmp(char* str1, char* str2)",clean
 802d2214,DBClose,void DBClose(void),clean
 802d2218,DBOpen,void DBOpen(void),clean

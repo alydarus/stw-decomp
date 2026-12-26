@@ -9,7 +9,7 @@ struct Base {
     char p0[0x44];
     f32 last_distance;
     f32 place_x, place_y, place_z;
-    int place_w;                /* never set */
+    int place_w;                /* the constructor leaves it as it is */
     int flags;
     f32 volume, level, pitch, doppler, x6c;
     f32 min_distance, range;
