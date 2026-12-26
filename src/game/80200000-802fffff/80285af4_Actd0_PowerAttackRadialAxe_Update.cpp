@@ -113,7 +113,7 @@ static inline void alpha(u8 v) {
     if (v >= 0x80) SceneLighting_RestoreColour(D_8038d9e0);
     else SceneLighting_SetAlpha(D_8038d9e0, v);
 }
-extern "C" void Actd0_PowerAttackRadialAxe_Update(T *t) {
+extern "C" void Update__26Actd0_PowerAttackRadialAxeFv(T *t) {
     Character *o = t->base.owner;
     Skeleton *bones = o->anim.skeleton;
     AnimClip *e = bones->anim_data[o->anim.clip_id];

@@ -12,7 +12,7 @@ typedef struct {
     Character *owner;
 } OwnActivity;
 
-void Act5d_AxeThrowReady_Update(OwnActivity *a) {
+void Update__19Act5d_AxeThrowReadyFv(OwnActivity *a) {
     Character *c = a->owner;
     if (!c->flags236.b5 && !c->flags236.b3) c->flags236.b5 = 1;
 }

@@ -11,7 +11,7 @@ struct Entity {
 extern "C" u8 Entity_is_enabled_with_parents(Entity *);        /* enabled? */
 extern "C" void OnMasterEnable__11TriggerAreaFv(Entity *);      /* the same function of the base class, vtable 0x803301e8 */
 /* vtable 0x8033b2c4, +0x1c */
-extern "C" void fn_8022d004(Entity *area) {
+extern "C" void OnMasterEnable__18Ent_FLAMMABLE_AREAFv(Entity *area) {
     OnMasterEnable__11TriggerAreaFv(area);
     if (Entity_is_enabled_with_parents(area)) area->Start();
 }

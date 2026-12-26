@@ -13,7 +13,7 @@ typedef struct {
     char p78[0x90 - 0x78]; float x90, x94; struct { u8 x0, x1; char p2[0x1a]; float x1c; int level; } shake; float push_len, push_step, push_limit;
     int push_count, push_max; Sound fire_sound, blocked_sound, turn_sound; float fire_sound_time;
 } O;
-extern char D_80314708[], D_80316cf0[], D_80311d24[], D_803145bc[], D_80312684[], D_80312510[];
+extern char D_80314708[], D_80316cf0[], __vt__5Order[], __vt__14CharacterOrder[], D_80312684[], D_80312510[];
 static inline void ct(O *o, void *a, int z) {
     s8 i;
     o->vt = D_80314708;
@@ -25,11 +25,11 @@ static inline void ct(O *o, void *a, int z) {
     o->set_control_id = z;
     o->ent_flags.a0 = 1;
     o->ent_flags.a1 = 1;
-    o->vt = D_80311d24;
+    o->vt = __vt__5Order;
     o->type = 0x41;
     o->order_flags.a0 = 1;
     o->order_flags.a2 = z;
-    o->vt = D_803145bc;
+    o->vt = __vt__14CharacterOrder;
     o->owner = z;
     o->x24 = z;
     o->x28 = z;

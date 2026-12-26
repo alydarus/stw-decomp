@@ -32,7 +32,7 @@ struct Object {
     u8 triggered;
 };
 
-extern "C" void Ent_TARGET_ACQUIRE_AREA_ResetState(Object *o) {
+extern "C" void ResetState__23Ent_TARGET_ACQUIRE_AREAFv(Object *o) {
     o->triggered = 0;
     o->targets.Clear();
     o->pursue_targets.Clear();

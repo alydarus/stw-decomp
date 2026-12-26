@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } position;
 } Object_8009a678;
 
-void *Ent_MEDUSA_BLAST_GetPosition(Object_8009a678 *p) {
+void *GetPosition__16Ent_MEDUSA_BLASTFv(Object_8009a678 *p) {
     return &p->position;
 }

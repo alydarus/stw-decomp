@@ -9,7 +9,7 @@ typedef struct { char p[0x30c]; Q *head_entity[8]; } R;
 typedef struct { char p[0x30c]; Q *q; } RQ;
 typedef struct { ActivityData base; char p10; s8 head_index; } O;
 typedef struct { struct Bits8 b; } OB;
-extern char D_80311958[], D_80323a88[];
+extern char D_80311958[], __vt__15Act93_HydraIdle[];
 extern R *HydraHeads_Get(void);
 extern void Act93_HydraIdle_start_clip(O *, int);
 static inline void init(O *o, Character *a, int z, int one) {
@@ -21,7 +21,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 4, 27, 27);
     o->base.owner = a;
     o->base.id = 0x93;
-    o->base.vtbl = D_80323a88;
+    o->base.vtbl = __vt__15Act93_HydraIdle;
     a->state30c.b5 = one;
     a->flags234.b0 = one;
     a->hang_time = z;

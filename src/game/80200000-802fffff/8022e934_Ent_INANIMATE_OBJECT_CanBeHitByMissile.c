@@ -3,6 +3,6 @@
 s32 HittableObject_IsAlive(void *);
 
 /* 8006ea44 tests the result. */
-s32 Ent_INANIMATE_OBJECT_CanBeHitByMissile(void *arg0) {
+s32 CanBeHitByMissile__20Ent_INANIMATE_OBJECTFv(void *arg0) {
     return HittableObject_IsAlive(arg0);
 }

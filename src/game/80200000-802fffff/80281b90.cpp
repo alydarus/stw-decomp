@@ -36,3 +36,6 @@ static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Rings gw1(1.0f, 1.0f, 8.0f, 1.0f, 5.0f);
 static Rings gw2(0.5f, 0.5f, 4.0f, 0.5f, 2.5f);
 static Rings gw3(2.0f, 2.0f, 20.0f, 2.0f, 5.0f);
+
+/* the rings of dust, by the type of PowerDusts_Start */
+extern "C" Rings *D_8033fa04[3] = { &gw1, &gw2, &gw3 };

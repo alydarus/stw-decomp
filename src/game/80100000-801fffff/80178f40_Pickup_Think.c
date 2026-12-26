@@ -14,7 +14,7 @@ static inline u8 any(Pickup *o) {
     }
     return 0;
 }
-void Pickup_Think(Pickup *o) {
+void Think__6PickupFv(Pickup *o) {
     o->age++;
     if (!any(o)) Pickup_start_effects(o);
     if (o->is_orb) {

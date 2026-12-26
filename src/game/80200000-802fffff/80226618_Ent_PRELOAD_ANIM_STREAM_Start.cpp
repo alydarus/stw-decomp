@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Ent_PRELOAD_ANIM_STREAM_Start(char **arg0) {
+void Start__23Ent_PRELOAD_ANIM_STREAMFv(char **arg0) {
     ((VT *)arg0)->v35();
 }
 

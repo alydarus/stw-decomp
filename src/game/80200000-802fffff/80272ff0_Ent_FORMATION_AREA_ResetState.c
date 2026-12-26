@@ -8,4 +8,4 @@ static inline void clear(Slots *v) {
     v->n = 0;
     for (i = 0; i < v->cap; i++) v->d[i] = 0;
 }
-void Ent_FORMATION_AREA_ResetState(Ent_FORMATION_AREA *self) { clear((Slots *)&self->members); }
+void ResetState__18Ent_FORMATION_AREAFv(Ent_FORMATION_AREA *self) { clear((Slots *)&self->members); }

@@ -62,8 +62,8 @@ static inline void set4(V4 *v, float x, float y, float z, float w) {
     v->z = z;
     v->w = w;
 }
-extern "C" void Ent_FLAMMABLE_AREA_Start(O *o);
-void Ent_FLAMMABLE_AREA_Start(O *o) {
+extern "C" void Start__18Ent_FLAMMABLE_AREAFv(O *o);
+void Start__18Ent_FLAMMABLE_AREAFv(O *o) {
     float w;
     o->start_fire = -1;
     o->fire = -1;

@@ -28,7 +28,7 @@ static inline u8 fits(u32 n, u8 k) {
     if (!AllianceGroups_HasLimit(D_8038ca98, k) || (m = AllianceGroups_GetLimit(D_8038ca98, k), n + AllianceGroups_GetCount(D_8038ca98, k) <= m)) g = 1;
     return g;
 }
-void RefillSpawner_Think(O *o) {
+void Think__13RefillSpawnerFv(O *o) {
     u32 n;
     if (!Entity_is_enabled(o)) return;
     if (!Entity_is_enabled_with_parents(o)) return;

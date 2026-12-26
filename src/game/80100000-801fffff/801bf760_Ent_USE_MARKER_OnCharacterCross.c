@@ -5,7 +5,7 @@ void fn_80066840(Ent_TYPE_151 *);
 void Entity_remove_from_update_list(Ent_TYPE_151 *);
 u8 Entity_is_enabled(Ent_TYPE_151 *);
 
-void Ent_USE_MARKER_OnCharacterCross(Ent_TYPE_151 *e, void *who, u8 enabled) {
+void OnCharacterCross__14Ent_USE_MARKERFP9CharacterUc(Ent_TYPE_151 *e, void *who, u8 enabled) {
     if (Entity_is_enabled(e) != 0) {
         if (enabled != 0) {
             e->alpha = 0;

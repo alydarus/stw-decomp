@@ -7,7 +7,7 @@ typedef struct { char p[0x14]; unsigned count; int *ids; char q[0x20 - 0x1c]; in
 extern u8 Entity_is_enabled(O *);
 extern int Rng_int(void *, int);
 extern void EntityManager_trigger(void *, int, void *);
-void Ent_MULTI_TRIGGER_Trigger(O *o, void *a) {
+void Trigger__17Ent_MULTI_TRIGGERFP15EntityInterface(O *o, void *a) {
     if (Entity_is_enabled(o)) {
         int v = 0;
         unsigned idx;

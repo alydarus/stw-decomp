@@ -46,7 +46,7 @@ extern "C" u8 Entity_is_enabled_with_parents(Entity *e);
 extern "C" void fn_800c8edc(Score *p, VO *e);
 extern "C" void fn_800c8f38(Score *p, VO *e);
 
-extern "C" void Ent_RADAR_DOTS_Think(T801f6194 *t) {
+extern "C" void Think__14Ent_RADAR_DOTSFv(T801f6194 *t) {
     if (t->pulse_when_hit) {
         for (u8 i = 0; i < t->count; i++) {
             Entity *e = EntityManager_get_entity_mapped(&D_8035b330, t->ids[i]);

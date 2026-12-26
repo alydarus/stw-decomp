@@ -38,7 +38,7 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct CharacterOrder { CharacterOrder(int, int); virtual ~CharacterOrder(); };
-struct C_80312278 : CharacterOrder { char pad[0x50]; int m54, m58, m5c, m60; float f64; C_80312278() : CharacterOrder(68, 0) { m54 = 0; m58 = 0; f64 = 0.0f; m5c = 0; m60 = 0; } virtual ~C_80312278(); };
+struct Ent_ACT_TELEPORT : CharacterOrder { char pad[0x50]; int m54, m58, m5c, m60; float f64; Ent_ACT_TELEPORT() : CharacterOrder(68, 0) { m54 = 0; m58 = 0; f64 = 0.0f; m5c = 0; m60 = 0; } virtual ~Ent_ACT_TELEPORT(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -55,10 +55,10 @@ typedef struct S80270fccb {
     int  other_id;
     f32  wait;
 } S80270fccb;
-extern "C" C_80312278 *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) {
+extern "C" Ent_ACT_TELEPORT *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) {
     const S80270fccb *s = *argp;
-    void *p = operator new(sizeof(C_80312278), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
-    C_80312278 *o = new (p) C_80312278;
+    void *p = operator new(sizeof(Ent_ACT_TELEPORT), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_ACT_TELEPORT *o = new (p) Ent_ACT_TELEPORT;
     float f = s->wait;
     int b = s->other_id;
     int a = s->destination_id;

@@ -14,7 +14,7 @@ typedef struct {
 extern void Ent_ACT_GUARD_think_engaged(Ent_ACT_GUARD *order);
 extern void Ent_ACT_GUARD_think_idle(Ent_ACT_GUARD *order);
 
-void Ent_ACT_GUARD_Think(Ent_ACT_GUARD *order) {
+void Think__13Ent_ACT_GUARDFv(Ent_ACT_GUARD *order) {
     if (order->engaged != 0) {
         Ent_ACT_GUARD_think_engaged(order);
         return;

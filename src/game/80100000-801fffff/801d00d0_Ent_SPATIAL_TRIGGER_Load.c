@@ -4,7 +4,7 @@
 
 typedef struct { char p0[0x20]; int count; char p24[0x30]; int once; } Object;
 
-u8 *Ent_SPATIAL_TRIGGER_Load(Object *o, u8 *in) {
+u8 *Load__19Ent_SPATIAL_TRIGGERFPUc(Object *o, u8 *in) {
     if (o->once == 1) o->count = *in++;
     return in;
 }

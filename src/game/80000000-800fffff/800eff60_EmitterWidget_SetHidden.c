@@ -74,7 +74,7 @@ extern E4 *SpriteBlock_GetColours(char *);
 extern void Colour_Set(E4 *, u8, u8, u8, u8);
 /* Emitter switch: on start resets every particle to wait; when running, a particle whose time ran out gets a new
    random direction, spin and colour (Colour_Set); when switched off, all particles are cleared and spaced out. */
-void EmitterWidget_SetHidden(Em *s, u8 on)
+void SetHidden__13EmitterWidgetFUc(Em *s, u8 on)
 {
   u32 i;
   s->on = on;

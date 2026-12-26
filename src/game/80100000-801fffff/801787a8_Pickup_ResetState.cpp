@@ -27,7 +27,7 @@ extern "C" int sda_m6630;
 static inline float rnd() { return Rng_float(&sda_m6630); }
 extern "C" const float sda2_m5814;
 extern "C" void Pickup_stop_effects(O *);
-extern "C" void Pickup_ResetState(O *o) {
+extern "C" void ResetState__6PickupFv(O *o) {
     float w;
     u32 i;
     o->attracted = 0;

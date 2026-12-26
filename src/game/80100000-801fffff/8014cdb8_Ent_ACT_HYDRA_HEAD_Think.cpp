@@ -105,7 +105,7 @@ void Ent_ACT_HYDRA_HEAD_start_head_regrow(void *);
 f32 Rng_float(int *);
 void Ent_ACT_HYDRA_HEAD_update_destruction(HydraHead *);
 void Ent_ACT_HYDRA_HEAD_update_head_turn(HydraHead *, Vec3 *);
-void Ent_ACT_HYDRA_HEAD_Think(HydraHead *guide);
+void Think__18Ent_ACT_HYDRA_HEADFv(HydraHead *guide);
 }
 static inline void SetVec(Vec3 *v, f32 x, f32 y, f32 z) {
     v->x = x;
@@ -169,7 +169,7 @@ static inline void TellOther(HydraHead *guide, int no) {
     }
 }
 /* one step of the guide */
-void Ent_ACT_HYDRA_HEAD_Think(HydraHead *guide) {
+void Think__18Ent_ACT_HYDRA_HEADFv(HydraHead *guide) {
     Character *a;
     {
         u8 on = guide->flags54.b0;

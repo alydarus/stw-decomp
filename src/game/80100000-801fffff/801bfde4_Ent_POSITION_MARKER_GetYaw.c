@@ -7,6 +7,6 @@ typedef struct {
     f32 yaw;
 } Object_801bfde4;
 
-f32 Ent_POSITION_MARKER_GetYaw(Object_801bfde4 *p) {
+f32 GetYaw__19Ent_POSITION_MARKERFv(Object_801bfde4 *p) {
     return p->yaw;
 }

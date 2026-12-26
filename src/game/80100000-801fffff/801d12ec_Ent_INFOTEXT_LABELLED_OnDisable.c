@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_INFOTEXT_LABELLED_EnabledChanged(void *);
 
-void Ent_INFOTEXT_LABELLED_OnDisable(void *infotext) {
+void OnDisable__21Ent_INFOTEXT_LABELLEDFi(void *infotext) {
     Ent_INFOTEXT_LABELLED_EnabledChanged(infotext);
 }

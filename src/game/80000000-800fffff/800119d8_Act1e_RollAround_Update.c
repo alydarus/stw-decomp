@@ -23,7 +23,7 @@ static inline int rnd(float x) {
     return (int)(x - 0.5f);
 }
 #define WRAP(x) ((x) - 6.2831855f * (float)rnd((x) / 6.2831855f))
-void Act1e_RollAround_Update(O *o) {
+void Update__16Act1e_RollAroundFv(O *o) {
     float ang, c, z0;
     float r, w, s, t;
     Character *a;

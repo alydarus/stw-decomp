@@ -16,7 +16,7 @@ struct Order_DeathExplosive {
 extern "C" {
 void strcpy(char *, const char *);
 
-void Order_DeathExplosive_ResetState(Order_DeathExplosive *order) {
+void ResetState__20Order_DeathExplosiveFv(Order_DeathExplosive *order) {
     order->flags54.b1 = 0;
     order->flags54.b2 = 0;
     order->flags54.b3 = 0;

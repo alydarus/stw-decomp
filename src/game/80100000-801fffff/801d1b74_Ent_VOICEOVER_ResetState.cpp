@@ -29,7 +29,7 @@ struct Ent_VOICEOVER {
 extern "C" Ent_VOICEOVER *sda13_m6888;    /* the one that speaks */
 extern "C" void Entity_remove_from_update_list(Ent_VOICEOVER *voiceover);
 
-extern "C" void Ent_VOICEOVER_ResetState(Ent_VOICEOVER *voiceover) {
+extern "C" void ResetState__13Ent_VOICEOVERFv(Ent_VOICEOVER *voiceover) {
     voiceover->start_sound = 0;
     voiceover->frame = 0;
     voiceover->in_range = 0;

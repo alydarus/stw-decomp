@@ -7,6 +7,6 @@ typedef struct { char p0[0x54]; int type; } TriggerEvent;
 typedef struct { char p0[0x44]; TriggerEvent *event; } Ent_SHOOTER;
 extern u32 D_8038ca98[];
 extern Character *sda_m7708;
-int Ent_SHOOTER_IsEnemyOfPlayer(Ent_SHOOTER *self) {
+int IsEnemyOfPlayer__11Ent_SHOOTERFv(Ent_SHOOTER *self) {
     return (D_8038ca98[(u8)self->event->type] & (1 << sda_m7708->alliance_group)) != 0;
 }

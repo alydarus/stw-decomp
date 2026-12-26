@@ -15,7 +15,7 @@ typedef struct {
 extern void Ent_ACT_FIRE_ONE_ARROW_think_axe(Ent_ACT_FIRE_ONE_ARROW *order);
 extern void Ent_ACT_FIRE_ONE_ARROW_think_archer(Ent_ACT_FIRE_ONE_ARROW *order);
 
-void Ent_ACT_FIRE_ONE_ARROW_Think(Ent_ACT_FIRE_ONE_ARROW *order) {
+void Think__22Ent_ACT_FIRE_ONE_ARROWFv(Ent_ACT_FIRE_ONE_ARROW *order) {
     Character *owner = order->owner;
     if ((WHOLE_BYTE(owner->activity.data.flags.byte.hi) >> 6U) & 1) {
         if (owner->char_type == 0x23) {

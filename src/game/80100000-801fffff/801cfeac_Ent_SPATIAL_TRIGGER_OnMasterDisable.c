@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Entity_remove_from_update_list(void *);
 
-void Ent_SPATIAL_TRIGGER_OnMasterDisable(void *e) {
+void OnMasterDisable__19Ent_SPATIAL_TRIGGERFv(void *e) {
     Entity_remove_from_update_list(e);
 }

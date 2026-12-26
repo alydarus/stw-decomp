@@ -12,7 +12,7 @@ extern char D_8035b330[];
 extern int Rng_int(void *, int);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState0(O *);
 extern void *EntityManager_get_entity_mapped(void *, int);
-void Ent_ACT_CIVILIAN_PATROL_vm73(O *o) {
+void OnEnter__23Ent_ACT_CIVILIAN_PATROLFP15EntityInterface(O *o) {
     int a, b;
     Character *e = o->e;
     e->walk_activity = 0xd3;

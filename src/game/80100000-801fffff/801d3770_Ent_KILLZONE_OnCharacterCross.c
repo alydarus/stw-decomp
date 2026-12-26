@@ -8,7 +8,7 @@ u8 Entity_is_enabled(Ent_KILLZONE *);
 void Ent_KILLZONE_add_target(Ent_KILLZONE *, Character *);
 void Ent_KILLZONE_remove_target(Ent_KILLZONE *, Character *, s32);
 
-void Ent_KILLZONE_OnCharacterCross(Ent_KILLZONE *killzone, Character *c, u8 enter) {
+void OnCharacterCross__12Ent_KILLZONEFP9CharacterUc(Ent_KILLZONE *killzone, Character *c, u8 enter) {
     if ((Entity_is_enabled(killzone) != 0) && ((1 << c->alliance_group) & D_8038CA98[(u8)killzone->alliance_group])) {
         if (enter != 0) {
             Ent_KILLZONE_add_target(killzone, c);

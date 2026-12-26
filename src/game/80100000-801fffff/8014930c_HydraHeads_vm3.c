@@ -19,7 +19,7 @@ static inline void clr(struct Sy *p) {
         p->b3c = 0;
     }
 }
-void HydraHeads_vm3(struct Sy *p) {
+void vm3__10HydraHeadsFv(struct Sy *p) {
     p->i28 = 0; p->i34 = 0; p->i38 = 0;
     p->added_heads = 0; p->raised_heads = 0; p->head_count = 2; p->severed_count = 0;
     p->destroyed_heads = 0;

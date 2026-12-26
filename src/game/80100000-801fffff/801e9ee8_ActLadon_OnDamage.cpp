@@ -76,7 +76,7 @@ extern "C" void Activities_StopLadonMove(char *);
 extern "C" void Activities_StartLadonFlapImpact(char *);
 extern "C" void SoundEvents_PlayAt(char *, int, V4 *);
 extern "C" void ActRideLadon_stop_action(ActRideLadon *);
-extern "C" void ActLadon_OnDamage(ActLadon *o, W *p) {
+extern "C" void OnDamage__8ActLadonFP15EntityInterfaceiiP15EntityInterface(ActLadon *o, W *p) {
     o->f68.b3 = sda_m7708->activity.data.id != 0xbb;
     if (o->f68.b3) return;
     if (o->f68.b4) return;

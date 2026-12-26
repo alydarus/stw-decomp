@@ -3,7 +3,7 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, M2C_UNK);
 
-void Ent_RADAR_PULSE_Stop(void *arg0) {
+void Stop__15Ent_RADAR_PULSEFv(void *arg0) {
     if (Entity_is_enabled_with_parents(arg0) != 0) {
         Entity_set_enabled(arg0, 0);
     }

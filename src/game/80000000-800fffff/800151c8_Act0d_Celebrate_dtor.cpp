@@ -1,17 +1,14 @@
 /* Act0d_Celebrate_dtor @ 800151c8  EXACT with GC/2.7 -O4,s -str pool (clone of template u3.cpp @ 80013488); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * 8031172c +8, slots 0x101-103 (Celebration) in 80014f68. Animation lists 80336fc8, names 803147ec. */
+/* Class table 8031172c: the class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-struct A { int a[3]; void *vtbl; };
-struct A2 : A { };
-struct W { ActivityData base; };
-extern "C" char D_8031172C[];
-extern "C" void __dt__8ActivityFv(W *, int);
-extern "C" W *Act0d_Celebrate_dtor(W *t) {
-    if (t) {
-        t->base.vtbl = D_8031172C;
-        t->base.owner->flags236.b5 = 0;
-        __dt__8ActivityFv(t, 0);
-    }
-    return t;
+
+struct Act0d_Celebrate : Activity {
+    virtual ~Act0d_Celebrate();
+    virtual void Update();       /* 80014ef0 */
+    virtual void AnimEnded();    /* 80014f68 */
+};
+Act0d_Celebrate::~Act0d_Celebrate() {
+    owner->flags236.b5 = 0;
 }

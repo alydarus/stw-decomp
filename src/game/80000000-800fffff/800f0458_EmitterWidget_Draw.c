@@ -93,7 +93,7 @@ extern void SpriteUv_Set(int *, u8, u8, u8, u8);
 extern u8 *SpriteBlock_GetAngles(char *);
 extern void SetSpriteAngle(u8 *, u8);
 extern void Colour_SetAlpha(int *, u8);
-void EmitterWidget_Draw(O *o)
+void Draw__13EmitterWidgetFv(O *o)
 {
   float v[4];
   float w[4];

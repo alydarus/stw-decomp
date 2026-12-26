@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } position;
 } Object_80059010;
 
-void *Ent_DESTRUCTABLE_GetPosition(Object_80059010 *p) {
+void *GetPosition__16Ent_DESTRUCTABLEFv(Object_80059010 *p) {
     return &p->position;
 }

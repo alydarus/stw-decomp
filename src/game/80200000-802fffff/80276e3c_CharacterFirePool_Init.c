@@ -10,7 +10,6 @@ typedef struct {
     int pages;
     SpriteSheet sheets[3];
 } Pool;    /* as EffectPool32 */
-extern const SheetUse D_8030e120[3];
 char D_8033f6f8[] = "character_fire.cpp";
 extern void CharacterFireEffect_ctor(void);
 extern void CharacterFireEffect_dtor(void);
@@ -26,8 +25,11 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
 "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4",
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
-"COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_projectile", "app_torch", "app_smoke", "GC_HW2_Release_Prefix.h"
+"COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
+/* the sprite sheets of the pool and how many sprites of each an item takes */
+const SheetUse D_8030e120[3] = { { "app_projectile", 2 }, { "app_torch", 1 }, { "app_smoke", 1 } };
+static const char *const post_[] = { "GC_HW2_Release_Prefix.h" };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void CharacterFirePool_Init(Pool *o, u16 key, const SpriteSheetList *cfg) {
     int off;

@@ -17,7 +17,7 @@ typedef struct {
 extern EntityManager D_8035B330;
 u8 Entity_is_enabled_with_parents(Trigger *);
 
-void Ent_SPATIAL_TRIGGER_OnEnable(Trigger *trigger) {
+void OnEnable__19Ent_SPATIAL_TRIGGERFi(Trigger *trigger) {
     if (Entity_is_enabled_with_parents(trigger)) {
         trigger->enabledFrame = D_8035B330.frames;
     }

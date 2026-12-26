@@ -76,7 +76,7 @@ static inline u8 tick(Stats *g)
     return g->done;
 }
 
-extern "C" void Ent_TARGET_ACQUIRE_AREA_Think(Ent_TARGET_ACQUIRE_AREA *o)
+extern "C" void Think__23Ent_TARGET_ACQUIRE_AREAFv(Ent_TARGET_ACQUIRE_AREA *o)
 {
     Character *e;
     Order *a;

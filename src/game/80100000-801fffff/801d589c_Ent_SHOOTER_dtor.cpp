@@ -2,13 +2,25 @@
    Class: the loader switch of 80067ad0 sends entity type 118 to 8026df6c, which builds this class (vtable 80330b7c);
    the Xbox build names type 118 ET_SHOOTER.
    Destructor: slot +0x7c of that vtable. */
-//CPP
-#include "include/shared/entity_base.h"
+/* Class table 80330b7c: the class declares its destructor first, so the compiler writes the table with this source. */
+#include "match/ctx.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    short a, b; int c, d; virtual ~EntityInterface() { c = 0; d = 0; } };
-struct UpdateListEntity : EntityInterface { virtual ~UpdateListEntity() {} };    /* vtable 0x8031B858 */
-struct Ent_SHOOTER : UpdateListEntity { virtual void Start(); /* 0x801d5954 */ virtual void Stop(); /* 0x801d5958 */ virtual void Trigger(EntityInterface *who); /* 0x801d49b0 */ virtual void OnMasterEnable(); /* 0x801d4a00 */ virtual void OnMasterDisable(); /* 0x801d4a20 */ virtual void OnEnable(int); /* 0x801d4a40 */ virtual void OnDisable(int); /* 0x801d4a60 */ virtual ~Ent_SHOOTER(); };
+
+struct Ent_SHOOTER : UpdateListEntity {
+    virtual ~Ent_SHOOTER();
+    virtual void Start();                             /* +10 801d5954 */
+    virtual void Stop();                              /* +14 801d5958 */
+    virtual void Trigger(EntityInterface *);          /* +18 801d49b0 */
+    virtual void OnMasterEnable();                    /* +1c 801d4a00 */
+    virtual void OnMasterDisable();                   /* +20 801d4a20 */
+    virtual void OnEnable(int);                       /* +24 801d4a40 */
+    virtual void OnDisable(int);                      /* +28 801d4a60 */
+    virtual V *GetPosition();                         /* +98 801d594c */
+    virtual u8 IsFriendOfPlayer();                    /* +bc 801d5914 */
+    virtual u8 IsEnemyOfPlayer();                     /* +c0 801d4978 */
+    virtual void Think();                             /* +120 801d4c20 */
+};
 Ent_SHOOTER::~Ent_SHOOTER() {}

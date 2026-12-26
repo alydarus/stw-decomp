@@ -20,7 +20,7 @@ void *EntityManager_get_entity_mapped(void *manager, u32 id);
 void Entity_set_enabled(void *entity, int enabled);
 void Entity_NotifyMasterDisable(void *entity);
 
-void Ent_MASTER_OnMasterDisable(Ent_MASTER *self) {
+void OnMasterDisable__10Ent_MASTERFv(Ent_MASTER *self) {
     u32 i;
     if (self->id) {
         Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, self->id), 0);

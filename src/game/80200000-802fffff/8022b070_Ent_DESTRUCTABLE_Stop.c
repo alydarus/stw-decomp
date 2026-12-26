@@ -26,7 +26,7 @@ struct Ent_DESTRUCTABLE {
 
 void Entity_remove_from_update_list(struct Ent_DESTRUCTABLE *);
 
-void Ent_DESTRUCTABLE_Stop(struct Ent_DESTRUCTABLE *entity) {
+void Stop__16Ent_DESTRUCTABLEFv(struct Ent_DESTRUCTABLE *entity) {
     if (entity->effectIndex != -1) {
         WorldSparks_Stop(&sda13_m69c0->effects, &entity->effectIndex);
     }

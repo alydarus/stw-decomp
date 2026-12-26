@@ -3,7 +3,7 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, M2C_UNK);
 
-void Ent_HEALTH_BAR_Stop(void *arg0) {
+void Stop__14Ent_HEALTH_BARFv(void *arg0) {
     if (Entity_is_enabled_with_parents(arg0) != 0) {
         Entity_set_enabled(arg0, 0);
     }

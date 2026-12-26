@@ -2,7 +2,7 @@
 /* Virtual function: +0x128 of the class table 803318a4 (ActRideLadon). */
 #include "match/ent_classes.h"
 extern LadonManager *sda_m6800;
-void ActRideLadon_OnLeave(ActRideLadon *self) {
+void OnLeave__12ActRideLadonFP15EntityInterfaceP14CharacterOrder(ActRideLadon *self) {
     self->flags5c.b0 = 0;
     sda_m6800->ride_ladon = 0;
 }

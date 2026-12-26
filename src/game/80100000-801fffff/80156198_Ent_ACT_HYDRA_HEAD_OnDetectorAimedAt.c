@@ -7,6 +7,6 @@ typedef struct {
     u8 x54_0 : 1;
 } Object_80156198;
 
-void Ent_ACT_HYDRA_HEAD_OnDetectorAimedAt(Object_80156198 *p) {
+void OnDetectorAimedAt__18Ent_ACT_HYDRA_HEADFv(Object_80156198 *p) {
     p->x54_0 = 1;
 }

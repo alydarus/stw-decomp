@@ -43,16 +43,16 @@ struct UpdateListEntity : EntityInterface {
     UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
     virtual ~UpdateListEntity();
 };
-struct L2_80331e68 : UpdateListEntity {
+struct Ent_RADAR_PULSE : UpdateListEntity {
     int m20;
     int m24;
     int m28;
     int m2c;
     int m30;
     int m34;
-    L2_80331e68() { m20 = 0; m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; }
+    Ent_RADAR_PULSE() { m20 = 0; m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; }
     unsigned char m38;
-    virtual ~L2_80331e68();
+    virtual ~Ent_RADAR_PULSE();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
@@ -64,14 +64,14 @@ struct Record {
     float times[26];
     u32 targets[26];
 };
-extern "C" L2_80331e68 *fn_8026e0c0(char *self, Record **argp) {
+extern "C" Ent_RADAR_PULSE *fn_8026e0c0(char *self, Record **argp) {
 
-    void *p = operator new(sizeof(L2_80331e68), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L2_80331e68 *o = new (p) L2_80331e68;
+    void *p = operator new(sizeof(Ent_RADAR_PULSE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_RADAR_PULSE *o = new (p) Ent_RADAR_PULSE;
     Record *s = *argp;
     Ent_RADAR_PULSE_init(o, s->targets, s->times);
     return o;
 }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(L2_80331e68, Shared_Ent_RADAR_PULSE);
+SAME_SIZE(Ent_RADAR_PULSE, Shared_Ent_RADAR_PULSE);

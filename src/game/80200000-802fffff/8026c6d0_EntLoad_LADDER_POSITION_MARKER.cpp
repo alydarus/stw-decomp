@@ -14,10 +14,10 @@ inline void *operator new(size_t, void *p) { return p; }
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_POSITION_MARKER : EntityInterface { char p14[0x28 - 0x14]; int x28; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); };
-struct D_80330dfc : Ent_POSITION_MARKER { char p2c[0x10]; D_80330dfc() {} virtual ~D_80330dfc(); void init(int, int, V3 *, float, int, int); };
-extern "C" D_80330dfc *fn_8026c6d0(void *u, Q **pa) {
-    void *p = operator new(sizeof(D_80330dfc), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    D_80330dfc *o = new (p) D_80330dfc;
+struct Ent_LADDER_POSITION_MARKER : Ent_POSITION_MARKER { char p2c[0x10]; Ent_LADDER_POSITION_MARKER() {} virtual ~Ent_LADDER_POSITION_MARKER(); void init(int, int, V3 *, float, int, int); };
+extern "C" Ent_LADDER_POSITION_MARKER *fn_8026c6d0(void *u, Q **pa) {
+    void *p = operator new(sizeof(Ent_LADDER_POSITION_MARKER), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    Ent_LADDER_POSITION_MARKER *o = new (p) Ent_LADDER_POSITION_MARKER;
     Q *a = *pa;
     V3 v;
     v.x = a->pos.x;
@@ -28,4 +28,4 @@ extern "C" D_80330dfc *fn_8026c6d0(void *u, Q **pa) {
 }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(D_80330dfc, Shared_Ent_LADDER_POSITION_MARKER);
+SAME_SIZE(Ent_LADDER_POSITION_MARKER, Shared_Ent_LADDER_POSITION_MARKER);

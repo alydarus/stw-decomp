@@ -79,7 +79,7 @@ extern "C" void CameraState_StartShot(void *, CameraInfo *);
 extern "C" void SceneLighting_FadeIn(void *, float);
 extern "C" void EntityManager_trigger(void *, unsigned, void *);
 extern "C" void Start__12CameraEntityFv(CameraEntity *);
-extern "C" void Ent_CAMERA_Trigger(CameraEntity *o) {
+extern "C" void Trigger__10Ent_CAMERAFP15EntityInterface(CameraEntity *o) {
     CameraState_StartShot(D_803a871c, o->info);
     sda13_m6b70 = o;
     o->b5c = 0;

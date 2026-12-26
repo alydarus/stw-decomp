@@ -111,7 +111,7 @@ static inline void unrotY(V4 *v, f32 yaw) {
     v->x = v->x * c + v->z * s;
     v->z = x * -s + v->z * c;
 }
-extern "C" void Actab_Ladon171_Update(S *s) {
+extern "C" void Update__14Actab_Ladon171Fv(S *s) {
     V4 a(0.0f, 0.0f, 0.0f);
     V4 b(0.0f, 0.0f, 0.0f), c(0.0f, 0.0f, 0.0f);
     bool near;

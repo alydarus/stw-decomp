@@ -115,7 +115,7 @@ static inline u8 pressed_b7(Input *in)
     return r;
 }
 
-extern "C" void Ent_CUTSCENE_Think(Cutscene *t)
+extern "C" void Think__12Ent_CUTSCENEFv(Cutscene *t)
 {
     if (t->start_waiting) {
         if (t->kind == CUTSCENE_KIND_1 || (D_80358f58.player->activity_flags.b1 && !D_804575a0.cutscene) || D_804575a0.is_kind_0()) {

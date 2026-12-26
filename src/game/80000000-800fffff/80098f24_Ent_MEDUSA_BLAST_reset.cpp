@@ -1,4 +1,4 @@
-/* 80098f24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func reset__16Ent_MEDUSA_BLASTFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* 80098f24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func reset__16Ent_MEDUSA_BLASTFi; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    effects: the pool of 80216f88, which counts the used ones at +0x14; 80217314 resets those and sets the count to 0. */
 //CPP
 #include "match/ctx.h"
@@ -17,9 +17,9 @@ struct Ent_MEDUSA_BLAST {    /* vtable 0x8031B72C */
     virtual void ResetState();    /* 0x80098ef0, vtable slot +0x94 */
     char p4[0x18];
     u8 active;
-    void reset();    /* vtable slot +0x30 */
+    void reset(int);    /* vtable slot +0x30 */
 };
-void Ent_MEDUSA_BLAST::reset() {
+void Ent_MEDUSA_BLAST::reset(int) {
     if (active) {
         MedusaBeams_StopAll(&sda_m69c0->effects);
         Entity_remove_from_update_list(this);

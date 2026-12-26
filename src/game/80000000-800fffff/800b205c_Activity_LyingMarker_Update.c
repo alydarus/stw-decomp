@@ -12,6 +12,6 @@ typedef struct {
     Object_x4_800b205c *x4;
 } Object_800b205c;
 
-void Activity_LyingMarker_Update(Object_800b205c *p) {
+void Update__20Activity_LyingMarkerFv(Object_800b205c *p) {
     p->x4->x234_1 = 1;
 }

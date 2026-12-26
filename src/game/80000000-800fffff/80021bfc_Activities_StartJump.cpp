@@ -7,14 +7,14 @@ struct Character;
 struct Vec4;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
-/* Jump takes the vector by reference: r5 carries its address (80021c3c),
+/* Act37_Jump takes the vector by reference: r5 carries its address (80021c3c),
    read at +0 and +8 in 800158cc and 800158d8. */
-struct Jump : Activity {
-    Jump(Character *, const V4 &);
-    virtual ~Jump();
+struct Act37_Jump : Activity {
+    Act37_Jump(Character *, const V4 &);
+    virtual ~Act37_Jump();
 };
 extern "C" void fn_80021bfc(ActivitySlot *slot, const V4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Jump(slot->character, *a);
+    new (slot->storage) Act37_Jump(slot->character, *a);
     fn_80022bb8(slot->storage, 1);
 }

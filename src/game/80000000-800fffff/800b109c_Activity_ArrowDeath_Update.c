@@ -27,7 +27,7 @@ static inline u8 chk(Character *e) {
     if (e->flags23a.b1 && !e->flags233.b3) r = 1;
     return r;
 }
-void Activity_ArrowDeath_Update(O *o) {
+void Update__19Activity_ArrowDeathFv(O *o) {
     float y;
     float k;
     float w;

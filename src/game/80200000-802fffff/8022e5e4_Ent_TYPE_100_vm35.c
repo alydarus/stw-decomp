@@ -6,7 +6,7 @@ typedef struct Ent_INANIMATE_OBJECT {
 } Ent_INANIMATE_OBJECT;
 void Entity_set_enabled(Ent_INANIMATE_OBJECT *, int);
 /* reads the health, a little-endian word, from the stream and returns the place after it (the counterpart of Save 8022e668) */
-u8 *fn_8022e5e4(Ent_INANIMATE_OBJECT *self, u8 *in) {
+u8 *Load__20Ent_INANIMATE_OBJECTFPUc(Ent_INANIMATE_OBJECT *self, u8 *in) {
     self->health = in[0];
     self->health = self->health | (in[1] << 8);
     self->health = self->health | (in[2] << 0x10);

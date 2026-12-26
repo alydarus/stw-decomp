@@ -21,7 +21,7 @@ static inline void blk(Activity_803181f8 *o, int z, int one, float w) {
     o->base.owner->state30c.b6 = one;
     Character_Teleport(o->base.owner, &o->pos, 1);
 }
-void Actca_StandAirborne_Update(Activity_803181f8 *o) {
+void Update__19Actca_StandAirborneFv(Activity_803181f8 *o) {
     float w;
     if (o->first_update) {
         o->first_update = 0;

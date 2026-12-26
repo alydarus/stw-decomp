@@ -13,7 +13,7 @@ extern u8 Entity_is_enabled_with_parents(Ent_ARROW_TRAP *trap);
 extern void fn_80066840(Ent_ARROW_TRAP *trap);
 extern void Entity_remove_from_update_list(Ent_ARROW_TRAP *trap);
 
-void Ent_ARROW_TRAP_OnMasterDisable(Ent_ARROW_TRAP *trap) {
+void OnMasterDisable__14Ent_ARROW_TRAPFv(Ent_ARROW_TRAP *trap) {
     if (Entity_is_enabled_with_parents(trap)) {
         trap->wait = 0;
         fn_80066840(trap);

@@ -5,7 +5,7 @@
 
 typedef struct { char p0[0x3d8]; Character *detector; } Object;
 
-void Ent_ACT_HYDRA_HEAD_OnDetectorAttached(Object *o, Character *c, u8 kind) {
+void OnDetectorAttached__18Ent_ACT_HYDRA_HEADFP15EntityInterfaceUc(Object *o, Character *c, u8 kind) {
     c->flags239.b0 = 0;
     if (kind == 6) o->detector = c;
 }

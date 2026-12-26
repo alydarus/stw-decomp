@@ -69,7 +69,7 @@ void Health_break_shield(Health *h, int a);
 void SetTypeFromOwner__7TacticsFv(Health *h);
 }
 
-extern "C" void Actd2_PlantBomb_Update(D *a) {
+extern "C" void Update__15Actd2_PlantBombFv(D *a) {
     Character *o = a->base.owner;
     AnimClip *an = ((Owner *)o)->clip();
     u8 turn = 0;

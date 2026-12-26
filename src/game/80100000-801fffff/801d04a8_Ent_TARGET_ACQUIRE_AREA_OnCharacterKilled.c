@@ -19,7 +19,7 @@ typedef struct {
 extern int CharacterList_Remove(CharacterList *list, Character *character);
 extern void Ent_TARGET_ACQUIRE_AREA_remove_target(Ent_TARGET_ACQUIRE_AREA *area, Character *character);
 
-void Ent_TARGET_ACQUIRE_AREA_OnCharacterKilled(Ent_TARGET_ACQUIRE_AREA *area, Character *character) {
+void OnCharacterKilled__23Ent_TARGET_ACQUIRE_AREAFi(Ent_TARGET_ACQUIRE_AREA *area, Character *character) {
     CharacterList_Remove(&area->characters, character);
     Ent_TARGET_ACQUIRE_AREA_remove_target(area, character);
 }

@@ -11,7 +11,7 @@ struct A1 : Activity {
     A1();
 };
 
-extern "C" void Actc2_BombOrRapidFire_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__21Actc2_BombOrRapidFireFv(A1 *a) {
     switch (a->phase) {
     case 1:
     case 2:

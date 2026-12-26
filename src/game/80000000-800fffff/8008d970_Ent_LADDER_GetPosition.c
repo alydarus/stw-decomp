@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } position;
 } Object_8008d970;
 
-void *Ent_LADDER_GetPosition(Object_8008d970 *p) {
+void *GetPosition__10Ent_LADDERFv(Object_8008d970 *p) {
     return &p->position;
 }

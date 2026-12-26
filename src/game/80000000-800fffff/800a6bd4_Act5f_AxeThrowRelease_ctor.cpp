@@ -56,7 +56,7 @@ typedef struct { int a, b; } R;
 extern "C" R sda_m6630;
 extern "C" f32 sda_m8000;
 extern "C" char D_80311958[];
-extern "C" char D_8031bb94[];
+extern "C" char __vt__21Act5f_AxeThrowRelease[];
 extern "C" float Rng_float(R *);
 extern "C" void Character_SetHeldMissile(Character *, int);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
@@ -71,7 +71,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->h = __rlwimi(o->h, z, 4, 27, 27);
     o->owner = a;
     o->id = 0x5f;
-    o->xc = D_8031bb94;
+    o->xc = __vt__21Act5f_AxeThrowRelease;
 }
 extern "C" O *__ct__21Act5f_AxeThrowReleaseFP9CharacterPvf(O *o, Character *e, Y *y, f32 f) {
     init(o, e, 0, 1);

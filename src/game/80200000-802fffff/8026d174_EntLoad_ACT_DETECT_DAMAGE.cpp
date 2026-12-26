@@ -38,7 +38,7 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct CharacterOrder { CharacterOrder(int, int); virtual ~CharacterOrder(); };
-struct C_803127e8 : CharacterOrder { char pad[0x50]; int x54; void *entity, *character, *object; unsigned char bone; int place[9]; int hit_count; unsigned char x90; C_803127e8() : CharacterOrder(35, 0) {  } virtual ~C_803127e8(); };
+struct Ent_ACT_DETECT_DAMAGE : CharacterOrder { char pad[0x50]; int x54; void *entity, *character, *object; unsigned char bone; int place[9]; int hit_count; unsigned char x90; Ent_ACT_DETECT_DAMAGE() : CharacterOrder(35, 0) {  } virtual ~Ent_ACT_DETECT_DAMAGE(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -58,10 +58,10 @@ struct EntityManager {
     char p0[0xc];
     void **entities;
 };
-extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
+extern "C" Ent_ACT_DETECT_DAMAGE *fn_8026d174(EntityManager *self, Record **argp) {
     Record *s = *argp;
-    void *p = operator new(sizeof(C_803127e8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    C_803127e8 *o = new (p) C_803127e8;
+    void *p = operator new(sizeof(Ent_ACT_DETECT_DAMAGE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_ACT_DETECT_DAMAGE *o = new (p) Ent_ACT_DETECT_DAMAGE;
     float loc[3];
     float x, y, z;
     z = s->z;
@@ -74,4 +74,4 @@ extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
 }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(C_803127e8, Shared_Ent_ACT_DETECT_DAMAGE);
+SAME_SIZE(Ent_ACT_DETECT_DAMAGE, Shared_Ent_ACT_DETECT_DAMAGE);

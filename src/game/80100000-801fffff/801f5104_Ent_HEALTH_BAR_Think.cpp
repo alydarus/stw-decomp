@@ -15,8 +15,8 @@ extern "C" int fn_80049518(R *);
 extern "C" void HealthBars_Add(M *, R *, int, void *, int);
 extern "C" void HealthBars_HideGauge(M *, R *);
 extern "C" void HealthBars_Remove(M *, R *);
-extern "C" void Ent_HEALTH_BAR_Think(O *o);
-void Ent_HEALTH_BAR_Think(O *o) {
+extern "C" void Think__14Ent_HEALTH_BARFv(O *o);
+void Think__14Ent_HEALTH_BARFv(O *o) {
     if (Entity_is_enabled_with_parents(o)) {
         if (o->is_gauge) {
             HealthBars_ShowGauge(&sda_m7504->m, Entity_get_target(o), o->gauge_kind);

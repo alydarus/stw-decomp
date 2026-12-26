@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_DESTRUCTABLE_DisableCollision(void *);
 
-void Ent_DESTRUCTABLE_OnMasterDisable(void *arg0) {
+void OnMasterDisable__16Ent_DESTRUCTABLEFv(void *arg0) {
     Ent_DESTRUCTABLE_DisableCollision(arg0);
 }

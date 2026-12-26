@@ -38,13 +38,13 @@ static const char *const pre_8030daf8[] = {
 };
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
-struct L1_8033f3dc : EntityInterface {
+struct Ent_SET_CONTROL : EntityInterface {
     int m14;
     int m18;
     int m1c;
     unsigned char m20;          /* 80176b80: a member is being switched */
-    L1_8033f3dc() { m18 = 0; m1c = 0; m14 = 2; m20 = 0; }
-    virtual ~L1_8033f3dc();
+    Ent_SET_CONTROL() { m18 = 0; m1c = 0; m14 = 2; m20 = 0; }
+    virtual ~Ent_SET_CONTROL();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
@@ -61,11 +61,11 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" L1_8033f3dc *fn_8026b1ac(EntityManager *self, Record **argp) {
+extern "C" Ent_SET_CONTROL *fn_8026b1ac(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
-    void *p = operator new(sizeof(L1_8033f3dc), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L1_8033f3dc *o = new (p) L1_8033f3dc;
+    void *p = operator new(sizeof(Ent_SET_CONTROL), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_SET_CONTROL *o = new (p) Ent_SET_CONTROL;
     Ent_SET_CONTROL_init(o, s->mode, self->data + s->targets, s->target_count);
     return o;
 }

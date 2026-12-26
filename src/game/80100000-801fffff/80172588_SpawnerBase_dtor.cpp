@@ -1,29 +1,12 @@
 /* 80172588 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__11SpawnerBaseFv */
 //CPP
+/* Class table 8032bfc0: the class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() {
-        x8 = 0;
-        xc = 0;
-    }
-    u16 id, x6;
-    void *x8, *xc;
-    u16 activatorId;
-    u8 x12;
-};
-struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
-    virtual ~UpdateListEntity() {}
-    UpdateListEntity *prev, *next;
-    u8 active;
-};
 struct IdSpan {
     u32 *data;
     int count;
@@ -49,5 +32,9 @@ struct SpawnerBase : UpdateListEntity {    /* vtable 0x8032BFC0 */
     SpawnPointArray points;
     ByteArray alive;
     virtual ~SpawnerBase();
+    virtual void ResetState();                  /* +94 80172758 */
+    virtual void Think() = 0;                   /* +120 */
+    virtual void init();                        /* +12c 80172638 */
+    virtual void resolve();                     /* +130 801726f0 */
 };
 SpawnerBase::~SpawnerBase() {}

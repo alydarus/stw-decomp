@@ -28,7 +28,7 @@ extern "C" {
 extern M44 D_8038cc50;
 void FxHandle_update(FxHandle *dst, const f32 *pos);
 void fn_80046ad0(Character *u);
-void Activity_ZombieRise_Update(Act *a);
+void Update__19Activity_ZombieRiseFv(Act *a);
 }
 
 static inline M44 *bone_mtx(const Skeleton *sk, const Character *u, int n)
@@ -44,7 +44,7 @@ static inline M44 *bone_mtx(const Skeleton *sk, const Character *u, int n)
     return &u->anim.bone_matrices[k];
 }
 
-void Activity_ZombieRise_Update(Act *a)
+void Update__19Activity_ZombieRiseFv(Act *a)
 {
     FxHandle_update(&a->sound, (&a->activity.owner->pos.x));
     Character *u = a->activity.owner;

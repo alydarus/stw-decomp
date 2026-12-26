@@ -17,7 +17,7 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 static inline float ang(Character *me, T *tg) { return (float)atan2(tg->pos.x - me->pos.x, tg->pos.z - me->pos.z); }
-void Act36_TurnToTarget_Update(O *o) {
+void Update__18Act36_TurnToTargetFv(O *o) {
     Character *a;
     if (o->target && o->targetId != o->target->x6) o->target = 0;
     a = o->base.owner;

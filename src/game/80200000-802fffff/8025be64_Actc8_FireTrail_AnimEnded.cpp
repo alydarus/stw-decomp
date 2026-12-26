@@ -5,7 +5,7 @@
 #include "match/G2/act3.h"
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct A1 : Activity { A1(); };
-extern "C" void Actc8_FireTrail_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__15Actc8_FireTrailFv(A1 *a) {
     Character *o = a->owner;
     if (o->anim.clip_id == 0xcb) {
         ((BF *)a)->f5 = 1;

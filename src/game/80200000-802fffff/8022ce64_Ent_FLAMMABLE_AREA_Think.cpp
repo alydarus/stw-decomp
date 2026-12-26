@@ -20,7 +20,7 @@ struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int);
     char p4[0x44 - 4]; char pos[0x54 - 0x44]; u32 burn_time; int flame_part_a, flame_part_b, flame_part_c; char p64[0x70 - 0x64]; float time; int fire; int start_fire; u8 starting; char p7d[0xc8 - 0x7d]; H h;
 };
-extern "C" void Ent_FLAMMABLE_AREA_Think(T *t) {
+extern "C" void Think__18Ent_FLAMMABLE_AREAFv(T *t) {
     t->time = t->time + D_80360434.dt;
     FxHandle_update(&t->h, t->pos);
     if (t->starting) {

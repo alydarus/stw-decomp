@@ -9,8 +9,8 @@ extern M34 D_80318044;
 extern M34 D_80318074;
 extern M34 D_803180a4;
 extern Cell (*sda_m63a0)[64];
-extern S3 D_803e3e80[64][4][64][4];
-extern char D_80443e80[];
+S3 D_803e3e80[64][4][64][4];    /* the normals of the ground patches */
+char D_80443e80[0x4000];
 extern void memset(void *, int, int);
 extern void DCFlushRange(void *, int);
 static inline int rnd(float f) {

@@ -7,7 +7,7 @@
 typedef struct { char p0[0xac]; f32 height; } ClimberSize;
 typedef struct { char p0[0x98]; int state; } LadderState;
 static inline int InUpperHalf(const Ladder *ladder, const Climber *climber) { return climber->y > ladder->split_y; }
-int Ent_LADDER_CanUse(Ladder *ladder, Climber *climber) {
+int CanUse__10Ent_LADDERFPv(Ladder *ladder, Climber *climber) {
     Climber *c;
     u32 i;
     u8 up, ok, blocked;

@@ -183,7 +183,7 @@ inline static u8 valid(O *o)
 
 /* true for the three swimming animations */
 inline static bool isSwim(P *e) { int id = e->anim_id; return (id == 0x1a || id == 0x35 || id == 0xf5); }
-void Act64_Levitate_Update(O *o)
+extern "C" void Update__14Act64_LevitateFv(O *o)
 {
   V4 pos;
   V4 d;

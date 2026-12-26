@@ -3,4 +3,4 @@
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
 typedef struct { char p0[0x24]; Vec4 pos; } Ent_ARROW_TRAP;
-Vec4 *Ent_ARROW_TRAP_GetPosition(Ent_ARROW_TRAP *self) { return &self->pos; }
+Vec4 *GetPosition__14Ent_ARROW_TRAPFv(Ent_ARROW_TRAP *self) { return &self->pos; }

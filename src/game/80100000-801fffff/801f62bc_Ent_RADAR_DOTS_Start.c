@@ -2,4 +2,4 @@
 /* Virtual function: +0x10 of the class table 80331f98 (Ent_TYPE_125). */
 #include "match/ctx.h"
 typedef struct { char p0[0x21]; u8 count, saved; } Ent_RADAR_DOTS;
-void Ent_RADAR_DOTS_Start(Ent_RADAR_DOTS *self) { self->count = self->saved; }
+void Start__14Ent_RADAR_DOTSFv(Ent_RADAR_DOTS *self) { self->count = self->saved; }

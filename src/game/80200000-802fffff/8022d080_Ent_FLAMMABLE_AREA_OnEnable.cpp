@@ -13,7 +13,7 @@ extern "C" void OnEnable__11TriggerAreaFi(O *);
 extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(W **);
 static inline void set(V4 *p, float x, float y, float z, float w) { p->x = x; p->y = y; p->z = z; p->w = w; }
-extern "C" void Ent_FLAMMABLE_AREA_OnEnable(O *o) {
+extern "C" void OnEnable__18Ent_FLAMMABLE_AREAFi(O *o) {
     float w;
     OnEnable__11TriggerAreaFi(o);
     if (o->has_body) {

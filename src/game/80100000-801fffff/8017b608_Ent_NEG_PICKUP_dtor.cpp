@@ -1,26 +1,11 @@
 /* 8017b608 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__14Ent_NEG_PICKUPFv */
+/* Class table 8032dce4: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef float f32;
 struct Vec4 { f32 x, y, z, w; };
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() { x8 = 0; parent = 0; }    /* 0x8003ae8c */
-    u16 target_id, uid;
-    int x8;
-    EntityInterface *parent;
-    u16 set_control_id;
-    u8 enabled : 1, x12 : 7;
-};
-struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be switched on and off */
-    EntityInterface *prev, *next;    /* list of the active ones, 0x80066840 */
-    u8 active;
-    virtual ~UpdateListEntity() {}    /* 0x8009a544 */
-};
 struct Shot {    /* 0x4c bytes; moved by 0x8017ba2c */
     Vec4 pos;
     f32 speed[3];
@@ -33,11 +18,17 @@ struct Shot {    /* 0x4c bytes; moved by 0x8017ba2c */
     char p3c[0x10];
 };
 struct Ent_NEG_PICKUP : UpdateListEntity {    /* vtable 0x8032DCE4 */
-    Shot shot[6];
     virtual ~Ent_NEG_PICKUP();
-    virtual void Start(); /* 0x8017b684 */ virtual void Trigger(EntityInterface *who); /* 0x8017b6bc */
-    virtual void OnMasterEnable(); /* 0x8017b750 */ virtual void OnMasterDisable(); /* 0x8017b78c */
-    virtual void OnEnable(int); /* 0x8017b840 */ virtual void OnDisable(int); /* 0x8017b87c */
+    Shot shot[6];
+    virtual void Start();                             /* +10 8017b684 */
+    virtual void Trigger(EntityInterface *);          /* +18 8017b6bc */
+    virtual void OnMasterEnable();                    /* +1c 8017b750 */
+    virtual void OnMasterDisable();                   /* +20 8017b78c */
+    virtual void OnEnable(int);                       /* +24 8017b840 */
+    virtual void OnDisable(int);                      /* +28 8017b87c */
+    virtual void ResetState();                        /* +94 8017b8a8 */
+    virtual V *GetPosition();                         /* +98 8017d98c */
+    virtual void Think();                             /* +120 8017b6f8 */
 };
 extern Ent_NEG_PICKUP *sda_m6b50;    /* the only one there is */
 extern "C" void Memory_Free(void *);    /* frees memory */
@@ -45,8 +36,3 @@ inline void operator delete(void *p) { Memory_Free(p); }
 Ent_NEG_PICKUP::~Ent_NEG_PICKUP() {
     sda_m6b50 = 0;
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AFTER(EntityInterface, set_control_id, Shared_Entity, ent_flags));

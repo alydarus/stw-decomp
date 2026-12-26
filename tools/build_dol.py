@@ -74,12 +74,26 @@ CODE = ('.text', '.init')
 DATA = ('.rodata', '.data', '.bss', '.sdata', '.sbss', '.sdata2', '.sbss2')
 
 
+def read(path):
+    with open(path, 'rb') as f: return f.read()
+
+
+def load(name, default):
+    p = os.path.join(OUT, name)
+    try: return pickle.loads(read(p))
+    except Exception: return default
+
+
+def save(name, x):
+    with open(os.path.join(OUT, name), 'wb') as f: pickle.dump(x, f)
+
+
 # ---------------------------------------------------------------- object files
 class Obj:
     """secs: (name, type, flags, size, bytes or None, alignment); syms: (name, section, value, size, type, bind);
     rel: section -> [(offset, type, symbol number, addend)]"""
-    def __init__(self, path):
-        with open(path, 'rb') as f: b = f.read()
+    def __init__(self, path):                        # or the contents
+        b = path if isinstance(path, bytes) else read(path)
         sho, = struct.unpack_from('>I', b, 32); n, sx = struct.unpack_from('>HH', b, 48)
         H = [struct.unpack_from('>10I', b, sho + 40 * i) for i in range(n)]
         text = lambda t, i: b[t + i:b.index(b'\0', t + i)].decode('latin1')
@@ -187,23 +201,33 @@ def units(rows):
 INCL = re.compile(rb'^[ \t]*#[ \t]*include[ \t]*["<]([^">]+)[">]', re.M)
 
 
-def newest(src, seen={}):
+SEEN = {}                                        # file -> (time, size, names it includes), kept in build/link/includes.pkl
+
+
+def look(p, now={}):
+    """(time, names it includes) of a file or None. Opening ten thousand files is what takes time, so contents are read only when they changed"""
+    if p not in now:
+        try: st = os.stat(p)
+        except OSError: now[p] = None; return None
+        old = SEEN.get(p)
+        if not old or old[:2] != (st.st_mtime, st.st_size): old = SEEN[p] = (st.st_mtime, st.st_size, [x.decode('latin1') for x in INCL.findall(read(p))])
+        now[p] = (old[0], old[2])
+    return now[p]
+
+
+def newest(src):
     """time of the last change of a source or of a header it includes"""
     root = os.path.dirname(src); todo = [src]; done = set(); t = 0
     while todo:
         p = todo.pop()
         if p in done: continue
-        done.add(p)
-        if p not in seen:
-            try:
-                with open(p, 'rb') as f: seen[p] = (os.path.getmtime(p), [x.decode('latin1') for x in INCL.findall(f.read())])
-            except OSError: seen[p] = None
-        if not seen[p]: continue
-        t = max(t, seen[p][0])
-        for i in seen[p][1]:
+        done.add(p); x = look(p)
+        if not x: continue
+        t = max(t, x[0])
+        for i in x[1]:
             for d in (os.path.dirname(p), root, os.path.join(REPO, 'include')):
                 q = os.path.normpath(os.path.join(d, i))
-                if q in seen and seen[q] or os.path.isfile(q): todo.append(q); break
+                if look(q): todo.append(q); break
     return t
 
 
@@ -211,10 +235,9 @@ def compile_units(U, jobs):
     """compile what is older than its source; up to 60 sources in one call. Returns the keys compiled now"""
     mwcc, _, wine = verify.settings(); cur = os.path.join(OUT, 'obj'); os.makedirs(cur, exist_ok=True)
     stamp = os.path.join(OUT, 'options.pkl'); old = pickle.load(open(stamp, 'rb')) if os.path.exists(stamp) else {}
-    calls = collections.defaultdict(list); new = []; failed = []
+    calls = collections.defaultdict(list); new = []; failed = []; SEEN.update(load('includes.pkl', {})); have = {e.name: e.stat().st_mtime for e in os.scandir(cur)}
     for k, (s, v, f, _) in sorted(U.items()):
-        p = os.path.join(cur, k + '.o')
-        if old.get(k) == (s, v, f) and os.path.exists(p) and os.path.getmtime(p) > newest(os.path.join(REPO, s)): continue
+        if old.get(k) == (s, v, f) and have.get(k + '.o', 0) > newest(os.path.normpath(os.path.join(REPO, s))): continue
         new.append(k); calls[(v, f, os.path.dirname(s))].append(k)
     def one(job):
         (v, f, d), keys = job; t = tempfile.mkdtemp(dir=OUT)
@@ -229,6 +252,7 @@ def compile_units(U, jobs):
             shutil.move(o, os.path.join(cur, k + '.o')); old[k] = U[k][:3]
         shutil.rmtree(t, ignore_errors=True)
     J = [(c, ks[i:i + 60]) for c, ks in calls.items() for i in range(0, len(ks), 60)]
+    save('includes.pkl', SEEN)
     if new: print('compiling %d sources' % len(new), flush=True)
     with ThreadPoolExecutor(jobs) as ex: list(ex.map(one, J))
     with open(stamp, 'wb') as f: pickle.dump(old, f)
@@ -255,15 +279,22 @@ def study(job):
     return key, refs
 
 
-def know(U, jobs):
-    """(references of the unchanged version of every unit, keys of changed units). The unchanged version is kept in build/link/base"""
-    cur, base = os.path.join(OUT, 'obj'), os.path.join(OUT, 'base'); os.makedirs(base, exist_ok=True)
-    store = os.path.join(OUT, 'base.pkl'); K = pickle.load(open(store, 'rb')) if os.path.exists(store) else {}
-    for k in list(K):
-        if k not in U: del K[k]
-    data = lambda p: open(p, 'rb').read()
-    there = lambda k: k in K and os.path.exists(os.path.join(base, k + '.o'))
-    todo = [k for k in U if not (there(k) and data(os.path.join(cur, k + '.o')) == data(os.path.join(base, k + '.o')))]
+UNCHANGED = {}                                    # unit -> object of its unchanged version
+
+
+def know(U, jobs, fresh=False):
+    """(references of the unchanged version of every unit, keys of changed units). The unchanged versions are kept in build/link/base*.pkl"""
+    cur = os.path.join(OUT, 'obj'); K, ok = load('base.pkl', ({}, {})); UNCHANGED.update(load('base_objects.pkl', {}))      # ok: time and size of an object that is the base
+    for k in [k for k in K if k not in U or k not in UNCHANGED]: del K[k]
+    stamp = {e.name[:-2]: (e.stat().st_mtime_ns, e.stat().st_size) for e in os.scandir(cur)}
+    there = lambda k: k in K and k not in gone
+    gone = {k for k in K if not {r['addr'] for r in U[k][3]} <= {r[0] for r in K[k]}}      # functions have moved into this source
+    todo = []
+    for k in U:
+        if there(k) and ok.get(k) == stamp.get(k): continue
+        if there(k) and read(os.path.join(cur, k + '.o')) == UNCHANGED[k]: ok[k] = stamp[k]
+        else: todo.append(k)
+    if fresh: gone |= set(todo)
     changed = set()
     if todo:
         print('comparing %d objects with main.dol' % len(todo), flush=True); work = [(k, U[k], os.path.join(cur, k + '.o')) for k in todo]
@@ -271,9 +302,10 @@ def know(U, jobs):
             with multiprocessing.Pool(jobs) as p: res = p.map(study, work, 40)
         else: res = map(study, work)
         for k, refs in res:
-            if refs is None or there(k) and not same_data(Obj(os.path.join(base, k + '.o')), Obj(os.path.join(cur, k + '.o'))): changed.add(k)
-            else: K[k] = refs; shutil.copyfile(os.path.join(cur, k + '.o'), os.path.join(base, k + '.o'))
-        with open(store, 'wb') as f: pickle.dump(K, f)
+            if refs is None or there(k) and not same_data(Obj(UNCHANGED[k]), Obj(os.path.join(cur, k + '.o'))): changed.add(k)
+            else: K[k] = refs; UNCHANGED[k] = read(os.path.join(cur, k + '.o')); ok[k] = stamp[k]
+        save('base_objects.pkl', UNCHANGED)
+    save('base.pkl', (K, ok))
     lost = [U[k][0] for k in changed if not there(k)]
     if lost: sys.exit('changed, and the unchanged version was never built (put your changes aside with git stash, build once, take them back):\n  ' + '\n  '.join(lost))
     return K, changed
@@ -315,7 +347,7 @@ class Model:
         self.place(); self.words()
 
     def obj(self, k):
-        if k not in self.O: self.O[k] = Obj(os.path.join(OUT, 'base', k + '.o'))
+        if k not in self.O: self.O[k] = Obj(UNCHANGED[k])
         return self.O[k]
 
     def public(self, k, n):
@@ -715,10 +747,9 @@ def main():
     a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
     pads = [tuple(int(x, 16) for x in p.split(':')) for p in a.pad]
     if any(z % 32 for _, z in pads): sys.exit('--pad: the size must be a multiple of 0x20')
-    if a.fresh: shutil.rmtree(os.path.join(OUT, 'base'), ignore_errors=True)
     U = units([r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv'))) if r['status'] == 'exact'])
     extra = {'add%d' % i: (os.path.relpath(s, REPO).replace('\\', '/'), '2.7', verify.GAME_FLAGS, []) for i, s in enumerate(a.add)}
-    compile_units({**U, **extra}, a.j); refs, changed = know(U, a.j)
+    compile_units({**U, **extra}, a.j); refs, changed = know(U, a.j, a.fresh)
     if changed: print('changed: ' + ', '.join(U[k][0] for k in sorted(changed)))
     orig = Original(verify.settings()[1]); M = Model(U, refs, orig)
     if a.report:
@@ -731,8 +762,7 @@ def main():
     same = out == orig.dol.b
     print('build/link/main.dol: %d bytes, sha1 %s%s' % (len(out), hashlib.sha1(out).hexdigest(), ', identical to your main.dol' if same else ''))
     if same and changed:                            # corrections of the sources, not changes of the program
-        for k in changed: os.remove(os.path.join(OUT, 'base', k + '.o'))
-        know(U, a.j)
+        know(U, a.j, True)
     if not same and not changed and not pads and not extra: sys.exit('no change, but the program differs from main.dol')
 
 

@@ -7,6 +7,6 @@ typedef struct {
     u8 cross_count;
 } Object_8014c4fc;
 
-void Ent_HYDRA_BATTLEMENT_Start(Object_8014c4fc *p) {
+void Start__20Ent_HYDRA_BATTLEMENTFv(Object_8014c4fc *p) {
     p->cross_count = 0;
 }

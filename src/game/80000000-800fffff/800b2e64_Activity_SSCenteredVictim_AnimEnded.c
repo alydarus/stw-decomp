@@ -34,7 +34,7 @@ static inline void rewind(Character *o) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 
-void Activity_SSCenteredVictim_AnimEnded(A *s) {
+void AnimEnded__25Activity_SSCenteredVictimFv(A *s) {
     Character *t = s->attacker;
     if (t->activity.data.id != 0x26 || t->anim.clip_id == 0x1a) s->attacker_done = 1;
     if (!s->attacker_done) {

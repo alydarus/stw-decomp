@@ -7,6 +7,6 @@ typedef struct {
     int next;
 } Object_80177330;
 
-void Ent_MULTI_TRIGGER_Start(Object_80177330 *p) {
+void Start__17Ent_MULTI_TRIGGERFv(Object_80177330 *p) {
     p->next = 0;
 }

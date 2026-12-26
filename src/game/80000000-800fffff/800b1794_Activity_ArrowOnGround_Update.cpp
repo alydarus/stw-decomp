@@ -29,7 +29,7 @@ struct Hold {
 
 extern "C" {
 extern M44 D_8038cc50;
-void Activity_ArrowOnGround_Update(Hold *h);
+void Update__22Activity_ArrowOnGroundFv(Hold *h);
 }
 
 static inline M44 *pick_bone(const Skeleton *sk, const Character *u, int n)
@@ -60,7 +60,7 @@ static inline u8 can_let_go(const Character *u)
     return ok;
 }
 
-void Activity_ArrowOnGround_Update(Hold *h)
+void Update__22Activity_ArrowOnGroundFv(Hold *h)
 {
     if (h->grab != NULL && h->serial != h->grab->uid)
         h->grab = NULL;

@@ -1,4 +1,4 @@
-/* 80105370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ColourAction_Run__FP1CP1NP1L; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80105370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Run__12ColourActionFPvPv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 80105618, 801058a4, 80105a28, 80105b9c compute the pre-start sentinel as an address, never dereferenced here. */
 /* 800ef4bc draws x/y, width/height, angle and colour. 800f47d4 adds each step until its target and fires the corresponding action at +b8..+c8. */
 //CPP
@@ -133,7 +133,7 @@ static inline void inc(It *it) {
     }
 }
 
-void ColourAction_Run(C *c, N *b, L *d) {
+extern "C" void Run__12ColourActionFPvPv(C *c, N *b, L *d) {
     N *last = 0;
     It e1;
     It e2;

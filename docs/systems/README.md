@@ -57,6 +57,7 @@ The time step is fixed at 1/60 s (1/50 s in 50 Hz mode). A slow frame makes the 
 | [rendering.md](rendering.md) | Scenery, characters, materials, light, shadow, fog, glow |
 | [sound.md](sound.md) | Samples, voices, sound scripts, speech, music, crowds |
 | [menus_text_save.md](menus_text_save.md) | The menu script, texts, options, unlocks, the memory card |
+| [building_a_mod.md](building_a_mod.md) | A worked example: enlarge a table, add a source of your own, build the game with it, play it |
 | [TRIED.md](TRIED.md) | Which recipes were tried in the running game, and what came out |
 
 Nearly every guide has the same parts: what the system does, its objects, the order of calls in a frame, numbers, **"To change X, look at Y"**, limits, open questions.

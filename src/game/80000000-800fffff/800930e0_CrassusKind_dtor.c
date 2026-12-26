@@ -67,7 +67,7 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
     kind->interfaces[4] = vtable + 0x38;
 }
 
-extern char D_8031b648[];                  /* class table of CrassusKind */
+extern char __vt__11CrassusKind[];                  /* class table of CrassusKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
 extern void Free__13CharacterMeshFv(SkinMesh *);       /* frees a mesh */
 extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
@@ -77,7 +77,7 @@ extern void __dt__19SingleCharacterKindFv(SingleCharacterKind *, int);    /* ~Si
 CrassusKind *__dt__11CrassusKindFv(CrassusKind *kind, short release) {
     SkinMesh *sword_shadow, *sword_second, *shield_shadow, *shield_second;
     if (kind != 0) {
-        SetVtable(&kind->single.base, D_8031b648);
+        SetVtable(&kind->single.base, __vt__11CrassusKind);
         Free__13CharacterMeshFv(&kind->shield.standard);
         Free__13CharacterMeshFv(&kind->shield.shiney);
         Free__13CharacterMeshFv(&kind->shield.metallic);

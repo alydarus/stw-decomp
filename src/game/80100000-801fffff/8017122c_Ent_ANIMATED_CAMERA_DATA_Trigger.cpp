@@ -84,7 +84,7 @@ Mgr3c D_803C2AC0;
 Mgr24 D_803C2B00;
 extern Mgr20 D_803C2B28;
 extern "C" void fn_80066840(void *);
-extern "C" void Ent_ANIMATED_CAMERA_DATA_Trigger(Single *p) {
+extern "C" void Trigger__24Ent_ANIMATED_CAMERA_DATAFP15EntityInterface(Single *p) {
     p->time = 0.0f;
     p->index = 0;
     p->fraction = 0.0f;

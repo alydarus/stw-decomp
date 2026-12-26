@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_SHOOTER_EnabledChanged(void *);
 
-void Ent_SHOOTER_OnMasterDisable(void *shooter) {
+void OnMasterDisable__11Ent_SHOOTERFv(void *shooter) {
     Ent_SHOOTER_EnabledChanged(shooter);
 }

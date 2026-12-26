@@ -27,7 +27,7 @@ extern EntityManager D_8035b330;
 extern void fn_80066840(Ent_SPATIAL_TRIGGER *entity);
 extern void EntityManager_trigger(EntityManager *manager, int id, Ent_SPATIAL_TRIGGER *sender);
 
-void Ent_SPATIAL_TRIGGER_OnExplosion(Ent_SPATIAL_TRIGGER *trigger) {
+void OnExplosion__19Ent_SPATIAL_TRIGGERFv(Ent_SPATIAL_TRIGGER *trigger) {
     if (trigger->active == 0) {
         if (trigger->triggerDelay != 0) {
             trigger->pendingArg = trigger;

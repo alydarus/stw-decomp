@@ -17,6 +17,6 @@ typedef struct {
 
 extern void LadderUserArray_Remove(LadderUsers *users, Character *character);
 
-void Ent_LADDER_OnCharacterRemoved(Ent_LADDER *ladder, Character *character) {
+void OnCharacterRemoved__10Ent_LADDERFi(Ent_LADDER *ladder, Character *character) {
     LadderUserArray_Remove(&ladder->users, character);
 }

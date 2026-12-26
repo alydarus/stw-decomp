@@ -41,7 +41,7 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
-struct L3_803300b0 : TriggerArea { int m44, m48, m4c, m50, m54, m58, m5c, m60; L3_803300b0() { m44 = 0; m4c = 0; m48 = 0; m50 = 0; m54 = 1; m58 = 0; m5c = 0; m60 = 0; } virtual ~L3_803300b0(); void *pending_arg; float start_time; };
+struct Ent_SPATIAL_TRIGGER : TriggerArea { int m44, m48, m4c, m50, m54, m58, m5c, m60; Ent_SPATIAL_TRIGGER() { m44 = 0; m4c = 0; m48 = 0; m50 = 0; m54 = 1; m58 = 0; m5c = 0; m60 = 0; } virtual ~Ent_SPATIAL_TRIGGER(); void *pending_arg; float start_time; };
 struct V { int a, b, c, d, e, f, g, h; V() { a = 0; c = 0; b = 0; d = 0; e = 1; f = 0; g = 0; h = 0; } };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
@@ -73,10 +73,10 @@ struct LoadContext {
     char p4[4];
     int index;    /* 80067ad0 stores the number of the record here */
 };
-extern "C" L3_803300b0 *fn_8026bcc8(EntityManager *self, LoadContext *context) {
+extern "C" Ent_SPATIAL_TRIGGER *fn_8026bcc8(EntityManager *self, LoadContext *context) {
     Record *s = context->record;
-    void *p = operator new(sizeof(L3_803300b0), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_803300b0 *o = new (p) L3_803300b0;
+    void *p = operator new(sizeof(Ent_SPATIAL_TRIGGER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_SPATIAL_TRIGGER *o = new (p) Ent_SPATIAL_TRIGGER;
     V v;
     v.a = context->index;
     v.b = s->trigger_delay;
@@ -92,4 +92,4 @@ extern "C" L3_803300b0 *fn_8026bcc8(EntityManager *self, LoadContext *context) {
 }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(L3_803300b0, Shared_Ent_SPATIAL_TRIGGER);
+SAME_SIZE(Ent_SPATIAL_TRIGGER, Shared_Ent_SPATIAL_TRIGGER);

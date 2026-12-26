@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Ent_MEDUSA_BLAST_Start(char **arg0) {
+void Start__16Ent_MEDUSA_BLASTFv(char **arg0) {
     ((VT *)arg0)->v35();
 }
 

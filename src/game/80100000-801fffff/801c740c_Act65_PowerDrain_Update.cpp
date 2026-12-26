@@ -70,7 +70,7 @@ extern "C" f32 hover_height__9HoverBaseFiPvii(Act65_PowerDrain *, u8, const V4 *
 
 #include "include/anim_play.h"
 
-extern "C" void Act65_PowerDrain_Update(Act65_PowerDrain *c)
+extern "C" void Update__16Act65_PowerDrainFv(Act65_PowerDrain *c)
 {
     if (!c->victim_ok())
         c->active = 0;

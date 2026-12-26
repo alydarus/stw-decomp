@@ -4,6 +4,6 @@
 
 #include "match/pickup.h"
 
-void *Pickup_GetPosition(Pickup *p) {
+void *GetPosition__6PickupFv(Pickup *p) {
     return &p->pos;
 }

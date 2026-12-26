@@ -56,7 +56,7 @@ public:
     virtual void v0();
 };
 /* vtable 0x80330b7c */
-class Placed_80330b7c : public UpdateListEntity {
+class Ent_SHOOTER : public UpdateListEntity {
 public:
     int pad20;
     Vector4 pos;
@@ -64,7 +64,7 @@ public:
     int pad48[3];
     float x54;
     u8 x58, x59;
-    Placed_80330b7c(const Vector4 &p, int a, int b, int c, float d, u8 e) : pos(p), x34(a), x38(b), x3c(c), x54(d), x58(e) { x40 = 0; x44 = 0; x59 = 0; }
+    Ent_SHOOTER(const Vector4 &p, int a, int b, int c, float d, u8 e) : pos(p), x34(a), x38(b), x3c(c), x54(d), x58(e) { x40 = 0; x44 = 0; x59 = 0; }
     virtual void v0();
 };
 struct Record {
@@ -74,8 +74,8 @@ struct Record {
     float interval;
     int style, killzone_id, target_mode, target_uid;
 };
-extern "C" Placed_80330b7c *fn_8026df6c(void *, Record **record) {
+extern "C" Ent_SHOOTER *fn_8026df6c(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Placed_80330b7c(pos, r->killzone_id, r->target_mode, r->target_uid, r->interval, r->style);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SHOOTER(pos, r->killzone_id, r->target_mode, r->target_uid, r->interval, r->style);
 }

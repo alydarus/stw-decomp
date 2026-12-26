@@ -40,7 +40,7 @@ static inline const K_801712a4 *key_cur(const O_801712a4 *o)
     return key_at(o, o->index);
 }
 
-extern "C" void Ent_ANIMATED_CAMERA_DATA_Think(O_801712a4 *o)
+extern "C" void Think__24Ent_ANIMATED_CAMERA_DATAFv(O_801712a4 *o)
 {
     while (o->time >= key_cur(o)->time) {
         o->index++;

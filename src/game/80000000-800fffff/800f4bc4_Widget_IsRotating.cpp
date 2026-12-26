@@ -4,6 +4,6 @@
 
 typedef struct { char p0[0x40]; u32 step_turn; } Object;
 
-extern "C" bool Widget_IsRotating(Object *o) {
+extern "C" bool IsRotating__6WidgetFv(Object *o) {
     return o->step_turn != 0;
 }

@@ -7,6 +7,6 @@ typedef struct {
     u8 regrowing;
 } Object_80156234;
 
-void HydraSeveredHead_ResetState(Object_80156234 *p) {
+void ResetState__16HydraSeveredHeadFv(Object_80156234 *p) {
     p->regrowing = 0;
 }

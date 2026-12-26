@@ -7,7 +7,7 @@ struct T { char p[0xd4]; int w0xd4, w0xd8, w0xdc, w0xe0; unsigned short h0xe4, h
 extern void Run__6WidgetFv(struct T *);
 extern struct E *FlipbookFrameList_At(struct V *, int);
 extern unsigned FlipbookFrameList_Count(struct V *);
-void fn_800f5c9c(struct T *t) {
+void Run__14FlipbookWidgetFv(struct T *t) {
     Run__6WidgetFv(t);
     if (t->j++ >= FlipbookFrameList_At(&t->v, t->i)->h4) {
         t->i = (t->i + 1) % FlipbookFrameList_Count(&t->v);

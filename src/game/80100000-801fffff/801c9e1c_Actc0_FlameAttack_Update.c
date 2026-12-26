@@ -57,7 +57,7 @@ static inline void stop(O *o) {
     if (o->flamethrower != -1) Flamethrowers_Stop(sda_m69c0 + 0x148, &o->flamethrower);
     if (o->steam != -1) Steams_Stop(sda_m69c0 + 0x208, &o->steam);
 }
-void Actc0_FlameAttack_Update(O *o) {
+void Update__17Actc0_FlameAttackFv(O *o) {
     float k;
     AnimClip *r;
     float tgt;

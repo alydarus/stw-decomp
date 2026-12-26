@@ -1,4 +1,5 @@
 /* 801c86a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__20Actbf_ExplosiveDeathFv */
+/* Class table 8032ff00: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -29,11 +30,11 @@ struct Link : FxHandle {
 };
 extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Actbf_ExplosiveDeath : Activity {    /* vtable 0x8032FF00, constructor 0x801c7ef0 */
+    virtual ~Actbf_ExplosiveDeath();
     char p10[0x24];
     Link sound;
     virtual void Update();    /* 0x801c9668 */
     virtual void AnimEnded();    /* 0x801c9b54 */
-    virtual ~Actbf_ExplosiveDeath();
 };
 Actbf_ExplosiveDeath::~Actbf_ExplosiveDeath() {
     if (sound.def && sound.IsAlive()) FxHandle_stop(&sound);

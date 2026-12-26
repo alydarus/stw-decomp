@@ -23,7 +23,7 @@ static inline M44 *getm(const Character *q) {
 }
 static inline void set3(V4 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-void Acta7_Hydra167_Update(O *o) {
+void Update__14Acta7_Hydra167Fv(O *o) {
     V4 d;
     V4 b;
     float w;

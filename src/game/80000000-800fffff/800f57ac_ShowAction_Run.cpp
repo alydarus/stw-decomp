@@ -10,7 +10,7 @@ struct WidgetList { WidgetIterator Begin() const; WidgetIterator End() const; };
 struct Holder { int z; WidgetList l; };
 struct O { Ent *first; Holder *h; };
 extern "C" void Run__6ActionFPvPv(O *, Holder *, Holder *);
-void ShowAction_Run(O *o, Ent *a, Holder *b) {
+extern "C" void Run__10ShowActionFPvPv(O *o, Ent *a, Holder *b) {
     if (o->first) o->first->rel(0);
     else if (o->h) {
         for (WidgetIterator c = o->h->l.Begin(); c.NotEqual(o->h->l.End()); c.__pp()) (*c.Get())->rel(0);

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Act4f_CircleTarget_Update(void *);
 
-void Act4f_CircleTarget_vm1(void *s) {
+void Update__18Act4f_CircleTargetFv(void *s) {
     Act4f_CircleTarget_Update(s);
 }

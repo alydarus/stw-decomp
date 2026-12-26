@@ -16,7 +16,7 @@ extern "C" u8 Entity_is_enabled_with_parents(W *);
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" u32 Rng_int(void *, int);
 /* the entity that stands for this one: 8006a218 returns the result */
-extern "C" void *Ent_MULTI_TRIGGER_GetMapped(O *o) {
+extern "C" void *GetMapped__17Ent_MULTI_TRIGGERFi(O *o) {
     u32 k;
     Mg *m;
     {

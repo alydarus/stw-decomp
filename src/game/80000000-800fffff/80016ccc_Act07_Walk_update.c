@@ -6,6 +6,6 @@ struct Character;
 struct OwnActivity { ActivityData base; };
 void Character_TurnStepSmooth(struct Character *, u8, f32);    /* prototype as in the matched 80018c14 */
 
-void Act07_Walk_update(struct OwnActivity *activity) {
+void Update__10Act07_WalkFv(struct OwnActivity *activity) {
     Character_TurnStepSmooth(activity->base.owner, 0, 0.0f);
 }

@@ -7,7 +7,7 @@ struct VT {
     virtual int v2();
 };
 extern "C" {
-void Ent_DESTRUCTABLE_reset(char **arg0) {
+void reset__16Ent_DESTRUCTABLEFi(char **arg0) {
     ((VT *)arg0)->v2();
 }
 

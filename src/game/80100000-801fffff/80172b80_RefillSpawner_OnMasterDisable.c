@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct Ent61 { u8 x0[0x61]; s8 refilling; } Ent61;
 void Entity_remove_from_update_list(Ent61 *);
-void RefillSpawner_OnMasterDisable(Ent61 *e) {
+void OnMasterDisable__13RefillSpawnerFv(Ent61 *e) {
     Entity_remove_from_update_list(e);
     e->refilling = 0;
 }

@@ -33,7 +33,7 @@ static inline void face(Character *e, f32 yaw)
     e->yaw = yaw;
 }
 
-extern "C" void Actd2_PlantBomb_AnimEnded(Act_801ce7e4 *a)
+extern "C" void AnimEnded__15Actd2_PlantBombFv(Act_801ce7e4 *a)
 {
     if (a->stage != 3) {
         Character *e = a->owner;

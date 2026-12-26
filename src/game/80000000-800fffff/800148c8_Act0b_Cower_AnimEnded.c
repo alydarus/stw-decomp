@@ -6,7 +6,7 @@ struct Rnd { int a, b; };
 extern struct Rnd gRnd;
 extern int Rng_int(struct Rnd *, int);
 extern int Rng_range(struct Rnd *, int, int);
-void Act0b_Cower_AnimEnded(struct Act *a) {
+void AnimEnded__11Act0b_CowerFv(struct Act *a) {
     if (Rng_int(&gRnd, 3)) {
         struct Owner *o = a->o;
         o->t1 = 0.0f;

@@ -4,7 +4,7 @@
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
 void CombatActivity_SetState8(ActivityData *);
-void Act2d_SSSweepSequence_AnimEnded(ActivityData *p) {
+void AnimEnded__21Act2d_SSSweepSequenceFv(ActivityData *p) {
     Character *q;
     s32 base;
     switch (p->owner->anim.clip_id) {

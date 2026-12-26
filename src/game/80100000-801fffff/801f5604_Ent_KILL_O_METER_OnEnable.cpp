@@ -75,7 +75,7 @@ struct VT {
     virtual int v70();
 };
 extern "C" {
-void Ent_KILL_O_METER_OnEnable(char **arg0) {
+void OnEnable__16Ent_KILL_O_METERFi(char **arg0) {
     ((VT *)arg0)->v70();
 }
 

@@ -133,7 +133,7 @@ static inline u32 targetId(LadonManager *g, u32 k) {
     }
     return 0;
 }
-extern "C" void ActLadon_Think(ActLadon *o) {
+extern "C" void Think__8ActLadonFv(ActLadon *o) {
     V4 t;
     V4 va;
     V4 vb;

@@ -4,7 +4,7 @@
 
 typedef signed char s8;
 typedef unsigned char u8;
-extern "C" char D_80323d34[];
+extern "C" char __vt__18Ent_ACT_HYDRA_HEAD[];
 extern "C" char __ct__4Vec4Fv[];
 extern "C" void __ct__14CharacterOrderFii(char *, int, int);
 extern "C" void __construct_array(char *, char *, void *, int, int);
@@ -18,7 +18,7 @@ static inline O *body(O *o, int zi) {
     int z;
     float a, c;
     __ct__14CharacterOrderFii((char *)o, 0x39, 0);
-    o->vt = (void *)D_80323d34;
+    o->vt = (void *)__vt__18Ent_ACT_HYDRA_HEAD;
     __construct_array((char *)o->v, __ct__4Vec4Fv, 0, 0x10, 0x28);
     i = zi;
     a = sda2_m5dc0;

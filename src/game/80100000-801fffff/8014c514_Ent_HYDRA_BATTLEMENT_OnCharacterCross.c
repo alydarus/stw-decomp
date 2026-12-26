@@ -31,7 +31,7 @@ static inline u8 ok(Character *a) {
     if (a->flags233.b1) return 0;
     return 1;
 }
-void Ent_HYDRA_BATTLEMENT_OnCharacterCross(O *o, Character *a) {
+void OnCharacterCross__20Ent_HYDRA_BATTLEMENTFP9CharacterUc(O *o, Character *a) {
     Q *q;
     u8 r;
     Order *b;

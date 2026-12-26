@@ -8,6 +8,6 @@ typedef unsigned char u8;
 typedef struct Ent_KILLZONE Ent_KILLZONE;
 typedef struct Target Target;
 void Ent_KILLZONE_remove_target(Ent_KILLZONE *o, Target *t, u8 force);
-void Ent_KILLZONE_OnCharacterKilled(Ent_KILLZONE *killzone, Target *target) {
+void OnCharacterKilled__12Ent_KILLZONEFi(Ent_KILLZONE *killzone, Target *target) {
     Ent_KILLZONE_remove_target(killzone, target, 1);
 }

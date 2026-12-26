@@ -64,7 +64,7 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
     kind->interfaces[4] = vtable + 0x38;
 }
 
-extern char D_8031b6b0[], D_80316c4c[];    /* class tables: NemesisKind, CharacterKind */
+extern char __vt__11NemesisKind[], D_80316c4c[];    /* class tables: NemesisKind, CharacterKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
 extern void Free__13CharacterMeshFv(SkinMesh *);       /* frees a mesh */
 extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
@@ -76,7 +76,7 @@ extern void __dt__14SharedTexturesFv(TextureFile *, int);
 NemesisKind *__dt__11NemesisKindFv(NemesisKind *kind, short release) {
     SkinMesh *shadow, *second;
     if (kind != 0) {
-        SetVtable(&kind->base, D_8031b6b0);
+        SetVtable(&kind->base, __vt__11NemesisKind);
         __dt__8SkeletonFv(kind->base.skeletons[0], 1);
         Free__13CharacterMeshFv(&kind->standard);
         Release__11TextureFileFv(&kind->textures);

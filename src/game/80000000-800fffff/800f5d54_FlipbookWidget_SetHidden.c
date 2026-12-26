@@ -6,10 +6,10 @@ typedef struct Flipbook {
     int frameTicks;
 } Flipbook;
 
-void Widget_SetHidden(Flipbook *, signed char);
+void SetHidden__6WidgetFUc(Flipbook *, signed char);
 
-void FlipbookWidget_SetHidden(Flipbook *book, signed char value) {
-    Widget_SetHidden(book, value);
+void SetHidden__14FlipbookWidgetFUc(Flipbook *book, signed char value) {
+    SetHidden__6WidgetFUc(book, value);
     book->frameTicks = 0;
     book->frame = 0;
 }

@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 /* saves four bytes of state, low byte first: *room is the space left in the buffer */
 typedef struct { char p0[0x34]; u32 health; } Ent_INANIMATE_OBJECT;
-u8 *Ent_INANIMATE_OBJECT_Save(Ent_INANIMATE_OBJECT *self, u8 *buf, int *room) {
+u8 *Save__20Ent_INANIMATE_OBJECTFPUcPi(Ent_INANIMATE_OBJECT *self, u8 *buf, int *room) {
     *room -= 4;
     buf[0] = self->health;
     buf[1] = self->health >> 8;

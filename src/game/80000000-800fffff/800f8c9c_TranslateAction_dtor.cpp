@@ -1,13 +1,15 @@
 /* TranslateAction_dtor @ 800f8c9c  EXACT with GC/2.7 -O4,s -str pool (clone of template t3.cpp @ 800f506c) */
-#include "match/ctx.h"
-struct V { int a[3]; void *vtbl; };
-extern "C" char __vt__15TranslateAction[];
-extern "C" void __dt__6ActionFv(V *, int);
-extern "C" V *TranslateAction_dtor(V *t, short f) {
-    if (t) {
-        t->vtbl = __vt__15TranslateAction;
-        __dt__6ActionFv(t, 0);
-        if (f > 0) operator delete(t);
-    }
-    return t;
-}
+/* Class table 80323330, written with this source; Run 801035a8. Destructor of Action 800f5024. */
+struct Action {
+    int x0, x4;
+    Action *next;
+    virtual ~Action();
+    virtual void Run(void *, void *);
+};
+
+struct TranslateAction : Action {
+    virtual ~TranslateAction();
+    virtual void Run(void *, void *);
+};
+
+TranslateAction::~TranslateAction() {}

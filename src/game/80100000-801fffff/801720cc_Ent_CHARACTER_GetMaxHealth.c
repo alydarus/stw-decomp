@@ -15,6 +15,6 @@ typedef struct {
     Object_x84_801720cc *actor;
 } Object_801720cc;
 
-s16 Ent_CHARACTER_GetMaxHealth(Object_801720cc *p) {
+s16 GetMaxHealth__13Ent_CHARACTERFv(Object_801720cc *p) {
     return p->actor->stats->max_health;
 }

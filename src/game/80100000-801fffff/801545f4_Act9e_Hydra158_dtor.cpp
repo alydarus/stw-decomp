@@ -10,10 +10,10 @@
  * - .sdata2 (checked by hand): 2.0f r2-0x5d88, 100.0f r2-0x5d78. */
 /* destructor: slot +0x8 of the activity vtable 0x803239d4. The constructor 0x801542ac installs that vtable and stores the activity id 0x9e at +8;
    Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
+/* Class table 803239d4: the class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-
-
+extern "C" {
 struct Arena_801545f4 {
     char pad0[0xcc];
     V4 goal[16];
@@ -21,17 +21,11 @@ struct Arena_801545f4 {
     f32 goal_limit[8];
 };
 
-struct Act_801545f4 {
-    ActivityData base;
-    s8 head;
-};
 
 extern "C" {
-extern char D_803239d4[];
 extern V4 D_803a8a1c;
 extern f32 sda_m7e24;
 extern f32 sda_m7e28;
-Act_801545f4 *__dt__8ActivityFv(Act_801545f4 *a, int del);
 }
 extern "C" Arena_801545f4 *HydraHeads_Get();
 
@@ -47,14 +41,14 @@ static inline void restore_slot(Arena_801545f4 *ar, s8 k)
         ar->goal_limit[k] = 100.0f;
     }
 }
-
-extern "C" Act_801545f4 *Act9e_Hydra158_dtor(Act_801545f4 *a)
-{
-    if (a != 0) {
-        a->base.vtbl = D_803239d4;
-        s8 k = a->head;
-        restore_slot(HydraHeads_Get(), k);
-        __dt__8ActivityFv(a, 0);
-    }
-    return a;
+}
+struct Act9e_Hydra158 : Activity {
+    s8 head;
+    virtual ~Act9e_Hydra158();
+    virtual void Update();       /* 801560f4 */
+    virtual void AnimEnded();    /* 80154504 */
+};
+Act9e_Hydra158::~Act9e_Hydra158() {
+    s8 k = head;
+    restore_slot(HydraHeads_Get(), k);
 }

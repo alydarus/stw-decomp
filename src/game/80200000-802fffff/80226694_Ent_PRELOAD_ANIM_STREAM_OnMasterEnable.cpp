@@ -80,7 +80,7 @@ static inline void preload(Entity_80339BF0 *entity, u32 firstBuffer) {
     entity->busy = 1;
 }
 
-extern "C" void Ent_PRELOAD_ANIM_STREAM_OnMasterEnable(Entity_80339BF0 *entity) {
+extern "C" void OnMasterEnable__23Ent_PRELOAD_ANIM_STREAMFv(Entity_80339BF0 *entity) {
     if (Entity_is_enabled_with_parents(entity)) {
         if (entity->busy == 0) {
             preload(entity, 0);

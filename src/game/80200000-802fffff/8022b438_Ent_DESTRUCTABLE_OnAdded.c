@@ -8,7 +8,7 @@ extern u8 Ent_DESTRUCTABLE_IsPowderKeg(Ent_DESTRUCTABLE *);
 extern int WorldSparks_Start(char *, V3 *, int, int, void *, V3 *);
 extern void FxHandle_play(struct FxHandle *, V4 *);
 static inline void set(V3 *p, float a, float b, float c) { p->x = a; p->y = b; p->z = c; }
-void Ent_DESTRUCTABLE_OnAdded(Ent_DESTRUCTABLE *o) {
+void OnAdded__16Ent_DESTRUCTABLEFv(Ent_DESTRUCTABLE *o) {
     V3 p;
     struct { V3 v; float w; } z4;
     if (Ent_DESTRUCTABLE_IsPowderKeg(o)) {

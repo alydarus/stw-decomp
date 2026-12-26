@@ -24,8 +24,8 @@ struct O {
     char p4e[0x68 - 0x4e];
     Arr<V4, 12> point;
 };
-extern "C" f32 Ent_INANIMATE_OBJECT_GetNearestHitPoint(O *o, const V4 &p, V4 *out);
-f32 Ent_INANIMATE_OBJECT_GetNearestHitPoint(O *o, const V4 &p, V4 *out)
+extern "C" f32 GetNearestHitPoint__20Ent_INANIMATE_OBJECTFv(O *o, const V4 &p, V4 *out);
+f32 GetNearestHitPoint__20Ent_INANIMATE_OBJECTFv(O *o, const V4 &p, V4 *out)
 {
     u8 bi = 12;
     f32 best = 0.0f;

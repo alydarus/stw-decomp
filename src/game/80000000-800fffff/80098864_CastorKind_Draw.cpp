@@ -18,13 +18,13 @@ struct CharacterView {
 struct SingleCharacterKind : CharacterKind {    /* vtable 0x8031B168 */
     char p54[0xf04];
     CharacterView *character;    /* only one at a time */
-    virtual void vf5c();                 /* +5c 0x80098a04 */
     virtual ~SingleCharacterKind();            /* +44 0x80097df8 */
     virtual void Add(Character *);       /* +48 0x80097f64 */
     virtual void Remove(Character *);    /* +4c 0x80098028 */
     virtual void AddExisting(Character *);      /* +50 0x80098088 */
     virtual void Draw();                 /* +54 0x8009809c */
     virtual void DrawShadow();           /* +58 0x80098258 */
+    virtual void vf5c();                 /* +5c 0x80098a04 */
     virtual void UpdateAll();            /* +60 0x800982c4 */
     virtual void vf64();                 /* +64 0x80098a08 */
 };

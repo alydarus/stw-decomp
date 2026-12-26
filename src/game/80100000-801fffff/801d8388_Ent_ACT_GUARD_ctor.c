@@ -18,12 +18,12 @@ typedef struct {
     s32 state, wait_arg;
 } Ent_ACT_GUARD;
 
-extern char D_80331058[];
+extern char __vt__13Ent_ACT_GUARD[];
 extern void __ct__14CharacterOrderFii(Ent_ACT_GUARD *order, int type, int);
 
 Ent_ACT_GUARD *Ent_ACT_GUARD_ctor(Ent_ACT_GUARD *order) {
     __ct__14CharacterOrderFii(order, 0x1B, 0);
-    order->vtbl = D_80331058;
+    order->vtbl = __vt__13Ent_ACT_GUARD;
     order->walk_args[0] = 0.2f;
     order->walk_args[1] = 0.7f;
     order->area = 0;

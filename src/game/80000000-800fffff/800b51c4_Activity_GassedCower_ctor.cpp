@@ -13,7 +13,7 @@ struct CharacterCalls {
 };
 struct O { u16 h; char p2[2]; Character *owner; int id; void *xc; };
 struct OB { Bits8 b; };
-extern "C" char D_80311958[], D_8031c0a0[];
+extern "C" char D_80311958[], __vt__20Activity_GassedCower[];
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
@@ -36,7 +36,7 @@ static inline void init(O *o, Character *a, int z, int one, int n, char *vt) {
 }
 extern "C" O *__ct__20Activity_GassedCowerFP9Character(O *o, Character *a) {
     int k;
-    init(o, a, 0, 1, 0xc4, D_8031c0a0);
+    init(o, a, 0, 1, 0xc4, __vt__20Activity_GassedCower);
     if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
     a->anim.clip_id = 1;
     a->anim.time = 0.0f;

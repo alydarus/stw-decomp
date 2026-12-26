@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_BALLISTA3_UpdateAmmoDisplay(void *);
 
-void Ent_BALLISTA3_OnRemoved(void *o) {
+void OnRemoved__13Ent_BALLISTA3Fv(void *o) {
     Ent_BALLISTA3_UpdateAmmoDisplay(o);
 }

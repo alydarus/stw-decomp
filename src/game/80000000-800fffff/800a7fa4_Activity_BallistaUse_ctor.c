@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u16 h; char p2[2]; Character *owner; int id; void *xc; void *ballista; int saved_health_mode; } O;
 typedef struct { struct Bits8 b; } OB;
-extern char D_80311958[], D_8031bb44[];
+extern char D_80311958[], __vt__20Activity_BallistaUse[];
 extern void SetFlag42__7TacticsFv(Health *);
 extern void Character_HideWeapon(Character *);
 static inline void init(O *o, Character *a, int z, int one) {
@@ -21,7 +21,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->h = __rlwimi(o->h, z, 4, 27, 27);
     o->owner = a;
     o->id = 0xbb;
-    o->xc = D_8031bb44;
+    o->xc = __vt__20Activity_BallistaUse;
 }
 O *__ct__20Activity_BallistaUseFP9CharacterPv(O *o, Character *a, void *v) {
     init(o, a, 0, 1);

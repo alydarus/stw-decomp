@@ -6,7 +6,7 @@
 typedef struct Skeleton { u8 pad[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct { ActivityData base; } T;
 void PowerState_start_lightning(void *);
-void Actd0_PowerAttackRadialSpear_Update(T *t) {
+void Update__28Actd0_PowerAttackRadialSpearFv(T *t) {
     Character *o = t->base.owner;
     AnimClip *e = o->anim.skeleton->anim_data[o->anim.clip_id];
     switch ((int)t->base.flags.half.f6) {

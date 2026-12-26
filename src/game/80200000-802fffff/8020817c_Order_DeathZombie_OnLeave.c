@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef struct { char p0[0x20]; Character *owner; char p24[0x5d - 0x24]; u8 state; } Order_80338204;
-void Order_DeathZombie_OnLeave(Order_80338204 *order) {
+void OnLeave__17Order_DeathZombieFP15EntityInterfaceP14CharacterOrder(Order_80338204 *order) {
     switch (order->state) {
     case 4:
         order->owner->flags236.b2 = 1;

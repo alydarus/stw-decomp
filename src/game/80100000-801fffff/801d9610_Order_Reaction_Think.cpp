@@ -65,7 +65,7 @@ static inline void push(CombatManager *manager)
     manager->active = 1;
 }
 
-extern "C" void Order_Reaction_Think(Reaction *reaction)
+extern "C" void Think__14Order_ReactionFv(Reaction *reaction)
 {
     switch (reaction->mode) {
     case 7:

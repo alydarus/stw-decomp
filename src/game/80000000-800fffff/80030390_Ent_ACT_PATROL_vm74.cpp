@@ -32,6 +32,6 @@ static inline void RemoveBody(Character *c) {
     c->path.flags77.b1 = 0;
     c->path.target = 0;
 }
-extern "C" void Ent_ACT_PATROL_vm74(Ent_ACT_PATROL *o) {
+extern "C" void OnLeave__14Ent_ACT_PATROLFP15EntityInterfaceP14CharacterOrder(Ent_ACT_PATROL *o) {
     RemoveBody(o->owner);
 }

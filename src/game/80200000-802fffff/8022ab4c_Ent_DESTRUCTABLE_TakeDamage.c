@@ -14,7 +14,7 @@ struct Character;
 void SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(struct Ent_DESTRUCTABLE *, struct Character *, f32);
 void Destroy__16Ent_DESTRUCTABLEFP9Character(struct Ent_DESTRUCTABLE *, struct Character *);
 
-void Ent_DESTRUCTABLE_TakeDamage(struct Ent_DESTRUCTABLE *entity, u32 amount, struct Character *by) {
+void TakeDamage__16Ent_DESTRUCTABLEFv(struct Ent_DESTRUCTABLE *entity, u32 amount, struct Character *by) {
     if (amount && entity->counter) {
         if (amount < entity->counter) {
             entity->counter -= amount;

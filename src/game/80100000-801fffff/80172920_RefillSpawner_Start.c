@@ -18,4 +18,4 @@ typedef struct Table4c {
 } Table4c;
 void Entity_remove_from_update_list(Table4c *);
 static inline void fill(Table4c *p, u32 z) { u32 i = z; for (; i < p->state_count; i++) p->states[i] = sda13_m7df7; }
-void RefillSpawner_Start(Table4c *p) { int z = 0; p->spawned_total = z; p->alive_count = z; p->refilling = z; p->first = 1; p->timer = z; fill(p, z); Entity_remove_from_update_list(p); }
+void Start__13RefillSpawnerFv(Table4c *p) { int z = 0; p->spawned_total = z; p->alive_count = z; p->refilling = z; p->first = 1; p->timer = z; fill(p, z); Entity_remove_from_update_list(p); }

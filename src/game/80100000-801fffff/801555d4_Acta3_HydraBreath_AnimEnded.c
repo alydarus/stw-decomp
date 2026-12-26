@@ -3,7 +3,7 @@
 #include "match/ai_character.h"
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void Acta3_HydraBreath_AnimEnded(ActivityData *p) {
+void AnimEnded__17Acta3_HydraBreathFv(ActivityData *p) {
     Character *q;
     s32 base;
     p->flags.half.f2 = 1;

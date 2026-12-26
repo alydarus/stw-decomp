@@ -42,7 +42,7 @@ void EntityManager_trigger(void *mixer, int id, Ent_INANIMATE_OBJECT *s);
 void Ent_INANIMATE_OBJECT_Destroy(Ent_INANIMATE_OBJECT *s);
 }
 
-extern "C" void Ent_INANIMATE_OBJECT_TakeDamage(Ent_INANIMATE_OBJECT *s, u32 damage, Player *p)
+extern "C" void TakeDamage__20Ent_INANIMATE_OBJECTFv(Ent_INANIMATE_OBJECT *s, u32 damage, Player *p)
 {
     u8 i;
 

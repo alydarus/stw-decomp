@@ -32,7 +32,7 @@ static inline void flush(G *g) {
         g->faded_out = 0;
     }
 }
-void Ent_CAMERA_Think(O *o) {
+void Think__10Ent_CAMERAFv(O *o) {
     if (D_803a87cc[0]) {
         if (sda13_m6b70 != o) {
             Entity_remove_from_update_list(o);

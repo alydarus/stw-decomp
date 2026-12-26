@@ -7,12 +7,12 @@ struct EntityInterface : EntityBase {
     virtual void f1();
     EntityInterface() { a4 = 0; a6 = 0; a8 = 0; ac = 0; a10 = 0; b12a = 1; b12b = 1; }
 };
-struct C2 : EntityInterface {
+struct Order : EntityInterface {
     int x18; unsigned char b1c_a : 1, b1c_b : 1, b1c_c : 1, b1c_d : 5; char pad1d[3];
     virtual void f2();
-    C2() { x18 = 67; b1c_a = 1; b1c_c = 0; }
+    Order() { x18 = 67; b1c_a = 1; b1c_c = 0; }
 };
-struct CharacterOrder : C2 {
+struct CharacterOrder : Order {
     int x20, x24, x28; int a2c[6]; short b44[6]; int x50;
     virtual void f3();
     CharacterOrder() {
@@ -20,9 +20,9 @@ struct CharacterOrder : C2 {
         for (signed char i = 0; i < 6; i++) { a2c[i] = 1; b44[i] = 0; }
     }
 };
-struct D_80313f40 : CharacterOrder {
+struct NamedOrder : CharacterOrder {
     char p54[4]; int f58;
     virtual void f4();
-    D_80313f40();
+    NamedOrder();
 };
-D_80313f40::D_80313f40() { f58 = 0; }
+NamedOrder::NamedOrder() { f58 = 0; }

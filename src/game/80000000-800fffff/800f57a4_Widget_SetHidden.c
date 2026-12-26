@@ -8,6 +8,6 @@ typedef struct Widget {
     u8 second;
 } Widget;
 
-void Widget_SetHidden(Widget *widget, u8 hidden) {
+void SetHidden__6WidgetFUc(Widget *widget, u8 hidden) {
     widget->hidden = hidden;
 }

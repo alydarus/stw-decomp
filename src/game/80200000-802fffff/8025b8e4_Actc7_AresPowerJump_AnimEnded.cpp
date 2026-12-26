@@ -5,7 +5,7 @@
 #include "match/G2/act3.h"
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct A1 : Activity { A1(); };
-extern "C" void Actc7_AresPowerJump_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__19Actc7_AresPowerJumpFv(A1 *a) {
     Character *o = a->owner;
     if (o->anim.clip_id != 0x1a) {
         loop(o, 0x1a);

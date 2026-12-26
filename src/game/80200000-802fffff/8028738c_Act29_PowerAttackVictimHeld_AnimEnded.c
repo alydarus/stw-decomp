@@ -8,7 +8,7 @@ typedef struct Act { ActivityData base; } Act;
 extern const f32 sda2_m2bcc;
 void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 
-void Act29_PowerAttackVictimHeld_AnimEnded(Act *p) {
+void AnimEnded__27Act29_PowerAttackVictimHeldFv(Act *p) {
     Character *o = p->base.owner;
     switch (o->anim.clip_id) {
     case 0:

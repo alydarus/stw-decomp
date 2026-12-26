@@ -28,7 +28,7 @@ static inline int rnd(float x) {
     return (int)(x - 0.5f);
 }
 #define WRAP(x) ((x) - 6.2831855f * (float)rnd((x) / 6.2831855f))
-extern "C" void Act61_FireThrowTwoPart_Update(O *o) {
+extern "C" void Update__22Act61_FireThrowTwoPartFv(O *o) {
     Character *a;
     V3 *p;
     f32 ang, w, d, m, r;

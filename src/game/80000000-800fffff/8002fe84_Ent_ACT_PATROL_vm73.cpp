@@ -38,7 +38,7 @@ static inline void SetIdle(Character *c) {
     c->walk_activity = 211;
     c->walk_state = 0;
 }
-extern "C" void Ent_ACT_PATROL_vm73(Ent_ACT_PATROL *o) {
+extern "C" void OnEnter__14Ent_ACT_PATROLFP15EntityInterface(Ent_ACT_PATROL *o) {
     RemoveBody(o->owner);
     SetIdle(o->owner);
 }

@@ -4,7 +4,7 @@
 
 #include "match/G3/act.h"
 struct A1 : Activity { char p10[0x44 - 0x10]; u8 x44, missed, blocked; A1(); };
-extern "C" void Act2e_SSCenteredAttack_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__22Act2e_SSCenteredAttackFv(A1 *a) {
     if (a->x44 || a->missed || a->blocked) {
         ((BF *)a)->f5 = 1;
         ((BF *)a)->f6 = 1;

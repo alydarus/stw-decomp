@@ -1,13 +1,15 @@
 /* UnlockAction_dtor @ 800fbd34  EXACT with GC/2.7 -O4,s -str pool (clone of template t3.cpp @ 800f506c) */
-#include "match/ctx.h"
-struct V { int a[3]; void *vtbl; };
-extern "C" char __vt__12UnlockAction[];
-extern "C" void __dt__6ActionFv(V *, int);
-extern "C" V *UnlockAction_dtor(V *t, short f) {
-    if (t) {
-        t->vtbl = __vt__12UnlockAction;
-        __dt__6ActionFv(t, 0);
-        if (f > 0) operator delete(t);
-    }
-    return t;
-}
+/* Class table 80322e38, written with this source; Run 800f5a8c. Destructor of Action 800f5024. */
+struct Action {
+    int x0, x4;
+    Action *next;
+    virtual ~Action();
+    virtual void Run(void *, void *);
+};
+
+struct UnlockAction : Action {
+    virtual ~UnlockAction();
+    virtual void Run(void *, void *);
+};
+
+UnlockAction::~UnlockAction() {}

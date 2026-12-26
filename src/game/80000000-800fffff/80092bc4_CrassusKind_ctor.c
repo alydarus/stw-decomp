@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { int a, b; } I2;
-extern char D_8031b648[];
+extern char __vt__11CrassusKind[];
 extern char D_80316cc4[];
 extern char D_80316cd0[];
 extern char D_80318280[];
@@ -54,7 +54,7 @@ CrassusKind *CrassusKind_ctor(CrassusKind *p) {
     char a[0x80];
     char b[0x80];
     __ct__19SingleCharacterKindFiii(&p->single, 0x10, 1, 0);
-    SetVtable(&p->single.base, D_8031b648);
+    SetVtable(&p->single.base, __vt__11CrassusKind);
     p->shield.on = 0;
     __ct__13CharacterMeshFv(&p->shield.standard);
     __ct__13CharacterMeshFv(&p->shield.shiney);

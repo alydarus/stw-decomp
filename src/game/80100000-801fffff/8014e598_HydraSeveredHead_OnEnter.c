@@ -6,7 +6,7 @@
 /* registers the part with the owner (80155e18): type 0x26 in mother_severed_head (slot 7), else in the next of the
  * seven places of severed_head */
 HydraHeads *HydraHeads_Get(void);
-void HydraSeveredHead_OnEnter(HydraSeveredHead *p) {
+void OnEnter__16HydraSeveredHeadFP15EntityInterface(HydraSeveredHead *p) {
     Character *o = p->host;
     HydraHeads *m = HydraHeads_Get();
     s8 v;

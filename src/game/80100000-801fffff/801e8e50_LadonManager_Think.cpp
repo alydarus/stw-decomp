@@ -34,7 +34,7 @@ extern "C" u8 Entity_parent_allows(Obj *o);
 extern "C" void LadonManager_update_phase(Obj *o);
 extern "C" int LadonDecays_Start(Snd *s, int n, Chr *c, f32 vol);
 
-extern "C" void LadonManager_Think(Obj *o) {
+extern "C" void Think__12LadonManagerFv(Obj *o) {
     if (Entity_parent_allows(o) && !o->flags.f80) {
         o->flags.f04 = sda_m7708->activity_id == 0xbb;
         D_80448bc0.x753.f40 = o->flags.f04;

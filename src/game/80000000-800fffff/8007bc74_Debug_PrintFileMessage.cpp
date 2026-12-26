@@ -9,14 +9,15 @@ typedef struct { char c[0x1000]; } BUF;
 extern const BUF D_802f23c8;
 extern W *sda_m7478;
 extern char D_802f33c8[];
-extern char *D_80317ff8[];
 extern "C" int vsprintf(char *, const char *, va_list);
 extern "C" void fputs(char *, W *);
 extern "C" void fflush(W *);
 extern "C" void OSReport(const char *, ...);
 extern "C" char *fn_802cd05c(char *, char *);
 /* earlier strings of this TU's pool (bytes at 802f33c8), so the literals below sit at their DOL pool offsets */
-const char *D_tu_strings[] = {"PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "File not found: ian", "File not found: levdata.pak", ".BIN", "/Japanese/", "gendata.pak", "File not found: DATA/SOUND", "File not found: /DATA/SOUND", "dtk", "3D sample", "v.check_validity() Failed", "ok Failed"};
+const char *D_tu_strings[] = {"PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"};
+/* looked for in every message; what the search finds is not used */
+char *D_80317ff8[12] = {"File not found: ian", "File not found: levdata.pak", ".BIN", "/Japanese/", "gendata.pak", "File not found: DATA/SOUND", "File not found: /DATA/SOUND", "dtk", "3D sample", "v.check_validity() Failed", "ok Failed", 0};
 inline static int lower(signed char c){ bool up = c >= 'A' && c <= 'Z'; return up ? c + 0x20 : c; }
 inline static int find(signed char *s, signed char *sub)
 {

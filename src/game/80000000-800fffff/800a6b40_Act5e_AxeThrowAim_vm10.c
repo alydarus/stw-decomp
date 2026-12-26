@@ -6,7 +6,7 @@
 typedef struct OwnActivity { u16 flags; Character *owner; int id; } OwnActivity;
 void MatrixBlock_StartClip(void *, void *);
 
-void fn_800a6b40(OwnActivity *activity) {
+void AnimEnded__17Act5e_AxeThrowAimFv(OwnActivity *activity) {
     void *anim;
     Character *owner = activity->owner;
     owner->anim.time = 0.0f;

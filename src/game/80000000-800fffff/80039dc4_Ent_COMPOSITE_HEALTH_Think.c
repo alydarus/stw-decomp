@@ -26,7 +26,7 @@ static inline u8 valid(P *p) {
     else r = 1;
     return r;
 }
-void Ent_COMPOSITE_HEALTH_Think(O *o) {
+void Think__20Ent_COMPOSITE_HEALTHFv(O *o) {
     u8 f;
     Character *e;
     int sum;

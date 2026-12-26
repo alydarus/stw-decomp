@@ -109,7 +109,7 @@ static inline void copy_alliance(Character *dst, Character *src) {
     }
 }
 
-extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
+extern "C" void Think__21Ent_ACT_DETECT_DAMAGEFv(O *o) {
     if (o->entity == 0 && !fn_80036020(o)) {
         return;
     }

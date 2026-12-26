@@ -3,6 +3,6 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, s32);
 
-void Ent_RADAR_DOTS_Trigger(void *arg0) {
+void Trigger__14Ent_RADAR_DOTSFP15EntityInterface(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_enabled_with_parents(arg0) == 0);
 }

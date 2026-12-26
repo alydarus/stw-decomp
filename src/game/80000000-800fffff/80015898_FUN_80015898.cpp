@@ -79,20 +79,20 @@ struct Activity {
     virtual void v0();
     Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
-struct Jump : Activity {
+struct Act37_Jump : Activity {
     int x10;
     int x14;
     int x18;
     Flags x1c;
     int x20;
-    Jump(Character *a, const V4 &p);
+    Act37_Jump(Character *a, const V4 &p);
     virtual void v0();
 };
 extern "C" {
 void SoundSystem_PlayCharacterSound(Character *, int, int);
 void Tactics_NotifyAttackAllowed(void *, int, int);
 }
-Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
+Act37_Jump::Act37_Jump(Character *a, const V4 &p) : Activity(a, 0x37)
 {
     x14 = 0;
     x18 = 0;

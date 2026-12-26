@@ -3,7 +3,7 @@
 #include "match/C/ctx_C.h"
 extern char D_8035B330[];
 void *EntityManager_get_entity_mapped(void *, s32);
-void *Ent_POSITION_MARKER_GetNextMarker(const char *arg0) {
+void *vm58__19Ent_POSITION_MARKERFv(const char *arg0) {
     u32 temp_r4;
 
     temp_r4 = M2C_CFIELD(arg0, u32 *, 0x24);

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK OnMasterEnable__11TriggerAreaFv(void *);
 
-void Ent_CA_ZONE_OnMasterEnable(void *trigger) {
+void OnMasterEnable__11Ent_CA_ZONEFv(void *trigger) {
     OnMasterEnable__11TriggerAreaFv(trigger);
 }

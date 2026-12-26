@@ -8,7 +8,7 @@
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 
-void Actc6_SpawnClones_AnimEnded(ActivityData *activity)
+void AnimEnded__17Actc6_SpawnClonesFv(ActivityData *activity)
 {
     Character *owner = activity->owner;
 

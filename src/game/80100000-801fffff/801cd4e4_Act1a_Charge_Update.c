@@ -57,7 +57,7 @@ inline static u8 chk(O *o)
   return 1;
 }
 
-void Act1a_Charge_Update(O *o)
+void Update__12Act1a_ChargeFv(O *o)
 {
   f32 w;
   Character *x;

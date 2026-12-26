@@ -5,8 +5,9 @@ s32 sda13_m61a8;
 s32 sda13_m7af0 = -1;
 char *sda13_m61b0;
 extern s32 sda_m61ac;
-extern char D_8044e550[];
-extern char D_80450c60[];
+/* the free blocks of the memory: first address and end; at most 2,500 at a time (nothing tests the limit) */
+u32 D_8044e550[2500];
+u32 D_80450c60[2500];
 void *OSAllocFromHeap(s32, s32);
 s32 OSCheckHeap(M2C_UNK);
 

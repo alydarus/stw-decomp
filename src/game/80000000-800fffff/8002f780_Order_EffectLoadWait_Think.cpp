@@ -48,7 +48,7 @@ struct Act_8002f780 {
     }
 };
 
-extern "C" void Order_EffectLoadWait_Think(Act_8002f780 *a)
+extern "C" void Think__10NamedOrderFv(Act_8002f780 *a)
 {
     if (a->owner->activity.data.flags.half.f2 || a->owner->activity.data.flags.half.f1) {
         Character *c = a->owner;

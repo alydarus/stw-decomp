@@ -6,7 +6,7 @@ void Character_ClearUseObject(Climber *);
 u8 Entity_is_enabled(Ladder *);
 void Ent_LADDER_mount(Ladder *, Climber *);
 
-void Ent_LADDER_OnCharacterCross(Ladder *ladder, Climber *c, u8 enter) {
+void OnCharacterCross__10Ent_LADDERFP9CharacterUc(Ladder *ladder, Climber *c, u8 enter) {
     if ((Entity_is_enabled(ladder) != 0) && (c != NULL)) {
         if (c->char_type == 0) {
             Character_ClearUseObject(c);

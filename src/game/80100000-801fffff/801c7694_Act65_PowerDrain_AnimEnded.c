@@ -4,7 +4,7 @@
 typedef struct Act65 { Bits8 act_flags; u8 x1[3]; Character *owner; u8 x8[0x29 - 8]; u8 done; } Act65;
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void Act65_PowerDrain_AnimEnded(Act65 *p) {
+void AnimEnded__16Act65_PowerDrainFv(Act65 *p) {
     Character *q;
     s32 base;
     if (p->done != 0) {

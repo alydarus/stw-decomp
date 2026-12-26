@@ -51,7 +51,7 @@ struct VT {
     virtual unsigned char v46();
 };
 extern "C" {
-bool DeathfogBomb_IsFriendOfPlayer(char **arg0) {
+bool IsFriendOfPlayer__12DeathfogBombFv(char **arg0) {
     return ((VT *)arg0)->v46() == 0;
 }
 

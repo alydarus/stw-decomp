@@ -14,8 +14,8 @@ extern "C" void *D_8031c408[];
 extern "C" u8 Ent_BOSS_MONITOR_is_new_clip(O *);
 extern "C" void fn_8015f5bc(void *);
 extern "C" void FindActor__15AnimSoundEntityFv(O *);
-extern "C" void Ent_BOSS_MONITOR_Think(O *o);
-void Ent_BOSS_MONITOR_Think(O *o) {
+extern "C" void Think__16Ent_BOSS_MONITORFv(O *o);
+void Think__16Ent_BOSS_MONITORFv(O *o) {
     if (o->wait > 0) {
         o->wait--;
         return;

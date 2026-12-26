@@ -78,7 +78,7 @@ struct VT {
     virtual int v73();
 };
 extern "C" {
-void fn_801f6848(char **arg0) {
+void OnEnable__15Ent_RADAR_PULSEFi(char **arg0) {
     ((VT *)arg0)->v73();
 }
 

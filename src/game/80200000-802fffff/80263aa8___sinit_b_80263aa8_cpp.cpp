@@ -69,3 +69,6 @@ R_14 D_80449988[4] = {
     R_14(13, V4(-0.15f, 0.0f, 0.0f)), R_14(14, V4(-0.15f, 0.0f, 0.0f)), R_14(15, V4(-0.15f, 0.0f, 0.0f)),
     R_14(-1, V4(0.0f, 0.0f, 0.0f)),
 };
+
+/* the lists that AresFire_Start and _Update walk through, closed by 0 */
+extern "C" R_14 *D_8033e234[4] = { D_804498ac, D_80449938, D_80449988, 0 };

@@ -2,6 +2,6 @@
    In the class table at 0x8032e5c0. */
 typedef struct { char p0[0x1a0]; int shotsLeft; } Object;
 
-int Ent_BALLISTA3_GetAmmo(Object *o) {
+int GetHealth__13Ent_BALLISTA3Fv(Object *o) {
     return o->shotsLeft * 10 + 1;
 }

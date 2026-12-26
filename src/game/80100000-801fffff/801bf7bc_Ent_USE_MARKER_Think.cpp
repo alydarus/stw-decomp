@@ -24,7 +24,7 @@ static inline void fade(O *o) {
     if (o->alpha > 2) o->alpha -= 2;
     else o->alpha = 0;
 }
-extern "C" void Ent_USE_MARKER_Think(O *o) {
+extern "C" void Think__14Ent_USE_MARKERFv(O *o) {
     if (Entity_is_enabled_with_parents(o) && Entity_get_target(o)->vis(sda_m7708) && D_804575a0[0] == 0) {
         V3 d;
         V3 *pd = &d;

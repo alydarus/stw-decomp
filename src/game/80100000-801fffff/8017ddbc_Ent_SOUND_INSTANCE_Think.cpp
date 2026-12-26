@@ -57,7 +57,7 @@ extern "C" int Rng_int(int *rng, int max);
 extern "C" void Entity_set_enabled(T8017ddbc *e, int en);
 extern "C" void Entity_trigger_target_as_self(T8017ddbc *e);
 
-extern "C" void Ent_SOUND_INSTANCE_Think(T8017ddbc *t) {
+extern "C" void Think__18Ent_SOUND_INSTANCEFv(T8017ddbc *t) {
     if (t->flags.f20) {
         if (t->spread) {
             int r = Rng_int(&sda_m6630, t->spread * 2);

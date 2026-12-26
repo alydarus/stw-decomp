@@ -13,7 +13,7 @@ extern char world_803c76ec[];
 void Projectiles_Reset(void *);
 void EffectSet_stop_bomb(void *);
 void Order_Death_Think(Order_DeathSejanus *);
-void Order_DeathSejanus_Think(Order_DeathSejanus *order) {
+void Think__18Order_DeathSejanusFv(Order_DeathSejanus *order) {
     Character *owner = order->owner;
     if (owner->death_trigger_pending == 0 && owner->flags233.b3 && order->stopped == 0) {
         EffectSet_stop_bomb(D_803D5988);

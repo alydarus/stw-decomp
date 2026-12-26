@@ -34,18 +34,18 @@ struct EntityInterface : EntityBase {    /* vtable 0x80316CF0; its other virtual
     EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
     virtual ~EntityInterface();
 };
-struct Entity_80311D24 : EntityInterface {    /* vtable 0x80311D24 */
+struct Order : EntityInterface {    /* vtable 0x80311D24 */
     int x14;
     int type;
     u8 x1ca : 1, x1cb : 1, x1cc : 1;
-    Entity_80311D24(int type_) : type(type_) { x1ca = 1; x1cc = 0; }
-    virtual ~Entity_80311D24();
+    Order(int type_) : type(type_) { x1ca = 1; x1cc = 0; }
+    virtual ~Order();
 };
-struct SquadAct : Entity_80311D24 {    /* vtable 0x8032B2B8 */
+struct SquadAct : Order {    /* vtable 0x8032B2B8 */
     int managerId;
     struct SquadManager *manager;
     u8 x28;
-    SquadAct(int type_) : Entity_80311D24(type_) { x28 = 0; manager = 0; }
+    SquadAct(int type_) : Order(type_) { x28 = 0; manager = 0; }
     virtual ~SquadAct();
 };
 struct SquadAct_IDLE : SquadAct {    /* vtable 0x8033ECDC */

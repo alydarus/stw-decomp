@@ -5,6 +5,6 @@
 /* Ent_LADDER_set_open(ladder, 0): the four-way switch at 801d7d60 with case 0 (both flags at +0x9c and +0xa0 set). */
 typedef struct Ent_LADDER Ent_LADDER;
 void Ent_LADDER_set_open(Ent_LADDER *ladder, int mode);
-void Ent_LADDER_ladder_on(Ent_LADDER *ladder) {
+void ladder_on__10Ent_LADDERFi(Ent_LADDER *ladder) {
     Ent_LADDER_set_open(ladder, 0);
 }

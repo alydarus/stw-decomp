@@ -3,7 +3,7 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, M2C_UNK);
 
-void Ent_PRELOAD_ANIM_STREAM_Trigger(void *arg0) {
+void Trigger__23Ent_PRELOAD_ANIM_STREAMFP15EntityInterface(void *arg0) {
     if (Entity_is_enabled_with_parents(arg0) == 0) {
         Entity_set_enabled(arg0, 1);
         return;

@@ -2,25 +2,18 @@
 /* Class: the loader switch of 80067ad0 sends entity type 95 to 8026d174, which builds this class (vtable
    803127e8); the Xbox build names type 95 ET_ACT_DETECT_DAMAGE; its think refills the health and reads the last
    hitter. dtor: slot +0x7c. */
+/* Class table 803127e8: the class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
-struct S { void *vt; int a; int b; int c; };
-extern "C" char D_803127E8[], D_803145BC[], D_80311D24[], D_80316CF0[];
-extern "C" void Memory_Free(S *);
-extern "C" S *Ent_ACT_DETECT_DAMAGE_dtor(S *t, short f) {
-    if (t) {
-        t->vt = D_803127E8;
-        if (t) {
-            t->vt = D_803145BC;
-            if (t) {
-                t->vt = D_80311D24;
-                if (t) {
-                    t->vt = D_80316CF0;
-                    t->b = 0;
-                    t->c = 0;
-                }
-            }
-        }
-        if (f > 0) Memory_Free(t);
-    }
-    return t;
-}
+#include "include/shared/order_chain.h"
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
+
+struct Ent_ACT_DETECT_DAMAGE : CharacterOrder {
+    virtual ~Ent_ACT_DETECT_DAMAGE();
+    virtual void ResetState();                        /* +94 80035cec */
+    virtual void Think();                             /* +120 80035d04 */
+    virtual void OnEnter(EntityInterface *);          /* +124 8003a474 */
+    virtual void OnLeave(EntityInterface *, CharacterOrder *);/* +128 8003a478 */
+    virtual void OnDamage(EntityInterface *, int, int, EntityInterface *);/* +138 800360fc */
+};
+Ent_ACT_DETECT_DAMAGE::~Ent_ACT_DETECT_DAMAGE() {}

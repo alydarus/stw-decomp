@@ -18,7 +18,7 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 static inline float ang(Character *me, Character *tg) { return (float)atan2(tg->pos.x - me->pos.x, tg->pos.z - me->pos.z); }
-void Act5e_AxeThrowAim_Update(O *o) {
+void Update__17Act5e_AxeThrowAimFv(O *o) {
     Character *tg;
     Character *a;
     a = o->base.owner;

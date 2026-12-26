@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK EnabledChanged__15AnimSoundEntityFv(void *);
 
-void Ent_BOSS_MONITOR_OnEnable(void *arg0) {
+void OnEnable__16Ent_BOSS_MONITORFi(void *arg0) {
     EnabledChanged__15AnimSoundEntityFv(arg0);
 }

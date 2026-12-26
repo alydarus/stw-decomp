@@ -112,7 +112,7 @@ struct Acta3_HydraBreath {
     }
 };
 
-extern "C" void Acta3_HydraBreath_Update(Acta3_HydraBreath *o)
+extern "C" void Update__17Acta3_HydraBreathFv(Acta3_HydraBreath *o)
 {
     f32 dz, dx, dy;
     if (!o->done) {

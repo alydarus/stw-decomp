@@ -3,6 +3,6 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK Entity_set_enabled(void *, s32);
 
-void Ent_MOCAP_ENTITY_Trigger(void *arg0) {
+void Trigger__16Ent_MOCAP_ENTITYFP15EntityInterface(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_enabled_with_parents(arg0) == 0);
 }

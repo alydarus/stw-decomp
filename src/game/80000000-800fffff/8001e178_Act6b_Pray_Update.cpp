@@ -49,7 +49,7 @@ static inline f32 wrap(f32 a) { return a - 6.2831855f * round_f(a / 6.2831855f);
 
 struct Act6b_Pray { ActivityData base; EntityInterface *target; f32 time; u8 done; };
 
-extern "C" void Act6b_Pray_Update(Act6b_Pray *t)
+extern "C" void Update__10Act6b_PrayFv(Act6b_Pray *t)
 {
     AnimClip *ad = (AnimClip *)t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
     t->time += D_80360434.dt;

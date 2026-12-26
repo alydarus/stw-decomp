@@ -112,7 +112,7 @@ static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (i
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline bool Has(PlayerProgress *h) { bool b = h->x0.b0; return b; }
 static inline f32 Heading(Character *e) { bool b = Has(e->progress); if (b) return e->progress->heading; return e->yaw; }
-struct Leap2 : Activity {
+struct Act1e_Roll : Activity {
     V4 tgt;
     V4 dst;
     u8 has;
@@ -120,10 +120,10 @@ struct Leap2 : Activity {
     u8 x32;
     u8 x33;
     f32 x34;
-    Leap2(Character *c, Character *t, f32);    /* 8001ef88 restores f1 for this call (8001efc8); the constructor does not read it */
+    Act1e_Roll(Character *c, Character *t, f32);    /* 8001ef88 restores f1 for this call (8001efc8); the constructor does not read it */
     virtual void v0();
 };
-Leap2::Leap2(Character *c, Character *t, f32) : Activity(c, 30) {
+Act1e_Roll::Act1e_Roll(Character *c, Character *t, f32) : Activity(c, 30) {
     f32 ang = 3.1415927f;
     has = 0;
     c->state30c.b2 = 1;

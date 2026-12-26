@@ -1,47 +1,15 @@
 /* 8022a320 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__14HittableObjectFv */
 //CPP
+/* Class table 8033aa88: the class declares its destructor first, so the compiler writes the table with this source. */
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/hittable_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
-
-/* class, field and method names are guesses from use; names and comments with an address come from the DOL */
-typedef unsigned char u8;
-typedef unsigned short u16;
-/* vtable 0x80316cf0; unnamed virtual functions are called by their table offset */
-struct EntityInterface : EntityBase {
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() {
-        x8 = 0;
-        parent = 0;
-    }
-    u16 target_id, uid;
-    void *x8;
-    EntityInterface *parent;
-    u16 set_control_id;
-    u8 ent_flags;
-};
-/* vtable 0x8031b858, destructor 0x8009a544 */
-struct UpdateListEntity : EntityInterface {
-    virtual ~UpdateListEntity() {}
-    UpdateListEntity *prev, *next;
-    u8 active;
-};
-struct Effect { virtual ~Effect(); };
-/* vtable 0x8033aa88 */
-struct HittableObject : UpdateListEntity {
-    char p20[0x38 - 0x20];
-    Effect *effect;
-    virtual ~HittableObject();
-};
+struct HitEffect { virtual ~HitEffect(); };
 HittableObject::~HittableObject() {
     if (effect) {
         delete effect;
         effect = 0;
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AT(EntityInterface, ent_flags, Shared_Entity, ent_flags));

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_MOCAP_ENTITY_EnabledChanged(void *);
 
-void Ent_MOCAP_ENTITY_OnMasterEnable(void *t) {
+void OnMasterEnable__16Ent_MOCAP_ENTITYFv(void *t) {
     Ent_MOCAP_ENTITY_EnabledChanged(t);
 }

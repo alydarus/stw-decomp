@@ -60,7 +60,7 @@ static inline f32 dist2(const V *a, const V *b)
     return dx * dx + dy * dy + dz * dz;
 }
 
-extern "C" void Ent_VOICEOVER_Think(Cue *c)
+extern "C" void Think__13Ent_VOICEOVERFv(Cue *c)
 {
     Character *who;
     if (sda_m6888 == 0) {

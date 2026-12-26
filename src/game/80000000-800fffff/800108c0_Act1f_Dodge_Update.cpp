@@ -107,7 +107,7 @@ struct O_800108c0 {
     f32 heading;
 };
 
-extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
+extern "C" void Update__11Act1f_DodgeFv(O_800108c0 *activity)
 {
     AnimClip *cur = activity->base.owner->anim.skeleton->anim_data[activity->anim];
     u8 repeat;

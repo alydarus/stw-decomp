@@ -2,7 +2,7 @@
 #include "match/ent_destructable.h"
 extern DestructableKind *sda13_m64a0;
 unsigned char Entity_is_enabled_with_parents(Ent_DESTRUCTABLE *);
-int Ent_DESTRUCTABLE_IsPassable(Ent_DESTRUCTABLE *self) {
+int IsPassable__16Ent_DESTRUCTABLEFv(Ent_DESTRUCTABLE *self) {
     if (self->health == 0) {
         const u8 *blocks = &sda13_m64a0[self->setup.kind].blocks_when_broken;
         return *blocks == 0;

@@ -3,4 +3,4 @@
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
 typedef struct { char p0[0x24]; Vec4 pos; } Ent_TYPE_118;
-Vec4 *Ent_SHOOTER_GetPosition(Ent_TYPE_118 *self) { return &self->pos; }
+Vec4 *GetPosition__11Ent_SHOOTERFv(Ent_TYPE_118 *self) { return &self->pos; }

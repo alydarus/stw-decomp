@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Pickup_stop_effects(void *);
 
-void Pickup_OnMasterDisable(void *o) {
+void OnMasterDisable__6PickupFv(void *o) {
     Pickup_stop_effects(o);
 }

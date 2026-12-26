@@ -66,7 +66,7 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
     kind->interfaces[4] = vtable + 0x38;
 }
 
-extern char D_8031b5e0[];                  /* class table of BeowulfKind */
+extern char __vt__11BeowulfKind[];                  /* class table of BeowulfKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
 extern void Free__13CharacterMeshFv(SkinMesh *);       /* frees a mesh */
 extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
@@ -76,7 +76,7 @@ extern void __dt__19SingleCharacterKindFv(SingleCharacterKind *, int);    /* ~Si
 BeowulfKind *__dt__11BeowulfKindFv(BeowulfKind *kind, short release) {
     SkinMesh *shadow, *second;
     if (kind != 0) {
-        SetVtable(&kind->single.base, D_8031b5e0);
+        SetVtable(&kind->single.base, __vt__11BeowulfKind);
         Free__13CharacterMeshFv(&kind->axe.standard);
         Free__13CharacterMeshFv(&kind->axe.shiney);
         Free__13CharacterMeshFv(&kind->axe.metallic);

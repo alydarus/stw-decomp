@@ -17,7 +17,7 @@ void StopwatchDisplay_SetStopwatch(void *, Ent_STOPWATCH *);
 void StopwatchDisplay_ShowZero(void *);
 void StopwatchDisplay_Hide(void *);
 
-void Ent_STOPWATCH_EnabledChanged(Ent_STOPWATCH *watch) {
+void EnabledChanged__13Ent_STOPWATCHFv(Ent_STOPWATCH *watch) {
     if (Entity_is_enabled_with_parents(watch)) {
         StopwatchDisplay_Hide(sda13_m7504->clock);
         StopwatchDisplay_SetStopwatch(sda13_m7504->clock, watch);

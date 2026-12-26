@@ -78,7 +78,7 @@ struct VT {
     virtual int v73();
 };
 extern "C" {
-void fn_801f5d50(char **arg0) {
+void OnDisable__13Ent_STOPWATCHFi(char **arg0) {
     ((VT *)arg0)->v73();
 }
 

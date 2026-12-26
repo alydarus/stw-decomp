@@ -8,7 +8,7 @@ extern u8 Entity_is_enabled(Ballista3 *);
 extern void Ent_BALLISTA3_Mount(Ballista3 *, void *);
 extern void Ent_BALLISTA3_Dismount(Ballista3 *, void *);
 extern u8 Ent_BALLISTA3_IsEmpty(Ballista3 *);
-void Ent_BALLISTA3_Use(Ballista3 *ballista, void *user) {
+void Use__13Ent_BALLISTA3FP15EntityInterfaceUc(Ballista3 *ballista, void *user) {
     if (Entity_is_enabled(ballista)) {
         if (!ballista->hidden) {
             switch (Ent_BALLISTA3_IsEmpty(ballista)) {

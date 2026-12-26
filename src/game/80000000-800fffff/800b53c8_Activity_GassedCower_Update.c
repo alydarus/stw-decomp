@@ -12,7 +12,7 @@ typedef struct {
     Character *owner;
 } OwnActivity;
 
-void Activity_GassedCower_Update(OwnActivity *a) {
+void Update__20Activity_GassedCowerFv(OwnActivity *a) {
     if (a->owner->anim.time > 0.25f) {
         a->flags.b2 = 1;
         a->flags.b1 = 1;

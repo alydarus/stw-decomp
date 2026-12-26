@@ -37,7 +37,7 @@ static inline void setang(Character *e, float v) {
     if (e->yaw != v) e->yaw_changed = 1;
     e->yaw = v;
 }
-void Act1a_Charge_AnimEnded(S *s) {
+void AnimEnded__12Act1a_ChargeFv(S *s) {
     Character *e;
     s->f48.b1 = 0;
     s->f48.b2 = 0;

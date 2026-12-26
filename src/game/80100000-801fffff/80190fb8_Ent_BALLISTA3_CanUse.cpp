@@ -42,4 +42,4 @@ static inline bool can_take(O *o, void *p)
     return res;
 }
 
-extern "C" bool Ent_BALLISTA3_CanUse(O *o, void *p) { return can_take(o, p); }
+extern "C" bool CanUse__13Ent_BALLISTA3FPv(O *o, void *p) { return can_take(o, p); }

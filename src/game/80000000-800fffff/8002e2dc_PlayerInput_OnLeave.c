@@ -10,7 +10,7 @@ extern char D_803A871C[];
 void Score_StopClock(Score *score);
 void CameraState_DropSpecialMode(char *);
 
-void PlayerInput_OnLeave(Order *o) {
+void OnLeave__11PlayerInputFP15EntityInterfaceP14CharacterOrder(Order *o) {
     Score_StopClock(&o->owner->progress->score);
     if (D_804575A0.cur != 0) {
         CameraState_DropSpecialMode(D_803A871C);

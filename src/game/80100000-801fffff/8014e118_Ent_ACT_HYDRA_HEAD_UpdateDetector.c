@@ -23,7 +23,7 @@ static inline u8 skip(Character *y) {
     if (y->flags5d0.b3 || y->health.mode == 2 || y->health.mode == 3) r = 1;
     return r;
 }
-void Ent_ACT_HYDRA_HEAD_UpdateDetector(A *a, Character *b, u8 ev) {
+void UpdateDetector__18Ent_ACT_HYDRA_HEADFP15EntityInterfaceUc(A *a, Character *b, u8 ev) {
     Character *x;
     AnimClip *e;
     f32 r, lo, hi;

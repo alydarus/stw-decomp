@@ -76,7 +76,7 @@ static inline void boost_fire(Ares *s)
     }
 }
 
-extern "C" void Actc5_AwakenDead_Update(AwakenDead *t)
+extern "C" void Update__16Actc5_AwakenDeadFv(AwakenDead *t)
 {
     Ares *s;
     Character *c = t->base.owner;

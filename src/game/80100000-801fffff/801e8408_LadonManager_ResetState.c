@@ -13,7 +13,7 @@ extern S *sda_m69c0;
 
 extern void LadonDecays_Remove(char *, int *);
 extern void fn_80066840(O *);
-void LadonManager_ResetState(O *o) {
+void ResetState__12LadonManagerFv(O *o) {
     float k;
     if (o->decay != -1) LadonDecays_Remove(sda_m69c0->ladon_decays, &o->decay);
     if (o->x20 != -1) LadonDecays_Remove(sda_m69c0->ladon_decays, &o->x20);

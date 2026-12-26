@@ -37,7 +37,7 @@ extern struct EntityManager D_8035B330;
 void FxHandle_stop(struct Sound *);
 void WorldSparks_Stop(struct EffectPool *, int *);
 
-void Ent_DESTRUCTABLE_OnRemoved(struct Ent_DESTRUCTABLE *entity) {
+void OnRemoved__16Ent_DESTRUCTABLEFv(struct Ent_DESTRUCTABLE *entity) {
     if (entity->sound) {
         FxHandle_stop(entity->sound);
     }

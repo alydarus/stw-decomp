@@ -8,7 +8,7 @@ extern char D_80360434[];
 
 extern u8 Act93_HydraIdle_hold_still(O *, f32);
 extern void Act93_HydraIdle_start_clip(O *, int);
-void Act93_HydraIdle_Update(O *o, f32 v) {
+void Update__15Act93_HydraIdleFv(O *o, f32 v) {
     float c;
     if (Act93_HydraIdle_hold_still(o, v)) {
         o->base.flags.byte.hi.b2 = 1;

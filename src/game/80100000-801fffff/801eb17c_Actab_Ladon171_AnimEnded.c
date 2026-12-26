@@ -27,7 +27,7 @@ static inline void _blk0(ActivityData * o) {
 
         setState(o->owner, 0xb);
 }
-void Actab_Ladon171_AnimEnded(ActivityData *o, f32 v) {
+void AnimEnded__14Actab_Ladon171Fv(ActivityData *o, f32 v) {
     Character *p = o->owner;
     if (p->anim.clip_id == 0x80) {
         p->gravity.x = sda2_m4978;

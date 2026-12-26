@@ -28,7 +28,7 @@ extern "C" void *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_800c8f38(char *, void *);
 extern "C" void fn_800c8edc(char *, void *);
 extern "C" void fn_80066840(O *);
-extern "C" void Ent_RADAR_PULSE_Trigger(O *o) {
+extern "C" void Trigger__15Ent_RADAR_PULSEFP15EntityInterface(O *o) {
     u8 any = 0;
     float zero = 0.0f;
     unsigned i;

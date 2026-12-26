@@ -30,7 +30,7 @@ static inline bool IsDead(const Character_8014c31c *c)
     return c->flags233.dead;
 }
 
-extern "C" void Ent_HYDRA_TRIPWIRE_Think(O_8014c31c *o)
+extern "C" void Think__18Ent_HYDRA_TRIPWIREFv(O_8014c31c *o)
 {
     if (Entity_parent_allows(o) && o->inside != NULL && (IsDead(o->inside) || o->inside->flags233.x80)) {
         HydraHeads_Get();

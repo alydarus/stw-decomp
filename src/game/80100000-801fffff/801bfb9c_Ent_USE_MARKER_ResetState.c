@@ -3,7 +3,7 @@
 M2C_UNK Entity_remove_from_update_list(void *);
 M2C_UNK ResetState__11TriggerAreaFv(void *);
 
-void Ent_USE_MARKER_ResetState(void *arg0) {
+void ResetState__14Ent_USE_MARKERFv(void *arg0) {
     ResetState__11TriggerAreaFv(arg0);
     Entity_remove_from_update_list(arg0);
 }

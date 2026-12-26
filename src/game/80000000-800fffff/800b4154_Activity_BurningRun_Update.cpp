@@ -72,7 +72,7 @@ static inline void retarget(O *o) {
     }
 }
 static inline bool turning(Character *w) { return w->flags235.b2 || w->flags235.b3; }
-extern "C" void Activity_BurningRun_Update(O *o) {
+extern "C" void Update__19Activity_BurningRunFv(O *o) {
     if (o->target && o->target_uid != o->target->x6) o->target = 0;
     if (o->h.def && !o->h.valid()) {
         FxHandle_stop(&o->h);

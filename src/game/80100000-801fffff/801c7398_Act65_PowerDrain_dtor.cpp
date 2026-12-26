@@ -1,4 +1,5 @@
 /* 801c7398 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__16Act65_PowerDrainFv */
+/* Class table 8032ff28: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -17,9 +18,9 @@ struct HoverBase : Activity { virtual void Update() = 0; virtual void AnimEnded(
     }
 };
 struct Act65_PowerDrain : HoverBase {    /* vtable 0x8032FF28 */
+    virtual ~Act65_PowerDrain();
     virtual void Update();    /* 0x801c740c */
     virtual void AnimEnded();    /* 0x801c7694 */
-    virtual ~Act65_PowerDrain();
 };
 Act65_PowerDrain::~Act65_PowerDrain() {
 }

@@ -18,7 +18,7 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void Act1e_Roll_Update(S *s) {
+void Update__10Act1e_RollFv(S *s) {
     if (!s->x33) s->x33 = s->base.owner->progress->x180;
     if (s->x33) {
         if (!s->noted) {

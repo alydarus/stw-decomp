@@ -35,7 +35,7 @@ void Entity_trigger_target_as_self(Stopwatch *);
 void Entity_remove_from_update_list(Stopwatch *);
 void Entity_set_enabled(Stopwatch *, int);
 }
-extern "C" void Ent_STOPWATCH_Think(Stopwatch *o) {
+extern "C" void Think__13Ent_STOPWATCHFv(Stopwatch *o) {
     float previous = o->time;
     u32 i;
     if (o->countingDown) {

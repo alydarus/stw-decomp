@@ -32,7 +32,7 @@ extern "C" u8 Entity_is_enabled_with_parents(Entity *e); /* all_flag; the catalo
 extern "C" void fn_8015f5b4(Sub *s);
 extern "C" void Entity_set_enabled(Ent_TYPE_173 *e, int en);
 
-extern "C" void Ent_VOICEOVER_Trigger(Ent_TYPE_173 *self) {
+extern "C" void Trigger__13Ent_VOICEOVERFP15EntityInterface(Ent_TYPE_173 *self) {
     if (Entity_parent_allows(self) && self->speaker && Entity_is_enabled_with_parents(self->speaker)) {
         Chr *c = (Chr *)self->speaker->s42();
         if ((c && !c->flags233.f40 && !c->flags23a.f02) || c == 0) {
