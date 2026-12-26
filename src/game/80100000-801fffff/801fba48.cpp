@@ -178,3 +178,6 @@ struct RT7 { RT7() { t7[0] = &e36; t7[1] = &e37; t7[2] = &e38; t7[3] = &e39; t7[
 struct RT8 { RT8() { t8[0] = &e40; t8[1] = &e41; t8[2] = &e42; t8[3] = &e43; t8[4] = &e52; t8[5] = &e52; } }; static RT8 grt8;
 struct RT9 { RT9() { t9[0] = &e44; t9[1] = &e45; t9[2] = &e46; t9[3] = &e47; t9[4] = &e52; t9[5] = &e52; } }; static RT9 grt9;
 struct RT10 { RT10() { t10[0] = &e48; t10[1] = &e49; t10[2] = &e50; t10[3] = &e51; t10[4] = &e52; t10[5] = &e52; } }; static RT10 grt10;
+
+/* the looks of a fire, one for each value of `look` of FireEffects_spawn_at and _spawn_v2 */
+extern "C" Fx **D_80337544[14] = { t0, t1, t2, t3, t4, t5, t6, t6, t6, t6, t7, t8, t9, t10 };

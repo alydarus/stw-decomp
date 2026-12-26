@@ -53,3 +53,6 @@ static G4 t0(&e0, &e1, &e2, &e3);
 static G4 t1(&e4, &e5, &e6, &e7);
 static G4 t2(&e8, &e9, &e10, &e11);
 static G4 t3(&e12, &e13, &e14, &e15);
+
+/* the styles of the fire of Ares, by the third argument of AresFireEffect_Start */
+extern "C" G4 *D_8033e1d8[4] = { &t0, &t1, &t2, &t3 };

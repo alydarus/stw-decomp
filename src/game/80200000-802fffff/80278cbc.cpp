@@ -156,3 +156,5 @@ static C5 gc[5] = {
     { c5(255), c5(255), c5(255) },
 };
 
+/* the styles of a burning character, by CharacterFireEffect.style */
+extern "C" Fx **D_8033f70c[11] = { t0, t0, t0, t0, t0, t3, t1, t2, t4, t5, gs };

@@ -157,3 +157,6 @@ static Slot a13[] = {
 };
 Slot *sda_m7b38[] = { a13, 0 };
 SlotSet D_80453aa4(8, sda_m7b38);
+
+/* the sets of a burning character, by the mode of CharacterFire_Start */
+extern "C" SlotSet *D_8033f6dc[7] = { &set0, &set2, &set3, &set4, &set5, &set1, 0 };
