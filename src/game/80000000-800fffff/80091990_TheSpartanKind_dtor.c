@@ -1,7 +1,7 @@
 /* 80091990 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TheSpartanKind_dtor */
 #include "match/character_kind.h"
 #include "match/character_kind.h"
-extern char D_8031b098[], D_80316c4c[];
+extern char __vt__14TheSpartanKind[], D_80316c4c[];
 extern void *sda_m7310;
 extern void __dt__8SkeletonFv(void *, int);
 extern void Free__13CharacterMeshFv(void *);
@@ -20,7 +20,7 @@ TheSpartanKind *__dt__14TheSpartanKindFv(TheSpartanKind *o, short f) {
         int **q;
         unsigned int i;
         signed char j;
-        SetVtable(&o->base, D_8031b098);
+        SetVtable(&o->base, __vt__14TheSpartanKind);
         Release__11TextureFileFv(&o->textures);
         Release__11TextureFileFv(sda_m7310);
         if (sda_m7310 != 0) {

@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 typedef struct { int a, b; } P2;
-extern char D_8031b6b0[];
+extern char __vt__11NemesisKind[];
 extern char D_80316cc4[], D_80316cd0[];
 extern Mtx44 D_8034c0fc;
 extern s8 sda_m7939;
@@ -78,7 +78,7 @@ NemesisKind *NemesisKind_ctor(NemesisKind *o) {
     void *p;
     __ct__13CharacterKindFv(&o->base);
     SharedTextures_ctor(&o->textures);
-    SetVtable(&o->base, D_8031b6b0);
+    SetVtable(&o->base, __vt__11NemesisKind);
     o->textures.file = 0;
     o->textures.buffer = 0;
     __ct__13CharacterMeshFv(&o->standard);

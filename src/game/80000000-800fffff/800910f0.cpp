@@ -21,7 +21,7 @@ struct Outfit { char p[0x110]; };
 struct TextureFile { int x0, x4, x8; TextureFile() : x0(0), x4(0) {} };
 struct Skeleton { char p0[0x67c]; Skeleton(int id, char *file); };    /* 0x8003b85c */
 extern "C" {
-extern char D_8031b098[];
+extern char __vt__14TheSpartanKind[];
 extern char D_80318280[][64];
 char D_8031af98[] = "character_variations_ps2.cpp";
 u8 sda_m7304;
@@ -138,12 +138,12 @@ struct BodyBase {
     BodyBase() {
         __ct__13CharacterKindFv(this);
         SharedTextures_ctor(this + 1);
-        x50 = D_8031b098;
-        x2c = D_8031b098 + 8;
-        x30 = D_8031b098 + 0x14;
-        x34 = D_8031b098 + 0x20;
-        x38 = D_8031b098 + 0x2c;
-        x3c = D_8031b098 + 0x38;
+        x50 = __vt__14TheSpartanKind;
+        x2c = __vt__14TheSpartanKind + 8;
+        x30 = __vt__14TheSpartanKind + 0x14;
+        x34 = __vt__14TheSpartanKind + 0x20;
+        x38 = __vt__14TheSpartanKind + 0x2c;
+        x3c = __vt__14TheSpartanKind + 0x38;
     }
 };
 struct ItemList { int x0; ItemList(); };    /* 0x8009171c */

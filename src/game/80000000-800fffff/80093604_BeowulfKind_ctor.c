@@ -62,7 +62,7 @@ static const char *const pre_[] = {
 "shield\\variation_2\\",
 "sword\\variation_2\\"
 };
-extern char D_8031b5e0[];
+extern char __vt__11BeowulfKind[];
 extern ModelChoice D_802f40e0;
 extern void __ct__19SingleCharacterKindFiii(SingleCharacterKind *, int, int, int);
 BeowulfKind *BeowulfKind_ctor(BeowulfKind *o) {
@@ -70,7 +70,7 @@ BeowulfKind *BeowulfKind_ctor(BeowulfKind *o) {
     ModelChoice choice;
     char sbuf[0x80];
     __ct__19SingleCharacterKindFiii(&o->single, 0x35, 10, 0);
-    SetVtable(&o->single.base, D_8031b5e0);
+    SetVtable(&o->single.base, __vt__11BeowulfKind);
     o->axe.on = 0;
     __ct__13CharacterMeshFv(&o->axe.standard);
     __ct__13CharacterMeshFv(&o->axe.shiney);
