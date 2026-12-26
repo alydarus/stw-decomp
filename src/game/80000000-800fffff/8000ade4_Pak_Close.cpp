@@ -8,7 +8,7 @@ typedef unsigned int u32;
 /* An opened pak file and the global list of them (r13-0x7844).  Same classes as 0x8000a760 and 0x8000da38. */
 /* the name a file is looked up by; converts to the text it points to (out of line copy: 0x8000d750) */
 struct Key { const char *text; operator const char *() const { return text; } };
-struct Where { u32 offset, size; };
+struct Where { u32 offset, end; };
 struct Entry { Key key; Where where; };
 extern "C" void OwnedBuffer_dtor(Entry **table);    /* frees the table */
 /* hash map; the destructor has the same shape as the one at 0x801008bc */

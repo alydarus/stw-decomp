@@ -1,5 +1,6 @@
 /* 800d9728 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RigidBodies_LoadAnim */
-/* travel: the way from the first to the last position. */
+/* travel: position sample frames - 1 minus sample 0. The samples lie frame by frame, one for each body, so this is the way from
+   the first to the last frame only for an animation of one body. */
 //CPP
 #include "match/ctx.h"
 

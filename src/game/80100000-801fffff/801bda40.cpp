@@ -15,7 +15,7 @@ struct BattleStats {
 struct Character {
     char p0[0x14];
     char at[0xc0 - 0x14];
-    void *rider;
+    void *power;
     int kind;
     char pc8[0x233 - 0xc8];
     u8 x233a : 1, big : 1, x233b : 6;
@@ -23,9 +23,9 @@ struct Character {
     u8 x239a : 6, burning : 1, gassed : 1;
     u8 x23aa : 6, gone : 1, x23ab : 1;
     char p23b[0x310 - 0x23b];
-    BattleStats *type;
+    BattleStats *stats;
     char p314[6];
-    short stagger;
+    short hp;
     char p31c[0xe50 - 0x31c];
     char burn_slot[4];
 };
@@ -90,16 +90,16 @@ void Burns::Light(Character *who, short time, float length, void *by) {
     int spread;
     int i;
     if (who->kind == 0x34 || who->gone) return;
-    if (who->rider && PowerState_is_lightning_active(who->rider)) return;
+    if (who->power && PowerState_is_lightning_active(who->power)) return;
     screamIn = 6.99993f + time;
     spread = 1;
-    scream = who->type->screams ? 0 : 1;
-    if (!who->big && who->type->fireproof) {
+    scream = who->stats->screams ? 0 : 1;
+    if (!who->big && who->stats->fireproof) {
         if (length < 10.0f) length = 10.0f;
         screamIn = 0;
-        who->stagger = 1;
+        who->hp = 1;
     }
-    if (who->type->halfFire) {
+    if (who->stats->halfFire) {
         length = 0.5f * length;
         screamIn = 0;
         scream = 0;
@@ -158,6 +158,6 @@ void Burns::Light(Character *who, short time, float length, void *by) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(BattleStats, AFTER(BattleStats, p0, Shared_BattleStats, flags77));
-SAME_LAYOUT(Character, AT(Character, at, Shared_Character, pos) && AT(Character, rider, Shared_Character, power) && AT(Character, kind, Shared_Character, char_type) &&
-    AFTER(Character, pc8, Shared_Character, flags233) && AFTER(Character, p234, Shared_Character, flags239) && AT(Character, type, Shared_Character, health.stats) &&
-    AT(Character, stagger, Shared_Character, health.hp));
+SAME_LAYOUT(Character, AT(Character, at, Shared_Character, pos) && AT(Character, power, Shared_Character, power) && AT(Character, kind, Shared_Character, char_type) &&
+    AFTER(Character, pc8, Shared_Character, flags233) && AFTER(Character, p234, Shared_Character, flags239) && AT(Character, stats, Shared_Character, health.stats) &&
+    AT(Character, hp, Shared_Character, health.hp));

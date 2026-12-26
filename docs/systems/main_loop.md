@@ -86,7 +86,7 @@ The order matters, because later steps use earlier ones:
 7. `ActiveCharacters_StartLevel` 8005b004: calls `EntityManager_Load` 80067368, which reads the entity file and loads all character models;
 8. links between waypoints and ladders, tutorial, camera, lights;
 9. `EntityManager_start` 80069bd4: every entity gets "start";
-10. in-game menu; the first checkpoint is triggered (`EntityManager_send_queued_triggers` 8006b580 restores the snapshot if there is one);
+10. in-game menu; the first checkpoint is triggered (`EntityManager_flush_and_restore_checkpoint` 8006b580 restores the snapshot if there is one);
 11. the pack file is closed. From here on only streamed sound, speech and films are read from the disc.
 
 `level_files.md` describes the files.

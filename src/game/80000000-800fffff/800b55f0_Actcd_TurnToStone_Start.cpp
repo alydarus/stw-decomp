@@ -27,7 +27,7 @@ struct B {
     char p0[0x24];
 V4 vel;
 char p34[0x44 - 0x34];
-u8 phys_enabled;
+u8 gravity_enabled;
 char p45[0x50 - 0x45];
 f32 yaw;
     char p54[0xe0 - 0x54];
@@ -93,7 +93,7 @@ extern "C" void Start__17Actcd_TurnToStoneFUcUc(S *s, u8 a, u8 c) {
         }
         s->stage = 0;
         s->owner->flags233.h = 1;
-        s->owner->phys_enabled = 1;
+        s->owner->gravity_enabled = 1;
         s->owner->vel = V4(0.0f, 0.0f, 0.0f);   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f31 0x30(r3)) */
         s->owner->flags236.f = 0;
         s->owner->flags236.c = 1;
@@ -116,7 +116,7 @@ extern "C" void Start__17Actcd_TurnToStoneFUcUc(S *s, u8 a, u8 c) {
                 s->owner->vel = V4(off.x * cs + off.z * sn, off.y, off.x * -sn + off.z * cs, w);
             }
             s->owner->flags233.h = 1;
-            s->owner->phys_enabled = 1;
+            s->owner->gravity_enabled = 1;
         } else if (IsBodyAboveGround__17Actcd_TurnToStoneFv(s)) {
             s->stage = 1;
             b = s->owner;
@@ -136,7 +136,7 @@ extern "C" void Start__17Actcd_TurnToStoneFUcUc(S *s, u8 a, u8 c) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(B, AT(B, vel, Shared_Character, vel) && AT(B, phys_enabled, Shared_Character, phys_enabled) && AT(B, yaw, Shared_Character, yaw) &&
+SAME_LAYOUT(B, AT(B, vel, Shared_Character, vel) && AT(B, gravity_enabled, Shared_Character, gravity_enabled) && AT(B, yaw, Shared_Character, yaw) &&
     AT(B, anim, Shared_Character, anim) && AT(B, bone_matrices, Shared_Character, anim.bone_matrices) && AT(B, anim_frame, Shared_Character, anim.frame) &&
     AT(B, anim_time, Shared_Character, anim.time) && AT(B, anim_rate, Shared_Character, anim.speed) && AT(B, anim_loop_start, Shared_Character, anim.loop_start) &&
     AT(B, anim_loop_duration, Shared_Character, anim.loop_length) && AT(B, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) && AT(B, anim_id, Shared_Character, anim.clip_id) &&

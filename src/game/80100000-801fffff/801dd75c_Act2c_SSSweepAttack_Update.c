@@ -29,7 +29,7 @@ void SlowMotion_update_fade(SlowMotion *slow_motion);
 void SlowMotion_end_with_fade(SlowMotion *slow_motion);
 void SlowMotion_raise_scale(SlowMotion *slow_motion, f32 t);
 void CombatActivity_StartWeaponTrail(Attack *a);
-void CombatActivity_FollowTarget(Attack *a);
+void CombatActivity_AimAndStepToTarget(Attack *a);
 void CombatActivity_SetState3(Attack *a);
 void CombatActivity_PlaySwingSound(Attack *a);
 int Act2c_SSSweepAttack_test_hits(Attack *a, int k);
@@ -52,7 +52,7 @@ void Act2c_SSSweepAttack_Update(Attack *a)
         break;
     case 2:
         CombatActivity_StartWeaponTrail(a);
-        if (a->swing) CombatActivity_FollowTarget(a);
+        if (a->swing) CombatActivity_AimAndStepToTarget(a);
         if (a->base.owner->anim.time >= 0.05f * (f32)m->meta.impact.start_pain) {
             CombatActivity_SetState3(a);
             CombatActivity_PlaySwingSound(a);
@@ -60,7 +60,7 @@ void Act2c_SSSweepAttack_Update(Attack *a)
         break;
     case 3: {
         f32 len, t;
-        if (a->swing && a->base.flags.half.f6 == 3) CombatActivity_FollowTarget(a);
+        if (a->swing && a->base.flags.half.f6 == 3) CombatActivity_AimAndStepToTarget(a);
         Act2c_SSSweepAttack_test_hits(a, 0);
         len = m->meta.impact.impact_time;
         t = a->base.owner->anim.time;

@@ -24,6 +24,6 @@ void Activity_ImpactAnim_StartPush(O *o, float v) {
     s = sin(ang);
     set4(&o->owner->vel, k * c + a * s, k, k * -s + a * c, w);
     o->owner->flags233.b7 = 1;
-    o->owner->phys_enabled = 0;
+    o->owner->gravity_enabled = 0;
 }
 

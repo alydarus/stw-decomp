@@ -7,7 +7,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct { union { f32 f; int i; u8 c[8]; } u; u8 used; u8 b; u16 pad; int st; int d; } E;
+typedef struct { union { f32 f; int i; u8 c[8]; } u; u8 is_free; u8 b; u16 pad; int st; int d; } E;
 typedef struct { E e[10]; u32 fl; int xcc; char pd[5]; u8 cnt; s8 head; } S;
 typedef struct { u8 state; char p1[7]; S s; char pe[0xfc - 0xe0]; Character *owner; char p100[0x118 - 0x100]; f32 frame_time; } B;
 typedef struct { char p0[0xc]; u16 frame_count; } G;
@@ -46,8 +46,8 @@ static inline void rel(S *o, int st) {
     int i;
     for (i = 0; i < 10; i++) {
         E *e = &o->e[i];
-        if (e->used == 0 && e->st == st) {
-            e->used = 1; e->st = 1; e->b = 0;
+        if (e->is_free == 0 && e->st == st) {
+            e->is_free = 1; e->st = 1; e->b = 0;
             o->cnt--;
             break;
         }
@@ -60,8 +60,8 @@ static inline E *push2(S *s, int st) {
     h0 = h;
     do {
         E *e = &s->e[h];
-        if (e->used != 0) {
-            e->used = 0; e->b = 0; e->d = 0; e->st = st;
+        if (e->is_free != 0) {
+            e->is_free = 0; e->b = 0; e->d = 0; e->st = st;
             s->cnt++;
             s->head = h + 1;
             if (s->head == 10) s->head = 0;

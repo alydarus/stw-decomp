@@ -46,7 +46,7 @@ void Order_Death_Finish(Brain *b) {
     b->b5 = 0;
     if (!b->joined) {
         b->joined = 1;
-        OnActorFinished__13Ent_CHARACTERFP9CharacterUc(((void *)b->actor->spawner), b->actor, 0);
+        OnActorFinished__13Ent_CHARACTERFP9CharacterUc(((void *)b->actor->spawn_point), b->actor, 0);
     } else {
         b->actor->flags233.b7 = 0;
         b->actor->flags233.b6 = 0;

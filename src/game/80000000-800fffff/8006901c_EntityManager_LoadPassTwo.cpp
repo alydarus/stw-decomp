@@ -1,6 +1,6 @@
 /* 8006901c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntityManager_LoadPassTwo */
-/* Field names: type_count (80067368 (texts "entities", "entity types")); ladder_handles, pf_linkers, scripted_masters
-   (80067ad0 (texts "ladder handles", "pf linkers", "scripted masters", "masters")); pickup_manager (8006aeb4). */
+/* Field names: record_type_count (80067368 (texts "entities", "entity types")); ladder_handles, pf_linkers, scripted_masters
+   (80067ad0 (texts "ladder handles", "pf linkers", "scripted masters", "masters")); pickup_manager (8026b46c makes it and stores it). */
 //CPP
 #include "match/ctx.h"
 
@@ -28,7 +28,7 @@ struct SampledEffectEnt { char p0[0x14]; void *name; };
 struct DropMarkerEnt { char p0[0x14]; int pickup_type; char p18[0x28 - 0x18]; u32 generator_id; };    /* 8017cf14 */
 struct PickupGeneratorEnt { char p0[0x2c]; int pickup_type; };                   /* 8017cf60 */
 struct Sub { char p[0x2c]; };
-struct Ent_VOICEOVER {
+struct EntityManager {
     Ent **x0;
     int x4;
     int x8;
@@ -36,7 +36,7 @@ struct Ent_VOICEOVER {
     int count;
     int update_list;
     u32 *types;
-    u32 type_count;
+    u32 record_type_count;
     u32 *ladder_handles;
     int x24;
     Ent **pf_linkers;
@@ -53,12 +53,12 @@ struct G2 { int x0, x4; Character *x8; };
 extern "C" char D_80316e10[];
 extern "C" char D_802edc2c[];
 extern "C" char D_80359ce0[];
-extern Ent_VOICEOVER D_8035b330;
+extern EntityManager D_8035b330;
 extern G2 D_80358f58;
 extern struct BallistaArray { Ent **items; u32 count; } sda13_m6ac8;
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void Memory_Free(void *);
-extern "C" Ent *EntityManager_get_entity_mapped(Ent_VOICEOVER *, u32);
+extern "C" Ent *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" void PickupManager_set_placed(void *, int, Ent *);
 extern "C" void Ent_ACT_CIVILIAN_PANIC_ResolveEntity(void *);
 extern "C" void Ent_MASTER_resolve(Ent *);
@@ -69,7 +69,7 @@ extern "C" void SquadManager_AttachSquad(Ent *, u32);
 extern "C" void Ent_BALLISTA3_CreateRigidBody(Ent *);
 extern "C" void BallistaArray_Set(BallistaArray *, int, Ent *);
 extern "C" void Ent_AUTO_PICKUP_GENERATOR_add_marker(Ent *, Ent *);
-extern "C" void Ent_GENERIC_CHAT_MANAGER_ResolveLinks(Ent *);
+extern "C" void Ent_SAMPLED_EFFECT_ResolveLinks(Ent *);
 extern "C" void ModelDatabase_ResolveMasters(void *);
 extern "C" void Ent_USE_PACKAGE_InitCameraRequest(void);
 extern "C" void EntityTypes_free(u32 **);
@@ -175,11 +175,11 @@ static inline void push(Vec *v, Ent *const &x) {
     new (&v->data[v->n++]) Ent *(x);
 }
 
-extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
+extern "C" void EntityManager_LoadPassTwo(EntityManager *o) {
     Vec v;
     int nlad = 0, npf = 0, nchk = 0, nbal = 0, nm1 = 0, nm2 = 0, npick = 0;
     u32 i;
-    for (i = 0; i < o->type_count; i++) {
+    for (i = 0; i < o->record_type_count; i++) {
         const char *name = 0;
         Ent *e;
         Ent *f;
@@ -475,7 +475,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
         }
         if (name) EntityManager_get_entity_mapped(o, i);
     }
-    for (i = 0; i < v.n; i++) Ent_GENERIC_CHAT_MANAGER_ResolveLinks(v.data[i]);
+    for (i = 0; i < v.n; i++) Ent_SAMPLED_EFFECT_ResolveLinks(v.data[i]);
     ModelDatabase_ResolveMasters(D_80359ce0);
     Ent_USE_PACKAGE_InitCameraRequest();
     EntityTypes_free(&o->types);

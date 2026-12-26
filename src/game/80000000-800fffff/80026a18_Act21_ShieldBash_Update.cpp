@@ -84,8 +84,8 @@ void WeaponTrails_StopTemporary(void *o, Character *c);
 void WeaponTrails_Stop(void *o, Character *c);
 void Tactics_ClearMullerCounts(Health *h);
 void Character_RumbleShort(Character *c);
-void CombatActivity_FollowTarget(Act21_ShieldBash *a);
-void Act21_ShieldBash_SpawnEffect(Act21_ShieldBash *a);
+void CombatActivity_AimAndStepToTarget(Act21_ShieldBash *a);
+void Act21_ShieldBash_StartAreaAttack(Act21_ShieldBash *a);
 void Act21_ShieldBash_HitTargets(Act21_ShieldBash *a);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
 void MatrixBlock_StartClip(AnimPlayer *s, AnimPlayer *a);
@@ -168,9 +168,9 @@ void Act21_ShieldBash::Update()
     }
     switch (state) {
     case 2:
-        if (f3a.f80) CombatActivity_FollowTarget(this);
+        if (f3a.f80) CombatActivity_AimAndStepToTarget(this);
         if (owner->anim.anim_time >= 0.05f * e->meta.impact.start_pain) {
-            if (x3c == 1) Act21_ShieldBash_SpawnEffect(this);
+            if (x3c == 1) Act21_ShieldBash_StartAreaAttack(this);
             set_state_3();
         }
         break;
@@ -179,7 +179,7 @@ void Act21_ShieldBash::Update()
         if (owner->anim.anim_time >= e->meta.impact.impact_time)
             set_state_4();
         else if (f3a.f80)
-            CombatActivity_FollowTarget(this);
+            CombatActivity_AimAndStepToTarget(this);
         break;
     case 4:
         set_state_5();

@@ -167,7 +167,7 @@ void SoundSystem_StopAll();
 void CameraState_Init(void *);
 void SceneLighting_Init(void *);
 void EntityManager_start(void *);
-void EntityManager_send_queued_triggers(void *, void *);
+void EntityManager_flush_and_restore_checkpoint(void *, void *);
 void DebugMenu_Init(void *);
 void Bling_AllocTextures();
 void Memory_PrintReport();
@@ -242,7 +242,7 @@ void Level::Load() {
     D_803d843c.Mark("After initialising UI");
     sda_m7500 = new InGameMenu(pages.Find("ui_page1"));
     D_803d843c.Mark("After initialising in-game menu");
-    if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
+    if (sda_m602c) EntityManager_flush_and_restore_checkpoint(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
     DebugMenu_Init(D_803a64dc);
     Bling_AllocTextures();

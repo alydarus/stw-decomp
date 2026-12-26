@@ -24,20 +24,20 @@ struct V4 {
 };
 struct MoveInfo { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b8 : 1; char p[0xb]; };
 extern "C" MoveInfo D_80385940[], D_80385970[];
-struct MoveList {
-    int *current;
-    int count;
-    bool Allowed() const
+struct Pad {
+    int *map;
+    int port;
+    bool JumpJustPressed() const
     {
-        if (count >= 0) {
-            int k = *current;
+        if (port >= 0) {
+            int k = *map;
             return !D_80385940[k].b8 && D_80385970[k].b8;
         }
         return false;
     }
 };
 struct Stick {
-    MoveList *moves;
+    Pad *pad;
     u8 active;
     char p5[0x18 - 5];
     V4 dir;
@@ -95,7 +95,7 @@ struct PlayerInput {
 
 extern "C" u8 PlayerInput_TryJump(PlayerInput *o)
 {
-    if (o->stick->moves->Allowed()) {
+    if (o->stick->pad->JumpJustPressed()) {
         Character *c = o->character;
         if (c->can_jump) {
             if (c->CanPush()) c->StartPush();

@@ -62,7 +62,7 @@ struct EntityManager {
     char p0[0x3c];
     char *names;
     char p40[0x3e9c];
-    Ent_CUTSCENE * first_cutscene;
+    Ent_CUTSCENE * default_cutscene;
 };
 extern "C" Ent_CUTSCENE *fn_8026d3cc(EntityManager *self, Record **argp) {
     Record *s = *argp;
@@ -75,6 +75,6 @@ extern "C" Ent_CUTSCENE *fn_8026d3cc(EntityManager *self, Record **argp) {
     v.e = s->changes_player_weapon == 1;
     v.f = s->kind;
     Ent_CUTSCENE_init(o, &v, self->names + s->start_effect, self->names + s->end_effect);
-    if (s->name == 0) self->first_cutscene = o;
+    if (s->name == 0) self->default_cutscene = o;
     return o;
 }

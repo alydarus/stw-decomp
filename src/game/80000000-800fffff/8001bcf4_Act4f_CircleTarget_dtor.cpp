@@ -1,6 +1,6 @@
 /* 8001bcf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__18Act4f_CircleTargetFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
-/* Character+0x44 is phys_enabled in include/character_generated.h. GC 80040bec tests it before integrating motion. */
+/* Character+0x44 is gravity_enabled in include/character_generated.h. GC 80040bec tests it before integrating motion. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
@@ -17,6 +17,6 @@ struct Act4f_CircleTarget : Activity {    /* vtable 0x80311818 */
     virtual ~Act4f_CircleTarget();
 };
 Act4f_CircleTarget::~Act4f_CircleTarget() {
-    owner->phys_enabled = 1;
+    owner->gravity_enabled = 1;
     owner->flags236.b5 = 0;
 }

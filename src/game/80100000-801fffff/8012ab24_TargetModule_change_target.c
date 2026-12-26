@@ -46,7 +46,7 @@ void TargetModule_set_target(O *, Character *, int, f32);
 static inline void set(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void sub(V3 *d, const V3 *a, const V3 *b) { set(d, a->x - b->x, a->y - b->y, a->z - b->z); }
 static inline f32 flatSq(const V3 *v) { return v->x * v->x + v->z * v->z; }
-static inline Character *getTarget(Character *p) { return p->health.rival; }
+static inline Character *getTarget(Character *p) { return p->health.farthest_attacker; }
 /* drop the old target's count of chasers; the DOL tests p again here after the early exit (second beq at 0x8012ab60) */
 static inline void Unlink(O *o, Character *p) {
     if (p != 0 && p->crowd != 0) {
@@ -75,7 +75,7 @@ u8 TargetModule_change_target(O *o, Character *t, int a5, u8 a6, int a7) {
             q->health.flags120.b1 = q->health.attacker_num_sum >= q->health.stats->ideal_min_attackers * 2;
             o->f02 = 1;
             o->scan_timer = sda2_m6298;
-            if (getTarget(o->target) == o->owner) o->target->health.rival = 0;
+            if (getTarget(o->target) == o->owner) o->target->health.farthest_attacker = 0;
         }
         o->f80 = 1;
         o->prev_target = o->target;

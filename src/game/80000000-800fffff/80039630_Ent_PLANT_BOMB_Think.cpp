@@ -9,7 +9,7 @@
      0x93448, compares it with the owner's +0xdc at 0x9344b and pushes it at 0x93453. CSE could explain reuse.
    - finish() follows 8002f780 and the inlined ent_kill (8002ebcc) in 800337f8. Xbox 0x9346a jumps to 0x90660.
      fn_800666ac takes a pointer (800396cc..d0 passes this, 800666b8 reads 4(r3)). */
-/* Field names: flags23a (character_generated.h); order_default (80044474); spawner (80044474 stores the class
+/* Field names: flags23a (character_generated.h); order_default (80044474); spawn_point (80044474 stores the class
    8032c0f4 object that made the character). */
 /* Class: the loader switch of 80067ad0 sends entity type 212 to 80271d80, which builds this class (vtable
    8031212c); the Xbox build names type 212 ET_PLANT_BOMB. Think: slot +0x120, the only activity call of 80043dc8,

@@ -6,18 +6,18 @@
 /* What the DOL shows for the forms below:
    Left(): left is stored at 0x801ee358 and read again at 0x801ee35c for the <= 0 test.
    Raw(): Get() stores and reloads hit[i].unit (0x801ee470, 0x801ee474); the call reloads it again at 0x801ee540.
-   Kind kind = Power: the range check on the constant index is kept, li r5,1 / cmpwi r5,6 / blt / li r5,0 at 0x801ee3cc-0x801ee3dc. */
+   WeaponKind kind = WEAPON_SPEAR: the range check on the constant index is kept, li r5,1 / cmpwi r5,6 / blt / li r5,0 at 0x801ee3cc-0x801ee3dc. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 template <class T, int N> struct Arr { T s[N]; T &operator[](int i) { return s[i]; } };
-/* the six skills of a hero; the names are guesses */
-enum Kind { Health, Power, Speed, Armour, Range, Luck, KindCount };
-struct Stats {
-    char p0[0x60]; float value[6][3]; char pa8[8]; int rank[6];
+/* the six rows of the weapon tables of the player (8004c1e0, 80056aec); the lightning belongs to the spear */
+enum WeaponKind { WEAPON_SWORD, WEAPON_SPEAR, WEAPON_AXE, WEAPON_TWIN_SWORDS, WEAPON_BOW, WEAPON_TWIN_SWORDS_2, WEAPON_KINDS };
+struct PlayerProgress {
+    char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6];
 };
-struct Character { char p0[6]; u16 uid; char p8[0xbc - 8]; Stats *stats; char pc0[4]; int kind;
-    float Value(Kind kind) const { const Stats *s = stats; if (kind >= KindCount) kind = Health; u8 r = s->rank[kind]; if (r >= 3) r = 0; return s->value[kind][r]; }
+struct Character { char p0[6]; u16 uid; char p8[0xbc - 8]; PlayerProgress *progress; char pc0[4]; int kind;
+    float WeaponDamageScale(WeaponKind kind) const { const PlayerProgress *s = progress; if (kind >= WEAPON_KINDS) kind = WEAPON_SWORD; u8 r = s->weapon_tier[kind]; if (r >= 3) r = 0; return s->weapon_scale[kind][r]; }
 };
 /* remembers the number, so that a character that is gone reads as none */
 struct Ref {
@@ -64,8 +64,8 @@ extern "C" void PowerState_update_lightning(Beam *o) {
         bool shown = false;
         float power = 1.0f;
         if (o->owner->kind == 0) {
-            Kind kind = Power;
-            power = o->owner->Value(kind);
+            WeaponKind kind = WEAPON_SPEAR;
+            power = o->owner->WeaponDamageScale(kind);
         }
         int damage = (int)(30.0f * power);
         u8 bright = (u8)(int)(sda13_m8000 / 3.0f);
@@ -86,4 +86,4 @@ extern "C" void PowerState_update_lightning(Beam *o) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, stats, Shared_Character, progress) && AT(Character, kind, Shared_Character, char_type));
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, progress, Shared_Character, progress) && AT(Character, kind, Shared_Character, char_type));

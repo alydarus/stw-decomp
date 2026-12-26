@@ -1,11 +1,11 @@
-/* 8002312c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_FollowTarget */
+/* 8002312c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_AimAndStepToTarget */
 /* Field names: flags233 (character_generated.h); flags3e (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
-/* Follows a target by walking: works out the way from the unit to the target (o->target, or the point at +0x2e4), takes the
-   angle of it, adds the step of the animation to the position, and turns the unit. Units of kind 0x39 that are more than 4
-   below are given up. */
+/* Aims an attack: works out the way from the fighter to the target (o->target, or the point at +0x2e4), takes the
+   angle of it, adds the step of the animation to the position, and turns him. A target in activity 0x39 (falling) whose
+   ground is more than 4 below him is given up. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float Mtx[4][4];
@@ -30,7 +30,7 @@ static inline int nearest(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void sub(V4 *d, const V3 *a, const V3 *b, float w) { set4(d, a->x - b->x, a->y - b->y, a->z - b->z, w); }
-void CombatActivity_FollowTarget(Walk *o) {
+void CombatActivity_AimAndStepToTarget(Walk *o) {
     Character *e = o->base.owner;
     AnimTable *table = (AnimTable *)e->anim.skeleton;
     AnimClip *t = table->anim_data[e->anim.clip_id];

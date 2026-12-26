@@ -15,7 +15,7 @@ struct PlayerInput {
     char p0[0x20];
     Character *player;
     char p24[0x54 - 0x24];
-    int state;
+    int attack_buffer;
     Pad **pad;
     char p5c[0x76 - 0x5c];
     s8 combo;
@@ -52,7 +52,7 @@ u8 PowerState_is_lightning_active(void *combat);
 u8 fn_80264810(SoundVoice *);
 void PlayerInput_Think(PlayerInput *in);
 }
-enum { STATE_NO_PAD = 4, ACTION_BLOCK = 10, SOUND_AURA_END = 123 };
+enum { ATTACK_BUFFER_EMPTY = 4, ACTIVITY_IDLE_LOCOMOTION = 10, SOUND_AURA_END = 123 };
 static inline u8 IsAlive(FxHandle *h) {
     u8 alive;
     if (!h->active) {
@@ -71,7 +71,7 @@ static inline u8 IsAlive(FxHandle *h) {
 void PlayerInput_Think(PlayerInput *in) {
     in->pad = (Pad **)in->player->progress->input;
     if ((*in->pad)->port < 0) {
-        in->state = STATE_NO_PAD;
+        in->attack_buffer = ATTACK_BUFFER_EMPTY;
         in->player->progress->x0.b6 = 0;
     }
     if (in->locked) {
@@ -79,7 +79,7 @@ void PlayerInput_Think(PlayerInput *in) {
         ActivityData *action = &in->player->activity.data;
         if (action->flags.half.f2) {
             int current = action->id;
-            if (current == ACTION_BLOCK) {
+            if (current == ACTIVITY_IDLE_LOCOMOTION) {
                 fn_8001e79c(action, -1);
             } else if (current) {
                 fn_8001fd78(action);

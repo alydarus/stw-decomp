@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "match/level.h"
 
-/* Loads the static models (model_database.cpp): the names file MODELS.LAN, then MODELS.BIN with its header, the mesh
+/* Loads the static models (model_database.cpp): the ground patches MODELS.LAN, then MODELS.BIN with its header, the mesh
    records and the mesh data. Classes and helpers as in the exact siblings 8006199c, 800614dc, 80061e04 and 80062b00. */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -54,7 +54,7 @@ extern void TerrainPatches_Init(char *);
 extern void StaticModelArray_Alloc(ModelDatabase *, u32, const char *);
 extern void StaticModel_BuildDisplayList(Mesh *, char *, int, Record *);
 extern void Mark__7LoadLogFPCc(char *, const char *);
-void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang);
+void ModelDatabase_LoadStaticModels(ModelDatabase *m, int materialBase);
 }
 inline void *operator new[](unsigned long n) { return Memory_Alloc(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec9e0
@@ -109,7 +109,7 @@ static inline char *align(char *x, u32 a) {
 }
 static inline u8 OpenFile(PackedFile *s, char *name) { UNI_STRING nm(name); return s->open(nm.c_str(), 0); }
 
-void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)
+void ModelDatabase_LoadStaticModels(ModelDatabase *m, int materialBase)
 {
     char path[0x100];
     char name[0x100];
@@ -123,12 +123,12 @@ void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)
     for (int i = 0; i < 0x52; i++) m->slot[i] = 0;
     char lanFile[] = "\\MODELS.LAN";
     sprintf(full, "%s%s", name, lanFile);
-    PackedFile names;
-    if (!OpenFile(&names, full)) return;
-    char *text = (char *)Memory_Alloc(names.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
-    rd(&names, text, names.Size());
-    TerrainPatches_Init(text + 4);
-    names.Close();
+    PackedFile terrainFile;
+    if (!OpenFile(&terrainFile, full)) return;
+    char *terrainBuffer = (char *)Memory_Alloc(terrainFile.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
+    rd(&terrainFile, terrainBuffer, terrainFile.Size());
+    TerrainPatches_Init(terrainBuffer + 4);
+    terrainFile.Close();
     PackedFile st;
     if (!OpenFile(&st, path)) return;
     char *headerMem = new char[sizeof(Header) + 0x40];
@@ -160,13 +160,13 @@ void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)
         r->x4 = Sw(r->x4);
         r->xa = Sh(r->xa);
         *(u16 *)&r->slot = Sh(*(u16 *)&r->slot);
-        StaticModel_BuildDisplayList(&m->mesh[i], data, lang, r);
+        StaticModel_BuildDisplayList(&m->mesh[i], data, materialBase, r);
         if (r->slot >= 0) m->slot[r->slot] = &m->mesh[i];
     }
     Memory_Free(m->data);
     if (h->special != 0xffffffff) m->special = &m->mesh[h->special];
     Memory_Free(headerMem);
     Memory_Free(recordMem);
-    Memory_Free(text);
+    Memory_Free(terrainBuffer);
     Mark__7LoadLogFPCc(D_803d843c, "after initialising all models");
 }

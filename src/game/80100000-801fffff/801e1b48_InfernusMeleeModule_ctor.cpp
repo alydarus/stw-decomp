@@ -1,4 +1,4 @@
-/* CameraModule_ctor @ 801e1b48 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* InfernusMeleeModule_ctor @ 801e1b48 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* constructor of the melee module of Infernus: 800e55f4 builds it for the module set INFERNUS and gives the parameter types;
    the fields of the class are in match/boss_modules.h */
 //CPP

@@ -29,7 +29,7 @@ struct PlayerInput {
     char p0[0x20 - 0x0];
     Character *owner;
     char p24[0x54 - 0x24];
-    int state;
+    int attack_buffer;
     Pad **pad;
     char p5c[0x77 - 0x5c];
     u8 power_armed;
@@ -40,21 +40,21 @@ u8 Pad_MeterAttackTriggerHeld(int);
 u8 Pad_ShieldTriggerHeld(int);
 u8 PowerState_is_meter_over_threshold(void *);
 }
-enum { STATE_READY = 0, STATE_NO_PAD = 4 };
+enum { ATTACK_BUFFER_A = 0, ATTACK_BUFFER_EMPTY = 4 };
 extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
     if (!Pad_ShieldTriggerHeld(*(*in->pad)->map) && !fn_80040be4(in->owner) && !in->power_armed) {
         Character *c = in->owner;
         if (c->activity.data.id == 32) {
-            if (PressedB0(in->pad)) in->state = STATE_READY;
+            if (PressedB0(in->pad)) in->attack_buffer = ATTACK_BUFFER_A;
         } else if (c->activity.data.id == 30) {
             if ((c->anim.skeleton->anim_data[c->anim.clip_id]->length - c->anim.time) / c->anim.speed < 0.2f) {
-                if (PressedB0(in->pad)) in->state = STATE_READY;
+                if (PressedB0(in->pad)) in->attack_buffer = ATTACK_BUFFER_A;
             }
         } else {
-            in->state = STATE_NO_PAD;
+            in->attack_buffer = ATTACK_BUFFER_EMPTY;
         }
     } else {
-        in->state = STATE_NO_PAD;
+        in->attack_buffer = ATTACK_BUFFER_EMPTY;
     }
-    if (Pad_MeterAttackTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(in->owner->power)) in->state = STATE_NO_PAD;
+    if (Pad_MeterAttackTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(in->owner->power)) in->attack_buffer = ATTACK_BUFFER_EMPTY;
 }
