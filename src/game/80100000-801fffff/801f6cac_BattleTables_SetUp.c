@@ -7,7 +7,7 @@ typedef struct { int id; s16 value; } Entry;
 typedef struct { Entry entries[0x34]; } Row;
 typedef struct { Row *p; char p4[0xc]; } R;
 
-extern Row D_803cce48[0x55];
+Row D_803cce48[0x55];
 extern R D_80336fc8[];
 
 static inline void init_rows(u8 *ready) {

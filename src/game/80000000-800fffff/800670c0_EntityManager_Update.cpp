@@ -61,7 +61,7 @@ struct FrameTime { f32 x0, dt; char p8[8]; };
 extern FrameTime D_80360434;
 extern Character *sda_m7708;
 extern char D_8038d3c8[], D_80358f58[], D_803d837c[];
-extern ListedEntity *D_8035f280[];
+ListedEntity *D_8035f280[1024];    /* the entities to update in this frame; nothing tests the limit. The next variable known stands 0x1068 bytes behind the start */
 extern "C" {
 u8 GameState_BlocksTriggers(char *);
 void think__16ActiveCharactersFv(char *);
