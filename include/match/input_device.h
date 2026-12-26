@@ -23,14 +23,18 @@ typedef struct MoveStick {
     char p24[4];
     f32 magnitude;              /* 0 to 1 past the dead zone */
     f32 heading;                /* camera heading taken when the stick left the middle */
-    char p30[0x48 - 0x30];
+    f32 keep_heading_dot;       /* 0x30 cosine: closer to the last direction than this the heading is kept (800798b0, 80168ce8) */
+    f32 decay_value, decay_factor, decay_add;    /* 0x34 used by 800798b0 alone */
+    int countdown, decay_delay;
 } MoveStick;
 
 typedef struct Sticks {
     PadInput *pad;
     f32 sub_y, sub_x;           /* C-stick, 1 / 44 */
     f32 main_y, main_x;         /* main stick, 1 / 56 */
-    char p14[0x20 - 0x14];
+    char p14[0x1d - 0x14];
+    u8 turn_behind;             /* 0x1d turns the camera behind the player (801f36a0); no writer found */
+    char p1e[2];
 } Sticks;
 
 typedef struct InputDevice {

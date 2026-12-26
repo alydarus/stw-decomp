@@ -129,7 +129,7 @@ extern "C" MenuScreen *MenuScreen_dtor(MenuScreen *screen, short free_it) {
         CompareConditionList_dtor(&screen->int_conditions, -1);
         BoolConditionList_dtor(&screen->bool_conditions, -1);
         IfActionList_dtor(&screen->if_actions, -1);
-        UnusedMenuList_dtor(&screen->x390, -1);
+        UnusedMenuList_dtor(&screen->unused_menus, -1);
         NumberWidgetList_dtor(&screen->numbers, -1);
         TextWidgetList_dtor(&screen->texts, -1);
         NamedItemList_dtor(&screen->labels, -1);

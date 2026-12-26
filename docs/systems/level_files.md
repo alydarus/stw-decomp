@@ -107,10 +107,10 @@ each has a name closed by zero (only the last 7 letters are kept), layer, textur
 **MODELS.LAN**: one word, then 64 x 64 patches of 16 x 16 m (a point every 4 m, 8023dedc), each 5 x 5 points of 8 bytes: height (float; the value 0xff7fffff means hole), and 4 bytes, probably a colour (inferred).
 The patches cover 1024 x 1024 m around the origin, more than the 640 x 640 m on which one can walk.
 
-**MODELS.FLP**: +0 size, +4 count; from +0x10 records of 80 bytes: matrix 4 x 4 floats, one word, first frame (a model number), number of frames, 1 = plays by itself.
+**MODELS.FLP**: +0 size, +4 count; from +0x10 records of 80 bytes: matrix 4 x 4 floats, material number of the frames (nothing reads it), first frame (a model number), number of frames, 1 = plays by itself.
 
 **MODELS.MVR**: +0 size, +4 number of moving models, +8 number of bodies; from +0x10 8 bytes per model (unknown word, model number); then, rounded up to 16, 0x108 bytes per body:
-a path (0x100 characters), first model number, unknown word. Only the file name of the path counts, without its ending: the program reads `<L>WORLD\<name>.big`, each name once (800d9728). The paths on the disc are those of the makers' PCs and end in `.CAS`.
+a path (0x100 characters), first model number, number of models. Only the file name of the path counts, without its ending: the program reads `<L>WORLD\<name>.big`, each name once (800d9728). The paths on the disc are those of the makers' PCs and end in `.CAS`.
 
 **MODELS.INS**: +0 size, +4 count, +8 position of the master names, +0xc their length, +0x10 their number, +0x14 position of the records. A record has 0x70 bytes: matrix 0x40, lower corner with a fourth float 0x10,
 upper corner 0xc, unknown word, +0x60 number of the master name or -1, +0x64 first model, +0x68 number of models, unknown word.

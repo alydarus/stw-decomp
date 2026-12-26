@@ -1,5 +1,8 @@
 /* 800798b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PadInputs_UpdateMoveStick */
-/* Field names: heading (8002add4); magnitude (800798b0). */
+/* Field names: heading (8002add4); magnitude (800798b0).
+   keep_heading_dot: the old camera heading is kept while the new direction is this close to the last one (cosine); 0.707, and
+   sda -0x7e08 when a camera shot or turn starts (80146978, 80168ce8, 8016906c). decay_value .. decay_delay: named by what is
+   done with them here; no other reader or writer was found besides the constructor 8007d270. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -8,8 +11,8 @@ typedef struct V3 { f32 x, y, z; } V3;
 typedef struct PadE { s8 b0, b1, x, y; char p4[8]; } PadE;
 typedef struct Pad { int *id; int st; } Pad;
 typedef struct Stk {
-    Pad *pad; u8 x4; u8 x5; char p6[2]; V3 dir; char p14[4]; V3 v; char p24[4]; f32 magnitude; f32 heading; f32 x30;
-    f32 x34; f32 x38; f32 x3c; int x40; int x44;
+    Pad *pad; u8 x4; u8 x5; char p6[2]; V3 dir; char p14[4]; V3 v; char p24[4]; f32 magnitude; f32 heading; f32 keep_heading_dot;
+    f32 decay_value; f32 decay_factor; f32 decay_add; int countdown; int decay_delay;
 } Stk;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -103,7 +106,7 @@ void PadInputs_UpdateMoveStick(Stk *o)
         o->v.z = y;
         RotY1(&o->v, &o->heading);
         Norm(&o->v);
-        if (o->x5 && o->v.x * o->dir.x + o->v.y * o->dir.y + o->v.z * o->dir.z < o->x30) {
+        if (o->x5 && o->v.x * o->dir.x + o->v.y * o->dir.y + o->v.z * o->dir.z < o->keep_heading_dot) {
             o->x5 = 0;
             o->heading = D_803849c8[0];
             o->v.x = x;
@@ -132,13 +135,13 @@ void PadInputs_UpdateMoveStick(Stk *o)
     }
     o->x4 = o->magnitude >= 0.35f;
     o->x5 = o->x4;
-    if (!(o->x34 < 0.001f)) {
-        if (o->x44 < 0) {
-            o->x34 *= o->x38;
-            o->x34 += o->x3c;
+    if (!(o->decay_value < 0.001f)) {
+        if (o->decay_delay < 0) {
+            o->decay_value *= o->decay_factor;
+            o->decay_value += o->decay_add;
         } else {
-            o->x44--;
+            o->decay_delay--;
         }
     }
-    if (o->x40 > 0) o->x40--;
+    if (o->countdown > 0) o->countdown--;
 }

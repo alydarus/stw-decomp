@@ -1,5 +1,5 @@
 /* 801f36a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func apply_player_input__8LeashEyeFP1PPv; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Names: the camera orbit as in 801f3bb0. */
+/* Names: the camera orbit as in 801f3bb0. turn_behind of the sticks: does the same as turn_behind_requested (turn below). */
 //CPP
 #include "match/ctx.h"
 
@@ -9,7 +9,7 @@ struct V4 { f32 x, y, z, w; };
 struct GC { char p[0x7c]; int end_mode; };
 extern "C" GC D_8038d3c8;
 extern "C" char D_80358f58[];
-struct SS { char p[0x1d]; u8 x1d; };
+struct SS { char p[0x1d]; u8 turn_behind; };
 extern "C" SS *ActiveCharacters_GetPlayerStick(void *);
 extern "C" double sin(double);
 extern "C" double cos(double);
@@ -38,7 +38,7 @@ struct LeashEye {
         return false;
     }
     bool turn(P *p) {
-        if (ActiveCharacters_GetPlayerStick(D_80358f58)->x1d || turn_behind_requested) {
+        if (ActiveCharacters_GetPlayerStick(D_80358f58)->turn_behind || turn_behind_requested) {
             f32 t, a;
             V4 d;
             V4 out;

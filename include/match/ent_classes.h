@@ -92,7 +92,7 @@ typedef struct Ent_CHARACTER_ZONE {
     ListedEntity base;
     struct Ent_CHARACTER_GROUP **members;   /* 0x20 (801718dc) */
     u32 count;
-    s8 x28;                         /* 80171890 */
+    s8 is_first_zone;               /* 0x28 (80269868) */
 } Ent_CHARACTER_ZONE;               /* 0x2c bytes */
 
 typedef struct Ent_SPAWNER {
@@ -650,7 +650,7 @@ typedef struct Ent_CAMERA {
     f32 pos[4];                     /* 0x24 (80170d20) */
     f32 time;                       /* 0x34 (80170e74) */
     u32 start_frame;
-    u8 x3c;
+    u8 events_off;                  /* 0x3c no timed event while set (80170e74) */
     f32 end_time;                   /* 0x40 */
     u8 end_waiting;
     f32 fade_out_time;              /* 0x48 */
@@ -949,7 +949,7 @@ typedef struct LadonManager {
     int x20, decay;                 /* 0x24 a LadonDecay (801e8e50) */
     struct ActLadon *ladon;         /* 0x28 (801ea058) */
     struct ActRideLadon *ride_ladon;
-    int x30;
+    void *roof_gun;                 /* 0x30 (801e84cc) */
     Bits8 flags34;
     u8 x35[3];
     struct { int key, next, target_id, trigger_id; } markers[180];      /* 0x38 (801e9290) */
