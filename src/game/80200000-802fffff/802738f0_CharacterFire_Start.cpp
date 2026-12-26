@@ -74,10 +74,11 @@ struct SL {
 struct LS { int steps, entries, chains; SL **lists; };
 struct C5 { u16 a:5; u16 b:5; u16 c:5; u16 d:1; };
 
-/* TU statics, in the order of 80275820 (only gm / gv / L6 are read here) */
+/* TU statics, in the order of 80275820 (only D_804535e4 / D_80453624 / D_80453aa4 are read here) */
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80275820, which constructs them */
 static C5 gc[5];
-static M44 gm;          /* fallback matrix */
-static V4 gv;           /* x and y scale the ring */
+static M44 D_804535e4;          /* fallback matrix */
+static V4 D_80453624;           /* x and y scale the ring */
 static SL a0[5];
 static SL a1[3];
 static SL a2[3];
@@ -98,7 +99,12 @@ static SL a11[5];
 static SL a12[3];
 static LS L5;
 static SL a13[3];
-static LS L6;
+static LS D_80453aa4;
+#else
+extern M44 D_804535e4;     /* fallback matrix */
+extern V4 D_80453624;      /* x and y scale the ring */
+extern LS D_80453aa4;
+#endif
 
 template <class T, int N> struct Arr {
     T item[N];
@@ -141,7 +147,7 @@ int Rng_range(R *, int, int);
 static inline M44 *bonem(Skeleton *k, Character *e, int v) {
     u8 idx;
     s8 c;
-    if (k == 0) return &gm;
+    if (k == 0) return &D_804535e4;
     c = v;
     idx = c;
     if (c < 0x23) idx = k->bone_map[c];
@@ -228,8 +234,8 @@ extern "C" u8 CharacterFire_Start(Fire *s, int mode, Character *o, void *at, boo
         for (u32 u = 0; u < 0x10; u++) {
             f32 a = 0.39269909f * (f32)(int)u + -3.1415927f;
             V4 r;
-            r.x = -gv.x;
-            r.y = gv.y * cosf(a);
+            r.x = -D_80453624.x;
+            r.y = D_80453624.y * cosf(a);
             r.z = 0.0f;
             r.RotY(a);
             s->point[u] = xform(&s->u.owner->anim.bone_matrices[12], r);
@@ -240,7 +246,7 @@ extern "C" u8 CharacterFire_Start(Fire *s, int mode, Character *o, void *at, boo
     case 10: {
         int j = 0;
         int np = 0;
-        int nn = L6.steps;
+        int nn = D_80453aa4.steps;
         int n;
         int cnt;
         for (; sda_m7b38[j] != 0; j++) {

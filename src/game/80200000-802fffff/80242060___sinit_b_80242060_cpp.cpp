@@ -51,18 +51,18 @@ static U16Obj sda_m638c(0x4000);
 Mtx44 D_804481e8(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static Rgb5a1 D_80448228[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 /* MinotaurSpecial_GetArenaBox reads the first two; the next two are read throughout MinotaurSpecial_LineFromSide .. CL_80241944 */
-static V4 D_80448234(112.0f, 0.0f, -64.0f);
-static V4 D_80448244(304.0f, 0.0f, 128.0f);
+V4 D_80448234(112.0f, 0.0f, -64.0f);
+V4 D_80448244(304.0f, 0.0f, 128.0f);
 V4 D_80448254(184.0f, 0.0f, 8.0f);
 V4 D_80448264(232.0f, 0.0f, 56.0f);
-static V4 D_80448274;
+V4 D_80448274;
 /* MinotaurSpecial_GetArenaBox copies a 0x20-byte pair of vectors to +0x9c */
-static V4 D_80448284;
-static V4 D_80448294;
+V4 D_80448284;
+V4 D_80448294;
 /* MinotaurSpecial_GoToStartPoint and MinotaurSpecial_StartChargeNearVictim store a whole vector here */
 V4 D_804482a4;
-static V4 D_804482b4(0.0f, 0.0f, 0.0f);
-static V4 D_804482c4(0.0f, 0.0f, 0.0f);
+V4 D_804482b4(0.0f, 0.0f, 0.0f);
+V4 D_804482c4(0.0f, 0.0f, 0.0f);
 V4 D_804482d4(0.0f, 0.0f, 0.0f);
 V4 D_804482e4(0.0f, 0.0f, 0.0f);
 V4 D_804482f4(0.0f, 0.0f, 0.0f);

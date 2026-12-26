@@ -25,15 +25,26 @@ void AXARTRemoveSound(void *);       /* AXARTRemoveSound */
 void AXFreeVoice(void *);    /* AXFreeVoice */
 void SoundVoices_Update(void);
 }
-SoundStream D_80449aa0[1];
-SoundStream D_80449b2c[2];
-SoundVoice D_80449c44[4];
-SoundVoice D_80449e64[0x18];
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80264eb0, which constructs them */
+static SoundStream D_80449aa0[1];
+static SoundStream D_80449b2c[2];
+static SoundVoice D_80449c44[4];
+static SoundVoice D_80449e64[0x18];
+#else
+extern SoundStream D_80449aa0[1];
+extern SoundStream D_80449b2c[2];
+extern SoundVoice D_80449c44[4];
+extern SoundVoice D_80449e64[0x18];
+#endif
 struct Level {
     int x0;
     float x4;
 };
-Level D_8044ab24[8];
+#ifdef __MWERKS__    /* see above */
+static Level D_8044ab24[8];
+#else
+extern Level D_8044ab24[8];
+#endif
 extern "C" void SoundLevel_Apply(Level *level) {
     unsigned int i;
     float f = level->x4;

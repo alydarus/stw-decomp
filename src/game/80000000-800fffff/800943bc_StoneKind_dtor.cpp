@@ -35,11 +35,17 @@ struct TextureFile {
 struct LodMeshes { ~LodMeshes(); };    /* 8020e1dc */
 /* The existing static layout follows the base 8038b178 in r31 at 80093b24, 80093db0 and 800943d8.
    The counts, texture pointers and mesh pointers start at +0x4c, +0xa4 and +0x1f8. */
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80093b04 */
 static char spad[0x4c];
-static u8 useCount[CT_DEFAULTS];
-static TextureFile *textures[CT_DEFAULTS];
-static LodMeshes *meshes[CT_DEFAULTS];
-void order_statics(void) { spad[0] = 0; useCount[0] = 0; textures[0] = 0; meshes[0] = 0; }
+static u8 D_8038b1c4[CT_DEFAULTS];    /* users of each type's textures and meshes */
+static TextureFile *D_8038b21c[CT_DEFAULTS];    /* textures */
+static LodMeshes *D_8038b370[CT_DEFAULTS];    /* meshes */
+void order_statics(void) { spad[0] = 0; D_8038b1c4[0] = 0; D_8038b21c[0] = 0; D_8038b370[0] = 0; }
+#else
+extern u8 D_8038b1c4[CT_DEFAULTS];
+extern TextureFile *D_8038b21c[CT_DEFAULTS];
+extern LodMeshes *D_8038b370[CT_DEFAULTS];
+#endif
 struct Character;
 struct DefaultKind : CharacterKind, SharedTextures {
     int x54;
@@ -52,12 +58,12 @@ struct DefaultKind : CharacterKind, SharedTextures {
 };
 inline DefaultKind::~DefaultKind() {
     if (type != CT_STONE_CHARACTER) {
-        useCount[type]--;
-        if (useCount[type] == 0) {
-            Free__9LodMeshesFv(meshes[type]);
-            textures[type]->Release();
-            delete meshes[type];
-            if (textures[type]) delete textures[type];
+        D_8038b1c4[type]--;
+        if (D_8038b1c4[type] == 0) {
+            Free__9LodMeshesFv(D_8038b370[type]);
+            D_8038b21c[type]->Release();
+            delete D_8038b370[type];
+            if (D_8038b21c[type]) delete D_8038b21c[type];
             for (s8 i = 0; i < 10; i++) {
                 if (skeletons[i]) delete skeletons[i];
             }
@@ -68,4 +74,4 @@ struct StoneKind : DefaultKind {
     virtual void Add(Character *c);
     virtual ~StoneKind();
 };
-StoneKind::~StoneKind() { useCount[type]--; }
+StoneKind::~StoneKind() { D_8038b1c4[type]--; }
