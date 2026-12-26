@@ -1,21 +1,12 @@
 /* 801017dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__13EmitterWidgetFv */
+/* Class table 80323390: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
+#define WIDGET_DTOR_IN_PLACE
+#include "include/shared/menu_widget.h"
 
-extern "C" void Memory_Free(void *);
-struct UNI_STRING {
-    char *text;
-    ~UNI_STRING();    /* 0x80007fb4 */
-};
-/* a drawn item of the menu, vtable 0x803230cc */
-struct Widget {
-    int x0[0x20];
-    UNI_STRING name;
-    int x84[0x1a];
-    virtual ~Widget() {}
-    void operator delete(void *p) { Memory_Free(p); }
-};
 struct EmitterWidget : Widget {
+    virtual ~EmitterWidget();
     int xf0[12];
     /* allocated together; the first one tells whether the others are there */
     void *x120;
@@ -28,7 +19,8 @@ struct EmitterWidget : Widget {
     void *x13c;
     void *x140;
     void *x144;
-    virtual ~EmitterWidget();
+    virtual void Draw();                        /* +2c 800f0458 */
+    virtual void SetHidden(u8);                 /* +3c 800eff60 */
 };
 EmitterWidget::~EmitterWidget() {
     if (x120) {

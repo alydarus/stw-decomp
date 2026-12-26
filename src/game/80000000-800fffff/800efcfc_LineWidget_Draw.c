@@ -70,7 +70,7 @@ extern void SpriteVertex_SetHeight(S16 *, int);
 extern void SpriteUv_Set(S4 *, u8, u8, u8, u8);
 extern void SetSpriteAngle(u8 *, int);
 extern void Colour_Set(S4 *, u8, u8, u8, u8);
-void LineWidget_Draw(O *o)
+void Draw__10LineWidgetFv(O *o)
 {
   float x;
   float y;

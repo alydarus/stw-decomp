@@ -8,6 +8,6 @@ typedef struct Widget {
     u8 second;
 } Widget;
 
-void Widget_SetLocked(Widget *widget, u8 second) {
+void SetLocked__6WidgetFUc(Widget *widget, u8 second) {
     widget->second = second;
 }

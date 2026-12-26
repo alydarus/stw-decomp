@@ -86,7 +86,7 @@ extern u8 *SpriteBlock_GetAngles(E8 *);
 extern void SetSpriteAngle(u8 *, u8);
 extern E4 *SpriteBlock_GetColours(E8 *);
 extern void Colour_Set(E4 *, u8, u8, u8, u8);
-void FlipbookWidget_Draw(O *o, O *other)
+void Draw__14FlipbookWidgetFv(O *o, O *other)
 {
   P *p;
   u16 s;

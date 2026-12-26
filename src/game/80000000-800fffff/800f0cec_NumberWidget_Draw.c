@@ -49,7 +49,7 @@ static inline void release(Label *l)
     }
 }
 
-void NumberWidget_Draw(Label *l)
+void Draw__12NumberWidgetFv(Label *l)
 {
     C4 c;
     Size s;

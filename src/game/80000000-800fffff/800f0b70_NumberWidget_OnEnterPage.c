@@ -7,6 +7,6 @@ typedef struct {
     int printed;
 } Object_800f0b70;
 
-void NumberWidget_OnEnterPage(Object_800f0b70 *p) {
+void OnEnterPage__12NumberWidgetFv(Object_800f0b70 *p) {
     p->printed = -1;
 }

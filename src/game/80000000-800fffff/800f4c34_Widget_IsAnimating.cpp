@@ -4,6 +4,6 @@
 
 typedef struct { char p0[0x14]; u32 step_x, step_y, step_z; char p20[0x18]; u32 step_width, step_height, step_turn;    /* added each frame, 800f47d4 */ } Object;
 
-extern "C" bool Widget_IsAnimating(Object *o) {
+extern "C" bool IsAnimating__6WidgetFv(Object *o) {
     return (o->step_width | o->step_height | o->step_turn | o->step_x | o->step_y | o->step_z) != 0;
 }

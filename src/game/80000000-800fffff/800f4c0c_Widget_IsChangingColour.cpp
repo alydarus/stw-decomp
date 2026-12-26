@@ -4,6 +4,6 @@
 
 typedef struct { char p0[0x60]; u32 step_red, step_green, step_blue, step_alpha; } Object;
 
-extern "C" bool Widget_IsChangingColour(Object *o) {
+extern "C" bool IsChangingColour__6WidgetFv(Object *o) {
     return (o->step_red | o->step_green | o->step_blue | o->step_alpha) != 0;
 }

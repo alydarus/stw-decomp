@@ -4,6 +4,6 @@
 
 typedef struct { char p0[0x38]; u32 step_width, step_height; } Object;
 
-extern "C" bool Widget_IsResizing(Object *o) {
+extern "C" bool IsResizing__6WidgetFv(Object *o) {
     return (o->step_width | o->step_height) != 0;
 }

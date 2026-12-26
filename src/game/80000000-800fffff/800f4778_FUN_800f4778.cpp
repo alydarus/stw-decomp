@@ -1,16 +1,7 @@
 /* 800f4778 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__6WidgetFv */
+/* Class table 803230cc: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/menu_widget.h"
 
-struct UNI_STRING {
-    char *text;
-    ~UNI_STRING();    /* 0x80007fb4 */
-};
-/* a drawn item of the menu, vtable 0x803230cc */
-struct Widget {
-    int x0[0x20];
-    UNI_STRING name;
-    int x84[0x1a];
-    virtual ~Widget();
-};
 Widget::~Widget() {}

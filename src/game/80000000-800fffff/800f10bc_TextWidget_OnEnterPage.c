@@ -11,7 +11,7 @@ typedef struct {
     int printed;
 } Object_800f10bc;
 
-void TextWidget_OnEnterPage(Object_800f10bc *p) {
+void OnEnterPage__10TextWidgetFv(Object_800f10bc *p) {
     p->scrolled = 0.0f;
     p->printed = -1;
     p->text = 0;
