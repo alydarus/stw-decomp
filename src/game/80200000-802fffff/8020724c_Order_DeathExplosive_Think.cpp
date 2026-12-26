@@ -21,7 +21,7 @@ inline void fire(Y *y, int p) {
     if (x->last_attacker) { if (x->last_attacker_uid != x->last_attacker->uid) x->last_attacker = 0; }
     Activities_StartExplosiveDeath(&y->x->activity.data, x->last_attacker, p, p);
 }
-void Order_DeathExplosive_Think(Y *y) {
+extern "C" void Think__20Order_DeathExplosiveFv(Y *y) {
     Character *x;
     if (!((Z *)y->x)->sub->mode) { Order_Death_Think(y); return; }
     y->f84 += G434[1];

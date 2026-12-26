@@ -21,7 +21,7 @@ extern "C" void FxHandle_attach_by_id(int *, int, int);
 extern "C" void FxHandle_play(int *, float *);
 extern "C" void WorldFires_Stop(char *, int);
 extern "C" int WorldFires_Start(char *, float *, int, void *, float, float);
-void Ent_FLAMMABLE_AREA_Trigger(S *s) {
+extern "C" void Trigger__18Ent_FLAMMABLE_AREAFP15EntityInterface(S *s) {
     if (Entity_is_enabled(s)) {
         if (!s->b1c || s->b7c) {
             if (s->b7c) {

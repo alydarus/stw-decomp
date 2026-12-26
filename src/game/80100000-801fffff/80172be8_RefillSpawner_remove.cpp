@@ -1,4 +1,4 @@
-/* 80172be8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func remove__13RefillSpawnerFv */
+/* 80172be8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func remove__13RefillSpawnerFi */
 //CPP
 #include "match/ctx.h"
 
@@ -10,7 +10,7 @@ extern "C" void EntityManager_send_f68(void *, int, void *);
 struct RefillSpawner {
     virtual void v0(); virtual void v1(); virtual void tgt();
     char p4[0x20 - 4]; u32 x20; char p24[0x44 - 0x24]; H **x44; char p48[4]; u8 *x4c;
-    void remove();
+    void remove(int);
     void body(u32 z) {
         u32 i;
         for (i = z; i < x20; i++) {
@@ -18,7 +18,7 @@ struct RefillSpawner {
         }
     }
 };
-void RefillSpawner::remove() {
+void RefillSpawner::remove(int) {
     body(0);
     tgt();
 }
