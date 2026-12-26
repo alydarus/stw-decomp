@@ -92,7 +92,6 @@ file,struct,class,reason
 802300d0,Entity,Entity,name
 8024bbb4,Move,CombatManager,listed
 8025de68,Fighter,Character,listed
-80272488,Entity,Entity,name
 80284404,O80284404,Character,listed
 80284404,S_80071c04,Character,listed
 80284404,T80284404,Character,listed
