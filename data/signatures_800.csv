@@ -50,7 +50,7 @@ addr,name,signature,cls
 80008ac0,WString_Equals,"int WString_Equals(H ***pa, H ***pb)",clean
 80008b48,WString_Substring,"void __ct__10UNI_STRINGFRC10UNI_STRINGiUs(S *d, S *src, u16 start, u16 len)",clean
 80008d00,WString_Length,u16 len__10UNI_STRINGCFv(struct UNI_STRING *s),clean
-80008d10,WString_TrimHandles,void WString_TrimHandles(u32 want),clean
+80008d10,WString_TrimHandles,u32 WString_TrimHandles(u32 want),clean
 80008d30,WString_ResizeHandlePool,u32 WString_ResizeHandlePool(u32 want),clean
 80009274,WStringPool_dtor,"void *__dt__11WStringPoolFv(void *o, short f)",clean
 800093e8,release_and_free,"struct Array *__dt__12Vec_800093e8Fv(struct Array *p, s16 f)",clean

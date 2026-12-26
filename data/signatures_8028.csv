@@ -1242,6 +1242,7 @@ addr,name,signature,cls
 802ce94c,__strtoul,"unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *negative, int *overflow)",clean
 802cecc4,fwide,"int fwide(FILE* stream, int mode)",clean
 802ced4c,__write_console,"int __write_console(__file_handle handle, unsigned char* buffer, size_t* count, __idle_proc idle_fn)",clean
+802cf79c,__ieee754_pow,"double __ieee754_pow(double x, double y)",clean
 802d1354,__kernel_tan,"double __kernel_tan(double x, double y, int iy)",clean
 802d1a50,ldexp,"double ldexp(double x, int n)",clean
 802d1e60,acos,double acos(double x),clean

@@ -921,7 +921,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8003e7bc,107,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8003e968,272,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8003eda8,93,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8003ef1c,83,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+8003ef1c,83,0,0,0,0,0,0,0,0,0,0,0,1,clean,named,unset_read=never set
 8003f068,125,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8003f25c,105,0,0,0,0,0,0,0,0,0,0,0,1,clean,named,unset_read=READS UNSET
 8003f400,26,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
