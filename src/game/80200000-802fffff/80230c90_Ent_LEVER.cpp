@@ -28,7 +28,7 @@ extern "C" {
 extern EntityManager D_8035b330;
 u8 Entity_is_enabled(EntityInterface *);       /* it and its parents are enabled */
 u8 Entity_is_enabled_with_parents(EntityInterface *);
-void Entity_trigger_target(EntityInterface *, EntityInterface *by);
+void Entity_trigger_target_with_sender(EntityInterface *, EntityInterface *by);
 void Entity_remove_from_update_list(EntityInterface *);
 void fn_80066840(EntityInterface *);           /* puts it into the list of active ones */
 void EntityManager_trigger(EntityManager *, int id, EntityInterface *by);
@@ -167,7 +167,7 @@ void Ent_LEVER::OnAnimationFinished() {
         if (user && user_kind == 1) user->GetCharacter();
     } else if (pulled) {
         uses++;
-        Entity_trigger_target(this, this);
+        Entity_trigger_target_with_sender(this, this);
     }
 }
 

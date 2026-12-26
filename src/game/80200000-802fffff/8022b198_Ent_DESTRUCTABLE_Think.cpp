@@ -23,7 +23,7 @@ extern void EffectsManager_StartDestructableKind3Break(char *, void *);
 extern void SoundSystem_PlayAt(int, void *, int);
 extern void WorldEffects_StartExplosion(char *, void *, int, int, f32);
 extern void Grid_Blast(void *, void *, f32, int, V4 *, int, void *, int);
-extern void Entity_trigger_self(Ent_DESTRUCTABLE *);
+extern void Entity_trigger_target_as_self(Ent_DESTRUCTABLE *);
 extern void EntityManager_trigger(void *, u32, Ent_DESTRUCTABLE *);
 extern void Ent_DESTRUCTABLE_DisableCollision(Ent_DESTRUCTABLE *);
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) {
@@ -93,7 +93,7 @@ void Ent_DESTRUCTABLE_Think(Ent_DESTRUCTABLE *o) {
             s.z = 2.0f;
             Grid_Blast(sda_m7538, &o->pos, e->blast_radius, e->blast_damage, &s, 1, o->breaker, 0);
         }
-        Entity_trigger_self(o);
+        Entity_trigger_target_as_self(o);
         if (o->setup.break_target && o->explodes == 0) EntityManager_trigger(D_8035b330, o->setup.break_target, o);
         Ent_DESTRUCTABLE_DisableCollision(o);
         o->broken = 1;

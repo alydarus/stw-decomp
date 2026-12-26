@@ -40,14 +40,14 @@ struct Order {
 };
 extern "C" {
 void Character_SetOrder(Character *, void *, int);
-void Entity_trigger_self(Order *);
+void Entity_trigger_target_as_self(Order *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Order *o) {
     o->order_flags.b1 = 0;
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b3 = 1;
-    Entity_trigger_self(o);
+    Entity_trigger_target_as_self(o);
     if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, c->order_default, 1);
 }
 extern char D_8035b330[];

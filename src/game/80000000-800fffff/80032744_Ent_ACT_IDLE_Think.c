@@ -37,7 +37,7 @@ void fn_8001ece4(ActivityData *, int);
 void Activities_StartCombatReady(ActivityData *);
 void Activities_StartDefenceReady(ActivityData *);
 void fn_8001e874(ActivityData *, int, int);
-void Entity_trigger_self(Order *);
+void Entity_trigger_target_as_self(Order *);
 void Character_SetOrder(Character *, void *, int);
 void Activities_StartSteerBase_v1(ActivityData *, V4 *, int, float);
 static inline void Set(V4 *v, float x, float y, float z) {
@@ -142,12 +142,12 @@ void Think__12Ent_ACT_IDLEFv(Order *t) {
             if (!t->forever) t->time += clock_80360434.step;
         } else if (!t->done) {
             t->done = 1;
-            Entity_trigger_self(t);
+            Entity_trigger_target_as_self(t);
         } else {
             t->active = 0;
             a = t->actor;
             if (t->target) a->flags239.b3 = 1;
-            Entity_trigger_self(t);
+            Entity_trigger_target_as_self(t);
             if (!t->active && a->order_cur == t) Character_SetOrder(a, a->order_default, 1);
         }
     } else {

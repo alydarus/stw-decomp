@@ -20,7 +20,7 @@ extern int sda13_m7c44;
 struct V3 { float x, y, z; };
 extern "C" void FxHandle_update(H *, void *);
 extern "C" void Entity_remove_from_update_list(void *);
-extern "C" void Entity_trigger_target(void *, void *);
+extern "C" void Entity_trigger_target_with_sender(void *, void *);
 extern "C" void Ent_CHEST_SetState(void *, int *);
 extern "C" void SoundSystem_PlayAt(int, void *, int);
 extern "C" void WorldEffects_StartBarrelExplosion(void *, void *, float);
@@ -48,7 +48,7 @@ extern "C" void Think__9Ent_CHESTFv(Entity_8033A7A4 *entity) {
             v.y = 2.0f;
             v.z = 2.0f;
             Grid_Blast(sda13_m7538, entity->position, 5.0f, 0x32, &v, 1, 0, 0);
-            Entity_trigger_target(entity, entity);
+            Entity_trigger_target_with_sender(entity, entity);
         }
     } else if (entity->state == 3) {
         if (D_8035b330.time >= 10.0f + entity->startTime) {

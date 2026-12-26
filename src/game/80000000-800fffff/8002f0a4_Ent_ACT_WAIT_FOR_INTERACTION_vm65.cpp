@@ -23,13 +23,13 @@ struct Order {
 };
 extern "C" {
 void Character_SetOrder(Character *, void *, int);
-void Entity_trigger_self(Order *);
+void Entity_trigger_target_as_self(Order *);
 }
 /* the order ends: its owner goes on to the next one. Finish() in exact 8002f450 is the same code inlined */
 extern "C" void Use__28Ent_ACT_WAIT_FOR_INTERACTIONFP15EntityInterfaceUc(Order *o) {
     o->order_flags.b1 = 0;
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b3 = 1;
-    Entity_trigger_self(o);
+    Entity_trigger_target_as_self(o);
     if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, c->order_default, 1);
 }

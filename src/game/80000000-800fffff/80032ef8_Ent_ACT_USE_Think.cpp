@@ -16,7 +16,7 @@ struct O { char p[0x1c]; F8 f1c; char p1d[3]; Character *owner; char p24[0x50 - 
 extern "C" u8 Walk_StepToWaypoint(void *, V4 *, int, f32);
 extern "C" void Character_SetUseObject(Character *, W *, void *);
 extern "C" u8 TryUseObject__9CharacterFi(Character *, int);
-extern "C" void Entity_trigger_self(O *);
+extern "C" void Entity_trigger_target_as_self(O *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Character_ClearUseObject(Character *);
 static inline u8 chk(Character *a) {
@@ -45,7 +45,7 @@ void Think__11Ent_ACT_USEFv(O *o) {
         o->f1c.a1 = 0;
         a = o->owner;
         if (o->squad_filter != 0) a->f239.a3 = 1;
-        Entity_trigger_self(o);
+        Entity_trigger_target_as_self(o);
         if (!o->f1c.a1 && a->order_cur == o) Character_SetOrder(a, a->order_default, 1);
     }
     Character_ClearUseObject(o->owner);

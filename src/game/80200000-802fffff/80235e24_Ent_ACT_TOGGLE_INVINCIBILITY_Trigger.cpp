@@ -12,7 +12,7 @@ struct Action {
 
 
 extern char D_8035B330[];
-extern "C" void Entity_trigger_self(char *);
+extern "C" void Entity_trigger_target_as_self(char *);
 extern "C" void Entity_set_enabled(char *, bool);
 extern "C" VO *EntityManager_get_entity_mapped(char *, int);
 
@@ -24,7 +24,7 @@ extern "C" void Trigger__28Ent_ACT_TOGGLE_INVINCIBILITYFP15EntityInterface(char 
         Character *character = reinterpret_cast<Character *>(entity->s42());
         if (character) {
             Entity_set_enabled(entityData, character->health.mode != 3);
-            Entity_trigger_self(entityData);
+            Entity_trigger_target_as_self(entityData);
         }
     }
 }

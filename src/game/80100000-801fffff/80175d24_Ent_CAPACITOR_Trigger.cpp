@@ -65,7 +65,7 @@ struct VT {
 extern char D_8035B330[];
 extern "C" unsigned char Entity_is_enabled(void *);
 extern "C" VT *EntityManager_get_entity_mapped(char *, unsigned);
-extern "C" void Entity_trigger_target(void *, Entity *who);
+extern "C" void Entity_trigger_target_with_sender(void *, Entity *who);
 extern "C" void Entity_set_enabled(void *, int);
 /* counter: counts activations (+0x1c) up to the count of the object +0x24 (its virtual 58) or +0x18; at the end
  * fires and then by mode +0x20 switches off (0), restarts (1) or stays (2) */
@@ -80,7 +80,7 @@ extern "C" void Trigger__13Ent_CAPACITORFP15EntityInterface(Ent_CAPACITOR *p, En
         if (cur != n) {
             p->count = cur + 1;
             if (cur + 1 == n) {
-                Entity_trigger_target(p, who);
+                Entity_trigger_target_with_sender(p, who);
                 switch (p->mode) {
                 case 0: Entity_set_enabled(p, 0); break;
                 case 1: p->count = 0; break;

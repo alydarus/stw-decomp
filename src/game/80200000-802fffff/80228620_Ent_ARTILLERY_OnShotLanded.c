@@ -21,9 +21,9 @@ struct EffectManager {
 
 extern struct EffectManager *sda13_m69c0;
 void EffectsManager_StartExplosion(void *, const struct Vec4 *, int, f32);
-void Entity_trigger_target(void *, void *);
+void Entity_trigger_target_with_sender(void *, void *);
 
 void OnShotLanded__13Ent_ARTILLERYFi(struct Entity_8033A428 *entity, const struct Vec4 *at) {
     EffectsManager_StartExplosion(&sda13_m69c0->blasts, at, entity->blastType, 10.0f);
-    Entity_trigger_target(entity, entity);
+    Entity_trigger_target_with_sender(entity, entity);
 }

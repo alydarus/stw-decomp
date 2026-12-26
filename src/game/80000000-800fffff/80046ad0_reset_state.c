@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
-void Entity_trigger_self(Character *);
+void Entity_trigger_target_as_self(Character *);
 void fn_80046ad0(Character *c) {
     if (!c->flags233.b3) c->flags233.b3 = 1;
     if (c->death_trigger_pending != 0) {
         c->death_trigger_pending = 0;
-        Entity_trigger_self(c);
+        Entity_trigger_target_as_self(c);
     }
     c->loaded = 0;
 }

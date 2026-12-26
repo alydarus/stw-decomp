@@ -9,7 +9,7 @@ struct T { char pad0[0x14]; int v14; int v18; };
 extern char D_8035b330[];
 extern "C" Vt *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Squad_AddCharacter(void *, Character *, int);
-extern "C" void Entity_trigger_self(T *);
+extern "C" void Entity_trigger_target_as_self(T *);
 extern "C" void Trigger__18Ent_ACT_JOIN_SQUADFP15EntityInterface(T *t) {
     Character *p = EntityManager_get_entity_mapped(D_8035b330, t->v14)->v42();
     if (p) {
@@ -17,5 +17,5 @@ extern "C" void Trigger__18Ent_ACT_JOIN_SQUADFP15EntityInterface(T *t) {
         Squad_AddCharacter(e->v30, p, 0);
         e->members_changed = 1;
     }
-    Entity_trigger_self(t);
+    Entity_trigger_target_as_self(t);
 }

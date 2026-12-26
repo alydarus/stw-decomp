@@ -60,7 +60,7 @@ struct Character {
 
 extern "C" {
 extern f32 D_80360434[];
-void Entity_trigger_self(Ent_SUCK_POWER *g);
+void Entity_trigger_target_as_self(Ent_SUCK_POWER *g);
 void Character_SetOrder(Character *f, Action *a, int b);
 void Activities_StartFallLoop(React *r);
 void Activities_StartPowerDrain(React *r, Character *by);
@@ -83,7 +83,7 @@ struct Ent_SUCK_POWER {
         flags.m40 = 0;
         Character *fi = f;
         if (x50) fi->f239.m10 = 1;
-        Entity_trigger_self(this);
+        Entity_trigger_target_as_self(this);
         if (!flags.m40 && fi->holder == this) Character_SetOrder(fi, fi->order_default, 1);
     }
 };

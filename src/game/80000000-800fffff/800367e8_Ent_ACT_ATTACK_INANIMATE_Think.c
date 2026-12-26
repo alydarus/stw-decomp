@@ -21,7 +21,7 @@ typedef struct {
     V3 slot_pos; char p6c[4]; V4 stand_pos; float slot_yaw;
 } S;
 extern u8 Ent_ACT_ATTACK_INANIMATE_PickTarget(S *);
-extern void Entity_trigger_self(S *);
+extern void Entity_trigger_target_as_self(S *);
 extern void Character_SetOrder(Character *, void *, int);
 extern u8 Ent_INANIMATE_OBJECT_IsDelayOver(Q *);
 extern void fn_8001e9c0(ActivityData *, int, int);
@@ -37,7 +37,7 @@ static inline void fin(S *s) {
     s->b1c_40 = 0;
     e = s->owner;
     if (s->squad_filter != 0) e->flags239.b3 = 1;
-    Entity_trigger_self(s);
+    Entity_trigger_target_as_self(s);
     if (s->b1c_40) return;
     if (((void *)e->order_cur) != s) return;
     Character_SetOrder(e, e->order_default, 1);

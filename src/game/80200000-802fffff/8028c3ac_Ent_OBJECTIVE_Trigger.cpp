@@ -8,7 +8,7 @@ struct Entity;
 extern "C" {
 u8 Entity_is_enabled_with_parents(Entity *);
 void Entity_set_enabled(Entity *, int on);
-void Entity_trigger_target(Entity *, Entity *from);
+void Entity_trigger_target_with_sender(Entity *, Entity *from);
 }
 struct Entity {
     char p0[0x14];
@@ -37,7 +37,7 @@ void Ent_OBJECTIVE::Trigger(EntityInterface *) {
         SoundSystem_Play2D(0x5e);
         state = 1;
         Deactivate();
-        Entity_trigger_target(this, this);
+        Entity_trigger_target_with_sender(this, this);
     }
 }
 

@@ -56,7 +56,7 @@ struct ClipState { Clip *active; int mode; int x8; };
 extern ClipState D_804575a0;
 extern Ch *sda_m7708;
 void Activities_StartMoveIntoPlace(ActivitySlot *act, const V4 *at, f32 k);
-void Entity_trigger_target(BloodGush *o, Ch *c);
+void Entity_trigger_target_with_sender(BloodGush *o, Ch *c);
 void SceneLighting_FadeOut(void *a, f32 k);
 void Tactics_StopAttackers(Health *combat);
 void Ent_USE_PACKAGE_PrepareCamera(Gush *g);
@@ -84,7 +84,7 @@ extern "C" void Think__18Ent_SET_USE_TARGETFv(BloodGush *o)
             if (g->time >= o->start + o->delay) {
                 if (!o->victim->IsPlayer() || !o->gush || o->without_shot) {
                     if (o->turned) Activities_StartMoveIntoPlace(&o->victim->activity, &o->pos, o->heading);
-                    Entity_trigger_target(o, o->victim);
+                    Entity_trigger_target_with_sender(o, o->victim);
                     o->state = 5;
                     again = 1;
                 } else {
@@ -100,7 +100,7 @@ extern "C" void Think__18Ent_SET_USE_TARGETFv(BloodGush *o)
             break;
         case 2:
             if (D_804575a0.active && !UseClip_IsCurrentCutscene(o->gush)) {
-                Entity_trigger_target(o, o->victim);
+                Entity_trigger_target_with_sender(o, o->victim);
                 o->state = 5;
                 break;
             }
@@ -115,7 +115,7 @@ extern "C" void Think__18Ent_SET_USE_TARGETFv(BloodGush *o)
                     a->remaining = a->duration;
                 }
                 Ent_USE_PACKAGE_StartShot(o->gush);
-                Entity_trigger_target(o, o->victim);
+                Entity_trigger_target_with_sender(o, o->victim);
                 o->state = 3;
             }
             break;

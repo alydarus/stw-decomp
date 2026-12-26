@@ -10,7 +10,7 @@ extern "C" G D_80360434;
 struct PlayerProgress { u8 b0; Bits8 f1; char p2[0xc - 2]; float rage_time; };
 struct A { char p[8]; Character *characters; char pc[4]; unsigned count; };
 extern "C" void PostUpdate__9CharacterFv(Character *);
-extern "C" void Entity_trigger_self(Character *);
+extern "C" void Entity_trigger_target_as_self(Character *);
 static inline bool slowmo(PlayerProgress *s) { if (s->f1.b1 || s->rage_time > 0.0f) return true; return false; }
 extern "C" void ActiveCharacters_PostUpdate(A *a) {
     unsigned i = 0;
@@ -28,7 +28,7 @@ extern "C" void ActiveCharacters_PostUpdate(A *a) {
             e = &a->characters[i];
             if (e->death_trigger_pending != 0) {
                 e->death_trigger_pending = 0;
-                Entity_trigger_self(&a->characters[i]);
+                Entity_trigger_target_as_self(&a->characters[i]);
             }
         }
     }

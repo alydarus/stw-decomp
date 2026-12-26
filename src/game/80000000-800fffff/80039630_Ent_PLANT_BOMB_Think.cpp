@@ -26,7 +26,7 @@ struct CurActivity : ActivityData {
 struct Order;
 
 extern "C" void Activities_StartPlantBomb(ActivityData *a, int p1, int p2, int p3);
-extern "C" void Entity_trigger_self(Order *a);
+extern "C" void Entity_trigger_target_as_self(Order *a);
 extern "C" void Character_SetOrder(Character *c, void *p, u8 k);
 
 struct Order {
@@ -44,7 +44,7 @@ struct Order {
         Character *c = owner;
         if (squad_filter != 0)
             c->flags239.b3 = 1;
-        Entity_trigger_self(this);
+        Entity_trigger_target_as_self(this);
         if (!flags.b1 && c->order_cur == this)
             Character_SetOrder(c, ((void *)c->order_default), 1);
     }

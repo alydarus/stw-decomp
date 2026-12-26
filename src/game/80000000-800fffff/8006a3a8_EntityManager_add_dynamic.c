@@ -12,7 +12,7 @@ typedef struct EntityManager {
     void **entities;
     u8 pad10[0x30 - 0x10];
     u32 loaded_count;
-    u32 first_free;
+    u32 next_dynamic_search_index;
 } EntityManager;
 
 int EntityManager_add_dynamic(EntityManager *m, void *entity) {
@@ -22,10 +22,10 @@ int EntityManager_add_dynamic(EntityManager *m, void *entity) {
             return i;
         }
     }
-    for (i = m->first_free; i < m->loaded_count + 200; i++) {
+    for (i = m->next_dynamic_search_index; i < m->loaded_count + 200; i++) {
         if (m->entities[i] == 0) {
             m->entities[i] = entity;
-            m->first_free = i + 1;
+            m->next_dynamic_search_index = i + 1;
             return i;
         }
     }

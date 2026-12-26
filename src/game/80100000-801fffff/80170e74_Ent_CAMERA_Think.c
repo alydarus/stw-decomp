@@ -15,7 +15,7 @@ extern char D_8038d9e0[];
 extern O *sda13_m6b70;
 extern void Entity_remove_from_update_list(O *);
 extern void EntityManager_trigger(void *, unsigned int, O *);
-extern void Entity_trigger_target(O *, O *);
+extern void Entity_trigger_target_with_sender(O *, O *);
 extern void SceneLighting_FadeIn(void *, float);
 extern void CameraState_TakeRequest(G *);
 static inline u8 chk(O *o, float t, u8 *f) {
@@ -52,7 +52,7 @@ void Ent_CAMERA_Think(O *o) {
     if (o->start_frame != D_8035b330.frame) o->time += D_80360434[1];
     if (chk(o, o->timed_trigger_time, &o->timed_trigger_waiting)) EntityManager_trigger(&D_8035b330, o->info->timed_trigger, o);
     if (chk(o, o->end_time, &o->end_waiting)) {
-        Entity_trigger_target(o, o);
+        Entity_trigger_target_with_sender(o, o);
         o->done = 1;
     }
     if (sda13_m6b70 != o) {

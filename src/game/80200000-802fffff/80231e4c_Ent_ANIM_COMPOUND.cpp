@@ -19,7 +19,7 @@ extern "C" {
 extern EntityManager D_8035b330;
 extern char sda13_m70d8;    /* collision groups */
 void Entity_set_enabled(EntityInterface *, int);
-void Entity_trigger_self(EntityInterface *);
+void Entity_trigger_target_as_self(EntityInterface *);
 void EntityManager_trigger(EntityManager *, u32 id, EntityInterface *by);
 void CollisionGroups_Enable(void *, int);
 void CollisionGroups_Disable(void *, int);
@@ -103,7 +103,7 @@ void Ent_ANIM_COMPOUND::OnAnimationFinished() {
     switch (state) {
     case 1:
         state++;
-        Entity_trigger_self(this);
+        Entity_trigger_target_as_self(this);
         if (has_back) RigidBody_Reset(&D_8038d280.bodies[back_body]);
         break;
     case 3:

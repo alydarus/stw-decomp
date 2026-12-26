@@ -62,7 +62,7 @@ struct Order {
 };
 extern "C" {
 extern float sda2_m7c40;
-extern void Entity_trigger_self(Order *);
+extern void Entity_trigger_target_as_self(Order *);
 extern void Character_SetOrder(Character *, Order *, int);
 extern u8 StepToPoint__4WalkFP2V3fbii(int *, char *, float, int, int, int);
 extern void Activities_StartPullLever(void *, int, char *, char *, float);
@@ -73,7 +73,7 @@ static inline void inl(Order *a) {
     a->b1c_1 = 0;
     o = a->owner;
     if (a->squad_filter) o->flags239.b3 = 1;
-    Entity_trigger_self(a);
+    Entity_trigger_target_as_self(a);
     if (!a->b1c_1 && o->order_cur == a) Character_SetOrder(o, o->order_default, 1);
 }
 static inline int getId(P *p) {

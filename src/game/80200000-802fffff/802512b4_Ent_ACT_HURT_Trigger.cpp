@@ -17,7 +17,7 @@ extern "C" void Burns_StartGassed(D *, Character *, s16, float, int);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void Activities_StartFallLoop(Bits8 *);
 extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
-extern "C" void Entity_trigger_target(O *, void *);
+extern "C" void Entity_trigger_target_with_sender(O *, void *);
 extern "C" void Trigger__12Ent_ACT_HURTFP15EntityInterface(O *o, void *a);
 static inline void kill(Character *e) {
     if (e->health.hp > 0) return;
@@ -50,5 +50,5 @@ void Trigger__12Ent_ACT_HURTFP15EntityInterface(O *o, void *a) {
         }
         kill(e);
     }
-    Entity_trigger_target(o, a);
+    Entity_trigger_target_with_sender(o, a);
 }

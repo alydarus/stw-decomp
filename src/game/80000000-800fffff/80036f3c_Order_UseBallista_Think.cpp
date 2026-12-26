@@ -76,7 +76,7 @@ struct Pace {
 extern "C" {
 extern char D_803a871c[];
 extern f32 sda_m7528;
-void Entity_trigger_self(GrabState *g);
+void Entity_trigger_target_as_self(GrabState *g);
 void Character_SetOrder(Character *f, void *target, u8 flag);
 void Activities_StartBallistaGetOn(React *r, Class_v8032e4c4 *v);
 void Activities_StartBallistaUse(React *r, Class_v8032e4c4 *v);
@@ -111,7 +111,7 @@ struct GrabState {
         flags.f40 = 0;
         Character *actor = fighter;
         if (squad_filter) actor->f239.f10 = 1;
-        Entity_trigger_self(this);
+        Entity_trigger_target_as_self(this);
         if (!flags.f40 && actor->current_order == this) Character_SetOrder(actor, actor->order_default, 1);
     }
 };

@@ -88,7 +88,7 @@ extern "C" void Ent_ACT_PATROL_StartWait(Order *);
 extern "C" u8 StepToPoint__4WalkFP2V3fbii(int *, V4 *, f32, int, int, int);
 extern "C" void Walk_TriggerLadderBetween(int *, Character *, O *, O *);
 extern "C" void Character_StartIdle(Character *, int);
-extern "C" void Entity_trigger_self(Order *);
+extern "C" void Entity_trigger_target_as_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" u8 attacker_in_front_of(Character *, void *, f32);
 extern "C" void Character_notify_ai_of_hit(Character *, void *, int);
@@ -173,7 +173,7 @@ extern "C" void Ent_ACT_PATROL_Think(Order *s)
         s->b1c.b1 = 0;
         h = s->owner;
         if (s->squad_filter != 0) h->flags239.b3 = 1;
-        Entity_trigger_self(s);
+        Entity_trigger_target_as_self(s);
         if (!s->b1c.b1 && h->order_cur == s) Character_SetOrder(h, h->order_default, 1);
     } else if (s->b74) {
         g = s->owner;

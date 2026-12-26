@@ -107,7 +107,7 @@ void Character_RumbleShort(Character *f);
 void SceneLighting_SetAlpha(SceneLighting *l, u8 alpha);
 void SceneLighting_RestoreColour(SceneLighting *l);
 void BallistaCamera_SetPullBack(f32 t);
-void Entity_trigger_self(GrabState *g);
+void Entity_trigger_target_as_self(GrabState *g);
 void Character_SetOrder(Character *f, void *target, u8 flag);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
 }
@@ -185,7 +185,7 @@ struct GrabState {
         flags.f40 = 0;
         Character *actor = fighter;
         if (squad_filter) actor->f239.f10 = 1;
-        Entity_trigger_self(this);
+        Entity_trigger_target_as_self(this);
         if (!flags.f40 && actor->current_order == this) Character_SetOrder(actor, actor->order_default, 1);
     }
 };

@@ -90,7 +90,7 @@ delay calls itself until the stack is full.
 ### 4.1 Triggers
 One entity triggers the number in +0x04, or numbers in its own fields. The receiver gets a *sender* as argument. Many logic types pass on the one they got (relay, multi-manager, multi-trigger, capacitor), so the character that
 stepped into an area is still known at the end of a chain; others send themselves (timer, camera, objective).
-`Entity_trigger_self` 800666ac sends itself, `Entity_trigger_target` 800666e8 passes on somebody else. Number 0 is always the empty record (type 14).
+`Entity_trigger_target_as_self` 800666ac sends itself, `Entity_trigger_target_with_sender` 800666e8 passes on somebody else. Number 0 is always the empty record (type 14).
 
 For an order, "Trigger" means: become the current order of your owner (`Order_Trigger` 8002eb34). It is refused without an owner, for a wrong squad (+0x50), and for a dead or dying owner unless the order is of kind 8 (death) or 20 (type ACT_RESURRECT). The last test is made again in 800440ec. An order that has finished triggers its
 target; this is how patrols are chained.

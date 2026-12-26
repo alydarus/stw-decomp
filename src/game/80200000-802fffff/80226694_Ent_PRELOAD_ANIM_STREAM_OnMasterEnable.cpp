@@ -37,7 +37,7 @@ extern "C" u32 strlen(const char *);
 typedef int (*Callback_8022643c)(const char *, int, int, Entity_80339BF0 *);
 extern "C" int FileStream_ReadNext(const char *, void *, int, Callback_8022643c, Entity_80339BF0 *, int, int);
 extern "C" void Debug_Printf(char *, ...);
-extern "C" void Entity_trigger_self(Entity_80339BF0 *);
+extern "C" void Entity_trigger_target_as_self(Entity_80339BF0 *);
 extern "C" int Ent_PRELOAD_ANIM_STREAM_OnFileDone(const char *, int, int, Entity_80339BF0 *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803085e0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -73,7 +73,7 @@ static inline void preload(Entity_80339BF0 *entity, u32 firstBuffer) {
             }
         } else {
             sda_m6710 = 0;
-            Entity_trigger_self(entity);
+            Entity_trigger_target_as_self(entity);
         }
     }
     sda_m6710 = entity;

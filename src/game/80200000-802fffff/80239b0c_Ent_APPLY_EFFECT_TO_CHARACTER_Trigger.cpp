@@ -34,7 +34,7 @@ extern "C" void WeaponTrails_Start(void *, Character *, int);
 extern "C" void WeaponTrails_StopTemporary(void *, Character *);
 extern "C" void WeaponTrails_Stop(void *, Character *);
 extern "C" void Character_SpawnBloodCloud(void *, Character *);
-extern "C" void Entity_trigger_self(T *);
+extern "C" void Entity_trigger_target_as_self(T *);
 static inline void setBits(ActivityData *s) { s->flags.half.f1 = 1; s->flags.half.f4 = 1; s->flags.half.f11 = 1; }
 static inline float rs(float k) { return k * Rng_float(&sda_m6630); }
 static inline float rnd() { return Rng_float(&sda_m6630); }
@@ -107,5 +107,5 @@ extern "C" void Trigger__29Ent_APPLY_EFFECT_TO_CHARACTERFP15EntityInterface(T *t
             break;
         }
     }
-    Entity_trigger_self(t);
+    Entity_trigger_target_as_self(t);
 }

@@ -24,7 +24,7 @@ struct Listener_8002f780 {
 struct Act_8002f780;
 extern "C" void Activities_StartStreamedAnim(ActivityData *a, void *p, s32 k);
 extern "C" void fn_8001e79c(ActivityData *a, s32 k);
-extern "C" void Entity_trigger_self(Act_8002f780 *a);
+extern "C" void Entity_trigger_target_as_self(Act_8002f780 *a);
 extern "C" void Character_SetOrder(Character *c, void *p, u8 k);
 struct Act_8002f780 {
     u8 pad0[0x1c];
@@ -42,7 +42,7 @@ struct Act_8002f780 {
         Character *c = owner;
         if (x50 != 0)
             c->flags239.b3 = 1;
-        Entity_trigger_self(this);
+        Entity_trigger_target_as_self(this);
         if (!flags.b1 && ((void *)c->order_cur) == this)
             Character_SetOrder(c, ((void *)c->order_default), 1);
     }

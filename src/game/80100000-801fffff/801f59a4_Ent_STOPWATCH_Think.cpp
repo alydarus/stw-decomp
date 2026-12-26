@@ -31,7 +31,7 @@ extern "C" {
 extern G D_80360434;
 extern char D_8035b330[];
 void EntityManager_trigger(char *, int, Stopwatch *);
-void Entity_trigger_self(Stopwatch *);
+void Entity_trigger_target_as_self(Stopwatch *);
 void Entity_remove_from_update_list(Stopwatch *);
 void Entity_set_enabled(Stopwatch *, int);
 }
@@ -53,7 +53,7 @@ extern "C" void Ent_STOPWATCH_Think(Stopwatch *o) {
             }
         }
         if (o->time <= 0.0f) {
-            Entity_trigger_self(o);
+            Entity_trigger_target_as_self(o);
             Entity_remove_from_update_list(o);
             Entity_set_enabled(o, 0);
         }

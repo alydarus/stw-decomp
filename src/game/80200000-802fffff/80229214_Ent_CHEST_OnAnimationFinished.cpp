@@ -29,7 +29,7 @@ void Pickup_SetPosition(void *, char *);
 void Entity_set_enabled(void *, int);
 int Rng_range(char *, int, int);
 void EntityManager_spawn_pickup(World *, Item *, char *, int, int, void *, int, int, void *);
-void Entity_trigger_target(Item *, Item *);
+void Entity_trigger_target_with_sender(Item *, Item *);
 u8 Ent_CHEST_CanCloseAgain(Item *);
 void fn_80066840(Item *);
 void OnAnimationFinished__9Ent_CHESTFv(Item *o);
@@ -57,7 +57,7 @@ void OnAnimationFinished__9Ent_CHESTFv(Item *o) {
         } else if (HasEffect(o)) {
             EntityManager_spawn_pickup(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
         }
-        Entity_trigger_target(o, o);
+        Entity_trigger_target_with_sender(o, o);
         if (Ent_CHEST_CanCloseAgain(o)) {
             o->time = D_8035b330.time;
             fn_80066840(o);

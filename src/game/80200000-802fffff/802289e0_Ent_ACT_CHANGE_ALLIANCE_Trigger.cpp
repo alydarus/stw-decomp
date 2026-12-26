@@ -12,7 +12,7 @@ extern "C" char D_8038ca98[];
 extern "C" void Character_NotifyAllianceChanging(Character *, int, int);
 extern "C" void Character_NotifyAllianceChanged(Character *, int, int);
 extern "C" void Character_SetAllianceGroup(Character *, int);
-extern "C" void Entity_trigger_self(O *);
+extern "C" void Entity_trigger_target_as_self(O *);
 extern "C" Obj *EntityManager_get_entity_mapped(void *, int);
 extern "C" int Alliance_GetGroupForType(void *, int, int);
 extern "C" void Trigger__23Ent_ACT_CHANGE_ALLIANCEFP15EntityInterface(O *o) {
@@ -27,5 +27,5 @@ extern "C" void Trigger__23Ent_ACT_CHANGE_ALLIANCEFP15EntityInterface(O *o) {
     Character_NotifyAllianceChanging(u, old, now);
     Character_SetAllianceGroup(u, now);
     Character_NotifyAllianceChanged(u, old, now);
-    Entity_trigger_self(o);
+    Entity_trigger_target_as_self(o);
 }

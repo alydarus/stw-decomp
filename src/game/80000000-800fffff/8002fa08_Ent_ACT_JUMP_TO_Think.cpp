@@ -108,7 +108,7 @@ extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
 extern "C" u8 fn_800ed2d4(int *, Character *);
 extern "C" void Turn__4WalkFP9Characterif(int *, Character *, int, f32);
 extern "C" void Character_StartIdle(Character *, int);
-extern "C" void Entity_trigger_self(Order *);
+extern "C" void Entity_trigger_target_as_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" double atan2(double, double);
 extern "C" void fn_80021bfc(Bits8 *, V3 *);
@@ -125,7 +125,7 @@ extern "C" void Think__15Ent_ACT_JUMP_TOFv(Order *s) {
             s->order_flags.b1 = 0;
             a = s->owner;
             if (s->squad_filter) a->flags239.b3 = 1;
-            Entity_trigger_self(s);
+            Entity_trigger_target_as_self(s);
             if (s->order_flags.b1) return;
             if (a->order_cur != s) return;
             Character_SetOrder(a, a->order_default, 1);

@@ -4,7 +4,7 @@
  * r = Rng_int(spread * 2) and lower x, y and z by the unsigned spread + r (Xbox 0x12fcb1..0x12fcfb); hand the vector
  * to the controller at +0x20 (slot +0x14 with 0) and clear the bit. With bit 0x40 set (Xbox 0x02): without a
  * controller, or once the counter +0x4c reached 20 and neither controller slot +0x20 nor +0x24 answers, disable this
- * entity (Entity_set_enabled(this, 0), then Entity_trigger_self); otherwise the controller's slot +0x18 gets the
+ * entity (Entity_set_enabled(this, 0), then Entity_trigger_target_as_self); otherwise the controller's slot +0x18 gets the
  * vector first and the counter counts up.
  * Controller class: the initialiser 8017dc94 passes &this->x20 to the factory Sound_BuildEffectList (bl at 8017dce0), which
  * builds only classes whose destructors end on the base vtable 0x803250d4 (8 slots; e.g. 8015739c stores 80324f94
@@ -16,7 +16,7 @@
  * and +0x24 tested as bytes; Xbox +0xc, +0x10, +0x18, +0x1c; overrides 80157420/8015778c take the vector, 80156f44,
  * 80156b28, 80157bf8 return a bit).
  * The spread + r sum is repeated per component: the DOL reloads +0x28 and converts the sum three times (8017de28,
- * 8017de48, 8017de68). Entity_trigger_self is published with an int parameter; the call passes this (8017df5c).
+ * 8017de48, 8017de68). Entity_trigger_target_as_self is published with an int parameter; the call passes this (8017df5c).
  * The 0x4330 conversion has no xoris, so the sum is unsigned (Xbox 0x12fce0 adds 2^32 when negative).
  * GC 8017dc94 passes +0x20 to the controller factory 8018383c. GC 8017ddbc uses its vector,
  * spread and counter (+0x4c, incremented up to 20). GC 8032e180 links the state handlers. */
@@ -55,7 +55,7 @@ struct T8017ddbc {
 extern int sda_m6630;
 extern "C" int Rng_int(int *rng, int max);
 extern "C" void Entity_set_enabled(T8017ddbc *e, int en);
-extern "C" void Entity_trigger_self(T8017ddbc *e);
+extern "C" void Entity_trigger_target_as_self(T8017ddbc *e);
 
 extern "C" void Ent_SOUND_INSTANCE_Think(T8017ddbc *t) {
     if (t->flags.f20) {
@@ -77,14 +77,14 @@ extern "C" void Ent_SOUND_INSTANCE_Think(T8017ddbc *t) {
             if (t->counter >= 20) {
                 if (!t->controller->vf20() && !t->controller->vf24()) {
                     Entity_set_enabled(t, 0);
-                    Entity_trigger_self(t);
+                    Entity_trigger_target_as_self(t);
                 }
             } else {
                 t->counter++;
             }
         } else {
             Entity_set_enabled(t, 0);
-            Entity_trigger_self(t);
+            Entity_trigger_target_as_self(t);
         }
     }
 }

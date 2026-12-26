@@ -25,7 +25,7 @@ extern "C" G *EntityManager_get_entity_mapped(char *, unsigned int);
 extern "C" {
 void CombatManager_SetTarget(CombatManager *, int, int, int);
 void Activities_StartCombatReady(Bits8 *);
-void Entity_trigger_self(O *);
+void Entity_trigger_target_as_self(O *);
 void Character_SetOrder(Character *, void *, int);
 }
 static inline u8 is_dying(Character *t) {
@@ -77,7 +77,7 @@ extern "C" void Think__14Ent_ACT_ATTACKFv(O *o) {
         o->f1c.b1 = 0;
         c = o->owner;
         if (o->squad_filter) c->flags239.b3 = 1;
-        Entity_trigger_self(o);
+        Entity_trigger_target_as_self(o);
         if (!o->f1c.b1 && ((void *)c->order_cur) == o) Character_SetOrder(c, c->order_default, 1);
     }
 }

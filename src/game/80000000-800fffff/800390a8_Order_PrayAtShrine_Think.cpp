@@ -39,7 +39,7 @@ struct Order
   float power_delay;
   FxHandle sound;
 };
-extern "C" void Entity_trigger_self(Order *);
+extern "C" void Entity_trigger_target_as_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" u8 fn_80264810(SoundVoice *);
 extern "C" void FxHandle_play(FxHandle *, char *);
@@ -54,7 +54,7 @@ inline static void inl(Order *a)
   o = a->owner;
   if (a->squad_filter)
     o->flags239.b3 = 1;
-  Entity_trigger_self(a);
+  Entity_trigger_target_as_self(a);
   if ((!a->b1c_1) && (o->order_cur == a))
     Character_SetOrder(o, o->order_default, 1);
 }

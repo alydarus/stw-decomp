@@ -54,7 +54,7 @@ u32 Rng_int(int *rng, int n);
 void Entity_set_enabled(EntityInterface *e, int en);
 void Character_AddDeathDrop(Character *c, int a, int b);
 int EntityManager_spawn_pickup(char *mgr, EntityInterface *e, const V *v, int k, int c, void *f, u8 d, int g, const V *w);
-void Entity_trigger_target(EntityInterface *self, EntityInterface *other);
+void Entity_trigger_target_with_sender(EntityInterface *self, EntityInterface *other);
 }
 
 extern "C" void Trigger__15Ent_DROP_PICKUPFP15EntityInterface(Ent_8032de10 *t, EntityInterface *e)
@@ -82,6 +82,6 @@ extern "C" void Trigger__15Ent_DROP_PICKUPFP15EntityInterface(Ent_8032de10 *t, E
             }
         }
     }
-    Entity_trigger_target(t, e);
+    Entity_trigger_target_with_sender(t, e);
     }
 }

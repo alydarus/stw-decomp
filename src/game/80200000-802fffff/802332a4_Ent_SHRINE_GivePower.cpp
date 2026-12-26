@@ -63,7 +63,7 @@ extern char D_8035b330[];
 extern void *sda_m6a54;
 extern Scene *sda_m69c0;
 void SoundSystem_PlayAt(int, V4 *, int);
-void Entity_trigger_target(Ent_SHRINE *, Fighter *);
+void Entity_trigger_target_with_sender(Ent_SHRINE *, Fighter *);
 void SpriteEffectsManager_StartDustShrinePower(void *, V4 *);
 void SpriteEffectsManager_StartImpactShrinePower(void *, const V4 &);
 void FxHandle_stop(FxHandle *);
@@ -73,7 +73,7 @@ void ShrineEffect_SetStrength(Light *, int);
 }
 
 static inline void collect(Ent_SHRINE *pk, Fighter *who) {
-    Entity_trigger_target(pk, who);
+    Entity_trigger_target_with_sender(pk, who);
     SpriteEffectsManager_StartDustShrinePower(sda_m6a54, &pk->pos);
     V4 up(0.0f, 1.0f, 0.0f);
     SpriteEffectsManager_StartImpactShrinePower(sda_m6a54, pk->pos + up);

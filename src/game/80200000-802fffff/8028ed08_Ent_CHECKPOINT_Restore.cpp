@@ -30,7 +30,7 @@ void Banner_SetText(void *, void *);
 void fn_8015f5c0(S30 *);
 void EntityManager_restore_state(void *, int);
 void Character_RestoreSnapshot(void *, void *);
-void Entity_trigger_self(T *);
+void Entity_trigger_target_as_self(T *);
 }
 extern "C" void Ent_CHECKPOINT_Restore(T *t) {
     fn_8015f5c0(&t->s30);
@@ -61,7 +61,7 @@ extern "C" void Ent_CHECKPOINT_Restore(T *t) {
         D_8038f4f4.c = b < 5 ? 5 : b;
         D_8038f4f4.b = c < 5 ? 5 : c;
     }
-    Entity_trigger_self(t);
+    Entity_trigger_target_as_self(t);
     if (D_803a64dc.b10a) t->v4(0);
 }
 

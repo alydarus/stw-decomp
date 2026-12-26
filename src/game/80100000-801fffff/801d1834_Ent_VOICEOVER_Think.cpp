@@ -49,7 +49,7 @@ extern "C" void Remove__8MessagesFPCci(char *mixer, const char *track, int a);
 extern "C" void Radar_MarkSpeaker(char *list, EntityInterface *e);
 extern "C" void Radar_UnmarkSpeaker(char *list, EntityInterface *e);
 extern "C" void Entity_set_enabled(Cue *c, int a);
-extern "C" void Entity_trigger_self(Cue *c);
+extern "C" void Entity_trigger_target_as_self(Cue *c);
 extern "C" u8 Entity_is_enabled_with_parents(EntityInterface *e);
 
 static inline f32 dist2(const V *a, const V *b)
@@ -72,7 +72,7 @@ extern "C" void Ent_VOICEOVER_Think(Cue *c)
     c->frame++;
     if (c->frame >= c->frames) {
         Entity_set_enabled(c, 0);
-        Entity_trigger_self(c);
+        Entity_trigger_target_as_self(c);
         return;
     }
     if (c->rebind) {

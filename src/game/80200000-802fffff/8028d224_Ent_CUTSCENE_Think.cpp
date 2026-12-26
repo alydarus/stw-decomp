@@ -98,7 +98,7 @@ void Entity_remove_from_update_list(Cutscene *t);
 Entity *Entity_get_target(Cutscene *t); /* returns what 8006a218 finds; used here at 8028d400 and 8028d420 */
 void GameState_GoToScene(GameState *g, Entity *e, u8 reset);
 void SoundSystem_SetEffectAfterStop(Effect *e);
-void Entity_trigger_self(Cutscene *t);
+void Entity_trigger_target_as_self(Cutscene *t);
 }
 
 static inline u8 pressed_b7(Input *in)
@@ -150,7 +150,7 @@ extern "C" void Ent_CUTSCENE_Think(Cutscene *t)
                 SoundSystem_SetEffectAfterStop(t->start_effect);
             sda13_m7e10 = 1;
         } else {
-            Entity_trigger_self(t);
+            Entity_trigger_target_as_self(t);
         }
     }
 }

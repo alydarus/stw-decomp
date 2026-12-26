@@ -33,10 +33,10 @@ struct Order_80031944 {
     char p74[0x78 - 0x74];
     FxHandle sound_link;
 };
-extern "C" void Entity_trigger_self(Order_80031944 *);
+extern "C" void Entity_trigger_target_as_self(Order_80031944 *);
 extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState0(Order_80031944 *o) {
     o->prev_state = o->state;
     o->state = 0;
-    Entity_trigger_self(o);
+    Entity_trigger_target_as_self(o);
     if (o->sound_link.def && IsAlive(&o->sound_link)) FxHandle_stop(&o->sound_link);
 }

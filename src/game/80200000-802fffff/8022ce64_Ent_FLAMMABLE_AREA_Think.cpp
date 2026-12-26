@@ -11,7 +11,7 @@ extern "C" void FxHandle_update(H *, void *);
 extern "C" void FxHandle_play(H *, void *);
 extern "C" void FxHandle_attach_by_id(H *, int, int);
 extern "C" void Entity_remove_from_update_list(void *);
-extern "C" void Entity_trigger_self(void *);
+extern "C" void Entity_trigger_target_as_self(void *);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" int WorldFires_Start(void *, void *, int, void *, float, float);
@@ -28,7 +28,7 @@ extern "C" void Ent_FLAMMABLE_AREA_Think(T *t) {
             Entity_remove_from_update_list(t);
             t->starting = 0;
             t->v4(0);
-            Entity_trigger_self(t);
+            Entity_trigger_target_as_self(t);
         } else if (t->start_fire == -1) {
             t->start_fire = WorldFires_Start(sda13_m69c0 + 0x188, t->pos, 3, 0, 20.0f, 0.0f);
             FxHandle_attach_by_id(&t->h, 0x3c, 0);

@@ -13,7 +13,7 @@ inline void operator delete(void *p) { Memory_Free(p); }
 struct EntityManager;
 extern "C" {
 extern EntityManager D_8035b330;
-void Entity_trigger_target(EntityInterface *, EntityInterface *by);
+void Entity_trigger_target_with_sender(EntityInterface *, EntityInterface *by);
 EntityInterface *EntityManager_get_entity_mapped(EntityManager *, u32 id);
 void Entity_set_enabled(EntityInterface *, int);
 u8 Entity_is_enabled_with_parents(EntityInterface *);
@@ -41,7 +41,7 @@ struct Ent_ANIMATION : EntityInterface, Part_8033a418 {
     virtual u8 *Save(u8 *, int *);
 };
 
-void Ent_ANIMATION::OnAnimationFinished() { Entity_trigger_target(this, this); }
+void Ent_ANIMATION::OnAnimationFinished() { Entity_trigger_target_with_sender(this, this); }
 
 u8 *Ent_ANIMATION::Load(u8 *from) {
     if (parent_id) Entity_set_enabled(EntityManager_get_entity_mapped(&D_8035b330, parent_id), from[0] != 0);

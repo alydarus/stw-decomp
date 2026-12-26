@@ -5,8 +5,8 @@ typedef struct S8022e1b8 {
     void *triggered_by;
     s8 lit;
 } S8022e1b8;
-s32 Entity_trigger_target(void *, void *);
+s32 Entity_trigger_target_with_sender(void *, void *);
 void OnActionImpact__15Ent_IGNITE_AREAFv(S8022e1b8 *arg0) {
-    Entity_trigger_target(arg0, arg0->triggered_by);
+    Entity_trigger_target_with_sender(arg0, arg0->triggered_by);
     arg0->lit = 1;
 }
