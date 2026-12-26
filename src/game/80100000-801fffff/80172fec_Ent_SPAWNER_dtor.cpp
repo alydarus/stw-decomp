@@ -1,29 +1,12 @@
 /* 80172fec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__11Ent_SPAWNERFv */
+/* Class table 8032bd58: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() {
-        x8 = 0;
-        xc = 0;
-    }
-    u16 id, x6;
-    void *x8, *xc;
-    u16 activatorId;
-    u8 x12;
-};
-struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
-    virtual ~UpdateListEntity() {}
-    UpdateListEntity *prev, *next;
-    u8 active;
-};
 struct IdSpan {
     u32 *data;
     int count;
@@ -49,13 +32,19 @@ struct SpawnerBase : UpdateListEntity {    /* vtable 0x8032BFC0 */
     SpawnPointArray points;
     ByteArray alive;
     virtual ~SpawnerBase() {}
+    virtual void ResetState();                  /* +94 80172758 */
+    virtual void Think() = 0;                   /* +120 */
+    virtual void init();                        /* +12c 80172638 */
+    virtual void resolve();                     /* +130 801726f0 */
 };
 struct Ent_SPAWNER : SpawnerBase {    /* vtable 0x8032BD58 */
-    virtual void Start();    /* 0x801730ac */
-    virtual void Trigger(EntityInterface *who);    /* 0x80173100 */
-    virtual void OnMasterDisable();    /* 0x801733fc */
-    virtual void reset(int);    /* 0x80173434 */
-    virtual void remove(int);    /* 0x80173464 */
     virtual ~Ent_SPAWNER();
+
+    virtual void Start();                             /* +10 801730ac */
+    virtual void Trigger(EntityInterface *);          /* +18 80173100 */
+    virtual void OnMasterDisable();                   /* +20 801733fc */
+    virtual void reset(int);                          /* +30 80173434 */
+    virtual void remove(int);                         /* +68 80173464 */
+    virtual void Think();                             /* +120 8017315c */
 };
 Ent_SPAWNER::~Ent_SPAWNER() {}

@@ -31,7 +31,7 @@ static inline void remove_target(Ent_KILLZONE *killzone, u32 i) {
     killzone->target_count--;
     for (j = i; j < killzone->target_count; j++) copy(&killzone->targets[j], &killzone->targets[j + 1]);
 }
-void Ent_KILLZONE_Think(Ent_KILLZONE *killzone) {
+void Think__12Ent_KILLZONEFv(Ent_KILLZONE *killzone) {
     u32 i;
     u32 j;
     if (killzone->link_count == 0 || killzone->target_count == 0) {

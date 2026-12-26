@@ -11,6 +11,6 @@ typedef struct {
     Object_x84_801720c0 *actor;
 } Object_801720c0;
 
-s16 Ent_CHARACTER_GetHealth(Object_801720c0 *p) {
+s16 GetHealth__13Ent_CHARACTERFv(Object_801720c0 *p) {
     return p->actor->hp;
 }

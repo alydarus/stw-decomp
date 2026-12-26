@@ -46,7 +46,7 @@ inline void *operator new(size_t, void *p) { return p; }
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_POSITION_MARKER : EntityInterface { char p14[0x28 - 0x14]; int x28; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); };
-struct D_8033f2b8 : Ent_POSITION_MARKER { char p2c[0x34 - 0x2c]; D_8033f2b8() {} virtual ~D_8033f2b8(); };
+struct Ent_HYDRA_TARGET : Ent_POSITION_MARKER { char p2c[0x34 - 0x2c]; Ent_HYDRA_TARGET() {} virtual ~Ent_HYDRA_TARGET(); };
 struct HydraHeads { char p[0x358]; HydraHeads(); void Reset(); void SetPlace(int, int, V3 *); };
 extern HydraHeads *sda_m6ee8;
 static inline HydraHeads *getM() {
@@ -56,9 +56,9 @@ static inline HydraHeads *getM() {
     }
     return sda_m6ee8;
 }
-extern "C" D_8033f2b8 *fn_8026d5e8(void *u, Q **pa) {
-    void *p = operator new(sizeof(D_8033f2b8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    D_8033f2b8 *o = new (p) D_8033f2b8;
+extern "C" Ent_HYDRA_TARGET *fn_8026d5e8(void *u, Q **pa) {
+    void *p = operator new(sizeof(Ent_HYDRA_TARGET), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    Ent_HYDRA_TARGET *o = new (p) Ent_HYDRA_TARGET;
     Q *a = *pa;
     V3 v;
     getM();
@@ -70,4 +70,4 @@ extern "C" D_8033f2b8 *fn_8026d5e8(void *u, Q **pa) {
 }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(D_8033f2b8, Shared_Ent_POSITION_MARKER);
+SAME_SIZE(Ent_HYDRA_TARGET, Shared_Ent_POSITION_MARKER);

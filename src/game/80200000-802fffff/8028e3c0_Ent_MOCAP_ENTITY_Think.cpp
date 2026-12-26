@@ -121,7 +121,7 @@ A *EntityManager_get_entity_mapped(char *, unsigned);
 void Activities_StartStreamedAnim(F *, void *, unsigned);
 void MusicTrack_Play(S *);
 }
-extern "C" void Ent_MOCAP_ENTITY_Think(T *t) {
+extern "C" void Think__16Ent_MOCAP_ENTITYFv(T *t) {
     B *b;
     unsigned i;
     if (t->f7 && t->f6) {

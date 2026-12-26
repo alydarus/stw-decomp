@@ -14,6 +14,6 @@ struct Ent_CHARACTER {
     VO *actor;
 };
 
-extern "C" char *Ent_CHARACTER_GetPreviousPosition(const Ent_CHARACTER *o) {
+extern "C" char *GetPreviousPosition__13Ent_CHARACTERFv(const Ent_CHARACTER *o) {
     return o->actor->s37();
 }

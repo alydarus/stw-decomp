@@ -35,7 +35,7 @@ void Ent_TARGET_ACQUIRE_AREA_release_target(O_801d0418 *o, Character *k);
 void EntityManager_trigger(EntityManager *m, int idx, void *arg);
 }
 
-extern "C" void Ent_TARGET_ACQUIRE_AREA_OnCharacterCross(O_801d0418 *o, Character *k, u8 flag)
+extern "C" void OnCharacterCross__23Ent_TARGET_ACQUIRE_AREAFP9CharacterUc(O_801d0418 *o, Character *k, u8 flag)
 {
     if (includes_group(k->alliance_group, o->group)) {
         if (flag) {

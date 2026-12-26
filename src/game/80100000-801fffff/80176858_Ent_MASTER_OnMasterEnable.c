@@ -17,7 +17,7 @@ typedef struct {
     u32 *ids;
     u32 count;
 } S80176858;
-void Ent_MASTER_OnMasterEnable(S80176858 *t) {
+void OnMasterEnable__10Ent_MASTERFv(S80176858 *t) {
     u32 i;
     if (t->id) {
         Entity_set_enabled(EntityManager_get_entity_mapped(&D_8035b330, t->id), 1);

@@ -21,7 +21,7 @@ extern "C" int MedusaBeams_Alloc(void *, int);
 extern "C" float MedusaBeamEffect_StartRise(void *, V3 *, float);
 extern "C" float MedusaBeamEffect_GetBlastDelay(float);
 extern "C" void Ent_MEDUSA_BLAST_HitBodies(O *, int, float);
-extern "C" void Ent_MEDUSA_BLAST_Trigger(O *o) {
+extern "C" void Trigger__16Ent_MEDUSA_BLASTFP15EntityInterface(O *o) {
     if (!Entity_is_enabled(o)) return;
     if (o->active != 0) return;
     fn_80066840(o);

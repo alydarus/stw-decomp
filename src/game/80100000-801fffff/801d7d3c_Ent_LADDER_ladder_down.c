@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 void Ent_LADDER_set_open(void *, s32);
 
-void Ent_LADDER_ladder_down(void *arg0) {
+void ladder_down__10Ent_LADDERFi(void *arg0) {
     Ent_LADDER_set_open(arg0, 3);
 }

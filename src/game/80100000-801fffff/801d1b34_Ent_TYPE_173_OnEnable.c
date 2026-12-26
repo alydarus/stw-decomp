@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_VOICEOVER_EnabledChanged(void *);
 
-void fn_801d1b34(void *voiceover) {
+void OnEnable__13Ent_VOICEOVERFi(void *voiceover) {
     Ent_VOICEOVER_EnabledChanged(voiceover);
 }

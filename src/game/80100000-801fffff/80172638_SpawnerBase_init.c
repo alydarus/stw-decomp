@@ -23,7 +23,7 @@ void IdSpan_Set(PtrArray *, void *, s32, const char *);
 void SpawnPointArray_Alloc(PtrArray *, s32, const char *);
 void fn_8003c820(u8 **, int, const char *);
 
-void SpawnerBase_init(SpawnerBase *spawner, const SpawnerSetup *setup) {
+void init__11SpawnerBaseFv(SpawnerBase *spawner, const SpawnerSetup *setup) {
     int i;
     SpawnerSetup *own = &spawner->setup;
     own->count = setup->count;

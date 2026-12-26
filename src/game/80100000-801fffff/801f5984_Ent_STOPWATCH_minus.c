@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Entity_toggle_active(void *);
 
-void Ent_STOPWATCH_minus(void *e) {
+void minus__13Ent_STOPWATCHFi(void *e) {
     Entity_toggle_active(e);
 }

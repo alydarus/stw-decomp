@@ -48,7 +48,7 @@ extern void *EntityManager_get_entity_mapped(EntityManager *m, s32 id);
 extern void fn_800c8f38(Rec *tab, void *key);
 extern void Entity_remove_from_update_list(O_801f66e0 *o);
 
-void Ent_RADAR_PULSE_Think(O_801f66e0 *o) {
+void Think__15Ent_RADAR_PULSEFv(O_801f66e0 *o) {
     u8 done = 1;
     u32 i;
 

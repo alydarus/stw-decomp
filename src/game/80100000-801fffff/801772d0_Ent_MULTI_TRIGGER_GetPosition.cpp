@@ -22,6 +22,6 @@ extern int sda_m6630;
 extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" int Rng_int(int *rng, int max);
 
-extern "C" char *Ent_MULTI_TRIGGER_GetPosition(const Ent_TYPE_148 *self) {
+extern "C" char *GetPosition__17Ent_MULTI_TRIGGERFv(const Ent_TYPE_148 *self) {
     return EntityManager_get_entity_mapped(&D_8035b330, self->handles[Rng_int(&sda_m6630, self->count - 1)])->s36();
 }

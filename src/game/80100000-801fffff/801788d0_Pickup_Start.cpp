@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Pickup_Start(char **arg0) {
+void Start__6PickupFv(char **arg0) {
     ((VT *)arg0)->v35();
 }
 

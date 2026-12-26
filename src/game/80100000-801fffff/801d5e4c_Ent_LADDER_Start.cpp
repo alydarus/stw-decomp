@@ -42,7 +42,7 @@ struct Squad {
 extern "C" void ResetState__11TriggerAreaFv(Squad *s);
 extern "C" void Ent_LADDER_set_open(Squad *s, s32 arg1);
 
-extern "C" void Ent_LADDER_Start(Squad *s)
+extern "C" void Start__10Ent_LADDERFv(Squad *s)
 {
     Entry e;
     ResetState__11TriggerAreaFv(s);

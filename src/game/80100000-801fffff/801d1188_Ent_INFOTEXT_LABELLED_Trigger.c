@@ -17,7 +17,7 @@ extern u8 Entity_parent_allows(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_8015f5b4(Sound **sound);
 extern void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
 
-void Ent_INFOTEXT_LABELLED_Trigger(Ent_INFOTEXT_LABELLED *infotext) {
+void Trigger__21Ent_INFOTEXT_LABELLEDFP15EntityInterface(Ent_INFOTEXT_LABELLED *infotext) {
     if (Entity_parent_allows(infotext) != 0) {
         infotext->start_sound = 1;
         fn_8015f5b4(&infotext->sound);

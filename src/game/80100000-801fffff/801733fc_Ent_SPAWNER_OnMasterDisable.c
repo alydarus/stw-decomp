@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct Relay { u8 x0[0x58]; s32 spawned_total; s32 tries; s32 timer; } Relay;
 void Entity_remove_from_update_list(Relay *);
-void Ent_SPAWNER_OnMasterDisable(Relay *r) {
+void OnMasterDisable__11Ent_SPAWNERFv(Relay *r) {
     Entity_remove_from_update_list(r);
     r->tries = 0;
     r->timer = 0;

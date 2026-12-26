@@ -2,45 +2,30 @@
    Class: the loader switch of 80067ad0 sends entity type 132 to 8026e854, which builds this class (vtable 80330924);
    the Xbox build names type 132 ET_INFOTEXT_LABELLED.
    Destructor: slot +0x7c of that vtable. */
+/* Class table 80330924: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-typedef unsigned char u8;
-typedef unsigned short u16;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() {
-        x8 = 0;
-        parent = 0;
-    }
-    u16 id, uid;
-    void *x8;
-    EntityInterface *parent;
-    u16 set_control_id;
-    Bits flags12;
-};
-struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
-    int x14, x18;
-    u8 x1c;
-    virtual ~UpdateListEntity() {}    /* 0x8009a544 */
-};
 struct Object {
     virtual ~Object();
 };
 struct Ent_INFOTEXT_LABELLED : UpdateListEntity {    /* vtable 0x80330924 */
+    virtual ~Ent_INFOTEXT_LABELLED();
     char p20[0x10];
     Object *x30;
-    virtual void Start();    /* 0x801d1168 */
-    virtual void Trigger(EntityInterface *who);    /* 0x801d1188 */
-    virtual void OnMasterEnable();    /* 0x801d128c */
-    virtual void OnMasterDisable();    /* 0x801d12ac */
-    virtual void OnEnable(int);    /* 0x801d12cc */
-    virtual void OnDisable(int);    /* 0x801d12ec */
-    virtual ~Ent_INFOTEXT_LABELLED();
+    virtual void Start();                             /* +10 801d1168 */
+    virtual void Trigger(EntityInterface *);          /* +18 801d1188 */
+    virtual void OnMasterEnable();                    /* +1c 801d128c */
+    virtual void OnMasterDisable();                   /* +20 801d12ac */
+    virtual void OnEnable(int);                       /* +24 801d12cc */
+    virtual void OnDisable(int);                      /* +28 801d12ec */
+    virtual void ResetState();                        /* +94 801d130c */
+    virtual void Think();                             /* +120 801d11d8 */
 };
 Ent_INFOTEXT_LABELLED::~Ent_INFOTEXT_LABELLED() {
     if (x30) {
@@ -48,8 +33,3 @@ Ent_INFOTEXT_LABELLED::~Ent_INFOTEXT_LABELLED() {
         x30 = 0;
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AT(EntityInterface, flags12, Shared_Entity, ent_flags));

@@ -13,7 +13,7 @@ typedef struct {
 extern void Ent_KILLZONE_clear_link_targets(Ent_KILLZONE *killzone, Character *target);
 extern void Entity_remove_from_update_list(Ent_KILLZONE *killzone);
 
-void Ent_KILLZONE_OnMasterDisable(Ent_KILLZONE *killzone) {
+void OnMasterDisable__12Ent_KILLZONEFv(Ent_KILLZONE *killzone) {
     while (killzone->target_count != 0) {
         killzone->target_count--;
     }

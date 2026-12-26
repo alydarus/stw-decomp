@@ -20,7 +20,7 @@ struct T_8022cbcc {
     char p85[0xc8 - 0x85];
     char sound[4];    /* handle stopped with 8018109c */
 };
-extern "C" void Ent_FLAMMABLE_AREA_Stop(T_8022cbcc *t) {
+extern "C" void Stop__18Ent_FLAMMABLE_AREAFv(T_8022cbcc *t) {
     int h;
     E *e;
     FxHandle_stop(t->sound);

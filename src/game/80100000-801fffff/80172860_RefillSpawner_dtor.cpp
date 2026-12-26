@@ -1,29 +1,12 @@
 /* 80172860 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__13RefillSpawnerFv */
+/* Class table 8032be8c: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    virtual ~EntityInterface() {
-        x8 = 0;
-        xc = 0;
-    }
-    u16 id, x6;
-    void *x8, *xc;
-    u16 activatorId;
-    u8 x12;
-};
-struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
-    virtual ~UpdateListEntity() {}
-    UpdateListEntity *prev, *next;
-    u8 active;
-};
 struct IdSpan {
     u32 *data;
     int count;
@@ -49,13 +32,19 @@ struct SpawnerBase : UpdateListEntity {    /* vtable 0x8032BFC0 */
     SpawnPointArray points;
     ByteArray alive;
     virtual ~SpawnerBase() {}
+    virtual void ResetState();                  /* +94 80172758 */
+    virtual void Think() = 0;                   /* +120 */
+    virtual void init();                        /* +12c 80172638 */
+    virtual void resolve();                     /* +130 801726f0 */
 };
 struct RefillSpawner : SpawnerBase {    /* vtable 0x8032BE8C */
-    virtual void Start();    /* 0x80172920 */
-    virtual void Trigger(EntityInterface *who);    /* 0x8017297c */
-    virtual void OnMasterDisable();    /* 0x80172b80 */
-    virtual void reset(int);    /* 0x80172bb4 */
-    virtual void remove(int);    /* 0x80172be8 */
     virtual ~RefillSpawner();
+
+    virtual void Start();                             /* +10 80172920 */
+    virtual void Trigger(EntityInterface *);          /* +18 8017297c */
+    virtual void OnMasterDisable();                   /* +20 80172b80 */
+    virtual void reset(int);                          /* +30 80172bb4 */
+    virtual void remove(int);                         /* +68 80172be8 */
+    virtual void Think();                             /* +120 801729d8 */
 };
 RefillSpawner::~RefillSpawner() {}

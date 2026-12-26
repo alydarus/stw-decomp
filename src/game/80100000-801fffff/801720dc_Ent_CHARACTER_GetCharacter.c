@@ -7,6 +7,6 @@ typedef struct {
     struct Character *actor;
 } Object_801720dc;
 
-struct Character *Ent_CHARACTER_GetCharacter(Object_801720dc *p) {
+struct Character *GetCharacter__13Ent_CHARACTERFv(Object_801720dc *p) {
     return p->actor;
 }

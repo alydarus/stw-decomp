@@ -84,7 +84,7 @@ static inline u8 spawn(A *a) {
     }
     return 0;
 }
-extern "C" void Ent_SPAWNER_Think(A *a) {
+extern "C" void Think__11Ent_SPAWNERFv(A *a) {
     if (!Entity_is_enabled(a)) return;
     if (!Entity_is_enabled_with_parents(a)) return;
     if (a->timer) a->timer--;

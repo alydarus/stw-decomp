@@ -42,7 +42,7 @@ extern "C" {
 extern u8 D_80314708[];
 extern u8 D_80316cf0[];
 extern u8 D_8031b858[];
-extern u8 D_803320c8[];
+extern u8 __vt__13Ent_STOPWATCH[];
 }
 
 static inline void base0_ctor_801f565c(Ent_STOPWATCH *t) {
@@ -71,7 +71,7 @@ static inline void base2_ctor_801f565c(Ent_STOPWATCH *t) {
 
 extern "C" Ent_STOPWATCH *__ct__13Ent_STOPWATCHFv(Ent_STOPWATCH *t) {
     base2_ctor_801f565c(t);
-    t->vtbl = D_803320c8;
+    t->vtbl = __vt__13Ent_STOPWATCH;
     t->times = 0;
     t->timeCount = 0;
     t->targets = 0;

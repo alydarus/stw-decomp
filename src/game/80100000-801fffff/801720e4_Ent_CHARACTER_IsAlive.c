@@ -5,7 +5,7 @@
 
 typedef struct { char p0[0x84]; Character *character; } Object;
 
-u8 Ent_CHARACTER_IsAlive(Object *o) {
+u8 IsAlive__13Ent_CHARACTERFv(Object *o) {
     Character *c = o->character;
     if (!c || c->flags233.b3 || c->flags233.b0) return 0;
     return 1;

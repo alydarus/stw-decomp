@@ -49,7 +49,7 @@ struct TriggerArea {
 };
 extern "C" u8 Entity_is_enabled(TriggerArea *);    /* is it switched on */
 /* vtable 0x80330F20 (ladder), slot +0x18 */
-extern "C" void fn_801d5ed0(TriggerArea *e, Entity *by) {
+extern "C" void Trigger__10Ent_LADDERFP15EntityInterface(TriggerArea *e, Entity *by) {
     if (!Entity_is_enabled(e)) return;
     Character *c = by->GetCharacter();
     if (c) e->v12c(c, 1);

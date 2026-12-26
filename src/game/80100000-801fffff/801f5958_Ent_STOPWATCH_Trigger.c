@@ -12,7 +12,7 @@ typedef struct Stopwatch {
 
 void Entity_set_enabled(Stopwatch *, s32);
 
-void Ent_STOPWATCH_Trigger(Stopwatch *watch) {
+void Trigger__13Ent_STOPWATCHFP15EntityInterface(Stopwatch *watch) {
     watch->time = watch->initialTime;
     Entity_set_enabled(watch, 1);
 }

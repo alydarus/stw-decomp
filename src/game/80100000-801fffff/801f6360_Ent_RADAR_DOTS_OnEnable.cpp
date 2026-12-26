@@ -78,7 +78,7 @@ struct VT {
     virtual int v73();
 };
 extern "C" {
-void Ent_RADAR_DOTS_OnEnable(char **arg0) {
+void OnEnable__14Ent_RADAR_DOTSFi(char **arg0) {
     ((VT *)arg0)->v73();
 }
 

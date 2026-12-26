@@ -26,7 +26,7 @@ extern World D_80358f58;
 void Character_Freeze(Character *, int);
 void fn_80066840(Cutscene *);
 void Ent_CUTSCENE_End(Cutscene *);
-void Ent_CUTSCENE_Trigger(Cutscene *self);
+void Trigger__12Ent_CUTSCENEFP15EntityInterface(Cutscene *self);
 }
 
 inline Character *World::Player() {
@@ -34,7 +34,7 @@ inline Character *World::Player() {
     return world->player;
 }
 
-void Ent_CUTSCENE_Trigger(Cutscene *self) {
+void Trigger__12Ent_CUTSCENEFP15EntityInterface(Cutscene *self) {
     if (World::Player()->flags233.b1 && !self->playing) return;
     if (!self->playing) {
         self->start_waiting = 1;

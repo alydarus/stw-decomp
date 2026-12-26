@@ -3,6 +3,6 @@
    which the match first recorded it as; the call target is the game's own function. */
 typedef struct Ent Ent;
 void Entity_set_enabled(Ent *e, int enabled);
-void Ent_BOSS_MONITOR_minus(Ent *e) {
+void minus__16Ent_BOSS_MONITORFi(Ent *e) {
     Entity_set_enabled(e, 0);
 }

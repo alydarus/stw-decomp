@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct Marker84 { u8 x0[0x84]; struct Character *actor; } Marker84;
 void RemoveActor__13Ent_CHARACTERFUc(Marker84 *, s32);
-void Ent_CHARACTER_remove(Marker84 *m) {
+void remove__13Ent_CHARACTERFi(Marker84 *m) {
     if (m->actor != 0) {
         RemoveActor__13Ent_CHARACTERFUc(m, 1);
     }

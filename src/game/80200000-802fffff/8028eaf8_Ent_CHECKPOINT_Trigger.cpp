@@ -27,7 +27,7 @@ void fn_8015f5c0(S30 *);
 void Character_SaveSnapshot(void *, void *);
 void EntityManager_save_state(void *, int);
 }
-extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
+extern "C" void Trigger__14Ent_CHECKPOINTFP15EntityInterface(Ent_CHECKPOINT *t) {
     if (sda13_m6030 != t) {
         Banner_SetText(sda13_m7504 + 0x1c34, TextManager_GetText(D_80361bf8, 0x12a, 0));
         sda13_m6030 = t;

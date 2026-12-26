@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Formation_remove_member(void *, void *);
 
-void Ent_FORMATION_AREA_OnCharacterRemoved(char *arg0, void *value) {
+void OnCharacterRemoved__18Ent_FORMATION_AREAFi(char *arg0, void *value) {
     Formation_remove_member(arg0 + 0x20, value);
 }

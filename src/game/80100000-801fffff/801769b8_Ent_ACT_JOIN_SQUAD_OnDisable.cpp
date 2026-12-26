@@ -11,7 +11,7 @@ struct VT {
     virtual int v6();
 };
 extern "C" {
-void fn_801769b8(char **arg0) {
+void OnDisable__10Ent_MASTERFi(char **arg0) {
     ((VT *)arg0)->v6();
 }
 

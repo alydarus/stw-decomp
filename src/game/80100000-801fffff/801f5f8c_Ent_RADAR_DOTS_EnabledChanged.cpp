@@ -46,7 +46,7 @@ void fn_80066840(Group *g);
 void Entity_remove_from_update_list(Group *g);
 }
 
-extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
+extern "C" void EnabledChanged__14Ent_RADAR_DOTSFv(Group *g)
 {
     if (Entity_is_enabled_with_parents(g)) {
         if (g->team) {

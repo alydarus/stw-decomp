@@ -4,6 +4,6 @@
 
 int sda13_m6b70;
 
-void Ent_CAMERA_Start(void) {
+void Start__10Ent_CAMERAFv(void) {
     sda13_m6b70 = 0;
 }

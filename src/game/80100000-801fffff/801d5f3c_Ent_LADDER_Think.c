@@ -17,7 +17,7 @@ typedef struct {
 extern void Ent_LADDER_update_users(Ent_LADDER *ladder);
 extern void Entity_remove_from_update_list(Ent_LADDER *ladder);
 
-void Ent_LADDER_Think(Ent_LADDER *ladder) {
+void Think__10Ent_LADDERFv(Ent_LADDER *ladder) {
     Ent_LADDER_update_users(ladder);
     if (ladder->users.count == 0) {
         Entity_remove_from_update_list(ladder);

@@ -42,7 +42,7 @@ struct VT {
 extern "C" {
 M2C_UNK Entity_set_enabled(char **, M2C_UNK);
 
-void Pickup_Stop(char **arg0) {
+void Stop__6PickupFv(char **arg0) {
     ((VT *)arg0)->v35();
     Entity_set_enabled(arg0, 0);
 }

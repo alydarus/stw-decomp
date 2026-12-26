@@ -26,7 +26,7 @@ extern void fn_800c8edc(char *, void *);
 extern void fn_800c8f38(char *, void *);
 extern void fn_80066840(O *);
 extern void Entity_remove_from_update_list(O *);
-void Ent_RADAR_PULSE_EnabledChanged(O *o) {
+void EnabledChanged__15Ent_RADAR_PULSEFv(O *o) {
     unsigned i;
     void *p;
     float v;

@@ -30,10 +30,10 @@ struct Ent_INFOTEXT_LABELLED : EntityInterface {
 extern "C" {
 void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
 void Entity_trigger_target_as_self(Ent_INFOTEXT_LABELLED *infotext);
-void Ent_INFOTEXT_LABELLED_Think(Ent_INFOTEXT_LABELLED *infotext);
+void Think__21Ent_INFOTEXT_LABELLEDFv(Ent_INFOTEXT_LABELLED *infotext);
 }
 
-void Ent_INFOTEXT_LABELLED_Think(Ent_INFOTEXT_LABELLED *infotext) {
+void Think__21Ent_INFOTEXT_LABELLEDFv(Ent_INFOTEXT_LABELLED *infotext) {
     f32 pos[3];
     infotext->frame = infotext->frame + 1;
     if (infotext->frame >= infotext->frames) {

@@ -104,7 +104,7 @@ extern "C" void PlayerProgress_AddSecret(XB *);
 extern "C" void EntityManager_trigger(char *, int, Ent *);
 extern "C" void Entity_set_enabled(S *, int);
 extern "C" void MagicDusts_Start(char *, V4 *, int, float, float);
-extern "C" void Pickup_Trigger(S *s, Ent *e) {
+extern "C" void Trigger__6PickupFP15EntityInterface(S *s, Ent *e) {
     O *o;
     V4 pos;
     V4 v;

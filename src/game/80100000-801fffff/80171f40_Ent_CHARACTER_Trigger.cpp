@@ -11,7 +11,7 @@ struct VT {
 };
 /* forwards to virtual 4 of the object held at +0x84 */
 extern "C" {
-void Ent_CHARACTER_Trigger(Ent_CHARACTER *arg0) {
+void Trigger__13Ent_CHARACTERFP15EntityInterface(Ent_CHARACTER *arg0) {
     VT *temp_r3;
 
     temp_r3 = (VT *)arg0->actor;

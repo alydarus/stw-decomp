@@ -8,7 +8,7 @@ struct VT {
     virtual int v3();
 };
 extern "C" {
-void fn_8022d178(char **arg0) {
+void OnDisable__18Ent_FLAMMABLE_AREAFi(char **arg0) {
     ((VT *)arg0)->v3();
 }
 

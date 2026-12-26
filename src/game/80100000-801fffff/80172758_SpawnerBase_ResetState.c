@@ -7,6 +7,6 @@ typedef struct {
     int spawned_total;
 } Object_80172758;
 
-void SpawnerBase_ResetState(Object_80172758 *p) {
+void ResetState__11SpawnerBaseFv(Object_80172758 *p) {
     p->spawned_total = 0;
 }

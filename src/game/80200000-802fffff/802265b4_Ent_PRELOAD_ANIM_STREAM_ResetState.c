@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 void *sda_m6710; extern void *sda_m6518;
 typedef struct { char p0[0x24]; u8 buffer_index[4]; u8 file_count, files_left, next_path; char p2b; int state[4]; u8 submitted; } NameChecklist;
-void Ent_PRELOAD_ANIM_STREAM_ResetState(NameChecklist *list) {
+void ResetState__23Ent_PRELOAD_ANIM_STREAMFv(NameChecklist *list) {
     int i;
     for (i = 0; i < 4; i++) {
         list->state[i] = 0;

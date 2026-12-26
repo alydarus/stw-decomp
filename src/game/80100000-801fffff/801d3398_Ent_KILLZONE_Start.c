@@ -17,7 +17,7 @@ extern u8 Entity_is_enabled_with_parents(Ent_KILLZONE *killzone);
 extern void fn_80066840(Ent_KILLZONE *killzone);
 extern void ResetState__11TriggerAreaFv(Ent_KILLZONE *killzone);
 
-void Ent_KILLZONE_Start(Ent_KILLZONE *killzone) {
+void Start__12Ent_KILLZONEFv(Ent_KILLZONE *killzone) {
     ResetState__11TriggerAreaFv(killzone);
     killzone->countdown = sda13_m6878;
     if (Entity_is_enabled_with_parents(killzone) != 0) {

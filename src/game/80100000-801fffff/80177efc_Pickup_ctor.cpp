@@ -21,7 +21,7 @@ struct O {
     void *vt; u16 target_id, uid; int x8, parent; u16 set_control_id; F8 flags12; char p13; u8 parts; char p15[0x54 - 0x15]; int taker; char p58[4];
     D d; char pb0[4]; char part_pos[0x30]; char part_vel[0x120 - 0xe4]; int effect[3]; int sound_id; int sound_def; F8 sound_flags; char p135[3]; int sound_stream;    /* match/pickup.h */
 };
-extern "C" char D_80314708[], D_80316cf0[], D_8032e05c[], D_80316cc4[], D_80316cd0[];
+extern "C" char D_80314708[], D_80316cf0[], __vt__6Pickup[], D_80316cc4[], D_80316cd0[];
 extern "C" void __ct__4Vec4Fv(void *);
 extern "C" void __construct_array(void *, void (*)(void *), void *, int, int);
 extern "C" O *__ct__6PickupFv(O *o) {
@@ -35,7 +35,7 @@ extern "C" O *__ct__6PickupFv(O *o) {
     o->set_control_id = 0;
     o->flags12.a0 = 1;
     o->flags12.a1 = 1;
-    o->vt = D_8032e05c;
+    o->vt = __vt__6Pickup;
     o->d.vt = D_80316cc4;
     o->d.x0 = 0;
     o->d.vt = D_80316cd0;

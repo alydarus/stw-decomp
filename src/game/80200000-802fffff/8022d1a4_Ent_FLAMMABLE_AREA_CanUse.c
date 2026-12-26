@@ -6,7 +6,7 @@ typedef struct S8022d1a4 {
 } S8022d1a4;
 u8 Entity_is_enabled_with_parents(S8022d1a4 *);
 
-s32 Ent_FLAMMABLE_AREA_CanUse(S8022d1a4 *arg0) {
+s32 CanUse__18Ent_FLAMMABLE_AREAFPv(S8022d1a4 *arg0) {
     s32 var_r31;
 
     var_r31 = 0;

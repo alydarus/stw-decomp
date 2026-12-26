@@ -13,6 +13,6 @@ typedef struct {
 extern u32 D_8038CA98[];
 extern void Ent_TARGET_ACQUIRE_AREA_remove_target(Ent_TARGET_ACQUIRE_AREA *area, Character *character);
 
-void Ent_TARGET_ACQUIRE_AREA_OnAllianceChanging(Ent_TARGET_ACQUIRE_AREA *area, Character *character, int unused, u8 group) {
+void OnAllianceChanging__23Ent_TARGET_ACQUIRE_AREAFPviUc(Ent_TARGET_ACQUIRE_AREA *area, Character *character, int unused, u8 group) {
     if (!((1 << (u8)area->alliance_group) & D_8038CA98[group])) Ent_TARGET_ACQUIRE_AREA_remove_target(area, character);
 }

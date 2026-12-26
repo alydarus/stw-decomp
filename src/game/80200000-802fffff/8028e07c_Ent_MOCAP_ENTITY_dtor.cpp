@@ -1,23 +1,30 @@
 /* 8028e07c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func __dt__16Ent_MOCAP_ENTITYFv */
+/* Class table 803403dc: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/entity_base.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 
 // variant 3:  / for (u32 i = 0; i < 4; i++) { 
 extern "C" void Memory_Free(void *);
 struct V { virtual ~V(); };
-struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
-    virtual int vm2();    /* +08 800666a4 */
-    short a, b; int c, d; virtual ~EntityInterface() { c = 0; d = 0; } };
-struct UpdateListEntity : EntityInterface { virtual ~UpdateListEntity() {} };    /* vtable 0x8031B858 */
 struct Ent_MOCAP_ENTITY;
 extern Ent_MOCAP_ENTITY *sda13_m6040;
 struct Ent_MOCAP_ENTITY : UpdateListEntity {
-    char pad[0x34 - 0x10];
+    virtual ~Ent_MOCAP_ENTITY();
+    char pad[0x34 - 0x20];
     void *arr[4];
     V *v;
-    virtual void Start(); /* 0x8028e2f0 */ virtual void Stop(); /* 0x8028e338 */ virtual void Trigger(EntityInterface *who); /* 0x8028e35c */ virtual void OnMasterEnable(); /* 0x8028e604 */ virtual void OnMasterDisable(); /* 0x8028e624 */ virtual void OnEnable(int); /* 0x8028e644 */ virtual void OnDisable(int); /* 0x8028e664 */ virtual ~Ent_MOCAP_ENTITY();
     void operator delete(void *p) { Memory_Free(p); }
+    virtual void Start();                             /* +10 8028e2f0 */
+    virtual void Stop();                              /* +14 8028e338 */
+    virtual void Trigger(EntityInterface *);          /* +18 8028e35c */
+    virtual void OnMasterEnable();                    /* +1c 8028e604 */
+    virtual void OnMasterDisable();                   /* +20 8028e624 */
+    virtual void OnEnable(int);                       /* +24 8028e644 */
+    virtual void OnDisable(int);                      /* +28 8028e664 */
+    virtual void ResetState();                        /* +94 8028e39c */
+    virtual void Think();                             /* +120 8028e3c0 */
 };
 Ent_MOCAP_ENTITY::~Ent_MOCAP_ENTITY() {
     if (sda13_m6040 == this) sda13_m6040 = 0;

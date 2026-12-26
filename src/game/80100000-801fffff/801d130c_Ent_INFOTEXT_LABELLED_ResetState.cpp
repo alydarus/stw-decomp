@@ -23,7 +23,7 @@ struct Ent_INFOTEXT_LABELLED {
     s8 start_sound;
 };
 
-extern "C" void Ent_INFOTEXT_LABELLED_ResetState(Ent_INFOTEXT_LABELLED *infotext) {
+extern "C" void ResetState__21Ent_INFOTEXT_LABELLEDFv(Ent_INFOTEXT_LABELLED *infotext) {
     Sound *sound;
     infotext->start_sound = 0;
     sound = infotext->sound;
