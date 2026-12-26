@@ -68,7 +68,7 @@ static inline void set_yaw(Character *a, f32 yaw)
     a->yaw = yaw;
 }
 
-void Act66_SuckPower_Update(Act66_SuckPower *o)
+void Update__15Act66_SuckPowerFv(Act66_SuckPower *o)
 {
     f32 ang, d, lim, cur;
     Character *a;

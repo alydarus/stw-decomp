@@ -27,7 +27,7 @@ static inline void playAt(Character *o, int st, float t) {
     o->anim.flags.b0 = 0;
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-extern "C" void Actce_PowerAttackRadialTwin_Update(T *t) {
+extern "C" void Update__27Actce_PowerAttackRadialTwinFv(T *t) {
     AnimClip *e = t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
     static u8 cnt = 0;
     switch ((int)t->base.flags.half.f6) {

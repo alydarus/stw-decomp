@@ -3,7 +3,7 @@
 #include "match/ai_character.h"
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void Act66_SuckPower_AnimEnded(ActivityData *p) {
+void AnimEnded__15Act66_SuckPowerFv(ActivityData *p) {
     Character *q;
     s32 base;
     p->flags.half.f2 = 1;

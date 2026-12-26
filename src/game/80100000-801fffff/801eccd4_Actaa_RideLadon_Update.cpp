@@ -86,7 +86,7 @@ inline static void Ident(M44 *m)
   m->m[3][0] = sda2_m4978; m->m[3][1] = sda2_m4978; m->m[3][2] = sda2_m4978; m->m[3][3] = sda2_m4928;
 }
 
-extern "C" void Actaa_RideLadon_Update(E *e)
+extern "C" void Update__15Actaa_RideLadonFv(E *e)
 {
   M44 c;
   M44 a;

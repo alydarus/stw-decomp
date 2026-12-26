@@ -4,7 +4,7 @@ extern Ares *sda_m62a8;
 extern double atan2(double, double);
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
-void Actc9_FireTrailEnd_Update(ActivityData *o) {
+void Update__18Actc9_FireTrailEndFv(ActivityData *o) {
     float a;
     Character *p;
     float d;

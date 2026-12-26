@@ -22,7 +22,7 @@ inline static void fade(Ares *g, int z)
     SpriteEffectsManager_BoostEffect(sda_m6a54, ((int *) e->handles)[i], k, 2.5f);
   }
 }
-void Actc8_FireTrail_Update(Actc8_FireTrail *o) {
+void Update__15Actc8_FireTrailFv(Actc8_FireTrail *o) {
     float a;
     {
         Character *q, *p;

@@ -34,7 +34,7 @@ typedef struct {
     FxHandle sound;
 } O;
 typedef struct { struct Bits8 b; } OB;
-extern char D_80311958[], D_80323a74[], D_803af484[];
+extern char D_80311958[], __vt__14Act94_Hydra148[], D_803af484[];
 extern Character *sda_m7708;
 extern const f32 sda2_m5dc0, sda2_m5db8;
 extern const f32 sda2_m5d08 = 1000.0f;
@@ -55,7 +55,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 4, 27, 27);
     o->base.owner = a;
     o->base.id = 0x94;
-    o->base.vtbl = D_80323a74;
+    o->base.vtbl = __vt__14Act94_Hydra148;
     o->target = 0;
     o->sound.sample = 0;
     o->sound.def = 0;

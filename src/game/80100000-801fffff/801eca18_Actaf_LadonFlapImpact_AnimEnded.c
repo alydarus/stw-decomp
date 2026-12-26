@@ -4,7 +4,7 @@
 /* restarts the owner's animation from frame 0 */
 void MatrixBlock_StartClip(u8 *, u8 *);
 
-void Actaf_LadonFlapImpact_AnimEnded(ActivityData *a) {
+void AnimEnded__21Actaf_LadonFlapImpactFv(ActivityData *a) {
     u8 *anim;
     Character *o;
 

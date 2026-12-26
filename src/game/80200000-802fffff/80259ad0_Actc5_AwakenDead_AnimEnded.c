@@ -17,7 +17,7 @@ static inline void start(Character *a, int s) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-void Actc5_AwakenDead_AnimEnded(Actc5_AwakenDead *o) {
+void AnimEnded__16Actc5_AwakenDeadFv(Actc5_AwakenDead *o) {
     if (o->done == 0) {
         start(o->base.owner, 0xc9);
     } else {

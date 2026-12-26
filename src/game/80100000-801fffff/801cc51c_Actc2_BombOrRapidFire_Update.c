@@ -27,7 +27,7 @@ static inline void setA(Character *a, int id, u32 n, float sp, u8 loop) {
     a->anim.flags.b0 = loop;
     MatrixBlock_StartClip((char *)&a->anim, (char *)&a->anim);
 }
-void Actc2_BombOrRapidFire_Update(O *o) {
+void Update__21Actc2_BombOrRapidFireFv(O *o) {
     if (o->target && o->target_uid != o->target->uid) o->target = 0;
     switch (o->phase) {
     case 0:

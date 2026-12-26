@@ -13,7 +13,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
 #include "include/shared/character.h"
 
-extern "C" void Actd0_PowerAttackRadialAxe_AnimEnded(ActivityData *activity)
+extern "C" void AnimEnded__26Actd0_PowerAttackRadialAxeFv(ActivityData *activity)
 {
     Character *owner = activity->owner;
     switch (owner->anim.clip_id) {

@@ -4,7 +4,7 @@
 /* restarts the owner's animation from frame 0 */
 void MatrixBlock_StartClip(u8 *, u8 *);
 
-void Acta7_Hydra167_AnimEnded(ActivityData *a) {
+void AnimEnded__14Acta7_Hydra167Fv(ActivityData *a) {
     u8 *anim;
     Character *o;
 

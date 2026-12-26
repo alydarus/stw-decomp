@@ -9,7 +9,7 @@ typedef struct {
     u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 4;
     char p4; char slow_motion[8]; u8 x44; u8 missed;
 } O;
-extern char D_803316e8[];
+extern char __vt__22Act2e_SSCenteredAttack[];
 extern void __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4(O *, void *, int, Character *, void *);
 extern void SlowMotion_begin(void *);
 extern void Act2e_SSCenteredAttack_start_anim(O *);
@@ -19,7 +19,7 @@ extern void CombatActivity_SetState2(O *);
 O *Act2e_SSCenteredAttack_ctor(O *o, void *a, Character *b) {
     __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4(o, a, 0x2e, b, 0);
     SlowMotion_begin(o->slow_motion);
-    o->base.vtbl = D_803316e8;
+    o->base.vtbl = __vt__22Act2e_SSCenteredAttack;
     o->target = b;
     if (b) o->target_uid = b->uid;
     o->a0 = 1;

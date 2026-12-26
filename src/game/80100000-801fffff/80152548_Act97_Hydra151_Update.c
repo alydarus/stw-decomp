@@ -21,7 +21,7 @@ extern const float sda2_m5d08;
 extern const float sda2_m5d88;
 extern const float sda2_m5d78;
 extern P *HydraHeads_Get(void);
-void Act97_Hydra151_Update(OwnActivity *act) {
+void Update__14Act97_Hydra151Fv(OwnActivity *act) {
     float t = act->time_left;
     if (t > sda2_m5dc0) {
         act->time_left = t - D_80360434.dt;

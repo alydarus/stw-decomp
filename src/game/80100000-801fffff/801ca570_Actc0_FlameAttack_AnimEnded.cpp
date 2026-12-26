@@ -33,7 +33,7 @@ static inline void loopN(Character *o, int st, int k) {
 }
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct A1 : Activity { char p10[0x30 - 0x10]; H h; A1(); };
-extern "C" void Actc0_FlameAttack_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__17Actc0_FlameAttackFv(A1 *a) {
     loop(a->owner, 0x1a);
     if (a->h.def && a->h.valid()) FxHandle_stop(&a->h);
     ((BF *)a)->f5 = 1;

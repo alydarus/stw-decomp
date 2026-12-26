@@ -6,7 +6,7 @@
 
 #include "match/G3/act.h"
 struct A1 : Activity { char p10[0x18 - 0x10]; s8 head; A1(); };
-extern "C" void Act97_Hydra151_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__14Act97_Hydra151Fv(A1 *a) {
     loopN(a->owner, 0xe6, 2);
     setv(a->head);
     ((BF *)a)->f5 = 1;

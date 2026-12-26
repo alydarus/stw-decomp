@@ -47,7 +47,7 @@ static inline void face(Character *e, f32 yaw)
     e->yaw = yaw;
 }
 
-extern "C" void Activity_BallistaUse_Update(Act_800a8204 *a)
+extern "C" void Update__20Activity_BallistaUseFv(Act_800a8204 *a)
 {
     Goal_800a8204 goal;
     goal = a->params->goal;

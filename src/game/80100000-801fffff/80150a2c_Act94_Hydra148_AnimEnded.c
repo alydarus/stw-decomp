@@ -55,7 +55,7 @@ static inline void attach(O *o) {
         FxHandle_play(&o->sound, &o->base.owner->pos);
     }
 }
-void Act94_Hydra148_AnimEnded(O *o) {
+void AnimEnded__14Act94_Hydra148Fv(O *o) {
     Character *a;
     {
         Character *g = o->target;

@@ -184,7 +184,7 @@ static inline void loop_anim(Character *c, int id, f32 rate)
     MatrixBlock_StartClip(&c->anim, &c->anim);
 }
 
-extern "C" void Act2e_SSCenteredAttack_Update(Act2e_SSCenteredAttack *t)
+extern "C" void Update__22Act2e_SSCenteredAttackFv(Act2e_SSCenteredAttack *t)
 {
     AnimClip *clip;
     if (!t->check_target())

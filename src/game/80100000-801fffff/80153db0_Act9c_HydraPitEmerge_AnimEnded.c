@@ -3,7 +3,7 @@
 #include "match/ai_character.h"
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void Act9c_HydraPitEmerge_AnimEnded(ActivityData *p) {
+void AnimEnded__20Act9c_HydraPitEmergeFv(ActivityData *p) {
     Character *q = p->owner;
     s32 base;
     if (q->anim.flags.b0 != 0) ActorAnimView_CaptureBlendPose((u8 *)&q->anim);

@@ -73,7 +73,7 @@ static inline int tick(O *o) {
     }
     return 0;
 }
-extern "C" void Act94_Hydra148_Update(O *o) {
+extern "C" void Update__14Act94_Hydra148Fv(O *o) {
     V4 p;
     f32 dd[4];
     V4 p2;

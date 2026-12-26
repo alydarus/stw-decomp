@@ -2,7 +2,7 @@
 #include "match/ares.h"
 typedef struct World { char p0[0x124]; AresFires fires; } World;    /* the effects of the level; Ares has the pool at +0x124 */
 extern char D_80311958[];
-extern char D_8033df68[];
+extern char __vt__15Actc8_FireTrail[];
 extern Ares *sda_m62a8;
 extern World *sda_m69c0;
 extern void ActorAnimView_CaptureBlendPose(void *);
@@ -18,7 +18,7 @@ Actc8_FireTrail *Actc8_FireTrail_ctor(Actc8_FireTrail *o, Character *p, Characte
     o->base.flags.all = __rlwimi(o->base.flags.all, 0, 4, 27, 27);
     o->base.owner = p;
     o->base.id = 0xc8;
-    o->base.vtbl = D_8033df68;
+    o->base.vtbl = __vt__15Actc8_FireTrail;
     o->target = 0;
     o->target = q;
     if (q) o->target_uid = q->uid;

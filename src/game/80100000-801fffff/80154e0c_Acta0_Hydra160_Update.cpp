@@ -22,8 +22,8 @@ struct V4 {
 typedef unsigned char u8;
 struct R { char p0[0x1bc]; V4 v; };
 extern "C" R *HydraHeads_Get();
-extern "C" void Acta0_Hydra160_Update(ActivityData *o);
-void Acta0_Hydra160_Update(ActivityData *o)
+extern "C" void Update__14Acta0_Hydra160Fv(ActivityData *o);
+void Update__14Acta0_Hydra160Fv(ActivityData *o)
 {
     Character *e = o->owner;
     R *r = HydraHeads_Get();
