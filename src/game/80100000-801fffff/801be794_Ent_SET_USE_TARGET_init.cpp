@@ -46,7 +46,7 @@ struct Launcher {
     char pa4[8];
     u8 without_shot;
 };
-extern "C" void set__11L3_8032fc7cFP1P(Launcher *o, const Launch *p) {
+extern "C" void set__18Ent_SET_USE_TARGETFP1P(Launcher *o, const Launch *p) {
     Launch *q = (Launch *)p;
     o->launch = *p;
     o->condition = q->condition;

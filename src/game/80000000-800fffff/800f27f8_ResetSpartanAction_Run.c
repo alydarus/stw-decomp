@@ -5,7 +5,7 @@ extern void *sda13_m74e0;
 extern void Frontend_ReadGameValues(void *);
 extern void Frontend_ShowGameValues(void *);
 extern void Run__6ActionFPvPv(void *, void *, void *);
-void ResetSpartanAction_Run(void *a, void *b, void *c) {
+void Run__18ResetSpartanActionFPvPv(void *a, void *b, void *c) {
     Frontend_ReadGameValues(sda13_m74e0);
     D_803A7B14.health_points = 0;
     D_803A7B14.power_points = 0;

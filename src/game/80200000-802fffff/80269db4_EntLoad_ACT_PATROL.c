@@ -15,7 +15,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033e328[];
 
 s32 Order_SetReactions(void *, void *, void *);
-void *__ct__10D_80313ca8Fv(void *);
+void *__ct__14Ent_ACT_PATROLFv(void *);
 s32 Ent_ACT_PATROL_init(void *, s32, s32, s32, s32, s32);
 s32 Ent_CHARACTER_add_order(void *, void *);
 void *Memory_Alloc(s32, void *, void *, s32, s32);
@@ -26,7 +26,7 @@ void *EntLoad_ACT_PATROL(EntLoader *manager, LoadContext *context) {
     record = context->record;
     entity = Memory_Alloc(sizeof(Ent_ACT_PATROL), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
-        entity = __ct__10D_80313ca8Fv(entity);
+        entity = __ct__14Ent_ACT_PATROLFv(entity);
     }
     if ((u32) record->base.head.version < 2U) {
         Ent_ACT_PATROL_init(entity, record->waypoint_id, record->move_style, record->end_activity, record->fight_while_moving, 1);

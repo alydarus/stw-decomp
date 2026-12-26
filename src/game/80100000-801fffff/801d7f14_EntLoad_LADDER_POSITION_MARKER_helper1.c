@@ -12,7 +12,7 @@ typedef struct {
 
 extern void init__19Ent_POSITION_MARKERFiiP2V3fi(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c);
 
-void init__10D_80330dfcFiiP2V3fii(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c, int entity_id) {
+void init__26Ent_LADDER_POSITION_MARKERFiiP2V3fii(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c, int entity_id) {
     init__19Ent_POSITION_MARKERFiiP2V3fi(marker, a, b, pos, angle, c);
     marker->entity_id = entity_id;
 }
