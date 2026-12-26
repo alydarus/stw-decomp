@@ -128,4 +128,4 @@ extern "C" inline u32 WString_ResizeHandlePool(u32 want) {
     return D_8034c18c.Count() - used;
 }
 /* the wrapper at 80008d10, its only caller: makes the compiler keep a real copy of the inline */
-extern "C" void WString_TrimHandles(u32 want) { WString_ResizeHandlePool(want); }
+extern "C" u32 WString_TrimHandles(u32 want) { return WString_ResizeHandlePool(want); }
