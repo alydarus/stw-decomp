@@ -49,9 +49,9 @@ struct StaticModel {
     int value, list;
     virtual ~StaticModel() {}
 };
-struct Glow : StaticModel {    /* vtable 0x80316cd0 */
+struct StaticModelInstance : StaticModel {    /* vtable 0x80316cd0 */
     char xc[0x48];
-    virtual ~Glow() {}
+    virtual ~StaticModelInstance() {}
 };
 struct AresKind : CharacterKind, SharedTextures {    /* vtable 0x8031B238 */
     Texture body, extras;
@@ -61,7 +61,7 @@ struct AresKind : CharacterKind, SharedTextures {    /* vtable 0x8031B238 */
     int type;
     u8 count;
     u8 glow_on;
-    Glow glow;
+    StaticModelInstance glow;
     virtual void Add(Character *c);    /* 0x80097238 */
     virtual ~AresKind();
 };

@@ -2,7 +2,32 @@
    Class table 0x80312510 (destructor 8003a2ac). They belong to an interface at +0x54, whose table entries subtract 0x54 from
    the object: 8003b29c 8003b294 8003b28c 8003b284, also in this file. The table comes with the first function declared in the class. */
 #include "match/ctx.h"
-#include "include/entity_iface_803145bc.h"
+#include "include/shared/entity_base.h"
+
+struct CharacterOrder;
+/* class table 0x80316cf0 */
+struct EntityInterface : EntityBase {
+    virtual int vm2();             /* 0x800666a4 */
+    virtual ~EntityInterface();
+#include "include/shared/entity_interface_slots.h"
+    short x4;
+    unsigned short uid;
+    int x8, xc;
+    short x10;
+    u8 b12_0 : 1, b12_1 : 1;
+};
+/* class table 0x80311d24 */
+struct Order : EntityInterface {
+    virtual ~Order();
+    virtual void ResetState();     /* 0x8002e3dc */
+    virtual u8 IsLastingAct();     /* 0x8002e3e0 */
+};
+/* class table 0x803145bc */
+struct CharacterOrder : Order {
+    virtual void Trigger(EntityInterface *);    /* 0x8002eb34 */
+    virtual ~CharacterOrder();
+#include "include/shared/character_order_slots.h"
+};
 
 struct Interface_80312664 {
     virtual void notify(int, int, f32) = 0;
