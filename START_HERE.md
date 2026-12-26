@@ -51,6 +51,19 @@ Add `--compiler` / `--flags` to `verify.py` when the function's row in `data/fun
 compiler or options. A match is the line `1 checked: 1 match, 0 differ`; for `verify_all.py` only its final `PASS`
 line counts. Keep drafts and scratch copies in `work/` (ignored by git).
 
+## Build the game with your own changes
+
+```
+python tools/build_dol.py                     # once, before you change anything: must say "identical to your main.dol"
+python tools/build_dol.py                     # after a change: build/link/main.dol is the changed game
+python tools/build_dol.py --add my/new.cpp    # also link a source of your own
+```
+
+Functions, texts and tables may become longer: everything behind them moves, and the references follow. The linker
+`<mwcc_dir>/2.7/mwldeppc.exe` is needed. About a third of the initialised data has no source yet; the script reads it
+from your `main.dol` while building, so `build/` holds game data and must never be committed. How it works and what
+its limits are stands at the top of the script.
+
 ## Claim and contribute
 
 1. Pick work from [`TASKS.md`](TASKS.md). `data/census.csv` has the readability flags per function.

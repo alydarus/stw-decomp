@@ -83,6 +83,7 @@ The remaining functions are mostly large ones, so the share of code is lower tha
 - `src/` - the matched sources, one file per function (see [`src/README.md`](src/README.md)).
 - `include/` - shared headers. `include/refs/` holds headers from other open GameCube decompilation projects.
 - `tools/verify.py` - compiles your source and compares the result with your copy of the game (code and stored values).
+- `tools/build_dol.py` - builds a whole `main.dol` from the sources; code and data may change their size and place.
 - `tools/verify_all.py` - regression check of every function (`--sample 300` for a quick one).
 - `tools/constcheck.py` - compares the stored values (texts, constants, class tables) a function defines with the DOL.
 - `tools/census.py` - clean / uses tricks and readability flags per function.
