@@ -47,12 +47,17 @@ static void WriteProjPS(const __REGISTER f32 proj[6], __REGISTER volatile void* 
         psq_st p23,  0(dest), 0, 0
         psq_st p45,  0(dest), 0, 0
     }
+#else
+    /* the same six numbers one by one, for other compilers */
+    u32 i;
+    for (i = 0; i < 6; i++) *(volatile f32*)dest = proj[i];
 #endif
 }
 
 static void Copy6Floats(const __REGISTER f32 src[6], __REGISTER volatile f32* dest) {
     __REGISTER f32 ps01, ps23, ps45;
 
+#ifdef __MWERKS__
     asm {
         psq_l  ps01,  0(src), 0, 0
         psq_l  ps23,  8(src), 0, 0
@@ -61,6 +66,10 @@ static void Copy6Floats(const __REGISTER f32 src[6], __REGISTER volatile f32* de
         psq_st ps23,  8(dest), 0, 0
         psq_st ps45, 16(dest), 0, 0
     }
+#else
+    u32 i;
+    for (i = 0; i < 6; i++) dest[i] = src[i];
+#endif
 }
 
 void __GXSetProjection(void) {
@@ -148,6 +157,7 @@ static void WriteMTXPS4x3(const __REGISTER f32 mtx[3][4], __REGISTER volatile f3
     __REGISTER f32 a20_a21;
     __REGISTER f32 a22_a23;
 
+#ifdef __MWERKS__
     asm {
         psq_l a00_a01, 0x00(mtx), 0, qr0
         psq_l a02_a03, 0x08(mtx), 0, qr0
@@ -162,6 +172,11 @@ static void WriteMTXPS4x3(const __REGISTER f32 mtx[3][4], __REGISTER volatile f3
         psq_st a20_a21, 0(dest), 0, qr0
         psq_st a22_a23, 0(dest), 0, qr0
     }
+#else
+    u32 i, j;
+    for (i = 0; i < 3; i++)
+        for (j = 0; j < 4; j++) *dest = mtx[i][j];
+#endif
 }
 
 static void WriteMTXPS3x3from3x4(__REGISTER f32 mtx[3][4], __REGISTER volatile f32* dest) {
@@ -172,6 +187,7 @@ static void WriteMTXPS3x3from3x4(__REGISTER f32 mtx[3][4], __REGISTER volatile f
     __REGISTER f32 a20_a21;
     __REGISTER f32 a22_a23;
 
+#ifdef __MWERKS__
     asm {
         psq_l  a00_a01, 0x00(mtx), 0, qr0
         lfs    a02_a03, 0x08(mtx)
@@ -186,6 +202,11 @@ static void WriteMTXPS3x3from3x4(__REGISTER f32 mtx[3][4], __REGISTER volatile f
         psq_st a20_a21, 0(dest), 0, qr0
         stfs   a22_a23, 0(dest)
     }
+#else
+    u32 i, j;
+    for (i = 0; i < 3; i++)
+        for (j = 0; j < 3; j++) *dest = mtx[i][j];
+#endif
 }
 
 static void WriteMTXPS3x3(__REGISTER f32 mtx[3][3], __REGISTER volatile f32* dest) {
@@ -195,6 +216,7 @@ static void WriteMTXPS3x3(__REGISTER f32 mtx[3][3], __REGISTER volatile f32* des
     __REGISTER f32 a20_a21;
     __REGISTER f32 a22_nnn;
 
+#ifdef __MWERKS__
     asm {
         psq_l a00_a01, 0x00(mtx), 0, qr0
         psq_l a02_a10, 0x08(mtx), 0, qr0
@@ -207,6 +229,11 @@ static void WriteMTXPS3x3(__REGISTER f32 mtx[3][3], __REGISTER volatile f32* des
         psq_st a20_a21, 0(dest), 0, qr0
         stfs   a22_nnn, 0(dest)
     }
+#else
+    u32 i, j;
+    for (i = 0; i < 3; i++)
+        for (j = 0; j < 3; j++) *dest = mtx[i][j];
+#endif
 }
 
 static void WriteMTXPS4x2(const __REGISTER f32 mtx[2][4], __REGISTER volatile f32* dest) {
@@ -215,6 +242,7 @@ static void WriteMTXPS4x2(const __REGISTER f32 mtx[2][4], __REGISTER volatile f3
     __REGISTER f32 a10_a11;
     __REGISTER f32 a12_a13;
 
+#ifdef __MWERKS__
     asm {
         psq_l a00_a01, 0x00(mtx), 0, qr0
         psq_l a02_a03, 0x08(mtx), 0, qr0
@@ -225,6 +253,11 @@ static void WriteMTXPS4x2(const __REGISTER f32 mtx[2][4], __REGISTER volatile f3
         psq_st a10_a11, 0(dest), 0, qr0
         psq_st a12_a13, 0(dest), 0, qr0
     }
+#else
+    u32 i, j;
+    for (i = 0; i < 2; i++)
+        for (j = 0; j < 4; j++) *dest = mtx[i][j];
+#endif
 }
 
 #define GX_WRITE_MTX_ELEM(addr, value) \
