@@ -708,7 +708,7 @@ addr,name,signature,cls
 800dc268,GameState_GoToScene,"void GameState_GoToScene(GameState *m, void *scene, u8 reset)",clean
 800dc2c8,GameState_Restart,"void GameState_Restart(GameState *m, u8 restart)",clean
 800dc340,GameState_SendSceneTriggers,void GameState_SendSceneTriggers(GameState *m),clean
-800dc374,GameState_IsOver,int GameState_IsOver(GameState *game),clean
+800dc374,GameState_BlocksTriggers,int GameState_BlocksTriggers(GameState *game),clean
 800dc3bc,GameState_MissionSuccess,"void GameState_MissionSuccess(GameState *game, char *text)",clean
 800dc3d8,GameState_MissionFailed,"void GameState_MissionFailed(GameState *game, char *text)",clean
 800dc3f4,GameState_RequestQuit,void GameState_RequestQuit(GameState *game),clean

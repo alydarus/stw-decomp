@@ -783,7 +783,7 @@ addr,name,signature,cls
 801cfbc4,TriggerArea_OnMasterEnable,void OnMasterEnable__11TriggerAreaFv(Trigger *trigger),clean
 801cfc08,TriggerArea_OnEnable,void OnEnable__11TriggerAreaFi(Trigger *trigger),clean
 801cfc4c,TriggerArea_reset,void reset__11TriggerAreaFi(Trigger *trigger),clean
-801cfc58,TriggerArea_set_x3c_x40,"void TriggerArea_set_x3c_x40(TriggerArea *e, s32 box_count, void *boxes)",clean
+801cfc58,TriggerArea_set_boxes,"void TriggerArea_set_boxes(TriggerArea *e, s32 box_count, void *boxes)",clean
 801cfc64,TriggerArea_vm34,void vm34__11TriggerAreaFv(void),clean
 801cfc68,EntLoad_SPATIAL_TRIGGER_helper1,"void EntLoad_SPATIAL_TRIGGER_helper1(Trigger *trigger, const TriggerRecord *record, int unused)",clean
 801cfcd4,Ent_SPATIAL_TRIGGER_Start,void Ent_SPATIAL_TRIGGER_Start(Trigger *trigger),clean

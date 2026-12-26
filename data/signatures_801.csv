@@ -1015,14 +1015,14 @@ addr,name,signature,cls
 8017315c,Ent_SPAWNER_Think,void Ent_SPAWNER_Think(A *a),clean
 801733fc,Ent_SPAWNER_OnMasterDisable,void Ent_SPAWNER_OnMasterDisable(Relay *r),clean
 80173434,Ent_SPAWNER_reset,void Ent_SPAWNER_reset(Relay *r),clean
-801735e8,Ent_MAN_COUNTER_Trigger,void Ent_MAN_COUNTER_Trigger(void *arg0),clean
-80173628,Ent_MAN_COUNTER_Think,void Ent_MAN_COUNTER_Think(Ent_MAN_COUNTER *t),clean
-801737a0,Ent_MAN_COUNTER_OnMasterEnable,void Ent_MAN_COUNTER_OnMasterEnable(void *arg0),clean
-801737dc,Ent_MAN_COUNTER_OnMasterDisable,void Ent_MAN_COUNTER_OnMasterDisable(void *e),clean
-801737fc,Ent_MAN_COUNTER_OnEnable,void Ent_MAN_COUNTER_OnEnable(void *arg0),clean
-80173838,Ent_MAN_COUNTER_OnDisable,void Ent_MAN_COUNTER_OnDisable(void *e),clean
-80173858,Ent_MAN_COUNTER_GetCount,unsigned Ent_MAN_COUNTER_GetCount(ET_MAN_COUNTER *o),clean
-80173978,Ent_MAN_COUNTER_GetMaxCount,int Ent_MAN_COUNTER_GetMaxCount(void),clean
+801735e8,Ent_MAN_COUNTER_Trigger,void Trigger__15Ent_MAN_COUNTERFP15EntityInterface(void *arg0),clean
+80173628,Ent_MAN_COUNTER_Think,void Think__15Ent_MAN_COUNTERFv(Ent_MAN_COUNTER *t),clean
+801737a0,Ent_MAN_COUNTER_OnMasterEnable,void OnMasterEnable__15Ent_MAN_COUNTERFv(void *arg0),clean
+801737dc,Ent_MAN_COUNTER_OnMasterDisable,void OnMasterDisable__15Ent_MAN_COUNTERFv(void *e),clean
+801737fc,Ent_MAN_COUNTER_OnEnable,void OnEnable__15Ent_MAN_COUNTERFi(void *arg0),clean
+80173838,Ent_MAN_COUNTER_OnDisable,void OnDisable__15Ent_MAN_COUNTERFi(void *e),clean
+80173858,Ent_MAN_COUNTER_GetCount,unsigned GetHealth__15Ent_MAN_COUNTERFv(ET_MAN_COUNTER *o),clean
+80173978,Ent_MAN_COUNTER_GetMaxCount,int GetMaxHealth__15Ent_MAN_COUNTERFv(void),clean
 80173bb8,Ent_BOSS_MONITOR_init,"void Ent_BOSS_MONITOR_init(AnimSoundEntity *o, int a, char *name)",clean
 80173dcc,Ent_BOSS_MONITOR_Start,void Ent_BOSS_MONITOR_Start(void),clean
 80173e24,Ent_BOSS_MONITOR_Trigger,void Ent_BOSS_MONITOR_Trigger(void *arg0),clean
@@ -1134,7 +1134,7 @@ addr,name,signature,cls
 80177330,Ent_MULTI_TRIGGER_Start,void Ent_MULTI_TRIGGER_Start(Object_80177330 *p),clean
 8017733c,Ent_MULTI_TRIGGER_Trigger,"void Ent_MULTI_TRIGGER_Trigger(O *o, void *a)",clean
 801773ec,Ent_MULTI_TRIGGER_reset,void Ent_MULTI_TRIGGER_reset(char **arg0),clean
-801774dc,Ent_ACTIVITY_FORWARDER_Trigger,"void Ent_ACTIVITY_FORWARDER_Trigger(T8032c850 *self, Entity *e)",clean
+801774dc,Ent_ACTIVITY_FORWARDER_Trigger,"void Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface(T8032c850 *self, Entity *e)",clean
 801776f0,Ent_PF_LINKER_Trigger,"void Trigger__13Ent_PF_LINKERFP15EntityInterface(void *arg0, void *arg1)",clean
 80177734,Ent_PF_LINKER_pf_on,void pf_on__13Ent_PF_LINKERFi(char *o),clean
 80177758,Ent_PF_LINKER_pf_off,void pf_off__13Ent_PF_LINKERFi(void *arg0),clean
@@ -1196,7 +1196,7 @@ addr,name,signature,cls
 8017b204,PickupManager_IsSlotFree,"s32 PickupManager_IsSlotFree(PickupManager *p, s32 i)",clean
 8017b23c,PickupManager_FreeSlot,"void PickupManager_FreeSlot(PickupManager *p, s32 i)",clean
 8017b2a0,Ent_DROP_PICKUP_resolve,void Ent_DROP_PICKUP_resolve(Obj28 *o),clean
-8017b2dc,Ent_DROP_PICKUP_Trigger,"void Ent_DROP_PICKUP_Trigger(Ent_8032de10 *t, EntityInterface *e)",clean
+8017b2dc,Ent_DROP_PICKUP_Trigger,"void Trigger__15Ent_DROP_PICKUPFP15EntityInterface(Ent_8032de10 *t, EntityInterface *e)",clean
 8017b4ec,NegPickupShot_ctor,void __ct__13NegPickupShotFv(Object_8017b4ec *p),clean
 8017b684,Ent_NEG_PICKUP_Start,void Start__14Ent_NEG_PICKUPFv(void *arg0),clean
 8017b6bc,Ent_NEG_PICKUP_Trigger,"void Trigger__14Ent_NEG_PICKUPFP15EntityInterface(EntBase *e, void *v)",clean
