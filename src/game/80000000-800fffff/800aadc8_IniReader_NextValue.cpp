@@ -76,6 +76,8 @@ extern "C" u8 NextValue__9IniReaderFv(O *o) {
                         o->value[j] = 0;
                         return 1;
                     }
+                    /* ORIGINAL FAULT: "or" where "and" was meant, so always true (GC 800aaf54..800aaf64): spaces and line
+                       ends inside quotes are kept */
                     if (c != ' ' || c != '\n' || c != '\r') o->value[j++] = c;
                     i++;
                 }

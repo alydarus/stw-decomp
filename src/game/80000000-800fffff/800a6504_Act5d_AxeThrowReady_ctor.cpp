@@ -24,5 +24,7 @@ Act5d_AxeThrowReady::Act5d_AxeThrowReady(Character *o) : Activity(o, 0x5d) {
     o->state30c.b5 = 1;
     byte().hi.b2 = 1;
     byte().hi.b1 = 1;
+    /* ORIGINAL FAULT: "or" where "and" was meant, so always true (GC 800a65ac..800a65b8): clip 0x1a starts again even when
+       it or 0x1b is running */
     if (o->anim.clip_id != 0x1a || o->anim.clip_id != 0x1b) loop(o, 0x1a);
 }

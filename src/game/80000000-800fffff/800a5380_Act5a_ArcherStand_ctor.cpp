@@ -11,6 +11,8 @@ Act5a_ArcherStand::Act5a_ArcherStand(Character *o) : Activity(o, 0x5a) {
     o->state30c.b5 = 1;
     byte().hi.b2 = 1;
     byte().hi.b1 = 1;
+    /* ORIGINAL FAULT: "and" where "or" was meant, so never true (GC 800a5428..800a5434): the clip that runs is kept and
+       none of the standing clips 0xd8..0xda is ever chosen here */
     if (o->anim.clip_id < 0xd8 && o->anim.clip_id > 0xda) {
         int st;
         do {

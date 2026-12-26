@@ -116,7 +116,7 @@ void GXSetCullMode(GXCullMode mode) {
     }
 #else
     hwMode = (mode >> 1) & 1;
-    __rlwimi(hwMode, mode, 1, 30, 30);
+    hwMode = __rlwimi(hwMode, mode, 1, 30, 30);
 #endif
 
     SET_REG_FIELD(570, __GXData->genMode, 2, 14, hwMode);

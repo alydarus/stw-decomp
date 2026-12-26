@@ -1586,6 +1586,7 @@ void fn_8003ef1c(AnimClip *a, char *text, int index) {    /* index: 8003cc60 pas
     if (p != 0) {
         sscanf(p + strlen("LOOP_START"), "%d", &start);
     }
+    /* ORIGINAL FAULT: start is never set when the text has no LOOP_START; whatever the stack holds is stored */
     a->meta.loop.loop_start = --start;
     p = fn_802cd05c(text, "LOOP_END");
     if (p != 0) {

@@ -57,14 +57,12 @@
  * to produce the hexadecimal values shown.
  */
 
+/* The original text tests __STDC__ in four places. Visual C++, and clang in its mode, do not define it, and errno was then
+   not set for a negative x with a y that is not whole; the original stores 0x21 there (GC 802cfa4c..802cfa50). */
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/errno.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 
-#ifdef __STDC__
 static const double
-#else
-static double
-#endif
     bp[] =
         {
             1.0,
@@ -105,12 +103,7 @@ static double
     ivln2_h = 1.44269502162933349609e+00, /* 0x3FF71547, 0x60000000 =24b 1/ln2*/
     ivln2_l = 1.92596299112661746887e-08; /* 0x3E54AE0B, 0xF85DDF44 =1/ln2 tail*/
 
-#ifdef __STDC__
 double __ieee754_pow(double x, double y)
-#else
-double __ieee754_pow(x, y)
-double x, y;
-#endif
 {
     double z, ax, z_h, z_l, p_h, p_l;
     double y1, t1, t2, r, s, t, u, v, w;
@@ -133,9 +126,7 @@ double x, y;
     /* +-NaN return x+y */
     if (ix > 0x7ff00000 || ((ix == 0x7ff00000) && (lx != 0)) || iy > 0x7ff00000 || ((iy == 0x7ff00000) && (ly != 0))) {
         return x + y;
-#ifdef __STDC__
-        errno = EDOM; /* mf-- added to conform to old ANSI standard */
-#endif
+        errno = EDOM; /* ORIGINAL FAULT: behind the return, never reached (GC 802cf848..802cf854: no store) */
     }
 
     /* determine if y is an odd int when x < 0
@@ -215,9 +206,7 @@ double x, y;
 
     /* (x<0)**(non-int) is NaN */
     if ((((hx >> 31) + 1) | yisint) == 0) {
-#ifdef __STDC__
         errno = EDOM; /* mf-- added to conform to old ANSI standard */
-#endif
         return NAN;
     }
 
