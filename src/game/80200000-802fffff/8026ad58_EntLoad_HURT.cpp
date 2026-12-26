@@ -2,6 +2,7 @@
  * Name: 80067ad0 calls this for entity type 0x20 (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13de10 for 0x20 next to the text "ET_HURT"; the 69 types named in both builds
  * have the same numbers (GC names: 8006901c). */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it). */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -45,13 +46,13 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
+extern "C" void TriggerArea_set_boxes(void *, int, void *);
 extern "C" void Ent_HURT_init(void *, int *, int);
 struct Record {
     char p0[0x38];
-    int x38;
+    int box_count;
     char p3c[0x4];
-    int x40;
+    int boxes;
     int damage;
     int interval;
     int kind;
@@ -77,7 +78,7 @@ extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
     loc[4] = self->names + s->who_name;
     loc[5] = s->alliance;
     Ent_HURT_init(o, loc, self->names);
-    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
+    TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

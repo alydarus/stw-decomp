@@ -14,7 +14,7 @@ extern "C++" inline void *operator new(unsigned long size, char * heap, char * f
 struct Ent_FLAMMABLE_AREA : Shared_Ent_FLAMMABLE_AREA { Ent_FLAMMABLE_AREA(); };
 extern int __cvt_fp2unsigned(float);
 extern void Ent_FLAMMABLE_AREA_Setup(void *, S *);
-extern void TriggerArea_set_x3c_x40(void *, int, void *);
+extern void TriggerArea_set_boxes(void *, int, void *);
 void *EntLoad_FLAMMABLE_AREA(O *o, const P **pp) {
     void *x;
     const P *p = *pp;
@@ -35,7 +35,7 @@ void *EntLoad_FLAMMABLE_AREA(O *o, const P **pp) {
     s.d = p->model;
     s.e = o->names + p->clip;
     Ent_FLAMMABLE_AREA_Setup(x, &s);
-    TriggerArea_set_x3c_x40(x, p->box_count, o->data + p->boxes);
+    TriggerArea_set_boxes(x, p->box_count, o->data + p->boxes);
     return x;
 }
 }

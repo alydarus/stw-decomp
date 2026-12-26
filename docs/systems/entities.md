@@ -431,6 +431,6 @@ A trigger to a type that has no code for it does nothing. A link to a wrong numb
 ## 10. Open questions
 
 - What the fields +0x20 and +0x34 of the records were for. They hold addresses from the level editor's memory and are never read by the game.
-- Areas keep a count and an address of a small table (record +0x38, +0x40). It seems to hold centre and half size of the area's boxes. I found no reader.
+- Areas keep a count and an address of a small table (record +0x38, +0x40; `TriggerArea_set_boxes` 801cfc58 stores them at +0x3c and +0x40 of the entity). Each box has 0x24 bytes: a point, then the lowest and highest corner from it. I found no reader.
 - Types that no shipped level uses (marked "never") are in the program, but untested.
 - Types 215 and 157: see the table.
