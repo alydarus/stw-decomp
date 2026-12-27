@@ -569,14 +569,14 @@ addr,name,signature,cls
 800ab3ac,Alliance_RelationOrDefault,"s32 Alliance_RelationOrDefault(void *arg0, s32 arg1)",clean
 800ab3c0,Alliance_SetRelation,"void Alliance_SetRelation(u32 *t, u8 a, u8 b, u8 m)",clean
 800ab43c,AllianceGroups_ResetCounts,void AllianceGroups_ResetCounts(char *p),clean
-800ab460,AllianceGroups_ResetLimits,void AllianceGroups_ResetLimits(O800ab460 *o),clean
+800ab460,AllianceGroups_ResetLimits,void AllianceGroups_ResetLimits(AllianceGroups *groups),clean
 800ab484,AllianceGroups_MoveMember,"void AllianceGroups_MoveMember(struct A *p, u8 a, u8 b)",clean
-800ab4c8,AllianceGroups_GetCount,"int AllianceGroups_GetCount(S *s, unsigned char i)",clean
-800ab4d8,AllianceGroups_SetLimit,"void *AllianceGroups_SetLimit(char *a0, int a1, int a2)",clean
-800ab4e8,AllianceGroups_HasLimit,"int AllianceGroups_HasLimit(S *s, unsigned char i)",clean
-800ab500,AllianceGroups_GetLimit,"int AllianceGroups_GetLimit(S *s, unsigned char i)",clean
-800ab510,AllianceGroups_ClearLimit,"void *AllianceGroups_ClearLimit(char *a0, int a1)",clean
-800ab524,AllianceGroups_IsLimitReached,"int AllianceGroups_IsLimitReached(O *o, u8 i)",clean
+800ab4c8,AllianceGroups_GetCount,"int AllianceGroups_GetCount(AllianceGroups *groups, unsigned char group)",clean
+800ab4d8,AllianceGroups_SetLimit,"void *AllianceGroups_SetLimit(AllianceGroups *groups, int group, int limit)",clean
+800ab4e8,AllianceGroups_HasLimit,"int AllianceGroups_HasLimit(AllianceGroups *groups, unsigned char group)",clean
+800ab500,AllianceGroups_GetLimit,"int AllianceGroups_GetLimit(AllianceGroups *groups, unsigned char group)",clean
+800ab510,AllianceGroups_ClearLimit,"void *AllianceGroups_ClearLimit(AllianceGroups *groups, int group)",clean
+800ab524,AllianceGroups_IsLimitReached,"int AllianceGroups_IsLimitReached(AllianceGroups *groups, unsigned char group)",clean
 800ab880,AllianceGroups_dtor,R_9c::~R_9c(),clean
 800ab8bc,Aram_StoreDone,void Aram_StoreDone(void),clean
 800ab8c8,Aram_Store,"int Aram_Store(void *data, int size)",clean
@@ -1128,7 +1128,7 @@ addr,name,signature,cls
 800e1c64,__dt__13SceneLightingFv,SceneLighting::~SceneLighting(),clean
 800e1ccc,__ct__5LightFv,Light::Light(),clean
 800e1d28,M44_InvertAffine,M44 *M44_InvertAffine(M44 *a),clean
-800e1f7c,CharacterLighting_EndFrame,u8 CharacterLighting_EndFrame(),clean
+800e1f7c,CharacterLighting_EndFrame,LitCharacterCount CharacterLighting_EndFrame(),clean
 800e1fa8,CharacterLighting_Apply,"void CharacterLighting_Apply(O *o, int a)",clean
 800e21d8,CharacterLighting_UpdateVisibility,"void CharacterLighting_UpdateVisibility(Fade *f, void *object, u8 now)",clean
 800e2300,CharacterLighting_UpdateAlpha,void CharacterLighting_UpdateAlpha(O *o),clean
