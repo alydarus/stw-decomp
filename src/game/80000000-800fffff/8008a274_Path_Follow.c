@@ -13,7 +13,7 @@ int Path_Follow(PathBody *path, V4 *point, float radius) {
     if (path->owner->activity.data.flags.half.f2) flag = 1;
     if (flag && Path_IsPointReached(path, &path->owner->pos, point, radius)) {
         if (path->waypoint_count == path->waypoint_index) return 0;
-        path->xac = path->waypoint_index > 0;
+        path->pass_by_radius = path->waypoint_index > 0;
         if (path->waypoint_index < path->waypoint_count) path->waypoint_index++;
         Path_TriggerWaypointEntity(path);
         Path_GetCurrentPoint(path, point, &flag, 0, 0);

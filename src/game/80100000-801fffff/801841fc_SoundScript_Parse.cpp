@@ -104,7 +104,7 @@ static inline void reset(ScriptState *s)
     s->doppler = 0.0f;
     s->chance = 100;
     s->volume = 1.0f;
-    s->x1d0 = 1.0f;
+    s->unread_1d0 = 1.0f;
     s->falloff = 0.0f;
 }
 
@@ -362,7 +362,7 @@ extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
             else st.flags &= ~0x1000;
             break;
         case 11:
-            SoundScript_Read(&st.x1e4, &in, 4);
+            SoundScript_Read(&st.may_restart, &in, 4);
             break;
         case 12:
             SoundScript_Read(&st.volume, &in, 4);
@@ -428,10 +428,10 @@ extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
             st.reverb = 0xff;
             break;
         case 42:
-            SoundScript_Read(&st.x2a0, &in, 4);
+            SoundScript_Read(&st.operation_42, &in, 4);
             break;
         case 43:
-            SoundScript_Read(&st.x2a8, &in, 4);
+            SoundScript_Read(&st.operation_43, &in, 4);
             ctx = cb(&st, ctx);
             break;
         case 33:

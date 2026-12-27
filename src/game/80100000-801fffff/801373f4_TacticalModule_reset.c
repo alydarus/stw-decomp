@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/tactical_module.h"
 void TacticalModule_reset(TacticalModule *m) {
-    m->base.host->x23c = -6.0f;
+    m->base.host->nearness_unread = -6.0f;
     m->flags7c.b3 = 0;
     m->flags7c.b6 = 0;
     m->flags7c.b0 = 0;

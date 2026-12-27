@@ -143,7 +143,7 @@ struct MeleeModule {
     float replan_timer;
     float aggression_timer;
     char p58[0x60 - 0x58];
-    int x60;    /* set to 0 here and in 80142f44, never read (searched 80141be4 .. 80146000) */
+    int unread_60;    /* set to 0 here and in 80142f44, never read (searched 80141be4 .. 80146000) */
     Bits flags64;
     Bits flags65;
     char p66[0x6c - 0x66];
@@ -297,7 +297,7 @@ void MeleeModule_read_notes(MeleeModule *a) {
             }
             break;
         case 0x2000:
-            a->x60 = 0;
+            a->unread_60 = 0;
             if (a->manager->melee_flag == 1) {
                 int k = a->manager->battle_mode_a;
                 if (k == 1 || k == 2) {

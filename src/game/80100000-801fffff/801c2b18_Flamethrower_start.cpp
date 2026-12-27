@@ -27,7 +27,7 @@ struct D { Pp *owner; u16 x4; u16 x6; float x8; u32 xc; float x10; D &operator=(
 typedef struct { char p0[0x14]; u16 texture; } Q;
 typedef struct T {
     int x0; D x4; u8 emissionStopped; char p19[7]; Arr<u16, 6> blockIndices;
-    E *particles[0x50]; char p16c[0xb6c - 0x16c]; Pool *sprites; V4 corner; float size_x, size_y, size_z; char pb8c[0xba0 - 0xb8c]; u32 alive, next, xba8; Q *config;
+    E *particles[0x50]; char p16c[0xb6c - 0x16c]; Pool *sprites; V4 corner; float size_x, size_y, size_z; char pb8c[0xba0 - 0xb8c]; u32 alive, next, unread_ba8; Q *config;
 } T;
 extern "C" char D_8038b774[];
 extern "C" void Set__8ItemListFii(void *, int, int);
@@ -77,7 +77,7 @@ extern "C" void Flamethrower_start(T *t, D d, Q *q0) {
     t->size_y = 8.0f;
     t->size_z = 8.0f;
     t->alive = 0;
-    t->xba8 = 0;
+    t->unread_ba8 = 0;
     t->next = 0;
     t->x0 = -1;
     q = t->config;

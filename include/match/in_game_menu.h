@@ -31,7 +31,7 @@ typedef struct InGameMenu {
     struct MenuItem *gap;               /* the empty line, used in all screens */
     MenuLines pause_lines;              /* 0x38 */
     struct MenuItem *pause_title;       /* 0x40 */
-    struct MenuItem *x44;
+    struct MenuItem *unread_44;         /* 0x44 only set to 0 */
     struct MenuItem *resume;
     struct MenuItem *show_options;
     struct MenuItem *show_commands;     /* 0x50 */

@@ -38,7 +38,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 struct V4 { f32 x, y, z, w; };
-struct S { unsigned char active; char p1[3]; V4 eye; char p14[0x24 - 0x14]; f32 time, speed; unsigned char eye_moving; char p2d[3]; f32 share, share_factor, end_share, look_step, distance, x44;
+struct S { unsigned char active; char p1[3]; V4 eye; char p14[0x24 - 0x14]; f32 time, speed; unsigned char eye_moving; char p2d[3]; f32 share, share_factor, end_share, look_step, distance, unread_44;
     V3 from_dir; f32 from_w; V3 to_dir; f32 to_w; char p68[0x78 - 0x68]; f32 look_share; V4 last_eye; V4 last_target; };    /* read by 801660fc; end_share: 1 cm of the way */
 extern "C" float D_80360434[];
 extern "C" f32 sda_m8000;
@@ -80,7 +80,7 @@ extern "C" void CameraBlend_Start(S *o, const V4 *a, const V4 *b, const V3 *c, c
         o->share_factor = 0.1f;
         o->end_share = 0.01f;
     }
-    o->x44 = 0.0f;
+    o->unread_44 = 0.0f;
     if (!flag) o->look_share = 1.0f;
     o->last_eye = *a;
     o->last_target = *b;

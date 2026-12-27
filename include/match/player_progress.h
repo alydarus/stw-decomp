@@ -54,7 +54,7 @@ typedef struct Score {
 typedef struct ProgressLevel {
     int weapon_tier[6];
     s16 max_power, max_health;
-    int x1c;
+    int unread_1c;                      /* 0x1c 5, no code reads it */
     u8 weapon_owned[6];
     u8 power_flags[6];
 } ProgressLevel;
@@ -68,7 +68,7 @@ typedef struct PlayerProgress {
     f32 timers[7];
     u8 vip_expiry_running;  /* timers[6] runs down (80055858), started by 80047100 */
     char p25[3];
-    int x28;
+    int unread_28;                      /* 0x28 only set to 0 */
     unsigned int arrows;    /* 0x2c */
     int saved_weapon;       /* 0x30 weapon to take again after the bow (80056324, 8005633c) */
     ProgressLevel level;

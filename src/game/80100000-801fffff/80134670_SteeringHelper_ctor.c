@@ -28,7 +28,7 @@ SteeringHelper *SteeringHelper_ctor(SteeringHelper *s, struct CombatManager *man
     s->owner = owner;
     s->manager = manager;
     s->navigator = navigator;
-    s->x54 = 0xd3;
+    s->unread_54 = 0xd3;
     s->pathfind_forced = 0;
     s->look_target = 0;
     s->direction = 0;
@@ -47,12 +47,12 @@ SteeringHelper *SteeringHelper_ctor(SteeringHelper *s, struct CombatManager *man
     s->flags65.b3 = 0;
     s->flags65.b6 = 1;
     s->look_time = -1.0f;
-    s->x84 = -1.0f;
-    s->x88 = 0.0f;
-    CopyPosition(s->x8c, &s->owner->pos.x);
-    s->x9c = -10001.0f;
-    s->xa0 = 0.0f;
-    s->xa4 = 0.0f;
+    s->unread_84 = -1.0f;
+    s->unread_88 = 0.0f;
+    CopyPosition(s->unread_8c, &s->owner->pos.x);
+    s->unread_9c = -10001.0f;
+    s->unread_a0 = 0.0f;
+    s->unread_a4 = 0.0f;
     s->walk_anim = 0x11;
     s->flags65.b7 = 0;
     s->target = 0;

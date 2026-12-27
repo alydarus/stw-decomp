@@ -18,7 +18,7 @@ struct V3 {
 #include "include/shared/character.h"
 struct Q_800487dc {
     char p0[0xb0];
-    f32 xb0;
+    f32 reach_sq;
     char pb4[0x188 - 0xb4];
     Skeleton *skeleton;
     M44 *bone_matrices;
@@ -42,7 +42,7 @@ extern "C" u8 Character_IsPointInSphere(const Q_800487dc *q, const V3 *p) {
     M44 *m = mtx_800487dc(q, 0);
     V3 d = *p - V3(m->m[0][3], m->m[1][3], m->m[2][3]);
 
-    if (d.mag2() < q->xb0) {
+    if (d.mag2() < q->reach_sq) {
         return 1;
     }
     return 0;

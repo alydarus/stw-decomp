@@ -14,7 +14,7 @@ static inline void ct(SampleNode *e, void *n, SampleNode *prev) {
     e->prev = prev;
     e->next = 0;
 }
-extern "C" void MusicTrack_Init(float priority, float volume, float fadeIn, float fadeOut, float delay, MusicTrack *l, void *key, u8 chance, int x2a0, int flags) {
+extern "C" void MusicTrack_Init(float priority, float volume, float fadeIn, float fadeOut, float delay, MusicTrack *l, void *key, u8 chance, int operation_42, int flags) {
     void *n;
     SampleNode *e;
     if (sda_m6cbd == 0) return;
@@ -40,5 +40,5 @@ extern "C" void MusicTrack_Init(float priority, float volume, float fadeIn, floa
     l->fade_in = fadeIn;
     l->fade_out = fadeOut;
     l->delay = delay;
-    l->b2 = x2a0 != 0;
+    l->b2 = operation_42 != 0;
 }

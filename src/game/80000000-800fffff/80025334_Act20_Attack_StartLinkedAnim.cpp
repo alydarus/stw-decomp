@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct O { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 blocked; u8 kills; char p3a[0x32]; u8 x6c; char p6d[3]; Bits8 flags70; };
+struct O { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 blocked; u8 kills; char p3a[0x32]; u8 unread_6c; char p6d[3]; Bits8 flags70; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
@@ -60,7 +60,7 @@ extern "C" void Act20_Attack_StartLinkedAnim(O *o) {
         Play(u, next, u->health.stats->attack_speed, false);
         o->base.flags.half.f6 = 2;
         o->flags70.b0 = 0;
-        o->x6c = 0;
+        o->unread_6c = 0;
         o->hit_count = 0;
         o->blocked = 0;
         o->kills = 0;

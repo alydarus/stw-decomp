@@ -10,7 +10,7 @@ typedef struct { int sample; void *def; struct F8 flags; char p[3]; void *channe
 typedef struct {
     char *vt; s16 target_id; s16 uid; int x8; int parent; s16 set_control_id; struct F8 ent_flags; char p13; int x14; int type; struct F8 order_flags; char p1d[3];
     int owner, x24, x28; int reaction_codes[6]; s16 reaction_params[6]; int squad_filter; char *listener_vt; char p58[4]; void *ballista; char p60[4]; int killzone_id; char p68[8]; int killzone, target;
-    char p78[0x90 - 0x78]; float x90, x94; struct { u8 x0, x1; char p2[0x1a]; float x1c; int level; } shake; float push_len, push_step, push_limit;
+    char p78[0x90 - 0x78]; float pitch_step_unread, yaw_step_unread; struct { u8 x0, x1; char p2[0x1a]; float x1c; int level; } shake; float push_len, push_step, push_limit;
     int push_count, push_max; Sound fire_sound, blocked_sound, turn_sound; float fire_sound_time;
 } O;
 extern char D_80314708[], D_80316cf0[], __vt__5Order[], __vt__14CharacterOrder[], D_80312684[], D_80312510[];
@@ -67,8 +67,8 @@ static inline void ct(O *o, void *a, int z) {
     o->killzone = 0;
     o->target = 0;
     o->fire_sound_time = 0.0f;
-    o->x90 = 0.0f;
-    o->x94 = 0.0f;
+    o->pitch_step_unread = 0.0f;
+    o->yaw_step_unread = 0.0f;
 }
 O *__ct__17Order_UseBallistaFP13Ent_BALLISTA3(O *o, void *a) {
     ct(o, a, 0);

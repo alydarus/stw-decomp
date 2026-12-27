@@ -238,7 +238,7 @@ void TacticalModule_read_notes(TacticalModule *b) {
             break;
         case 0x200:
             if (b->target && b->moves->flags65.b0) {
-                b->fighter->x23c = -6.0f;
+                b->fighter->nearness_unread = -6.0f;
                 b->flags7c.b1 = 1;
                 b->move_timer = -1.0f;
                 V4 away;

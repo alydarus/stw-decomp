@@ -34,6 +34,6 @@ void Path_GetCurrentPoint(const PathBody *path, V4 *out, u8 *flag, s16 *area, in
     if (area) *area = e->area;
     if (entity) *entity = e->entity;
     r = 0;
-    if (path->xac && !e->d) r = 1;
+    if (path->pass_by_radius && !e->d) r = 1;
     *flag = r;
 }

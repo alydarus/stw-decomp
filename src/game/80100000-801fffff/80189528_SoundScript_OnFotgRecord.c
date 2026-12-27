@@ -96,7 +96,7 @@ int SoundScript_OnFotgRecord(ScriptState *e, int r)
     if (e->new_settings) {
         e->new_settings = 0;
         strlen(e->file);
-        SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], e->file, e->chance, e->priority, e->volume, e->fade_in, e->fade_out, e->delay, e->x2a0,
+        SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], e->file, e->chance, e->priority, e->volume, e->fade_in, e->fade_out, e->delay, e->operation_42,
                     e->flags, e->x7);
         snd = &D_803bf8b4[sda_m6d08];
         g = &sda_m6e30.cells[sda_m6cfc * sda_m6e30.columns];

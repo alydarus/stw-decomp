@@ -10,7 +10,7 @@ void ResetState__8ActLadonFv(ActLadon *self) {
     self->flags68.b1 = 0;
     self->flags68.b2 = 1;
     self->damage = 400;
-    self->x70 = 5;
+    self->unread_70 = 5;
     self->health_timer = 0.25f;
     self->flags68.b4 = 0;
     self->flags68.b3 = 0;

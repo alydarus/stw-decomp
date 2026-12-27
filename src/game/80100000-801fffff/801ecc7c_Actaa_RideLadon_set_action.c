@@ -6,7 +6,7 @@ typedef struct {
     char p0[4];
     Character *owner;
     char p8[0x18 - 8];
-    void *x18;
+    void *unread_18;
     u8 shooting;
     u32 action;
     s32 shots;
@@ -17,13 +17,13 @@ void Actaa_RideLadon_set_action(Act *a, void *arg1, u32 arg2, s32 arg3) {
         a->owner->loaded = 0;
         a->shooting = 0;
         a->action = arg2;
-        a->x18 = 0;
+        a->unread_18 = 0;
         a->shots = 0;
         a->wait = 0;
         return;
     }
     if (a->shooting == 0) {
-        a->x18 = arg1;
+        a->unread_18 = arg1;
         a->action = arg2;
         a->shooting = 1;
         a->shots = arg3;

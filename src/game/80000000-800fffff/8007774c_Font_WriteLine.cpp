@@ -69,7 +69,7 @@ struct Font {
     Glyph glyph[256];
     char p232[0x7620 - 0x232];
     Page *pages;
-    int x7624;
+    int unread_7624;
     u32 sprite;
     u32 page;
     float Width(u8 c, float scale) const { return glyph[c].width * (scale / glyph[0].width); }

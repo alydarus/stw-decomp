@@ -123,7 +123,7 @@ struct Frontend {
     MenuScreen *screen;
     u8 xac;
     char pad[3];
-    int xb0;                  /* -1: the menu listens to the pad */
+    int listens_if_minus_1;                  /* -1: the menu listens to the pad */
     char pb4[4];
     Answer *answer;           /* waits for what the player chose */
     int choice, choice2;
@@ -158,7 +158,7 @@ bool Frontend::Update() {
     MovieAction_Update();
     if (screen->menu) {
         PadReader *pad = D_80365d8c.input.GetPadReader();
-        if (xb0 == -1) {
+        if (listens_if_minus_1 == -1) {
             if (pad->SquarePressed()) Tell(SQUARE);
             if (pad->CrossPressed()) Tell(CROSS);
             if (pad->TrianglePressed()) Tell(TRIANGLE);

@@ -13,7 +13,7 @@ typedef struct PathBody {
     s16 waypoint_index;             /* 0x62 where it walks to; equal to waypoint_count = to the goal (8008bbfc, 8008a274) */
     s16 start_node;                 /* 0x64 waypoint nearest to the start, -1 not searched, -2 none needed (8008a068) */
     s16 goal_node;                  /* 0x66 the same for the goal */
-    s16 x68;
+    s16 unread_68;                      /* 0x68 only set to -1 */
     s16 waypoint_count;             /* 0x6a entries of waypoints (80085488) */
     u8 busy;                        /* 0x6c (80035248, 80136414) */
     u8 x6d[3];
@@ -31,9 +31,9 @@ typedef struct PathBody {
     s16 goal_region;                /* 0xa8 hull area below goal_position (8008cbc8), -2 from the constructor */
     u8 last_point;                  /* 0xaa all waypoints are passed (8008cd7c); ends the walk (800ecdbc) */
     u8 has_goal;                    /* 0xab (800ed4c0, 800eccf8) */
-    u8 xac;
+    u8 pass_by_radius;                  /* 0xac 1: a waypoint counts as reached inside the radius, 0: only when the move is over (8008bbfc, 8008a274) */
     u8 xad[3];
-    f32 xb0;
+    f32 unread_b0;                      /* 0xb0 only set to 0 */
     u8 post_set;                    /* 0xb4 the post below is valid (801efdc0) */
     u8 xb5[3];
     V4 post_pos;                    /* 0xb8 place to stand in the formation area (801efdc0, 801d8994) */

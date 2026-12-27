@@ -80,7 +80,7 @@ typedef struct Character {
     Bits8 flags239;                 /* 0x239 */
     Bits8 flags23a;                 /* 0x23a b6 simple damage path (8004adf0) */
     Bits8 flags23b;                 /* 0x23b */
-    f32 x23c;
+    f32 nearness_unread;                /* 0x23c -0.5 near the target, else -6 (80138374); no code reads it */
     s8 hang_time;                   /* 0x240 frames the airborne state still lasts, 0 = no limit (800431b0, extsb) */
     u8 x241[3];
     int ground_surface;             /* 0x244 (80042258) */
@@ -117,7 +117,7 @@ typedef struct Character {
     struct Order *order_next;       /* 0x544 default reaction order (800405b0) */
     struct CombatManager *combat_mgr;   /* 0x548 */
     struct Order *input_order;      /* 0x54c player only (80044474) */
-    struct Order *x550;
+    struct Order *order_unused;         /* 0x550 only ever 0; released with the others (80043e48, 800456fc) */
     struct Order *order_default;    /* 0x554 input_order for the Spartan, else order_idle (80044474) */
     struct Order *first_order;      /* 0x558 the attached order without a name (80172160); 80044474 starts it */
     struct Order *order_default_start;  /* 0x55c order_default from the start (80043d1c) */

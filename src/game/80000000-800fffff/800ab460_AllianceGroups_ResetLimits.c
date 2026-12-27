@@ -5,7 +5,7 @@
 
 typedef struct {
     char p0[0x84];
-    u8 x84[22];
+    u8 limits[22];
 } O800ab460;
 
 extern u8 D_80477de2;
@@ -14,6 +14,6 @@ void AllianceGroups_ResetLimits(O800ab460 *o) {
     int i;
 
     for (i = 0; i < 22; i++) {
-        o->x84[i] = D_80477de2;
+        o->limits[i] = D_80477de2;
     }
 }

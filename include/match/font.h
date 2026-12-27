@@ -28,7 +28,7 @@ typedef struct Font {
     FontSlot slots[0x48];
     FontRecords records;
     char *pages;
-    int x7624;
+    int unread_7624;                    /* only set to 0 by the constructor */
     int sprite;
     int page;
 } Font;                     /* 0x7630 bytes */

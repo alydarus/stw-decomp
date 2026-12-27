@@ -17,7 +17,7 @@ struct O {
     s8 xf[4];
     char x13;
     char lights[0x1118 - 0x14];
-    char x1118[0x112c - 0x1118];
+    char bling_colour[0x112c - 0x1118];
 };
 
 extern "C" void LightList_SetBlingColour(void *p);
@@ -25,7 +25,7 @@ extern "C" void Lights_Init(char *p);
 
 extern "C" void LightList_Init(O *o)
 {
-    LightList_SetBlingColour(o->x1118);
+    LightList_SetBlingColour(o->bling_colour);
     Lights_Init(o->lights);
     o->x8 = 0;
     s8 n;

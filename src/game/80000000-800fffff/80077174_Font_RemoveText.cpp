@@ -82,7 +82,7 @@ struct Font {
     Array<Handle, 0x48> handles;
     Array<Text, 0x48> texts;
     Page *pages;
-    int x7624;
+    int unread_7624;
     u32 sprite;
     u32 page;
     Page *PageAt(u32 i) { return &pages[i >> 4]; }

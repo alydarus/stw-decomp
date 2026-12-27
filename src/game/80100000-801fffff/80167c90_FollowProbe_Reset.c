@@ -16,7 +16,7 @@ void FollowProbe_Reset(FollowProbe *p) {
     p->is_stuck = 0;
     p->has_clear_view = 1;
     p->trace_requested = 0;
-    p->xb0 = 0.0f;
+    p->unread_b0 = 0.0f;
     p->hit_normal.x = 0.0f;
     p->hit_normal.y = 0.0f;
     p->hit_normal.z = 0.0f;

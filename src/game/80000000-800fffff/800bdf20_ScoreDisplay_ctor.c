@@ -6,7 +6,7 @@
 void __ct__12ScoreDisplayFv(ScoreDisplay *score) {
     score->count_digits.count = 3;
     score->old_count_digits.count = 3;
-    score->xa8.count = 5;
-    score->xb4.count = 10;
-    score->xc0.count = 5;
+    score->spare_digits_1.count = 5;
+    score->spare_digits_2.count = 10;
+    score->spare_digits_3.count = 5;
 }

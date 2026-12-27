@@ -45,7 +45,7 @@ typedef struct ReplayController {
     u32 pos;
     u32 end;
     void *validation;
-    u32 x220;
+    u32 unread_220;                     /* 0x220 only set to 0 */
     char p224[4];
     ReplayHeader *header;
     ReplayFrame *frame;

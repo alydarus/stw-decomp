@@ -88,7 +88,7 @@ struct O {
     char p65[3];
     char place[0x8c - 0x68];
     int hit_count;
-    u8 x90;
+    u8 unread_90;
 };
 
 extern Character *sda_m7708;
@@ -131,12 +131,12 @@ extern "C" void Think__21Ent_ACT_DETECT_DAMAGEFv(O *o) {
             o->owner->last_hitter = sda_m7708;
             o->character->order_cur->OnDamage(sda_m7708, 0, 6, o->owner);
             o->owner->health.hp = 1;
-            o->x90 = 1;
+            o->unread_90 = 1;
         } else {
             if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x48) {
                 o->owner->last_hitter = sda_m7708;
                 o->character->order_cur->OnDamage(sda_m7708, 0, 5, o->owner);
-                o->x90 = 1;
+                o->unread_90 = 1;
             }
             if (o->owner->activity.id != 0x8f) {
                 o->owner->activity.set_0812();

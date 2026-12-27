@@ -47,7 +47,7 @@ typedef struct T { int a; } T;
 typedef struct O {
     int x0[6];
     short max_power, max_health;
-    int x1c;
+    int unread_1c;
     u8 b20[6];
     u8 b26[6];
 } O;
@@ -87,7 +87,7 @@ extern "C" void ProgressionTable_Load(O *o) {
     }
     o->max_power = 10;
     o->max_health = 10;
-    o->x1c = 5;
+    o->unread_1c = 5;
     if (Sections_GetCurrent(D_80361984)) scpy(path, Sections_GetCurrent(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "ENTITIES\\character_progression.txt");

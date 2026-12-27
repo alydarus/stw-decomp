@@ -75,7 +75,7 @@ struct Character : EntityInterface {
     CharacterOrder *order_next;
     CombatManager *combat_mgr;
     CharacterOrder *player_input;
-    EntityInterface *x550;
+    EntityInterface *order_unused;
     char p554[0x560 - 0x554];
     CharacterOrder *reaction_table;
     char p564[0x5d1 - 0x564];
@@ -158,9 +158,9 @@ inline void Character::delete_orders() {
         delete reaction_table;
         reaction_table = 0;
     }
-    if (x550) {
-        delete x550;
-        x550 = 0;
+    if (order_unused) {
+        delete order_unused;
+        order_unused = 0;
     }
     order_cur = 0;
 }
@@ -240,6 +240,6 @@ SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Chara
     AT(Character, path, Shared_Character, path) && AT(Character, path_last_point, Shared_Character, path.last_point) && AT(Character, path_active, Shared_Character, path.has_goal) &&
     AT(Character, squad, Shared_Character, crowd) && AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) &&
     AT(Character, order_cur, Shared_Character, order_cur) && AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) &&
-    AT(Character, combat_mgr, Shared_Character, combat_mgr) && AT(Character, player_input, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) &&
+    AT(Character, combat_mgr, Shared_Character, combat_mgr) && AT(Character, player_input, Shared_Character, input_order) && AT(Character, order_unused, Shared_Character, order_unused) &&
     AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, prev_cell, Shared_Character, prev_cell) &&
     AT(Character, cell_link, Shared_Character, link));

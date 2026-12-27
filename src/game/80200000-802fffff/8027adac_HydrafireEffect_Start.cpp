@@ -18,7 +18,7 @@ struct Blocks { u16 a[5]; u16 &operator[](int i) { return a[i]; } };
 struct Effect {
     int last; Settings settings; u8 stop; int index; Blocks block;
     SpriteSlot *slot[80]; HydrafireParticle particle[80]; Pool *pool; V4 box_corner; V4 box_size;
-    f32 strength, far_sq, near_sq; int xba0; u32 live, next, xbac; SpriteSheet *sheet;
+    f32 strength, far_sq, near_sq; int xba0; u32 live, next, unread_bac; SpriteSheet *sheet;
 };
 SAME_SIZE(Effect, HydrafireEffect);
 SAME_OFFSET(Effect, box_corner, HydrafireEffect, box_corner);
@@ -71,7 +71,7 @@ extern "C" void HydrafireEffect_Start(Effect *t, Settings d, SpriteSheet *sheet)
     t->box_size.y = 8.0f;
     t->box_size.z = 8.0f;
     t->live = 0;
-    t->xbac = 0;
+    t->unread_bac = 0;
     t->next = 0;
     t->last = -1;
     q = t->sheet;

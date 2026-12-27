@@ -3,7 +3,7 @@
 #include "match/tactical_module.h"
 /* same body as 801373f4 (TacticalModule) */
 void AssassinTacticalModule_stop(TacticalModule *m) {
-    m->base.host->x23c = -6.0f;
+    m->base.host->nearness_unread = -6.0f;
     m->flags7c.b3 = 0;
     m->flags7c.b6 = 0;
     m->flags7c.b0 = 0;

@@ -4,9 +4,9 @@
 void Entity_add_to_update_list(void *);
 void LadonManager_init(LadonManager *manager) {
     manager->message_type = 0;
-    manager->xb80 = 8;
+    manager->unread_b80 = 8;
     manager->flags34.b1 = 0;
-    manager->xba4 = 0.0f;
+    manager->unread_ba4 = 0.0f;
     manager->message_arg = 0;
     manager->flags34.b0 = 0;
     manager->flags34.b3 = 0;

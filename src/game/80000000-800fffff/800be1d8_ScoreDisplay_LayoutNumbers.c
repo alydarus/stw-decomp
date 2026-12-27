@@ -8,13 +8,13 @@ void ScoreDisplay_LayoutNumbers(ScoreDisplay *score, void *slots, int first, uns
     SpriteRun_Set(&score->old_count_digits, slots, first, index);
     index += 3;
     while (index >= 16) { first++; index -= 16; }
-    SpriteRun_Set(&score->xa8, slots, first, index);
+    SpriteRun_Set(&score->spare_digits_1, slots, first, index);
     index += 5;
     while (index >= 16) { first++; index -= 16; }
-    SpriteRun_Set(&score->xb4, slots, first, index);
+    SpriteRun_Set(&score->spare_digits_2, slots, first, index);
     index += 10;
     while (index >= 16) { first++; index -= 16; }
-    SpriteRun_Set(&score->xc0, slots, first, index);
+    SpriteRun_Set(&score->spare_digits_3, slots, first, index);
     index += 5;
     while (index >= 16) { first++; index -= 16; }
 }

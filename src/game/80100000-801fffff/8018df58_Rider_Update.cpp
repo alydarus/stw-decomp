@@ -46,7 +46,7 @@ struct Class_v8033aa88 : EntityInterface {
     virtual void vf148(u32, Character *);                   /* +148 8006fdb0: empty; Xbox ret 8; override 8022f29c compares the first unsigned and reads +0xc4 of the second */
     virtual u8 vf14c(Character *, u8, u8, V4 *) = 0;        /* +14c 00000000: pure; Xbox overrides ret 0x10 returning al; override 802294cc tests the 2nd/3rd as bytes */
 };
-struct O { char p0[4]; Character *x4; char p8[8]; f32 x10; char p14[0xc]; FxHandle sound; char p30[0x80]; Bits8 fb0; };
+struct O { char p0[4]; Character *x4; char p8[8]; f32 last_distance_sq_unread; char p14[0xc]; FxHandle sound; char p30[0x80]; Bits8 fb0; };
 extern f32 sda_m7528;
 extern f32 sda_m7da0;
 extern char *sda_m7538;
@@ -134,7 +134,7 @@ extern "C" void Rider_Update(O *o) {
             else Character_TakeChargeWallDamage(o->x4);
         } else {
             f32 m = d.magXZ2();
-            o->x10 = m;
+            o->last_distance_sq_unread = m;
             if (m < r2) {
                 if (!o->x4->state30c.b1) {
                     o->x4->flags236.b2 = 1;

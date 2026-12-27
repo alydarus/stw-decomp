@@ -37,8 +37,8 @@ typedef struct Lighting {
     char p4[0x28 - 4];
     s32 ambient;
     char p2c[0x3c - 0x2c];
-    s32 x3c;
-    s32 x40;
+    s32 black_light;
+    s32 ambient_without_alpha;
     s32 filler_light;
     char p48[4];
     PointLights point_lights;
@@ -57,8 +57,8 @@ void Lighting_Init(Lighting *l, void *arg1) {
     HwLights_ClearSelection();
     l->sun = HwLights_Alloc();
     l->ambient = AmbientSlots_Alloc();
-    l->x40 = AmbientSlots_Alloc();
-    l->x3c = HwLights_Alloc();
+    l->ambient_without_alpha = AmbientSlots_Alloc();
+    l->black_light = HwLights_Alloc();
     l->filler_light = HwLights_Alloc();
     Lighting_SetSceneLights(l, arg1);
     PointLights_init(&l->point_lights);

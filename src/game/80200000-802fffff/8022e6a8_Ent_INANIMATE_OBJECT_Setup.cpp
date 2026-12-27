@@ -12,8 +12,8 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
-    char p0[0x34]; int health; char sound[4]; int x3c; f32 delay; char p44[4]; int max_health; char p4c[4];
-    u32 *target; char p54[4]; u32 *breaking; char p5c[4]; int hit_entity_id; int x64; char p68[0x188 - 0x68]; char destroy_sound[4];
+    char p0[0x34]; int health; char sound[4]; int unread_3c; f32 delay; char p44[4]; int max_health; char p4c[4];
+    u32 *target; char p54[4]; u32 *breaking; char p5c[4]; int hit_entity_id; int unread_64; char p68[0x188 - 0x68]; char destroy_sound[4];
 } Ent_INANIMATE_OBJECT;
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x80309508 */
 static const char *pixelFormatName[18] = {
@@ -46,12 +46,12 @@ void Ent_INANIMATE_OBJECT_Setup(Ent_INANIMATE_OBJECT *o, V4 *pos, int health, u3
     SoundHook_OnInanimateObject_stub(name);
     Grid_DropPointToFloor(sda_m7538, pos);
     HittableObject_SetPlace(o, pos, d);
-    o->x3c = c;
+    o->unread_3c = c;
     o->health = health;
     o->max_health = health;
     o->delay = delay;
     o->hit_entity_id = e;
-    o->x64 = f;
+    o->unread_64 = f;
     n = 0;
     for (i = 0; i < 10; i++) {
         if (isSet(target, i)) n++;

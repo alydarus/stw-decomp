@@ -58,8 +58,8 @@ struct O_80037ec8 {
     u8 gap24[0x38];
     T_5c *ballista;
     u8 gap60[0x30];
-    f32 x90;
-    f32 x94;
+    f32 pitch_step_unread;
+    f32 yaw_step_unread;
     u8 gap98[0x24];
     u8 push_counter[0x34];
     FxHandle turn_sound;
@@ -191,8 +191,8 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
         turned = 1;
     }
 
-    act->x90 = ty;
-    act->x94 = tx;
+    act->pitch_step_unread = ty;
+    act->yaw_step_unread = tx;
     act->ballista->aim_pitch = pitch;
     act->ballista->aim_yaw = yaw;
     if (act->ballista->kind == 2 && turned == 0 && act->turn_sound.def != 0 && playing(&act->turn_sound))

@@ -20,7 +20,7 @@ extern "C" void ReplayController_StartSaving(ReplayController *r) {
     r->playing = 0;
     r->stopRequested = 0;
     r->pos = 0x10;
-    r->x220 = 0;
+    r->unread_220 = 0;
     D_803a7b14.x1c = r->header->checkpoint;
     Debug_Printf(D_8030af08 + 0x221, r->header->checkpoint);
 }

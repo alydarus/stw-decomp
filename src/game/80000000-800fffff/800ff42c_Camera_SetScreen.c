@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 void Colour_Copy(void *, void *);
-typedef struct Camera { char p0[0x14]; char background[4]; char p18[0x3c - 0x18]; int x3c, view_distance; } Camera;
+typedef struct Camera { char p0[0x14]; char background[4]; char p18[0x3c - 0x18]; int unread_3c, view_distance; } Camera;
 
 typedef struct { u8 r, g, b, a; } Colour;
 void Camera_SetScreen(Camera *camera, int a, int b, Colour background) {
     Colour_Copy(camera->background, &background);
-    camera->x3c = a;
+    camera->unread_3c = a;
     camera->view_distance = b;
 }

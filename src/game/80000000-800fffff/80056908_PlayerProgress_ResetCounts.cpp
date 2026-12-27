@@ -14,7 +14,7 @@ extern "C" void PlayerProgress_ResetCounts(PlayerProgress *p) {
     p->x0.b6 = 0;
     p->x1.b1 = 0;
     p->arrows = 30;
-    p->x28 = 0;
+    p->unread_28 = 0;
     p->saved_weapon = 0;
     p->keys = 0;
     p->secrets = 0;

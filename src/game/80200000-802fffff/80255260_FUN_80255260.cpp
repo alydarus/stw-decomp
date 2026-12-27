@@ -19,10 +19,10 @@ struct Hints {
     Hint **hint;
     u32 count;
     Hint *current;
-    f32 xd4, xd8, xdc, xe0, xe4;
+    f32 xd4, unread_d8, xdc, xe0, xe4;
     int xe8, xec;
     u16 xf0;
-    u8 xf2, xf3, xf4, xf5;
+    u8 xf2, ignore_presses, xf4, unread_f5;
     char pf6[0x740 - 0xf6];
     u16 x740, x742, x744, x746, x748, x74a, x74c, x74e, x750;
     u8 x752a : 1, x752b : 1, x752c : 1, x752d : 1, x752e : 1, x752f : 1, x752g : 1, x752h : 1;
@@ -75,10 +75,10 @@ void Hints::Reset() {
     xd4 = 0.0f;
     xe4 = 0.0f;
     xf2 = 0;
-    xf3 = 0;
+    ignore_presses = 0;
     xf4 = 0;
-    xf5 = 0;
-    xd8 = 0.0f;
+    unread_f5 = 0;
+    unread_d8 = 0.0f;
     for (u8 i = 0; i < count; i++) hint[i]->Reset();
     Hints_CloseTip(this);
 }
