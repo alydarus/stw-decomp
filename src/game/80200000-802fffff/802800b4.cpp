@@ -46,3 +46,15 @@ struct R4 { R4() { st(ga4, 0, 12); st(ga4, 1, 11); st(ga4, 2, 10); st(ga4, 3, -1
 struct R5 { R5() { st(ga5, 0, 7); st(ga5, 1, 8); st(ga5, 2, 9); st(ga5, 3, -1); } }; static R5 gr5;
 struct R6 { R6() { st(ga6, 0, 3); st(ga6, 1, 2); st(ga6, 2, 1); st(ga6, 3, 0); st(ga6, 4, 5); st(ga6, 5, 6); st(ga6, 6, -1); } }; static R6 gr6;
 struct R7 { R7() { st(ga7, 0, 15); st(ga7, 1, 14); st(ga7, 2, 13); st(ga7, 3, -1); } }; static R7 gr7;
+
+/* the two kinds: a list of bones for each line, 0 at the end */
+static SL *D_8033f9a8[5] = { ga0, ga1, ga2, ga3, 0 };
+static SL *D_8033f9bc[5] = { ga4, ga5, ga6, ga7, 0 };
+struct Lines {
+    int x0;
+    int count;
+    SL **lists;
+};
+static const Lines D_8030ec80 = { 14, 4, D_8033f9a8 };
+static const Lines D_8030ec8c = { 14, 4, D_8033f9bc };
+extern "C" const Lines *D_8033f9d0[2] = { &D_8030ec80, &D_8030ec8c };    /* read by 8027f710 */

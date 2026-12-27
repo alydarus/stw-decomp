@@ -64,7 +64,7 @@
  */
 
 #include "fdlibm/fdlibm.h"
-extern int errno;
+int errno;
 
 #ifdef __STDC__
 static const double

@@ -48,7 +48,7 @@ void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 float fabsf_ptr(float *);
 double atan2(double, double);
-void Act39_FallLoop_Update(Act39_FallLoop *t);
+void Update__14Act39_FallLoopFv(Act39_FallLoop *t);
 }
 static inline int RoundToInt(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -96,7 +96,7 @@ static inline void StopFlying(Character *a) {
     a->flags233.b7 = 0;
 }
 /* one step of the flight: lands when the ground is reached, else keeps the scream going */
-void Act39_FallLoop_Update(Act39_FallLoop *t) {
+void Update__14Act39_FallLoopFv(Act39_FallLoop *t) {
     V4 dust;
     V4 away;
     Character *a;

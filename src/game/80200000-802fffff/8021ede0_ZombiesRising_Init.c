@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef struct { int x0; int x4; char p[0x18]; } E;
 typedef struct { char p[4]; int arr[1]; } B4;
 typedef struct { u32 x0; int x4; void *x8; E **xc; } O;
-extern char D_803399f0[0x40];
+char D_803399f0[] = "se_zombie_rise.cpp";
 /* texts of the shared header; they open the strings of this unit at 0x80307c18 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",

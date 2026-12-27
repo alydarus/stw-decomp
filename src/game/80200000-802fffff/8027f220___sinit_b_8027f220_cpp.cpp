@@ -70,3 +70,15 @@ E14 D_8045449c[4] = {
     E14(0x20, V4(0.0f, 0.0f, 0.0f)), E14(0x21, V4(0.0f, 0.0f, 0.0f)), E14(0x22, V4(0.0f, 0.0f, 0.0f)),
     E14(-1, V4(0.0f, 0.0f, 0.0f))
 };
+
+/* the two kinds of decay: a list of bones for each line, 0 at the end */
+static E14 *D_8033f97c[3] = { D_80454384, D_804543e8, 0 };
+static E14 *D_8033f988[3] = { D_8045444c, D_8045449c, 0 };
+struct Lines {
+    int x0;
+    int count;
+    E14 **lists;
+};
+static const Lines D_8030ead8 = { 20, 2, D_8033f97c };
+static const Lines D_8030eae4 = { 14, 2, D_8033f988 };
+const Lines *sda_m7b20[2] = { &D_8030ead8, &D_8030eae4 };    /* read by 8027e7c4 and 8027ec50 */

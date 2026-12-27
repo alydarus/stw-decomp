@@ -392,3 +392,5 @@ s32 CARDUnmount(s32 chan) {
     DoUnmount(chan, CARD_RESULT_NOCARD);
     return CARD_RESULT_READY;
 }
+
+u16 __CARDVendorID = 0xffff;

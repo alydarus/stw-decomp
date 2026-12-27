@@ -170,3 +170,5 @@ s32 CARDClose(CARDFileInfo* fileInfo)
 	fileInfo->chan = -1;
 	return __CARDPutControlBlock(card, CARD_RESULT_READY);
 }
+
+u8 __CARDPermMask = 0x1c;
