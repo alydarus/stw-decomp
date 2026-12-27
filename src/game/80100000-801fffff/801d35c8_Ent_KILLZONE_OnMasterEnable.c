@@ -1,7 +1,8 @@
 /* Ent_KILLZONE_OnMasterEnable @ 801d35c8  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/A/ctx_A.h"
-typedef struct T { char p[0x24]; int w24; char q[0xae0]; unsigned cnt; } T;
+typedef struct T { char p[0x24]; int w24; char q[KILLZONE_TARGETS + 4 - 0x28]; unsigned cnt; } T;
 extern int gT_8035b330[];
 void OnMasterEnable__11TriggerAreaFv(T *); unsigned char Entity_is_enabled_with_parents(T *); void Ent_KILLZONE_clear_link_targets(T *, void *); void fn_80066840(T *);
 void OnMasterEnable__12Ent_KILLZONEFv(T *t) {
