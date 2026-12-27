@@ -112,6 +112,13 @@ controller scripted; nobody has played it for longer.
   much still comes from your `main.dol`. A variable declared only `extern`, with no source that defines it, cannot grow.
 - **Limits that are plain numbers in the sources now:** 2,500 free memory blocks (80268ac0), 85 character types (80060cec to 80060d4c, 801f6cac), 1,024 updated
   entities per frame (800670c0). Enlarging the array is one half; the code that counts to the old number is the other. *Not tried in the game.*
+- **Tables to look at first:** the model folder and short name of each character type (end of `80093b04_DefaultKind_ctor.c`), the names of the types and of
+  the 388 animations (`800d8b68_fn_800d8b68.cpp`), the labels of the game texts (`8007b9a0_fn_8007b9a0.cpp`), the texts, pages and linked switches of the
+  debug menu (end of `800e9d48.cpp` and `800eabb8_DebugMenu_SyncLinkedItems.c`), the kinds of breakable things (`8022b71c___sinit_b_8022b71c_cpp.cpp`).
+  All in `src/game/`. *Built, not tried in the game with other contents.*
+- **What still comes only from your `main.dol`:** the program of the sound chip, the font of the debug texts, and some variables that start empty.
+- **One table that must keep its place:** the destructor 8000c280 finds the class tables of `PackedFile` and `TextFile` by their distance from the table
+  at 80311588. Do not enlarge what stands between them (`8000a760_Pak_Open.cpp`, `8000ba74.cpp`).
 - **A class table** comes with the source of the function that its class declares first, usually the destructor. To give a class a function
   for a slot, declare it there and define it.
 - **After `git pull`** run `python tools/build_dol.py --fresh`. It takes the sources as they are for the original, so put your changes away first

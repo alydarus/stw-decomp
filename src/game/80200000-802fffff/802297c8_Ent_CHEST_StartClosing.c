@@ -9,3 +9,7 @@ void Ent_CHEST_StartClosing(void *arg0) {
     Entity_remove_from_update_list(arg0);
     Ent_CHEST_SetState(arg0, (&sda13_m7c44));
 }
+
+/* the states that 80229214 hands to Ent_CHEST_SetState */
+int sda_m7c60 = 3;
+int sda_m7c5c = 1;

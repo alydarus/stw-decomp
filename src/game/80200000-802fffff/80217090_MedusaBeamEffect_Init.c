@@ -61,3 +61,6 @@ void MedusaBeamEffect_Init(O *o, int a) {
     o->glows = 0;
     o->next_glow = 0;
 }
+
+/* pairs of ranges for the lights of the beam (802159dc) */
+const f32 D_80307250[4][2] = { { 10.0f, 20.0f }, { 8.0f, 16.0f }, { 8.0f, 16.0f }, { 10.0f, 20.0f } };

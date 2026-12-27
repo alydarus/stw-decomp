@@ -15,3 +15,6 @@ void Act5c_ArcherFire::Update() {
     static f32 readyTime = FrameTime(10);    /* 0.5, set on the first call */
     if (owner->anim.clip_id == 222 && owner->anim.time > readyTime) Character_SetHeldMissile(owner, 8);
 }
+
+/* read by 800a5bbc */
+extern "C" const int D_802f56d4[5] = { 6, 0, 5, 0, 5 };

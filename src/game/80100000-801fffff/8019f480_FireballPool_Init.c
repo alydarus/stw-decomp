@@ -102,3 +102,18 @@ void FireballPool_Init(O *o, u32 key, const Cfg *cfg) {
         m.q = 0;
     }
 }
+
+/* the six kinds of fireball effect; read by 801a03c8 and 801a0c4c, which name the members */
+typedef struct FireballKind {
+    unsigned char x0, x1;
+    unsigned short x2, x4, x6;
+    float x8, xc;
+} FireballKind;
+const FireballKind D_80300988[6] = {
+    { 6, 60, 100, 100, 750, 0.125f, 1.0f },
+    { 8, 90, 200, 200, 1500, 0.25f, 2.0f },
+    { 3, 30, 30, 40, 90, 0.1f, 0.3f },
+    { 8, 60, 50, 100, 400, 0.1f, 0.75f },
+    { 8, 60, 50, 100, 400, 0.1f, 0.75f },
+    { 8, 60, 50, 100, 400, 0.1f, 0.75f },
+};
