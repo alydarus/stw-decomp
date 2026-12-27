@@ -13,7 +13,8 @@ typedef struct {
     char p78[0x90 - 0x78]; float x90, x94; struct { u8 x0, x1; char p2[0x1a]; float x1c; int level; } shake; float push_len, push_step, push_limit;
     int push_count, push_max; Sound fire_sound, blocked_sound, turn_sound; float fire_sound_time;
 } O;
-extern char D_80314708[], D_80316cf0[], __vt__5Order[], __vt__14CharacterOrder[], D_80312684[], D_80312510[];
+extern char D_80314708[], D_80316cf0[], __vt__5Order[], __vt__14CharacterOrder[], D_80312510[];
+char D_80312684[24] = { 0 };
 static inline void ct(O *o, void *a, int z) {
     s8 i;
     o->vt = D_80314708;

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern s32 sda13_m61c0;
 extern s32 sda13_m61bc;
-extern char D_8033E300[];
+char D_8033E300[16] = { 0 };
 M2C_UNK Aram_ResetSound();
 M2C_UNK Aram_ResetAnims();
 M2C_UNK AIInit(u8 *);

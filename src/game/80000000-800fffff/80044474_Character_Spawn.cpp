@@ -295,7 +295,7 @@ extern char D_803d6c24[];
 extern char D_803c76ec[];
 extern CutsceneManager D_804575a0;
 extern Cell (*sda_m7538)[40];
-extern u8 sda_m7f80[5];
+u8 sda_m7f80[5] = { 0, 0, 0, 0, 0 };
 T_804799d8 *sda_m62a8;
 
 void SquadList_AddCharacter(void *o, Character *c, bool first, u32 arg);

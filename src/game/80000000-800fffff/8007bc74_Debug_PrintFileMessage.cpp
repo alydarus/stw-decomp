@@ -6,7 +6,7 @@ typedef unsigned char u8;
 #include "include/shared/va_list.h"
 typedef struct { char p[0xa]; u8 b0a; } W;
 typedef struct { char c[0x1000]; } BUF;
-extern const BUF D_802f23c8;
+extern const BUF D_802f23c8 = { "" };
 extern W *sda_m7478;
 extern char D_802f33c8[];
 extern "C" int vsprintf(char *, const char *, va_list);

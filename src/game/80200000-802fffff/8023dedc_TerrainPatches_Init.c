@@ -5,7 +5,7 @@ typedef struct { float h; int pad; } P;
 typedef struct { P c[5][5]; } Cell;
 typedef struct { short x, y, z; } S3;
 typedef struct { float m[3][4]; } M34;
-extern M34 D_80318044;
+M34 D_80318044 = { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
 extern M34 D_80318074;
 extern M34 D_803180a4;
 extern Cell (*sda_m63a0)[64];

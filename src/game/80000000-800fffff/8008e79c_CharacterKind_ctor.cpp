@@ -3,7 +3,9 @@
 //CPP
 #include "match/ctx.h"
 
-extern "C" char D_8031af88[], D_8031af7c[], D_8031af70[], D_8031af64[], D_8031af58[], D_80316c4c[];
+extern "C" char D_8031af88[], D_8031af7c[], D_8031af70[], D_80316c4c[];
+extern "C" char D_8031af64[12] = { 0 };
+extern "C" char D_8031af58[12] = { 0 };
 extern "C" void __ct__10ModelTableFv(void *);
 
 struct CharacterKind {
@@ -38,3 +40,9 @@ extern "C" CharacterKind *__ct__13CharacterKindFv(CharacterKind *kind) {
     kind->stone = 0;
     return kind;
 }
+
+extern "C" char D_8031af70[12] = { 0 };
+
+extern "C" char D_8031af7c[12] = { 0 };
+
+extern "C" char D_8031af88[16] = { 0 };

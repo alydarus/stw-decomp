@@ -10,7 +10,8 @@ extern H4 sda2_m32cc;
 
 extern const float sda2_m32c4 = 1.0f;
 
-extern H4 gB_804780d8, sda_m7ba0;
+extern H4 sda_m7ba0;
+H4 gB_804780d8 = { { 0, 0, 0, 0 } };
 
 float sda_m7bac = 1.0f;
 float sda_m7bb0 = 1.0f;

@@ -51,3 +51,16 @@ int FileStream_ReadNext(const char *path, void *a, int b, void (*c)(), void *d, 
     DVDReadAsyncPrio(e, a, b, e->next_offset - b, FileStream_ReadDone, 2);
     return 0;
 }
+
+E D_8032ebc0[10] = {
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+    { "", "", 0, 0, 0, 0, 0 },
+};

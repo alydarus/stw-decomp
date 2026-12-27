@@ -39,7 +39,7 @@ extern "C" {
 extern Texture *sda_m72d8;    /* the stone texture */
 extern int sda_m662c;    /* random generator */
 extern struct { char p0[0xea0]; State xea0; } D_803d6c24;
-extern f32 D_8031b038[];
+f32 D_8031b038[12] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Lighting *, int);
 void Plasma_StartMedusaHair(State *);

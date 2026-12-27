@@ -105,8 +105,8 @@ extern s32 sda_m6984;          /* card size */
 extern SaveFile *sda_m6988;
 extern const char *sda_m7d70 = "Spartan: Total Warrior\231";  /* the file name */
 extern const char *sda_m7d6c = "Spartan: Total Warrior\231         Save Data";  /* the save name */
-extern CARDFileInfo D_8032eb58;
-extern CARDStat D_8032eaec;
+CARDFileInfo D_8032eb58 = { 0, 0, 0, 0, 0 };
+CARDStat D_8032eaec = { "", 0, 0, { 0, 0, 0, 0 }, { 0, 0 }, 0, 0, 0, 0, 0, 0, "" };
 extern Progress *D_803c7688[6];
 }
 static inline void Unmount() {

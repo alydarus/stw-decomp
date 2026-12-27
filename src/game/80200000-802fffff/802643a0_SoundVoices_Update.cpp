@@ -14,7 +14,7 @@ struct AxVoice { char p0[0x146]; u16 state; };
 #include "include/sound.h"
 extern "C" {
 float sda_m7b58 = 20.0f;
-extern float D_8033e250[];
+float D_8033e250[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 void SoundStream_Play(SoundStream *, void *, int);
 void SoundVoice_Play(SoundVoice *, void *);
 void SoundVoice_ApplyLevel(SoundVoice *);
