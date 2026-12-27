@@ -497,9 +497,11 @@ addr,name,signature,cls
 8029cdb8,AXART3DSound,void AXART3DSound(AXART_3D *articulator),clean
 8029cf3c,AXARTLpf,"void AXARTLpf(AXART_LPF* articulator, AXVPB* voice)",clean
 8029cfc4,PSMTXIdentity,void PSMTXIdentity(__REGISTER Mtx m),clean
+8029cff0,PSMTXConcat,"void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab)",clean
 8029d0bc,PSMTXTrans,"void PSMTXTrans(__REGISTER Mtx m, __REGISTER f32 xT, __REGISTER f32 yT, __REGISTER f32 zT)",clean
 8029d0f0,PSMTXScale,"void PSMTXScale(__REGISTER Mtx m, __REGISTER f32 xS, __REGISTER f32 yS, __REGISTER f32 zS)",clean
 8029d118,C_MTXLookAt,"void C_MTXLookAt(Mtx m, const Point3d* camPos, const Vec* camUp, const Point3d* target)",clean
+8029d2a4,PSMTXMultVec,"void PSMTXMultVec(const Mtx m, const Vec* src, Vec* dst)",clean
 8029d2f8,C_MTXFrustum,"void C_MTXFrustum(Mtx44 m, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)",clean
 8029d394,C_MTXOrtho,"void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f)",clean
 8029d42c,PSVECNormalize,"void PSVECNormalize(const register Vec* vec1, register Vec* ret)",clean
@@ -1202,6 +1204,15 @@ addr,name,signature,cls
 802c3060,__construct_array,"extern void __construct_array(void* ptr, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n)",clean
 802c315c,__dt__26__partial_array_destructorFv,__partial_array_destructor::~__partial_array_destructor(),clean
 802c3214,__construct_new_array,"extern void* __construct_new_array(void* block, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n)",clean
+802c3318,__cvt_fp2unsigned,u32 __cvt_fp2unsigned(f64 d),clean
+802c340c,__div2u,"u64 __div2u(u64 a, u64 b)",clean
+802c34f8,__div2i,"s64 __div2i(s64 a, s64 b)",clean
+802c3630,__mod2u,"u64 __mod2u(u64 a, u64 b)",clean
+802c3714,__mod2i,"s64 __mod2i(s64 a, s64 b)",clean
+802c3820,__shl2i,"u64 __shl2i(u64 a, int n)",clean
+802c3844,__shr2u,"u64 __shr2u(u64 a, int n)",clean
+802c3868,__shr2i,"s64 __shr2i(s64 a, int n)",clean
+802c3890,__cvt_dbl_usll,s64 __cvt_dbl_usll(f64 d),clean
 802c395c,__fini_cpp_exceptions,void __fini_cpp_exceptions(void),clean
 802c3990,__init_cpp_exceptions,void __init_cpp_exceptions(void),clean
 802c39cc,__unregister_fragment,void __unregister_fragment(int fragmentID),clean
