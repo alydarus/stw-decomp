@@ -5,6 +5,7 @@
    802d6ed4 __THPHuffGenerateSizeTable: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* 802d6938 EXACT GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH (s) func __THPReadQuantizationTable from THPDec.c */
 #include "match/CH/thp/802d6938/thp_hdr.h"
+#include "match/plain_c.h"
 
 
 
@@ -459,6 +460,7 @@ static void __THPRestartDefinition(void)
 
 static inline void __THPGQRSetup(void)
 {
+#ifdef __MWERKS__
 	register u32 tmp1, tmp2;
 
 #ifdef __MWERKS__ // clang-format off
@@ -481,10 +483,12 @@ static inline void __THPGQRSetup(void)
 		mtspr   GQR6, r3
 	}
 #endif // clang-format on
+#endif /* another compiler: nothing to set, the plain inverse transform below converts its numbers itself */
 }
 
 static inline void __THPGQRRestore(void)
 {
+#ifdef __MWERKS__
 	register u32 tmp1, tmp2;
 	tmp1 = __THPOldGQR5;
 	tmp2 = __THPOldGQR6;
@@ -495,7 +499,13 @@ static inline void __THPGQRRestore(void)
 		mtspr   GQR6, tmp2;
 	}
 #endif // clang-format on
+#endif
 }
+
+#ifndef __MWERKS__
+/* the next four bytes of the film as one number, whatever the byte order of the processor */
+static u32 THPLoadWord(const u8* p) { return (u32)p[0] << 24 | (u32)p[1] << 16 | (u32)p[2] << 8 | p[3]; }
+#endif
 
 /**
  * @note Address: 0x800F7F2C
@@ -516,7 +526,11 @@ void __THPPrepBitStream(void)
 	}
 
 	__THPInfo->file     = (u8*)ptr;
+#ifdef __MWERKS__
 	__THPInfo->currByte = *ptr;
+#else
+	__THPInfo->currByte = THPLoadWord((const u8*)ptr);
+#endif
 
 	for (i = 0; i < 4; i++) {
 		if (__THPInfo->validHuffmanTabs & (1 << i)) {
@@ -596,6 +610,7 @@ static void __THPDecompressYUV(void* tileY, void* tileU, void* tileV)
 	__THPGQRRestore();
 }
 
+#ifdef __MWERKS__
 inline void __THPInverseDCTNoYPos(register THPCoeff* in, register u32 xPos)
 {
 	register f32 *q, *ws;
@@ -1211,6 +1226,161 @@ inline void __THPInverseDCTY8(register THPCoeff* in, register u32 xPos)
 #endif // clang-format on
 	}
 }
+#else /* the same in plain C, for other compilers */
+
+/* One 8x8 block: each number times its place in the quantisation table, then the inverse cosine transform, first the
+   eight rows and then the eight columns. The console does two numbers at a time; the steps and the places where a
+   multiplication and an addition are rounded only once are the same here.
+   out0 gets the picture rows 0 to 3, out1 the rows 4 to 7, eight bytes each (a tile is 8 wide and 4 high). */
+static u8 THPToByte(f32 v)
+{
+	v *= 0.125f;
+	if (!(v > 0.0f)) return 0;
+	if (v >= 255.0f) return 255;
+	return (u8)v;
+}
+
+static void THPInverseDCT(const THPCoeff* in, const f32* q, THPSample* out0, THPSample* out1)
+{
+	const f32 cc4    = 1.414213562F;
+	const f32 cc2    = 1.847759065F;
+	const f32 cc2c6s = 1.082392200F;
+	const f32 cc2c6a = -2.613125930F;
+	const f32 bias   = 1024.0F;
+	f32* ws          = __THPIDCTWorkspace;
+	f32 even0, even1, even2, even3; /* the part of the even numbers */
+	f32 odd0, odd1, odd2, odd3;     /* the part of the odd numbers */
+	s32 i;
+
+	for (i = 0; i < 8; i++, in += 8, q += 8, ws += 8) {
+		f32 d0 = in[0] * q[0];
+		f32 d1 = in[1] * q[1];
+
+		if (in[4] | in[5] | in[6] | in[7]) {
+			f32 d2 = in[2] * q[2];
+			f32 d3 = in[3] * q[3];
+			f32 a0 = PLAIN_MADD(in[4], q[4], d0);
+			f32 a1 = PLAIN_NMSUB(in[4], q[4], d0);
+			f32 a2 = PLAIN_MADD(in[6], q[6], d2);
+			f32 a3 = PLAIN_NMSUB(in[6], q[6], d2);
+			f32 b0 = PLAIN_MADD(in[5], q[5], d3);
+			f32 b1 = PLAIN_NMSUB(in[5], q[5], d3);
+			f32 b2 = PLAIN_MADD(in[7], q[7], d1);
+			f32 b3 = PLAIN_NMSUB(in[7], q[7], d1);
+			f32 diff, mid;
+
+			mid   = PLAIN_MSUB(a3, cc4, a2);
+			even0 = a0 + a2;
+			even1 = a1 + mid;
+			even2 = a1 - mid;
+			even3 = a0 - a2;
+
+			diff = b0 - b2;
+			mid  = b3 - b1;
+			mid  = mid * cc2;
+			odd0 = b0 + b2;
+			odd1 = PLAIN_NMSUB(b1, cc2c6a, mid);
+			odd1 = odd1 - odd0;
+			odd2 = PLAIN_MADD(diff, cc4, odd1);
+			odd3 = PLAIN_MSUB(b3, cc2c6s, mid);
+			odd3 = odd3 - odd2;
+			odd2 = -odd2;
+			odd3 = -odd3;
+		} else if (in[2] | in[3]) {
+			f32 d2 = in[2] * q[2];
+			f32 d3 = in[3] * q[3];
+			f32 diff, mid;
+
+			even0 = d0 + d2;
+			even3 = d0 - d2;
+			even1 = PLAIN_MADD(d2, cc4, even3);
+			even2 = PLAIN_NMSUB(d2, cc4, even0);
+
+			diff = d1 - d3;
+			mid  = diff * cc2;
+			odd0 = d1 + d3;
+			odd1 = PLAIN_NMSUB(d3, cc2c6a, mid);
+			odd1 = odd1 - odd0;
+			odd2 = PLAIN_MSUB(diff, cc4, odd1);
+			odd3 = PLAIN_NMSUB(d1, cc2c6s, mid);
+			odd3 = odd3 - odd2;
+		} else if (in[1]) {
+			const f32 c = cc2 - cc2c6s;
+
+			even0 = even1 = even2 = even3 = d0;
+			odd0 = d1;
+			odd1 = PLAIN_MSUB(d1, cc2, d1);
+			odd2 = PLAIN_MSUB(d1, cc4, odd1);
+			odd3 = PLAIN_NMSUB(d1, c, odd2);
+		} else {
+			ws[0] = ws[1] = ws[2] = ws[3] = ws[4] = ws[5] = ws[6] = ws[7] = d0;
+			continue;
+		}
+
+		ws[0] = even0 + odd0;
+		ws[1] = even1 + odd1;
+		ws[2] = even2 + odd2;
+		ws[3] = even3 + odd3;
+		ws[4] = even3 - odd3;
+		ws[5] = even2 - odd2;
+		ws[6] = even1 - odd1;
+		ws[7] = even0 - odd0;
+	}
+
+	ws = __THPIDCTWorkspace;
+	for (i = 0; i < 8; i++, ws++) {
+		f32 a0 = ws[0] + ws[32];
+		f32 a1 = ws[0] - ws[32];
+		f32 a2 = ws[16] + ws[48];
+		f32 a3 = ws[16] - ws[48];
+		f32 b0 = ws[40] + ws[24];
+		f32 b1 = ws[40] - ws[24];
+		f32 b2 = ws[8] + ws[56];
+		f32 b3 = ws[8] - ws[56];
+		f32 mid;
+
+		a0    = a0 + bias; /* 128 times 8: the middle grey; the last step divides by 8 */
+		a1    = a1 + bias;
+		mid   = PLAIN_MSUB(a3, cc4, a2);
+		even0 = a0 + a2;
+		even1 = a1 + mid;
+		even2 = a1 - mid;
+		even3 = a0 - a2;
+
+		odd0 = b2 + b0;
+		odd2 = b2 - b0;
+		mid  = b1 + b3;
+		mid  = mid * cc2;
+		odd1 = PLAIN_MADD(b1, cc2c6a, mid);
+		odd1 = odd1 - odd0;
+		odd2 = PLAIN_MSUB(odd2, cc4, odd1);
+		odd3 = PLAIN_MSUB(b3, cc2c6s, mid);
+		odd3 = odd3 + odd2;
+
+		out0[i]      = THPToByte(even0 + odd0);
+		out0[i + 8]  = THPToByte(even1 + odd1);
+		out0[i + 16] = THPToByte(even2 + odd2);
+		out0[i + 24] = THPToByte(even3 - odd3);
+		out1[i]      = THPToByte(even3 + odd3);
+		out1[i + 8]  = THPToByte(even2 - odd2);
+		out1[i + 16] = THPToByte(even1 - odd1);
+		out1[i + 24] = THPToByte(even0 - odd0);
+	}
+}
+
+/* the block at xPos in the first (NoYPos) or the second (Y8) eight picture rows of the tile lines */
+static void __THPInverseDCTNoYPos(THPCoeff* in, u32 xPos)
+{
+	THPSample* out = Gbase + xPos * 4;
+	THPInverseDCT(in, Gq, out, out + Gwid * 4);
+}
+
+static void __THPInverseDCTY8(THPCoeff* in, u32 xPos)
+{
+	THPSample* out = Gbase + Gwid * 8 + xPos * 4;
+	THPInverseDCT(in, Gq, out, out + Gwid * 4);
+}
+#endif
 
 /**
  * @note Address: 0x800F8284
@@ -1278,6 +1448,7 @@ static void __THPDecompressiMCURow512x448(void)
 	__THPInfo->dLC[2] += 0x800;
 }
 
+#ifdef __MWERKS__
 inline s32 __THPHuffDecodeTab(register THPFileInfo* info, register THPHuffmanTab* h)
 {
 	register s32 code;
@@ -1517,6 +1688,81 @@ _FailedCheckNoBits1:
 	info->cnt = (u32)tmp;
 	return (h->Vij[(s32)(code + h->valPtr[cnt])]);
 }
+#else /* the same in plain C, for other compilers */
+
+/* The reader of the film's bits: file is the place of the current four bytes, currByte these four bytes as a number,
+   cnt the next bit in them (1 is the highest, 33 = all used). The next four bytes are taken only when they are needed. */
+static void THPNextWord(THPFileInfo* info)
+{
+	info->file += 4;
+	info->currByte = THPLoadWord(info->file);
+	info->cnt      = 1;
+}
+
+/* the next n bits, 1 to 15 */
+static u32 THPReadBits(THPFileInfo* info, s32 n)
+{
+	s32 left  = 33 - (s32)info->cnt;
+	u32 value = left ? info->currByte << (32 - left) : 0;
+
+	if (n > left) {
+		THPNextWord(info);
+		value |= info->currByte >> left;
+		n -= left;
+	} else {
+		left = 0;
+	}
+	info->cnt += n;
+	return value >> (32 - n - left);
+}
+
+/* one word of the Huffman code. Words of up to five bits are looked up; a longer one goes on bit by bit until it is not
+   above the highest word of its length. */
+static s32 __THPHuffDecodeTab(THPFileInfo* info, THPHuffmanTab* h)
+{
+	s32 code, length;
+
+	if (info->cnt == 33) THPNextWord(info);
+
+	if (info->cnt <= 28) {
+		code = info->currByte << (info->cnt - 1) >> 27;
+		if (h->quick[code] != 0xFF) {
+			info->cnt += h->increment[code];
+			return h->quick[code];
+		}
+		length = 5;
+		info->cnt += 5;
+	} else if (info->cnt == 32) { /* one bit is left */
+		code = (info->currByte & 1) << 4;
+		THPNextWord(info);
+		code |= info->currByte >> 28;
+		if (h->quick[code] != 0xFF) {
+			info->cnt = h->increment[code];
+			return h->quick[code];
+		}
+		length    = 5;
+		info->cnt = 5;
+	} else { /* two to four bits are left: the look-up counts only if the word ends within them */
+		length = 33 - info->cnt;
+		code   = (info->currByte << (info->cnt - 1) | info->currByte >> length) >> 27;
+		if (h->quick[code] != 0xFF && info->cnt + h->increment[code] <= 33) {
+			info->cnt += h->increment[code];
+			return h->quick[code];
+		}
+		code      = info->currByte & ((1 << length) - 1);
+		info->cnt = 33;
+	}
+
+	do {
+		if (info->cnt == 33) THPNextWord(info);
+		code = code << 1 | (info->currByte >> (32 - info->cnt) & 1);
+		info->cnt++;
+		length++;
+	} while (code > h->maxCode[length]);
+
+	return h->Vij[code + h->valPtr[length]];
+}
+#endif
 
 /**
  * @note Address: 0x800F9D0C
@@ -1659,6 +1905,7 @@ static void __THPDecompressiMCURowNxN(void)
 	__THPInfo->dLC[2] += ((sizeof(u8) * 64) * (x / 16));
 }
 
+#ifdef __MWERKS__
 /**
  * @note Address: 0x800FD244
  * @note Size: 0x67C
@@ -2307,6 +2554,58 @@ static void __THPHuffDecodeDCTCompV(register THPFileInfo* info, THPCoeff* block)
 		}
 	}
 }
+#else /* the same in plain C, for other compilers */
+
+/* a number of n bits: the lower half of the values stands for the negative ones */
+static s32 THPReadNumber(THPFileInfo* info, s32 n)
+{
+	s32 v = (s32)THPReadBits(info, n);
+	if (v < 1 << (n - 1)) v -= (1 << n) - 1;
+	return v;
+}
+
+/* The 64 numbers of one block of a colour part: the first as the difference to the block before, the others as pairs of
+   "how many zeros before it" and the number itself. */
+static void THPHuffDecodeBlock(THPFileInfo* info, THPCoeff* block, THPComponent* comp, THPHuffmanTab* dc, THPHuffmanTab* ac)
+{
+	s32 k, bits, zeros;
+
+	for (k = 0; k < 64; k++) block[k] = 0;
+
+	bits = __THPHuffDecodeTab(info, dc);
+	if (bits) comp->predDC += THPReadNumber(info, bits);
+	block[0] = comp->predDC;
+
+	for (k = 1; k < 64; k++) {
+		bits  = __THPHuffDecodeTab(info, ac);
+		zeros = bits >> 4;
+		bits &= 15;
+
+		if (bits) {
+			k += zeros;
+			block[__THPJpegNaturalOrder[k]] = (THPCoeff)THPReadNumber(info, bits);
+		} else {
+			if (zeros != 15) break; /* the rest is 0 */
+			k += 15;
+		}
+	}
+}
+
+static void __THPHuffDecodeDCTCompY(THPFileInfo* info, THPCoeff* block)
+{
+	THPHuffDecodeBlock(info, block, &info->components[0], Ydchuff, Yachuff);
+}
+
+static void __THPHuffDecodeDCTCompU(THPFileInfo* info, THPCoeff* block)
+{
+	THPHuffDecodeBlock(info, block, &info->components[1], Udchuff, Uachuff);
+}
+
+static void __THPHuffDecodeDCTCompV(THPFileInfo* info, THPCoeff* block)
+{
+	THPHuffDecodeBlock(info, block, &info->components[2], Vdchuff, Vachuff);
+}
+#endif
 
 /**
  * @note Address: 0x800FE610
