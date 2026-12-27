@@ -38,11 +38,11 @@ addr,name,signature,cls
 80283f64,Act27_PowerAttackCentered_StopEffects,void StopEffects__25Act27_PowerAttackCenteredFv(O *o),clean
 802841f4,Actce_PowerAttackRadialTwin_Update,void Update__27Actce_PowerAttackRadialTwinFv(T *t),clean
 80284404,Actce_PowerAttackRadialTwin_CollectTargets,void Actce_PowerAttackRadialTwin_CollectTargets(O80284404 *o),clean
-802847b0,rec_find,"void *fn_802847b0(O *o, f32 f)",clean
+802847b0,Actce_PowerAttackRadialTwin_TakeTargetInRange,"void *Actce_PowerAttackRadialTwin_TakeTargetInRange(O *o, f32 f)",clean
 80284828,Actce_PowerAttackRadialTwin_AnimEnded,void AnimEnded__27Actce_PowerAttackRadialTwinFv(ActivityData *activity),clean
 80284990,SwordBeam_LoadModel,void SwordBeam_LoadModel(SwordBeam *t),clean
 802849ec,SwordBeam_GrowTo,"u8 SwordBeam_GrowTo(T *t, V3 *a, V3 *b)",clean
-80284c68,mtx,"void fn_80284c68(T *t, const f32 *p)",clean
+80284c68,SwordBeam_SetPosition,"void SwordBeam_SetPosition(T *t, const f32 *p)",clean
 80284d90,Faller_Update,"void Faller_Update(Faller *f, Character *harm)",clean
 80284f88,Fallers_LoadModel,void Fallers_LoadModel(char *p),clean
 8028509c,Fallers_SetOwner,"void Fallers_SetOwner(Fallers *p, void *owner)",clean
@@ -165,7 +165,7 @@ addr,name,signature,cls
 8028f2d4,Cutscene_SetPlayerWeapon,"void Cutscene_SetPlayerWeapon(T *t, int flag)",clean
 8028f3f0,Cutscene_RestorePlayerWeapon,void Cutscene_RestorePlayerWeapon(T8028f3f0 *t),clean
 8028f4f8,Cutscene_ApplyPlayerWeapon,"void Cutscene_ApplyPlayerWeapon(void *c, int mode)",clean
-8028f6a0,EntLoad_TYPE_211_helper1,"void fn_8028f6a0(Ent_PLAYER_BLOCK *e, const Record211 *src)",clean
+8028f6a0,Ent_PLAYER_BLOCK_init,"void Ent_PLAYER_BLOCK_init(Ent_PLAYER_BLOCK *e, const Record211 *src)",clean
 8028f6dc,Ent_PLAYER_BLOCK_IsPassable,"bool Ent_PLAYER_BLOCK_IsPassable(Ent_PLAYER_BLOCK *arg0, VX *arg1)",clean
 8028f750,Ent_PLAYER_BLOCK_vm34,void vm34__16Ent_PLAYER_BLOCKFv(void),clean
 8028f7ac,Ent_PLAYER_BLOCK_TakeDamage,void TakeDamage__16Ent_PLAYER_BLOCKFv(void),clean
@@ -197,7 +197,7 @@ addr,name,signature,cls
 80290f08,DebugFont_DrawString,"void DebugFont_DrawString(short *x, short *y, char *s)",clean
 80290fe4,DebugFont_SetScreenSize,"void DebugFont_SetScreenSize(s32 arg0, s32 arg1)",clean
 80290ff0,DebugFont_SetFrameBuffer,void DebugFont_SetFrameBuffer(void *arg0),clean
-80290ff8,dbg_printf,"void fn_80290ff8(short x, short y, const char *fmt, ...)",clean
+80290ff8,DebugFont_Printf,"void DebugFont_Printf(short x, short y, const char *fmt, ...)",clean
 802910a4,Video_FillFrameBuffer,void Video_FillFrameBuffer(int i),clean
 802911d8,Ent_DREAM_SEQUENCE_Start,void Start__18Ent_DREAM_SEQUENCEFv(void),clean
 802911dc,Ent_DREAM_SEQUENCE_Stop,void Stop__18Ent_DREAM_SEQUENCEFv(Ent *e),clean
@@ -218,7 +218,7 @@ addr,name,signature,cls
 80291cd4,InfernusGib_Start,"void InfernusGib_Start(BodyGib *o, const Character *q, int idx, float a)",clean
 80292440,InfernusGib_Update,"int InfernusGib_Update(Obj *o, int unused, float dt)",clean
 802929a4,InfernusGibs_Free,void InfernusGibs_Free(struct S *p),clean
-80292a58,empty_loop_clear2,void fn_80292a58(Pool *p),clean
+80292a58,InfernusGibs_Reset,void InfernusGibs_Reset(Pool *p),clean
 80292a78,InfernusGibs_Draw,void InfernusGibs_Draw(Pool *p),clean
 80292acc,InfernusGib_Draw,void InfernusGib_Draw(Effect *e),clean
 80292b3c,InfernusGibs_Init,"void InfernusGibs_Init(S *p, int cap)",clean
@@ -1092,7 +1092,7 @@ addr,name,signature,cls
 802c1d9c,TRKTargetContinue,int TRKTargetContinue(void),clean
 802c1dd0,GetUseSerialIO,u8 GetUseSerialIO(void),clean
 802c1de0,SetUseSerialIO,void SetUseSerialIO(u8 sio),clean
-802c1dec,w,"int fn_802c1dec(int a, int b, int c)",clean
+802c1dec,__position_file,"int __position_file(int a, int b, int c)",clean
 802c1ec8,__close_file,"DSIOResult __close_file(u32 handle, u8* buffer, size_t* count, void* ref_con)",clean
 802c1f4c,__open_file,"int __open_file(const char *name, file_modes mode, int *handle)",clean
 802c20c8,w,"DSIOResult __write_file(u32 handle, u8* buffer, size_t* count, void* ref_con)",clean
@@ -1167,7 +1167,7 @@ addr,name,signature,cls
 802c4b6c,__flush_all,u32 __flush_all(),clean
 802c4bdc,__close_all,void __close_all(),clean
 802c4c84,__init_file,"void __init_file(F *file, Modes mode, char *buff, unsigned size)",clean
-802c4d60,w,E *fn_802c4d60(void),clean
+802c4d60,__find_unopened_file,E *__find_unopened_file(void),clean
 802c4df0,__dec2num,f64 __dec2num(const decimal* d),clean
 802c5e70,__num2dec,"void __num2dec(const decform* form, f64 x, decimal* d)",clean
 802c6014,__num2dec_internal,"void __num2dec_internal(decimal *d, double x)",clean
@@ -1224,7 +1224,7 @@ addr,name,signature,cls
 802cc0d8,__StringRead,"int __StringRead(void *str, int ch, int behavior)",clean
 802cc168,__sformatter,"int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, void *arg)",clean
 802ccb14,scanf_parse_format,"const char *scanf_parse_format(const char *format_string, scan_format *format)",clean
-802cd05c,strstr,"char *fn_802cd05c(const char *str, const char *pat)",clean
+802cd05c,strstr,"char *strstr(const char *str, const char *pat)",clean
 802cd0c4,strrchr,"char* strrchr(const char* str, int chr)",clean
 802cd10c,strchr,"char* strchr(const char* str, int chr)",clean
 802cd13c,strncmp,"int strncmp(const char* str1, const char* str2, size_t n)",clean
