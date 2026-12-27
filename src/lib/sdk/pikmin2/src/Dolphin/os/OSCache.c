@@ -238,6 +238,17 @@ _loop:
 	addi    addr,addr,32
 	bdnz    _loop
 	blr
+#else
+	/* the same in plain C: every block of 32 bytes that the range touches is filled with 0 */
+	u32 before = (u32)addr & 31;
+	u32 count, i;
+	u32* p = (u32*)((u8*)addr - before);
+
+	if (nBytes == 0) return;
+	count = (nBytes + before + 31) >> 5;
+	do {
+		for (i = 0; i < 8; i++) *p++ = 0;
+	} while (--count);
 #endif // clang-format on
 }
 

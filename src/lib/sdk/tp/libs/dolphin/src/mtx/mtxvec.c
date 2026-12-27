@@ -1,6 +1,7 @@
 #include "refs/tp/libs/dolphin/include/dolphin/dolphin.h"
 #include "refs/tp/libs/dolphin/include/dolphin/mtx.h"
 #include "refs/tp/libs/dolphin/include/dolphin/sdk_math.h"
+#include "match/plain_c.h"
 
 void C_MTXMultVec(const Mtx m, const Vec* src, Vec* dst) {
     Vec vTmp;
@@ -17,6 +18,7 @@ void C_MTXMultVec(const Mtx m, const Vec* src, Vec* dst) {
     dst->z = vTmp.z;
 }
 
+#ifdef __MWERKS__
 asm void PSMTXMultVec(const __REGISTER Mtx m, const __REGISTER Vec* src, __REGISTER Vec* dst) {
     nofralloc
     psq_l f0, Vec.x(src), 0, 0
@@ -41,6 +43,29 @@ asm void PSMTXMultVec(const __REGISTER Mtx m, const __REGISTER Vec* src, __REGIS
     psq_st f6, Vec.z(dst), 1, 0
     blr
 }
+#else
+/* the same in plain C, for other compilers */
+void PSMTXMultVec(const Mtx m, const Vec* src, Vec* dst) {
+    f32 x = src->x, y = src->y, z = src->z;
+    f32 row[3];
+    f32 row1[4];
+    int i, j;
+
+    /* the original reads the first two rows before it writes x, the third before it writes y */
+    for (j = 0; j < 4; j++) row1[j] = m[1][j];
+    for (i = 0; i < 3; i++) {
+        const f32* k = i == 1 ? row1 : m[i];
+        f32 sumXZ = k[0] * x;
+        f32 sumYT = k[1] * y;
+        sumXZ = PLAIN_MADD(k[2], z, sumXZ);
+        sumYT = k[3] + sumYT;
+        row[i] = sumXZ + sumYT;
+        if (i == 0) dst->x = row[0];
+    }
+    dst->y = row[1];
+    dst->z = row[2];
+}
+#endif
 
 void C_MTXMultVecArray(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count) {
     u32 i;
@@ -63,6 +88,7 @@ void C_MTXMultVecArray(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count)
     }
 }
 
+#ifdef __MWERKS__ /* not in the game; the plain form is the C_ function above */
 asm void PSMTXMultVecArray(const __REGISTER Mtx m, const __REGISTER Vec* srcBase, __REGISTER Vec* dstBase, __REGISTER u32 count) {
     nofralloc
     psq_l f13, 0x0(m), 0, 0
@@ -102,6 +128,7 @@ L_000003C4:
     psq_stu f13, 0x8(dstBase), 1, 0
     blr
 }
+#endif
 
 void C_MTXMultVecSR(const Mtx m, const Vec* src, Vec* dst) {
     Vec vTmp;
@@ -118,6 +145,7 @@ void C_MTXMultVecSR(const Mtx m, const Vec* src, Vec* dst) {
     dst->z = vTmp.z;
 }
 
+#ifdef __MWERKS__ /* not in the game; the plain form is the C_ function above */
 asm void PSMTXMultVecSR(const __REGISTER Mtx m, const __REGISTER Vec* src, __REGISTER Vec* dst) {
     nofralloc
     psq_l f0, 0x0(m), 0, 0
@@ -142,6 +170,7 @@ asm void PSMTXMultVecSR(const __REGISTER Mtx m, const __REGISTER Vec* src, __REG
     psq_st f13, 0x8(dst), 1, 0
     blr
 }
+#endif
 
 void C_MTXMultVecArraySR(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 count) {
     u32 i;
@@ -164,6 +193,7 @@ void C_MTXMultVecArraySR(const Mtx m, const Vec* srcBase, Vec* dstBase, u32 coun
     }
 }
 
+#ifdef __MWERKS__ /* not in the game; the plain form is the C_ function above */
 asm void PSMTXMultVecArraySR(const __REGISTER Mtx m, const __REGISTER Vec* srcBase, __REGISTER Vec* dstBase, __REGISTER u32 count) {
     nofralloc
     psq_l f13, 0x0(m), 0, 0
@@ -202,3 +232,4 @@ L_000007D0:
     psq_stu f13, 0x8(dstBase), 1, 0
     blr
 }
+#endif

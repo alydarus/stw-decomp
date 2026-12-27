@@ -18,6 +18,7 @@ void __move_mem(void)
 	// UNUSED FUNCTION
 }
 
+#ifdef __MWERKS__
 /**
  * @note Address: 0x800C736C
  * @note Size: 0xBC
@@ -234,3 +235,24 @@ void __copy_longs_rev_unaligned(void* pDest, const void* pSrc, u32 len)
 		} while (--len);
 	}
 }
+
+#else
+/* The same in plain C, for other compilers. The original copies up to a 4-byte border and then 4 bytes at a time; a cast
+   on the left of ++ is a habit of its compiler, and putting two halves of words together depends on the byte order.
+   memcpy and memmove call these functions for 32 bytes and more, and with overlapping places only in the direction in
+   which nothing is overwritten before it is read. There, byte by byte gives the same. */
+static void PlainCopyForward(u8* dest, const u8* src, u32 len)
+{
+	while (len--) *dest++ = *src++;
+}
+
+static void PlainCopyBackward(u8* dest, const u8* src, u32 len)
+{
+	while (len--) dest[len] = src[len];
+}
+
+void __copy_longs_aligned(void* pDest, const void* pSrc, u32 len) { PlainCopyForward((u8*)pDest, (const u8*)pSrc, len); }
+void __copy_longs_rev_aligned(void* pDest, const void* pSrc, u32 len) { PlainCopyBackward((u8*)pDest, (const u8*)pSrc, len); }
+void __copy_longs_unaligned(void* pDest, const void* pSrc, u32 len) { PlainCopyForward((u8*)pDest, (const u8*)pSrc, len); }
+void __copy_longs_rev_unaligned(void* pDest, const void* pSrc, u32 len) { PlainCopyBackward((u8*)pDest, (const u8*)pSrc, len); }
+#endif

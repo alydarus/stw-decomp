@@ -8,6 +8,7 @@
 extern "C" {
 #endif
 
+#ifdef __MWERKS__
 /* macros for GPR/FPR resting and saving */
 #define SAVE_FPR(reg)    _savefpr_##reg
 #define RESTORE_FPR(reg) _restfpr_##reg
@@ -811,6 +812,45 @@ func_end:
 	blr
 #endif // clang-format on
 }
+
+#else
+/* The arithmetic helpers in plain C, for other compilers. A compiler for the PC does all this itself; they are here for a
+   program that calls them by name. The original gets its numbers in registers, so its declarations say nothing about them:
+   a and b are 64-bit numbers, n is a number of places from 0 to 63. Dividing by 0 is not allowed here (the original then
+   gives a number without meaning). The helpers that save and restore registers have no plain form and need none. */
+u32 __cvt_fp2unsigned(f64 d) {
+	if (d < 0.0) return 0;
+	if (!(d < 4294967296.0)) return 0xFFFFFFFF; /* too large, or not a number */
+	return (u32)d;
+}
+
+static u64 PlainSize(s64 a) { return a < 0 ? 0 - (u64)a : (u64)a; }
+
+u64 __div2u(u64 a, u64 b) { return a / b; }
+u64 __mod2u(u64 a, u64 b) { return a % b; }
+
+s64 __div2i(s64 a, s64 b) {
+	u64 q = PlainSize(a) / PlainSize(b);
+	return (s64)((a < 0) != (b < 0) ? 0 - q : q);
+}
+
+s64 __mod2i(s64 a, s64 b) {
+	u64 r = PlainSize(a) % PlainSize(b);
+	return (s64)(a < 0 ? 0 - r : r);
+}
+
+u64 __shl2i(u64 a, int n) { return a << n; }
+u64 __shr2u(u64 a, int n) { return a >> n; }
+s64 __shr2i(s64 a, int n) { return a >> n; }
+
+/* the name says unsigned, but the original gives signed numbers and stops at the largest and the smallest one */
+s64 __cvt_dbl_usll(f64 d) {
+	if (d >= 9223372036854775808.0) return (s64)0x7FFFFFFFFFFFFFFFull;
+	if (d < -9223372036854775808.0) return (s64)0x8000000000000000ull;
+	if (d != d) return (*(u64*)&d >> 63) ? (s64)0x8000000000000000ull : (s64)0x7FFFFFFFFFFFFFFFull;
+	return (s64)d;
+}
+#endif
 
 #ifdef __cplusplus
 }

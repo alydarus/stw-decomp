@@ -1,5 +1,6 @@
 /* reference copy (read-only upstream source); compiled with mwcc GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off ; verified byte-exact per function in match_db_CH.json */ #include "refs/pikmin2/include/types.h"
 #include "refs/pikmin2/include/Dolphin/vec.h"
+#include "match/plain_c.h"
 
 #define R_RET fp1
 #define FP2   fp2
@@ -128,6 +129,24 @@ void PSVECNormalize(const register Vec* vec1, register Vec* ret)
 		ps_muls0    FP3, FP3, ret_sqrt;
 		psq_st      FP3, 8(ret), 1, 0;
 	}
+#else
+	/* the same in plain C: the console's estimate of 1 / length, made better once */
+	f32 x = vec1->x, y = vec1->y, z = vec1->z;
+	f32 xx = x * x;
+	f32 yy = y * y;
+	f32 sum = PLAIN_MADD(z, z, xx);
+	f64 guess;
+	f32 square, half, scale;
+
+	sum    = sum + yy;
+	guess  = PlainRsqrtEstimate(sum);
+	square = (f32)(guess * PlainFactor25(guess));
+	half   = (f32)(guess * 0.5);
+	scale  = PLAIN_NMSUB(square, sum, 3.0f);
+	scale  = scale * half;
+	ret->x = x * scale;
+	ret->y = y * scale;
+	ret->z = z * scale;
 #endif // clang-format on
 }
 
@@ -245,6 +264,17 @@ ASM void PSVECCrossProduct(const register Vec* vec1, const register Vec* vec2, r
 	ps_neg      fp10, fp10
 	psq_st      fp10, 4(ret), 0, 0
 	blr;
+#else
+	/* the same in plain C; both vectors are read before the result is written, it may be one of them */
+	f32 x1 = vec1->x, y1 = vec1->y, z1 = vec1->z;
+	f32 x2 = vec2->x, y2 = vec2->y, z2 = vec2->z;
+	f32 zx = x2 * z1;
+	f32 yz = y2 * z1;
+	f32 xy = y2 * x1;
+
+	ret->x = PLAIN_MSUB(y1, z2, yz);
+	ret->y = -PLAIN_MSUB(x1, z2, zx);
+	ret->z = -PLAIN_MSUB(y1, x2, xy);
 #endif // clang-format on
 }
 

@@ -347,6 +347,13 @@ static inline void PushLight(const __REGISTER GXLightObj* lt_obj, __REGISTER voi
 		psq_st  pz_dx, 0(dest), 0, 0
 		psq_st  dy_dz, 0(dest), 0, 0
 	}
+#else
+	/* the same sixteen numbers one by one, for other compilers */
+	const f32* number = (const f32*)((const u8*)lt_obj + 16);
+	u32 i;
+	for (i = 0; i < 3; i++) *(volatile u32*)dest = 0;
+	*(volatile u32*)dest = *(const u32*)((const u8*)lt_obj + 12);
+	for (i = 0; i < 12; i++) *(volatile f32*)dest = number[i];
 #endif  // clang-format on
 }
 
