@@ -13,7 +13,7 @@
 #undef MSL_INLINE
 
 extern "C" {
-f64 fn_802d1ea0(f64, f64);
+f64 atan2(f64, f64);
 }
 
 

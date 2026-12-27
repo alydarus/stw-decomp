@@ -17,7 +17,7 @@ static inline void stop(O *o) {
     p->anim.frame = 0;
     MatrixBlock_StartClip(&p->anim, &p->anim);
 }
-void Act3b_LadderClimb_AnimEnded(O *o) {
+void AnimEnded__17Act3b_LadderClimbFv(O *o) {
     if (o->f3c.b1) {
         stop(o);
     } else if (!o->f3c.b0) {

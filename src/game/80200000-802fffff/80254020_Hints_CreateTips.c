@@ -12,7 +12,7 @@ extern char D_8033d9e0[];
 extern char D_8033da00[];
 extern char D_8033da20[];
 extern char D_8033da40[];
-extern char D_8033da60[];
+extern char __vt__14Tip_FireArrows[];
 extern char D_8033da80[];
 extern char D_8033daa0[];
 extern char D_8033dac0[];
@@ -83,7 +83,7 @@ void Hints_CreateTips(Hints *o, unsigned n) {
         add4(o, 0xb, 0x9a, 0xba, 0x114, D_8033db40);
         add4(o, 0xe, 0x9d, 0xbd, 0x117, D_8033dae0);
         add4(o, 0xf, 0x9e, 0xbe, 0x118, D_8033dac0);
-        add4(o, 0x19, 0xa1, 0xc6, 0x11e, D_8033da60);
+        add4(o, 0x19, 0xa1, 0xc6, 0x11e, __vt__14Tip_FireArrows);
         add4(o, 8, 0x92, 0xb4, 0x10d, D_8033dc40);
         add4(o, 9, 0x93, 0xb5, 0x10f, D_8033dc20);
         add4(o, 0x18, 0x9f, 0xbf, 0x11a, D_8033daa0);

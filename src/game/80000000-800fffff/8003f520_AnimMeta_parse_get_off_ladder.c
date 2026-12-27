@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 extern char D_802e04f0[];
 extern float sda2_m7b28;
-extern char *fn_802cd05c(char *, char *);
+extern char *strstr(char *, char *);
 extern int strlen(char *);
 extern int sscanf(char *, char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
@@ -1599,7 +1599,7 @@ static const char *earlierText[79] = {
     "OFFSET_TO_GET_ON",
     "WEAPON_CHANGE_FRAME",
 };
-#define RD(ok, s, key, fmt, out) { char *p = fn_802cd05c(s, key); if (p) { sscanf(p + strlen(key), fmt, out); ok = 1; } else ok = 0; }
+#define RD(ok, s, key, fmt, out) { char *p = strstr(s, key); if (p) { sscanf(p + strlen(key), fmt, out); ok = 1; } else ok = 0; }
 void AnimMeta_parse_get_off_ladder(AnimClip *t, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     float f;
     int i;

@@ -9,7 +9,14 @@ extern u16 *c_str__10UNI_STRINGFv(UNI_STRING *);
 extern u8 ScriptName_IsWellFormed(UNI_STRING *);
 extern u8 Script_IsNameUsed(void *, UNI_STRING *);
 extern void Debug_PrintFileMessage(int, const char *, ...);
-extern char D_802fa548[];
+/* texts of the shared header; they open the strings of this unit at 0x802fa548 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[15] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "GC_HW2_Release_Prefix.h",
+    "names (%s) must begin with a..z", "names (%s) must only contain the letters a..z, the digits 0..9 and _",
+    "true", "false",
+};
 int Script_CheckNewName(void *o, UNI_STRING *name) {
     char buf[0x100];
     u8 r;
@@ -25,7 +32,7 @@ int Script_CheckNewName(void *o, UNI_STRING *name) {
             d++;
             s++;
         }
-        Debug_PrintFileMessage(1, D_802fa548 + 0x211, buf);
+        Debug_PrintFileMessage(1, "%s multiply defined", buf);
         return 0;
     }
     return 1;

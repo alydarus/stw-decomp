@@ -41,7 +41,7 @@ struct M44 {
     }
 };
 
-extern "C" s8 sda_m7e60;
+extern "C" s8 sda_m7e60 = -1;
 
 struct S8_800e310c {
     u16 x0;
@@ -51,16 +51,16 @@ struct S8_800e310c {
     S8_800e310c(f32 v) : x4(v) {}
 };
 
-struct E_800e3304 {
+struct PathSlot {
     int x0;
     S8_800e310c x4;
     char pc[0x15ec - 0xc];
-    E_800e3304() : x0(0) {}
+    PathSlot() : x0(0) {}
 };
 
 struct T_8038f4f4 {
     s8 x0[10];
-    E_800e3304 xc[10];
+    PathSlot xc[10];
     char pdb44[0x960 * 10];
     u16 x13904;
     u16 x13906;

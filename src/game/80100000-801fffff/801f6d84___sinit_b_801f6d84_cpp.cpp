@@ -38,14 +38,14 @@ struct M44 {
     }
 };
 
-struct T_804795b0 {
+struct BattleTables {
     u8 x0;
-    T_804795b0() : x0(0) {}
-    ~T_804795b0() { x0 = 0; }
+    BattleTables() : x0(0) {}
+    ~BattleTables() { x0 = 0; }
 };
 
 static H16 sda_m66d8(0x7fff);
 static H16 sda_m66d4(0x4000);
 static M44 D_803ccdf0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803cce30[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-T_804795b0 sda_m66d0;
+BattleTables sda_m66d0;

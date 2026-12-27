@@ -44,23 +44,23 @@ struct Col {
     u8 r, g, b, a;
 };
 extern "C" void Memory_Free(void *);
-struct O_802896d0 {
+struct PowerdustSettings {
     u8 x0;
     u16 x2, x4, x6, x8;
     f32 xc;
     Col x10;
     f32 x14;
     u8 x18;
-    O_802896d0(u8 a, u16 b, u16 c, u16 d, u16 e, f32 f, const Col &col, f32 h, u8 i)
+    PowerdustSettings(u8 a, u16 b, u16 c, u16 d, u16 e, f32 f, const Col &col, f32 h, u8 i)
         : x0(a), x2(b), x4(c), x6(d), x8(e), xc(f), x14(h), x18(i)
     {
         x10 = col;
     }
-    ~O_802896d0();
+    ~PowerdustSettings();
     static void operator delete(void *p) { Memory_Free(p); }
 };
 
-O_802896d0::~O_802896d0() {}
+PowerdustSettings::~PowerdustSettings() {}
 
 static H16 sda_m60c8(0x7fff);
 static H16 sda_m60c4(0x4000);
@@ -73,6 +73,6 @@ P sda_m60b0;
 static const Col sda2_m2ae0 = { 0x14, 0x0f, 0x0a, 0x60 };
 static const Col sda2_m2adc = { 0x23, 0x1e, 0x14, 0x60 };
 static const Col sda2_m2ad8 = { 0x19, 0x14, 0x0f, 0x50 };
-O_802896d0 D_804556b8(0x23, 0x28, 0xa0, 0xc8, 0x190, 0.9f, sda2_m2ae0, 36.0f, 4);
-O_802896d0 D_804556e0(0x28, 0x14, 0x50, 0x64, 0xc8, 0.9f, sda2_m2adc, 36.0f, 4);
-O_802896d0 D_80455708(0x46, 0x64, 0x190, 0x1f4, 0x3e8, 0.99f, sda2_m2ad8, 36.0f, 4);
+PowerdustSettings D_804556b8(0x23, 0x28, 0xa0, 0xc8, 0x190, 0.9f, sda2_m2ae0, 36.0f, 4);
+PowerdustSettings D_804556e0(0x28, 0x14, 0x50, 0x64, 0xc8, 0.9f, sda2_m2adc, 36.0f, 4);
+PowerdustSettings D_80455708(0x46, 0x64, 0x190, 0x1f4, 0x3e8, 0.99f, sda2_m2ad8, 36.0f, 4);

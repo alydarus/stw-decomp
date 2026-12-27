@@ -30,7 +30,7 @@ static inline void stopanim(Character *a) {
     a->anim.frame = 0;
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-void Activity_ImpactAnim_AnimEnded(P *p) {
+void AnimEnded__19Activity_ImpactAnimFv(P *p) {
     Character *a;
     p->base.owner->flags236.b5 = 0;
     if (p->b2c != 0) {

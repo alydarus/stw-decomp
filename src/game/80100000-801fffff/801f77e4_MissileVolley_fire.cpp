@@ -95,7 +95,8 @@ struct Projectiles {
     char part_801bbbdc[0x44];
 };
 extern Projectiles D_803c76ec;
-extern f32 sda_m7528, sda_m8000, sda_m7cc8;
+extern f32 sda_m7528, sda_m8000;
+f32 sda_m7cc8 = 40.0f;
 extern int sda_m6630;
 f32 Rng_float(int *);
 void ProjectileEmitter_LaunchWithVelocity(void *, const V4 &pos, void *obj, const V4 &dir, u8 bit, const void *fl);

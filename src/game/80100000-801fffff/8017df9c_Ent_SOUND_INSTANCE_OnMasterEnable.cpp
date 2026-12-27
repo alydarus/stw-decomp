@@ -13,7 +13,7 @@ struct Toggled {
 };
 extern "C" {
 u8 Entity_is_enabled_with_parents(Toggled *);
-void fn_80066840(Toggled *);
+void Entity_add_to_update_list(Toggled *);
 void Entity_remove_from_update_list(Toggled *);
 }
 extern "C" void OnMasterEnable__18Ent_SOUND_INSTANCEFv(Toggled *p) {
@@ -23,7 +23,7 @@ extern "C" void OnMasterEnable__18Ent_SOUND_INSTANCEFv(Toggled *p) {
             p->a2 = 1;
             p->counter = 0;
         }
-        fn_80066840(p);
+        Entity_add_to_update_list(p);
     } else {
         p->a1 = 0;
         p->a2 = 1;

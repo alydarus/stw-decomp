@@ -41,7 +41,7 @@ static inline AnimClip *cur_move(Attack *a)
     return a->base.owner->anim.skeleton->anim_data[a->base.owner->anim.clip_id];
 }
 
-void Act2c_SSSweepAttack_Update(Attack *a)
+void Update__19Act2c_SSSweepAttackFv(Attack *a)
 {
     AnimClip *m = cur_move(a);
     if (a->target && a->target_id != a->target->uid) a->target = 0;

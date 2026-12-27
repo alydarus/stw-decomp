@@ -8,7 +8,7 @@ typedef struct RM {
 } RM;
 typedef struct PS { u16 button; s8 stickX; s8 stickY; s8 substickX; s8 substickY; u8 triggerL; u8 triggerR; u8 analogA; u8 analogB; s8 err; } PS;
 typedef struct P4 { PS p[4]; } P4;
-extern P4 D_802de4a0;
+const P4 D_802de4a0 = { { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } };
 typedef struct GXC { u8 r, g, b, a; } GXC;
 extern RM *sda_m7ff8;
 extern s32 sda_m78f8;

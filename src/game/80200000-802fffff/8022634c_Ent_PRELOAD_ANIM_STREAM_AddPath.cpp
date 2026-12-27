@@ -20,18 +20,19 @@ void *memset(void *d, int c, u32 n);
 void *Memory_Alloc(u32 size, char *heap, const char *file, int line, u32 align);
 char *LevelPak_GetName(void);
 int FileStream_Preload(const char *path);
-extern char D_803085e0[];
-extern char D_80339bc8[];
+/* texts of the shared header; they open the strings of this unit at 0x803085e0 */
+#include "include/shared/pixel_format_names.h"
+char D_80339bc8[] = "entity_classes_preload_anim_stream.cpp";
 void Ent_PRELOAD_ANIM_STREAM_AddPath(Cut *c, const char *name, int slot) {
     if (strlen(name)) {
         char buf[200];
         u32 n;
         memset(buf, 0, sizeof(buf));
         c->count++;
-        sprintf(buf, D_803085e0 + 0x172, LevelPak_GetName(), name);
+        sprintf(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", LevelPak_GetName(), name);
         n = strlen(buf);
         c->path[slot] = static_cast<char *>(
-            Memory_Alloc(n + 1, D_80339bc8, D_803085e0 + 0x18a, 0x4d, 4));
+            Memory_Alloc(n + 1, D_80339bc8, "entity_classes_preload_anim_stream.cpp", 0x4d, 4));
         memset(c->path[slot], 0, n + 1);
         strcpy(c->path[slot], buf);
         FileStream_Preload(c->path[slot]);

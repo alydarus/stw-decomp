@@ -15,7 +15,7 @@ typedef struct {
 extern char D_80361bf8[];
 void TextManager_RemoveText(void *, int, int);
 
-void MenuSlider_Hide(Menu *menu)
+void Hide__10MenuSliderFv(Menu *menu)
 {
     Slot *slot;
     u32 index;

@@ -7,10 +7,10 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Act2a_PowerAttackResist : Activity { Act2a_PowerAttackResist(Character *, float, Character *); virtual ~Act2a_PowerAttackResist(); };    /* constructor 0x80287440 */
 extern "C" void Activities_StartPowerAttackResist(ActivitySlot *slot, Character *target, f32 x) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act2a_PowerAttackResist(slot->character, x, target);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

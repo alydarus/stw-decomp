@@ -2,6 +2,7 @@
 /* font: TextManager of 800731bc. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/menu_item.h"
 
 typedef unsigned int u32;
 struct V3 {
@@ -24,17 +25,7 @@ extern TextManager D_80361bf8;
 extern int __cvt_fp2unsigned(float);
 extern int Font_PrintText(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
 }
-struct MenuTextPair {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual u32 v8();
-    virtual u32 v9();
+struct MenuTextPair : MenuItem {    /* its class table, 8031c398, is written with this source */
     V3 pos;
     void *x10;
     void *x14;
@@ -42,22 +33,24 @@ struct MenuTextPair {
     int x1c;
     void *x20;
     int x24;
-    void Draw(V3 *p);
+    virtual void Draw(V3 *pos);                   /* 800d1bfc */
+    virtual void Hide();                          /* 800d1dec */
+    virtual unsigned int GetHeight();             /* 800d8824 */
 };
 void MenuTextPair::Draw(V3 *p) {
     u32 w;
     pos.set(p->x, p->y, p->z);
     pos.y += 8.0f;
     S2 s = {0, 100};
-    s.a = __cvt_fp2unsigned(0.8f * (float)v8());
+    s.a = __cvt_fp2unsigned(0.8f * (float)GetWidth());
     w = D_8035b330.colour;
     {
         V4 q(pos);
         x1c = Font_PrintText(D_80361bf8.font, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
     }
-    pos.x += 0.8f * (float)v8();
-    pos.y += (float)((v9() - 0x10) >> 1);
-    s.a = __cvt_fp2unsigned(0.2f * (float)v8());
+    pos.x += 0.8f * (float)GetWidth();
+    pos.y += (float)((GetHeight() - 0x10) >> 1);
+    s.a = __cvt_fp2unsigned(0.2f * (float)GetWidth());
     {
         V4 q(pos);
         x24 = Font_PrintText(D_80361bf8.font, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);

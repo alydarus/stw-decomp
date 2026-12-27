@@ -89,7 +89,8 @@ struct SlotTables {
 };
 
 /* file string pool; "GC_HW2_Release_Prefix.h" is at +0x172, after the PIXEL_FORMAT names */
-extern "C" const char D_80308b20[];
+/* texts of the shared header; they open the strings of this unit at 0x80308b20 */
+#include "include/shared/pixel_format_names.h"
 extern "C" Heap D_8033a788;
 extern "C" SlotTables D_80359ce0;
 extern "C" char D_8035b330[];
@@ -142,7 +143,7 @@ void Ent_CHEST::ResolveLinks()
     closed_model = &D_80359ce0.slots[slot];
     opening_entity = EntityManager_get_entity_mapped(D_8035b330, opening_entity_id);
     if (Ent_CHEST_IsTrapped(this)) {
-        helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
+        helper = new (&D_8033a788, "GC_HW2_Release_Prefix.h", 0x33, 4) Helper;
         FxHandle_attach_by_id(helper, 0x3b, 0);
     }
     Ident(&m);
@@ -158,3 +159,10 @@ void Ent_CHEST::ResolveLinks()
     else
         contents = 0;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

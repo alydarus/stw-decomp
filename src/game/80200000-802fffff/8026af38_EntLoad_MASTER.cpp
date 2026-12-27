@@ -24,14 +24,19 @@ struct S { char p0[0x38]; char *data; char *x3c; };
 struct U { Rec *record; Sq *previous; char p8[0x58 - 8]; int scripted_masters; int masters; };
 
 extern char D_8033e328[];
-extern char D_8030daf8[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" Ent3 *__ct__10Ent_MASTERFv(Ent3 *e);
 extern "C" void EntityManager_apply_master_options(S *s, Rec *r);
 extern "C" void Ent_MASTER_init(Ent3 *e, s32 arg1, void *arg2, s32 arg3, bool flag);
 
 static inline void *alloc_8026af38(u32 size) {
-    return Memory_Alloc(size, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    return Memory_Alloc(size, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
 }
 
 /* new Ent3: operator new, then the constructor on a non-null block (Xbox 0x13a511..0x13a538) */
@@ -41,7 +46,7 @@ static inline Ent3 *new_Ent3() {
     return p;
 }
 
-extern "C" Ent3 *fn_8026af38(S *s, U *u) {
+extern "C" Ent3 *EntLoad_MASTER(S *s, U *u) {
     Rec *rec = u->record;
     Ent3 *e = new_Ent3();
     char *name = s->data + rec->targets;

@@ -15,7 +15,7 @@ struct EffectF1 {
     VT *obj;
 };
 extern "C" {
-void EffectF1_Stop(EffectF1 *arg0) {
+void Stop__8EffectF1Fv(EffectF1 *arg0) {
     VT *temp_r3;
 
     temp_r3 = arg0->obj;

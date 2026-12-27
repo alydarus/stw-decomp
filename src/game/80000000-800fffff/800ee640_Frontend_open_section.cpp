@@ -11,7 +11,7 @@ typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct Gfx { char p0[8]; char input[0xcc - 8]; char materials[4]; } Gfx;
 typedef struct Sub { void *menu; } Sub;    /* MenuScreen */
 typedef struct Fe {
-    char p0[0xa4]; int leaving; Sub *screen; u8 materials_loaded; char pad[3]; int xb0; char pb4[4]; int answer, choice, choice2; char pc4[8];    /* 800ee928 */
+    char p0[0xa4]; int leaving; Sub *screen; u8 materials_loaded; char pad[3]; int listens_if_minus_1; char pb4[4]; int answer, choice, choice2; char pc4[8];    /* 800ee928 */
     f32 stickX, stickY; char pd4; u8 repeated;
 } Fe;
 extern u8 sda13_m6ff4;
@@ -21,7 +21,7 @@ extern Gfx D_80365d8c;
 extern char D_8038b774[], D_80361984[], D_80361bf8[], D_8038d9e0[];
 extern void Debug_Printf(const char *, ...);
 extern void LoadingBar_Init(void);
-extern void fn_80007678(int);
+extern void WString_TrimLetters(int);
 extern void WString_TrimHandles(int);
 extern void SetScreen__4GameFii5Color(Gfx *, int, int, Col);
 extern void *GetPadReader__11InputDeviceFv(void *);
@@ -42,7 +42,7 @@ extern char *strcat(char *, const void *);
 extern void TextManager_Init(void *, int);
 extern char *LanguageName__5TextsFv(void *);
 extern u8 Renderer_LoadMaterials(Gfx *, char *, char *, char *, int);
-extern void fn_8007fc34(void *);
+extern void DrawLists_Clear(void *);
 extern void SceneLighting_ResetLetterbox(void *);
 extern void PadReader_Enable(void *);
 extern void *__nw__FUl(int);
@@ -66,7 +66,7 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 
-void Frontend_open_section(Fe *fe) {
+void Load__8FrontendFv(Fe *fe) {
     char b1[0x100];
     char b2[0x100];
     char b3[0x100];
@@ -77,7 +77,7 @@ void Frontend_open_section(Fe *fe) {
     sda13_m6ff4 = 1;
     Debug_Printf("FRONT_END::open_section()\n");
     LoadingBar_Init();
-    fn_80007678(0x100000);
+    WString_TrimLetters(0x100000);
     WString_TrimHandles(0xc800);
     c.r = 0;
     c.g = 0;
@@ -110,7 +110,7 @@ void Frontend_open_section(Fe *fe) {
     GetCurrentLevelPath(D_80361984, b3);
     strcat(strcat(b3, "text\\"), LanguageName__5TextsFv(D_80361bf8));
     fe->materials_loaded = Renderer_LoadMaterials(&D_80365d8c, b1, b2, b3, 1);
-    fn_8007fc34(D_80365d8c.materials);
+    DrawLists_Clear(D_80365d8c.materials);
     SceneLighting_ResetLetterbox(D_8038d9e0);
     PadReader_Enable(GetPadReader__11InputDeviceFv(D_80365d8c.input));
     p = new MenuScreen((char *)GamePart_GetName(fe));
@@ -119,7 +119,7 @@ void Frontend_open_section(Fe *fe) {
         fe->answer = 0;
         fe->choice = 0;
         fe->choice2 = 0;
-        fe->xb0 = -1;
+        fe->listens_if_minus_1 = -1;
         Frontend_ShowGameValues(fe);
         Frontend_ShowOptions(fe);
         Frontend_SetFakeInt(fe, 0x51, 2);

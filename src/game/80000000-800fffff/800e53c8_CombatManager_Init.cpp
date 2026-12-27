@@ -8,7 +8,8 @@
 typedef unsigned char u8; typedef signed char s8;
 struct Module { virtual ~Module(); };
 extern "C" void Debug_Printf(const char *, ...);
-extern "C" char D_802f9958[];
+/* texts of the shared header; they open the strings of this unit at 0x802f9958 */
+#include "include/shared/pixel_format_names.h"
 struct Arena {
     char data[0x81c];
     int used;
@@ -16,7 +17,7 @@ struct Arena {
         int at = used;
         used = at + size;
         if (used >= (int)sizeof(data)) {
-            Debug_Printf(D_802f9958 + 0x172, used);
+            Debug_Printf("Fatal Error - out of character memory pool data: this character type needs at least %d\n", used);
             return 0;
         }
         return data + at;
@@ -53,7 +54,7 @@ struct CombatManager {
 };
 extern "C" {
 Module *TargetModule_ctor(void *, CombatManager *, Character *);
-Module *fn_80134670(void *, CombatManager *, Character *, Module *);
+Module *SteeringHelper_ctor(void *, CombatManager *, Character *, Module *);
 void CombatManager_DeleteModules(CombatManager *);
 void Build__13CombatManagerFv(CombatManager *);
 void CombatManager_Init(CombatManager *o, Character *e);
@@ -68,7 +69,7 @@ void CombatManager_Init(CombatManager *o, Character *e) {
     o->navigator = (Module *)p;
     if (o->steering) delete o->steering;
     p = e->arena()->alloc(0xc0);
-    if (p) p = fn_80134670(p, o, o->owner, o->navigator);
+    if (p) p = SteeringHelper_ctor(p, o, o->owner, o->navigator);
     o->steering = (Module *)p;
     CombatManager_DeleteModules(o);
     Build__13CombatManagerFv(o);

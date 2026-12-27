@@ -44,7 +44,7 @@ extern void Spring_SetLevel(S90 *, s32);
 extern void Reset__5ProbeFv(void *);
 
 static inline void set4(V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t) {
+void SetEye__8LeashEyeFRC4Vec4RC10FocusPointf(CameraOrbit *o, void *a, const P *p, f32 t) {
     f32 len;
     LeashEye_place_at_distance(o, t, a, p);
     {
@@ -93,7 +93,7 @@ void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t) {
     o->moved[1] = 0;
     o->moved[0] = 0;
     o->x4 = 1.0f;
-    o->x24 = 0;
+    o->unread_24 = 0;
     o->turn_behind_requested = 0;
     o->disturbed = 0;
     o->hold_offset = 1;

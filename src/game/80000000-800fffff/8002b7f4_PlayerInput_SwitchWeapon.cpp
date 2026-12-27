@@ -58,7 +58,7 @@ typedef struct O_8002b7f4 {
 } O_8002b7f4;
 
 extern "C" {
-void fn_80022afc(ActivitySlot *a);
+void Activities_StartStandHold(ActivitySlot *a);
 void Activities_StartDefenceReady(ActivitySlot *a);
 void Character_NextWeapon(Character *c);
 void Character_PrevWeapon(Character *c);
@@ -101,7 +101,7 @@ extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
         int old = o->owner->weapon_kind;
 
         if (fn_b7_80385970(*o->pad)) {
-            fn_80022afc(&o->owner->activity);
+            Activities_StartStandHold(&o->owner->activity);
             a = &o->owner->activity;
             if (a->data.id == 0x1b) {
                 Activities_StartDefenceReady(a);
@@ -110,7 +110,7 @@ extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
             changed = 1;
         }
         if (fn_b6_80385970(*o->pad)) {
-            fn_80022afc(&o->owner->activity);
+            Activities_StartStandHold(&o->owner->activity);
             a = &o->owner->activity;
             if (a->data.id == 0x1b) {
                 Activities_StartDefenceReady(a);

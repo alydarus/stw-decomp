@@ -64,7 +64,7 @@ struct EntityManager {
     char p40[0x3e9c];
     Ent_CUTSCENE * default_cutscene;
 };
-extern "C" Ent_CUTSCENE *fn_8026d3cc(EntityManager *self, Record **argp) {
+extern "C" Ent_CUTSCENE *EntLoad_CUTSCENE(EntityManager *self, Record **argp) {
     Record *s = *argp;
     Ent_CUTSCENE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CUTSCENE;
     V v;

@@ -27,16 +27,16 @@ struct Obj_80171e4c {
     V4_80171e4c pos;
     V3_80171e4c startPos;
     f32 startAngle;
-    s32 x34;
-    s32 x38;
-    s32 x3c;
-    s32 x40[6];
-    s32 x58[6];
+    s32 squad_id;
+    s32 squad_role_unread;
+    s32 unread_3c;
+    s32 reaction_codes[6];
+    s32 reaction_params[6];
     u8 alliance_group;
-    u8 x71;
-    u8 x72;
+    u8 unread_71;
+    u8 invincible;
     u8 pad73;
-    s32 x74;
+    s32 battle_mode;
     s32 spawn_trigger;
     u8 pad7c[4];
     void *info;
@@ -45,26 +45,26 @@ struct Obj_80171e4c {
     u8 pad90;
     u8 not_with_group;    /* 80171c70 leaves it out */
 };
-extern "C" void Ent_CHARACTER_init(Obj_80171e4c *o, void *a, const V4_80171e4c *v, f32 f, s8 n, u8 b70, s32 x74, s32 b71,
-                            s32 x78, s32 x34, s32 x38, u8 b91, s32 x3c, u8 b72, const V3_80171e4c *p, const s32 *t1,
+extern "C" void Ent_CHARACTER_init(Obj_80171e4c *o, void *a, const V4_80171e4c *v, f32 f, s8 n, u8 b70, s32 battle_mode, s32 b71,
+                            s32 x78, s32 squad_id, s32 squad_role_unread, u8 b91, s32 unread_3c, u8 b72, const V3_80171e4c *p, const s32 *t1,
                             const s32 *t2)
 {
     o->info = a;
     o->pos = *v;
     o->startPos.set(p->x, p->y, p->z);
     o->startAngle = f;
-    o->x34 = x34;
-    o->x38 = x38;
-    o->x3c = x3c;
+    o->squad_id = squad_id;
+    o->squad_role_unread = squad_role_unread;
+    o->unread_3c = unread_3c;
     o->alliance_group = b70;
-    o->x71 = b71;
-    o->x72 = b72;
-    o->x74 = x74;
+    o->unread_71 = b71;
+    o->invincible = b72;
+    o->battle_mode = battle_mode;
     CharacterOrderArray_Alloc(&o->orders, n, 0);
     o->spawn_trigger = x78;
     o->not_with_group = b91;
     for (s8 i = 0; i < 6; i++) {
-        o->x40[i] = t1[i];
-        o->x58[i] = t2[i];
+        o->reaction_codes[i] = t1[i];
+        o->reaction_params[i] = t2[i];
     }
 }

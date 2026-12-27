@@ -12,7 +12,7 @@ extern "C" void Path_ClearSearch(PathBody *);
 void Path::Reset() {
     start_node = -1;
     goal_node = -1;
-    x68 = -1;
+    unread_68 = -1;
     waypoint_count = 0;
     waypoint_index = 0;
     Path_ClearSearch(this);

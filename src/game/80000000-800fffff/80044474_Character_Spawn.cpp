@@ -132,12 +132,12 @@ struct Init {
     V3 start_pos;
     f32 yaw;
     u32 squad_id;
-    int x24;
+    int squad_role_unread;
     int x28;
     int reaction_kind[6];
     int reaction_value[6];
     u8 alliance_group;
-    u8 x5d;
+    u8 unread_flag;
     u8 invincible;
     char p5f;
     int battle_mode;
@@ -218,7 +218,7 @@ struct Character : EntityInterface {
     Flags8 f239;
     Flags8 f23a;
     Flags8 f23b;
-    f32 x23c;
+    f32 nearness_unread;
     char p240[0x24c - 0x240];
     Activity activity;
     void *carried_object;
@@ -275,7 +275,13 @@ struct Character : EntityInterface {
 };
 
 extern "C" {
-extern const char D_802ebbf0[];
+/* texts of the shared header; they open the strings of this unit at 0x802ebbf0 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[12] = {
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo", "GC_HW2_Release_Prefix.h", "<", ">", "=", "<=", ">=",
+    "!=", "+", "-", "*", "/",
+};
 extern ActiveCharacters D_80358f58;
 extern char D_803a8674[];
 extern PowerState D_803500b0[5];
@@ -284,8 +290,8 @@ extern char D_803d6c24[];
 extern char D_803c76ec[];
 extern CutsceneManager D_804575a0;
 extern Cell (*sda_m7538)[40];
-extern u8 sda_m7f80[5];
-extern T_804799d8 *sda_m62a8;
+u8 sda_m7f80[5] = { 0, 0, 0, 0, 0 };
+T_804799d8 *sda_m62a8;
 
 void SquadList_AddCharacter(void *o, Character *c, bool first, u32 arg);
 u8 CharacterType_UsesOriginalSpawnPosition(Character *c, int type);
@@ -302,7 +308,7 @@ void Plasma_InitMedusaHair(void *o, Character *c);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
 void Character_CreateDeathOrder(Character *c);
-void fn_8001e79c(Activity *a, int frames);
+void Activities_StartFrameWait(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
 void AttachedProjectiles_DetachOwner(void *o, Character *c);
 void Character_SetTypeFlags(Character *c, u32 type);
@@ -352,7 +358,7 @@ inline void *ModulePool::alloc(int size)
     void *p;
     used = at + size;
     if (used >= (int)sizeof(data)) {
-        Debug_Printf(D_802ebbf0 + 0x1da, used);
+        Debug_Printf("Fatal Error - out of character memory pool data: this character type needs at least %d\n", used);
         p = 0;
     } else {
         p = data + at;
@@ -397,8 +403,8 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     // ORIGINAL READS UNSET VALUE at 800444f0 (w)
     spawn_pos = V4(data->start_pos);
     yaw = wrap_angle(data->yaw);
-    f234.f04 = data->x5d;
-    if (data->squad_id) SquadList_AddCharacter(D_803a8674, this, data->x24 == 1, data->squad_id);
+    f234.f04 = data->unread_flag;
+    if (data->squad_id) SquadList_AddCharacter(D_803a8674, this, data->squad_role_unread == 1, data->squad_id);
     {
         CharacterType type = (CharacterType)from->info->char_type;
         D_80358f58.per_type[type]++;
@@ -457,7 +463,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     f23b.f04 = 0;
     f23b.f02 = 0;
     f5d1.f20 = 0;
-    x23c = -6.0f;
+    nearness_unread = -6.0f;
     for (u8 i = 0; i < 4; i++) drop_types[i] = 0;
     drop_count = 0;
     attack_target = 0;
@@ -559,7 +565,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         f239.f80 = 0;
     Activity *act = &activity;
     act->set_0812();
-    fn_8001e79c(act, -1);
+    Activities_StartFrameWait(act, -1);
     ActorAnimView_RestartClip0(anim);
     if (char_type == CT_THE_SPARTAN)
         order_default = input_order;
@@ -668,7 +674,7 @@ SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character
     AT(Character, f233, Shared_Character, flags233) && AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) &&
     AT(Character, f236, Shared_Character, flags236) && AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, death_trigger_pending, Shared_Character, death_trigger_pending) &&
     AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) && AT(Character, f23b, Shared_Character, flags23b) &&
-    AT(Character, x23c, Shared_Character, x23c) && AT(Character, activity, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
+    AT(Character, nearness_unread, Shared_Character, nearness_unread) && AT(Character, activity, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
     AT(Character, text, Shared_Character, text) && AT(Character, health, Shared_Character, health) && AT(Character, post_set, Shared_Character, path.post_set) &&
     AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&

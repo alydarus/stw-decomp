@@ -38,8 +38,8 @@ static inline u8 check(O *o) {
     if (o->host_uid != o->host->x6) { o->host = 0; return 0; }
     return 1;
 }
-extern "C" void Act8f_FollowHost_Update(O *o);
-void Act8f_FollowHost_Update(O *o) {
+extern "C" void Update__16Act8f_FollowHostFv(O *o);
+void Update__16Act8f_FollowHostFv(O *o) {
     V4 v;
     if (o->entity) {
         float w;

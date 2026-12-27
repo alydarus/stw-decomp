@@ -7,6 +7,6 @@ typedef struct {
     f32 yaw;
 } Object_80049d38;
 
-f32 Character_GetYaw(Object_80049d38 *p) {
+f32 GetYaw__9CharacterFv(Object_80049d38 *p) {
     return p->yaw;
 }

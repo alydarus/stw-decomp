@@ -104,3 +104,5 @@ void Character_SpawnBloodSpurt(Character *o, const V4 *p, u8 dead, int type) {  
     i = idx2(o);
     if (Effects_IsNearCamera(sda_m69c0, &o->pos.x)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, o, i, &v, 4, c, 1, 0);
 }
+
+const float sda_m7f58 = 6.0f;

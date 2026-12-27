@@ -29,7 +29,7 @@ struct MessageText_80302ac0 {
 extern "C" {
 extern const MessageText_80302ac0 D_80302ac0;
 void Debug_Printf(const char *fmt, ...);
-s32 fn_8007bb7c(void);
+s32 Debug_FlushPrint_stub(void);
 }
 
 namespace {
@@ -104,7 +104,7 @@ struct MsgRing {
                 at = 0;
         } while (at != first);
         Debug_Printf(D_80302ac0.diagnostic);
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         return 0;
     }
 };

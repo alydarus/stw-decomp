@@ -24,7 +24,7 @@ static inline void body(T *p, u8 f) {
     if (f && !r) PlayerProgress_StartArrowEffect(p->base.owner->progress, p->base.owner);
     else if (!f && r) PlayerProgress_StopArrowEffect(p->base.owner->progress);
 }
-void Activity_BowStance_Update(T *p) {
+void Update__18Activity_BowStanceFv(T *p) {
     D_803a871c.xa9 = 1;
     if (p->base.owner != 0 && p->base.owner->char_type == 0) {
         body(p, 0);

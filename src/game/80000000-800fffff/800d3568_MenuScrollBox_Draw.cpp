@@ -2,6 +2,7 @@
 /* GC 800d2e10, 800d3568 and 800d50e8 index 16 vertices, UV rectangles, colours and angles at +0, +0x100, +0x140 and +0x180. Array accessors follow Hd in hud_marker_block.h (800d17bc). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/menu_item.h"
 
 /* Draws the visible items of a scrolling list from the first one until the list height is used up (remembers the last),
    then the scroll arrows (glyph 105): up when something is above, down (top and bottom of the glyph swapped) when something is below. */
@@ -47,7 +48,7 @@ struct Pos2 { s16 x, y; };
 struct Item {
     virtual void draw(V4 *p); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual u32 height();
 };
-struct MenuScrollBox {
+struct ScrollBoxData {
     char p0[0x14]; Slot *slot; u32 idx; u32 height; u8 count; char p21[3]; Item **items; char p28[4]; u8 first; u8 last; char p2e[2]; V4 pos;
     V4 getPos() { return pos; }
     Slot *block(u32 row) { return &slot[row]; }
@@ -56,11 +57,21 @@ struct MenuScrollBox {
 extern "C" {
 extern Pos2 D_8038d1b4[];
 extern const Rc D_802f60a8[];
-void MenuScrollBox_Draw(MenuScrollBox *o, V4 *p);
+void Draw__13MenuScrollBoxFP2V3(ScrollBoxData *o, V4 *p);
 }
 #define GLYPHS ((Rc *)D_802f60a8)
-void MenuScrollBox_Draw(MenuScrollBox *o, V4 *p)
-{
+struct MenuScrollBox : MenuItem {    /* its class table, 8031c280, is written with this source */
+    virtual void Draw(V3 *pos);                   /* 800d3568 */
+    virtual void Hide();                          /* 800d3948 */
+    virtual int CanLeaveUp();                     /* 800d3a44 */
+    virtual int CanLeaveDown();                   /* 800d3ab8 */
+    virtual int IsSelectable();                   /* 800d3b30 */
+    virtual unsigned int GetHeight();             /* 800d889c */
+    virtual unsigned int GetMarkerOffset();       /* 800d3ba8 */
+};
+void MenuScrollBox::Draw(V3 *p_) {
+    ScrollBoxData *o = (ScrollBoxData *)this;
+    V4 *p = (V4 *)p_;
     Slot *s;
     u32 cw, ch;
     u32 j;

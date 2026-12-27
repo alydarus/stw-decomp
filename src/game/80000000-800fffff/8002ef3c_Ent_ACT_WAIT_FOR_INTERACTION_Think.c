@@ -8,8 +8,8 @@
 typedef unsigned char u8;
 typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int idle_kind; void *use_text; u8 shown; u8 offered; } O;
 extern Character *sda_m7708;
-extern char *sda_m7504;
-extern void *sda_m6888;
+char *sda_m7504;
+void *sda_m6888;
 extern void Character_StartIdleIfNeeded(Character *, int);
 extern void Character_ClearUseObject(Character *);
 extern void Character_SetUseObject(Character *, O *, void *);

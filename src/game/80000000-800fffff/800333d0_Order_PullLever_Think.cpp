@@ -66,7 +66,7 @@ extern void Entity_trigger_target_as_self(Order *);
 extern void Character_SetOrder(Character *, Order *, int);
 extern u8 StepToPoint__4WalkFP2V3fbii(int *, char *, float, int, int, int);
 extern void Activities_StartPullLever(void *, int, char *, char *, float);
-extern void fn_80230ec4(P *);
+extern void Ent_LEVER_OnPulled_stub(P *);
 }
 static inline void inl(Order *a) {
     Character *o;
@@ -133,7 +133,7 @@ extern "C" void Think__15Order_PullLeverFv(Order *a) {
         if (p) p = (P *)p->position;
         Activities_StartPullLever(&a->owner->activity, s, a->from, (char *)p, a->yaw);
         a->started = 1;
-        if (!f) fn_80230ec4(a->lever);
+        if (!f) Ent_LEVER_OnPulled_stub(a->lever);
     } else if (o->flags23a.b5) {
         inl(a);
     }

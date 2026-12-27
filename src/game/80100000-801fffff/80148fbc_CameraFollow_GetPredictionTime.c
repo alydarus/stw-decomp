@@ -7,6 +7,6 @@ typedef struct {
     f32 predicted_time;
 } Object_80148fbc;
 
-f32 CameraFollow_GetPredictionTime(Object_80148fbc *p) {
+f32 GetPredictionTime__12CameraFollowFv(Object_80148fbc *p) {
     return p->predicted_time;
 }

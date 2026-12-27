@@ -15,15 +15,15 @@ static const char *const pre_802ef4d8[] = {
 typedef unsigned char u8;
 typedef struct { char p[0xd8]; int memAtStartup; } O;
 extern int WString_CompactHeap(void);
-extern int fn_80007678(int);
+extern int WString_TrimLetters(int);
 extern int WString_TrimHandles(int);
 extern void Debug_Printf(const char *, ...);
-extern void Memory_PrintReport(void), Memory_CheckFragmentation(void), fn_80269184(void);
+extern void Memory_PrintReport(void), Memory_CheckFragmentation(void), Memory_OnSectionOpened_stub(void);
 void Sections_OnOpen(O *o, u8 f) {
     u8 ok;
     unsigned r;
     WString_CompactHeap();
-    ok = fn_80007678(0x4000) != 0;
+    ok = WString_TrimLetters(0x4000) != 0;
     r = WString_TrimHandles(1);
     if (!ok) { Debug_Printf("Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n"); for (;;) {} }
     else if (r != 1) { Debug_Printf("Couldn't compress UNI_STRING handle table to minimum size of 1 - Gil\n"); for (;;) {} }
@@ -33,5 +33,13 @@ void Sections_OnOpen(O *o, u8 f) {
         Memory_CheckFragmentation();
         o->memAtStartup = 0;
     }
-    fn_80269184();
+    Memory_OnSectionOpened_stub();
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[4] = {
+    "Memory check on close\n",
+    "Memory leak! Some memory has not been freed during closedown. Mem at startup = %s, mem at closedown = %s - Gil\n",
+    "ps2malloc detailed report follows:\n",
+    "The game is now in an infinite loop waiting for you to break into it and start tracking down the memory leak ;-)\n",
+};

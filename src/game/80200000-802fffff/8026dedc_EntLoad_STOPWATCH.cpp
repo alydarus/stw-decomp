@@ -6,14 +6,20 @@
 
 typedef unsigned long size_t;
 struct A { char p[0x38]; float length; char times[0x68]; char targets[4]; char q[0x10c - 0xa8]; float flashThreshold; int countDown; };
-extern char D_8030daf8[], D_8033e328[];
+extern char D_8033e328[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 struct Ent_STOPWATCH { Ent_STOPWATCH(); void set(void *, void *, bool, float, float); char p[0x58]; };
-extern "C" Ent_STOPWATCH *fn_8026dedc(void *u, A **pa) {
+extern "C" Ent_STOPWATCH *EntLoad_STOPWATCH(void *u, A **pa) {
     A *a = *pa;
     bool f = a->countDown;
-    Ent_STOPWATCH *p = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_STOPWATCH;
+    Ent_STOPWATCH *p = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_STOPWATCH;
     p->set(a->times, a->targets, f, a->length, a->flashThreshold);
     return p;
 }

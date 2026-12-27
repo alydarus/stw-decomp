@@ -22,8 +22,8 @@ extern "C" {
 extern u8 sda_m6cbd;
 extern Mark D_803a8c10[24];
 extern Cam D_8044ac18;
-u8 fn_80264810(SoundVoice *);
-void fn_801806ac(FxHandle *, SoundDef3D *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
+void FxHandle_attach(FxHandle *, SoundDef3D *);
 void FxHandle_play(FxHandle *, const V4 *);
 }
 static inline int next_slot(int i) { return (u32)i < 24 ? i : 0; }
@@ -63,13 +63,13 @@ extern "C" void SoundSystem_StartPooled3D(SoundDef3D *what, const V4 *at, void *
                 void *nx = l->sample;
                 yes = 0;
                 if (self == c->owner && nx == c->sample) {
-                    if (c->delay != 0 || (c->ax != 0 && fn_80264810(c))) yes = 1;
+                    if (c->delay != 0 || (c->ax != 0 && SoundVoice_IsPlaying(c))) yes = 1;
                 }
             } else {
                 yes = 0;
             }
             if (!yes) {
-                fn_801806ac(&m->link, what);
+                FxHandle_attach(&m->link, what);
                 FxHandle_play(&m->link, at);
                 m->pos.x = at->x;
                 m->pos.y = at->y;
@@ -80,7 +80,7 @@ extern "C" void SoundSystem_StartPooled3D(SoundDef3D *what, const V4 *at, void *
                 return;
             }
         } else {
-            fn_801806ac(&m->link, what);
+            FxHandle_attach(&m->link, what);
             FxHandle_play(&m->link, at);
             m->pos.x = at->x;
             m->pos.y = at->y;

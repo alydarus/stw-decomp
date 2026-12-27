@@ -7,6 +7,6 @@ typedef struct {
     struct { f32 x, y, z, w; } previous_position;
 } Object_80049d30;
 
-void *Character_GetPreviousPosition(Object_80049d30 *p) {
+void *GetPreviousPosition__9CharacterFv(Object_80049d30 *p) {
     return &p->previous_position;
 }

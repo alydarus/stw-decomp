@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef unsigned long size_t;
-extern "C" char D_8032e410[];
+extern "C" char D_8032e410[] = "weapon_trail.cpp";
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ff2a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -37,12 +37,12 @@ struct WeaponTrail {
     WeaponTrailPathPart d[0xc];
     int xf48;
     char pf4c[8];
-    E1 *xf54;
+    E1 *empty_object;
     static u32 sn;
     static int sx;
     WeaponTrail() : x510(0), xa2c(0xc), xf48(0xc) {
         if (sn++ == 0) sx = 0;
-        xf54 = new E1;
+        empty_object = new E1;
     }
 };
 struct WeaponTrails {

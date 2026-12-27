@@ -13,9 +13,7 @@ struct D2 { float x, y; D2(float a, float b) : x(a), y(b) {} };
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { char p[0xcc]; V4 v[7]; char p13c[0x1bc - 0x13c]; V4 v1bc; float f1cc[8]; float f1ec[8]; } T;
-typedef struct { ActivityData base; s8 head; } OwnActivity;
 typedef struct { int x; char p[0x40]; } G;
-extern "C" char D_803239c0[];
 extern "C" G D_80448bc0;
 extern "C" V4 D_803a8a1c;
 extern "C" float sda_m7e24, sda_m7e28;
@@ -23,46 +21,45 @@ extern "C" void Hints_SetBossSituation(G *, int);
 extern "C" void Character_ChangeType(Character *, int, int);
 extern "C" void Character_SetAllianceGroup(Character *, int);
 extern "C" T *HydraHeads_Get(void);
-extern "C" void __dt__8ActivityFv(OwnActivity *, int);
+struct Act9f_Hydra159 : Activity {
+    s8 head;
+    virtual ~Act9f_Hydra159();    /* first: the compiler writes the class table with this source */
+    virtual void Update();
+    virtual void AnimEnded();
+};
 static inline u8 chk(int k) {
     return k == 0x44 || k == 0x27;
 }
-extern "C" OwnActivity *Act9f_Hydra159_dtor(OwnActivity *o);
-OwnActivity *Act9f_Hydra159_dtor(OwnActivity *o) {
-    if (o) {
-        Character *e;
-        s8 i;
-        T *t;
-        o->base.vtbl = D_803239c0;
-        o->base.owner->flags233.b6 = 1;
-        o->base.flags.byte.hi.b2 = 1;
-        o->base.flags.byte.hi.b1 = 1;
-        o->base.owner->health.mode = 0;
-        e = o->base.owner;
-        if (chk(e->char_type)) {
-            Hints_SetBossSituation(&D_80448bc0, 0);
-            if (e->char_type == 0x44) Character_ChangeType(e, 1, 0);
-            else if (e->char_type == 0x27) Character_ChangeType(e, 0x43, 0);
-        }
-        Character_SetAllianceGroup(o->base.owner, 9);
-        i = o->head;
-        t = HydraHeads_Get();
-        if (i < 7) {
-            t->v[i].x = D_803a8a1c.x;
-            t->v[i].y = D_803a8a1c.y;
-            t->v[i].z = D_803a8a1c.z;
-            t->v[i].w = D_803a8a1c.w;
-            t->f1cc[i] = sda_m7e24;
-            t->f1ec[i] = sda_m7e28;
-        } else {
-            t->v[i].x = t->v1bc.x;
-            t->v[i].y = t->v1bc.y;
-            t->v[i].z = t->v1bc.z;
-            t->v[i].w = t->v1bc.w;
-            t->f1cc[i] = 2.0f;
-            t->f1ec[i] = 100.0f;
-        }
-        __dt__8ActivityFv(o, 0);
+Act9f_Hydra159::~Act9f_Hydra159() {
+    Character *e;
+    s8 i;
+    T *t;
+    owner->flags233.b6 = 1;
+    byte().hi.b2 = 1;
+    byte().hi.b1 = 1;
+    owner->health.mode = 0;
+    e = owner;
+    if (chk(e->char_type)) {
+        Hints_SetBossSituation(&D_80448bc0, 0);
+        if (e->char_type == 0x44) Character_ChangeType(e, 1, 0);
+        else if (e->char_type == 0x27) Character_ChangeType(e, 0x43, 0);
     }
-    return o;
+    Character_SetAllianceGroup(owner, 9);
+    i = head;
+    t = HydraHeads_Get();
+    if (i < 7) {
+        t->v[i].x = D_803a8a1c.x;
+        t->v[i].y = D_803a8a1c.y;
+        t->v[i].z = D_803a8a1c.z;
+        t->v[i].w = D_803a8a1c.w;
+        t->f1cc[i] = sda_m7e24;
+        t->f1ec[i] = sda_m7e28;
+    } else {
+        t->v[i].x = t->v1bc.x;
+        t->v[i].y = t->v1bc.y;
+        t->v[i].z = t->v1bc.z;
+        t->v[i].w = t->v1bc.w;
+        t->f1cc[i] = 2.0f;
+        t->f1ec[i] = 100.0f;
+    }
 }

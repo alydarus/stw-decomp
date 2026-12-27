@@ -18,14 +18,21 @@ struct Arr {
     u32 x4;
 };
 
-extern char D_8033cb58[];
-extern char D_8030a650[];
+char D_8033cb58[] = "entity_classes_torch.cpp";
+/* texts of the shared header; they open the strings of this unit at 0x8030a650 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[22] = {
+    "torch light handles", "torch effect handles", ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab",
+    ".pf_ba", ".ladder_on", ".ladder_off", ".ladder_up", ".ladder_down", ".limit_up", ".limit_down",
+    ".limiter_limit_up", ".limiter_limit_down", ".remove", ".unreachable_on", ".unreachable_off", ".open", ".close",
+};
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void __ct__8FxHandleFv(void *, int);
 
 extern "C" void SoundHandleArray_Alloc(Arr *a, u32 n, const char *)
 {
-    a->x0 = (Element_80235768 *)__construct_new_array(Memory_Alloc(n * sizeof(Element_80235768) + 0x10, D_8033cb58, D_8030a650 + 0x26f, 0x38, 4),
+    a->x0 = (Element_80235768 *)__construct_new_array(Memory_Alloc(n * sizeof(Element_80235768) + 0x10, D_8033cb58, "GC_HW2_Release_Prefix.h", 0x38, 4),
                                            reinterpret_cast<ConstructorDestructor>(__ct__8FxHandleFv), 0, sizeof(Element_80235768), n);
     a->x4 = n;
 }

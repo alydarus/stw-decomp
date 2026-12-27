@@ -25,7 +25,7 @@ struct T {
     char p0[0xc5];
     u8 directionOctant;
 };
-extern "C" int fn_8013039c(int *);
+extern "C" int Int_Abs(int *);
 struct O {
     char p0[0x28];
     D *manager;
@@ -38,7 +38,7 @@ struct O {
     bool test(const T *t, s8 k) {
         if (k == 8) return true;
         int v = ((t->directionOctant + 4) & 7) - k;
-        return fn_8013039c(&v) < 2;
+        return Int_Abs(&v) < 2;
     }
 };
 extern "C" void MeleeModule_set_state(O *, int);

@@ -24,7 +24,7 @@ typedef struct { void *x0; int x4; } Q;
 extern P D_80361d40[];
 extern char D_803849c8[];
 extern Mtx D_803848a8;
-extern Q *sda_m6afc;
+Q *sda_m6afc;
 void *sda_m7440;
 extern int sda_m744c;
 extern void View_ClassifyBoxes(void *, E *, int);

@@ -49,11 +49,12 @@ static inline void Add(V4 *d, V4 *p, const V3 *v) { d->x = p->x + v->x; d->y = p
 
 struct Q { char p[0x10]; V4 pos; };    /* camera eye */
 struct R { char p[0x5c]; Q *eye; };    /* camera state */
-struct OrbitFocus {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(f32);
+#include "include/shared/camera_focus.h"
+class OrbitFocus : public CameraFocus {    /* class table 80325510 */
+public:
+    virtual void Update();                                                                        /* 80169f04 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016a390 */
+    virtual void StartOrbit(float fov, float min_distance, float max_distance, V4 *eye, V3 *direction);/* 80169cb4 */
     V4 point;
     char p14[0x38 - 0x14];
     R *state;
@@ -61,13 +62,12 @@ struct OrbitFocus {
     f32 min_dist, max_dist;
     char p54[0x5c - 0x54];
     f32 pitch, yaw;    /* names: 80169f04 */
-    void StartOrbit(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir);
 };
 void OrbitFocus::StartOrbit(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir) {
     f32 ang, s;
     f32 w; /* ORIGINAL READS UNSET VALUE (fix for PC port) */
     V4 t;
-    v3(a);
+    SetFov(a);
     min_dist = b;
     max_dist = c;
     state->eye->pos = *pos;

@@ -6,7 +6,7 @@
 #include "match/anim_clip.h"
 struct Tab { int p[3]; AnimClip *anim_data[1]; };
 struct A1 : Activity { A1(); };
-extern "C" void fn_80046ad0(Character *);
+extern "C" void Character_FinishDeath(Character *);
 static inline void playAt(Character *o, int st, float t) {
     if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim.clip_id = st;
@@ -24,7 +24,7 @@ extern "C" void AnimEnded__22Activity_DeathOnGroundFv(A1 *a) {
         Tab *tab = (Tab *)((char *)o->anim.skeleton);
         AnimClip *anim = tab->anim_data[state];
         playAt(o, 0xb4, anim->length - 0.001f);
-        fn_80046ad0(a->owner);
+        Character_FinishDeath(a->owner);
         break;
     }
     case 0xb5: {
@@ -32,7 +32,7 @@ extern "C" void AnimEnded__22Activity_DeathOnGroundFv(A1 *a) {
         Tab *tab = (Tab *)((char *)o->anim.skeleton);
         AnimClip *anim = tab->anim_data[state];
         playAt(o, 0xb5, anim->length - 0.001f);
-        fn_80046ad0(a->owner);
+        Character_FinishDeath(a->owner);
         break;
     }
     }

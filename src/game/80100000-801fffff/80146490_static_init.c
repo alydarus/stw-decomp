@@ -1,9 +1,11 @@
 /* static_init @ 80146490  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the two numbers of the shared header it makes the list of squads 803a8674 empty and registers its destructor. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct S { int a, b, c; };
 struct S D_803a8674;
-extern char D_803A8668[];
+char D_803A8668[12];
 short sda13_m6f14;
 short sda13_m6f18;
 void __dt__9SquadListFv(void);

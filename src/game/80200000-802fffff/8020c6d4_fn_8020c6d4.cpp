@@ -1,4 +1,7 @@
 /* fn_8020c6d4 @ 8020c6d4  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it builds the 256 hardware lights (803d8a28), sets a matrix to the identity and tells the graphics
+   chip where the light objects stand. */
 struct Mat { float m[16]; };
 struct E { char b[0x20]; };
 #ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 8020b89c */

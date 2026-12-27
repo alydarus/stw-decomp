@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u8 fn_80264810(SoundVoice *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern void SoundVoice_Stop(SoundVoice *);
 static inline u8 own(SoundVoice *q, FxHandle *o, void *id) {
     u8 r = 0;
@@ -14,7 +14,7 @@ static inline u8 own(SoundVoice *q, FxHandle *o, void *id) {
 }
 static inline u8 busy(SoundVoice *q, FxHandle *o, void *id) {
     u8 r = 0;
-    if (o == q->owner && id == q->sample && (q->delay != 0 || (q->ax != 0 && fn_80264810(q)))) r = 1;
+    if (o == q->owner && id == q->sample && (q->delay != 0 || (q->ax != 0 && SoundVoice_IsPlaying(q)))) r = 1;
     return r;
 }
 static inline u8 active(FxHandle *o) {

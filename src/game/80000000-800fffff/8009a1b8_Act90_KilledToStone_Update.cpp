@@ -38,7 +38,7 @@ extern Character *sda_m7708;
 void Tactics_NotifyAttackAllowed(void *, int, int);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
-void fn_80046ad0(Character *);
+void Character_FinishDeath(Character *);
 u8 Character_TakeSimpleDamage(Character *, int, void *);
 f32 fabsf_ptr(const f32 *);
 }
@@ -93,7 +93,7 @@ void Update__19Act90_KilledToStoneFv(O *o)
             Character *a = o->base.owner;
             if (a->char_type == 0) {
                 ((Actor *)a)->SetAnim(a->anim.clip_id, a->anim.time, 0.0f, 0);
-                fn_80046ad0(o->base.owner);
+                Character_FinishDeath(o->base.owner);
             } else {
                 Character_TakeSimpleDamage(a, 0, 0);
             }
@@ -117,7 +117,7 @@ void Update__19Act90_KilledToStoneFv(O *o)
         if (o->frozen == 0) {
             o->frozen = 1;
             o->base.owner->anim.speed = 0.0f;
-            if (o->base.owner->char_type == 0) fn_80046ad0(o->base.owner);
+            if (o->base.owner->char_type == 0) Character_FinishDeath(o->base.owner);
         }
         if (o->landed) {
             Character *p = sda_m7708;

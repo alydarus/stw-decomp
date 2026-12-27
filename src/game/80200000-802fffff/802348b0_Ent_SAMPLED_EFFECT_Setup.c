@@ -36,7 +36,7 @@ extern void __ct__4Vec3Fv(void);
 extern void PointCloud_CentreAndGetOrigin(V4 *, PointCloud *, int, int);
 extern int stricmp(const char *, const char *);
 extern void *SoundTables_Pick(int, int);
-extern void fn_801806ac(FxHandle *, void *);
+extern void FxHandle_attach(FxHandle *, void *);
 static inline void setv(V3 *d, float x, float y, float z) {
     d->x = x;
     d->y = y;
@@ -81,6 +81,13 @@ void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n) {
             t->channel = 0;
         }
         o->sound = t;
-        fn_801806ac(o->sound, SoundTables_Pick(0x3d, 0));
+        FxHandle_attach(o->sound, SoundTables_Pick(0x3d, 0));
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

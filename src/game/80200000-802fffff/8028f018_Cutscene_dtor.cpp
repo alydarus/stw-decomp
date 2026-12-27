@@ -6,11 +6,11 @@
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-struct O_804575a0 {
+struct Cutscene {
     void *checkpoint;
     int x4;
     void *user;
-    ~O_804575a0();
+    ~Cutscene();
 };
 
-O_804575a0::~O_804575a0() {}
+Cutscene::~Cutscene() {}

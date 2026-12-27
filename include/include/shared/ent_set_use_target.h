@@ -12,6 +12,8 @@ struct TriggerArea : UpdateListEntity {
     virtual ~TriggerArea();                     /* +7c 8014c284 */
     virtual void ResetState();                  /* +94 801cf754 */
     virtual void OnCharacterCross(Character *, u8);    /* +12c */
+    virtual void OnProjectile();                /* +130 80156358 */
+    virtual void OnExplosion();                 /* +134 8015635c */
 };
 struct Ent_SET_USE_TARGET : TriggerArea {
     char p20[0x68];

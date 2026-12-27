@@ -50,7 +50,7 @@ extern char D_8033E328[];
 extern char D_8038ca98[];
 extern "C" void TriggerArea_set_boxes(void *, int, void *);
 extern "C" int Alliance_GetGroupForType(char *, int, int);
-extern "C" void EntLoad_KILLZONE_helper1(void *, unsigned char, int, float);
+extern "C" void Ent_KILLZONE_init(void *, unsigned char, int, float);
 struct Record {
     char p0[0x38];
     int box_count;
@@ -64,11 +64,11 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" Ent_KILLZONE *fn_8026b844(EntityManager *self, Record **argp) {
+extern "C" Ent_KILLZONE *EntLoad_KILLZONE(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_KILLZONE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_KILLZONE *o = new (p) Ent_KILLZONE;
-    EntLoad_KILLZONE_helper1(o, (unsigned char)Alliance_GetGroupForType(D_8038ca98, s->alliance, 0x55), s->user_threshold, s->period);
+    Ent_KILLZONE_init(o, (unsigned char)Alliance_GetGroupForType(D_8038ca98, s->alliance, 0x55), s->user_threshold, s->period);
     TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }

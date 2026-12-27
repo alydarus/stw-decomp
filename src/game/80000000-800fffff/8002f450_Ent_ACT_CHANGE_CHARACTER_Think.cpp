@@ -14,7 +14,7 @@ struct Order;
 struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; int new_char_type; };
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Entity_trigger_target_as_self(Order *);
-extern "C" void fn_8001e73c(ActivityData *);
+extern "C" void Activities_StartStand(ActivityData *);
 extern "C" void Character_ChangeType(Character *, int, int);
 static inline void Finish(Order *o) {
     o->order_flags.b1 = 0;
@@ -28,7 +28,7 @@ extern "C" void Think__24Ent_ACT_CHANGE_CHARACTERFv(Order *o) {
     ActivityData *anim = &u->activity.data;
     if (u->activity.data.flags.half.f2) {
         if (anim->id != 2) {
-            fn_8001e73c(anim);
+            Activities_StartStand(anim);
         } else if (!u->anim.flags.b0) {
             Character_ChangeType(u, o->new_char_type, 1);
             Finish(o);

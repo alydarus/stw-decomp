@@ -63,7 +63,7 @@ struct Matrix {
 extern "C" {
 extern u8 sda_m6cbd;
 extern Matrix camera_8044ac18;
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_play(FxHandle *, const Vec4 *);
 void FxHandle_stop(FxHandle *);
 void FxHandle_update(FxHandle *o, const Vec4 *pos);
@@ -73,7 +73,7 @@ static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Positio
 static inline u8 playing(FxHandle *o, SoundVoice *e, const void *id) {
     u8 r = 0;
     if (o == e->owner && id == e->sample) {
-        if (e->delay != 0 || (e->ax && fn_80264810(e))) r = 1;
+        if (e->delay != 0 || (e->ax && SoundVoice_IsPlaying(e))) r = 1;
     }
     return r;
 }

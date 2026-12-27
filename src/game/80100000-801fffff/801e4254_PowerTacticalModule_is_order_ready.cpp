@@ -6,7 +6,7 @@
 
 extern "C" bool attacker_in_front_of(Character *, Character *, float);
 
-extern "C" bool PowerTacticalModule_is_order_ready(PowerTacticalModule *m) {
+extern "C" bool IsOrderReady__19PowerTacticalModuleFv(PowerTacticalModule *m) {
     PowerState *power;
     u8 power_active;
     u8 guard;

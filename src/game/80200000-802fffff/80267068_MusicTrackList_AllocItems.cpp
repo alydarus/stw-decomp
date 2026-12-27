@@ -6,10 +6,15 @@
 #include "match/ctx.h"
 
 extern char D_8033e280[];
-extern char D_8030d320[];
+/* texts of the shared header; they open the strings of this unit at 0x8030d320 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[1] = {
+    ".adp",
+};
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 
 extern "C" void *AllocItems__14MusicTrackListFUi(void *, u32 n)
 {
-    return Memory_Alloc((n * 0x84 + 3) & ~3, D_8033e280, D_8030d320 + 0x177, 0x38, 4);
+    return Memory_Alloc((n * 0x84 + 3) & ~3, D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

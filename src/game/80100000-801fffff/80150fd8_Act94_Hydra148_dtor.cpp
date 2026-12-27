@@ -8,8 +8,8 @@
 #include "include/sound.h"
 extern "C" {
 typedef unsigned short u16; typedef unsigned u32; typedef signed char s8;
-extern "C" u8 fn_80264810(SoundVoice *);
-static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && fn_80264810(v)); }
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
+static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && SoundVoice_IsPlaying(v)); }
 static inline bool Plays(SoundVoice *v, FxHandle *h, void *sample) {
     bool r = false;
     if (h == v->owner && sample == v->sample) r = IsAlive(v);
@@ -28,7 +28,7 @@ extern "C" G *HydraHeads_Get(void);
 extern "C" void FxHandle_stop(H *);
 extern "C" int ScaleDamageForDifficulty(Character *, Character *, int);
 extern "C" void Character_ApplyDamage(void *, int, Character *, int);
-extern "C" void fn_80020e54(void *, Character *, V3 *, int);
+extern "C" void Activities_StartImpactInAirFromWithVelocity(void *, Character *, V3 *, int);
 extern "C" void HydraHeads_RaiseAllHeads(G *);
 extern "C" char __vt__14Act94_Hydra148[];
 extern "C" V4 D_803a8a1c;
@@ -117,7 +117,7 @@ Act94_Hydra148::~Act94_Hydra148() {
         if (owner->char_type == 0x43) v.z = 25.0f;
         if (!owner->flags233.b1) target->flags235.b7 = 0;
         else target->flags235.b7 = 1;
-        fn_80020e54(&target->activity, owner, &v, 0);
+        Activities_StartImpactInAirFromWithVelocity(&target->activity, owner, &v, 0);
     }
     owner->health.attack_state = 0;
     if (special(owner)) HydraHeads_RaiseAllHeads(HydraHeads_Get());

@@ -20,12 +20,12 @@ struct O {
     int held[0x18];
     int timer[0x166];
     char x788[8];
-    int x790;
-    u8 x794;
+    int target;
+    u8 hasTarget;
     char x795[2];
     u8 wanted;
     char x798;
-    u8 x799;
+    u8 debugLines;
     char x79a[0x12];
     u8 howard;    /* command line words, 800dee44 */
     u8 ian;
@@ -39,8 +39,8 @@ extern "C" void DebugMenu_Init(O *o)
     }
     for (int i = 0; i < 0x18; i++)
         o->held[i] = 0;
-    o->x790 = 0;
-    o->x794 = 0;
+    o->target = 0;
+    o->hasTarget = 0;
     if (D_803a7b14.difficulty == 0)
         o->on[0x46 - 0x28] = 1;
     else if (D_803a7b14.difficulty == 1)
@@ -52,6 +52,6 @@ extern "C" void DebugMenu_Init(O *o)
     o->on[0x103 - 0x28] = o->howard;
     o->on[0x5c - 0x28] = o->ian;
     o->on[0x5d - 0x28] = o->ian;
-    o->x799 = 0;
+    o->debugLines = 0;
     o->wanted = 0;
 }

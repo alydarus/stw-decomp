@@ -11,6 +11,6 @@ typedef struct {
     Object_x310_8004059c *stats;
 } Object_8004059c;
 
-s16 Character_GetMaxHealth(Object_8004059c *p) {
+s16 GetMaxHealth__9CharacterFv(Object_8004059c *p) {
     return p->stats->max_health;
 }

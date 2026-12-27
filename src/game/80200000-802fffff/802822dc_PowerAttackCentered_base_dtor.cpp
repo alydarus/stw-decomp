@@ -10,6 +10,8 @@ struct Activity {    /* destructor 0x80022bbc */
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 struct CombatActivity : Activity {    /* vtable 0x80311bc0 */

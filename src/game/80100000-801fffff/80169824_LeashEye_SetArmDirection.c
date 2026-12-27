@@ -5,7 +5,7 @@
 typedef struct { f32 x, y, z, w; } Vec4;
 typedef struct { char p0[0x28]; Vec4 arm_direction; } Object;
 
-void LeashEye_SetArmDirection(Object *o, const Vec4 *v) {
+void SetArmDirection__8LeashEyeFRC4Vec4(Object *o, const Vec4 *v) {
     o->arm_direction.x = v->x;
     o->arm_direction.y = v->y;
     o->arm_direction.z = v->z;

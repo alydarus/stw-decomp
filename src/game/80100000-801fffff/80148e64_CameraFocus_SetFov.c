@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-void CameraFocus_SetFov(CameraFocus *p, f32 f0) {
+void SetFov__11CameraFocusFf(CameraFocus *p, f32 f0) {
     p->fov = f0;
 }

@@ -105,7 +105,7 @@ extern int sda13_m6630;
 void WeaponVolume_world_points_single(int *, V4 *, Mtx *);
 void WeaponVolume_world_points(int *, int, V4 *, Mtx *);
 void FlamethrowerParticle_apply_lift(P *);
-int fn_801c3b10(P *);
+int Flamethrower_GetAlphaStep(P *);
 u32 FlamethrowerParticle_size(P *, u32, f32);
 u32 Rng_range(void *, int, int);
 f32 Rng_float(void *);
@@ -202,7 +202,7 @@ static inline void Fade(Mesh *m, P *p, f32 t) {
   cl[0x140] = 0x80 - (u8) Round(64.0f * t);
   cl[0x141] = 0x80 - (u8) Round(100.0f * t);
   cl[0x142] = 0x80 - (u8) Round(40.0f * t);
-  cl[0x143] += fn_801c3b10(p);
+  cl[0x143] += Flamethrower_GetAlphaStep(p);
 }
 static inline V3 operator*(const V4 &v, f32 k) { return V3(v.x * k, v.y * k, v.z * k); }
 static inline Vtx *vtx(Mesh *m) { return &m->b->v[m->idx]; }

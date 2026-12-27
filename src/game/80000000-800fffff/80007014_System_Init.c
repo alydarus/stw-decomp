@@ -10,7 +10,7 @@ short sda_m7940;
 short sda_m793c;
 int sda_m7938;
 Mat D_8034c040;
-extern const P4 D_802de5d0;
+const P4 D_802de5d0 = { { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } };
 void System_InitOSAndVideo(void *);
 void Aram_Init(void);
 void AXInit(void);

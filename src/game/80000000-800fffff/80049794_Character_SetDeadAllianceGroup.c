@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef struct TargetModule { char p[0x24]; Character *owner; char p28[4]; Character *target; } TargetModule;
 extern unsigned D_8038ca98[];
-extern void fn_800ab484(unsigned *, u8, u8);
+extern void AllianceGroups_MoveMember(unsigned *, u8, u8);
 extern void TargetModule_request_target(TargetModule *, int, int, int);
 extern void Tactics_DropFriendlyTargets(void *);
 static inline unsigned hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
@@ -16,7 +16,7 @@ static inline void team(Character *o, int t) {
     CombatManager *p;
     if (o->alliance_group == t) return;
     o->previous_group = o->alliance_group;
-    fn_800ab484(D_8038ca98, o->alliance_group, t);
+    AllianceGroups_MoveMember(D_8038ca98, o->alliance_group, t);
     o->alliance_group = t;
     if (o->char_type != CT_HYDRA && o->char_type != CT_HYDRA_MOTHERHEAD && o->char_type != CT_HYDRA_HEADLESS_NECK && o->char_type != CT_HYDRA_DECAPITATED_HEAD && o->char_type != CT_HYDRA_MOTHERHEAD_HEADLESS_NECK && o->char_type != CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD && o->char_type != CT_DUMMY_COLLISION && o->char_type != CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE) {
         o->flags235.b1 = D_8038ca98[(u8)t] >> 1;

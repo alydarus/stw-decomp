@@ -1,6 +1,6 @@
 /* 801d5c54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_LADDER_init */
 /* direction, once, condition: 801cf764; bottom, top and the two yaws: match/ladder_climb.h, 8023803c; side_dir, side_step: 80237c50; lock_state: 801d5e4c;
- * number: the loader 8026b290 counts the ladders. x90 (0 or 1) and xe4 are read nowhere. */
+ * number: the loader 8026b290 counts the ladders. unread_90 (0 or 1) and unread_e4 are read nowhere. */
 #include "match/ctx.h"
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct O {
@@ -16,7 +16,7 @@ typedef struct O {
     float yaw;
     float top_yaw;
     float bottom_yaw;
-    int x90;
+    int unread_90;
     int number;
     int lock_state;
     char p9c[0xb0 - 0x9c];
@@ -25,7 +25,7 @@ typedef struct O {
     V4 side_dir;
     char pc8[0xe0 - 0xc8];
     float side_step;
-    float xe4;
+    float unread_e4;
 } O;
 extern float fabsf_ptr(float *);
 extern void Ent_LADDER_calc_entry_side(O *);
@@ -58,12 +58,12 @@ void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, f
     o->bottom.y = d->y;
     o->bottom.z = d->z;
     o->bottom.w = d->w;
-    o->x90 = m;
+    o->unread_90 = m;
     o->side_step = sideStep;
-    o->xe4 = xe4Value;{
+    o->unread_e4 = xe4Value;{
     o->bottom_yaw = o->yaw;
     o->top_yaw = wrap(3.1415927f + o->yaw, 6.2831855f);
-    if (o->x90 != 0 && o->x90 != 1) o->x90 = 1;
+    if (o->unread_90 != 0 && o->unread_90 != 1) o->unread_90 = 1;
     o->number = numberValue;
     o->lock_state = lockState;
     o->text = text;

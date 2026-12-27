@@ -26,11 +26,11 @@ static const char *const pre_pool[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo"
 };
 int Debug_Printf(const char *, ...);
-void fn_8007bb7c(void);
+void Debug_FlushPrint_stub(void);
 typedef struct { ActivityData activity; char p10[0x18 - 0x10]; Character *victim; } T;
 extern void *sda13_m62a8;
 extern char D_803af484[];
-void fn_80020b5c(void *, Character *, int, int, int);
+void Activities_StartImpactAnimFrom(void *, Character *, int, int, int);
 void SoundEvents_PlayOnCharacter(void *, int, Character *);
 void Ares_FlareEffect0(void *, int);
 void PowerAttackCentered_VictimBreaksFree(T *t) {
@@ -47,8 +47,8 @@ void PowerAttackCentered_VictimBreaksFree(T *t) {
         victim->activity.data.flags.half.f4 = 1;
         victim->activity.data.flags.half.f11 = 1;
     }
-    if (t->victim->flags5d0.b2) fn_80020b5c(&t->victim->activity.data.flags.byte.hi, t->activity.owner, 3, 4, 0);
-    else fn_80020b5c(&t->victim->activity.data.flags.byte.hi, t->activity.owner, 3, 3, 0);
+    if (t->victim->flags5d0.b2) Activities_StartImpactAnimFrom(&t->victim->activity.data.flags.byte.hi, t->activity.owner, 3, 4, 0);
+    else Activities_StartImpactAnimFrom(&t->victim->activity.data.flags.byte.hi, t->activity.owner, 3, 3, 0);
     if (t->victim->char_type == CT_ARES && sda13_m62a8) {
         SoundEvents_PlayOnCharacter(D_803af484, 0x8e, t->victim);
         Ares_FlareEffect0(sda13_m62a8, 0x28);
@@ -89,7 +89,7 @@ void PowerAttackCentered_VictimBreaksFree(T *t) {
         } while (index != start);
 
         Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         slot = NULL;
     posted:
         slot->flag = 1;

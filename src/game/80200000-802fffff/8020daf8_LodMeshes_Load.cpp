@@ -72,7 +72,7 @@ struct Character {
     TextureEntry texture;
 };
 extern "C" {
-extern char *D_803396a4[];
+char *D_803396a4[5] = { "0", "1", "2", "3", "4" };
 u8 sda_m74fc;
 int sda_m65f8;
 extern Model D_803debd8;

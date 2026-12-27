@@ -228,14 +228,14 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
         p->has_reverb = 0;
         return arg;
     }
-    if (p->x2a8) {
+    if (p->operation_43) {
         ReverbEntry *d;
         d = sda13_m6d54.push();
         d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
         d->b7 = 0;
         d->b6 = 1;
         d->reverb = 0xff;
-        p->x2a8 = 0;
+        p->operation_43 = 0;
         return arg;
     }
     if (p->has_instance) {
@@ -307,7 +307,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->starts = 1;
                 e->group = p->kind;
                 e->force = p->stop_group[p->kind];
-                e->b2 = p->x1e4 != 0;
+                e->b2 = p->may_restart != 0;
                 e->volume = p->volume;
                 e->priority = p->priority;
                 e->fade_out = p->fade_out;
@@ -316,7 +316,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->no_fade = p->no_fade != 0;
                 e->range_squared = 0.0f;
                 strlen(p->file);
-                MusicTrack_Init(e->priority, e->volume, p->fade_in, p->fade_out, p->delay, &D_803c0d10[sda13_m6d00], p->file, p->chance, p->x2a0, e->flags);
+                MusicTrack_Init(e->priority, e->volume, p->fade_in, p->fade_out, p->delay, &D_803c0d10[sda13_m6d00], p->file, p->chance, p->operation_42, e->flags);
                 e->sound = MusicTrack_PickFile(&D_803c0d10[sda13_m6d00]);
                 if (!p->has_index[p->kind]) {
                     e->index = sda13_m6d24++;
@@ -340,7 +340,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->starts = 1;
                 e->group = p->kind;
                 e->force = p->stop_group[p->kind];
-                e->b2 = p->x1e4 != 0;
+                e->b2 = p->may_restart != 0;
                 e->volume = p->volume;
                 e->priority = p->priority;
                 e->fade_out = p->fade_out;
@@ -350,7 +350,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->range_squared = 0.0f;
                 strlen(p->file);
                 /* ORIGINAL FAULT: the first volume stands where the priority belongs (compare 80186b84). */
-                SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], p->file, p->chance, e->volume, e->volume, p->fade_in, p->fade_out, p->delay, p->x2a0, e->flags, p->x7);
+                SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], p->file, p->chance, e->volume, e->volume, p->fade_in, p->fade_out, p->delay, p->operation_42, e->flags, p->x7);
                 e->sound = SoundTrigger2D_PickSample(&D_803bf8b4[sda_m6d08]);
                 if (!p->has_index[p->kind]) {
                     e->index = sda13_m6d20++;
@@ -374,7 +374,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->starts = 1;
                 e->group = p->kind;
                 e->force = p->stop_group[p->kind];
-                e->b2 = p->x1e4 != 0;
+                e->b2 = p->may_restart != 0;
                 e->volume = p->volume;
                 e->priority = p->priority;
                 e->fade_out = p->fade_out;
@@ -383,7 +383,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
                 e->no_fade = p->no_fade != 0;
                 e->range_squared = p->max_distance * p->max_distance;
                 strlen(p->file);
-                SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->file, p->chance, p->min_distance, p->max_distance, p->priority, p->falloff, p->delay, p->x2a0, p->volume, p->fade_in, p->fade_out, p->flags, p->x7);
+                SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->file, p->chance, p->min_distance, p->max_distance, p->priority, p->falloff, p->delay, p->operation_42, p->volume, p->fade_in, p->fade_out, p->flags, p->x7);
                 e->sound = SoundTrigger_PickSample(&D_803b5e98[sda13_m6d04]);
                 if (!p->has_index[p->kind]) {
                     e->index = sda13_m6d1c++;
@@ -404,7 +404,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
             int v;
             p->new_settings = 0;
             strlen(p->file);
-            SoundDef3D_Init(p->min_distance, p->max_distance, p->doppler, p->priority, p->falloff, p->pitch_low, p->pitch_high, p->volume_low, &D_803afe68[sda13_m6d0c], p->file, p->chance, p->x2a0, p->bank, 0, p->flags, p->volume, p->delay);
+            SoundDef3D_Init(p->min_distance, p->max_distance, p->doppler, p->priority, p->falloff, p->pitch_low, p->pitch_high, p->volume_low, &D_803afe68[sda13_m6d0c], p->file, p->chance, p->operation_42, p->bank, 0, p->flags, p->volume, p->delay);
             if (!p->has_index[p->kind] || p->new_entry) {
                 SampleEntry *d;
                 d = sda13_m6d64.push();
@@ -429,7 +429,7 @@ extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
             int v;
             p->new_settings = 0;
             strlen(p->file);
-            SoundDef2D_Init(p->doppler, p->priority, p->pitch_low, p->pitch_high, p->volume_low, p->volume, p->delay, &D_803b55f4[sda13_m6d10], p->file, p->chance, p->x2a0, p->bank, 0, p->flags);
+            SoundDef2D_Init(p->doppler, p->priority, p->pitch_low, p->pitch_high, p->volume_low, p->volume, p->delay, &D_803b55f4[sda13_m6d10], p->file, p->chance, p->operation_42, p->bank, 0, p->flags);
             if (!p->has_index[p->kind] || p->new_entry) {
                 SampleEntry *d;
                 d = sda13_m6d64.push();

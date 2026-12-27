@@ -12,6 +12,6 @@ struct V4;
 struct Item { char p0[0x10]; const V4 *position; char p14[0x1a98 - 0x14]; };
 struct Object { char p0[0xc]; Array<Item> items; };
 
-extern "C" void PriestessBallPool_SetPosition(Object *o, int i, const V4 *position) {
+extern "C" void SetPosition__17PriestessBallPoolFiPC2V4(Object *o, int i, const V4 *position) {
     o->items[i].position = position;
 }

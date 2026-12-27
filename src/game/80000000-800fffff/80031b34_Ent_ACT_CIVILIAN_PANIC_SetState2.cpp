@@ -5,8 +5,8 @@
 
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned u32;
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
-static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && fn_80264810(v)); }
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
+static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && SoundVoice_IsPlaying(v)); }
 static inline bool Plays(SoundVoice *v, FxHandle *h, void *sample) {
     bool r = false;
     if (h == v->owner && sample == v->sample) r = IsAlive(v);
@@ -20,7 +20,7 @@ struct H : FxHandle {
     }
 };
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
-extern "C" void fn_801806ac(void *, void *);
+extern "C" void FxHandle_attach(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 struct O { char p[0x20]; Character *owner; char q[0x6c - 0x24]; int state, prev_state; char r[0x78 - 0x74]; H h; };
 extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState2(O *o) {
@@ -30,7 +30,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState2(O *o) {
     if (!o->h.valid()) {
         void *r = SoundTables_PickCharacterSound(o->owner, 0x34);
         if (r) {
-            fn_801806ac(&o->h, r);
+            FxHandle_attach(&o->h, r);
             FxHandle_play(&o->h, &o->owner->pos);
         }
     }

@@ -12,18 +12,24 @@ typedef struct { char p[0x3c]; int names; } X;
 typedef struct { int name; u32 number; int character_limit; int characters_kept_free; int path_budget; int target_budget; int walk_budget; } T;
 typedef struct { char p[0x1c]; u32 checkpoint; } G;
 typedef struct C C;
-extern char D_8033e328[], D_8030daf8[];
+extern char D_8033e328[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern G D_803a7b14;
 extern C *sda_m602c, *sda_m6030;
 extern C *Memory_Alloc(int, void *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, void * heap, char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
 struct Ent_CHECKPOINT : Shared_Ent_CHECKPOINT { Ent_CHECKPOINT(); };
 extern void init__14Ent_CHECKPOINTFRC4Info(C *, T *);
-C *fn_8026ea54(X *o, Y *y) {
+C *EntLoad_CHECKPOINT(X *o, Y *y) {
     C *c;
     Q *a = y->record;
     T t;
-    c = (C *)new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_CHECKPOINT;
+    c = (C *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CHECKPOINT;
     t.name = o->names + a->name;
     t.number = a->number;
     t.character_limit = a->character_limit;

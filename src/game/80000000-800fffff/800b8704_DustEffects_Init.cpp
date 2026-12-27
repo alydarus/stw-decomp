@@ -41,7 +41,7 @@ void *__construct_new_array(void *, void *, void *, int, u32);
 void Memory_Free(void *);
 void Add__8NeedListFRC1E(M *, L *);
 void Fill__11SpriteStoreFRC8NeedList(void *, M *);
-void fn_800b9c28(void *, void *, void *);
+void Sprite_Alloc(void *, void *, void *);
 void __construct_array(void *, void (*)(void *), void *, int, int);
 f32 Rng_float(void *);
 V4c *V3_RotateY(const V4c &, f32);
@@ -126,7 +126,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     for (k = 0; k < o->x4; k++) {
         j = k;
         sz = j * 0x20;
-        fn_800b9c28(o->x8 + sz, o->sprites, o->sheet);
+        Sprite_Alloc(o->x8 + sz, o->sprites, o->sheet);
         o->xc[j] = o->x8 + sz;
     }
     __construct_array(a1, __ct__4Vec4Fv, 0, 0x10, 0x10);
@@ -235,3 +235,5 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
         m.q = 0;
     }
 }
+
+const K sda2_m6a28 = { "app_smoke", 1 };

@@ -5,7 +5,13 @@
 #pragma exceptions off
 struct UNI_STRING { char p[4]; UNI_STRING(); };
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
-extern "C" char D_80323258[], D_802fa548[];
+extern "C" char D_80323258[];
+/* texts of the shared header; they open the strings of this unit at 0x802fa548 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[10] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/",
+};
 struct Base {
     int x0, x4, x8;
     virtual ~Base();                  /* 0x800f5024 */
@@ -26,5 +32,5 @@ MenuActions::MenuActions() {
     x1c = 0;
     x20 = 8;
     x24 = 0;
-    x14 = (int *)Memory_Alloc((x20 * 4 + 3) & ~3, D_80323258, D_802fa548 + 0x189, 0x38, 4);
+    x14 = (int *)Memory_Alloc((x20 * 4 + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

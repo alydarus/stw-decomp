@@ -24,8 +24,9 @@
    go through it (DOL 8013001c..30: li r6,0 then stb to 0, 4 and 9 of r6). Xbox: the ring post 0x6ebc0 returns 0
    when full (0x6ec0d..1a) and 0xb3aa9..b3aae store through the result without a test. No guard is added. */
 #include "match/ctx.h"
-extern char D_802faf88[];
-#define NOTE_RING_TEXT (D_802faf88 + 0x172)
+/* texts of the shared header; they open the strings of this unit at 0x802faf88 */
+#include "include/shared/pixel_format_names.h"
+#define NOTE_RING_TEXT ("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n")
 #include "include/game/combat_note_ring.h"
 
 namespace {

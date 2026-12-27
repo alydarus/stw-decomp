@@ -23,7 +23,7 @@ typedef struct CameraOrbit {
     u8 stopped[4];              /* 0x0c */
     f32 pos_x, pos_y, pos_z, pos_w;     /* 0x10 */
     struct Camera *camera;      /* 0x20 */
-    u8 x24;                     /* 0 at the start, no reader found */
+    u8 unread_24;                     /* 0 at the start, no reader found */
     u8 turn_behind_requested;   /* 0x25 801f3228 asks, 801f36a0 turns */
     u8 disturbed;               /* 0x26 the target or the player has moved the eye in this frame (801f172c, 801f1b04) */
     u8 hold_offset;             /* 0x27 801f1c34 */

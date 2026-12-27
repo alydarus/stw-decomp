@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct Dir { char name[0x14]; } Dir;
-extern char D_803C6268[];
+char D_803C6268[24];
 extern u32 strlen(const char *);             /* strlen */
 extern void memset(void *, int, u32);        /* memset */
 extern void LevelPak_Open(void);

@@ -20,11 +20,15 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 /* vtable 80311b48 */
 struct Actb8_Thrown : Activity {
     virtual ~Actb8_Thrown();
+    virtual void Update();
+    virtual void AnimEnded();
 };
 Actb8_Thrown::~Actb8_Thrown() {
     owner->flags233.b1 = 1;

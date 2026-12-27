@@ -4,6 +4,6 @@
 
 extern u16 D_80477c8c;
 
-int MenuItem_GetWidth(void) {
+int GetWidth__8MenuItemFv(void) {
     return D_80477c8c - 0x40;
 }

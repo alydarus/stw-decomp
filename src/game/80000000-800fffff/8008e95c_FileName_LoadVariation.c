@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { char b0, b1, b2, b3; char name[0x100]; u8 b104; u8 b105; } R;
 typedef struct { char p[0x100]; u8 cnt[1]; } O;
-extern char D_8031ad00[];
+extern char D_8031ad00[][64];
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern int sprintf(char *, const char *, ...);
@@ -31,10 +31,15 @@ int FileName_LoadVariation(char *o, int i, R *r) {
         return 0;
     }
     strcpy(r->name, o);
-    strcat(r->name, D_8031ad00 + (i << 6));
+    strcat(r->name, D_8031ad00[i]);
     sprintf(buf, "variation_%d\\", q->cnt[0]);
     strcat(r->name, buf);
     DisplayAttributes_Load(o, r);
     r->b104 = 1;
     return 1;
 }
+
+/* the folders of the parts of a character */
+char D_8031ad00[9][64] = {
+    "sword\\", "spear\\", "axe\\", "twin\\", "bow\\", "shield\\", "bow_in_use\\", "twin\\", "body\\",
+};

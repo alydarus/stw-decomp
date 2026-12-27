@@ -38,7 +38,7 @@ struct Skeleton {
 
 
 extern "C" {
-extern void *sda_m7538;
+void *sda_m7538;
 void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
 void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *from);
 double sin(double);

@@ -27,7 +27,7 @@ struct PackedFile {
     char *cur;
 };
 /* the buffer is empty again: base and limit are moved back by the part already used */
-extern "C" int PackedFile_Flush(PackedFile *f) {
+extern "C" int Flush__10PackedFileFv(PackedFile *f) {
     int used = f->cur - f->base;
     f->record->dvdOffset = used;
     f->record->streamOffset = used;

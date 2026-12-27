@@ -12,12 +12,19 @@ struct Arr {
     s32 x4;
 };
 
-extern char D_8033c208[];
-extern char D_8030a168[];
+char D_8033c208[] = "entity_classes_squads.cpp";
+/* texts of the shared header; they open the strings of this unit at 0x8030a168 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[21] = {
+    "squad activities", ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on",
+    ".ladder_off", ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up",
+    ".limiter_limit_down", ".remove", ".unreachable_on", ".unreachable_off", ".open", ".close",
+};
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 
 extern "C" void ActivityArray_Alloc(Arr *a, s32 n, const char *)
 {
-    a->x0 = (Activity_802341ec **)Memory_Alloc(n * sizeof(Activity_802341ec *), D_8033c208, D_8030a168 + 0x257, 0x38, 4);
+    a->x0 = (Activity_802341ec **)Memory_Alloc(n * sizeof(Activity_802341ec *), D_8033c208, "GC_HW2_Release_Prefix.h", 0x38, 4);
     a->x4 = n;
 }

@@ -64,7 +64,7 @@ extern void SpriteManager_Init(char *);
 extern void ModelDatabase_LoadFlipbooks(void *);
 extern void ModelDatabase_LoadRigidBodies(void *);
 extern void ModelDatabase_LoadInstancedGeometry(void *);
-extern void fn_8003c820(void *, u32, char *);
+extern void PoseCache_array_alloc(void *, u32, char *);
 extern void NameArray_Alloc(void *, u32, char *);
 extern void EntityPointerArray_Alloc(void *, u32, char *);
 extern void StaticGeometryNode_Relocate(M *, char *, char *);
@@ -189,7 +189,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     ModelDatabase_LoadInstancedGeometry(m->instancedGeometry);
     m->staticGeometry = p + ((u32 *)p)[3];
     u32 n3 = *(u32 *)&p[roundup(sda_m7f34)];
-    fn_8003c820(sda_m75a0, n3, &D_802ec9e0[0x336]);    /* "static geometry master settings" */
+    PoseCache_array_alloc(sda_m75a0, n3, &D_802ec9e0[0x336]);    /* "static geometry master settings" */
     NameArray_Alloc(&sda_m7598, n3, &D_802ec9e0[0x356]);    /* "static geometry master names" */
     EntityPointerArray_Alloc(sda_m7590, n3, &D_802ec9e0[0x373]);    /* "static geometry master entities" */
     {

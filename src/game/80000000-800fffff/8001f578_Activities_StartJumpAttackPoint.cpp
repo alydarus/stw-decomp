@@ -4,9 +4,9 @@
 struct B { int a, b, c; };
 struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; void *character; };
 extern "C" void Act24_JumpAttack_ctor(T *, void *, void *, void *, int);
-extern "C" void fn_80022bb8(T *, int);
+extern "C" void Activity_OnStarted_stub(T *, int);
 extern "C" void Activities_StartJumpAttackPoint(T *t, void *p1, int p2) {
     if (t) t->d0(1);
     if (t) Act24_JumpAttack_ctor(t, t->character, 0, p1, p2);
-    fn_80022bb8(t, 1);
+    Activity_OnStarted_stub(t, 1);
 }

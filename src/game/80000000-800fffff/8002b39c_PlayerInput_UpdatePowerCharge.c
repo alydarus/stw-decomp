@@ -20,7 +20,7 @@ extern u8 PowerState_is_power_ready(PowerState *);
 extern void PowerState_start_guard(PowerState *);
 extern u8 Pad_PowerButtonHeld(int);
 extern u8 PlayerProgress_HasPowerAttack(void *, int);
-extern u8 fn_80264810(SoundVoice *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern void SoundSystem_PlayAt(int, void *, int);
 extern void FxHandle_play(FxHandle *, void *);
 extern void FxHandle_stop(FxHandle *);
@@ -32,7 +32,7 @@ static inline u8 vok(FxHandle *s) {
         void *id = s->sample;
         u8 r = 0;
         if (s == v->owner && id == v->sample) {
-            if (v->delay || (v->ax && fn_80264810(v))) r = 1;
+            if (v->delay || (v->ax && SoundVoice_IsPlaying(v))) r = 1;
         }
         return r;
     }

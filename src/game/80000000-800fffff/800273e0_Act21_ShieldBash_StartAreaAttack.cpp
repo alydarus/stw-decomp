@@ -37,7 +37,7 @@ struct Ctl {
 };
 
 extern "C" {
-extern f32 sda_m7fb8;
+f32 sda_m7fb8 = 0.5f;
 extern char D_8038d6b8[];
 void AreaAttack_Start(void *, const V4 *, Character *, int, V4 *, u16);
 void Act21_ShieldBash_StartAreaAttack(Ctl *c);

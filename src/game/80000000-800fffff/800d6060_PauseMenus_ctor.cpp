@@ -40,30 +40,66 @@ extern "C" void SpriteManager_NewKeySetOfKind(char *, SpriteSlot *, int);
 /* a menu: the screen it goes back to, its lines (800d3bdc); PositionMenu: 800d4f24 */
 struct Menu { char p0[4]; SpriteSlot *slot; u32 index; char pc[0x2c - 0xc]; Menu(Menu *back, MenuItem **items, u8 count); };
 struct PositionMenu : Menu { char p2c[0x34 - 0x2c]; PositionMenu(Menu *back); };
-/* The lines. Class tables: MenuItem 8031c3d0, MenuGap 8031c220, MenuObjectiveText 8031c328, MenuListBox 8031c280,
-   MenuText 8031c360, MenuVolume 8031c2f0, MenuChoice 8031c2b8. */
-struct MenuItem { MenuItem() {} virtual ~MenuItem(); };
+/* The lines. Class tables: MenuItem 8031c3d0, MenuGap 8031c220, MenuCaption 8031c328, MenuScrollBox 8031c280,
+   MenuButton 8031c360, MenuSlider 8031c2f0, MenuChoice 8031c2b8. */
+#include "include/shared/menu_item.h"
 struct MenuLine : MenuItem { char p4[0x10]; SpriteSlot *slot; u32 index; };
-struct MenuGap : MenuItem { char p4[0x10]; virtual ~MenuGap(); MenuGap() { } };
+struct MenuGap : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d888c */
+    virtual void Hide();                          /* 800d8890 */
+    virtual unsigned int GetWidth();              /* 800d8894 */
+    char p4[0x10]; MenuGap() { } };
 /* 800d2064 draws it */
-struct MenuObjectiveText : MenuItem { virtual ~MenuObjectiveText(); char p4[0x10]; float scale; char *text; int text_handle;
-    MenuObjectiveText() { text_handle = -1; scale = 18.0f; text = 0; } };
+struct MenuCaption : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d2064 */
+    virtual void Hide();                          /* 800d2134 */
+    virtual unsigned int GetHeight();             /* 800d88b4 */
+    char p4[0x10]; float scale; char *text; int text_handle;
+    MenuCaption() { text_handle = -1; scale = 18.0f; text = 0; } };
 /* 800d3568 draws the lines from the first one until the height is used up */
-struct MenuListBox : MenuItem { virtual ~MenuListBox(); char p4[0x18]; int height; u8 count; char p21[3]; OwnedLines lines; u8 first; char p2d[0x13];
-    MenuListBox(int most) { IntArray_Allocate(&lines, most, "UI option scroll box items"); height = 0xc0; count = 0; first = 0; } };
+struct MenuScrollBox : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d3568 */
+    virtual void Hide();                          /* 800d3948 */
+    virtual int CanLeaveUp();                     /* 800d3a44 */
+    virtual int CanLeaveDown();                   /* 800d3ab8 */
+    virtual int IsSelectable();                   /* 800d3b30 */
+    virtual unsigned int GetHeight();             /* 800d889c */
+    virtual unsigned int GetMarkerOffset();       /* 800d3ba8 */
+    char p4[0x18]; int height; u8 count; char p21[3]; OwnedLines lines; u8 first; char p2d[0x13];
+    MenuScrollBox(int most) { IntArray_Allocate(&lines, most, "UI option scroll box items"); height = 0xc0; count = 0; first = 0; } };
 /* a text; can_select: the marker stops at it, select: called then */
-struct MenuText : MenuItem { virtual ~MenuText(); char p4[0x10]; u8 can_select; char p15[3]; char *text; int text_handle; void *select;
-    MenuText(char *line, u8 selectable, void (*callback)(void)) { text = line; can_select = selectable; text_handle = -1; select = (void *)callback; } };
+struct MenuButton : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d1e4c */
+    virtual void Hide();                          /* 800d1f14 */
+    virtual void Select();                        /* 800d1f58 */
+    virtual int IsSelectable();                   /* 800d88d8 */
+    virtual unsigned int GetWidth();              /* 800d1f80 */
+    char p4[0x10]; u8 can_select; char p15[3]; char *text; int text_handle; void *select;
+    MenuButton(char *line, u8 selectable, void (*callback)(void)) { text = line; can_select = selectable; text_handle = -1; select = (void *)callback; } };
 /* a volume from 0 to most in steps of step, with a sound while it changes (800d2bbc, 800d2cdc) */
-struct MenuVolume : MenuItem { virtual ~MenuVolume(); char p4[0x18]; char *title; int title_handle; char *value; u8 most; u8 step; char p2a[0x12];
+struct MenuSlider : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d2194 */
+    virtual void Hide();                          /* 800d2b34 */
+    virtual void Left();                          /* 800d2bbc */
+    virtual void Right();                         /* 800d2cdc */
+    virtual int IsSelectable();                   /* 800d88ac */
+    virtual void Cancel();                        /* 800d2184 */
+    char p4[0x18]; char *title; int title_handle; char *value; u8 most; u8 step; char p2a[0x12];
     int sound; int sound_set; u8 b44 : 1; u8 r44 : 7; char p45[3]; int x48;
-    MenuVolume(char *line, int option) {
+    MenuSlider(char *line, int option) {
         value = D_803a7ed0 + option; sound = 0; sound_set = 0; b44 = 0; x48 = 0; title = line; title_handle = -1; most = 0xff; step = 0x11;
         SetSound(SoundTables_Pick2D(0x5a, 0));
     }
     void SetSound(void *effect) { if (effect) FxHandle2D_attach(&sound, effect); } };
 /* a choice between count texts (800d32cc, 800d3418) */
-struct MenuChoice : MenuItem { virtual ~MenuChoice(); char p4[0x18]; char *title; int title_handle; char **names; int name_handle; u8 count; char p2d[3];
+struct MenuChoice : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d2e10 */
+    virtual void Hide();                          /* 800d3200 */
+    virtual void Left();                          /* 800d32cc */
+    virtual void Right();                         /* 800d3418 */
+    virtual int IsSelectable();                   /* 800d88a4 */
+    virtual void Cancel();                        /* 800d2e00 */
+    char p4[0x18]; char *title; int title_handle; char **names; int name_handle; u8 count; char p2d[3];
     char *selected; char p34[4];
     MenuChoice(char *line, int option, char **texts, u8 most) { selected = D_803a7ed0 + option; title = line; names = texts; count = most; title_handle = -1; name_handle = -1; } };
 /* the options the menu changes, as offsets in 803a7ed0 (800d8450 turns the first four into volumes) */
@@ -128,7 +164,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     IntArray_Allocate(&menu->pause_lines, 0xc, 0);
     {
         MenuItem **line = &menu->pause_lines.items[i++];
-        *line = menu->objective_text = new MenuObjectiveText;
+        *line = menu->objective_text = new MenuCaption;
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
@@ -136,7 +172,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
-        *line = menu->objectives = new MenuListBox(0x14);
+        *line = menu->objectives = new MenuScrollBox(0x14);
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
@@ -144,29 +180,29 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
-        *line = menu->pause_title = new MenuText(TextManager_GetText(D_80361bf8, PAUSED, 0), 0, PauseMenus_NoAction);
+        *line = menu->pause_title = new MenuButton(TextManager_GetText(D_80361bf8, PAUSED, 0), 0, PauseMenus_NoAction);
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
         *line = menu->gap;
     }
-    menu->x44 = 0;
+    menu->unread_44 = 0;
     {
         MenuItem **line = &menu->pause_lines.items[i++];
-        *line = menu->resume = new MenuText(TextManager_GetText(D_80361bf8, RESUME_GAME, 0), 1, PauseMenus_Resume);
+        *line = menu->resume = new MenuButton(TextManager_GetText(D_80361bf8, RESUME_GAME, 0), 1, PauseMenus_Resume);
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
-        *line = menu->show_commands = new MenuText(TextManager_GetText(D_80361bf8, OPTION_COMMAND_SCREEN, 0), 1, PauseMenus_OpenCommands);
+        *line = menu->show_commands = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_COMMAND_SCREEN, 0), 1, PauseMenus_OpenCommands);
     }
     {
         MenuItem **line = &menu->pause_lines.items[i++];
-        *line = menu->show_options = new MenuText(TextManager_GetText(D_80361bf8, OPTION_OPTION_SCREEN, 0), 1, PauseMenus_OpenOptions);
+        *line = menu->show_options = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_OPTION_SCREEN, 0), 1, PauseMenus_OpenOptions);
     }
     if (sda_m7010 == 3) {
         {
             MenuItem **line = &menu->pause_lines.items[i++];
-            *line = menu->restart = new MenuText(TextManager_GetText(D_80361bf8, RESTART_ARENA, 0), 1, PauseMenus_OpenRestart);
+            *line = menu->restart = new MenuButton(TextManager_GetText(D_80361bf8, RESTART_ARENA, 0), 1, PauseMenus_OpenRestart);
         }
     } else {
         menu->restart = 0;
@@ -175,7 +211,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
         if (sda13_m7508 != 0x1e && sda13_m7508 != 0x1f) {
             {
                 MenuItem **line = &menu->pause_lines.items[i++];
-                *line = menu->exit = new MenuText(TextManager_GetText(D_80361bf8, OPTION_EXIT, 0), 1, PauseMenus_OpenExit);
+                *line = menu->exit = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_EXIT, 0), 1, PauseMenus_OpenExit);
             }
         } else {
             menu->exit = 0;
@@ -183,7 +219,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     } else {
         {
             MenuItem **line = &menu->pause_lines.items[i++];
-            *line = menu->exit = new MenuText(TextManager_GetText(D_80361bf8, OPTION_EXIT_SINGLE, 0), 1, PauseMenus_OpenExit);
+            *line = menu->exit = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_EXIT_SINGLE, 0), 1, PauseMenus_OpenExit);
         }
     }
     menu->pause_menu = new Menu(0, menu->pause_lines.items, i);
@@ -191,7 +227,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     i = 0;
     {
         MenuItem **line = &menu->options_lines.items[i++];
-        *line = menu->options_title = new MenuText(TextManager_GetText(D_80361bf8, OPTIONS_TITLE, 0), 0, PauseMenus_NoAction);
+        *line = menu->options_title = new MenuButton(TextManager_GetText(D_80361bf8, OPTIONS_TITLE, 0), 0, PauseMenus_NoAction);
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
@@ -203,19 +239,19 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
-        *line = menu->effect_volume = new MenuVolume(TextManager_GetText(D_80361bf8, OPTION_EFFECT, 0), EFFECT_VOLUME);
+        *line = menu->effect_volume = new MenuSlider(TextManager_GetText(D_80361bf8, OPTION_EFFECT, 0), EFFECT_VOLUME);
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
-        *line = menu->voice_volume = new MenuVolume(TextManager_GetText(D_80361bf8, OPTION_VOICE, 0), VOICE_VOLUME);
+        *line = menu->voice_volume = new MenuSlider(TextManager_GetText(D_80361bf8, OPTION_VOICE, 0), VOICE_VOLUME);
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
-        *line = menu->music_volume = new MenuVolume(TextManager_GetText(D_80361bf8, OPTION_MUSIC, 0), MUSIC_VOLUME);
+        *line = menu->music_volume = new MenuSlider(TextManager_GetText(D_80361bf8, OPTION_MUSIC, 0), MUSIC_VOLUME);
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
-        *line = menu->cutscene_volume = new MenuVolume(TextManager_GetText(D_80361bf8, OPTION_CUTSCENE, 0), CUTSCENE_VOLUME);
+        *line = menu->cutscene_volume = new MenuSlider(TextManager_GetText(D_80361bf8, OPTION_CUTSCENE, 0), CUTSCENE_VOLUME);
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
@@ -255,14 +291,14 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     }
     {
         MenuItem **line = &menu->options_lines.items[i++];
-        *line = menu->options_back = new MenuText(TextManager_GetText(D_80361bf8, OPTION_COMMAND_BACK, 0), 1, PauseMenus_BackToPause);
+        *line = menu->options_back = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_COMMAND_BACK, 0), 1, PauseMenus_BackToPause);
     }
     menu->options_menu = new Menu(menu->pause_menu, menu->options_lines.items, i);
     IntArray_Allocate(&menu->commands_lines, 7, 0);
     i = 0;
     {
         MenuItem **line = &menu->commands_lines.items[i++];
-        *line = menu->commands_title = new MenuText(TextManager_GetText(D_80361bf8, OPTION_COMMAND_LIST, 0), 0, PauseMenus_NoAction);
+        *line = menu->commands_title = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_COMMAND_LIST, 0), 0, PauseMenus_NoAction);
     }
     {
         MenuItem **line = &menu->commands_lines.items[i++];
@@ -274,7 +310,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     }
     {
         MenuItem **line = &menu->commands_lines.items[i++];
-        *line = menu->commands = new MenuListBox(0x32);
+        *line = menu->commands = new MenuScrollBox(0x32);
     }
     {
         MenuItem **line = &menu->commands_lines.items[i++];
@@ -286,26 +322,26 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
     }
     {
         MenuItem **line = &menu->commands_lines.items[i++];
-        *line = menu->commands_back = new MenuText(TextManager_GetText(D_80361bf8, OPTION_COMMAND_BACK, 0), 1, PauseMenus_BackToPause);
+        *line = menu->commands_back = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_COMMAND_BACK, 0), 1, PauseMenus_BackToPause);
     }
     menu->commands_menu = new Menu(menu->pause_menu, menu->commands_lines.items, i);
     IntArray_Allocate(&menu->restart_lines, 4, 0);
     i = 0;
     {
         MenuItem **line = &menu->restart_lines.items[i++];
-        *line = menu->progress_lost = new MenuText(TextManager_GetText(D_80361bf8, PROGRESS_LOST_WARNING, 0), 0, PauseMenus_NoAction);
+        *line = menu->progress_lost = new MenuButton(TextManager_GetText(D_80361bf8, PROGRESS_LOST_WARNING, 0), 0, PauseMenus_NoAction);
     }
     {
         MenuItem **line = &menu->restart_lines.items[i++];
-        *line = menu->restart_question = new MenuText(TextManager_GetText(D_80361bf8, RESTART_ARENA_CONFIRM, 0), 0, PauseMenus_NoAction);
+        *line = menu->restart_question = new MenuButton(TextManager_GetText(D_80361bf8, RESTART_ARENA_CONFIRM, 0), 0, PauseMenus_NoAction);
     }
     {
         MenuItem **line = &menu->restart_lines.items[i++];
-        *line = menu->restart_no = new MenuText(TextManager_GetText(D_80361bf8, OPTION_NO, 0), 1, PauseMenus_CancelRestart);
+        *line = menu->restart_no = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_NO, 0), 1, PauseMenus_CancelRestart);
     }
     {
         MenuItem **line = &menu->restart_lines.items[i++];
-        *line = menu->restart_yes = new MenuText(TextManager_GetText(D_80361bf8, OPTION_YES, 0), 1, PauseMenus_ConfirmRestart);
+        *line = menu->restart_yes = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_YES, 0), 1, PauseMenus_ConfirmRestart);
     }
     menu->restart_menu = new Menu(menu->pause_menu, menu->restart_lines.items, i);
     i = 0;
@@ -317,28 +353,28 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
         }
         {
             MenuItem **line = &menu->exit_lines.items[i++];
-            *line = menu->exit_question = new MenuText(TextManager_GetText(D_80361bf8, OPTION_REALLY_EXIT_SINGLE, 0), 0, PauseMenus_NoAction);
+            *line = menu->exit_question = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_REALLY_EXIT_SINGLE, 0), 0, PauseMenus_NoAction);
         }
     } else if (sda_m7010 == 4) {
         IntArray_Allocate(&menu->exit_lines, 3, 0);
         {
             MenuItem **line = &menu->exit_lines.items[i++];
-            *line = menu->exit_question = new MenuText(TextManager_GetText(D_80361bf8, OPTION_REALLY_EXIT_SINGLE, 0), 0, PauseMenus_NoAction);
+            *line = menu->exit_question = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_REALLY_EXIT_SINGLE, 0), 0, PauseMenus_NoAction);
         }
     } else {
         IntArray_Allocate(&menu->exit_lines, 3, 0);
         {
             MenuItem **line = &menu->exit_lines.items[i++];
-            *line = menu->exit_question = new MenuText(TextManager_GetText(D_80361bf8, OPTION_REALLY_EXIT, 0), 0, PauseMenus_NoAction);
+            *line = menu->exit_question = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_REALLY_EXIT, 0), 0, PauseMenus_NoAction);
         }
     }
     {
         MenuItem **line = &menu->exit_lines.items[i++];
-        *line = menu->exit_no = new MenuText(TextManager_GetText(D_80361bf8, OPTION_NO, 0), 1, PauseMenus_BackToPause);
+        *line = menu->exit_no = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_NO, 0), 1, PauseMenus_BackToPause);
     }
     {
         MenuItem **line = &menu->exit_lines.items[i++];
-        *line = menu->exit_yes = new MenuText(TextManager_GetText(D_80361bf8, OPTION_YES, 0), 1, PauseMenus_ConfirmExit);
+        *line = menu->exit_yes = new MenuButton(TextManager_GetText(D_80361bf8, OPTION_YES, 0), 1, PauseMenus_ConfirmExit);
     }
     menu->exit_menu = new Menu(menu->pause_menu, menu->exit_lines.items, i);
     menu->position_menu = new PositionMenu(menu->options_menu);

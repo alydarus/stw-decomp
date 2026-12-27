@@ -11,7 +11,7 @@
 #include "include/shared/character.h"
 
 extern "C" {
-extern f32 sda_m7f78;
+f32 sda_m7f78 = -7.0f;
 f32 fabsf_ptr(f32 *v);
 void Activities_StartStandAirborne(ActivitySlot *m, V4 *at);
 u8 Character_WillSlideOff(Character *f, f32 *h, V4 *at, f32 reach, f32 drop);

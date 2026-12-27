@@ -48,7 +48,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void TriggerArea_set_boxes(void *, int, void *);
-extern "C" void EntLoad_SPATIAL_TRIGGER_helper1(void *, V *, int);
+extern "C" void TriggerArea_InitFromRecord(void *, V *, int);
 struct Record {
     char p0[0x38];
     int box_count;
@@ -73,7 +73,7 @@ struct LoadContext {
     char p4[4];
     int index;    /* 80067ad0 stores the number of the record here */
 };
-extern "C" Ent_SPATIAL_TRIGGER *fn_8026bcc8(EntityManager *self, LoadContext *context) {
+extern "C" Ent_SPATIAL_TRIGGER *EntLoad_SPATIAL_TRIGGER(EntityManager *self, LoadContext *context) {
     Record *s = context->record;
     void *p = operator new(sizeof(Ent_SPATIAL_TRIGGER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_SPATIAL_TRIGGER *o = new (p) Ent_SPATIAL_TRIGGER;
@@ -86,7 +86,7 @@ extern "C" Ent_SPATIAL_TRIGGER *fn_8026bcc8(EntityManager *self, LoadContext *co
     v.f = s->condition;
     v.g = self->names + s->name;
     v.h = s->alliance_group;
-    EntLoad_SPATIAL_TRIGGER_helper1(o, &v, self->names);
+    TriggerArea_InitFromRecord(o, &v, self->names);
     TriggerArea_set_boxes(o, s->box_count, self->data + s->boxes);
     return o;
 }

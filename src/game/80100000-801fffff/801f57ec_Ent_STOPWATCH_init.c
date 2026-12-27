@@ -26,7 +26,7 @@ typedef struct {
 
 extern StopwatchStrings D_80303490;
 extern void PtrArray_Alloc_character(float **, int, char *);
-extern void fn_8006b7dc(void ***, int, char *);
+extern void IndexArray_Alloc(void ***, int, char *);
 extern void Sound_BuildEffectList(char *, Effect **, u32 *);
 
 void set__13Ent_STOPWATCHFPvPvbff(Ent_STOPWATCH *watch, float *times, void **targets, u8 countDown, float length, float flashThreshold) {
@@ -40,7 +40,7 @@ void set__13Ent_STOPWATCHFPvPvbff(Ent_STOPWATCH *watch, float *times, void **tar
         if (targets[i]) count++;
     }
     PtrArray_Alloc_character(&watch->times, count, D_80303490.times);
-    fn_8006b7dc(&watch->targets, count, D_80303490.targets);
+    IndexArray_Alloc(&watch->targets, count, D_80303490.targets);
     for (j = 0, i = 0; i < 26; i++) {
         if (targets[i]) {
             watch->times[j] = times[i];

@@ -62,7 +62,7 @@ struct LoadContext {
     char p4[4];
     int index;    /* 80067ad0 stores the number of the record here */
 };
-extern "C" Ent_SOUND_INSTANCE *fn_8026bb88(EntityManager *self, LoadContext *context) {
+extern "C" Ent_SOUND_INSTANCE *EntLoad_SOUND_INSTANCE(EntityManager *self, LoadContext *context) {
     Record *s = context->record;
     void *p = operator new(sizeof(Ent_SOUND_INSTANCE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_SOUND_INSTANCE *o = new (p) Ent_SOUND_INSTANCE;

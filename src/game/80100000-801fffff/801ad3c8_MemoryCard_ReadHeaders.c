@@ -3,10 +3,10 @@
 typedef struct { char p[0x10]; unsigned char a, b, c; char q[0x20 - 0x13]; } Ent;
 typedef struct { int w[6]; } S;
 Ent D_803c7588[6];
-extern S D_80301630;
+const S D_80301630 = { { -0x7fc38a78, -0x7fc38a58, -0x7fc38a38, -0x7fc38a18, -0x7fc389f8, -0x7fc389d8 } };
 typedef void (*CardDone)(int);
 CardDone sda13_m699c;
-extern int sda_m6998;
+int sda_m6998;
 extern void GcMemoryCard_ReadHeaders(S *);
 void MemoryCard_ReadHeaders(CardDone v) {
     int i;

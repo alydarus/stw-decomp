@@ -19,7 +19,7 @@ static inline void scan(O *l, E *e) {
         }
     }
 }
-void SampledEffectPool_Stop(O *o, int k) {
+void Stop__17SampledEffectPoolFi(O *o, int k) {
     E *e = &o->emitter[k];
     while (e->prev) e = e->prev;
     while (e) {

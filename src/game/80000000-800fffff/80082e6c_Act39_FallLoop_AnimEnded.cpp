@@ -6,7 +6,7 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void fn_80046ad0(Character *);
+extern "C" void Character_FinishDeath(Character *);
 struct Act39_FallLoop : Activity {
     virtual ~Act39_FallLoop();
     void AnimEnded();
@@ -28,11 +28,11 @@ void Act39_FallLoop::AnimEnded() {
         break;
     case 0x115:
         loop(o, 0x116);
-        fn_80046ad0(owner);
+        Character_FinishDeath(owner);
         break;
     case 0x117:
         loop(o, 0x118);
-        fn_80046ad0(owner);
+        Character_FinishDeath(owner);
         break;
     case 0x116:
     case 0x118:

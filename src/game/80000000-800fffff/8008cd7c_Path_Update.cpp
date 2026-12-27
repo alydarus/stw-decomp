@@ -66,16 +66,16 @@ struct O_8008cd7c {
     s16 goal_region;
     bool last_point;
     u8 active;
-    bool xac;
+    bool pass_by_radius;
     char pad[3];
-    f32 xb0;
+    f32 unread_b0;
 };
 
 extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern void *D_80478748;
 u8 HullSet_FindContaining(Cell *, V4_800b74b4 *, Hit_800b74b4 *, int, f32);
-int fn_80049a7c(Ob_8008cd7c *);
+int Character_TryDismountLadder(Ob_8008cd7c *);
 void Path_Request(O_8008cd7c *, int, V4_800b74b4 *, int, void *, void *);
 void Character_ClearStuckTimers(Ob_8008cd7c *);
 u8 Path_SkipReachablePoint(O_8008cd7c *, int *);
@@ -111,14 +111,14 @@ static inline void xff5e0(O_8008cd7c *o, V4_800b74b4 *p, u8 f) {
     o->goal = *p;
     o->last_point = 0;
     o->goal_region = xfeb50(o, V4_800b74b4(p->x, p->y + o->height, p->z));
-    o->xb0 = 0.0f;
-    o->xac = !f;
+    o->unread_b0 = 0.0f;
+    o->pass_by_radius = !f;
     o->busy = 0;
     o->f76.b6 = 0;
     o->f77.b0 = 0;
     o->f76.b5 = o->owner->f236.b7 != 0;
     o->f76.b7 = 0;
-    fn_80049a7c(o->owner);
+    Character_TryDismountLadder(o->owner);
 }
 
 extern "C" u8 Path_Update(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
@@ -160,4 +160,4 @@ SAME_LAYOUT(O_8008cd7c, AT(O_8008cd7c, waypoint_index, Shared_PathBody, waypoint
     AT(O_8008cd7c, f76, Shared_PathBody, flags76) && AT(O_8008cd7c, f77, Shared_PathBody, flags77) && AT(O_8008cd7c, height, Shared_PathBody, height) &&
     AT(O_8008cd7c, owner, Shared_PathBody, owner) && AT(O_8008cd7c, target, Shared_PathBody, target) && AT(O_8008cd7c, goal, Shared_PathBody, goal_position) &&
     AT(O_8008cd7c, goal_region, Shared_PathBody, goal_region) && AT(O_8008cd7c, last_point, Shared_PathBody, last_point) && AT(O_8008cd7c, active, Shared_PathBody, has_goal) &&
-    AT(O_8008cd7c, xac, Shared_PathBody, xac) && AT(O_8008cd7c, xb0, Shared_PathBody, xb0));
+    AT(O_8008cd7c, pass_by_radius, Shared_PathBody, pass_by_radius) && AT(O_8008cd7c, unread_b0, Shared_PathBody, unread_b0));

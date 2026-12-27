@@ -8,7 +8,7 @@ struct Sy {
     char p5[0x2cc - 0x2bc]; u8 c2cc[8]; u8 c2d4[8]; u8 f2dc[8]; char p6[0x2ec - 0x2e4]; s32 a2ec[8];
     s32 a30c[8]; s32 a32c[8]; s32 i34c; s32 i350; s32 i354;
 };
-void fn_80066840(void *);
+void Entity_add_to_update_list(void *);
 static inline void clr(struct Sy *p) {
     s32 i;
     for (i = 0; i < 7; i++) {
@@ -28,5 +28,5 @@ void vm3__10HydraHeadsFv(struct Sy *p) {
     p->b0 = 0;
     p->i354 = 0;
     clr(p);
-    fn_80066840(p);
+    Entity_add_to_update_list(p);
 }

@@ -16,7 +16,7 @@ typedef struct PowerState {
     unsigned threshold;
     unsigned decrement;
     unsigned current;
-    float x10;
+    float unread_10;                /* 0x10 only the constructor sets it (0) */
     unsigned char filling_blocked;
     char p15[3];
     short max_power;
@@ -26,7 +26,7 @@ typedef struct PowerState {
     char p1e[2];
     struct Character *owner;
     char p24[0x34 - 0x24];
-    float x34;
+    float never_set;                    /* 0x34 only 801ed9a8 writes it (0), so PowerState_is_guard_active 801edda8 always answers no */
     float left;
 } PowerState;
 

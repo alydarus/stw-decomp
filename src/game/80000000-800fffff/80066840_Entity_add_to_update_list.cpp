@@ -1,4 +1,4 @@
-/* 80066840 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80066840 */
+/* 80066840 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Entity_add_to_update_list */
 //CPP
 #include "match/ctx.h"
 
@@ -22,7 +22,7 @@ extern char D_8035b330[];      /* the entity manager */
 extern "C" {
 void list_insert_sorted(void *manager, Entity *);    /* puts it into the list */
 }
-extern "C" void fn_80066840(Entity *e) {
+extern "C" void Entity_add_to_update_list(Entity *e) {
     if (!e->active) {
         list_insert_sorted(D_8035b330, e);
         e->active = 1;

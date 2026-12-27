@@ -37,7 +37,7 @@ extern u32 D_803a9254[5];
 
 extern int Rng_int(void *, int);
 
-extern u8 fn_80264810(SoundStream *);
+extern u8 SoundVoice_IsPlaying(SoundStream *);
 
 extern void SoundTrigger_Stop(SoundTrigger *);
 
@@ -69,7 +69,7 @@ static inline u8 play4(SoundTrigger *h, u8 r) {
 
         SoundStream *e = h->channel->voice;
 
-        if (h->sample == e->stream && (e->delay != 0 || (e->ax && fn_80264810(e)))) r = 1;
+        if (h->sample == e->stream && (e->delay != 0 || (e->ax && SoundVoice_IsPlaying(e)))) r = 1;
 
     }
 
@@ -89,7 +89,7 @@ static inline u8 play8(SoundTrigger2D *h) {
 
         if (h->sample == e->stream) {
 
-            if (e->delay != 0 || (e->ax && fn_80264810(e))) r = 1;
+            if (e->delay != 0 || (e->ax && SoundVoice_IsPlaying(e))) r = 1;
 
         }
 

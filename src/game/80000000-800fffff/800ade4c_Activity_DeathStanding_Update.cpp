@@ -5,7 +5,7 @@
 #include "match/G3/act.h"
 #include "match/anim_clip.h"
 struct ClipTable { int p0[3]; AnimClip *anim_data[1]; };    /* Skeleton anim_data (skeleton_generated.h) */
-extern "C" void fn_8004ab74(Character *, Character *);
+extern "C" void Character_PlayBodyFallSound(Character *, Character *);
 struct Activity_DeathStanding : Activity {
     virtual ~Activity_DeathStanding();
     char p10[1]; Bits8 f11;
@@ -20,7 +20,7 @@ void Activity_DeathStanding::Update() {
         float t = (clip->length - o->anim.time) / o->anim.speed;
         if (t <= 1.0f) {
             f11.b0 = 1;
-            fn_8004ab74(owner, owner);
+            Character_PlayBodyFallSound(owner, owner);
         }
     }
 }

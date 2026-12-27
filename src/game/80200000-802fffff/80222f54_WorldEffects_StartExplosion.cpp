@@ -52,7 +52,7 @@ extern "C" void SpriteEffectsManager_StartBang(void *, const V3 *, int);
 extern "C" void LightList_StartExplosionFlash(char *, const V3 *, float);
 extern "C" void WorldSparks_Start(char *, const V3 *, int, int, void *, const V3 *);
 extern "C" void SoundSystem_PlayAt(int, const V3 *, int);
-extern "C" void fn_80246d60(char *, const V3 *, int);
+extern "C" void WorldEffects_OnFarExplosion_stub(char *, const V3 *, int);
 extern "C" void SpriteEffectsManager_StartDustExplosionSize0(void *, const V3 *);
 extern "C" void SpriteEffectsManager_StartDustExplosionSize1(void *, const V3 *);
 extern "C" void SpriteEffectsManager_StartDustExplosionSize2(void *, const V3 *);
@@ -119,7 +119,7 @@ extern "C" void WorldEffects_StartExplosion(void *unused, const V3 *p, long t, i
     case 3:
         SpriteEffectsManager_StartBang(sda_m6a54, p, type);
         if (mode == 2) {
-            fn_80246d60(sda_m69c0, p, sub);
+            WorldEffects_OnFarExplosion_stub(sda_m69c0, p, sub);
         }
     case 0:
         switch (sub) {
@@ -173,3 +173,9 @@ extern "C" void WorldEffects_StartExplosion(void *unused, const V3 *p, long t, i
     }
     }
 }
+
+/* how near the camera has to be for levels 0, 1 and 2, for six types of explosion (12 types share them in pairs) */
+static const f32 D_803082a0[6] = { 2.0f, 3.0f, 5.0f, 7.0f, 10.0f, 13.0f };
+static const f32 D_80308288[6] = { 5.0f, 5.0f, 10.0f, 15.0f, 25.0f, 30.0f };
+static const f32 D_80308270[6] = { 10.0f, 15.0f, 25.0f, 40.0f, 50.0f, 60.0f };
+extern "C" f32 *D_80339b10[3] = { (f32 *)D_803082a0, (f32 *)D_80308288, (f32 *)D_80308270 };

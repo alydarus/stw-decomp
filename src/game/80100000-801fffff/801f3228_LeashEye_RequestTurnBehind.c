@@ -2,7 +2,7 @@
 /* Virtual function: +0xb4 of the class table 80331db0. */
 #include "match/ctx.h"
 #include "match/camera_orbit.h"
-int LeashEye_RequestTurnBehind(CameraOrbit *self, u8 value) {
+int RequestTurnBehind__8LeashEyeFUc(CameraOrbit *self, u8 value) {
     self->turn_behind_requested = value;
     return 1;
 }

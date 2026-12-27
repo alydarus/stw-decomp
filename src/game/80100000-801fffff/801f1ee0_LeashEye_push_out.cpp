@@ -59,8 +59,49 @@ static inline void PushOut(V3 *p, const V3 *q, f32 r) {
         p->z += n.z;
     }
 }
-struct LeashEye { char p0[0x20]; A *camera; void push_out(V3 *p); };
-void LeashEye::push_out(V3 *p) {
+#include "include/shared/eye_control.h"
+class LeashEye : public EyeControl {    /* class table 80331db0 */
+public:
+    virtual void Update(const FocusPoint &from, Vec4 *out);                                       /* 801f172c */
+    virtual void Smooth(Vec4 *eye);                                                               /* 801f1e7c */
+    virtual void PushOut(Vec4 *eye);                                                              /* 801f1ee0 */
+    virtual Vec4 *GetArmDirection();                                                              /* 801f2d58 */
+    virtual float GetArmDistance();                                                               /* 801f2d60 */
+    virtual float GetArmHeight();                                                                 /* 801f2d68 */
+    virtual float GetArmLength();                                                                 /* 801f2d70 */
+    virtual Vec4 *GetPosArmDirection();                                                           /* 801f2e68 */
+    virtual float GetPosArmDistance();                                                            /* 801f2e70 */
+    virtual float GetPosArmHeight();                                                              /* 801f2e78 */
+    virtual int IsMoving();                                                                       /* 801f2e80 */
+    virtual int IsTurning();                                                                      /* 801f2d38 */
+    virtual int IsTurnKind0_a();                                                                  /* 801f2d48 */
+    virtual int IsTurnKind0_b();                                                                  /* 801f2ec0 */
+    virtual int IsTurnDirPositive();                                                              /* 801f2ed0 */
+    virtual Vec4 *GetTurnTargetDirection();                                                       /* 801f2ee4 */
+    virtual float GetTurnAngle();                                                                 /* 801f2eec */
+    virtual int IsTurnSlowed();                                                                   /* 801f2ef4 */
+    virtual int IsTurnKind0Or1();                                                                 /* 801f2efc */
+    virtual int IsArmNearPosArm(float range);                                                     /* 801f2f1c */
+    virtual void SetEye(const Vec4 &eye, const FocusPoint &focus, float distance);                /* 801f12e0 */
+    virtual void SetPosArmToMax();                                                                /* 801f2f9c */
+    virtual void SetPosArmToMin();                                                                /* 801f2fb0 */
+    virtual void SetRampPosition(float step);                                                     /* 801f1e04 */
+    virtual void StopTurn();                                                                      /* 801f2fc4 */
+    virtual void StartTurn(const Vec4 &to, const Vec4 &centre, int dir, unsigned char quick);     /* 801f2ff0 */
+    virtual void StartTurnFrom(const Vec4 &from, const Vec4 &to, const Vec4 &centre, int dir, unsigned char quick);/* 801f3034 */
+    virtual void StartSpring_b(const Vec4 &pos);                                                  /* 801f3058 */
+    virtual void SetPosArmDirection(const Vec4 &direction);                                       /* 80169848 */
+    virtual void SetArmDirection(const Vec4 &direction);                                          /* 80169824 */
+    virtual void CalcPointAlong(const Vec4 &direction, const Vec4 &origin, Vec4 *out);            /* 801f30b4 */
+    virtual void CalcArmPoint(const Vec4 &origin, Vec4 *out);                                     /* 801f311c */
+    virtual void StartSpring(const Vec4 &pos);                                                    /* 801f3184 */
+    virtual void SlowDownTurn(float rate);                                                        /* 801f31e0 */
+    virtual int TurnToHeading(float heading, const FocusPoint &focus);                            /* 801f3204 */
+    virtual int RequestTurnBehind(unsigned char request);                                         /* 801f3228 */
+    char p1c[4]; A *camera;
+};
+void LeashEye::PushOut(Vec4 *eye) {
+    V3 *p = (V3 *)eye;
     if (camera->probe->busy()) {
         return;
     }
@@ -76,7 +117,7 @@ void LeashEye::push_out(V3 *p) {
             }
             if (d0 >= 6.04f) {
                 V3 *q = CameraFocus_GetPosition(camera->focus);
-                PushOut(p, q, 6.05f);
+                ::PushOut(p, q, 6.05f);
             }
         }
     }

@@ -69,7 +69,7 @@ struct S {
 struct D { char p[0x28]; f32 end_time; };    /* the curve of HermiteSegment_Evaluate 8018af80 */
 extern "C" {
 extern f32 D_80360434[];
-extern D D_803cc81c;
+D D_803cc81c;
 extern M44 D_8034c0fc;
 extern signed char sda_m7939;
 extern f32 sda_m6794;

@@ -25,8 +25,8 @@ struct Order {
     u8 counted;
     char p59[0x5c - 0x59];
     u32 limit;
-    u8 x60;
-    u8 x61;
+    u8 sets_move_goal;
+    u8 unread_61;
     char p62[0x63 - 0x62];
     u8 turn_first;
     char p64[0x68 - 0x64];
@@ -81,7 +81,7 @@ extern "C" void Think__15Ent_ACT_ANIMATEFv(Order *o) {
     case 1: {
         ActivityData *a = &o->owner->activity.data;
         if (a->flags.half.f2) {
-            Activities_StartAnimate(a, o->anim, o->counted, o->limit, o->x60, o->x61);
+            Activities_StartAnimate(a, o->anim, o->counted, o->limit, o->sets_move_goal, o->unread_61);
             o->state = 2;
         }
         break;

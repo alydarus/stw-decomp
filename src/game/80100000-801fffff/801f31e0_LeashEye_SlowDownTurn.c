@@ -11,6 +11,6 @@ typedef struct {
 
 void LeashTurn_SlowDown(Turn *, f32);
 
-void LeashEye_SlowDownTurn(O_801f3034 *o, f32 value) {
+void SlowDownTurn__8LeashEyeFf(O_801f3034 *o, f32 value) {
     LeashTurn_SlowDown(&o->turn, value);
 }

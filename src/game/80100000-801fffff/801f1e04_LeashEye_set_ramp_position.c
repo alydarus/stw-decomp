@@ -18,7 +18,7 @@ typedef struct LeashEye {
 
 void Ramp_clamp(const Pivot *, f32 *, f32 *);
 
-void LeashEye_set_ramp_position(LeashEye *orbit, f32 step) {
+void SetRampPosition__8LeashEyeFf(LeashEye *orbit, f32 step) {
     f32 x = step * orbit->pivot.dir_x;
     f32 z = step * orbit->pivot.dir_z;
 

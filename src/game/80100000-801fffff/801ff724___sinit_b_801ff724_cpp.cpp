@@ -51,16 +51,16 @@ struct R_2c {
     }
 };
 
-extern const RGBA8 D_8047de30;
-extern const RGBA8 D_8047de34;
-extern const RGBA8 D_8047de38;
-extern const RGBA8 D_8047de3c;
-extern const RGBA8 D_8047de40;
-extern const RGBA8 D_8047de44;
-extern const RGBA8 D_8047de48;
-extern const RGBA8 D_8047de4c;
-extern const RGBA8 D_8047de50;
-extern const RGBA8 D_8047de54;
+extern const RGBA8 D_8047de30 = { 128, 120, 100, 128 };
+extern const RGBA8 D_8047de34 = { 128, 100, 70, 128 };
+extern const RGBA8 D_8047de38 = { 100, 100, 255, 128 };
+extern const RGBA8 D_8047de3c = { 128, 128, 100, 128 };
+extern const RGBA8 D_8047de40 = { 128, 100, 40, 128 };
+extern const RGBA8 D_8047de44 = { 128, 100, 50, 128 };
+extern const RGBA8 D_8047de48 = { 255, 128, 32, 128 };
+extern const RGBA8 D_8047de4c = { 255, 128, 64, 128 };
+extern const RGBA8 D_8047de50 = { 150, 100, 150, 128 };
+extern const RGBA8 D_8047de54 = { 128, 80, 40, 128 };
 
 static H16 sda_m6670(0x7fff);
 static H16 sda_m666c(0x4000);

@@ -14,8 +14,8 @@ extern Mtx D_803e2f14;
 extern void *D_804575a0[];
 #include "match/camera.h"
 extern void *sda_m6a54;
-extern const RGB sda2_m3c30;
-extern const RGBA sda2_m3c2c;
+const RGB sda2_m3c30 = { 64, 64, 64 };
+const RGBA sda2_m3c2c = { 56, 64, 64, 128 };
 extern u8 Effects_IsNearCamera(void *, void *);
 extern void SpriteEffectsManager_StartImpactSkeletal(void *, const V3 *, RGB *);
 extern int SkeletalGibs_Start(char *, Character *, RGBA *, f32);

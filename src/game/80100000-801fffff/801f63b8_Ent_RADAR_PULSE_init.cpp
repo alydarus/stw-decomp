@@ -27,7 +27,7 @@ struct Labels {
 };
 extern "C" Labels D_80303490;
 extern "C" void PtrArray_Alloc_character(void *, int, char *);
-extern "C" void fn_8006b7dc(void *, int, char *);
+extern "C" void IndexArray_Alloc(void *, int, char *);
 extern "C" void Ent_RADAR_PULSE_init(O *o, unsigned *targets, const float *times) {
     int n = 0;
     int i, j;
@@ -36,7 +36,7 @@ extern "C" void Ent_RADAR_PULSE_init(O *o, unsigned *targets, const float *times
     }
     PtrArray_Alloc_character(&o->times, n, D_80303490.times);
     PtrArray_Alloc_character(&o->timers, n, D_80303490.timers);
-    fn_8006b7dc(&o->targets, n, D_80303490.targets);
+    IndexArray_Alloc(&o->targets, n, D_80303490.targets);
     for (j = 0, i = 0; i < 0x1a; i++) {
         if (targets[i]) {
             o->times.data[j] = times[i];

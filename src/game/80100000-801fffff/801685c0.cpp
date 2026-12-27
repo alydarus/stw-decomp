@@ -7,7 +7,7 @@
 /* Static initialiser of the unit that owns the cameras at 803c2410 .. 803c2b28: two halfwords in small data, then the
  * objects in order. Each object's class comes from the vtables its constructor stores (base first, then its own), the
  * virtual lists from those tables (80325334: 11 entries, the second pure; 80325220: 44; 8032530c: 8).
- * Camera layout: pos, dist, minDist .. yaw as in 80169f04, which is OrbitCamera::v0.
+ * Camera layout: pos, dist, minDist .. yaw as in 80169f04, which is OrbitFocus::v0.
  * CameraDeadZone_Reset takes a third parameter, a float: it stores f1 at 8014852c.
  * ORIGINAL READS UNSET VALUE: the w of its vector argument (read at 80148530) is never set at 8016866c-80168674 and
  * 80168978-80168980.
@@ -24,16 +24,18 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}   /* w stays unset */
 };
 
-class Camera;
 
 /* follows a camera */
+class CameraFocus;
+struct Entity;
+struct V3;
 struct Track {
     f32 x0, x4, x8, xc, x10, x14;
     f32 x18, x1c;
     V4 x20;
-    Camera *camera;
+    CameraFocus *camera;
     Track();
-    void Follow(Camera *c)
+    void Follow(CameraFocus *c)
     {
         camera = c;
         x0 = 0.75f;
@@ -62,17 +64,15 @@ struct Timer {
     }
 };
 
-class Camera {   /* vtable 80325334 */
+class CameraFocus {   /* vtable 80325334; its functions as in camera_focus.h */
 public:
-    virtual void v0();
-    virtual void v1() = 0;
-    virtual void v2(), v3(), v4(), v5(), v6(), v7(), v8(), v9(), v10();
+#include "include/shared/camera_focus_slots.h"
     V4 pos;
     f32 x14, dist;
     int x1c, x20;
     V4 x24;
     int x34, x38;
-    Camera()
+    CameraFocus()
     {
         x1c = 0;
         x20 = 0;
@@ -88,14 +88,21 @@ public:
     }
 };
 
-class FollowCamera : public Camera {   /* 80323820 */
+class CameraFollow : public CameraFocus {   /* 80323820 */
 public:
-    virtual void v0(), v1(), v4(), v5(), v6(), v7(), v8(), v9();
+    virtual void Update();                                                                        /* 80148a10 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 801488dc */
+    virtual Vec4 *GetRawTargetPoint();                                                            /* 80148fa4 */
+    virtual Vec4 *GetLastTargetPoint();                                                           /* 80148fac */
+    virtual Vec4 *GetPredictedTargetPoint();                                                      /* 80148fb4 */
+    virtual float GetPredictionTime();                                                            /* 80148fbc */
+    virtual int IsTargetStill(float range);                                                       /* 80148fcc */
+    virtual int IsSpringMoving();                                                                 /* 80148fc4 */
     char p3c[0x20];
     Track track;
     Timer x90;
     char pb0[0x18];
-    FollowCamera() { track.Follow(this); }
+    CameraFollow() { track.Follow(this); }
 };
 
 /* derived from EyeControl; its constructor 801f11b0 is in another unit */
@@ -149,9 +156,10 @@ public:
     }
 };
 
-class Camera803252d8 : public Camera {
+class FixedFocus : public CameraFocus {
 public:
-    virtual void v0(), v1();
+    virtual void Update();                                                                        /* 80168c28 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 80168c58 */
 };
 
 class C80325168 : public EyeControl {
@@ -159,12 +167,14 @@ public:
     char p1c[8];
 };
 
-class OrbitCamera : public Camera {   /* 80325510 */
+class OrbitFocus : public CameraFocus {   /* 80325510 */
 public:
-    virtual void v0(), v1(), v2();
+    virtual void Update();                                                                        /* 80169f04 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016a390 */
+    virtual void StartOrbit(float fov, float min_distance, float max_distance, V4 *eye, V3 *direction);/* 80169cb4 */
     V4 target;
     f32 minDist, maxDist, maxPitch, minPitch, pitch, yaw;
-    OrbitCamera()
+    OrbitFocus()
     {
         maxPitch = 0.6f;
         minPitch = -0.6f;
@@ -177,9 +187,10 @@ public:
     char p1c[0x18];
 };
 
-class Camera8032e600 : public Camera {
+class BallistaFocus : public CameraFocus {
 public:
-    virtual void v0(), v1();
+    virtual void Update();                                                                        /* 80191d88 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 80191df4 */
     int x3c;
 };
 
@@ -189,13 +200,14 @@ public:
     char p1c[0x1c];
 };
 
-class Camera803256f0 : public Camera {
+class RailFocus : public CameraFocus {
 public:
-    virtual void v0(), v1();
+    virtual void Update();                                                                        /* 8016b9e8 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016bae8 */
     Timer x3c;
     int x5c;
     Track track;
-    Camera803256f0() { track.Follow(this); }
+    RailFocus() { track.Follow(this); }
 };
 
 class RailEye : public EyeControl {
@@ -210,9 +222,10 @@ public:
     RailEye() : x44(0) {}
 };
 
-class Camera80325600 : public Camera {
+class FreeFocus : public CameraFocus {
 public:
-    virtual void v0(), v1();
+    virtual void Update();                                                                        /* 8016a910 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016ac94 */
     char p3c[0x10];
 };
 
@@ -222,9 +235,11 @@ public:
     char p1c[8];
 };
 
-class Camera80325420 : public Camera {
+class AnimatedFocus : public CameraFocus {
 public:
-    virtual void v0(), v1(), v10();
+    virtual void Update();                                                                        /* 8016998c */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 80169a18 */
+    virtual float GetFov();                                                                       /* 801699e0 */
     int x3c;
 };
 
@@ -241,24 +256,24 @@ public:
 
 H16 sda_m6c10(0x7fff);
 H16 sda_m6c0c(0x4000);
-FollowCamera D_803c2410;
+CameraFollow D_803c2410;
 LeashEye D_803c24d8;
 FollowProbe D_803c2660;
-Camera803252d8 D_803c2718;
+FixedFocus D_803c2718;
 C80325168 D_803c2754;
 CameraProbe D_803c2778;
-OrbitCamera D_803c2798;
+OrbitFocus D_803c2798;
 OrbitEye D_803c27fc;
 CameraProbe D_803c2830;
-Camera8032e600 D_803c2850;
+BallistaFocus D_803c2850;
 BallistaEye D_803c2890;
 CameraProbe D_803c28c8;
-Camera803256f0 D_803c28e8;
+RailFocus D_803c28e8;
 RailEye D_803c297c;
 CameraProbe D_803c2a10;
-Camera80325600 D_803c2a30;
+FreeFocus D_803c2a30;
 FreeEye D_803c2a7c;
 CameraProbe D_803c2aa0;
-Camera80325420 D_803c2ac0;
+AnimatedFocus D_803c2ac0;
 AnimatedEye D_803c2b00;
 C80325140 D_803c2b28;

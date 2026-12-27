@@ -11,7 +11,7 @@ typedef struct Texts Texts;
 extern Texts D_80361BF8;
 void TextManager_RemoveText(Texts *texts, int handle, u32 font);
 
-void MenuButton_Hide(O_800d1e4c *o) {
+void Hide__10MenuButtonFv(O_800d1e4c *o) {
     TextManager_RemoveText(&D_80361BF8, o->handle, 0);
     o->handle = -1;
 }

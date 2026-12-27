@@ -18,7 +18,7 @@ extern int D_8031afd8[8][3];
 
 struct S {
     char x0[0x100];
-    u8 x100[9];
+    u8 choice[9];
 };
 
 struct Slot {
@@ -32,24 +32,28 @@ struct Slot {
 struct O {
     Slot slots[8];
     char x2a0[8];
-    u8 x2a8[8];
-    u8 x2b0[8];
+    u8 used[8];
+    u8 has_model[8];
 };
 
 extern "C" void ItemList_Init(O *o, const S *src)
 {
     for (int i = 0; i < 8; i++) {
-        u8 k = src->x100[i];
-        o->x2a8[i] = 0;
+        u8 k = src->choice[i];
+        o->used[i] = 0;
         if (k) {
             int id = D_8031afd8[i][(u8)(k - 1)];
             if (id != 0x52) {
                 o->slots[i].x8 = *Table_get_word(&D_80359ce0.tab, id);
                 o->slots[i].x18 = 1;
-                o->x2b0[i] = 1;
+                o->has_model[i] = 1;
             } else {
-                o->x2b0[i] = 0;
+                o->has_model[i] = 0;
             }
         }
     }
 }
+
+extern "C" int D_8031afd8[8][3] = {
+    { 34, 35, 35 }, { 36, 37, 37 }, { 38, 39, 39 }, { 42, 43, 43 }, { 40, 46, 46 }, { 44, 45, 45 }, { 42, 47, 47 }, { 40, 41, 41 },
+};

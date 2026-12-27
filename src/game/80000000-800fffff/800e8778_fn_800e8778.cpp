@@ -47,9 +47,9 @@ extern L_80361bf8 D_80361bf8;
 void TextManager_RemoveText(L_80361bf8 *list, int handle, int arg);
 }
 
-extern "C" void QaText_Reset(struct T_803a3028 *);
+extern "C" void QaText_Reset(struct QaText *);
 
-struct T_803a3028 {
+struct QaText {
     u8 x0;
     int x4;
     int x8;
@@ -61,12 +61,12 @@ struct T_803a3028 {
             xc = 0;
         }
     }
-    T_803a3028() : x0(0), xc(0) { QaText_Hide(); }
-    ~T_803a3028() { QaText_Reset(this); }
+    QaText() : x0(0), xc(0) { QaText_Hide(); }
+    ~QaText() { QaText_Reset(this); }
 };
 
 static H16 sda_m7060(0x7fff);
 static H16 sda_m705c(0x4000);
 static M44 D_803a2fd0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803a3010[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-T_803a3028 D_803a3028;
+QaText D_803a3028;

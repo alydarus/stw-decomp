@@ -24,8 +24,8 @@ struct S801ed2c8 {
     f32 endTime;
 };
 
-extern "C" f32 sda13_m7d04; /* 6.0f */
-extern "C" f32 sda13_m7d08; /* 2.0f */
+extern "C" f32 sda13_m7d04 = 6.0f; /* 6.0f */
+extern "C" f32 sda13_m7d08 = 2.0f; /* 2.0f */
 extern "C" void HermiteSegment_ComputeCoefficients(S801ed2c8 *self);
 
 extern "C" void FlightCurve_get_direction(S801ed2c8 *self, V4 *out, const f32 *t) {

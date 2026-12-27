@@ -59,7 +59,7 @@ struct Attack {
 extern Clock clock_80360434;
 extern "C" {
 float fabsf_ptr(const float *);
-void fn_800238e8(Attack *, float);
+void CombatActivity_SetRateForDistance(Attack *, float);
 void CombatActivity_LeanToTarget(Attack *, const AnimClip *);
 void ActorAnimView_GetRootMotion(AnimPlayer *, V4 *, float);
 double cos(double);
@@ -87,7 +87,7 @@ void CombatActivity_AdjustStepToReach(Attack *t, const V3 *to, const AnimClip *m
     if (m->meta.impact.z_was_negative) travel = -travel;
     range = t->extra + (m->offset.z * t->base.owner->scale + travel);
     off = distance - range;
-    if (t->stretch < 1.0f) fn_800238e8(t, range);
+    if (t->stretch < 1.0f) CombatActivity_SetRateForDistance(t, range);
     if (t->stretches) {
         float length = travel + m->offset.z;
         float most = length * t->base.owner->scale + t->extra;

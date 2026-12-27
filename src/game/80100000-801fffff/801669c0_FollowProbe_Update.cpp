@@ -1,6 +1,7 @@
 /* 801669c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FollowProbe_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/eye_control.h"
 
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
@@ -15,17 +16,28 @@ extern "C" u8 CameraProbe_IsBlocked(O *, void *, V4 *);
 extern "C" void update_search__11FollowProbeFPv(O *, V4 *);
 extern "C" void FollowProbe_push_out_of_hull(O *, V4 *);
 extern "C" void FollowProbe_update_near_offsets(O *, V4 *, void *);
-extern "C" void FollowProbe_Update(O *o, V4 *out);
-void FollowProbe_Update(O *o, V4 *out) {
+class FollowProbe : public CameraProbe {    /* its class table, 80325118, is written with this source */
+public:
+    virtual void Update(Vec4 *eye);                                                               /* 801669c0 */
+    virtual void Reset();                                                                         /* 80167c90 */
+    virtual void RequestTrace(int on);                                                            /* 80167cf4 */
+    virtual int WasBlocked();                                                                     /* 80167cfc */
+    virtual int IsStuck();                                                                        /* 80167d04 */
+    virtual int HasClearView();                                                                   /* 80167d0c */
+    virtual int IsWayClear(const Vec4 &from, const FocusPoint &to, float distance);               /* 80167be4 */
+    virtual int TraceToPoint(const Vec4 &from, const FocusPoint &to, Vec4 *hit, Vec4 *normal);    /* 801670f8 */
+};
+void FollowProbe::Update(Vec4 *out_) {
+    V4 *out = (V4 *)out_;
     V4 p;
-    p = CameraProbe_MoveOneUnit(o, out, CameraFocus_GetPosition(o->state->focus), 1);
-    o->is_stuck = 0;
-    o->was_blocked = FollowProbe_trace_if_blocked(o, &p);
-    o->has_clear_view = !CameraProbe_IsBlocked(o, CameraFocus_GetPosition(o->state->focus), &p);
-    if (!D_803a64dc.search_off) update_search__11FollowProbeFPv(o, &p);
-    FollowProbe_push_out_of_hull(o, &p);
-    FollowProbe_update_near_offsets(o, &p, CameraFocus_GetPosition(o->state->focus));
-    *out = CameraProbe_MoveOneUnit(o, &p, CameraFocus_GetPosition(o->state->focus), 0);
-    if (!o->is_stuck) o->last_eye = *out;
-    else *out = o->last_eye;
+    p = CameraProbe_MoveOneUnit((O *)this, out, CameraFocus_GetPosition(((O *)this)->state->focus), 1);
+    ((O *)this)->is_stuck = 0;
+    ((O *)this)->was_blocked = FollowProbe_trace_if_blocked((O *)this, &p);
+    ((O *)this)->has_clear_view = !CameraProbe_IsBlocked((O *)this, CameraFocus_GetPosition(((O *)this)->state->focus), &p);
+    if (!D_803a64dc.search_off) update_search__11FollowProbeFPv((O *)this, &p);
+    FollowProbe_push_out_of_hull((O *)this, &p);
+    FollowProbe_update_near_offsets((O *)this, &p, CameraFocus_GetPosition(((O *)this)->state->focus));
+    *out = CameraProbe_MoveOneUnit((O *)this, &p, CameraFocus_GetPosition(((O *)this)->state->focus), 0);
+    if (!((O *)this)->is_stuck) ((O *)this)->last_eye = *out;
+    else *out = ((O *)this)->last_eye;
 }

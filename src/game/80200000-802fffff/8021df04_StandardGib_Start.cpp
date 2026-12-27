@@ -60,7 +60,7 @@ extern int sda_m6630;
 float sda_m7c80 = 3.0f;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
-extern int *D_803399d4[];
+extern int *D_803399d4[4];
 extern BN D_803e03f4[];
 extern char D_80359ce0[];
 extern f32 D_804782E0[16];
@@ -259,3 +259,9 @@ extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
         o->life = s3;
     }
 }
+
+/* the bones between which the pieces lie: lists that end with -1 */
+static const int D_80307a40[7] = { 9, 8, 7, 10, 11, 12, -1 };
+static const int D_80307a5c[7] = { 3, 2, 1, 13, 14, 15, -1 };
+static const int D_80307a78[4] = { 0, 4, 5, -1 };
+int *D_803399d4[4] = { (int *)D_80307a40, (int *)D_80307a5c, (int *)D_80307a78, 0 };

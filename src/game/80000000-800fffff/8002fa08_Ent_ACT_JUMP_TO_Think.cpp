@@ -104,14 +104,14 @@ struct Order {
     int end_activity;
 };
 extern "C" int sda_m7030;
-extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
-extern "C" u8 fn_800ed2d4(int *, Character *);
+extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64;
+extern "C" u8 Walk_IsMoveOver(int *, Character *);
 extern "C" void Turn__4WalkFP9Characterif(int *, Character *, int, f32);
 extern "C" void Character_StartIdle(Character *, int);
 extern "C" void Entity_trigger_target_as_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" double atan2(double, double);
-extern "C" void fn_80021bfc(Bits8 *, V3 *);
+extern "C" void Activities_StartJump(Bits8 *, V3 *);
 extern "C" void Think__15Ent_ACT_JUMP_TOFv(Order *s) {
     Character *a = s->owner;
     u8 ok = 0;
@@ -120,7 +120,7 @@ extern "C" void Think__15Ent_ACT_JUMP_TOFv(Order *s) {
     if (s->jumped) {
         if (a->activity.data.id == 5) {
             s->entity->fa8();
-            if (!fn_800ed2d4(&sda_m7030, s->owner)) return;
+            if (!Walk_IsMoveOver(&sda_m7030, s->owner)) return;
             Character_StartIdle(s->owner, s->end_activity);
             s->order_flags.b1 = 0;
             a = s->owner;
@@ -144,11 +144,13 @@ extern "C" void Think__15Ent_ACT_JUMP_TOFv(Order *s) {
         Character *b = s->owner;
         if (b->yaw != ang) b->yaw_changed = 1;
         b->yaw = ang;
-        k = sda2_m7c6c * (sda2_m7c48 + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
-        v.y = sda2_m7c44;
+        k = sda2_m7c6c * (0.31666666f + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
+        v.y = 9.5f;
         v.x = dx / k;
         v.z = dz / k;
-        fn_80021bfc(&s->owner->activity.data.flags.byte.hi, (V3 *)&v);
+        Activities_StartJump(&s->owner->activity.data.flags.byte.hi, (V3 *)&v);
         s->jumped = 1;
     }
 }
+
+extern "C" const f32 sda2_m7c68 = 1.5041667f;

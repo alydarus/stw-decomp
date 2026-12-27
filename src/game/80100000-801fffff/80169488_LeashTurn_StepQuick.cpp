@@ -58,7 +58,7 @@ struct Ob {
 struct S { int dir; f32 step, left, turned, angle; unsigned char done; char p15[0x34 - 0x15]; Ob *owner; };
 extern "C" float D_80360434[];
 extern "C" char D_803c2c18[];
-extern "C" float fn_80168450(void *, float, float);
+extern "C" float LeashTurn_EaseStep(void *, float, float);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline int rndi(float q) {
@@ -77,7 +77,7 @@ extern "C" void LeashTurn_StepQuick(S *o, const V3 *a, const V3 *b, V4 *out) {
         f32 v;
         P *p = o->owner->state;
         if (p->aim_requested) p->probe->f(1);
-        v = fn_80168450(D_803c2c18, o->left, D_80360434[1]);
+        v = LeashTurn_EaseStep(D_803c2c18, o->left, D_80360434[1]);
         {
             f32 lim = 0.01f + o->step;
             if (v > lim) v = lim;

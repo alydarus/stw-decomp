@@ -64,7 +64,7 @@ public:
     Ent_CHEST();    /* 0x80228be8 */
     void setup(const Setup &s);    /* 0x80228d5c */
 };
-extern "C" Ent_CHEST *fn_8026f658(Loader *loader, Record **record) {
+extern "C" Ent_CHEST *EntLoad_CHEST(Loader *loader, Record **record) {
     Record *r = *record;
     Ent_CHEST *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CHEST;
     Setup s;

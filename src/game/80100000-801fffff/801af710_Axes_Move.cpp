@@ -21,6 +21,10 @@ struct Ob { virtual void d0(); virtual void d1(); virtual void d2(); virtual voi
 /* Names: Projectile and Emitter of 801bb320 */
 #include "include/sound.h"
 #include "include/shared/identity_matrix.h"
+/* the base of the emitters of arrows, knives and axes; class table 8032f998, all 0 */
+struct ProjectileEmitter {
+    virtual void Move() = 0;
+};
 struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; Ob *owner; Ob *unit; char p48[4]; FxHandle sound;
     char p5c[0x64 - 0x5c]; struct { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } flags; char p65[3]; int state; char p6c[4]; int effect; };
 struct E { char p[8]; M m; };
@@ -45,18 +49,22 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-extern "C" void Axes_Move(O *o) {
+class Axes : public ProjectileEmitter {    /* its class table, 8032fa08, is written with this source */
+public:
+    virtual void Move();                                                                          /* 801af710 */
+};
+void Axes::Move() {
     float dt = D_80360434.step;
-    float g = 0.5f * o->gravity;
+    float g = 0.5f * ((O *)this)->gravity;
     float spin, dy, dv, zero;
     P *p;
     dy = dt * (g * dt);
-    dv = o->gravity * dt;
+    dv = ((O *)this)->gravity * dt;
     M m = ((const M &)IdentityMatrix());
     spin = 25.132742f * dt;
     zero = 0.0f;
-    p = o->list;
-    o->used = 0;
+    p = ((O *)this)->list;
+    ((O *)this)->used = 0;
     for (; p; p = p->next) {
         if (p->state == 0) {
             p->prev_x = p->x;
@@ -89,7 +97,7 @@ extern "C" void Axes_Move(O *o) {
                 q.x = qx;
                 q.z = qz;
                 q.y = qy;
-                ProjectileEmitter_AimAtPoint(o, &q, p, &r, k);
+                ProjectileEmitter_AimAtPoint((O *)this, &q, p, &r, k);
             }
             p->vx = r.x;
             p->vy = r.y;
@@ -125,9 +133,9 @@ extern "C" void Axes_Move(O *o) {
             m.m[1][3] = p->y;
             m.m[2][3] = p->z;
         }
-        o->sprites[o->used].m = m;
-        o->used++;
+        ((O *)this)->sprites[((O *)this)->used].m = m;
+        ((O *)this)->used++;
         if (p->sound.def) FxHandle_update(&p->sound, p);
     }
-    ProjectileEmitter_UpdateCollisions(o, 1);
+    ProjectileEmitter_UpdateCollisions((O *)this, 1);
 }

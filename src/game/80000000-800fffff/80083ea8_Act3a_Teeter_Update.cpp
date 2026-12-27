@@ -7,7 +7,7 @@
 
 typedef unsigned char u8;
 struct Act3a_Teeter : Activity {    /* vtable 0x8031820c */
-    int x10;
+    int always_zero;
 };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
@@ -29,8 +29,8 @@ static inline void Play(Character *a, int motion, int loop) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-extern "C" void Act3a_Teeter_Update(Act3a_Teeter *p) {
-    if (p->x10 == 0) {
+extern "C" void Update__12Act3a_TeeterFv(Act3a_Teeter *p) {
+    if (p->always_zero == 0) {
         Character *a = p->owner;
         if (a->anim.time > 0.3f && ((Bits8 *)a->progress)->b0) {
             Play(a, 0, 1);

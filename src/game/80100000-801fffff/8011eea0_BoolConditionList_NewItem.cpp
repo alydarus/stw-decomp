@@ -21,8 +21,8 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
 inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Condition { virtual void f(); };
-struct BoolCondition : Condition { char x[4]; virtual void f(); BoolCondition() {} };
+struct Condition { virtual bool Test() = 0; };    /* class table 8032328c, all 0 */
+struct BoolCondition : Condition { char x[4]; virtual bool Test(); BoolCondition() {} };
 struct BoolConditionList {
     BoolCondition *base; BoolConditionList *next; BoolConditionList *owner; u32 cap; u32 cnt;
     BoolCondition *Alloc(u32 n) { return (BoolCondition *)operator new[]((n * sizeof(BoolCondition) + 3) & ~3); }

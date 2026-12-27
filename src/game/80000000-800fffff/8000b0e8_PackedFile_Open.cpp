@@ -70,7 +70,7 @@ extern "C" int DVDFastOpen(int, FR *);
 extern "C" void DVDClose(FR *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" int strncmp(const char *, const char *, size_t);
-extern "C" char *fn_802cd05c(const char *, const char *);
+extern "C" char *strstr(const char *, const char *);
 extern "C" size_t strlen(const char *);
 extern "C" void *fopen(const char *, const char *);
 extern "C" int fputs(const char *, void *);
@@ -155,7 +155,7 @@ u8 PackedFile::Open(const u16 *wname) {
     }
     static bool first = true;
     char *n5 = name + 5;
-    if (!fn_802cd05c(n5, "CUTSCENE") && !fn_802cd05c(n5, ".PSS") && !fn_802cd05c(n5, ".PAK")) {
+    if (!strstr(n5, "CUTSCENE") && !strstr(n5, ".PSS") && !strstr(n5, ".PAK")) {
         char *lst = path + 9;
         if (Sections_GetCurrent(D_80361984)) {
             scpy(path, Sections_GetCurrent(D_80361984) + 0x24);
@@ -277,3 +277,8 @@ u8 PackedFile::Open(const u16 *wname) {
     x0->buffered += end - beg;
     return 1;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[2] = {
+    "a+b", "wb",
+};

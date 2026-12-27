@@ -19,10 +19,10 @@ struct Ent_DOOR {
 };
 extern "C" {
 u8 Entity_is_enabled_with_parents(Ent_DOOR *);         /* enabled? */
-void fn_80066840(Ent_DOOR *);       /* adds it to the list of active ones */
+void Entity_add_to_update_list(Ent_DOOR *);       /* adds it to the list of active ones */
 }
 void Ent_DOOR::close(int) {
     inside--;
     timer = 0.0f;
-    if (Entity_is_enabled_with_parents(this)) fn_80066840(this);
+    if (Entity_is_enabled_with_parents(this)) Entity_add_to_update_list(this);
 }

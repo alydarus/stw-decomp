@@ -18,7 +18,7 @@ extern "C" void DynamicPickupArray_Alloc(void *, int, const char *);
 extern "C" void QueuedPickupArray_Alloc(void *, int, const char *);
 extern "C" void QueuedPickupPtrArray_Alloc(void *, int, const char *);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void fn_80066840(void *);
+extern "C" void Entity_add_to_update_list(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe888
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -46,5 +46,5 @@ extern "C" void Start__13PickupManagerFv(PickupManager *manager) {
         manager->queuedPtrs.item[j] = &manager->queued.item[j];
     for (i = manager->searchStart; i < manager->dynamic.count; i++)
         Entity_set_enabled(&manager->dynamic.item[i], 0);
-    fn_80066840(manager);
+    Entity_add_to_update_list(manager);
 }

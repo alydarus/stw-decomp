@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Ballista;    /* 80036f3c; not a Character */
 struct Activity_BallistaGetOn : Activity {
     Activity_BallistaGetOn(Character *, Ballista *);
@@ -14,5 +14,5 @@ struct Activity_BallistaGetOn : Activity {
 extern "C" void Activities_StartBallistaGetOn(ActivitySlot *slot, Ballista *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_BallistaGetOn(slot->character, a);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

@@ -25,11 +25,18 @@ struct B { R *record; char p4[0x4c]; u32 ballistas; };
 struct O;
 extern "C" {
 extern char D_8033e328[];
-extern char D_8030daf8[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[14] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+    "GC_HW2_Release_Prefix.h", "Character %d (whose character type is %s) is using test animation '%s'\n",
+    "NEW_WEAPON",
+};
 void *Memory_Alloc(u32, char *, char *, int, int);
 O *__ct__13Ent_BALLISTA3Fv(void *);
 int stricmp(char *, void *);
-void fn_8018f648(O *, Desc *);
+void Ent_BALLISTA3_init(O *, Desc *);
 void TriggerArea_set_boxes(O *, int, void *);
 }
 #define SHARED_OWN_V3
@@ -39,7 +46,7 @@ void TriggerArea_set_boxes(O *, int, void *);
 extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
     O *o;
     R *r = b->record;
-    o = (O *)Memory_Alloc(sizeof(Ent_BALLISTA3), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    o = (O *)Memory_Alloc(sizeof(Ent_BALLISTA3), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (o) o = __ct__13Ent_BALLISTA3Fv(o);
     {
         Desc d;
@@ -71,7 +78,7 @@ extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
         d.destroyed_master = r->destroyed_master;
         d.has_body = 0;
         d.has_flipbook = 0;
-        if (stricmp(D_8030daf8 + 0x22d, a->names + r->body_name)) {
+        if (stricmp("", a->names + r->body_name)) {
             d.has_body = 1;
             d.body_name = a->names + r->body_name;
             d.world_index = r->world_index;
@@ -81,7 +88,7 @@ extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
             d.flipbook = r->flipbook;
         }
         d.linked_entity = r->linked_entity;
-        fn_8018f648(o, &d);
+        Ent_BALLISTA3_init(o, &d);
     }
     TriggerArea_set_boxes(o, r->box_count, a->data + r->boxes);
     b->ballistas++;

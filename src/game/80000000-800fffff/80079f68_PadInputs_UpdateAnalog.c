@@ -35,7 +35,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef signed char s8;
 typedef struct P { int x0; int x4; } P;
-typedef struct O { P *x0; f32 x4, x8, xc, main_x, x14, x18; } O;
+typedef struct O { P *x0; f32 x4, x8, xc, main_x, unread_14, unread_18; } O;
 extern struct { s8 x0, x1, x2, x3, x4, x5; char p6[6]; } D_80385970;
 static inline f32 dz(f32 len) {
     f32 s;
@@ -50,8 +50,8 @@ void PadInputs_UpdateAnalog(O *o) {
     if (o->x0->x4 < 0) {
         o->x8 = 0.0f;
         o->x4 = 0.0f;
-        o->x18 = 0.0f;
-        o->x14 = 0.0f;
+        o->unread_18 = 0.0f;
+        o->unread_14 = 0.0f;
         return;
     }
     o->x8 = 0.022727273f * (f32)D_80385970.x4;

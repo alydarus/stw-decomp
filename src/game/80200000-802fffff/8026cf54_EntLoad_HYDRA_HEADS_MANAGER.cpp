@@ -43,12 +43,12 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Reset__10HydraHeadsFv(HydraHeads *);
-extern "C" void fn_80149a54(HydraHeads *, int, int);
+extern "C" void HydraHeads_SetMultimanagerId(HydraHeads *, int, int);
 struct Record {
     char p0[0x38];
     int multimanager_ids[7];
 };
-extern "C" HydraHeads *fn_8026cf54(char *self, Record **argp) {
+extern "C" HydraHeads *EntLoad_HYDRA_HEADS_MANAGER(char *self, Record **argp) {
     HydraHeads *g; Record *s; int i;
     s = *argp;
     if (sda13_g == 0) {
@@ -56,6 +56,6 @@ extern "C" HydraHeads *fn_8026cf54(char *self, Record **argp) {
         Reset__10HydraHeadsFv(sda13_g);
     }
     g = sda13_g;
-    for (i = 0; i < 7; i++) fn_80149a54(g, i, s->multimanager_ids[i]);
+    for (i = 0; i < 7; i++) HydraHeads_SetMultimanagerId(g, i, s->multimanager_ids[i]);
     return g;
 }

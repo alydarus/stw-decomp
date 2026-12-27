@@ -7,6 +7,6 @@ typedef struct {
     u8 kept;
 } Object_8007490c;
 
-u8 Level_IsKept(Object_8007490c *p) {
+u8 IsKept__5LevelFv(Object_8007490c *p) {
     return p->kept;
 }

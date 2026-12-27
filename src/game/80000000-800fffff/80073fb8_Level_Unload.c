@@ -92,7 +92,7 @@ extern void SceneLighting_Reset(char *);
 extern void RigidBodies_Free(char *);
 extern void EffectSet_stop(char *);
 extern void CharacterNames_Free(char *);
-extern void fn_8003d8f0(int *);
+extern void AnimDb_OnUnload_stub(int *);
 extern void Aram_ResetAnims(void);
 extern void Bling_FreeTextures(void);
 extern void Environment_reset_cells(void *);
@@ -131,7 +131,7 @@ static inline void clearAll(Entry *e)
     e[i].pending = 0;
   }
 }
-void Level_Unload(Level *level)
+void Unload__5LevelFv(Level *level)
 {
   System_UnbindGraphics(D_80365d8c);
   D_803a7b14.total = sda_m7708->progress->used + sda_m7708->progress->reserved;
@@ -153,7 +153,7 @@ void Level_Unload(Level *level)
   CharacterNames_Free(D_803c1e58);
   clearAll(D_803a314c);
 
-  fn_8003d8f0(&sda_m7790);
+  AnimDb_OnUnload_stub(&sda_m7790);
   Aram_ResetAnims();
   Bling_FreeTextures();
   Environment_reset_cells(sda_m7538);
@@ -194,3 +194,16 @@ void Level_Unload(Level *level)
   Memory_PrintReport();
 }
 
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[27] = {
+    "Alliance group %s: num active %d, limit %d\n", "Alliance group %s: num active %d\n",
+    "Chars: %d live + %d dead = %d (<= %d) [built %d]", "chr: %s: %s", "yes", "no",
+    "Health: %d/%d, laying: %s. BM: %s  in_air: %d", "Dead: %d, Dying: %d, expect rsrct: %d, has been dying: %d",
+    " - ", "tgt: '%s'. tctl %d. nohit: %d, muller: %d(%d) ", "<NO COMBAT MANAGER> nohit: %d, muller: %d(%d) ",
+    "alli: %d, tgtble: %d.  Attackers: %d, registered: %d, effective: %d", "Anim: %s, file: %s",
+    "Anim file: NOT_FOUND????", "Activity: '%s' ", "DEAD", "type: %s  material: %s  normal: x)%.2f y)%.2f z)%.2f",
+    "0", "1", "pf_id:%d model_id:%d off:%s fence:%s los:%s cam:%s", "TERRAIN  normal: x)%.2f y)%.2f z)%.2f",
+    "pf_id:MODEL_ID_TERRAIN model_id:MODEL_ID_TERRAIN off:0 fence:0 los:0 cam:0", "not valid",
+    "cam (x)%3.2f (y)%3.2f (z)%3.2f (fov)%3.2f %s", "cam (x)%3.2f (y)%3.2f (z)%3.2f (fov)%3.2f",
+    "box (x)%3.2f (y)%3.2f (z)%3.2f  chr (%.2f, %.2f, %.2f)  ", "box (x)%3.2f (y)%3.2f (z)%3.2f  chr ( - - - )  ",
+};

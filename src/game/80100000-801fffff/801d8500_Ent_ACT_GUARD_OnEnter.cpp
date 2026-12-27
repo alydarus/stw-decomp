@@ -20,14 +20,14 @@ struct Ent_TARGET_ACQUIRE_AREA { char p0[0x44]; char characters[0x48]; char *for
 struct Ent_ACT_GUARD { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8 engaged; u8 at_first; char p56[2]; u8 awake; char p59[3]; float timer; float delay; char p64[8]; int target; char p70[4]; Ent_TARGET_ACQUIRE_AREA *area; int state; };
 extern "C" char sda_m6630;
 extern "C" char D_8038f4f4[];
-extern "C" void fn_80066840(Ent_TARGET_ACQUIRE_AREA *);
+extern "C" void Entity_add_to_update_list(Ent_TARGET_ACQUIRE_AREA *);
 extern "C" float Rng_float(void *);
 extern "C" void CharacterList_Add(char *, Character *);
 extern "C" void Formation_add_member(char *, Character *);
 extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
 extern "C" void OnEnter__13Ent_ACT_GUARDFP15EntityInterface(Ent_ACT_GUARD *order) {
-    fn_80066840(order->area);
+    Entity_add_to_update_list(order->area);
     order->timer = 2.0f + Rng_float(&sda_m6630);
     order->delay = 0.0f;
     order->state = 0;

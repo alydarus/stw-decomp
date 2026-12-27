@@ -17,7 +17,7 @@ extern RNG sda_m6630;
 float Rng_float(void *);
 void IdleModule_choose_state(O *);
 void IdleModule_interrupt(O *, int);
-void fn_8001e79c(Bits8 *, int);
+void Activities_StartFrameWait(Bits8 *, int);
 static inline int has(MsgRing *q, int f) { f = q->pump_mask & f; return f; }
 static inline int Cur(MsgRing *q) { return has(q, q->slot[q->cursor].type); }
 static inline MsgSlot *Find(MsgRing *q) {
@@ -125,7 +125,7 @@ void IdleModule_read_notes(O *o) {
                     p->activity.data.flags.half.f1 = 1;
                     p->activity.data.flags.half.f4 = 1;
                     p->activity.data.flags.half.f11 = 1;
-                    fn_8001e79c(&o->host->activity.data.flags.byte.hi, -1);
+                    Activities_StartFrameWait(&o->host->activity.data.flags.byte.hi, -1);
                 }
             }
             break;

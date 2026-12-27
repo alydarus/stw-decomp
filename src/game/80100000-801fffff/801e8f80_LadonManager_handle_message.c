@@ -8,7 +8,7 @@ typedef float f32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct W { char p0[0x20]; Character *owner; char p24[0x68 - 0x24]; Bits8 flags68; char p69[3]; u32 damage, x70; } W;
+typedef struct W { char p0[0x20]; Character *owner; char p24[0x68 - 0x24]; Bits8 flags68; char p69[3]; u32 damage, unread_70; } W;
 typedef struct It { char p0[6]; u16 uid; } It;
 typedef struct O {
     char p0[0x28]; W *act_ladon; W *act_ride;
@@ -93,7 +93,7 @@ void LadonManager_handle_message(O *o, u32 type, u32 arg) {
         if (o->act_ladon) o->act_ladon->flags68.b3 = arg != 0;
         break;
     case 0x12:
-        if (o->act_ladon) o->act_ladon->x70 = arg;
+        if (o->act_ladon) o->act_ladon->unread_70 = arg;
         break;
     }
 }

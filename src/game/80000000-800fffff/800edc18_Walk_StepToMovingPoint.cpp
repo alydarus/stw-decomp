@@ -29,7 +29,7 @@ extern "C" {
 extern int sda_m7030;
 void Character_StartMoveByGait(Character *, int, V3 *, f32);
 int Walk_FollowPathToMovingPoint(int *, Character *, V3 *, bool, f32);
-void fn_8001e79c(ActivityData *, int);
+void Activities_StartFrameWait(ActivityData *, int);
 void Activities_StartSteerBase_v2(ActivityData *, f32, int);
 void Character_StartIdle(Character *, int);
 }
@@ -69,7 +69,7 @@ u8 Walk::StepToMovingPoint(V3 *pos, bool stop, int kind, int arg, f32 f)
             state = 4;
         } else {
             Character *a = actor;
-            if (f > 9999.0f) fn_8001e79c(&a->activity.data, -1);
+            if (f > 9999.0f) Activities_StartFrameWait(&a->activity.data, -1);
             else if (a->activity.data.flags.half.f2) Activities_StartSteerBase_v2(&a->activity.data, f, 0);
             state = 3;
         }

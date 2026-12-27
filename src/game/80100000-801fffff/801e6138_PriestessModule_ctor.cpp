@@ -7,7 +7,7 @@
 
 extern "C" { void PriestessModule_reset_handler(); void PriestessModule_stop_handler(); void PriestessModule_act_handler(); void PriestessModule_late_update_handler(); void PriestessModule_update_handler();
 void *SoundEvents_PickSound(void *, int);
-void fn_801806ac(H *, void *);
+void FxHandle_attach(H *, void *);
 void PriestessModule_init(void *);
 extern char D_803AF484[]; extern char D_803317D8[]; }
 typedef void (*FP)();
@@ -28,9 +28,9 @@ PriestessModule::PriestessModule(CombatManager *a, Character *b, TargetModule *c
     charge_sound.active = 0;
     charge_sound.channel = 0;
     void *p = SoundEvents_PickSound(D_803AF484, 8);
-    if (p) fn_801806ac(&sound, p);
+    if (p) FxHandle_attach(&sound, p);
     p = SoundEvents_PickSound(D_803AF484, 0);
-    if (p) fn_801806ac(&charge_sound, p);
+    if (p) FxHandle_attach(&charge_sound, p);
     PriestessModule_init(this);
     priority = 100;
 }

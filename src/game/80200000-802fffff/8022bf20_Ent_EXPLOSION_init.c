@@ -8,7 +8,7 @@ typedef struct ExplosionSetup {
     f32 radius;             /* 0x14 */
     int type;               /* 0x18 1 loud (EffectsManager_StartExplosion 8022430c) */
     int at_entity;          /* 0x1c number of the entity it goes off at, 0 at pos */
-    int x20;
+    int unread_20;
 } ExplosionSetup;
 typedef struct Ent_EXPLOSION {
     Entity entity;
@@ -23,5 +23,5 @@ void Ent_EXPLOSION_init(Ent_EXPLOSION *self, const ExplosionSetup *setup) {
     self->setup.radius = setup->radius;
     self->setup.type = setup->type;
     self->setup.at_entity = setup->at_entity;
-    self->setup.x20 = setup->x20;
+    self->setup.unread_20 = setup->unread_20;
 }

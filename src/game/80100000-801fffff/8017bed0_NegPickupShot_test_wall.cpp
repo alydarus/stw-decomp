@@ -35,7 +35,7 @@ extern "C" {
 extern T0 D_80360434;
 extern char D_803af484[];
 extern void *D_80478748;
-extern float D_80477ea8;
+float D_80477ea8 = 2.0f;
 u8 HullSet_Sweep(void *, const V4 *, const V4 *, Hit *, int, float);
 void SoundEvents_PlayAt(void *, int, O *);
 void NegPickupShot_Stop(O *);

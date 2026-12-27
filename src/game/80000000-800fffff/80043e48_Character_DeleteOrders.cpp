@@ -16,6 +16,6 @@ extern "C" void Character_DeleteOrders(Character *o) {
     Release(o->order_next);
     Release(o->input_order);
     Release(o->reaction_table);
-    Release(o->x550);
+    Release(o->order_unused);
     o->order_cur = 0;
 }

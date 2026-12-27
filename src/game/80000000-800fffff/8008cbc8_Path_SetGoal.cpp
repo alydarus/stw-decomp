@@ -74,16 +74,16 @@ struct O {
     s16 goal_region;
     bool last_point;
     u8 active;
-    bool xac;
+    bool pass_by_radius;
     char pad[3];
-    f32 xb0;
+    f32 unread_b0;
 };
 
 extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern char *sda_m7538;
 u8 HullSet_FindContaining(Cell *, V4 *, Hit *, int, f32);
-int fn_80049a7c(Ob *);
+int Character_TryDismountLadder(Ob *);
 }
 
 static inline V4 Above(V4 *p, f32 h) { return V4(p->x, p->y + h, p->z); }
@@ -111,14 +111,14 @@ extern "C" void Path_SetGoal(O *o, const V4 *p, u8 f) {
     o->goal = *p;
     o->last_point = 0;
     o->goal_region = xfeb50(o, Above((V4 *)p, o->height));
-    o->xb0 = 0.0f;
-    o->xac = !f;
+    o->unread_b0 = 0.0f;
+    o->pass_by_radius = !f;
     o->busy = 0;
     o->f76.b6 = 0;
     o->f77.b0 = 0;
     o->f76.b5 = o->owner->f236.b7 != 0;
     o->f76.b7 = 0;
-    fn_80049a7c(o->owner);
+    Character_TryDismountLadder(o->owner);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
@@ -130,4 +130,4 @@ SAME_LAYOUT(O, AT(O, waypoint_index, Shared_PathBody, waypoint_index) && AT(O, w
     AT(O, f76, Shared_PathBody, flags76) && AT(O, f77, Shared_PathBody, flags77) && AT(O, height, Shared_PathBody, height) &&
     AT(O, owner, Shared_PathBody, owner) && AT(O, target, Shared_PathBody, target) && AT(O, goal, Shared_PathBody, goal_position) &&
     AT(O, goal_region, Shared_PathBody, goal_region) && AT(O, last_point, Shared_PathBody, last_point) && AT(O, active, Shared_PathBody, has_goal) &&
-    AT(O, xac, Shared_PathBody, xac) && AT(O, xb0, Shared_PathBody, xb0));
+    AT(O, pass_by_radius, Shared_PathBody, pass_by_radius) && AT(O, unread_b0, Shared_PathBody, unread_b0));

@@ -1,14 +1,16 @@
 /* 8027c6e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func VaporisedPool_Init */
 #include "match/sprite_store.h"
 typedef struct { float x, y, z, w; } V3;
-extern const SheetUse sda2_m2cf8;
+/* texts of the shared header; they open the strings of this unit at 0x8030e7a8 */
+#include "include/shared/pixel_format_names.h"
+const SheetUse sda2_m2cf8 = { "app_smoke", 1 };
 extern float sda2_m2ce0;
 extern const float sda2_m2cdc = -1.0f;
 typedef struct { int a, b; } S8;
 extern S8 sda_m613c;
 extern S8 sda_m6134;
 char D_8033f908[] = "vaporise_effect.cpp";
-extern char D_8030e7a8[];
+
 extern void VaporisedParticle_ctor(void);
 extern void VaporisedParticle_dtor(void);
 extern int stricmp(const char *, const char *);
@@ -65,7 +67,7 @@ void VaporisedPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg) {
         o->items = 0;
     }
     if (n) {
-        o->items = __construct_new_array(Memory_Alloc(n * 0x3c + 0x10, D_8033f908, D_8030e7a8 + 0x17c, 0x38, 4), VaporisedParticle_ctor, VaporisedParticle_dtor, 0x3c, n);
+        o->items = __construct_new_array(Memory_Alloc(n * 0x3c + 0x10, D_8033f908, "GC_HW2_Release_Prefix.h", 0x38, 4), VaporisedParticle_ctor, VaporisedParticle_dtor, 0x3c, n);
     }
     n2 = o->capacity;
     if (o->active) {
@@ -73,7 +75,7 @@ void VaporisedPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg) {
         o->active = 0;
     }
     if (n2) {
-        o->active = Memory_Alloc(n2 * 4, D_8033f908, D_8030e7a8 + 0x17c, 0x38, 4);
+        o->active = Memory_Alloc(n2 * 4, D_8033f908, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->capacity; k++) {
         int sz;

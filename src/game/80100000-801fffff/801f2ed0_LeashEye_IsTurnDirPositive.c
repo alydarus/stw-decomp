@@ -2,4 +2,4 @@
 /* Virtual function: +0x40 of the class table 80331db0. */
 #include "match/ctx.h"
 #include "match/camera_orbit.h"
-int LeashEye_IsTurnDirPositive(CameraOrbit *self) { return self->turn_dir == 1; }
+int IsTurnDirPositive__8LeashEyeFv(CameraOrbit *self) { return self->turn_dir == 1; }

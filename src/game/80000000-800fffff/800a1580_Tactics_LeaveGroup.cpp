@@ -12,8 +12,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern "C" {
-void fn_800a276c(struct Group *, int);    /* empty */
-void fn_800a2548(struct Crowd *, s8 group);
+void Group_OnMemberLeft_stub(struct Group *, int);    /* empty */
+void Tactics_UnflagGroup(struct Crowd *, s8 group);
 void Remove__5GroupFP9Character(struct Group *, Character *);
 void SetLimit__5CrowdFv(struct Crowd *);
 }
@@ -38,11 +38,11 @@ extern "C" void Tactics_LeaveGroup(Crowd *crowd, Character *fighter) {
     fighter->health.slot = 0;
     Group *all = crowd->group;
     Group *group = all + number;
-    fn_800a276c(group, number);
+    Group_OnMemberLeft_stub(group, number);
     fighter->health.group = 8;
     fighter->health.group_owner = 0;
     if (group->leader == fighter) {
-        fn_800a2548(crowd, number);
+        Tactics_UnflagGroup(crowd, number);
         group->x4 = -1.0f;
     }
     Remove__5GroupFP9Character(group, fighter);

@@ -8,12 +8,12 @@ typedef struct { char p0[0x77]; u8 unblockable : 2; u8 explosive : 2; u8 uninter
 extern TypeStats D_803c2e54[];
 extern int battle_damage_table_deny(int, int);
 extern int battle_damage_table_impact(int, int);
-extern void fn_8005adbc(int, int, int, int, int);
+extern void battle_damage_table_set(int, int, int, int, int);
 /* clip numbers, texts at 8031c408 */
 enum { ANIM_ATTACK1 = 0x31 };
 static inline void cp(Health *o, int id, int i) {
     int c = o->owner->char_type;
-    fn_8005adbc(id, ANIM_ATTACK1 + i, 3000, battle_damage_table_impact(c, ANIM_ATTACK1 + i), battle_damage_table_deny(c, ANIM_ATTACK1 + i));
+    battle_damage_table_set(id, ANIM_ATTACK1 + i, 3000, battle_damage_table_impact(c, ANIM_ATTACK1 + i), battle_damage_table_deny(c, ANIM_ATTACK1 + i));
 }
 void Tactics_SetOneHitKills(Health *o) {
     int i;

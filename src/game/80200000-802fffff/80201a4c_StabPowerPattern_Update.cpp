@@ -6,6 +6,7 @@
 // The bone lookup has the steps of MapBone() / BoneMatrix() in exact 801f7644, here in one helper.
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
+#include "include/shared/plasma_pattern.h"
 struct Skeleton { char p0[4]; int count; char p8[4]; AnimClip *anim_data[(0x624 - 0xc) / 4]; u8 map[0x23]; };
 struct Voice { char p0[0x4c]; int frames; char p50[4]; };
 struct O { char p0[4]; Character *unit; u8 x8; };
@@ -20,7 +21,6 @@ float Random_float(void *);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 void LightList_StartPowerFlash(void *, M44 *, float);
-u8 StabPowerPattern_Update(O *, Voice *, u8);
 }
 static inline M44 *BoneMatrix(Character *u, Skeleton *s, int id) {
     if (!s) return &D_803d67d8;
@@ -34,17 +34,23 @@ static inline int EntryBone(const AnimClip *e) {
     if (e->meta.impact.type == 1) return e->meta.impact.weapon;
     return 0x3c;
 }
-u8 StabPowerPattern_Update(O *o, Voice *v, u8 n) {
+class StabPowerPattern : public PlasmaPattern {    /* its class table, 8033774c, is written with this source */
+public:
+    virtual int Update(Bolt *bolts, u8 count);                                                    /* 80201a4c */
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);                                   /* 80201c54 */
+};
+int StabPowerPattern::Update(Bolt *v_, u8 n) {
+    Voice *v = (Voice *)v_;
     static float timer = 0.0f;
     for (int i = 0; i < n; i++) {
         Voice *e = &v[i];
         e->frames--;
-        if (e->frames < 0) StabPowerPattern_PlaceBolt(o, e);
+        if (e->frames < 0) StabPowerPattern_PlaceBolt((O *)this, e);
     }
     timer -= D_80360434[1];
     if (timer < 0.0f) {
         float r = Random_float(&sda_m662c);
-        Character *u = o->unit;
+        Character *u = ((O *)this)->unit;
         Skeleton *t = u->anim.skeleton;
         int id = EntryBone(t->anim_data[u->anim.clip_id]);
         M44 m;
@@ -56,5 +62,5 @@ u8 StabPowerPattern_Update(O *o, Voice *v, u8 n) {
         LightList_StartPowerFlash(D_8038d9e0, &m, r);
         timer = 0.3f * r;
     }
-    return o->x8;
+    return ((O *)this)->x8;
 }

@@ -25,7 +25,7 @@ static inline void setanim(Character *a, int id) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-void Act2c_SSSweepAttack_AnimEnded(ActivityData *o) {
+void AnimEnded__19Act2c_SSSweepAttackFv(ActivityData *o) {
     Character *a = o->owner;
     switch (a->anim.clip_id) {
     case 0x75:

@@ -1,12 +1,12 @@
 /* SoundTrigger_Equals @ 8017f290  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
 #include "include/sound.h"
-/* Names: SoundTrigger_Init 8017ef58 with the values of the script parser 801841fc. Only the constructor 80160830 writes x1c. */
+/* Names: SoundTrigger_Init 8017ef58 with the values of the script parser 801841fc. Only the constructor 80160830 writes always_zero. */
 s32 SoundTrigger_Equals(SoundTrigger *a, SoundTrigger *b) {
     SampleNode *x;
     SampleNode *y;
     if (!(a->priority == b->priority)) goto fail;
-    if (!(a->x1c == b->x1c)) goto fail;
+    if (!(a->always_zero == b->always_zero)) goto fail;
     if (!(a->range_squared == b->range_squared)) goto fail;
     if (!(a->min_distance == b->min_distance)) goto fail;
     if (!(a->delay == b->delay)) goto fail;

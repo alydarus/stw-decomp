@@ -26,6 +26,6 @@ static inline void body(O *o, int idx, int z) {
         e->xc = -1;
     }
 }
-void PickupPool_DetachTrail(O *o, int idx) {
+void DetachTrail__10PickupPoolFi(O *o, int idx) {
     body(o, idx, 0);
 }

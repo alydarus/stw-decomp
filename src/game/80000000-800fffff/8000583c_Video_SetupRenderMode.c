@@ -6,16 +6,16 @@ typedef struct RM {
     u16 viWidth; u16 viHeight; u32 xFBmode; u8 field_rendering; u8 aa;
     u8 sample_pattern[12][2]; u8 vfilter[7];
 } RM;
-extern RM *sda_m7ff8;
 s32 sda_m78f8;
-extern u16 sda_m7ff4;
-extern u16 sda_m7ff2;
+u16 sda_m7ff4 = 512;
+u16 sda_m7ff2 = 448;
 extern RM D_8034AD80;
-extern RM D_8034ADBC;
+RM D_8034ADBC = { 2, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 }, { 6, 6 } }, { 8, 8, 10, 12, 10, 8, 8 } };
 extern RM D_8034ADF8;
 extern RM D_8034AE34;
 extern RM D_8034AE70;
-extern char D_8034C080[];
+char D_8034C080[60];
+RM *sda_m7ff8 = (RM *)D_8034C080;    /* the mode in use */
 void *__copy(void *, const void *, u32);
 void GXAdjustForOverscan(RM *, void *, int, int);
 

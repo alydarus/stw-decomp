@@ -14,7 +14,7 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
-extern "C" int fn_8013039c(int *v);
+extern "C" int Int_Abs(int *v);
 
 namespace {
 
@@ -63,7 +63,7 @@ struct Mover {
         if (wanted == 8)
             return 1;
         d = ((octant + 4) & 7) - wanted;
-        return fn_8013039c(&d) < 2;
+        return Int_Abs(&d) < 2;
     }
 };
 

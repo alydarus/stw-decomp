@@ -44,7 +44,7 @@ extern G D_803a7ed0;
 extern u8 sda_m78f4;
 extern u8 sda_m78f3;
 extern int sda_m6ff8;
-extern u8 sda_m6ff3;
+u8 sda_m6ff3;
 u8 Frontend_GetFakeInt(O *o, int k);
 u8 Frontend_GetFakeBool(O *o, int k);
 u8 *HighScoreNames_At(u8 *a, int i);

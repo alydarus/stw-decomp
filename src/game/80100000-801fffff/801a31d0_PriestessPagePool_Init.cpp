@@ -9,15 +9,20 @@
 #include "match/new_array.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/MWCPlusLib.h"
 
-extern "C" const char D_8032ea10[];
-extern "C" const char D_80300d30[];
+extern "C" char D_8032ea10[] = "priestess_offence_effects.cpp";
+/* texts of the shared header; they open the strings of this unit at 0x80300d30 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[1] = {
+    "app_priestess",
+};
 extern "C" char D_8038b774[];
 extern "C" void __ct__10SpritePageFv(void *, int);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
 extern "C" void *Memory_Alloc(u32 size, const char *file, const char *name, int line, u32 align);
 extern "C" void Memory_Free(void *p);
 
-inline void *Alloc(u32 size) { return Memory_Alloc(size, D_8032ea10, D_80300d30 + 0x180, 0x38, 4); }
+inline void *Alloc(u32 size) { return Memory_Alloc(size, D_8032ea10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct Entry {
     void *buffer;

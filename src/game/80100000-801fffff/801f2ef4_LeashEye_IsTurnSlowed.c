@@ -2,4 +2,4 @@
 /* Virtual function: +0x4c of the class table 80331db0. */
 #include "match/ctx.h"
 #include "match/camera_orbit.h"
-u8 LeashEye_IsTurnSlowed(CameraOrbit *self) { return self->turn_slowing; }
+u8 IsTurnSlowed__8LeashEyeFv(CameraOrbit *self) { return self->turn_slowing; }

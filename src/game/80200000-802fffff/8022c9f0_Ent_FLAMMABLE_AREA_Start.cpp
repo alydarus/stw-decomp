@@ -54,7 +54,7 @@ extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" u8 Entity_is_enabled_with_parents(O *);
 extern "C" void RigidBody_Reset(E *);
-extern "C" void fn_8015f5b0(H **);
+extern "C" void SoundHook_OnObjectSound_stub(H **);
 static inline E *ent(Vec *v, int i) { return &v->arr[i]; }
 static inline void set4(V4 *v, float x, float y, float z, float w) {
     v->x = x;
@@ -77,7 +77,7 @@ void Start__18Ent_FLAMMABLE_AREAFv(O *o) {
             RigidBody_Reset(e);
             e->visible = 1;
             e->playing = 1;
-            fn_8015f5b0(&e->sound);
+            SoundHook_OnObjectSound_stub(&e->sound);
             e->sound_wanted = 1;
             if (e->sound) {
                 V4 v;

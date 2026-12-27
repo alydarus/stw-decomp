@@ -49,7 +49,8 @@ struct Parser {
 };
 
 extern char D_8031baa8[];
-extern char D_802f48f0[];
+/* texts of the shared header; they open the strings of this unit at 0x802f48f0 */
+#include "include/shared/pixel_format_names.h"
 extern "C" {
 int stricmp(const char *, const char *);
 u32 strlen(const char *s);
@@ -60,7 +61,7 @@ void SpriteSheet_Init(Entry *o, const S *r);
 extern "C" u8 Parser_ReadTextureInfo(void *self, char *name, S *out);
 
 static inline char *alloc_8009c72c(u32 size) {
-    return (char *)Memory_Alloc(size, D_8031baa8, D_802f48f0 + 0x172, 0x38, 4);
+    return (char *)Memory_Alloc(size, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }
 
 extern "C" char *Parser_AddTexture(Parser *p, char *name) {

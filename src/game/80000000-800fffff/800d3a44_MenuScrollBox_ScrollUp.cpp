@@ -7,9 +7,9 @@ struct MenuScrollBox {
     virtual void v0(void *);
     virtual void v1();
     char p[0x2c - 4]; u8 x2c; char p2d[3]; char x30[4];
-    bool ScrollUp();
+    bool CanLeaveUp();
 };
-bool MenuScrollBox::ScrollUp() {
+bool MenuScrollBox::CanLeaveUp() {
     if (x2c == 0) return true;
     v1();
     x2c--;

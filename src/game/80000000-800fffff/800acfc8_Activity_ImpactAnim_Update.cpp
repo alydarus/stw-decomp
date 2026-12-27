@@ -64,10 +64,10 @@ extern T0 D_80360434;
 extern "C" {
 void Character_TakeImpact(Character *c, u16 type, Character *src, u32 dmg, u8 fx);
 void Tactics_NotifyRoll(char *o, void *b);
-void Activity_ImpactAnim_Update(O *o);
+void Update__19Activity_ImpactAnimFv(O *o);
 }
 
-void Activity_ImpactAnim_Update(O *o)
+void Update__19Activity_ImpactAnimFv(O *o)
 {
     if (o->striker && o->striker_uid != o->striker->uid) o->striker = 0;
     if (o->striker && o->impact != 0xf) {

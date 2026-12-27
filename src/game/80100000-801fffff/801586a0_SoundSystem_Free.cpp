@@ -126,7 +126,7 @@ void RageMusic_Stop(void *);
 void __dt__13WeaponReverbsFv(void *, int);
 void QueueSet_Clear(void *);
 void SoundEvents_Clear(void *);
-void fn_8015f5c8(void);
+void SoundHook_OnSystemFree_stub(void);
 void SoundNameList_DeleteAll(void *);
 void SpeechGroups_init(void);
 }
@@ -197,7 +197,7 @@ extern "C" void SoundSystem_Free(void) {
         sda13_m6e00.clear();
         sda13_m6df8.clear();
         sda13_m6cb0.clear();
-        fn_8015f5c8();
+        SoundHook_OnSystemFree_stub();
         sda13_m7e10 = 1;
         LgSnd_Shutdown();
         for (k = 0; k < 0x46; k++) {

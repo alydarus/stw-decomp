@@ -14,7 +14,7 @@ typedef struct {
     int model_index_count;
     int planes;
     int plane_count;
-    u8 x40;
+    u8 unread_40;
     char p41[0x3];
     int cylinders;
     int cylinder_count;
@@ -48,7 +48,7 @@ void __ct__11GridElementFv(Object_8006cb18 *p) {
     p->model_index_count = 0;
     p->planes = 0;
     p->plane_count = 0;
-    p->x40 = 0;
+    p->unread_40 = 0;
     p->cylinders = 0;
     p->cylinder_count = 0;
     p->boxes = 0;

@@ -21,7 +21,7 @@ inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e2b0, "GC_HW2
 extern "C" u8 sda_m6cbd;
 extern "C" void *SoundSample_Load(const char *, int);
 extern "C" void SoundDef2D_Init(float doppler, float priority, float pitch_low, float pitch_high, float volume_low, float volume, float delay,
-                                SoundDef2D *def, const char *name, u8 chance, int x2a0, int unused1, int unused2, int flags) {
+                                SoundDef2D *def, const char *name, u8 chance, int operation_42, int unused1, int unused2, int flags) {
     if (sda_m6cbd) {
         void *sample;
         def->samples = 0;
@@ -45,6 +45,6 @@ extern "C" void SoundDef2D_Init(float doppler, float priority, float pitch_low, 
         def->volume_low = volume_low;
         def->volume = volume;
         def->delay = delay;
-        def->b0 = x2a0 != 0;
+        def->b0 = operation_42 != 0;
     }
 }

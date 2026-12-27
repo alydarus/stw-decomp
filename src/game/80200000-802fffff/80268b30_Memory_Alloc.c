@@ -7,8 +7,8 @@ extern uintptr D_8044e550[];    /* free blocks: first address */
 extern uintptr D_80450c60[];    /* free blocks: end */
 extern u32 sda_m61ac;
 extern u32 sda_m61a0;
-extern u32 sda_m619c;
-extern char sda_m6198;
+u32 sda_m619c;
+char sda_m6198;
 extern void OSReport(const char *, ...);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void Memory_PrintReport(void);

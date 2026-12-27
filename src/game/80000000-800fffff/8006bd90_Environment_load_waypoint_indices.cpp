@@ -57,7 +57,7 @@ struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
 struct Cell { char p[0x110]; };
 struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
-void fn_8000ba74(PackedFile *, int);
+void __dt__10PackedFileFv(PackedFile *, int);
 void Close__10PackedFileFv(PackedFile *);
 void __ct__10UNI_STRINGFPCc(Str *, const char *);
 char *c_str__10UNI_STRINGFv(Str *);
@@ -73,7 +73,7 @@ void PathfinderSortPad_alloc(void *, int, char *);
 extern char D_803115f0[];
 extern char D_80361984[];
 extern char D_802ee728[];    /* +0x173 WAYPT_INDICES.IND, +0x18a environment_load.cpp, +0x19f pathfinder sort pad */
-extern char D_803174d0[];
+char D_803174d0[] = "environment_load.cpp";
 extern int sda_m7354;
 /* copies s to d */
 static inline void StrCopy(char *d, const char *s) {

@@ -82,7 +82,7 @@ f32 sda_m7f68 = 3.0f;
 f32 sda_m7f64 = 2.0f;
 f32 sda_m7f60 = 3.0f;
 f32 sda_m7f5c = 3.0f;
-extern const C3 sda2_m7924;
+const C3 sda2_m7924 = { 128, 128, 128 };
 extern Mtx D_80350938;
 extern void Highlight_StartSlowFlash(char *);
 extern void Highlight_StartFlash(char *);

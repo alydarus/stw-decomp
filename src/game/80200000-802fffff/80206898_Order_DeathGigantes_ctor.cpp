@@ -17,4 +17,4 @@ struct Order_Death : CharacterOrder {
 };
 struct Order_DeathGigantes : Order_Death { Order_DeathGigantes(); virtual ~Order_DeathGigantes(); };
 Order_DeathGigantes::Order_DeathGigantes() {}
-#define fn_80206898 D_dummy
+#define __ct__19Order_DeathGigantesFv D_dummy

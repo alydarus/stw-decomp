@@ -8,8 +8,8 @@ typedef struct Frontend {
     MenuScreen *screen;
 } Frontend;
 
-extern void fn_800f4e54(MenuScreen *, u8 line, const char *text);
+extern void MenuScreen_SetScoreText(MenuScreen *, u8 line, const char *text);
 
 void Frontend_SetScoreText(Frontend *frontend, u8 line, const char *text) {
-    fn_800f4e54(frontend->screen, line, text);
+    MenuScreen_SetScoreText(frontend->screen, line, text);
 }

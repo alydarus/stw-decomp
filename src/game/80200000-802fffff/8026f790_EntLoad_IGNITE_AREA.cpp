@@ -44,7 +44,7 @@ public:
     Ent_IGNITE_AREA();    /* 0x8022dfe4 */
     void SetUp(const Setup &s);    /* 0x8022e0fc */
 };
-extern "C" Ent_IGNITE_AREA *fn_8026f790(void *, Record **record) {
+extern "C" Ent_IGNITE_AREA *EntLoad_IGNITE_AREA(void *, Record **record) {
     Record *r = *record;
     Ent_IGNITE_AREA *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_IGNITE_AREA;
     Setup s;

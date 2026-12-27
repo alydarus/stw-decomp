@@ -12,9 +12,11 @@ typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { float x, y, z, w; } V3;
 typedef struct { char p0[4]; int glow_capacity; int trail_capacity; int glows_used; int trails_used; char *glow; char *trail; void **glow_order; void **trail_order; char store[0x1c]; Rec rec; } O;
-extern const K sda2_m51b8;
+/* texts of the shared header; they open the strings of this unit at 0x80300b98 */
+#include "include/shared/pixel_format_names.h"
+const K sda2_m51b8 = { "app_glowballs", 3 };
 char D_8032e9c0[] = "pickup_effects.cpp";
-extern char D_80300b98[];
+
 extern void PickupGlow_ctor(void);
 extern void PickupGlow_dtor(void);
 extern void PickupTrail_ctor(void);
@@ -80,7 +82,7 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->glow = 0;
     }
     if (n) {
-        o->glow = __construct_new_array(Memory_Alloc(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupGlow_ctor, PickupGlow_dtor, 0x5c, n);
+        o->glow = __construct_new_array(Memory_Alloc(n * 0x5c + 0x10, D_8032e9c0, "GC_HW2_Release_Prefix.h", 0x38, 4), PickupGlow_ctor, PickupGlow_dtor, 0x5c, n);
     }
     n2 = o->glow_capacity;
     if (o->glow_order) {
@@ -88,7 +90,7 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->glow_order = 0;
     }
     if (n2) {
-        o->glow_order = Memory_Alloc(n2 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
+        o->glow_order = Memory_Alloc(n2 * 4, D_8032e9c0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     n3 = o->trail_capacity;
     if (o->trail) {
@@ -96,7 +98,7 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->trail = 0;
     }
     if (n3) {
-        o->trail = __construct_new_array(Memory_Alloc(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupTrail_ctor, PickupTrail_dtor, 0x1e0, n3);
+        o->trail = __construct_new_array(Memory_Alloc(n3 * 0x1e0 + 0x10, D_8032e9c0, "GC_HW2_Release_Prefix.h", 0x38, 4), PickupTrail_ctor, PickupTrail_dtor, 0x1e0, n3);
     }
     n4 = o->trail_capacity;
     if (o->trail_order) {
@@ -104,7 +106,7 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->trail_order = 0;
     }
     if (n4) {
-        o->trail_order = Memory_Alloc(n4 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
+        o->trail_order = Memory_Alloc(n4 * 4, D_8032e9c0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (j = 0; j < o->trail_capacity; j++) {
         PickupTrail_Init(o->trail + j * 0x1e0, j, o->store, &o->rec.a0);

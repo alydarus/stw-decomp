@@ -15,7 +15,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 struct Link;
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Link : FxHandle {
     /* same body as in 8002a824 */
@@ -27,7 +27,7 @@ struct Link : FxHandle {
             SoundVoice *v = channel->voice;
             void *mine = sample;
             alive = 0;
-            if (this == v->owner && mine == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
+            if (this == v->owner && mine == v->sample && (v->delay || (v->ax && SoundVoice_IsPlaying(v)))) alive = 1;
         } else {
             alive = 0;
         }

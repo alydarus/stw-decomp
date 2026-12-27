@@ -29,7 +29,7 @@ struct G { char p0[0x1c]; V4 x1c; };
 
 extern "C" {
 extern G D_803849c8;
-extern int sda_m74f0;
+int sda_m74f0;
 u8 Character_TestVisible(O *o);
 void ActorAnimView_BuildPose(N *n);
 void ActorAnimView_ResetBoneRotation(N *n, int idx);

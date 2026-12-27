@@ -45,7 +45,7 @@ typedef struct
 } G;
 extern Mtx D_803d67d8;
 extern int D_80351c88[];
-extern int D_8033768c[];
+int D_8033768c[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 void ShieldVolume_world_points_single(int *, f32 *, Mtx *);
 void ShieldVolume_world_points(int *, int, f32 *, Mtx *);
 static inline u8 bidx(Skeleton *t, int c) {
@@ -73,7 +73,7 @@ inline static void bone(Character *o, f32 *mm)
     ShieldVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351c88[k]));
 }
 
-void ShieldBoltPattern_PlaceBolts(G *g, f32 *out, E *arr, u8 n)
+void PlaceBolts__17ShieldBoltPatternFPfP4BoltUc(G *g, f32 *out, E *arr, u8 n)
 {
   f32 u[20];
   int i;

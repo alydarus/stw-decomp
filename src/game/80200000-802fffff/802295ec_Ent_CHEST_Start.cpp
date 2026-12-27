@@ -30,7 +30,7 @@ struct Ent_8033a7a4 : EntityInterface {
 extern "C" {
 extern int sda_m64c0;
 extern s32 sda_m7c4c;
-extern s32 sda_m7c48;
+s32 sda_m7c48 = 1;
 void Ent_CHEST_SetState(Ent_8033a7a4 *o, s32 *mode);
 void Entity_remove_from_update_list(Ent_8033a7a4 *o);
 }

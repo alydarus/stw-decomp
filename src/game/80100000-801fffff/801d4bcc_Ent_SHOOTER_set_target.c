@@ -12,11 +12,11 @@ typedef struct {
     f32 *time;
 } Ent_SHOOTER;
 
-extern void fn_80066840(Ent_SHOOTER *shooter);
+extern void Entity_add_to_update_list(Ent_SHOOTER *shooter);
 
 void Ent_SHOOTER_set_target(Ent_SHOOTER *shooter, Character *target, f32 *time, f32 weight) {
     shooter->target = target;
     shooter->weight = weight;
     shooter->time = time;
-    fn_80066840(shooter);
+    Entity_add_to_update_list(shooter);
 }

@@ -49,14 +49,20 @@ struct Order {
     char p4[0x1c]; Character *owner;
 };
 extern "C" {
-extern char D_802ebbf0[];
+/* texts of the shared header; they open the strings of this unit at 0x802ebbf0 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[12] = {
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo", "GC_HW2_Release_Prefix.h", "<", ">", "=", "<=", ">=",
+    "!=", "+", "-", "*", "/",
+};
 void Debug_Printf(char *, ...);
 }
 static inline void *palloc(ModulePool *pl, int sz) {
     int old = pl->used;
     pl->used = old + sz;
     if (pl->used >= 0x81c) {
-        Debug_Printf(D_802ebbf0 + 0x1da, pl->used);
+        Debug_Printf("Fatal Error - out of character memory pool data: this character type needs at least %d\n", pl->used);
         return 0;
     }
     return pl->data + old;

@@ -65,8 +65,8 @@ extern char D_80358f58[];
 extern V4 D_8038b5dc;    /* 0, 0, 0 (8009a6fc) */
 extern Character *sda_m7708;    /* the player */
 extern Character *sda_m6838;
-extern signed char sda_m72c4;
-extern f32 sda_m72c8;
+signed char sda_m72c4;
+f32 sda_m72c8;
 void SoundEvents_PlayAt(void *, int, V4 *at);
 void Ent_MEDUSA_BLAST_HitBodies(Ent_MEDUSA_BLAST *, int mode, f32 range);
 void ActiveCharacters_RumbleLong(void *);

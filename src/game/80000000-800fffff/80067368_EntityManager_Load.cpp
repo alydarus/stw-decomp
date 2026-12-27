@@ -41,10 +41,10 @@ extern char D_803c1e58[];
 extern char D_8038d3c8[];
 extern char D_803d843c[];
 void *sda_m602c;
-extern void *sda_m6030;
-extern u8 sda_m6ffc;
+void *sda_m6030;
+u8 sda_m6ffc;
 extern int sda_m7f1c;
-void fn_8006b3d8(void);
+void EntityManager_OnLoad_stub(void);
 char *Sections_GetCurrent(char *);
 void strcat(char *, const char *);
 void *Memory_Alloc(int, char *, const char *, int, int);
@@ -55,7 +55,7 @@ void EntityManager_LoadPassOne(O *, L *);
 void Mark__7LoadLogFPCc(char *, const char *);
 void CharacterNames_Load(char *);
 void EntityManager_LoadPassTwo(O *);
-void fn_800dae90(char *);
+void Event_generic_player_killed(char *);
 void GameState_Reset(char *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
@@ -116,7 +116,7 @@ extern "C" void EntityManager_Load(O *o) {
     o->x8 = 0;
     o->first_zone = 0;
     o->globals_name = 0;
-    fn_8006b3d8();
+    EntityManager_OnLoad_stub();
     PackedFile f;
     if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984) + 0x24);
     else scpy(name, "");
@@ -167,7 +167,7 @@ extern "C" void EntityManager_Load(O *o) {
     Mark__7LoadLogFPCc(D_803d843c, "after entity loading pass two complete");
     Memory_Free(h);
     o->x9 = 1;
-    fn_800dae90(D_8038d3c8);
+    Event_generic_player_killed(D_8038d3c8);
     GameState_Reset(D_8038d3c8);
     o->state = Memory_Alloc(0x640, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

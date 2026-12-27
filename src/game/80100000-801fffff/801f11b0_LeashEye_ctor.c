@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct { char p0[0x8]; float x8; float xc; float x10; float x14; float x18; float x1c; float x20; float x24; } CamS;
 #include "match/camera_orbit.h"
 extern char __vt__10EyeControl[];
-extern char D_80331db0[];
+extern char __vt__8LeashEye[];
 float sda_m7ce0 = -0.25f;
 extern void Ramp_ctor(void *);
 extern void Probe_ctor(void *);
@@ -23,7 +23,7 @@ CameraOrbit *__ct__8LeashEyeFv(CameraOrbit *o) {
     o->moved[2] = 0;
     o->moved[1] = 0;
     o->moved[0] = 0;
-    o->vtbl = D_80331db0;
+    o->vtbl = __vt__8LeashEye;
     o->arm.dir_x = 5.0f;
     o->arm.dir_y = 0.0f;
     o->arm.dir_z = 0.0f;

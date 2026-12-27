@@ -1,4 +1,6 @@
 /* fn_80081fb0 @ 80081fb0  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it sets two matrices to the identity and builds the view frustum 803848e8 and the camera 803849c8. */
 struct Mat { float m[16]; };
 Mat D_80384868;
 Mat D_803848a8;

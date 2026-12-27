@@ -34,7 +34,7 @@ extern char D_8035b330[];
 extern VO *EntityManager_get_entity_mapped(void *, u32);
 extern void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern void Debug_Printf(char *, ...);
-extern void fn_8007bb7c(void);
+extern void Debug_FlushPrint_stub(void);
 }
 static inline void rel(MsgRing *t) {
     int k;
@@ -68,7 +68,7 @@ static inline MsgSlot *alloc(MsgRing *t) {
         if (k == 10) k = 0;
     } while (k != start);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 static inline void *getp(TargetModule *x) {

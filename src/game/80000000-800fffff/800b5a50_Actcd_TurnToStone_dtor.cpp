@@ -9,26 +9,27 @@ struct B0 { int a; E *e; int b; };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 extern "C" void Restore__17Actcd_TurnToStoneFv(void *);
-struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
+struct Activity : B0 { virtual ~Activity(); void operator delete(void *) {} virtual void Update() = 0; virtual void AnimEnded() = 0; };    /* vtable 0x8031BC48: both 0 */
+static inline void play(E *c, int id, float time) {
+    if (c->looping) ActorAnimView_CaptureBlendPose(&c->tm);
+    c->anim_id = id;
+    c->anim_time = time;
+    c->anim_rate = 1.0f;
+    c->anim_frame = (int)(c->anim_time / 0.05f);
+    c->looping = 0;
+    MatrixBlock_StartClip(&c->tm, &c->tm);
+}
 struct Actcd_TurnToStone : Activity {
-    virtual void v1();    /* 0x800b5b24 */
-    virtual void v2();    /* 0x800b6964 */
-    ~Actcd_TurnToStone() {
-        if (e->flag) {
-            Restore__17Actcd_TurnToStoneFv(this);
-            E *c = e;
-            float time = c->anim_time;
-            int id = c->anim_id;
-            if (c->looping) ActorAnimView_CaptureBlendPose(&c->tm);
-            c->anim_id = id;
-            c->anim_time = time;
-            c->anim_rate = 1.0f;
-            c->anim_frame = (int)(c->anim_time / 0.05f);
-            c->looping = 0; MatrixBlock_StartClip(&c->tm, &c->tm);
-        }
-    }
+    virtual ~Actcd_TurnToStone();    /* first: the compiler writes the class table with this source */
+    virtual void Update();    /* 0x800b5b24 */
+    virtual void AnimEnded();    /* 0x800b6964 */
 };
-extern "C" Actcd_TurnToStone *Actcd_TurnToStone_dtor(Actcd_TurnToStone *p) { p->Actcd_TurnToStone::~Actcd_TurnToStone(); return p; }
+Actcd_TurnToStone::~Actcd_TurnToStone() {
+    if (e->flag) {
+        Restore__17Actcd_TurnToStoneFv(this);
+        play(e, e->anim_id, e->anim_time);
+    }
+}
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

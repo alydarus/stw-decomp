@@ -36,7 +36,7 @@ static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
 struct EffectF2 : Effect {    /* vtable 0x80324F94 */
     SoundRecord *entry;
 };
-extern "C" u8 EffectF2_IsPlaying(EffectF2 *o) {
+extern "C" u8 IsPlaying__8EffectF2Fv(EffectF2 *o) {
     if (o->entry) {
         if (SoundStreams_IsPlaying(o->entry->group) || SoundStreams_IsStarting(o->entry->group)) {
             if (o->entry->index == PlayingIndex(o->entry->group)) return 1;

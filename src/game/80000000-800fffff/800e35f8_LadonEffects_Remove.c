@@ -12,7 +12,7 @@ static inline void rem(P *p, int off, int z) { int i = z; E **a; E *t;
         }
     }
 }
-void LadonEffects_Remove(P *p, int idx) {
+void Stop__12LadonEffectsFi(P *p, int idx) {
     int off = idx * 0x5fb0;
     LadonEmitter_FreeSprites(p->base + off);
     rem(p, off, 0);

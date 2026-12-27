@@ -10,7 +10,7 @@ typedef struct Item {
 } Item;
 typedef struct { char p0[0x10]; Item *items; } Object;
 
-void SampledEffectPool_StopEmitting(Object *o, int i) {
+void StopEmitting__17SampledEffectPoolFi(Object *o, int i) {
     Item *item = &o->items[i];
     while (item->next) item = item->next;
     while (item) {

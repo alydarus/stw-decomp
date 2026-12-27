@@ -22,7 +22,7 @@ struct Effect {    /* vtable 0x803250D4 */
     Effect *next;
 };
 /* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
-extern "C" u8 fn_80264810(SoundVoice *);    /* SoundStream_is_active */
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);    /* SoundStream_is_active */
 extern "C" void FxHandle2D_stop(FxHandle2D *);
 struct C_80324fe4 : Effect {    /* vtable 0x80324FE4 */
     FxHandle2D sound;
@@ -35,14 +35,14 @@ static inline bool Valid(FxHandle2D *s) {
         void *sample = s->sample;
         ok = false;
         if (s == v->owner && sample == v->sample) {
-            if (v->delay != 0 || (v->ax != 0 && fn_80264810(v))) ok = true;
+            if (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v))) ok = true;
         }
     } else {
         ok = false;
     }
     return ok;
 }
-extern "C" void EffectE6_Stop(C_80324fe4 *o) {
+extern "C" void Stop__8EffectE6Fv(C_80324fe4 *o) {
     if (Valid(&o->sound)) FxHandle2D_stop(&o->sound);
     if (o->next) o->next->Stop();
 }

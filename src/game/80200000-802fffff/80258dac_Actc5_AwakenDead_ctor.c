@@ -5,7 +5,7 @@ typedef struct Types3 { int type[3]; } Types3;
 typedef struct Types6 { int type[6]; } Types6;
 typedef struct World { char p0[0x124]; AresFires fires; } World;    /* the effects of the level; Ares has the pool at +0x124 */
 extern char D_80311958[], __vt__16Actc5_AwakenDead[];
-extern Types3 D_8033dd4c[];
+Types3 D_8033dd4c[6] = { { { 4, 28, 3 } }, { { 5, 3, 2 } }, { { 42, 77, 3 } }, { { 43, 3, 2 } }, { { 7, 3, 4 } }, { { 41, 41, 4 } } };
 extern Types6 D_8033dd94[];
 extern Ares *sda_m62a8;
 extern World *sda_m69c0;
@@ -109,3 +109,12 @@ Actc5_AwakenDead *Actc5_AwakenDead_ctor(Actc5_AwakenDead *s, Character *o, Chara
     }
     return s;
 }
+
+Types6 D_8033dd94[6] = {
+    { { 43, 43, 4, 2, 2, 4 } },
+    { { 42, 77, 3, 3, 3, 4 } },
+    { { 7, 28, 77, 28, 5, 3 } },
+    { { 45, 45, 5, 2, 2, 3 } },
+    { { 28, 28, 28, 2, 77, 28 } },
+    { { 45, 45, 43, 43, 5, 5 } },
+};

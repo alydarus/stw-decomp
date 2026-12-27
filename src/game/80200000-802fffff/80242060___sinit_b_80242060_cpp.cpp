@@ -110,10 +110,10 @@ struct G8038f4f4 {
 };
 
 extern "C" {
-extern void *D_8033d5b8[];
+extern void *__vt__15MinotaurSpecial[];
 extern G8038f4f4 D_8038f4f4;
 extern u8 sda_m638a;
-extern f32 sda_m7c1c;
+f32 sda_m7c1c = 0.5f;
 void MinotaurSpecial_Evaluate_callback(void);
 void MinotaurSpecial_RunState_callback(void);
 void MinotaurSpecial_ClearVictim_callback(void);
@@ -124,7 +124,7 @@ void GrabModule_SetState(O *o, u32 mode);
 
 extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d) {
     __ct__10GrabModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelperiPFv_vPFv_vPFv_vPFv_vPFv_v(o, a, b, c, d, 0x17, MinotaurSpecial_ClearVictim_callback, MinotaurSpecial_RunState_callback, MinotaurSpecial_Evaluate_callback, 0, 0);
-    o->vt = D_8033d5b8;
+    o->vt = __vt__15MinotaurSpecial;
     o->next_time = 0.0f;
     o->reach = 8.0f;
     o->state = 0;

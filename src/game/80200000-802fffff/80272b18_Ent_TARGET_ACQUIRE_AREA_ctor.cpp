@@ -15,7 +15,7 @@ struct TriggerArea : UpdateListEntity { int x20; int x24; int x28; int x2c; int 
 struct P { int *a; u32 an; int *b; u32 bn; int c; };
 extern "C" int sda_m7b48;
 extern "C" void PtrArray_Alloc_character_b(void *, int, const char *);
-extern "C" void fn_8006b7dc(void *, int, const char *);
+extern "C" void IndexArray_Alloc(void *, int, const char *);
 static inline void clr(P *p) { u32 i; p->c = 0; for (i = 0; i < p->an; i++) p->a[i] = 0; for (i = 0; i < p->bn; i++) p->b[i] = sda_m7b48; }
 static inline void pinit(P *p) { p->a = 0; p->an = 0; p->b = 0; p->bn = 0; clr(p); }
 struct Ent_TARGET_ACQUIRE_AREA : TriggerArea {
@@ -33,10 +33,10 @@ Ent_TARGET_ACQUIRE_AREA::Ent_TARGET_ACQUIRE_AREA(int k, u8 a, u8 b, int c, int d
     pinit(&p70);
     x8c = 0;
     PtrArray_Alloc_character_b(&p5c.a, k, 0);
-    fn_8006b7dc(&p5c.b, k, 0);
+    IndexArray_Alloc(&p5c.b, k, 0);
     clr(&p5c);
     PtrArray_Alloc_character_b(&p70.a, k, 0);
-    fn_8006b7dc(&p70.b, k, 0);
+    IndexArray_Alloc(&p70.b, k, 0);
     clr(&p70);
     x84 = a;
     x85 = b;

@@ -20,7 +20,7 @@ extern Display *sda_m7504;
 void Hide__7DisplayFv(Display *);
 void Objectives_FillMenu(GameState *);
 void PauseMenus_Open(Menus *);
-void fn_800dfb8c(Mission *);
+void SceneLighting_EnableBlur(Mission *);
 }
 /* the pause of the game: Start button, pad pulled out, 120 s without input (800e80e8); the debug menu uses it too */
 struct GamePause {
@@ -35,7 +35,7 @@ void GamePause::Pause() {
         Hide__7DisplayFv(sda_m7504);
         Objectives_FillMenu(&D_8038d3c8);
         PauseMenus_Open(sda_m7500);
-        fn_800dfb8c(&D_8038d9e0);
+        SceneLighting_EnableBlur(&D_8038d9e0);
         paused = 1;
     }
 }

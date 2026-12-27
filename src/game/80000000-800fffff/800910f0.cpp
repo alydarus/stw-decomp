@@ -36,7 +36,7 @@ void *Memory_Alloc(int, char *, const char *, int, int);
 void CharacterMesh_Load(CharacterMesh *, char *, int);
 void CharacterTexture_Load(void *, char *);
 void __ct__8FileNameFiPCc(Outfit *, int, char *);
-u8 fn_8008e920(Outfit *, int, int, Choice *);
+u8 FileName_LoadPart(Outfit *, int, int, Choice *);
 void ItemList_Init(void *, Outfit *);
 void MorphTargets_Load(void *, char *);
 void CharacterMesh_LoadShadow(void *, char *);
@@ -184,7 +184,7 @@ Body::Body() {
     anim[3] = new Skeleton(0x54, name);
     x28 = 4;
     __ct__8FileNameFiPCc(&outfit, 0, row);
-    fn_8008e920(&outfit, 0, 8, &choice);
+    FileName_LoadPart(&outfit, 0, 8, &choice);
     skin.Load(choice);
     strcpy(name, choice.path);
     strcat(name, "TEXTURE");
@@ -197,7 +197,7 @@ Body::Body() {
     strcat(name, "face");
     MorphTargets_Load(&faces, name);
     for (u32 i = 0; i < 8; i++) {
-        if (fn_8008e920(&outfit, 0, i, &choice)) part[i].Load(choice);
+        if (FileName_LoadPart(&outfit, 0, i, &choice)) part[i].Load(choice);
     }
     ItemList_Init(&items, &outfit);
 }

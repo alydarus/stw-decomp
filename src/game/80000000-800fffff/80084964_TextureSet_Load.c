@@ -41,7 +41,7 @@ extern char *Memory_Alloc(u32, char *, char *, int, int);
 extern char *strrchr(const char *, int);
 extern int strnicmp(const char *, const char *, int);
 extern void TEXGetGXTexObjFromPalette(H *, char *, u32);
-extern char *fn_802cd05c(const char *, const char *);
+extern char *strstr(const char *, const char *);
 extern void GXInitTexObjWrapMode(char *, int, int);
 u32 TextureSet_Load(char *name, T **out) {
     char buf[0x208];
@@ -67,7 +67,7 @@ u32 TextureSet_Load(char *name, T **out) {
     }
     for (i = 0; i < (*out)->x4->x4; i++) {
         TEXGetGXTexObjFromPalette((*out)->x4, (*out)->x8 + i * 0x20, i);
-        if (fn_802cd05c(buf, "fe_")) GXInitTexObjWrapMode((*out)->x8 + i * 0x20, 0, 0);
+        if (strstr(buf, "fe_")) GXInitTexObjWrapMode((*out)->x8 + i * 0x20, 0, 0);
     }
     return (*out)->x4->x4;
 }

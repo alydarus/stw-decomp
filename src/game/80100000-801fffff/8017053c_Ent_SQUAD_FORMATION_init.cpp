@@ -12,10 +12,10 @@ struct F8 {
 
 struct O_8017053c {
     u8 p0[0x1c];
-    F8 x1c;
+    F8 order_flags;
     u8 p1d[0x2c - 0x1d];
-    int x2c[6];
-    int x44[6];
+    int reaction_codes[6];
+    int reaction_params[6];
 };
 
 extern "C" void Ent_SQUAD_FORMATION_init(O_8017053c *o, int *a, int *b)
@@ -24,10 +24,10 @@ extern "C" void Ent_SQUAD_FORMATION_init(O_8017053c *o, int *a, int *b)
     while (i < 6) {
         u32 type = (u8)a[i];
         if (type != 8) {
-            o->x2c[i] = type;
+            o->reaction_codes[i] = type;
         }
         int v = b[i];
-        o->x44[i++] = v;
+        o->reaction_params[i++] = v;
     }
-    o->x1c.b5 = 1;
+    o->order_flags.b5 = 1;
 }

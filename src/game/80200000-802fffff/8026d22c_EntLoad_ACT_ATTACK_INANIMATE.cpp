@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct D_8031269c : Shared_Ent_ACT_ATTACK_INANIMATE { D_8031269c(); };
+struct Ent_ACT_ATTACK_INANIMATE : Shared_Ent_ACT_ATTACK_INANIMATE { Ent_ACT_ATTACK_INANIMATE(); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -20,7 +20,7 @@ void *EntLoad_ACT_ATTACK_INANIMATE(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = (Record *)context->record;
-    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8031269c;
+    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_ATTACK_INANIMATE;
     Ent_ACT_ATTACK_INANIMATE_init(entity, record->entity_id);
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);

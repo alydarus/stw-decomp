@@ -41,7 +41,12 @@ struct Screen { char p0[0xc]; void *texts; };
 extern PadState D_80385970[];
 extern PadState D_80385940[];
 extern Screen D_80361bf8;
-extern char D_802df928[];
+/* texts of the shared header; they open the strings of this unit at 0x802df928 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern char D_803af484[];
 int sda_m7fb0 = -1;
 float sda_m7fac = 5.0f;
@@ -104,7 +109,7 @@ void PlayerInput_UpdateMovement(PlayerInput *c) {
         Size size = { 100, 20 };
         Color color = { 0x80, 0x80, 0x40, 0x80 };
         at.Set(520.0f, 350.0f, 0.0f);
-        sda_m7fb0 = Font_PrintText(D_80361bf8.texts, D_802df928 + 0x1c2, &at, &size, &color, 2, 2, 20.0f, 0.0f);
+        sda_m7fb0 = Font_PrintText(D_80361bf8.texts, "invincible", &at, &size, &color, 2, 2, 20.0f, 0.0f);
     }
     stick = c->stick;
     if (stick->pushed) {

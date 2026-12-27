@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef struct Q { char p0[0x548]; void *combat_mgr; } Q;
 typedef struct O { ActivityData base; char p10[0x8]; Q *target; char p1c[0x54]; float start_vel_y; float start_y; } O;
-extern char D_80331710[];
+extern char __vt__16Act24_JumpAttack[];
 extern char D_803af484[];
 extern Character *sda_m7708;
 extern void __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(O *, Character *, int, void *, void *);
@@ -17,7 +17,7 @@ extern void SoundEvents_PlayOnCharacter(void *, int, Character *);
 O *Act24_JumpAttack_ctor(O *o, Character *p, void *a, void *b, int c) {
     float u;
     __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(o, p, 0x24, a, b);
-    o->base.vtbl = D_80331710;
+    o->base.vtbl = __vt__16Act24_JumpAttack;
     p->state30c.b1 = 1;
     o->base.flags.byte.hi.b1 = 0;
     o->base.flags.byte.hi.b2 = 0;

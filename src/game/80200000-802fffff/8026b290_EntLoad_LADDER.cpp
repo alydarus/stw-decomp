@@ -6,7 +6,7 @@
 
 /* Written from the Xbox twin, default.xbe 0x13a670 (an unoptimised copy, so every local is visible): new Made (0x100 there),
    three vectors built from d->xc, x48 and x54 (constructor 0x1ad1f0), the text database and the text in their own
-   variables, d->x80 and d->x84 in their own variables, d->x60 converted to a vector as a temporary of the call
+   variables, d->side_step and d->unread_84 in their own variables, d->side converted to a vector as a temporary of the call
    (destroyed right after it), the argument order of the call, then ref->count++.
    operator new is an inline of the shared prefix header: 729 allocations in the DOL pass the file name
    "GC_HW2_Release_Prefix.h" with line 51 (and 548 pass line 56, new[]), which only a function inside that header gives.
@@ -19,14 +19,14 @@ struct Data {
     Vec3 xc;
     float yaw;
     char p1c[0x38 - 0x1c];
-    int box_count, x3c, boxes, x44;
-    Vec3 exit_point, entry_point, x60;
+    int box_count, x3c, boxes, unread_44;
+    Vec3 exit_point, entry_point, side;
     int lock_state;
     char p70[4];
     int text_database;
     char p78[4];
     int text_name;
-    float x80, x84;
+    float side_step, unread_84;
 };
 struct Ref { Data *data; char p4[0x40 - 4]; int count; };
 struct Loader { char p0[0x38]; char *data; char *names; };
@@ -35,7 +35,13 @@ struct Ent_LADDER {
     Ent_LADDER();
 };
 extern "C" {
-extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
+extern char D_8033e328[], D_80361bf8[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 char *TextManager_FindText(void *, void *, int);
@@ -43,7 +49,7 @@ void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, con
 void TriggerArea_set_boxes(Ent_LADDER *, int, void *);
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref);
 }
-inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
+inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     Data *d = ref->data;
     Ent_LADDER *x = new Ent_LADDER;
@@ -52,9 +58,9 @@ Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     Vec4 c(d->entry_point);
     int id = EntityManager_find_text_database(o, d->text_database);
     char *text = TextManager_FindText(D_80361bf8, o->names + d->text_name, id);
-    float f = d->x80;
-    float g = d->x84;
-    Ent_LADDER_init(x, a, d->x60, b, c, d->yaw, f, g, d->x44, ref->count, d->lock_state, text);
+    float f = d->side_step;
+    float g = d->unread_84;
+    Ent_LADDER_init(x, a, d->side, b, c, d->yaw, f, g, d->unread_44, ref->count, d->lock_state, text);
     TriggerArea_set_boxes(x, d->box_count, o->data + d->boxes);
     ref->count++;
     return x;

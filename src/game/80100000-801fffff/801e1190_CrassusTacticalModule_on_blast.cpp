@@ -19,8 +19,8 @@ int PowerState_add_power(PowerState *, int);
 void Plasma_StartElectrocuted(Plasma *, Character *, int);
 void Activities_StartPowerRecharge(ActivityData *, Character *, int);
 int Character_ApplyDamage(Character *, int, void *, int);
-void fn_80020ddc(ActivityData *, V *);
-void fn_80020d5c(ActivityData *, Character *, int, int);
+void Activities_StartImpactInAirAt(ActivityData *, V *);
+void Activities_StartImpactInAirFrom(ActivityData *, Character *, int, int);
 void CrassusTacticalModule_on_blast(CrassusTacticalModule *m, BlastEntity *blast);
 }
 static inline void set3(V *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
@@ -87,7 +87,7 @@ void CrassusTacticalModule_on_blast(CrassusTacticalModule *m, BlastEntity *blast
         host->activity.data.flags.half.f4 = 1;
         host->activity.data.flags.half.f11 = 1;
         Character_ApplyDamage(m->base.tactical.base.host, 0x32, 0, 1);
-        if (goal) fn_80020ddc(&m->base.tactical.base.host->activity.data, goal->GetPosition());
-        else fn_80020d5c(&m->base.tactical.base.host->activity.data, m->base.tactical.base.target, 0xf, 0);
+        if (goal) Activities_StartImpactInAirAt(&m->base.tactical.base.host->activity.data, goal->GetPosition());
+        else Activities_StartImpactInAirFrom(&m->base.tactical.base.host->activity.data, m->base.tactical.base.target, 0xf, 0);
     }
 }

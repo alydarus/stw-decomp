@@ -48,7 +48,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern u8 sda_m6ffc;
 extern "C" u8 Pickup_IsSecretKind(int);
-extern "C" Ent_DROP_PICKUP *fn_8026e954(void *u, Q **pa) {
+extern "C" Ent_DROP_PICKUP *EntLoad_DROP_PICKUP(void *u, Q **pa) {
     Q *a = *pa;
     void *p = operator new(sizeof(Ent_DROP_PICKUP), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_DROP_PICKUP *c = new (p) Ent_DROP_PICKUP(a->pickup, a->chance, a->life_time, a->by_player, a->pickup_id);

@@ -46,7 +46,7 @@ struct Record {
     int character_id;
     int squad_id;
 };
-extern "C" C_8033c344 *fn_8026d998(char *self, Record **argp) {
+extern "C" C_8033c344 *EntLoad_ACT_LEAVE_SQUAD(char *self, Record **argp) {
     int a, b; Record *s;
     C_8033c344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c344;
     s = *argp;

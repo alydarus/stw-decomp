@@ -1,6 +1,6 @@
 extern "C" {
 void __ct__14CharacterOrderFii(void *, int, int); void FxHandle_attach_by_id(void *, int, int); void FxHandle2D_attach_by_id(void *, int, int);
-void *SoundEvents_PickSound(void *, int); void fn_801806ac(void *, void *); void *SoundTables_Pick(int, int);
+void *SoundEvents_PickSound(void *, int); void FxHandle_attach(void *, void *); void *SoundTables_Pick(int, int);
 extern char __vt__11PlayerInput[]; extern char D_803AF484[];
 }
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
@@ -22,8 +22,8 @@ PlayerInput::PlayerInput() {
     FxHandle_attach_by_id(&l78, 0x3a, 0);
     FxHandle2D_attach_by_id(&l98, 0x4d, 0);
     void *p = SoundEvents_PickSound(D_803AF484, 0x16);
-    if (p) fn_801806ac(&l88, p);
-    fn_801806ac(&la8, SoundTables_Pick(0x46, 0));
+    if (p) FxHandle_attach(&l88, p);
+    FxHandle_attach(&la8, SoundTables_Pick(0x46, 0));
     mc0 = 0;
     mc4 = 0.0f;
 }

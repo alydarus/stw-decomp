@@ -33,9 +33,9 @@ void CombatActivity_PlaySwingSound(Act *);
 void Act24_JumpAttack_test_hits(Act *);
 void CombatActivity_SetState4(Act *);
 void CombatActivity_SetState5(Act *);
-void Act24_JumpAttack_Update(Act *a);
+void Update__16Act24_JumpAttackFv(Act *a);
 }
-void Act24_JumpAttack_Update(Act *a)
+void Update__16Act24_JumpAttackFv(Act *a)
 {
     if (a->ref && a->ref_id != a->ref->uid)
         a->ref = 0;

@@ -83,8 +83,8 @@ V4 D_80385ad4;
 static NearWaypointArray sda_m7354;
 static LadderIndexArray sda_m7348;
 static WaypointArray sda_m733c;
-static Pool D_80385b08;
-static Pool D_803885b4;
+Pool D_80385b08;
+Pool D_803885b4;
 
 /* Collects the active nodes of one grid cell (caller 8008bcd8 walks the cells): writes node, edge and the cost of each entry.
    With the player flag the cost also depends on the angle to the ray direction.
@@ -191,3 +191,6 @@ void Path_CollectCellNodes(u32 cx, u32 cz, short area, u32 *count, Hit **hits, u
         *count = n;
     }
 }
+
+Pool *sda_m7ebc = &D_80385b08;
+Pool *sda_m7eb8 = &D_803885b4;

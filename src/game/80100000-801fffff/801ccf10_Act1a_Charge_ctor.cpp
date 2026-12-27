@@ -31,7 +31,7 @@ extern "C" char D_803af484[];
 extern "C" int sda_m6630;
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
-extern "C" void fn_801806ac(FxHandle *, void *);
+extern "C" void FxHandle_attach(FxHandle *, void *);
 extern "C" void FxHandle_play(FxHandle *, V4 *);
 extern "C" float Rng_float(int *);
 struct Act1a_Charge : Activity {
@@ -58,7 +58,7 @@ Act1a_Charge::Act1a_Charge(Character *o, Character *t, const Vec4 *v) : Activity
     {
         void *r = SoundTables_PickCharacterSound(o, 0x30);
         if (r) {
-            fn_801806ac(&trail_sound, r);
+            FxHandle_attach(&trail_sound, r);
             FxHandle_play(&trail_sound, &o->pos);
         }
     }

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK CharacterFirePool_StopElement(void *, int);
 
-void CharacterFirePool_Stop(void *o, int idx) {
+void Stop__17CharacterFirePoolFi(void *o, int idx) {
     CharacterFirePool_StopElement(o, idx);
 }

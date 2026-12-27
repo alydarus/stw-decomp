@@ -7,16 +7,29 @@ extern char sda_m6d6c;
 extern struct { N *x0; N *x4; } sda_m6d34;
 extern int sda_m61a0;
 char D_8032e2c8[] = "game_sound_loading.cpp";
-extern char D_802fed08[];
+/* texts of the shared header; they open the strings of this unit at 0x802fed08 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[44] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "DATA\\SOUND\\SCRIPTS\\MISC.TXT", "SOUND_CAMERA", "SCALE",
+    "CHARACTER_SOUND", "FALL_SPEED", "GENERAL_SETTINGS", "SOUND_ENABLED", "DO_WE_PLAY_MUSIC", "DO_WE_PLAY_GRID",
+    "SET_GC_VOLUME_ROLLOFF", "GC_SFX_VOLUME", "GC_CUTSCENE_VOLUME", "GC_MUSIC_VOLUME", "GC_SPEECH_VOLUME",
+    "GC_DOPPLER_SCALE", "GC_DISTANCE_SCALE", "GC_PITCH_SCALE", "SPEECH", "DO_WE_FADE_STREAMS",
+    "GC_MUSIC_AND_AMBIENT_VOLUME", "FADE_IN_AMOUNT", "FADE_OUT_AMOUNT", "SOUND_GRID", "WIDTH", "HEIGHT",
+    "SMALL_THRESHOLD", "MEDIUM_THRESHOLD", "LARGE_THRESHOLD", "NUMBER_OF_FRAMES_PER_UPDATE",
+    "MAXIMUM_NUMBER_OF_CHARACTERS_PER_GRID_TO_CHECK", "DURATION_OF_SAMPLES", "NUMBER_OF_NODES",
+    "+++3D samples used [%d].\n+++2D samples used [%d].\n+++3D streams used [%d].\n+++2D streams used [%d].\n+++Stereo streams used [%d].\n",
+    "Sound ram used: %d of a maximum %d.\n",
+};
 extern int SoundNameList_Find(char *, void *);
 extern void *Memory_Alloc(int, void *, char *, int, int);
 static inline void ct(N *n, N *p) { n->h0 = 0xffff; n->x4 = -1; n->x8 = p; n->xc = 0; }
-#define NW(PREV) { int s = sda_m61a0; sda_m61a0 = 0x20; n = (N *)Memory_Alloc(sizeof(N), D_8032e2c8, D_802fed08 + 0x451, 0x33, 4); if (n != 0) ct(n, PREV); sda_m61a0 = s; }
+#define NW(PREV) { int s = sda_m61a0; sda_m61a0 = 0x20; n = (N *)Memory_Alloc(sizeof(N), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4); if (n != 0) ct(n, PREV); sda_m61a0 = s; }
 static inline N *nw(N *prev) {
     int s = sda_m61a0;
     N *n;
     sda_m61a0 = 0x20;
-    n = (N *)Memory_Alloc(sizeof(N), D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
+    n = (N *)Memory_Alloc(sizeof(N), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n != 0) { n->h0 = 0xffff; n->x4 = -1; n->x8 = prev; n->xc = 0; }
     sda_m61a0 = s;
     return n;

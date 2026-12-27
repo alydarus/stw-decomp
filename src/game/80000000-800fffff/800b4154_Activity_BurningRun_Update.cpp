@@ -2,7 +2,7 @@
  * fn_80206100: GC 0x8020610c forwards r3 to 0x8007c188, which updates its first word and returns f1; Xbox 0x107b50 calls 0x11270 and returns ST(0).
  * FxHandle_play: GC 0x800b422c passes the handle at +0x24 and position at +0x14; 0x80180b4c reads the handle and 0x80180b5c..0x80180b7c reads xyz.
  * FxHandle_update: GC 0x800b43cc passes the same two addresses; 0x80180750 reads the handle and 0x8018076c..0x8018078c reads xyz.
- * fn_80264810 (SoundStream_is_active): GC 0x800b41fc and 0x800b43a4 test the low byte, as do all 221 direct calls.
+ * SoundVoice_IsPlaying (SoundStream_is_active): GC 0x800b41fc and 0x800b43a4 test the low byte, as do all 221 direct calls.
  * ActorAnimView_CaptureBlendPose: GC 0x800b4278 passes owner+0xe0; 0x8007b3ec reads time at +0xb8.
  * MatrixBlock_StartClip: GC 0x800b4310 passes the animation object twice; 0x800abb4c and 0x800abb68 read +0xcc and +0xd0 through the second pointer.
  * GC 0x800b4304..0x800b430c rounds the product to single precision before the subtraction.

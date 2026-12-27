@@ -19,7 +19,7 @@
    - EntityInterface / CharacterOrder: the entity interface read from the DOL vtables 0x80316cf0 and 0x803145bc (Xbox
      0x281d80 / 0x293d00), each slot with the body the DOL installs; same list as Actbf_ExplosiveDeath_find_target. Called here on
      Character+0x53c: +0x138, +0x13c, +0x144 (virtual calls through r12, which a function-pointer table does not give).
-   - Callee shapes (#14): fn_80036020 returns a byte (only caller tests clrlwi. at 0x80035d28; Xbox test al,al);
+   - Callee shapes (#14): Ent_ACT_DETECT_DAMAGE_LinkHost returns a byte (only caller tests clrlwi. at 0x80035d28; Xbox test al,al);
      Character_GetAimTarget returns a pointer (compared unsigned with the owner at 0x80035f38); Activities_StartFollowHostBone/Activities_StartFollowEntity receive
      the Activity, an entity and the address of this+0x68 and forward them to Act8f_FollowHost_ctor; they read the owner word
      at Activity+0x80 (Character+0x2cc). 
@@ -88,12 +88,12 @@ struct O {
     char p65[3];
     char place[0x8c - 0x68];
     int hit_count;
-    u8 x90;
+    u8 unread_90;
 };
 
 extern Character *sda_m7708;
 extern "C" {
-u8 fn_80036020(O *o);
+u8 Ent_ACT_DETECT_DAMAGE_LinkHost(O *o);
 void Character_SetAllianceGroup(Character *c, int t);
 void Character_MarkInactive(Character *c);
 void Activities_StartFollowHostBone(Activity *t, Character *p1, int p2, char *p3);
@@ -110,7 +110,7 @@ static inline void copy_alliance(Character *dst, Character *src) {
 }
 
 extern "C" void Think__21Ent_ACT_DETECT_DAMAGEFv(O *o) {
-    if (o->entity == 0 && !fn_80036020(o)) {
+    if (o->entity == 0 && !Ent_ACT_DETECT_DAMAGE_LinkHost(o)) {
         return;
     }
     o->owner->f236.f02 = 1;
@@ -131,12 +131,12 @@ extern "C" void Think__21Ent_ACT_DETECT_DAMAGEFv(O *o) {
             o->owner->last_hitter = sda_m7708;
             o->character->order_cur->OnDamage(sda_m7708, 0, 6, o->owner);
             o->owner->health.hp = 1;
-            o->x90 = 1;
+            o->unread_90 = 1;
         } else {
             if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x48) {
                 o->owner->last_hitter = sda_m7708;
                 o->character->order_cur->OnDamage(sda_m7708, 0, 5, o->owner);
-                o->x90 = 1;
+                o->unread_90 = 1;
             }
             if (o->owner->activity.id != 0x8f) {
                 o->owner->activity.set_0812();

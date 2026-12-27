@@ -7,10 +7,10 @@ extern void MeleeModule_roll_attack(MeleeModule *, int);
 extern void MeleeModule_choose_state(MeleeModule *);
 extern void MeleeModule_state_init(MeleeModule *);
 extern u8 MeleeModule_state_counterstrike(MeleeModule *);
-extern void fn_80142bbc(MeleeModule *);
-extern u8 fn_80142c18(MeleeModule *);
-extern void fn_80142d04(MeleeModule *);
-extern u8 fn_80142d60(MeleeModule *);
+extern void MeleeModule_state_ring(MeleeModule *);
+extern u8 MeleeModule_state_wait(MeleeModule *);
+extern void MeleeModule_state_flank_a(MeleeModule *);
+extern u8 MeleeModule_state_flank_b(MeleeModule *);
 extern u8 MeleeModule_check_bash(MeleeModule *);
 extern void MeleeModule_state_attack(MeleeModule *);
 extern void MeleeModule_state_post_bash(MeleeModule *);
@@ -46,14 +46,14 @@ void MeleeModule_run_state(MeleeModule *o) {
             r = MeleeModule_state_counterstrike(o);
             break;
         case 3:
-            fn_80142bbc(o);
+            MeleeModule_state_ring(o);
         case 4:
-            r = fn_80142c18(o);
+            r = MeleeModule_state_wait(o);
             break;
         case 5:
-            fn_80142d04(o);
+            MeleeModule_state_flank_a(o);
         case 6:
-            r = fn_80142d60(o);
+            r = MeleeModule_state_flank_b(o);
             break;
         case 7:
             if ((r = MeleeModule_check_bash(o))) break;

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct { int x0; } R;
 typedef struct { R *x0; int x4; } P;
 typedef struct { int x0; int x4; int x8; } Q;
-extern u8 sda_m72db;
+u8 sda_m72db;
 extern P *sda_m72d4;
 extern Q *sda_m72d8;
 extern char D_802f4320[];

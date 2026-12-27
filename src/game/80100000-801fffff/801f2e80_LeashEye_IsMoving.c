@@ -2,4 +2,4 @@
 /* Virtual function: +0x30 of the class table 80331db0. */
 #include "match/ctx.h"
 typedef struct { char p0[8]; u8 x8, x9, xa, xb; } Obj_80331db0;
-int LeashEye_IsMoving(Obj_80331db0 *self) { return self->x8 || self->x9 || self->xa || self->xb; }
+int IsMoving__8LeashEyeFv(Obj_80331db0 *self) { return self->x8 || self->x9 || self->xa || self->xb; }

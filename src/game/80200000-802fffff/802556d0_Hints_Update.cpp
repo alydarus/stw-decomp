@@ -38,7 +38,13 @@ extern Pad D_80385970[];
 extern u32 D_80449338[];
 extern G434 D_80360434;
 extern char D_8038d9e0[];
-extern char D_8030c6c0[];
+/* texts of the shared header; they open the strings of this unit at 0x8030c6c0 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[13] = {
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo", "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/",
+    "_MM_end_of_tutorial_shrine_camera", "GC_HW2_Release_Prefix.h",
+};
 void MenuScrollBox_Clear(void *);
 void MenuScrollBox_AddItem(void *, CommandLine *);
 void Hints_CountPlayerMoves(Hints *);
@@ -167,13 +173,13 @@ extern "C" void Hints_Update(Hints *o) {
         o->presses += pr7();
         o->presses += pr6();
         o->presses += pr5();
-        if (o->xf3) o->presses = 0;
+        if (o->ignore_presses) o->presses = 0;
         lim = 15.0f;
         if (o->current->number == 0x22) lim = 0.0f;
         if (o->presses >= 2 || o->shown_time > lim) {
             SoundStreams_Stop(2);
             SoundSystem_PlayStream2D(0x7f);
-            o->xf5 = 0;
+            o->unread_f5 = 0;
             quit(o);
         }
     } else if (!o->current) {
@@ -201,7 +207,7 @@ extern "C" void Hints_Update(Hints *o) {
         if (ty == 8) lim = 22.5f;
         if (sp || o->since_last > lim) {
             if (ty == 0x22 && !o->start_waits) {
-                Entity *s = EntityManager_find_by_name(&D_8035b330, D_8030c6c0 + 0x1fc, 1);
+                Entity *s = EntityManager_find_by_name(&D_8035b330, "_MM_tutorial_shrine", 1);
                 if (s && !((EntityCalls *)s)->done()) EntityManager_trigger(&D_8035b330, s->uid, 0);
                 o->current = best;
                 o->start_waits = 1;
@@ -220,7 +226,7 @@ extern "C" void Hints_Update(Hints *o) {
             else o->since_last = 22.5f;
         }
     }
-    o->xd8 += D_80360434.x4;
+    o->unread_d8 += D_80360434.x4;
     o->since_last += D_80360434.x4;
     o->shown_time += D_80360434.x4;
     o->since_pause += D_80360434.x4;

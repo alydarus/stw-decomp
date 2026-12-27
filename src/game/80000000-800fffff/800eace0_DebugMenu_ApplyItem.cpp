@@ -138,7 +138,7 @@ void CameraFocus_SetTarget(void *, Character *);
 double cos(double);
 void Character_notify_ai_of_hit(Character *, Character *, int);
 void Character_TakeImpact(Character *, int, Character *, int, int);
-void fn_80020ddc(Activity *, char *);
+void Activities_StartImpactInAirAt(Activity *, char *);
 void Light__5BurnsFP9CharactersfPv(char *, Character *, int, float, void *);
 void Burns_StartGassed(char *, Character *, int, float, int);
 void Activities_StartTurnToStone(Activity *, Character *, int, u8, u8, float);
@@ -163,7 +163,7 @@ int sprintf(char *, char *, ...);
 void Character_FlamingArrows(Character *);
 void Character_Invisible(Character *);
 void Character_RagePickup(Character *);
-void fn_800ec41c(DebugMenu *);
+void DebugMenu_SaveSelections_stub(DebugMenu *);
 void Load__9DebugMenuFv(DebugMenu *);
 u8 DebugMenu_IsItemOnPage(DebugMenu *, int);
 void Display_Show(void *);
@@ -281,7 +281,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
             c->activity.Release();
-            fn_80020ddc(&menu->target->activity, D_803a871c.eyeControl->eye);
+            Activities_StartImpactInAirAt(&menu->target->activity, D_803a871c.eyeControl->eye);
         }
     }
     if (item == BurnTarget && menu->on[BurnTarget]) {
@@ -505,7 +505,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == SaveSelections) {
         menu->on[item] = 0;
-        fn_800ec41c(menu);
+        DebugMenu_SaveSelections_stub(menu);
     }
     if (item == LoadSelections) {
         menu->on[item] = 0;
@@ -580,3 +580,42 @@ SAME_LAYOUT(Character, AT(Character, keys, Shared_Character, progress) && AT(Cha
     AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) && AT(Character, brain, Shared_Character, order_cur) &&
     AT(Character, loot, Shared_Character, order_next) && AT(Character, level, Shared_Character, link.cell));
 SAME_LAYOUT(Game, AT(Game, flags234, Shared_Character, flags234) && AT(Game, damage, Shared_Character, health.mode));
+
+/* the names of the bones, for "Cross on Bone" */
+extern "C" char D_8031cd20[35][31] = {
+    /*   0 */ "PELVIS",
+    /*   1 */ "RIGHT_THIGH",
+    /*   2 */ "RIGHT_LOWER_LEG",
+    /*   3 */ "RIGHT_FOOT",
+    /*   4 */ "ABS",
+    /*   5 */ "TORSO",
+    /*   6 */ "HEAD",
+    /*   7 */ "RIGHT_UPPER_ARM",
+    /*   8 */ "RIGHT_ELBOW",
+    /*   9 */ "RIGHT_HAND",
+    /*  10 */ "LEFT_UPPER_ARM",
+    /*  11 */ "LEFT_ELBOW",
+    /*  12 */ "LEFT_HAND",
+    /*  13 */ "LEFT_THIGH",
+    /*  14 */ "LEFT_LOWER_LEG",
+    /*  15 */ "LEFT_FOOT",
+    /*  16 */ "JAW",
+    /*  17 */ "VERTEBRA_1",
+    /*  18 */ "VERTEBRA_2",
+    /*  19 */ "VERTEBRA_3",
+    /*  20 */ "VERTEBRA_4",
+    /*  21 */ "VERTEBRA_5",
+    /*  22 */ "NECK",
+    /*  23 */ "ABS_2",
+    /*  24 */ "MANDIBLE_1",
+    /*  25 */ "MANDIBLE_2",
+    /*  26 */ "MANDIBLE_3",
+    /*  27 */ "MANDIBLE_4",
+    /*  28 */ "",
+    /*  29 */ "",
+    /*  30 */ "",
+    /*  31 */ "",
+    /*  32 */ "",
+    /*  33 */ "",
+    /*  34 */ "",
+};

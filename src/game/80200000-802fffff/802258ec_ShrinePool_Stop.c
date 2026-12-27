@@ -12,7 +12,7 @@ static inline void rem(P *p, int off, int z) { int i = z; E **a; E *t;
         }
     }
 }
-void ShrinePool_Stop(P *p, int idx) {
+void Stop__10ShrinePoolFi(P *p, int idx) {
     int off = idx * 0x78;
     ShrineGlow_ReleaseSprites_b(p->base + off);
     rem(p, off, 0);

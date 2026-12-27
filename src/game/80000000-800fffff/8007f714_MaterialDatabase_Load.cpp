@@ -63,7 +63,7 @@ typedef struct H { int x0; H4 *x4; S20 *x8; } H;
 extern "C" {
 void *Memory_Alloc(u32, char *, const char *, int, int);
 void Memory_Free(void *);
-void fn_80006ed4(int);
+void Loading_SetMarker_stub(int);
 void MaterialDatabase_load_layers(u8 **);
 void OSCheckActiveThreads(void);
 void MaterialDatabase_LoadGeometry(u8 **);
@@ -71,11 +71,11 @@ void MaterialDatabase_LoadMaterials(u8 **);
 int MaxIntRef(int *, int *);
 void TextureSet_Load(char *, H **);
 void GXLoadTexObj(S20 *, int);
-char *fn_802cd05c(const char *, const char *);
+char *strstr(const char *, const char *);
 void TextureSets_SetClampWrap(void);
 }
 extern char D_80318028[];
-extern u8 D_803671c4[];
+u8 D_803671c4[96];
 extern S20 D_803669c4[];
 int sda_m7430;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f37e8
@@ -120,7 +120,7 @@ extern "C" int MaterialDatabase_Load(void *self, char *name) {
     int a;
     int b;
     u8 *p;
-    fn_80006ed4(0x6060);
+    Loading_SetMarker_stub(0x6060);
     PackedFile f;
     OpenFile(&f, name);
     buf = 0;
@@ -165,10 +165,10 @@ extern "C" int MaterialDatabase_Load(void *self, char *name) {
     GXLoadTexObj(&D_803669c4[1], 1);
     GXLoadTexObj(&D_803669c4[2], 2);
     GXLoadTexObj(&D_803669c4[3], 3);
-    fn_80006ed4(0x6060);
+    Loading_SetMarker_stub(0x6060);
     Memory_Free(p);
-    fn_80006ed4(0x8000);
-    fn_80006ed4(0x8000);
-    if (fn_802cd05c(name, "fe_")) TextureSets_SetClampWrap();
+    Loading_SetMarker_stub(0x8000);
+    Loading_SetMarker_stub(0x8000);
+    if (strstr(name, "fe_")) TextureSets_SetClampWrap();
     return 0;
 }

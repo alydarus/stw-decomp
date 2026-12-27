@@ -42,9 +42,9 @@ struct Ent_DESTRUCTABLE {
     virtual void v78(); virtual void v79(); virtual void setHit(int, Character *);
     char p4[0x24 - 4]; char x24[0x34 - 0x24]; unsigned int x34; Lis *x38; char p3c[0x44 - 0x3c]; unsigned int x44; char x48[0x98 - 0x48]; u8 x98;
     void SetBreakDelay(Character *, f32);
-    u8 TakeHit(Src *s, u8 b, u8 a);
+    u8 TakeHit(void *hit, u8 b, u8 a);
 };
-u8 Ent_DESTRUCTABLE::TakeHit(Src *s, u8 b, u8 a) {
+u8 Ent_DESTRUCTABLE::TakeHit(void *hit, u8 b, u8 a) {
     Character *e;
     unsigned int n;
     if (a) {
@@ -54,7 +54,7 @@ u8 Ent_DESTRUCTABLE::TakeHit(Src *s, u8 b, u8 a) {
     } else {
         if (!canC()) return 0;
     }
-    e = s->get();
+    e = ((Src *)hit)->get();
     if (b) {
         n = 0x14;
     } else if (e) {

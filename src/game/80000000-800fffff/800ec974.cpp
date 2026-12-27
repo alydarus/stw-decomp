@@ -106,7 +106,7 @@ struct TextLines {
     char *line;
     int count;
     TextLines() : line(buf), count(0) {}
-    ~TextLines();   /* fn_800ecc94 */
+    ~TextLines();   /* TextLines_dtor */
 };
 struct Profile {
     int x0, x4, x8, xc, x10, x14;

@@ -24,13 +24,14 @@ struct Plane {
     V4 n;
     bool hit(const V4 &q, const V4 &d, V4 *out, f32 off) const;
 };
-extern "C" char D_802fdc60[];
+/* texts of the shared header; they open the strings of this unit at 0x802fdc60 */
+#include "include/shared/pixel_format_names.h"
 extern "C" void Debug_Printf(const char *, ...);
 inline bool Plane::hit(const V4 &q, const V4 &d, V4 *out, f32 off) const
 {
     f32 den = n.dot(d);
     if (0.0f == den) {
-        Debug_Printf(D_802fdc60 + 0x172);
+        Debug_Printf("\n\n##################### Described vector is parallel to the plane, Dan K.\n\n");
         return false;
     }
     f32 t = -(n.dot(q) - (off + n.w)) / den;

@@ -9,7 +9,7 @@ typedef unsigned int u32;
 #include "include/sound.h"
 extern "C" {
 extern float D_80360434[];
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
 void FxHandle_play(FxHandle *, V3 *);
 void FxHandle_update(FxHandle *, V3 *);
@@ -20,7 +20,7 @@ struct Effect : FxHandle {
         void *mine = sample;
         u8 alive = 0;
         if (this == e->owner && mine == e->sample) {
-            if (e->delay != 0 || (e->ax != 0 && fn_80264810(e))) alive = 1;
+            if (e->delay != 0 || (e->ax != 0 && SoundVoice_IsPlaying(e))) alive = 1;
         }
         return alive;
     }

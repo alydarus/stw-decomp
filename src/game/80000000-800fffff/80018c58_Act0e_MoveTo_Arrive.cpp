@@ -16,7 +16,7 @@ void Act0e_MoveTo::Arrive() {
     owner->flags308.b1 = 0;
     if (x20) {
         Character *o = owner;
-        unsigned char ok = o->path.has_goal && !o->path.xac;
+        unsigned char ok = o->path.has_goal && !o->path.pass_by_radius;
 
         if (!ok && !o->flags308.b5) {
             x24 = 7;

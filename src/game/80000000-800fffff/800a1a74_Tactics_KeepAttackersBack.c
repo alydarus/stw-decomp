@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 extern char D_802f54d8[];
 extern void Debug_Printf(char *, ...);
-extern void fn_8007bb7c(void);
+extern void Debug_FlushPrint_stub(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -53,7 +53,7 @@ static inline MsgSlot *post(CombatManager *x, int type) {
         if (h == 10) h = 0;
     } while (h != st);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 void Tactics_KeepAttackersBack(Health *p, u8 on, float f) {

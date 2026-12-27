@@ -1,4 +1,4 @@
-/* 8004029c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004029c */
+/* 8004029c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_create_progress */
 /* Field names: progress (character_generated.h); enemies, enemy_dist2, enemy_max, neighbour_dist2, neighbour_max,
    neighbours (8005d27c / 8005d87c: nearest first). */
 //CPP
@@ -31,7 +31,7 @@ static inline PlayerProgress *NewProgress(Character *o) {
     if (p) p = PlayerProgress_ctor(p, o);
     return p;
 }
-extern "C" void fn_8004029c(Character *o) {
+extern "C" void Character_create_progress(Character *o) {
     PtrArray_Free_character_b(&(*(Meter *)&o->enemies));
     Free__10FloatArrayFv(&(*(Meter *)&o->enemy_dist2));
     PtrArray_Free_character_b(&(*(Meter *)&o->nearby));

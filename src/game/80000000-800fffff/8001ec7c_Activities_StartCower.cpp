@@ -8,10 +8,10 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Act0b_Cower : Activity { Act0b_Cower(Character *, int); virtual ~Act0b_Cower(); };    /* constructor 0x800146cc */
-extern "C" void fn_8001ec7c(ActivitySlot *slot, int a) {
+extern "C" void Activities_StartCower(ActivitySlot *slot, int a) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act0b_Cower(slot->character, a);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

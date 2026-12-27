@@ -32,11 +32,11 @@ extern float sda_m7518;
 double atan2(double, double);
 float fabsf_ref(const float *);
 void Character_TurnBy(Character *, float, float);
-void fn_8001ec7c(ActivityData *, int);
-void fn_8001ece4(ActivityData *, int);
+void Activities_StartCower(ActivityData *, int);
+void Activities_StartCrouch(ActivityData *, int);
 void Activities_StartCombatReady(ActivityData *);
 void Activities_StartDefenceReady(ActivityData *);
-void fn_8001e874(ActivityData *, int, int);
+void Activities_StartFrameWaitStyle(ActivityData *, int, int);
 void Entity_trigger_target_as_self(Order *);
 void Character_SetOrder(Character *, void *, int);
 void Activities_StartSteerBase_v1(ActivityData *, V4 *, int, float);
@@ -117,10 +117,10 @@ void Think__12Ent_ACT_IDLEFv(Order *t) {
             if ((u8)changed) {
                 switch (t->style) {
                 case 3:
-                    fn_8001ec7c(&t->actor->activity.data, -1);
+                    Activities_StartCower(&t->actor->activity.data, -1);
                     break;
                 case 4:
-                    fn_8001ece4(&t->actor->activity.data, -1);
+                    Activities_StartCrouch(&t->actor->activity.data, -1);
                     break;
                 case 1:
                     a = t->actor;
@@ -135,7 +135,7 @@ void Think__12Ent_ACT_IDLEFv(Order *t) {
                     Activities_StartDefenceReady(&t->actor->activity.data);
                     break;
                 default:
-                    fn_8001e874(&t->actor->activity.data, -1, t->style);
+                    Activities_StartFrameWaitStyle(&t->actor->activity.data, -1, t->style);
                     break;
                 }
             }

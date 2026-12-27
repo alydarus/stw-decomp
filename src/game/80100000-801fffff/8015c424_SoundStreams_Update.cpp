@@ -86,7 +86,7 @@ extern Req *D_803a922c[5];
 extern f32 D_803a9290[5];
 extern f32 D_804782E0[16];      /* sqrt fallback */
 
-extern bool fn_80264810(SoundStream *s);
+extern bool SoundVoice_IsPlaying(SoundStream *s);
 extern void SoundTrigger_Update(S *s, Pos *p);
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void SoundLevel_Apply(Mix *m);
@@ -148,7 +148,7 @@ static inline bool qplay(S *s, int cue)
         void *id;
         r = false;
         id = cue ? s->sample2D : s->sample;
-        if (id == v->stream && (v->delay != 0 || (v->ax != 0 && fn_80264810(v))))
+        if (id == v->stream && (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v))))
             r = true;
         return r;
     }

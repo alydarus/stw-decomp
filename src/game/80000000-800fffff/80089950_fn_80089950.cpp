@@ -1,4 +1,6 @@
 /* fn_80089950 @ 80089950  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it builds the states of the four pads for this frame and the last one (80385970, 80385940). */
 struct Mat { float m[16]; };
 struct E { char b[0xc]; };
 static Mat gm;

@@ -27,7 +27,8 @@ struct Handle {
 
 extern "C" {
 extern char D_80311570[];
-extern char D_802df2c0[];
+/* texts of the shared header; they open the strings of this unit at 0x802df2c0 */
+#include "include/shared/pixel_format_names.h"
 extern Buf *sda_m7864;
 void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 void Memory_Free(void *p);
@@ -46,7 +47,7 @@ struct HandleList {
         u32 words = (cap * 2 * sizeof(Handle *) + 3) >> 2;
         cap *= 2;
         count = 0;
-        items = (Handle **)Memory_Alloc(words * 4, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+        items = (Handle **)Memory_Alloc(words * 4, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (u32 i = 0; i < n; i++)
             new (&items[count++]) Handle *(old[i]);
         Memory_Free(old);
@@ -69,7 +70,7 @@ struct String {
     }
 };
 
-extern "C" void cat(String *out, const String *a, const String *b);
+extern "C" void WString_Concat(String *out, const String *a, const String *b);
 
 extern "C" String *WString_Append(String *s, String *other)
 {
@@ -85,7 +86,7 @@ extern "C" String *WString_Append(String *s, String *other)
         s->h->buf->len = s->h->buf->len + other->h->buf->len;
     } else {
         String t;
-        cat(&t, s, other);
+        WString_Concat(&t, s, other);
         t.h->buf->refs++;
         s->unref();
         s->h->buf = t.h->buf;

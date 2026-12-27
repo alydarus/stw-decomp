@@ -49,7 +49,7 @@ extern const float sda2_m6b80;
 extern f32 sda_m8000;
 s8 sda_m729c;
 u8 sda_m729d;
-extern int D_802f56fc[];
+const int D_802f56fc[5] = { 6, 0, 5, 0, 5 };
 extern M D_8038b718;
 extern char D_803c76ec[];
 extern float Rng_float(R *);

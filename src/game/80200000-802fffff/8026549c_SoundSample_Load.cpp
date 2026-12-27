@@ -96,7 +96,7 @@ void *SoundSample_Load(const char *name, int unused);
 struct S50;    /* one 0x50-byte header */
 struct SoundSampleList { S50 *Append(const S50 &v); };    /* written out at 80265b3c */
 char D_8033e268[] = "gc_lg_snd_samples.cpp";
-extern Sample sample_8044acc0[];
+Sample sample_8044acc0[1168];
 extern char sampleBanks_8044acac[];
 int sda_m6208;
 int sda_m6210;

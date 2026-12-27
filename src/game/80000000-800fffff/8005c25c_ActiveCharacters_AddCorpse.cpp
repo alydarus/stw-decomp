@@ -13,9 +13,9 @@ typedef unsigned int u32;
 typedef float f32;
 struct Pool { char p0[0x8]; Character *x8; char pc[POOL_AT(0x4a4) - 0xc]; s16 corpse_count; u16 reserved; char p4a8[0x6]; u16 active; char p4b0[0x18]; Character **corpse_link; };
 extern "C" void ReleaseOrderQueue__9CharacterFv(Character *);
-extern "C" void fn_8005cf30(Pool *);
+extern "C" void ActiveCharacters_CheckCorpseList_stub(Pool *);
 extern "C" void ActiveCharacters_AddCorpse(Pool *o, Character *c, int) {    /* r5: 801724b8 and 80172568 pass the type of the spawned character; not read here */
-    fn_8005cf30(o);
+    ActiveCharacters_CheckCorpseList_stub(o);
     if (o->reserved < 1) o->reserved = 1;
     if ((u32)(c - o->x8) >= o->reserved && !c->flags239.b2) {
         o->corpse_count++;
@@ -28,5 +28,5 @@ extern "C" void ActiveCharacters_AddCorpse(Pool *o, Character *c, int) {    /* r
         c->next_corpse = 0;
         c->corpse_time = 0.0f;
     }
-    fn_8005cf30(o);
+    ActiveCharacters_CheckCorpseList_stub(o);
 }

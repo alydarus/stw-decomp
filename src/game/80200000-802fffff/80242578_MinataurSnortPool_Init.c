@@ -22,9 +22,11 @@ typedef struct {
     char blocks[0x1c];
     Sprite sprite;
 } Pool;
-extern char *sda13_m7c18;
+/* texts of the shared header; they open the strings of this unit at 0x8030b2e8 */
+#include "include/shared/pixel_format_names.h"
+char *sda13_m7c18 = "app_smoke";
 extern char D_8033d5c8[0x40];
-extern char D_8030b2e8[0x200];
+
 extern int stricmp(char *, char *);
 extern void MinataurSnortSprites_Init(char *, int, Sprite *);
 extern void __destroy_new_array(void *, void *);
@@ -70,7 +72,7 @@ void MinataurSnortPool_Init(Pool *pool, int amount, const SpriteArray *sprites) 
         pool->items = 0;
     }
     if (itemCount) {
-        void *memory = Memory_Alloc(itemCount * 0x1a78 + 0x10, D_8033d5c8, D_8030b2e8 + 0x17c, 0x38, 4);
+        void *memory = Memory_Alloc(itemCount * 0x1a78 + 0x10, D_8033d5c8, "GC_HW2_Release_Prefix.h", 0x38, 4);
         pool->items = __construct_new_array(memory, (char *)MinataurSnortEffect_ctor, MinataurSnortEffect_dtor, 0x1a78, itemCount);
     }
     pointerCount = pool->capacity;
@@ -79,7 +81,7 @@ void MinataurSnortPool_Init(Pool *pool, int amount, const SpriteArray *sprites) 
         pool->active = 0;
     }
     if (pointerCount) {
-        pool->active = Memory_Alloc(pointerCount * 4, D_8033d5c8, D_8030b2e8 + 0x17c, 0x38, 4);
+        pool->active = Memory_Alloc(pointerCount * 4, D_8033d5c8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < pool->capacity; k++) {
         int offset;

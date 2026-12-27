@@ -144,9 +144,9 @@ void SoundScript_OnGlobalRecord(void);
 void SoundScript_LoadLevel(void);
 void SoundScript_LoadFotg(void);
 void Load__8QueueSetFv(char *);
-void fn_801885f4(void);
+void SoundScript_BeforeCharacters_stub(void);
 void SoundScript_LoadCharacter(u32);
-void fn_801887ec(void);
+void SoundScript_AfterCharacters_stub(void);
 void FxHandle2D_attach_by_id(FxHandle2D *, int, int);
 void Load__9RageMusicFv(void *);
 void *WeaponReverbs_ctor(void *);
@@ -219,7 +219,7 @@ extern "C" void Sound_LoadLevel(void) {
         SoundScript_LoadLevel();
         SoundScript_LoadFotg();
         Load__8QueueSetFv(D_803a912c);
-        fn_801885f4();
+        SoundScript_BeforeCharacters_stub();
         sprintf(buf, "DATA\\ENV\\%s\\ENTITIES\\CHAR_TYPES.BIN", LevelPak_GetName());
         __ct__10UNI_STRINGFPCc(&s2, buf);
         r = f2.Open(c_str__10UNI_STRINGFv(&s2));
@@ -231,7 +231,7 @@ extern "C" void Sound_LoadLevel(void) {
                 SoundScript_LoadCharacter(v);
             } while (f2.cur != f2.eof);
         }
-        fn_801887ec();
+        SoundScript_AfterCharacters_stub();
         {
             FxHandle2D *a = (FxHandle2D *)Memory_Alloc(sizeof(FxHandle2D), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) {

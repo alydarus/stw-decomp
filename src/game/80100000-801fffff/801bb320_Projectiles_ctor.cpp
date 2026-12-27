@@ -61,11 +61,11 @@ struct M44 {
     }
 };
 #include "include/sound.h"
-extern "C" int fn_80264810(SoundVoice *);
+extern "C" int SoundVoice_IsPlaying(SoundVoice *);
 static inline u8 Plays(SoundVoice *v, FxHandle *h, void *sample) {
     u8 r = 0;
     if (h == v->owner && sample == v->sample) {
-        if (v->delay || (v->ax && (u8)fn_80264810(v))) r = 1;
+        if (v->delay || (v->ax && (u8)SoundVoice_IsPlaying(v))) r = 1;
     }
     return r;
 }
@@ -234,8 +234,8 @@ extern World *sda13_m69c0;
 extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
-extern s8 sda13_m6940;
-extern f32 sda13_m6944;
+s8 sda13_m6940;
+f32 sda13_m6944;
 void FxHandle_update(Sound *, const V4 *);
 void FxHandle_stop(Sound *);
 void FxHandle_attach_by_id(Sound *, int, int);

@@ -66,12 +66,12 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 415 | 3.8% | 4.6% |
-| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 22 | 0.2% | 0.4% |
-| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 138 | 1.2% | 2.7% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 339 | 3.1% | 4.5% |
+| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 20 | 0.2% | 0.4% |
+| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 17 | 0.2% | 0.2% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 0 | 0.0% | 0.0% |
 | `unset_read` | reproduces the original reading a variable that is never set | 382 | 3.5% | 11.8% |
-| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 10,477 | 94.8% | 92.2% |
+| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 10,676 | 96.6% | 94.9% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 

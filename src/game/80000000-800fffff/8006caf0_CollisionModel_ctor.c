@@ -8,11 +8,11 @@ typedef struct {
     int instance_count;
     int x8;
     int xc;
-    u8 x10;
+    u8 unread_10;
     char p11[0x3];
     int grid_elements;
     int grid_element_count;
-    int x1c;
+    int unread_1c;
 } Object_8006caf0;
 
 void __ct__14CollisionModelFv(Object_8006caf0 *p) {
@@ -22,6 +22,6 @@ void __ct__14CollisionModelFv(Object_8006caf0 *p) {
     p->xc = 0;
     p->grid_elements = 0;
     p->grid_element_count = 0;
-    p->x1c = 0;
-    p->x10 = 0;
+    p->unread_1c = 0;
+    p->unread_10 = 0;
 }

@@ -64,7 +64,7 @@ typedef struct {
 typedef struct { char p[0x124]; SL s; } OS;
 extern TB D_80300988[];
 extern int sda_m6630;
-extern const C4 sda2_m51c8;
+extern const C4 sda2_m51c8 = { 0, 0, 0, 64 };
 extern "C" {
 int Rng_range(int *, int, int);
 f32 Rng_float(int *);

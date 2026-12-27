@@ -1,8 +1,10 @@
 /* 8027a6f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HydrafirePool_Init */
 #include "match/sprite_store.h"
-extern char *sda13_m7b30;
+/* texts of the shared header; they open the strings of this unit at 0x8030e608 */
+#include "include/shared/pixel_format_names.h"
+char *sda13_m7b30 = "app_projectile";
 extern char D_8033f7a0[0x40];
-extern char D_8030e608[0x200];
+
 extern char D_dtor[0x40];
 extern int stricmp(const char *, const char *);
 extern void HydrafireSprites_Init(char *, int, SpriteSheet *);
@@ -49,7 +51,7 @@ void HydrafirePool_Init(EffectPool8 *o, int key, const SpriteSheetList *cfg) {
         o->items = 0;
     }
     if (n) {
-        void *m = Memory_Alloc(n * 0xbb4 + 0x10, D_8033f7a0, D_8030e608 + 0x181, 0x38, 4);
+        void *m = Memory_Alloc(n * 0xbb4 + 0x10, D_8033f7a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
         o->items = __construct_new_array(m, (char *)HydrafireEffect_ctor, HydrafireEffect_dtor, 0xbb4, n);
     }
     n2 = o->capacity;
@@ -58,7 +60,7 @@ void HydrafirePool_Init(EffectPool8 *o, int key, const SpriteSheetList *cfg) {
         o->active = 0;
     }
     if (n2) {
-        o->active = Memory_Alloc(n2 * 4, D_8033f7a0, D_8030e608 + 0x181, 0x38, 4);
+        o->active = Memory_Alloc(n2 * 4, D_8033f7a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->capacity; k++) {
         int sz;

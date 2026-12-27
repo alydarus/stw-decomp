@@ -40,12 +40,12 @@ void *SceneLighting_RestoreColour(void *);
 void BallistaCamera_SetPullBack(float);
 void EffectSet_stop_beam(void *);
 void Ent_KILLZONE_remove_owner(void *, Character *);
-void fn_80020ddc(Bits8 *, void *);
+void Activities_StartImpactInAirAt(Bits8 *, void *);
 void Activities_StartBallistaGetOff(Bits8 *, Ct *);
 void CameraState_LeaveSpecialMode(void *);
 int Ent_BALLISTA3_GetDismountText(Ct *);
 void Remove__8MessagesFiUii(void *, int, int, int);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
 void Ent_BALLISTA3_Dismount(Ct *, void *);
 }
@@ -57,7 +57,7 @@ static inline u8 valid(FxHandle *h) {
         void *id = h->sample;
         u8 ok = 0;
         if (me == q->owner && id == q->sample) {
-            if (q->delay || (q->ax && fn_80264810(q))) ok = 1;
+            if (q->delay || (q->ax && SoundVoice_IsPlaying(q))) ok = 1;
         }
         return ok;
     }
@@ -80,7 +80,7 @@ void Order_UseBallista::OnLeave(void *a) {
         p->activity.data.flags.half.f1 = 1;
         p->activity.data.flags.half.f4 = 1;
         p->activity.data.flags.half.f11 = 1;
-        fn_80020ddc(&owner->activity.data.flags.byte.hi, ballista->w36());
+        Activities_StartImpactInAirAt(&owner->activity.data.flags.byte.hi, ballista->w36());
     } else {
         Bits8 *b = &p->activity.data.flags.byte.hi;
         if (b->b1) Activities_StartBallistaGetOff(b, ballista);

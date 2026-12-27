@@ -227,7 +227,7 @@ static inline void fire_w(O *o) {
 }
 
 
-void Act53_BowFire_Update(O *o)
+extern "C" void Update__13Act53_BowFireFv(O *o)
 {
     Character *e;
     switch (o->base.flags.half.f6) {

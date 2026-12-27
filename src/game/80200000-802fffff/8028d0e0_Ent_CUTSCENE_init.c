@@ -35,7 +35,7 @@ typedef struct CutsceneRecord {
     s32 kind;
 } CutsceneRecord;
 void Sound_BuildEffectList(const char *name, Effect **out, void *z);
-void fn_8015f5c4(Effect **e, const char *name);
+void SoundHook_SetName_stub(Effect **e, const char *name);
 
 void Ent_CUTSCENE_init(Cutscene *o, const CutsceneRecord *src, const char *start, const char *end) {
     o->vip_mode = src->vip_mode;
@@ -46,6 +46,6 @@ void Ent_CUTSCENE_init(Cutscene *o, const CutsceneRecord *src, const char *start
     o->kind = src->kind;
     Sound_BuildEffectList(start, &o->start_effect, 0);
     Sound_BuildEffectList(end, &o->end_effect, 0);
-    fn_8015f5c4(&o->start_effect, start);
-    fn_8015f5c4(&o->end_effect, end);
+    SoundHook_SetName_stub(&o->start_effect, start);
+    SoundHook_SetName_stub(&o->end_effect, end);
 }

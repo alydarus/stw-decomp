@@ -8,9 +8,11 @@
 typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 cell_width; u16 cell_height; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; void *pool; void *item; char sprites[0x1c]; Rec sheet; } O;
-extern char *sda13_m7d58;
+/* texts of the shared header; they open the strings of this unit at 0x80301ce0 */
+#include "include/shared/pixel_format_names.h"
+char *sda13_m7d58 = "app_projectile";
 extern char D_8032fe08[0x40];
-extern char D_80301ce0[0x200];
+
 extern char D_dtor[0x40];
 extern int stricmp(void *, char *);
 extern void FlamethrowerEffect_init_sprites(char *, int, u8 *);
@@ -57,7 +59,7 @@ void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
         o->pool = 0;
     }
     if (n) {
-        void *m = Memory_Alloc(n * 0xbb0 + 0x10, D_8032fe08, D_80301ce0 + 0x181, 0x38, 4);
+        void *m = Memory_Alloc(n * 0xbb0 + 0x10, D_8032fe08, "GC_HW2_Release_Prefix.h", 0x38, 4);
         o->pool = __construct_new_array(m, (char *)Flamethrower_ctor, Flamethrower_dtor, 0xbb0, n);
     }
     n2 = o->capacity;
@@ -66,7 +68,7 @@ void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
         o->item = 0;
     }
     if (n2) {
-        o->item = Memory_Alloc(n2 * 4, D_8032fe08, D_80301ce0 + 0x181, 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_8032fe08, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->capacity; k++) {
         int sz;

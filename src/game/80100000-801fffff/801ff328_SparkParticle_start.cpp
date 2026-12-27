@@ -26,7 +26,7 @@ struct Emitter {
 };
 struct O { V3 pos; SpriteRef handle; };
 
-extern "C" const u32 sda2_m4468;
+extern "C" const u32 sda2_m4468 = 0x40000000;
 extern "C" void PageTable_AddUse(char *list, Emitter *e);
 
 extern "C" void SparkParticle_start(O *o, const V3 *a, const V3 *b, const C4 *c, int w, char *x)

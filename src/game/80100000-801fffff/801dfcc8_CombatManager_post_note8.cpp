@@ -43,11 +43,12 @@ struct TargetModule {
 
 
 extern EntityManager D_8035b330;
-extern char D_803028f0[];
+/* texts of the shared header; they open the strings of this unit at 0x803028f0 */
+#include "include/shared/pixel_format_names.h"
 extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern "C" int Debug_Printf(const char *, ...);
-extern "C" void fn_8007bb7c(void);
+extern "C" void Debug_FlushPrint_stub(void);
 
 /* The release half of RING_REL, as an inline function: with the slot pointer declared inside the loop
  * (as RING_REL does) the slot and ring pointers swap r4/r5 here; RING_POSTR below keeps the macro. */
@@ -90,7 +91,7 @@ extern "C" void CombatManager_post_note8(CombatManager *m, Character *c) {
         CombatManager_SetTarget(m, c->uid, 1, 0);
     }
     r_ = &m->ring;
-    RING_POSTR(8, D_803028f0 + 0x172, s)
+    RING_POSTR(8, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
     s->arg.sender = c;
     s->arg2.kind = 1;
     s->flag = 1;

@@ -5,7 +5,7 @@ float sda13_m62a4;
 double cos(double);
 double sin(double);
 void Character_Teleport(Character *, V4 *, int);
-void fn_8001e79c(ActivityData *, int);
+void Activities_StartFrameWait(ActivityData *, int);
 void Activities_StartCombatReady(ActivityData *);
 void Order_Death_RequestGibsIfAllowed(void *);
 void Activities_StartSpawnClones(ActivityData *, int);
@@ -37,7 +37,7 @@ void OnEnter__29Ent_ACTIVITY_SPAWN_ARES_CLONEFP15EntityInterface(AresCloneActivi
         p.y += d.y;
         p.z += d.z;
         Character_Teleport(s->character, &p, 1);
-        fn_8001e79c(&s->character->activity.data, -1);
+        Activities_StartFrameWait(&s->character->activity.data, -1);
         s->character->flags236.b2 = 1;
         s->character->flags236.b5 = 0;
         s->character->health.hp = 1;

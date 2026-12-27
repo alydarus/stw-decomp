@@ -38,7 +38,7 @@ extern "C" {
 extern f32 D_80360434[];
 extern M4 D_803ca968;
 extern char D_803c76ec[];
-extern int D_80301e80[];
+extern const int D_80301e80[6] = { 15, 3, 3, 15, 5, 0 };
 extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);

@@ -11,12 +11,17 @@ struct Arr {
     s32 x4;
 };
 
-extern char D_80338088[];
-extern char D_80305e70[];
+char D_80338088[] = "memory_log.cpp";
+/* texts of the shared header; they open the strings of this unit at 0x80305e70 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[3] = {
+    "Used %8d - diff %8d (%s)\n", "memory log checkpoints", "startup",
+};
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 
 extern "C" void LoadLogEntries_Alloc(Arr *a, s32 n, const char *)
 {
-    a->x0 = (Entry *)Memory_Alloc(n * sizeof(Entry), D_80338088, D_80305e70 + 0x1ab, 0x38, 4);
+    a->x0 = (Entry *)Memory_Alloc(n * sizeof(Entry), D_80338088, "GC_HW2_Release_Prefix.h", 0x38, 4);
     a->x4 = n;
 }

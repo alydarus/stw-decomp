@@ -23,7 +23,17 @@ extern R sda_m6630;
 extern Character *sda_m7708;
 extern f32 D_80360434[3];
 extern char D_8035b330[];
-extern char D_802fbc98[];
+/* texts of the shared header; they open the strings of this unit at 0x802fbc98 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[19] = {
+    "HHM_STARTING", "HHM_DEAD", "HHM_NORMAL", "HHM_HYDRA_HIT_BY_POWER", "Hit",
+    "ALL_HYDRA_HIDE_WHILE_PLAYERS_POPS_ONE_HEAD", "HHM_MOTHER_AWAITING_EMERGING",
+    "HHM_MOTHER_AWAITING_EMERGING_PART_2", "HHM_MOTHER_AWAITING_EMERGING_DAUGHTERS_HIDING", "HHM_MOTHER_EMERGING",
+    "HHM_BREATH_ATTACK_STARTING", "HHM_BREATH_ATTACK_WAITING", "HHM_BREATH_ATTACK_WAITING_PART2",
+    "HHM_BREATH_ATTACKING", "HHM_MOTHER_ATTACK_STARTUP", "HHM_MOTHER_ATTACK_WAITING", "HHM_MOTHER_ATTACKING",
+    "NUM_HHM_STATUSES", "??????",
+};
 extern "C" u8 Entity_parent_allows(HydraHeads *);
 extern "C" void HydraHeads_UpdateAttackSlots(HydraHeads *);
 extern "C" void HydraHeads_UpdateRailcam(HydraHeads *);
@@ -78,7 +88,7 @@ void HydraHeads_Think(HydraHeads *o) {
     case 8:
         o->state_time += D_80360434[1];
         if (o->state_time > 1.5f) {
-            Entity *p = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x327, 1);
+            Entity *p = EntityManager_find_by_name(D_8035b330, "_MM_HYDRA_MOTHERHEAD_APPEARS", 1);
             if (p && !((EntityCalls *)p)->busy()) EntityManager_trigger(D_8035b330, p->uid, o);
             o->state = 9;
             Ent_ACT_HYDRA_HEAD_raise(o->mother_entity);

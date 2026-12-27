@@ -40,7 +40,7 @@ extern float sda_m7528;
 extern "C" {
 u8 Entity_is_enabled_with_parents(Ent_VOICEOVER *);
 void Entity_set_enabled(Ent_VOICEOVER *, int);
-void fn_80066840(Ent_VOICEOVER *);
+void Entity_add_to_update_list(Ent_VOICEOVER *);
 void Entity_remove_from_update_list(Ent_VOICEOVER *);
 void Show__8MessagesFPCciUif(char *, void *, int, u32, float);
 void Radar_MarkSpeaker(char *, OwnEntity *);
@@ -55,7 +55,7 @@ extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {
             sda_m6888 = voiceover;
         }
         voiceover->frame = 0;
-        fn_80066840(voiceover);
+        Entity_add_to_update_list(voiceover);
         voiceover->in_range = 0;
         Character *c;
         u8 near = 1;

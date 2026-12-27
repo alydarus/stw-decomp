@@ -93,7 +93,7 @@ inline u8 OutsideHullHeight(f32 y, const Vec3 *d, const HullBounds *b, f32 r) {
 }
 
 // 800b71bc: li r3, 0; blr
-extern "C" int fn_800b71bc(const void *hull);
+extern "C" int HullSet_OnHullVisited_stub(const void *hull);
 
 extern "C" int HullSet_SweepSkip2000(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, int list, f32 r)
 {
@@ -128,7 +128,7 @@ extern "C" int HullSet_SweepSkip2000(const HullSet *set, const Vec3 *p, const Ve
   for (; i < end; i++) {
     k = HullAt(hulls, i).firstPlane;
     rec = &planes[k];
-    fn_800b71bc(rec);
+    HullSet_OnHullVisited_stub(rec);
     if (!OutsideHullHeight(y, d, (const HullBounds *)rec, r)) {
       int flags = ((const HullBounds *)rec)->flags;
       if ((flags & 1) && !(flags & 0x2000)) {

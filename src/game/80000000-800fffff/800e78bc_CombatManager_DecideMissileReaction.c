@@ -3,7 +3,23 @@
 #include "match/B/ringm.h"
 #include "include/shared/combat_manager.h"
 typedef struct CombatModule { char p0[0x1c]; int module_index; int alt_id; } CombatModule;
-extern char D_802f9958[];
+/* texts of the shared header; they open the strings of this unit at 0x802f9958 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[33] = {
+    "Fatal Error - out of character memory pool data: this character type needs at least %d\n", "UNKNOWN", "ITPM_BD",
+    "ITPM_B", "ITPM_BR", "ITPM", "SAPPER", "ARCHI", "ITPM_R", "BERSERKER", "BEOWULF", "GIGANTES", "ASSASSIN",
+    "ZOMBIE", "CYCLOPS", "PRIESTESS", "POWER", "CRASSUS", "INFERNUS", "NONE", "SEJANUS", "ARES",
+    "Size of combat module: %s = %d\n",
+    "Information: biggest combat module set is: %d bytes (this is not an assert)\n",
+    "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n",
+    "ERROR: memory that will be requested of the mem pool is bigger than the pool\n",
+    "ERROR: - tell ANDY the memory pool should be THIS big: %d in PROFILE mode\n",
+    "Aborting now - even in no-debug!\n", "combat_manager.cpp", "Combat mem pool isn't big enough.",
+    "This means that if this is the last message printed on your screen before a\ncrash, then this is NOT why the game broke, as this isn't an assert\n",
+    "So, just to clarify: this message means that your game has SUCCESSFULLY\ndecided that the amount of memory available for the 'character memory pool'\n",
+    "is enough, and so has NOT ASSERTED.  I'm glad that's cleared up\n\n",
+};
 extern u8 DodgeModule_decide_missile_dodge(CombatModule *, void *);
 extern u8 BlockModule_decide_missile_block(CombatModule *, void *);
 static inline CombatModule *chk(CombatModule *c, int k) {
@@ -44,7 +60,7 @@ u8 CombatManager_DecideMissileReaction(CombatManager *o, void *a, u8 c) {
         s32 k_;
         char *m = (char *)o;
         r_ = (struct Ring *)(m + 8);
-        RING_POST(m, 8, D_802f9958 + 0x586, s)
+        RING_POST(m, 8, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
         *(void **)s = a;
         s->sender = k;
         s->flag = 1;

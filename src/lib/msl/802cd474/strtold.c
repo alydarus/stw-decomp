@@ -605,3 +605,6 @@ double atof(const char *str) {
         sda_m5b08 = 0x22;
     return value;
 }
+
+/* the "C" locale */
+struct lconv __lconv = { ".", "", "", "", "", "", "", "", "", 127, 127, 127, 127, 127, 127, 127, "", 127, 127, 127, 127, 127, 127, 127 };

@@ -18,7 +18,7 @@ typedef struct {
     int word[0x40];
 } Block;
 
-extern const Block D_8030d068;
+const Block D_8030d068 = { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } };
 extern volatile u8 sda_m6204; // VOLATILE-OK: ARQ completion callback 0x80265a48 sets this byte.
 extern int sda_m6210;
 

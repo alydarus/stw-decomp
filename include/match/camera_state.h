@@ -96,7 +96,7 @@ typedef struct FollowProbe {
     V4 hit_normal;              /* 0x70 of the wall in between (80166f58) */
     u8 x80[0xa0 - 0x80];
     V4 last_eye;                /* 0xa0 801669c0 */
-    f32 xb0;                    /* 0 at the reset (80167c90) */
+    f32 unread_b0;                    /* 0 at the reset (80167c90) */
     s16 hit_hull;               /* 0xb4 -1: none */
 } FollowProbe;
 

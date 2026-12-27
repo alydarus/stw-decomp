@@ -22,7 +22,7 @@ static inline void body(T *p, u8 f) {
     if (f && !r) PlayerProgress_StartArrowEffect(p->base.owner->progress, p->base.owner);
     else if (!f && r) PlayerProgress_StopArrowEffect(p->base.owner->progress);
 }
-void Act52_BowPutAway_Update(T *p) {
+void Update__16Act52_BowPutAwayFv(T *p) {
     if (p->base.owner != 0 && p->base.owner->char_type == 0) {
         body(p, 0);
     }

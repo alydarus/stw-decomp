@@ -8,7 +8,7 @@ struct W { virtual void v0(); virtual void v1(); virtual void v2(); virtual void
 struct G { void *v; char p[0xc]; };
 extern "C" G D_804575a0;
 extern "C" void Highlight_StopPulse(char *);
-extern "C" void fn_800e26b4(char *);
+extern "C" void Highlight_StartPulse(char *);
 extern "C" void SoundSystem_PlayAt(int, const V3 *, int);
 extern "C" void Character_SetAimTarget(Character *o, W *n) {
     if (((W *)o->aimed_entity) != 0) {
@@ -22,7 +22,7 @@ extern "C" void Character_SetAimTarget(Character *o, W *n) {
     o->aimed_entity = n;
     {
         X *x = ((W *)o->aimed_entity)->v42();
-        if (x != 0) fn_800e26b4(x->highlight);
+        if (x != 0) Highlight_StartPulse(x->highlight);
         else {
             W *w = ((W *)o->aimed_entity)->v43();
             if (w != 0) {

@@ -32,7 +32,7 @@ struct Clock { float now, step, x8; };
 extern Camera D_803849c8;
 extern Clock D_80360434;
 extern void *sda_m6a54;
-extern float sda_m6dec;
+float sda_m6dec;
 extern float sda_m7778;
 extern "C" {
 void SpriteEffectsManager_StartDustThud(void *, V4 *);
@@ -41,14 +41,14 @@ void SoundSystem_PlayCharacterSound(Character *, int, int);
 void FxHandle_stop(FxHandle *);
 void FxHandle_update(FxHandle *, V3 *);
 void FxHandle_play(FxHandle *, V3 *);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Order_Death_RequestGibs(void *);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 float fabsf_ptr(float *);
 double atan2(double, double);
-void Act39_FallLoop_Update(Act39_FallLoop *t);
+void Update__14Act39_FallLoopFv(Act39_FallLoop *t);
 }
 static inline int RoundToInt(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -73,7 +73,7 @@ static inline void Play(Character *a, int motion, int loop) {
 /* whether the stream still plays the sound that this owner started on it */
 static inline u8 PlayingOn(SoundVoice *s, FxHandle *owner, void *id) {
     u8 playing = 0;
-    if (owner == s->owner && id == s->sample && (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))) playing = 1;
+    if (owner == s->owner && id == s->sample && (s->delay != 0 || (s->ax != 0 && SoundVoice_IsPlaying(s)))) playing = 1;
     return playing;
 }
 static inline u8 OnStream(FxHandle *sound) {
@@ -96,7 +96,7 @@ static inline void StopFlying(Character *a) {
     a->flags233.b7 = 0;
 }
 /* one step of the flight: lands when the ground is reached, else keeps the scream going */
-void Act39_FallLoop_Update(Act39_FallLoop *t) {
+void Update__14Act39_FallLoopFv(Act39_FallLoop *t) {
     V4 dust;
     V4 away;
     Character *a;

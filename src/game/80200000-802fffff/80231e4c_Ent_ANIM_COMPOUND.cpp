@@ -232,7 +232,7 @@ void Ent_ANIM_COMPOUND::Trigger(EntityInterface *) {
         if (has_forward) {
             BodyClipAt(forward_body)->Play();
         } else {
-            fn_8015f5b0((BodySound **)&sound);
+            SoundHook_OnObjectSound_stub((BodySound **)&sound);
             if (sound) ((BodySound *)sound)->StartAt((BodyPlace *)&setup.pos, 0);
             OnAnimationFinished();
         }

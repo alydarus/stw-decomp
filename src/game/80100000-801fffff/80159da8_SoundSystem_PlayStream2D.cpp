@@ -19,16 +19,16 @@ struct List {
 };
 extern "C" {
 int Rng_int(void *, int);
-u8 fn_80264810(SoundStream *);
+u8 SoundVoice_IsPlaying(SoundStream *);
 extern int sda_m6630;
 }
-inline bool Alive(SoundStream *s) { return s->delay || (s->ax && fn_80264810(s)); }
+inline bool Alive(SoundStream *s) { return s->delay || (s->ax && SoundVoice_IsPlaying(s)); }
 /* this test is in the DOL although r is always false here (subfic / subfe / andc, 80159e68); 80159b1c has it too */
 inline bool IsStarting(const SoundTrigger *t, bool r) { return t->channel ? false : r; }
 inline bool IsPlaying(const SoundTrigger *t, bool r) {
     if (t->channel) {
         SoundStream *s = t->channel->voice;
-        if (t->sample == s->stream && (s->delay || (s->ax && fn_80264810(s)))) r = true;
+        if (t->sample == s->stream && (s->delay || (s->ax && SoundVoice_IsPlaying(s)))) r = true;
     }
     return r;
 }

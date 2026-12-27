@@ -18,12 +18,12 @@ struct ActiveCharacters { char p0[0x8]; CharacterArray characters; u32 count; In
 extern Heap D_8034df78;
 extern IndexArray sda_m6f78;
 extern "C" void PoseCache_Alloc(Heap *, int);
-extern "C" void fn_8004029c(Character *);
+extern "C" void Character_create_progress(Character *);
 extern "C" void PtrArray_Alloc_character_b(ActiveCharacters *, int, const char *);
 extern "C" void ActiveCharacters_InitFreeList(ActiveCharacters *);
 extern "C" void Array8_Alloc_active_characters(IndexArray *, int, const char *);
 extern "C" void PtrArray_Alloc_active_characters(IndexArray *, int, const char *);
-extern "C" void fn_8005ddac(CharacterArray *, int, const char *);
+extern "C" void ActiveCharacters_ctor(CharacterArray *, int, const char *);
 extern "C" void ActiveCharacters_Alloc(ActiveCharacters *o, int first_free, u32 total) {
     o->size = total;
     o->reserved = first_free;
@@ -33,8 +33,8 @@ extern "C" void ActiveCharacters_Alloc(ActiveCharacters *o, int first_free, u32 
     else o->max_active = o->size;
     o->min_free = 10;
     PoseCache_Alloc(&D_8034df78, total);
-    fn_8005ddac(&o->characters, o->size, 0);
-    fn_8004029c(o->characters.p);
+    ActiveCharacters_ctor(&o->characters, o->size, 0);
+    Character_create_progress(o->characters.p);
     PtrArray_Alloc_active_characters(&o->spawned_in_post_update, o->size, 0);
     o->in_update = 0;
     o->spawned_in_post_update_count = 0;

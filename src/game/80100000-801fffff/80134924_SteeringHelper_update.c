@@ -26,7 +26,7 @@ extern void SteeringHelper_update_look(Steering *);
 extern void SteeringHelper_move(Steering *);
 extern char D_802fb4f8[];
 extern void Debug_Printf(char *, ...);
-extern int fn_8007bb7c(void);
+extern int Debug_FlushPrint_stub(void);
 static inline void cancel(MsgRing *t) {
     int k;
     for (k = 0; k < 10; k++) {
@@ -60,7 +60,7 @@ static inline MsgSlot *allocate(MsgRing *t) {
         if (k == 10) k = 0;
     } while (k != start);
     Debug_Printf(&D_802fb4f8[0x172]);
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 static inline s8 pending(MsgRing *t) {

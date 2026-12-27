@@ -74,8 +74,8 @@ u8 CombatActivity_HitObjects(void *, Character *, HitPoints *);
 u8 Character_HitTestWeapon(Character *, HitPoints *, int *where, Character *by);
 u8 Character_IsWeaponClash(Character *, Character *by);
 void Character_PlayWeaponClashSound(Character *by, Character *);
-void fn_80020d5c(Activity *, Character *by, int, int);
-void fn_80021268(Activity *);
+void Activities_StartImpactInAirFrom(Activity *, Character *by, int, int);
+void Activities_StartBlockImpact(Activity *);
 void Character_SpawnWeaponClashFlash(Character *, Character *by);
 int Character_TakeMeleeHit(Character *, Character *by, void *);    /* takes the blow */
 }
@@ -162,8 +162,8 @@ u8 Blow::Test(u8 flags) {
                 Character_PlayWeaponClashSound(fighter, other);
                 Activity *activity = &other->activity;
                 activity->End();
-                if (other->flags234.b0) fn_80020d5c(activity, fighter, 0xf, 0);
-                else fn_80021268(activity);
+                if (other->flags234.b0) Activities_StartImpactInAirFrom(activity, fighter, 0xf, 0);
+                else Activities_StartBlockImpact(activity);
                 if (fighter->type == 0 || other->type == 0) Character_SpawnWeaponClashFlash(other, fighter);
             } else {
                 int result = Character_TakeMeleeHit(other, fighter, 0);

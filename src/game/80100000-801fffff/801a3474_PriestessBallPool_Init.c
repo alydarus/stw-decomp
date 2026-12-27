@@ -12,9 +12,11 @@ typedef struct {
     char p0[4]; int capacity; int used; char *pool; void **item; char sprites[0x1c];
     Rec sheet;
 } O;
-extern char *sda13_m7d80;
+/* texts of the shared header; they open the strings of this unit at 0x80300d30 */
+#include "include/shared/pixel_format_names.h"
+char *sda13_m7d80 = "app_priestess";
 extern char D_8032ea10[0x40];
-extern char D_80300d30[0x200];
+
 extern int stricmp(void *, char *);
 extern void PriestessPagePool_Init(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
@@ -60,7 +62,7 @@ void PriestessBallPool_Init(O *o, int key, const Cfg *cfg) {
         o->pool = 0;
     }
     if (n) {
-        void *m = Memory_Alloc(n * 0x1a98 + 0x10, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
+        void *m = Memory_Alloc(n * 0x1a98 + 0x10, D_8032ea10, "GC_HW2_Release_Prefix.h", 0x38, 4);
         o->pool = __construct_new_array(m, (char *)PriestessBall_ctor, PriestessBall_dtor, 0x1a98, n);
     }
     n2 = o->capacity;
@@ -69,7 +71,7 @@ void PriestessBallPool_Init(O *o, int key, const Cfg *cfg) {
         o->item = 0;
     }
     if (n2) {
-        o->item = Memory_Alloc(n2 * 4, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_8032ea10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->capacity; k++) {
         PriestessBall_Init(o->pool + k * 0x1a98, k, o->sprites, &o->sheet);

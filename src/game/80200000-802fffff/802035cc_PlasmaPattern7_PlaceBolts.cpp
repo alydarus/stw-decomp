@@ -49,7 +49,7 @@ static inline M44 *bone_mtx(struct Skeleton *sk, Character *c, int v)
 static inline int weapon_kind(const Character *c) { return c->weapon_kind; }
 static inline u8 is_dead(const Character *c) { return c->flags233.b1; }
 
-extern "C" void PlasmaPattern7_PlaceBolts(Weapon *o, f32 *radius, Trail *tr, u8 n)
+extern "C" void PlaceBolts__14PlasmaPattern7FPfP4BoltUc(Weapon *o, f32 *radius, Trail *tr, u8 n)
 {
     V4 v;
     V4 pts[5];

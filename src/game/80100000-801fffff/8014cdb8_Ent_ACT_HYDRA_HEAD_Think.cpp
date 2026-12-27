@@ -91,7 +91,7 @@ void Activities_StartHydra165(Bits *, int);
 void Activities_StartHydraPitEmerge(Bits *);
 void Activities_StartHydra158(Bits *, int);
 void Activities_StartHydraPitDive(Bits *, int, int);
-void fn_800e26b4(void *);
+void Highlight_StartPulse(void *);
 void Highlight_StopPulse(void *);
 void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int);
 void Ent_ACT_HYDRA_HEAD_start_idle_activity(HydraHead *);
@@ -174,7 +174,7 @@ void Think__18Ent_ACT_HYDRA_HEADFv(HydraHead *guide) {
     {
         u8 on = guide->flags54.b0;
         if (on && !guide->flags54.b1) {
-            fn_800e26b4(guide->actor->highlight);
+            Highlight_StartPulse(guide->actor->highlight);
             guide->flags54.b1 = 1;
         } else if (!on && guide->flags54.b1) {
             Highlight_StopPulse(guide->actor->highlight);

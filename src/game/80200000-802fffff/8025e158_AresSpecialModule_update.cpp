@@ -73,7 +73,7 @@ float AresSpecialModule_get_phase_time(AresSpecialModule *);
 float AresSpecialModule_get_wait_time(AresSpecialModule *);
 void AresSpecialModule_choose_attack(AresSpecialModule *);
 void Activities_StartFireTrailEnd(ActivityData *);
-void fn_800a0288(Health *);
+void Tactics_ResetMullerCounts(Health *);
 void AresSpecialModule_post_hold(AresSpecialModule *);
 float fabsf_ptr(float *);
 void AresSpecialModule_update(AresSpecialModule *h);
@@ -123,7 +123,7 @@ static inline u8 MayStepIn(AresSpecialModule *h) {
 }
 static inline void Retreat(AresSpecialModule *h) {
     h->step = 1;
-    fn_800a0288(&h->host->health);
+    Tactics_ResetMullerCounts(&h->host->health);
     AresSpecialModule_post_hold(h);
 }
 /* sets the priority of the module */
@@ -232,7 +232,7 @@ void AresSpecialModule_update(AresSpecialModule *h) {
         }
         if (go) {
             h->saved_hp = h->host->health.hp;
-            fn_800a0288(&h->host->health);
+            Tactics_ResetMullerCounts(&h->host->health);
             h->step = 17;
             if (((const ActivityDataFns &)h->manager->owner->activity.data).IsOver()) Activities_StartFireTrailEnd(&h->host->activity.data);
             h->last_attack = 4;
@@ -269,7 +269,7 @@ void AresSpecialModule_update(AresSpecialModule *h) {
             h->step = 1;
             Health *t = &h->host->health;
             if (t->dist_sq > 64.0f) {
-                fn_800a0288(t);
+                Tactics_ResetMullerCounts(t);
                 AresSpecialModule_post_hold(h);
             }
         }
@@ -313,7 +313,7 @@ void AresSpecialModule_update(AresSpecialModule *h) {
                 h->last_attack = 3;
                 h->priority = 0;
                 h->saved_hp = h->host->health.hp;
-                fn_800a0288(&h->host->health);
+                Tactics_ResetMullerCounts(&h->host->health);
                 h->time = AresSpecialModule_get_wait_time(h);
                 h->step = 10;
                 LetGo(h);
@@ -330,7 +330,7 @@ void AresSpecialModule_update(AresSpecialModule *h) {
             if (((const ActivityDataFns &)h->manager->owner->activity.data).IsOver()) {
                 h->priority = 0;
                 h->saved_hp = h->host->health.hp;
-                fn_800a0288(&h->host->health);
+                Tactics_ResetMullerCounts(&h->host->health);
                 h->time = 5.0f;
                 h->step = 11;
                 AresSpecialModule_post_hold(h);

@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct D_80313a10 : Shared_Ent_ACT_CIVILIAN_PANIC { D_80313a10(); };
+struct Ent_ACT_CIVILIAN_PANIC : Shared_Ent_ACT_CIVILIAN_PANIC { Ent_ACT_CIVILIAN_PANIC(); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -15,12 +15,12 @@ extern char D_8033e328[];
 s32 Order_SetReactions(void *, void *, void *);
 s32 Ent_ACT_CIVILIAN_PANIC_init(void *, s32);
 s32 Ent_CHARACTER_add_order(void *, void *);
-void *fn_8026ff48(EntLoader *manager, LoadContext *context) {
+void *EntLoad_ACT_CIVILIAN_PANIC(EntLoader *manager, LoadContext *context) {
     char *entity;
     Record *record;
 
     record = (Record *)context->record;
-    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80313a10;
+    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_CIVILIAN_PANIC;
     Ent_ACT_CIVILIAN_PANIC_init(entity, record->entity_id);
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);

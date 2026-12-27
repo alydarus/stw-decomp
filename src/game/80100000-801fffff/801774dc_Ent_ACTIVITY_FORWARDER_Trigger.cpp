@@ -34,7 +34,16 @@ struct T8032c850 {
 };
 
 extern EntityManager D_8035b330;
-extern char D_802fe560[];
+/* texts of the shared header; they open the strings of this unit at 0x802fe560 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[37] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "multimanager times", "multimanager targets",
+    "multimanager flags", "relay handles", "relay activity flags", "relay framecounts", "relay triggered flags",
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};
 extern "C" int stricmp(char *str1, char *str2);
 extern "C" void Character_SetInvincible(Character *c, int flag);
 extern "C" void EntityManager_send_f68(EntityManager *m, int uid, T8032c850 *o);
@@ -48,11 +57,11 @@ extern "C" void Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface(T8032c850 *
     c = (Character *)((VO *)e)->s42();
     if (c == 0) return;
     name = D_8035b330.names + self->name;
-    if (stricmp(name, D_802fe560 + 0x2e3) == 0) {
+    if (stricmp(name, "UNREACHABLE_ON") == 0) {
         Character_SetInvincible(c, 1);
-    } else if (stricmp(name, D_802fe560 + 0x2f2) == 0) {
+    } else if (stricmp(name, "UNREACHABLE_OFF") == 0) {
         Character_SetInvincible(c, 0);
-    } else if (stricmp(name, D_802fe560 + 0x302) == 0) {
+    } else if (stricmp(name, "REMOVE") == 0) {
         EntityManager_send_f68(&D_8035b330, e->uid, self);
     } else {
         for (u32 i = 0; i < c->queue_count; i++) {
@@ -61,3 +70,8 @@ extern "C" void Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface(T8032c850 *
         }
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[1] = {
+    "GC_HW2_Release_Prefix.h",
+};

@@ -12,7 +12,7 @@ extern struct G *HydraHeads_Get(void);
 extern int ScaleDamageForDifficulty(Character *, Character *, int);
 extern void Character_ApplyDamage(Character *, int, Character *, int);
 extern void SoundEvents_PlayAt(char *, int, V4 *);
-extern void fn_80020d5c(ActivityData *, Character *, int, int);
+extern void Activities_StartImpactInAirFrom(ActivityData *, Character *, int, int);
 extern void Character_SpawnHitEffects(Character *, Character *, int, float);
 extern void Act94_Hydra148_end_strike(struct O *);
 void Act94_Hydra148_hit_target(struct O *o) {
@@ -32,7 +32,7 @@ void Act94_Hydra148_hit_target(struct O *o) {
     Character_ApplyDamage(sda_m7708, ScaleDamageForDifficulty(o->target, x, 0x14), x, 0);
     SoundEvents_PlayAt(D_803af484, 0x6d, &o->base.owner->pos);
     o->target->flags235.b7 = 1;
-    fn_80020d5c(&o->target->activity.data, o->base.owner, 0xf, 0);
+    Activities_StartImpactInAirFrom(&o->target->activity.data, o->base.owner, 0xf, 0);
     Character_SpawnHitEffects(o->target, o->base.owner, 0, 20.0f);
     Act94_Hydra148_end_strike(o);
 }

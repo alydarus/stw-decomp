@@ -9,7 +9,7 @@ typedef struct {
     u32 count;
 } BallistaArray;
 
-extern char D_8032E498[];
+char D_8032E498[] = "ballista.cpp";
 extern char D_802FF5B0[];
 void *Memory_Alloc(s32, char *, char *, s32, s32);
 

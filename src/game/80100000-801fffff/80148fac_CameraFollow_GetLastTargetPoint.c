@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-void *CameraFollow_GetLastTargetPoint(CameraFollow *p) {
+void *GetLastTargetPoint__12CameraFollowFv(CameraFollow *p) {
     return &p->last_target_point;
 }

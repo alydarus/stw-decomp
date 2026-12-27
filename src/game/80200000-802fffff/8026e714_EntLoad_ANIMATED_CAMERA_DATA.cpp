@@ -67,7 +67,7 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" Ent_ANIMATED_CAMERA_DATA *fn_8026e714(EntityManager *self, Record **argp) {
+extern "C" Ent_ANIMATED_CAMERA_DATA *EntLoad_ANIMATED_CAMERA_DATA(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_ANIMATED_CAMERA_DATA), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

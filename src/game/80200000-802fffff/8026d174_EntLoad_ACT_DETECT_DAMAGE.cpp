@@ -43,7 +43,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_80035c98(void *, int, int, float *);
+extern "C" void Ent_ACT_DETECT_DAMAGE_init(void *, int, int, float *);
 extern "C" void Ent_CHARACTER_add_order(void *, void *);
 struct Record {
     char p0[0x38];
@@ -58,7 +58,7 @@ struct EntityManager {
     char p0[0xc];
     void **entities;
 };
-extern "C" Ent_ACT_DETECT_DAMAGE *fn_8026d174(EntityManager *self, Record **argp) {
+extern "C" Ent_ACT_DETECT_DAMAGE *EntLoad_ACT_DETECT_DAMAGE(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_ACT_DETECT_DAMAGE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ACT_DETECT_DAMAGE *o = new (p) Ent_ACT_DETECT_DAMAGE;
@@ -68,7 +68,7 @@ extern "C" Ent_ACT_DETECT_DAMAGE *fn_8026d174(EntityManager *self, Record **argp
     y = s->y;
     x = s->x;
     loc[0] = x; loc[1] = y; loc[2] = z;
-    fn_80035c98(o, s->target_id, s->bone, loc);
+    Ent_ACT_DETECT_DAMAGE_init(o, s->target_id, s->bone, loc);
     Ent_CHARACTER_add_order(self->entities[s->spawn_point], o);
     return o;
 }

@@ -16,7 +16,7 @@ typedef struct SquadAct {
     u8 x1d[3];
     s32 squad_id;
     s32 manager;
-    s8 x28;
+    s8 unread_28;
     u8 x29[0x5c - 0x29];
     s32 waypoint_id;
     s32 move_style;
@@ -27,7 +27,7 @@ extern char D_80316CF0[];
 extern char __vt__5Order[];
 extern char D_8032B2B8[];
 extern char __vt__20Ent_SQUAD_ACT_PATROL[];
-SquadAct *fn_801706a8(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+SquadAct *Ent_SQUAD_ACT_PATROL_ctor(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->vtbl = D_80314708;
     arg0->vtbl = D_80316CF0;
     arg0->entity_target_id = 0;
@@ -42,7 +42,7 @@ SquadAct *fn_801706a8(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->c0 = 1;
     arg0->c2 = 0;
     arg0->vtbl = D_8032B2B8;
-    arg0->x28 = 0;
+    arg0->unread_28 = 0;
     arg0->manager = 0;
     arg0->vtbl = __vt__20Ent_SQUAD_ACT_PATROL;
     arg0->squad_id = arg1;

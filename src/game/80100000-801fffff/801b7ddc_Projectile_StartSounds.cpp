@@ -22,7 +22,7 @@ struct Obj {
 extern "C" {
 void SoundSystem_PlayAt(int msg, Obj *o, int arg);
 void SoundSystem_PlayWeaponSound(int msg, void *who);
-u8 fn_80264810(SoundVoice *s);
+u8 SoundVoice_IsPlaying(SoundVoice *s);
 void FxHandle_stop(FxHandle *s);
 void Projectile_SetFlySound(Obj *o);
 void FxHandle_play(FxHandle *s, Obj *o);
@@ -34,7 +34,7 @@ static inline u8 stream_playing(SoundVoice *s, FxHandle *id)
     void *v = id->sample;
     u8 r = 0;
     if (id == s->owner && v == s->sample) {
-        if (s->delay != 0 || (s->ax != 0 && fn_80264810(s))) r = 1;
+        if (s->delay != 0 || (s->ax != 0 && SoundVoice_IsPlaying(s))) r = 1;
     }
     return r;
 }

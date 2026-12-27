@@ -73,7 +73,7 @@ void Actbf_ExplosiveDeath_join_group_21(O *);
 void Light__5BurnsFP9CharactersfPv(void *, Character *, int, f32, G *);
 f32 Rng_float(void *);
 void *SoundTables_PickCharacterSound(Character *, int);
-void fn_801806ac(FxHandle *, void *);
+void FxHandle_attach(FxHandle *, void *);
 void FxHandle_play(FxHandle *, void *);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
@@ -128,7 +128,7 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Act
                 else x18 = 0.25f * Rng_float(&sda_m6630) + 0.2f;
                 x30 = 4;
             } else {
-                fn_801806ac(&trail, SoundTables_PickCharacterSound(a, 0x1e));
+                FxHandle_attach(&trail, SoundTables_PickCharacterSound(a, 0x1e));
                 if (trail.def) FxHandle_play(&trail, a->pos);
                 if (f || a->stats->m == 2) {
                     x18 = 0.5f + Rng_float(&sda_m6630);

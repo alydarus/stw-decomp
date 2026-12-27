@@ -75,17 +75,17 @@ struct O {
     }
 };
 
-extern "C" void fn_80020ddc(ActivitySlot *, const Vec3 *);
-extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *, void *, const int *);
+extern "C" void Activities_StartImpactInAirAt(ActivitySlot *, const Vec3 *);
+extern "C" void Activities_StartDeathStandingFrom(ActivitySlot *, void *, const int *);
 
 extern "C" void Order_Death_StartDeathActivity(O *o) {
     if (o->excluded()) return;
     if (o->actor->flags234.b0) {
         ((ActivitySlotFns &)o->actor->activity).start();
-        fn_80020ddc(&o->actor->activity, ((const CharacterFns *)o->actor)->GetPosition());
+        Activities_StartImpactInAirAt(&o->actor->activity, ((const CharacterFns *)o->actor)->GetPosition());
     } else {
         ((ActivitySlotFns &)o->actor->activity).start();
-        Activities_StartDeathStanding_v1(&o->actor->activity, 0, 0);
+        Activities_StartDeathStandingFrom(&o->actor->activity, 0, 0);
     }
 }
 

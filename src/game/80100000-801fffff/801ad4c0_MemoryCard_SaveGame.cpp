@@ -8,7 +8,7 @@ struct E { int x0; int x4; int x8; int xc; u8 b10, b11, b12, hour, min, day, mon
 struct O { int x0; int x4; int x8; int xc; u8 b10, b11, b12, hour, min, day, month, year, b18; int x1c; char p[0x3b8 - 0x20]; int end_magic; };
 typedef void (*CardDone)(int);
 extern "C" {
-extern CardDone sda_m69a0;
+CardDone sda_m69a0;
 extern int sda_m6998;
 extern E D_803c7588[];
 void SaveHeader_SetTime(O *);

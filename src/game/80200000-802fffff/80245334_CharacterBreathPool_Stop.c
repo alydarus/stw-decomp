@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK CharacterBreathPool_StopElement(void *, int);
 
-void CharacterBreathPool_Stop(void *l, int idx) {
+void Stop__19CharacterBreathPoolFi(void *l, int idx) {
     CharacterBreathPool_StopElement(l, idx);
 }

@@ -12,6 +12,6 @@ typedef struct {
     u8 old_value;
 } Object_800d2184;
 
-void MenuSlider_Cancel(Object_800d2184 *p) {
+void Cancel__10MenuSliderFv(Object_800d2184 *p) {
     p->value->x0 = p->old_value;
 }

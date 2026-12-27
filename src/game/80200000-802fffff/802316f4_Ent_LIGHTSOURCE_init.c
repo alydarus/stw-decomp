@@ -3,7 +3,7 @@
 /* the light an entity makes of its level record (8026f3d4) */
 typedef struct LightSourceSetup {
     V4 pos;
-    u8 x10;
+    u8 unread_10;
     f32 yaw;                /* 0x14 */
     int kind;               /* 0x18 0, 1 a flaming light, 2 one of fixed colour (80231760) */
     V4 colour;              /* 0x1c */
@@ -20,7 +20,7 @@ void Ent_LIGHTSOURCE_init(Ent_LIGHTSOURCE *self, const LightSourceSetup *setup) 
     self->setup.pos.y = setup->pos.y;
     self->setup.pos.z = setup->pos.z;
     self->setup.pos.w = setup->pos.w;
-    self->setup.x10 = setup->x10;
+    self->setup.unread_10 = setup->unread_10;
     self->setup.yaw = setup->yaw;
     self->setup.kind = setup->kind;
     self->setup.colour = setup->colour;
@@ -32,7 +32,7 @@ void Ent_LIGHTSOURCE_init(Ent_LIGHTSOURCE *self, const LightSourceSetup *setup) 
 #include "match/as_ent_classes.h"
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Ent_LIGHTSOURCE, AT(Ent_LIGHTSOURCE, setup.pos, Shared_Ent_LIGHTSOURCE, pos) &&
-    AT(Ent_LIGHTSOURCE, setup.x10, Shared_Ent_LIGHTSOURCE, x24) && AT(Ent_LIGHTSOURCE, setup.yaw, Shared_Ent_LIGHTSOURCE, yaw) &&
+    AT(Ent_LIGHTSOURCE, setup.unread_10, Shared_Ent_LIGHTSOURCE, x24) && AT(Ent_LIGHTSOURCE, setup.yaw, Shared_Ent_LIGHTSOURCE, yaw) &&
     AT(Ent_LIGHTSOURCE, setup.kind, Shared_Ent_LIGHTSOURCE, kind) && AT(Ent_LIGHTSOURCE, setup.colour, Shared_Ent_LIGHTSOURCE, colour) &&
     AT(Ent_LIGHTSOURCE, setup.range, Shared_Ent_LIGHTSOURCE, range) && AT(Ent_LIGHTSOURCE, setup.enabled, Shared_Ent_LIGHTSOURCE, enabled) &&
     AT(Ent_LIGHTSOURCE, light, Shared_Ent_LIGHTSOURCE, light));

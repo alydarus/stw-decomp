@@ -2,6 +2,11 @@
 /* GC 800d2e10, 800d3568 and 800d50e8 index 16 vertices, UV rectangles, colours and angles at +0, +0x100, +0x140 and +0x180. Array accessors follow Hd in hud_marker_block.h (800d17bc). */
 //CPP
 #include "match/ctx.h"
+struct Menu {    /* class table 8031c26c */
+    virtual void Open();
+    virtual void Update();
+    virtual void Close();
+};
 
 /* Draws the compass arrows: glyph 105 four times round the anchor table (up, down, right, left), turned by 0, 0x80, 0xc0 and 0x40,
    then takes the needle position from the second table. The first arrow reads the glyph through the const table, the other three
@@ -43,8 +48,12 @@ struct Slot {
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
 struct Pos2 { s16 x, y; };
-struct ScreenPositionMenu {
-    void *vt; Slot *slot; u32 idx; char p0c[0x22]; s16 x, y;
+class ScreenPositionMenu : public Menu {    /* its class table, 8031c258, is written with this source */
+public:
+    virtual void Open();                         /* 800d50e8 */
+    virtual void Update();                       /* 800d5518 */
+    virtual void Close();                        /* 800d5cf0 */
+    Slot *slot; u32 idx; char p0c[0x22]; s16 x, y;
     Slot *block(u32 row) { return &slot[row]; }
     Slot *locate(u32 n, u32 &j) { j = n - (n / 16) * 16; return &slot[n / 16]; }
 };
@@ -52,16 +61,14 @@ extern "C" {
 extern Pos2 D_8038d1b4[];
 extern Pos2 D_803a7ed0[];
 extern const Rc D_802f60a8[];
-void ScreenPositionMenu_Open(ScreenPositionMenu *o);
 }
 #define GLYPHS ((Rc *)D_802f60a8)
-void ScreenPositionMenu_Open(ScreenPositionMenu *o)
-{
+void ScreenPositionMenu::Open() {
     Slot *s;
     u32 cw, ch;
     u32 j, row;
     V3 v;
-    s = o->locate(o->idx, j);
+    s = locate(idx, j);
     const Rc *q = &D_802f60a8[105];
     cw = q->x1 - q->x0 + 1;
     ch = q->y1 - q->y0 + 1;
@@ -71,10 +78,10 @@ void ScreenPositionMenu_Open(ScreenPositionMenu *o)
     s->pos(j).copy(v);
     s->angle(j).a = 0;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    j = o->idx + 1;
+    j = idx + 1;
     row = j / 16;
     j -= row * 16;
-    s = o->block(row);
+    s = block(row);
     Rc *p = GLYPHS + 105;
     s->setUv(j, p->x0, p->y0, p->x1, p->y1);
     v.set((f32)D_8038d1b4[6].x, (f32)(D_8038d1b4[6].y - ch), 0.0f);
@@ -82,26 +89,26 @@ void ScreenPositionMenu_Open(ScreenPositionMenu *o)
     s->pos(j).copy(v);
     s->angle(j).a = 0x80;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    j = o->idx + 2;
+    j = idx + 2;
     row = j / 16;
     j -= row * 16;
-    s = o->block(row);
+    s = block(row);
     s->setUv(j, p->x0, p->y0, p->x1, p->y1);
     v.set((f32)(D_8038d1b4[8].x + ch), (f32)D_8038d1b4[8].y, 0.0f);
     s->setSize(j, cw, ch);
     s->pos(j).copy(v);
     s->angle(j).a = 0xc0;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    j = o->idx + 3;
+    j = idx + 3;
     row = j / 16;
     j -= row * 16;
-    s = o->block(row);
+    s = block(row);
     s->setUv(j, p->x0, p->y0, p->x1, p->y1);
     v.set((f32)(D_8038d1b4[7].x - ch), (f32)D_8038d1b4[7].y, 0.0f);
     s->setSize(j, cw, ch);
     s->pos(j).copy(v);
     s->angle(j).a = 0x40;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    o->x = D_803a7ed0[9].x;
-    o->y = D_803a7ed0[9].y;
+    x = D_803a7ed0[9].x;
+    y = D_803a7ed0[9].y;
 }

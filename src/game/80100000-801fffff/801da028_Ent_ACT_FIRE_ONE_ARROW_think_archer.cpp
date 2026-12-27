@@ -16,7 +16,7 @@ extern "C" float sda2_m4c00;
 extern "C" void Activities_StartArcherFire(ActivityData *, S *, float);
 extern "C" void Activities_StartArcherStand(ActivityData *);
 extern "C" void Activities_StartArcherAim(ActivityData *);
-extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
+extern "C" void CharacterOrder_Finish(Ent_ACT_FIRE_ONE_ARROW *);
 extern "C" void Ent_ACT_FIRE_ONE_ARROW_think_archer(Ent_ACT_FIRE_ONE_ARROW *order) {
     Character *p = order->target->v42();
     if (p) {
@@ -41,7 +41,7 @@ extern "C" void Ent_ACT_FIRE_ONE_ARROW_think_archer(Ent_ACT_FIRE_ONE_ARROW *orde
             break;
         case 0x5c:
             Activities_StartArcherStand(activity);
-            fn_8002ebcc(order);
+            CharacterOrder_Finish(order);
             break;
         default:
             Activities_StartArcherAim(activity);

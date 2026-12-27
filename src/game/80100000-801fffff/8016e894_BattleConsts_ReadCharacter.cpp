@@ -182,8 +182,8 @@ int BattleParser_ReadInt(void *, File *, u8, u8 *);
 char *BattleParser_ReadWord(void *, File *, u8, u8 *);
 int BattleParser_ReadKeyword(void *, File *, u8, u8 *);
 int NameHashTable_Find(NameTable *, char *);
-Character *fn_80170074(Character *, const Character *);
-void fn_8005adbc(int, int, u16, int, int);
+Character *BattleStats_Assign(Character *, const Character *);
+void battle_damage_table_set(int, int, u16, int, int);
 u16 battle_damage_table_damage(int, int);
 int battle_damage_table_impact(int, int);
 int battle_damage_table_deny(int, int);
@@ -203,7 +203,7 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
             return;
         case DUPLICATE_FROM_CHARACTER: {
             u16 other = ReadConstant(file);
-            fn_80170074(c, &D_803c2e54[other]);
+            BattleStats_Assign(c, &D_803c2e54[other]);
             break;
         }
         case DUPLICATE_ATTACKS_FROM_CHARACTER: {
@@ -215,7 +215,7 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
                     u16 damage = battle_damage_table_damage(other, attack);
                     int impact = battle_damage_table_impact(other, attack);
                     int denied = battle_damage_table_deny(other, attack);
-                    fn_8005adbc(kind, attack, damage, impact, denied);
+                    battle_damage_table_set(kind, attack, damage, impact, denied);
                 }
                 Attacks *from = AttacksOf(other);
                 for (i = 0; i < 10; i++) {
@@ -250,9 +250,9 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
                 }
                 if ((int)attack == 0) {
                     int i;
-                    for (i = 0; i < AttackCount; i++) fn_8005adbc(kind, i + FirstAttack, damage, impact, denied);
+                    for (i = 0; i < AttackCount; i++) battle_damage_table_set(kind, i + FirstAttack, damage, impact, denied);
                 } else {
-                    fn_8005adbc(kind, attack, damage, impact, denied);
+                    battle_damage_table_set(kind, attack, damage, impact, denied);
                 }
             }
             break;

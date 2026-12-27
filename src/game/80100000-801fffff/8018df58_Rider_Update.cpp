@@ -14,7 +14,7 @@
      handlers +0x2c..+0x78 (data/signatures_800.csv: (int a0, int a1)) that share the Xbox default body 0x144b70.
    - +0x130 returns u8: the Xbox override 0x142820 and the seven GC call sites through +0x130 in this family
      (8006e91c, 8006e9f8, 8006ed1c, 8006ef84, 80229504, 8022ac38, 8022f4e8) test only the low byte.
-   - fn_80264810 takes the address of the pointer at Q+0 and returns s32 (published signature); 8018e0e4 tests its low byte.
+   - SoundVoice_IsPlaying takes the address of the pointer at Q+0 and returns s32 (published signature); 8018e0e4 tests its low byte.
    Fields are named by offset; t0/t1 are the inline tests of the handle at +0x20. 
    Review evidence: 8018e264 stores f31 at sp+0x14 with no definition in this routine. Caller 8018f0a0 names Rider_Update. */
 #include "match/ctx.h"
@@ -46,13 +46,13 @@ struct Class_v8033aa88 : EntityInterface {
     virtual void vf148(u32, Character *);                   /* +148 8006fdb0: empty; Xbox ret 8; override 8022f29c compares the first unsigned and reads +0xc4 of the second */
     virtual u8 vf14c(Character *, u8, u8, V4 *) = 0;        /* +14c 00000000: pure; Xbox overrides ret 0x10 returning al; override 802294cc tests the 2nd/3rd as bytes */
 };
-struct O { char p0[4]; Character *x4; char p8[8]; f32 x10; char p14[0xc]; FxHandle sound; char p30[0x80]; Bits8 fb0; };
+struct O { char p0[4]; Character *x4; char p8[8]; f32 last_distance_sq_unread; char p14[0xc]; FxHandle sound; char p30[0x80]; Bits8 fb0; };
 extern f32 sda_m7528;
-extern f32 sda_m7da0;
+f32 sda_m7da0 = 0.6f;
 extern char *sda_m7538;
 extern "C" {
 void SoundSystem_PlayFootstep(Character *, u8);
-s32 fn_80264810(SoundVoice *);
+s32 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_play(FxHandle *, const V4 *);
 void FxHandle_stop(FxHandle *);
 void Rider_SweepHands(O *);
@@ -64,7 +64,7 @@ void Rider_HitCharactersInFront(O *);
 }
 static inline u8 t0(SoundVoice *q, FxHandle *h, void *id) {
     u8 r = 0;
-    if (h == q->owner && id == q->sample && (q->delay != 0 || (q->ax != 0 && static_cast<u8>(fn_80264810(q))))) r = 1;
+    if (h == q->owner && id == q->sample && (q->delay != 0 || (q->ax != 0 && static_cast<u8>(SoundVoice_IsPlaying(q))))) r = 1;
     return r;
 }
 static inline u8 t1(FxHandle *h) {
@@ -134,7 +134,7 @@ extern "C" void Rider_Update(O *o) {
             else Character_TakeChargeWallDamage(o->x4);
         } else {
             f32 m = d.magXZ2();
-            o->x10 = m;
+            o->last_distance_sq_unread = m;
             if (m < r2) {
                 if (!o->x4->state30c.b1) {
                     o->x4->flags236.b2 = 1;

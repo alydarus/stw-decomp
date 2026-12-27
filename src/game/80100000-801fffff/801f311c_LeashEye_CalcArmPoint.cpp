@@ -14,7 +14,7 @@ struct Vec4 {
 };
 struct Obj_80331db0 { char p0[0x40]; Vec4 direction; f32 distance, height; };
 
-extern "C" void LeashEye_CalcArmPoint(const Obj_80331db0 *self, const Vec4 &origin, Vec4 &out) {
+extern "C" void CalcArmPoint__8LeashEyeFRC4Vec4P4Vec4(const Obj_80331db0 *self, const Vec4 &origin, Vec4 &out) {
     out = self->direction * self->distance + origin;
     out.y = self->height + origin.y;
 }

@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct D_8031408c : Shared_Ent_ACT_CHANGE_CHARACTER { D_8031408c(int); };
+struct Ent_ACT_CHANGE_CHARACTER : Shared_Ent_ACT_CHANGE_CHARACTER { Ent_ACT_CHANGE_CHARACTER(int); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -20,7 +20,7 @@ void *EntLoad_ACT_CHANGE_CHARACTER(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = (Record *)context->record;
-    entity = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8031408c(record->new_char_type);
+    entity = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_CHANGE_CHARACTER(record->new_char_type);
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     Order_SetReactions(entity, record->base.reaction_codes, record->base.reaction_params);
     return entity;

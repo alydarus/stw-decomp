@@ -46,7 +46,8 @@ struct EntityManager;
 extern "C" T0 D_80360434;
 extern "C" Character *sda_m7708;
 extern "C" EntityManager D_8035b330;
-extern "C" char D_80302e90[];
+/* texts of the shared header; they open the strings of this unit at 0x80302e90 */
+#include "include/shared/pixel_format_names.h"
 extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void ActRideLadon_set_action(void *, int, int);
 extern "C" Gun *EntityManager_find_by_name(EntityManager *, const char *, int);
@@ -85,7 +86,7 @@ void LadonManager_update_phase(O *o) {
             if (o->phase_time > l20) {
                 o->flags.b6 = 0;
                 o->flags.b3 = 1;
-                if (!o->roof_gun) o->roof_gun = EntityManager_find_by_name(&D_8035b330, D_80302e90 + 0x172, 0);
+                if (!o->roof_gun) o->roof_gun = EntityManager_find_by_name(&D_8035b330, "_SPWN_[roof_gun]_gun_romans", 0);
                 if (o->roof_gun) {
                     o->roof_gun->s35();
                     if (!o->roof_gun->active) EntityManager_trigger(&D_8035b330, o->roof_gun->uid, o);
@@ -124,3 +125,10 @@ void LadonManager_update_phase(O *o) {
         }
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

@@ -112,19 +112,19 @@ extern "C" {
 void Memory_Free(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
-char *fn_802cd05c(const char *, const char *);
-void fn_8003f84c(PackedFile *, Rec *);
+char *strstr(const char *, const char *);
+void PackedFile_ReadRootKey(PackedFile *, Rec *);
 int Aram_Store(void *, u32);
-void fn_8003e6c4(Anim *, char *, int);
+void AnimMeta_parse_pickup_throw(Anim *, char *, int);
 void AnimMeta_parse_impact_time(Anim *, char *, int);
 void AnimMeta_parse_grab(Anim *, char *, int);
 void AnimMeta_parse_throw(Anim *, char *, int);
-void fn_8003e7bc(Anim *, char *, int);
-void fn_8003ef1c(Anim *, char *, int);
+void AnimMeta_parse_getup(Anim *, char *, int);
+void AnimMeta_parse_loop(Anim *, char *, int);
 void AnimMeta_parse_mark_frames(Anim *, char *, int);
 void AnimMeta_parse_get_off_ladder(Anim *, char *, int);
 void AnimMeta_parse(Anim *, char *, int, int);
-void fn_8003f400(Anim *, f32);
+void AnimClip_ScaleRootMotion(Anim *, f32);
 }
 extern char D_803147e0[];
 extern char **sda_m7788;     /* animation names */
@@ -1730,7 +1730,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
             {
                 u32 i;
                 for (i = 0; i < frames; i++) {
-                    fn_8003f84c(&file, &r);
+                    PackedFile_ReadRootKey(&file, &r);
                     SwapIn((u32 *)&r.p.x);
                     SwapIn((u32 *)&r.p.y);
                     SwapIn((u32 *)&r.p.z);
@@ -1770,17 +1770,17 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
             if (n > 1) {
                 char *m = new char[n];
                 file.Read(m, n);
-                if (fn_802cd05c(m, "ANIM_METADATA_BOSS")) fn_8003e6c4(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_IMPACT_TIME")) AnimMeta_parse_impact_time(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_GRAB")) AnimMeta_parse_grab(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_THROW")) AnimMeta_parse_throw(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_GETUP")) fn_8003e7bc(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_LOOP")) fn_8003ef1c(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_MARK_FRAMES")) AnimMeta_parse_mark_frames(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_GET_OFF_LADDER")) AnimMeta_parse_get_off_ladder(a, m, idx);
-                else if (fn_802cd05c(m, "ANIM_METADATA_NO_CHECKS")) AnimMeta_parse(a, m, idx, 0);
-                else if (fn_802cd05c(m, "ANIM_METADATA")) AnimMeta_parse(a, m, idx, 1);
-                if (fn_802cd05c(m, "SCALED")) { BattleStats *c = &D_803c2e54[cfg]; fn_8003f400(a, c->character_scale); }
+                if (strstr(m, "ANIM_METADATA_BOSS")) AnimMeta_parse_pickup_throw(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_IMPACT_TIME")) AnimMeta_parse_impact_time(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_GRAB")) AnimMeta_parse_grab(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_THROW")) AnimMeta_parse_throw(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_GETUP")) AnimMeta_parse_getup(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_LOOP")) AnimMeta_parse_loop(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_MARK_FRAMES")) AnimMeta_parse_mark_frames(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_GET_OFF_LADDER")) AnimMeta_parse_get_off_ladder(a, m, idx);
+                else if (strstr(m, "ANIM_METADATA_NO_CHECKS")) AnimMeta_parse(a, m, idx, 0);
+                else if (strstr(m, "ANIM_METADATA")) AnimMeta_parse(a, m, idx, 1);
+                if (strstr(m, "SCALED")) { BattleStats *c = &D_803c2e54[cfg]; AnimClip_ScaleRootMotion(a, c->character_scale); }
                 Memory_Free(m);
             }
             db->refs[idx]++;

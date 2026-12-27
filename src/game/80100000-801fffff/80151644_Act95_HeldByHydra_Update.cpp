@@ -24,9 +24,10 @@ struct O { ActivityData base; OwnEntity *holder; };
 
 extern "C" {
 extern OwnM44 D_803a89d0;
-extern s8 sda_m6e9c, sda_m6e94;
-extern int sda_m6ea0;
-extern f32 sda_m6e98;
+s8 sda_m6e94;
+s8 sda_m6e9c;
+int sda_m6ea0;
+f32 sda_m6e98;
 f32 SetMoveGoal__8ActivityFRC4Vec4(O *, const V4 &);
 }
 

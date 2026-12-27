@@ -11,7 +11,8 @@ extern "C" Vec D_8034c1ac;
 extern "C" C *sda_m7864;
 extern "C" u16 sda_m78b8;
 extern "C" char D_80311570[];
-extern "C" char D_802df2c0[];
+/* texts of the shared header; they open the strings of this unit at 0x802df2c0 */
+#include "include/shared/pixel_format_names.h"
 extern "C" A **Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void Memory_Free(void *);
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -22,7 +23,7 @@ static inline void grow(Vec *v) {
     u32 i;
     v->cap *= 2;
     v->n = 0;
-    D_8034c1ac.data = Memory_Alloc(w << 2, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+    D_8034c1ac.data = Memory_Alloc(w << 2, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < n; i++) new (&D_8034c1ac.data[v->n++]) A *(old[i]);
     Memory_Free(old);
 }

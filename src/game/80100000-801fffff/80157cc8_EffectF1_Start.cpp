@@ -45,7 +45,7 @@ static inline void SetPlace(u32 group, const Vec4 &pos) { D_803a90bc[group] = po
 struct EffectF1 : Effect {    /* vtable 0x80324F6C */
     SoundRecord *entry;
 };
-extern "C" void EffectF1_Start(EffectF1 *o, const Vec4 &pos, void *owner) {
+extern "C" void Start__8EffectF1FRC4Vec4Pv(EffectF1 *o, const Vec4 &pos, void *owner) {
     if (o->entry) {
         u8 set = 0;
         if (!SoundStreams_IsPlaying(o->entry->group) && !SoundStreams_IsStarting(o->entry->group)) {

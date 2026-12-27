@@ -13,7 +13,7 @@ static inline void rem(P *p, int off, int z) { int i = z; E **a; E *t;
         }
     }
 }
-void SparkEffects_remove(P *p, int idx) {
+void Stop__12SparkEffectsFi(P *p, int idx) {
     int off = idx * 0x538;
     Spark_clear_particles(p->base + off);
     rem(p, off, 0);

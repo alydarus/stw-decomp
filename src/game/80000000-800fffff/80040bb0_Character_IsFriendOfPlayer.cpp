@@ -10,4 +10,4 @@ typedef unsigned int u32;
 extern u32 D_8038ca98[];
 extern Character *sda_m7708;    /* the player */
 static inline bool IsHostile(int a, int b) { return (D_8038ca98[(u8)a] & (1 << b)) != 0; }
-extern "C" bool Character_IsFriendOfPlayer(Character *c) { return !IsHostile(sda_m7708->alliance_group, c->alliance_group); }
+extern "C" bool IsFriendOfPlayer__9CharacterFv(Character *c) { return !IsHostile(sda_m7708->alliance_group, c->alliance_group); }

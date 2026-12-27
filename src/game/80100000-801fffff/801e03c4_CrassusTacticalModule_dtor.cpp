@@ -4,6 +4,7 @@
 
 struct TacticalModule {    /* vtable 0x803236C8 */
     virtual ~TacticalModule();    /* 0x801369b8 */
+    virtual void OnBattleModeChanged();    /* 0x801369f4 */
     void operator delete(void *) {}    /* no delete test in the destructors */
 };
 struct AssassinTacticalModule : TacticalModule {
@@ -17,6 +18,9 @@ struct CrassusTacticalModule : GoalTacticalModule {    /* vtable 0x80331764 */
     char p4[0x28];
     Character *character;
     virtual ~CrassusTacticalModule();
+    virtual int IsOrderReady();
+    virtual void *PickOrder();
+    virtual int IsOrderValid();
 };
 extern Character *sda_m6838;
 CrassusTacticalModule::~CrassusTacticalModule() {

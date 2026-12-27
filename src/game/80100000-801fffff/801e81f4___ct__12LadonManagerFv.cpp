@@ -34,7 +34,7 @@ struct UpdateListEntity : EntityInterface {
 };
 struct LadonManager;
 extern "C" void LadonManager_init(LadonManager *);
-extern LadonManager *sda_m6800;
+LadonManager *sda_m6800;
 struct LadonManager : UpdateListEntity {
     int x20, x24, x28, x2c, x30; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1;
     struct LadonMarker { int key, next, targetId, triggerId; } markers[180];

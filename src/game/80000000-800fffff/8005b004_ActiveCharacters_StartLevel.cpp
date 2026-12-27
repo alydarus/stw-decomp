@@ -24,7 +24,7 @@ extern "C" {
 typedef struct {
     char p0[POOL_AT(0x4ae)];
     s16 active;
-    f32 x4b0;
+    f32 large_size_limit;
     f32 max_dist2;
 } O8005b004;
 
@@ -47,7 +47,7 @@ static inline f32 sq(f32 x) {
 }
 
 void ActiveCharacters_StartLevel(O8005b004 *o) {
-    o->x4b0 = 0.6f;
+    o->large_size_limit = 0.6f;
     o->max_dist2 = sq(2.0f * (0.55f + D_8047a900));
     o->active = 0;
     EntityManager_Load(D_8035b330);

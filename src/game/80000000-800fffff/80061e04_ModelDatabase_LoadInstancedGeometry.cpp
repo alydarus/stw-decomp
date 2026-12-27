@@ -53,7 +53,7 @@ extern void InstancedGeometryArray_Alloc(O **, u32, char *);
 extern void BoxArray_Alloc(Q **, u32, char *);
 extern void NameArray_Alloc(char ***, u32, char *);
 extern void EntityPointerArray_Alloc(char *, u32, char *);
-extern void fn_8003c820(char *, u32, char *);
+extern void PoseCache_array_alloc(char *, u32, char *);
 extern void ByteSwapMatrix(E *);
 }
 static inline void scpy(char *d, const char *s) {
@@ -119,7 +119,7 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
     BoxArray_Alloc(&t->boxes, t->count, 0);
     NameArray_Alloc(&t->master_names, p[4], &D_802ec9e0[0x1fe]);    /* "instanced geometry master names" */
     EntityPointerArray_Alloc(t->master_entities, p[4], &D_802ec9e0[0x21e]);    /* "instanced geometry master entities" */
-    fn_8003c820(t->master_settings, p[4], &D_802ec9e0[0x241]);    /* "instanced geometry master settings" */
+    PoseCache_array_alloc(t->master_settings, p[4], &D_802ec9e0[0x241]);    /* "instanced geometry master settings" */
     t->name_text = Memory_Alloc(p[3], D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
         char *d = t->name_text;

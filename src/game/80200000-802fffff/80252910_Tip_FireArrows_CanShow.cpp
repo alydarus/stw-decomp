@@ -29,7 +29,7 @@ extern Character *sda_m7708;
 extern f32 sda_m8000;
 extern Hud D_80448bc0;
 extern Counts D_80449338;
-bool Tip_FireArrows_CanShow(Tip *h);
+bool CanShow__14Tip_FireArrowsFv(Tip *h);
 }
 
 static inline bool has_target(const PlayerProgress *t)
@@ -38,7 +38,7 @@ static inline bool has_target(const PlayerProgress *t)
     return t != 0 && t->weight != none;
 }
 
-bool Tip_FireArrows_CanShow(Tip *h)
+bool CanShow__14Tip_FireArrowsFv(Tip *h)
 {
     if (h->is_locked() != has_target(sda_m7708->progress)) {
         h->locked = has_target(sda_m7708->progress);

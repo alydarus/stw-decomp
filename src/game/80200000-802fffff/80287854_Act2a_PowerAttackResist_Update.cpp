@@ -56,7 +56,7 @@ inline void CombatManager::hurry(Character *u, f32 t) {
         TargetModule_suspend(navigator);
     }
 }
-extern "C" void Act2a_PowerAttackResist_Update(S *s) {
+extern "C" void Update__23Act2a_PowerAttackResistFv(S *s) {
     if (!s->target.valid()) {
         s->x0.b2 = 1;
         s->x0.b1 = 1;

@@ -17,6 +17,8 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 /* vtable 80311b84, destructor 80025c84 */
@@ -26,6 +28,8 @@ struct AttackBase : Activity {
 /* vtable 80311b98 */
 struct Act20_Attack : AttackBase {
     virtual ~Act20_Attack();
+    virtual void Update();
+    virtual void AnimEnded();
 };
 Act20_Attack::~Act20_Attack() {
     owner->attack_state = 0;

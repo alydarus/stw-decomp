@@ -12,7 +12,7 @@ struct Marks { int x0; u32 count; int x8; };
 struct Times { char p0[0x100]; u32 tick[64]; };
 extern "C" {
 extern void (*sda_m7398)(u16);
-extern u8 sda_m78f2;
+u8 sda_m78f2;
 extern u32 sda_m73a8;
 extern Marks D_80385328;
 extern Times D_80385334;

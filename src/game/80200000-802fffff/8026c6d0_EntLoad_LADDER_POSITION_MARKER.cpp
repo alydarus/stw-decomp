@@ -7,7 +7,13 @@
 typedef unsigned long size_t;
 struct V3 { float x, y, z; };
 struct Q { char p[0xc]; V3 pos; float yaw; char p1c[0x38 - 0x1c]; int wait_time; int node_id; int next_id; int entity_id; };
-extern char D_8033e328[], D_8030daf8[];
+extern char D_8033e328[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) { return p; }
@@ -15,8 +21,8 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_POSITION_MARKER : EntityInterface { char p14[0x28 - 0x14]; int x28; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); };
 struct Ent_LADDER_POSITION_MARKER : Ent_POSITION_MARKER { char p2c[0x10]; Ent_LADDER_POSITION_MARKER() {} virtual ~Ent_LADDER_POSITION_MARKER(); void init(int, int, V3 *, float, int, int); };
-extern "C" Ent_LADDER_POSITION_MARKER *fn_8026c6d0(void *u, Q **pa) {
-    void *p = operator new(sizeof(Ent_LADDER_POSITION_MARKER), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+extern "C" Ent_LADDER_POSITION_MARKER *EntLoad_LADDER_POSITION_MARKER(void *u, Q **pa) {
+    void *p = operator new(sizeof(Ent_LADDER_POSITION_MARKER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     Ent_LADDER_POSITION_MARKER *o = new (p) Ent_LADDER_POSITION_MARKER;
     Q *a = *pa;
     V3 v;

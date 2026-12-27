@@ -75,6 +75,7 @@ struct S_ret_8005cf7c {
 };
 
 #include "include/s_80358f58.h"
+#include "include/shared/camera_focus.h"
 
 struct S_80365d8c {
     u8 pad0[0xa4];
@@ -105,7 +106,13 @@ extern S_80365d8c D_80365d8c;
 S_ret_8005cf7c *ActiveCharacters_GetPlayerStick(S_80358f58 *);
 }
 
-extern "C" void FreeFocus_Update(T_8016a910 *self) {
+class FreeFocus : public CameraFocus {    /* its class table, 80325600, is written with this source */
+public:
+    virtual void Update();                                                                        /* 8016a910 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016ac94 */
+};
+void FreeFocus::Update() {
+    T_8016a910 *self = (T_8016a910 *)this;
     S_ret_8005cf7c *st = ActiveCharacters_GetPlayerStick(&D_80358f58);
     S_80365d8c *p65d8c = &D_80365d8c;
     f32 v8 = st->yaw;

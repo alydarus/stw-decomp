@@ -1,6 +1,7 @@
 /* 80256efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_80256efc_cpp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/menu_item.h"
 
 /* Static initialiser of one C++ unit. Same start as 801f6d84 (clean): two halfwords in small data, a 4x4 matrix
  * (identity with m[3][1] = -2000) and a table of five RGB5A1 colours, then the one object of this unit, 80448bc0.
@@ -32,15 +33,13 @@ struct M44 {
     }
 };
 
-/* elements with two inlined destructors: vtables 8031c328 (derived), 8031c3d0 (base). The base is abstract: its
- * table holds 0 in the destructor slot (+8), as CodeWarrior writes for a pure virtual. */
-struct Base_8031c3d0 {
-    virtual ~Base_8031c3d0() = 0;
+/* a line of text; its two destructors are expanded here */
+struct MenuCaption : MenuItem {
+    virtual void Draw(V3 *pos);                   /* 800d2064 */
+    virtual void Hide();                          /* 800d2134 */
+    virtual unsigned int GetHeight();             /* 800d88b4 */
     char p4[0x1c];
-};
-inline Base_8031c3d0::~Base_8031c3d0() {}
-struct Elem : Base_8031c3d0 {
-    virtual ~Elem() {}
+    ~MenuCaption() {}
 };
 
 struct W {
@@ -68,7 +67,7 @@ template <class T, int N> struct List {
 struct Hints {
     List<W *, 0x32> x0;
     char pd0[0x28];
-    List<Elem, 0x32> xf8;
+    List<MenuCaption, 0x32> xf8;
     u8 x740[0x778 - 0x740];    /* counters and flags, match/hints.h */
     Hints() { clear(); }
     ~Hints();

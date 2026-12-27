@@ -42,7 +42,7 @@ u8 Entity_is_enabled_with_parents(void *e);
 EntityInterface *EntityManager_get_entity_mapped(EntityManager *m, u32 id);
 void MarkDot__5RadarFP3KeyUc(Score *score, EntityInterface *e, u8 kind);
 void UnmarkDot__5RadarFP3Key(Score *score, EntityInterface *e);
-void fn_80066840(Group *g);
+void Entity_add_to_update_list(Group *g);
 void Entity_remove_from_update_list(Group *g);
 }
 
@@ -76,7 +76,7 @@ extern "C" void EnabledChanged__14Ent_RADAR_DOTSFv(Group *g)
                 }
             }
         }
-        fn_80066840(g);
+        Entity_add_to_update_list(g);
     } else {
         for (u8 i = 0; i < g->count; i++)
             UnmarkDot__5RadarFP3Key(&sda_m7504->score, EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]));

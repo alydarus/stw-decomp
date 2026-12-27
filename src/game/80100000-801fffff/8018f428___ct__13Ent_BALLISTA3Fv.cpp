@@ -5,7 +5,7 @@
 
 typedef unsigned char u8;
 typedef unsigned long size_t;
-extern char D_8032e4a8[];
+char D_8032e4a8[] = "entity_classes_ballista.cpp";
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ff748
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -44,3 +44,10 @@ Ent_BALLISTA3::Ent_BALLISTA3() : xcc(0), xd0(0), xd8(0), xdc(0), xe4(0), xfc(0) 
 
 #include "match/as_ent_classes.h"
 SAME_SIZE(Ent_BALLISTA3, Shared_Ent_BALLISTA3);
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

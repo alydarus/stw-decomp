@@ -19,8 +19,8 @@ typedef struct Act2e_SSCenteredAttack {
 
 extern void *sda_m62a8;
 extern char D_803af484[], D_803d6c24[];
-void fn_80020b5c(ActivitySlot *act, Character *by, int a, int b, int c);
-void fn_80020d5c(ActivitySlot *act, Character *by, int b, int c);
+void Activities_StartImpactAnimFrom(ActivitySlot *act, Character *by, int a, int b, int c);
+void Activities_StartImpactInAirFrom(ActivitySlot *act, Character *by, int b, int c);
 void SoundEvents_PlayOnCharacter(char *fx, int id, Character *c);
 void Ares_FlareEffect0(void *fx, int id);
 void SoundSystem_PlayAt(int sound, const V3 *pos, int a);
@@ -68,8 +68,8 @@ void Act2e_SSCenteredAttack_apply_hit(Act2e_SSCenteredAttack *g)
             t->activity.data.flags.half.f4 = 1;
             t->activity.data.flags.half.f11 = 1;
             t = g->target;
-            if (!t->flags234.b0) fn_80020b5c(&t->activity, g->base.owner, 1, 4, 0);
-            else fn_80020d5c(&t->activity, g->base.owner, 4, 0);
+            if (!t->flags234.b0) Activities_StartImpactAnimFrom(&t->activity, g->base.owner, 1, 4, 0);
+            else Activities_StartImpactInAirFrom(&t->activity, g->base.owner, 4, 0);
             t = g->target;
             if (t->char_type == 0x34) {
                 if (sda_m62a8) {

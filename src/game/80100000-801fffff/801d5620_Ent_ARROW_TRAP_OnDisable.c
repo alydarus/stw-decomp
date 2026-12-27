@@ -11,13 +11,13 @@ typedef struct {
 } Ent_ARROW_TRAP;
 
 extern u8 Entity_is_enabled_with_parents(Ent_ARROW_TRAP *trap);
-extern void fn_80066840(Ent_ARROW_TRAP *trap);
+extern void Entity_add_to_update_list(Ent_ARROW_TRAP *trap);
 extern void Entity_remove_from_update_list(Ent_ARROW_TRAP *trap);
 
 void OnDisable__14Ent_ARROW_TRAPFi(Ent_ARROW_TRAP *trap) {
     if (Entity_is_enabled_with_parents(trap)) {
         trap->wait = 0;
-        fn_80066840(trap);
+        Entity_add_to_update_list(trap);
         return;
     }
     Entity_remove_from_update_list(trap);

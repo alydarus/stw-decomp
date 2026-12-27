@@ -1,4 +1,6 @@
 /* fn_8007d270 @ 8007d270  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it sets up the system object 80365d8c with the pads and sticks in it. */
 #include "include/shared/limits.h"
 struct Mat { float m[16]; };
 struct Obj {

@@ -22,14 +22,14 @@ typedef struct Sound {
 
 extern Mgr *sda13_m69c0;
 extern "C" void PriestessesAttacking_Stop(void *handles, int *h);
-extern "C" s32 fn_80264810(SoundVoice *s);
+extern "C" s32 SoundVoice_IsPlaying(SoundVoice *s);
 extern "C" void FxHandle_stop(FxHandle *v);
 
 static inline u8 stream_owned(SoundVoice *st, FxHandle *v, void *id)
 {
     u8 live = 0;
     if (v == st->owner && id == st->sample
-        && (st->delay != 0 || (st->ax != 0 && (u8)fn_80264810(st)))) {
+        && (st->delay != 0 || (st->ax != 0 && (u8)SoundVoice_IsPlaying(st)))) {
         live = 1;
     }
     return live;

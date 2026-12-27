@@ -13,7 +13,7 @@ struct Highlight {
     Highlight();
     ~Highlight();
 };
-extern int sda_m7e64;    /* light set, -1 = none */
+int sda_m7e64 = -1;    /* light set, -1 = none */
 extern "C" int AmbientSlots_Alloc();
 extern "C" void AmbientSlots_Free(int);
 Highlight::Highlight() {

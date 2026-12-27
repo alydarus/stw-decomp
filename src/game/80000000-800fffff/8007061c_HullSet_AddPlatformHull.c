@@ -7,9 +7,9 @@ union FU { f32 f; u32 u; };
 typedef struct Plane { f32 x, y, z, w; } Plane;
 typedef struct Hull Hull;
 extern char *sda13_m70d8;
-void fn_800dc778(char *, Plane *, Hull *, int);
+void CollisionGroup_AddPlane(char *, Plane *, Hull *, int);
 void HullSet_AddPlatformHull(Hull *hull, Plane *plane, int count) {
     union FU index;
     index.f = plane->z;
-    fn_800dc778(sda13_m70d8 + ((index.u & 0xffff) << 5), plane, hull, count);
+    CollisionGroup_AddPlane(sda13_m70d8 + ((index.u & 0xffff) << 5), plane, hull, count);
 }

@@ -73,7 +73,7 @@ extern "C" {
 int Ent_BALLISTA3_GetDismountText(Ballista3 *);
 void Show__8MessagesFiUiiUif(char *, int, int, int, int, f32);
 void EntityManager_trigger(char *, int, O *);
-void fn_80066840(Ballista3 *);
+void Entity_add_to_update_list(Ballista3 *);
 }
 extern "C" void Ent_BALLISTA3_Mount(Ballista3 *p, O *o) {
     if (p->active == 0) {
@@ -86,7 +86,7 @@ extern "C" void Ent_BALLISTA3_Mount(Ballista3 *p, O *o) {
             Show__8MessagesFiUiiUif(sda13_m7504 + 0x1ac8, Ent_BALLISTA3_GetDismountText(p), 0, 2, 0, 0.0f);
         }
         EntityManager_trigger(D_8035B330, p->attachTrigger, o);
-        fn_80066840(p);
+        Entity_add_to_update_list(p);
         p->playerControlled = x->v44();
         p->focusSize = 45.0f;
     }

@@ -53,7 +53,7 @@ typedef struct T
   int x38;
 } T;
 extern T D_803dff94;
-extern const C4 sda2_m3e88;
+const C4 sda2_m3e88 = { 128, 128, 128, 128 };
 extern const float sda2_m3e84;
 extern const float sda2_m3e80 = 0.5f;
 extern const float sda2_m3e7c = 128.0f;

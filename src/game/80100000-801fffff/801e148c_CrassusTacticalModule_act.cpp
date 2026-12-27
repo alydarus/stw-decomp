@@ -16,7 +16,6 @@ struct V {
 extern "C" {
 extern PowerTask D_803cc540;
 extern char D_80448bc0[];
-extern float sda2_m4ae0;
 extern const float sda2_m4ae8 = 36.0f;
 extern const float sda2_m4b1c = 0.5f;
 extern const float sda2_m4ae4 = 3.0f;
@@ -48,7 +47,7 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
             V *v = m->blast->GetPosition();
             Character *p = m->base.tactical.base.host;
             float l2 = V(p->pos.x - v->x, p->pos.y - v->y, p->pos.z - v->z).LenSq();
-            float r = sda2_m4ae0;
+            float r = 1.5f;
             if (Ent_MEDUSA_BLAST_GetTimeLeft(m->blast) < sda2_m4b28) r = sda2_m4b1c + m->blast->radius;
             hit = l2 <= r * r;
         }

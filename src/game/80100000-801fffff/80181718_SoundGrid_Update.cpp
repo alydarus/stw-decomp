@@ -49,13 +49,13 @@ extern void memset(void *, int, int);
 extern f32 fabsf_ptr(f32 *);
 extern VObj *EntityManager_get_entity_mapped(char *, u32);
 extern void *SoundTables_Pick(int, int);
-extern void fn_801806ac(C *, void *);
+extern void FxHandle_attach(C *, void *);
 extern void FxHandle_update(C *, V4 *);
 extern void FxHandle_play(C *, V4 *);
 extern void FxHandle_stop(C *);
 extern void SoundGrid_MergeArea(GridCell *, u32, GridCell *, W *);
 extern void SoundVoice_ApplyLevel(SoundVoice *);
-extern u8 fn_80264810(SoundVoice *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern int __cvt_fp2unsigned(f32);
 }
 static inline u8 Valid(const C *c) {
@@ -67,7 +67,7 @@ static inline u8 Valid(const C *c) {
         void *sample;
         r = 0;
         sample = c->sample;
-        if (c == o->owner && sample == o->sample && (o->delay != 0 || (o->ax != 0 && fn_80264810(o)))) r = 1;
+        if (c == o->owner && sample == o->sample && (o->delay != 0 || (o->ax != 0 && SoundVoice_IsPlaying(o)))) r = 1;
     } else {
         r = 0;
     }
@@ -94,7 +94,7 @@ static inline void ResetCell(GridCell *cl, u32 x, u32 z) {
     }
 }
 static inline void Attach(C *c, Source *b, V4 *v, u32 *pe) {
-    fn_801806ac(c, SoundTables_Pick(b->event, 0));
+    FxHandle_attach(c, SoundTables_Pick(b->event, 0));
     FxHandle_play(c, v);
     if (c->channel) {
         SoundVoice *o = c->channel->voice;

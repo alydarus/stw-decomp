@@ -19,31 +19,31 @@ typedef struct {
 
 typedef struct {
     char p0[0x508];
-    int x508;
-    F8 x50c;
+    int frames;
+    F8 flags;
     char p50d[0x518 - 0x50d];
-    void *x518;
+    void *owner;
 } E8018a790;
 
 typedef struct {
-    E8018a790 *x0[5];
-    u8 x14[5];
+    E8018a790 *trail[5];
+    u8 used[5];
 } O8018a790;
 
 /* bit 0x08 off, +0x508 = 60 */
 static inline void e_reset(E8018a790 *e) {
-    e->x50c.b3 = 0;
-    e->x508 = 60;
+    e->flags.b3 = 0;
+    e->frames = 60;
 }
 
 void WeaponTrails_Release(O8018a790 *o, void *key) {
     s8 i;
 
     for (i = 0; i < 5; i++) {
-        if (o->x14[i] && o->x0[i]->x518 == key) {
-            o->x14[i] = 0;
-            e_reset(o->x0[i]);
-            o->x0[i]->x50c.b2 = 0;
+        if (o->used[i] && o->trail[i]->owner == key) {
+            o->used[i] = 0;
+            e_reset(o->trail[i]);
+            o->trail[i]->flags.b2 = 0;
         }
     }
 }

@@ -50,7 +50,7 @@ typedef struct CombatModule {
     struct TargetModule *navigator;     /* 0x30 */
     struct SteeringHelper *steering;    /* 0x34 */
     s16 priority;               /* 0x38 */
-    u8 x3a;
+    u8 unread_3a;                       /* 0x3a set to 1 by every constructor, no code reads it */
     AIChar *target;             /* 0x3c compared with and set to a character (80140970, 80142c18) */
     s32 x40;
 } CombatModule;

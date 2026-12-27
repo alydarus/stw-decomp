@@ -2,9 +2,9 @@
  * Xbox pair 0x131440: when the byte +0x40 is set, walk the count handles at +0x28 (u8 index: the DOL masks it at
  * 801f61c8/801f629c, Xbox keeps it in a byte at [esp+0x13]); for each entity that fn_8006a218
  * finds and Entity_is_enabled_with_parents (all_flag) accepts, compare its slot 61 value (+0xfc, VO::s61 from include/match/N1/vt.h;
- * Xbox +0xf4) with the word kept at +0x30: when it is lower, call fn_800c8edc on the r13-0x7504 object's +0x1f8 member
+ * Xbox +0xf4) with the word kept at +0x30: when it is lower, call Radar_StartPulse on the r13-0x7504 object's +0x1f8 member
  * (Xbox 0x192020 on [0x335c74]+0x210), store the new value and set the timer at +0x38 to the clock (D_80360434.x0,
- * as published sources declare it) plus 3; otherwise, when that timer is set and has passed, call fn_800c8f38
+ * as published sources declare it) plus 3; otherwise, when that timer is set and has passed, call Radar_StopPulse
  * (Xbox 0x192090) and clear it.
  * Slot 61 returns a word, not a pointer: the default body 8002e520 returns 0 and the DOL compares the result unsigned
  * with the stored word (cmplw at 801f6204, Xbox jae at 0x13149c), hence the conversion of VO's char * return.
@@ -43,8 +43,8 @@ extern T0 D_80360434;
 extern Hud *sda_m7504;
 extern "C" Entity *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" u8 Entity_is_enabled_with_parents(Entity *e);
-extern "C" void fn_800c8edc(Score *p, VO *e);
-extern "C" void fn_800c8f38(Score *p, VO *e);
+extern "C" void Radar_StartPulse(Score *p, VO *e);
+extern "C" void Radar_StopPulse(Score *p, VO *e);
 
 extern "C" void Think__14Ent_RADAR_DOTSFv(T801f6194 *t) {
     if (t->pulse_when_hit) {
@@ -52,12 +52,12 @@ extern "C" void Think__14Ent_RADAR_DOTSFv(T801f6194 *t) {
             Entity *e = EntityManager_get_entity_mapped(&D_8035b330, t->ids[i]);
             if (Entity_is_enabled_with_parents(e)) {
                 if ((u32)e->s61() < t->values[i]) {
-                    fn_800c8edc(&sda_m7504->score, e);
+                    Radar_StartPulse(&sda_m7504->score, e);
                     u32 &value = t->values[i];
                     value = (u32)e->s61();
                     t->timers[i] = 3.0f + D_80360434.now;
                 } else if (t->timers[i] != 0.0f && t->timers[i] < D_80360434.now) {
-                    fn_800c8f38(&sda_m7504->score, e);
+                    Radar_StopPulse(&sda_m7504->score, e);
                     t->timers[i] = 0.0f;
                 }
             }

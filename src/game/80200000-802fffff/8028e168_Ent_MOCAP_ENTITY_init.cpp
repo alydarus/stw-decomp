@@ -29,10 +29,10 @@ struct PackedFile : OB { virtual void v0(); virtual void v1(u16 *, int); PackedF
 struct P { int x0; void *actor_ids[4]; char names[4][0x32]; char sound_name[4]; };
 struct Str { char d[0x10]; };
 struct T { char pad[0x20]; int x20; void *actor_ids[4]; char *paths[4]; Str sound; };
-extern char D_803403c0[];
+char D_803403c0[] = "entity_classes_mocap.cpp";
 extern "C" {
 void Sound_BuildEffectList(char *, Str *, void *);
-void fn_8015f5c4(Str *, char *);
+void SoundHook_SetName_stub(Str *, char *);
 void memset(void *, int, u32);
 char *LevelPak_GetName(void);
 int sprintf(char *, const char *, ...);
@@ -50,7 +50,7 @@ void Ent_MOCAP_ENTITY::init(P *p) {
     u32 i;
     x20 = p->x0;
     Sound_BuildEffectList(p->sound_name, &sound, 0);
-    fn_8015f5c4(&sound, p->sound_name);
+    SoundHook_SetName_stub(&sound, p->sound_name);
     for (i = 0; i < 4; i++) {
         actor_ids[i] = p->actor_ids[i];
         if (actor_ids[i]) {
@@ -72,3 +72,10 @@ void Ent_MOCAP_ENTITY::init(P *p) {
         }
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

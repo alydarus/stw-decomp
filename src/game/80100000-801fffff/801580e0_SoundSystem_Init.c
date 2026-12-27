@@ -286,7 +286,7 @@ SoundRequest *sda_m6d74;
 SoundChannel3D **sda_m6db4;
 SoundChannel **sda_m6dac;
 SoundStreamChannel **D_80478ed0;
-extern SoundStreamChannel **sda_m6da8;
+SoundStreamChannel **sda_m6da8;
 MusicChannel **gArr_80478ee0;
 extern u8 sda13_m6cbd;
 void *sda13_m6d80;

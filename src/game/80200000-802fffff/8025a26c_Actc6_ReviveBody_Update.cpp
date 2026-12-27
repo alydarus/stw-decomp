@@ -37,7 +37,7 @@ static inline M44 *bone_mtx(Character *c, int n) {
 static inline int b1_of(const Character *c) { return c->flags234.b1; }
 static inline V3 col2(const M44 *m) { return V3(m->m[0][2], m->m[1][2], m->m[2][2]); }
 static inline bool y_dominant(const V3 &v) { return v.y * v.y > v.x * v.x + v.z * v.z; }
-extern "C" void Actc6_ReviveBody_Update(O *o) {
+extern "C" void Update__16Actc6_ReviveBodyFv(O *o) {
     if (!o->at014 && !o->at015) {
         if (b1_of(o->activity.owner)) {
             Skeleton *sk = o->activity.owner->anim.skeleton;

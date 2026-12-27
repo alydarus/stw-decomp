@@ -2,6 +2,6 @@
    In the class table at 0x803252fc and 6 other tables. */
 #include "match/ctx.h"
 
-f32 CameraFocus_GetPredictionTime(void) {
+f32 GetPredictionTime__11CameraFocusFv(void) {
     return 0.0f;
 }

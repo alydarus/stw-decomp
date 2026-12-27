@@ -14,7 +14,8 @@
 extern "C" {
 extern u8 sda_m6cbd;
 extern char D_8032e2b0[];
-extern char D_802feb78[];
+/* texts of the shared header; they open the strings of this unit at 0x802feb78 */
+#include "include/shared/pixel_format_names.h"
 void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 void *SoundStream_Load(const char *name);
 }
@@ -22,7 +23,7 @@ void *SoundStream_Load(const char *name);
 /* a node from the heap of this file */
 struct NewNode : SampleNode {
     NewNode(void *s, SampleNode *p) : SampleNode(s, p) {}
-    void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4); }
+    void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 };
 static inline void Append(SoundTrigger *to, void *sample) {
     if (to->last) {
@@ -37,7 +38,7 @@ static inline void Append(SoundTrigger *to, void *sample) {
     to->samples++;
 }
 extern "C" void SoundTrigger_Init(SoundTrigger *t, const char *name, u8 chance, f32 min_distance, f32 max_distance, f32 priority, f32 falloff, f32 delay,
-                            int x2a0, f32 volume, f32 fade_in, f32 fade_out, int flags, u8) {
+                            int operation_42, f32 volume, f32 fade_in, f32 fade_out, int flags, u8) {
     if (sda_m6cbd) {
         t->samples = 0;
         Append(t, SoundStream_Load(name));
@@ -52,6 +53,6 @@ extern "C" void SoundTrigger_Init(SoundTrigger *t, const char *name, u8 chance, 
         t->fade_in = fade_in;
         t->fade_out = fade_out;
         t->delay = delay;
-        t->b2 = x2a0 != 0;
+        t->b2 = operation_42 != 0;
     }
 }

@@ -36,7 +36,7 @@ u8 PowerState_is_lightning_active(PowerState *power);
 u8 Pad_BowButtonHeld(int button);
 u8 Pad_MeterAttackTriggerHeld(int button);
 u8 PowerState_is_meter_over_threshold(PowerState *power);
-void fn_80021cc4(ActivitySlot *a);
+void Activities_StartBowStance(ActivitySlot *a);
 void Activities_StartBowPutAway(ActivitySlot *a);
 Target *Character_GetAimTarget(Character *c);
 void Activities_StartBowFire55(ActivitySlot *a, Target **targets, u8 n, int b);
@@ -89,7 +89,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
         ActivitySlot *act = &e->activity;
         if (act->data.flags.half.f1) {
             if (!s->f5c.b0) {
-                fn_80021cc4(act);
+                Activities_StartBowStance(act);
                 s->f5c.b0 = 1;
             } else {
                 meter_shot_ready = 0;

@@ -48,7 +48,7 @@ struct List { char p0[8]; int n; Emitter *items; Emitter **e;
         }
     }
 };
-extern "C" void FireEffects_remove(List *l, int index) {
+extern "C" void Stop__11FireEffectsFi(List *l, int index) {
     l->items[index].release();
     l->Remove(index);
 }

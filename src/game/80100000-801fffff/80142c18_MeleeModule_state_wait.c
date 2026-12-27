@@ -4,7 +4,7 @@
 void MeleeModule_set_state(MeleeModule *, int);
 void MeleeModule_roll_attack(MeleeModule *, u8);
 
-s32 fn_80142c18(MeleeModule *m) {
+s32 MeleeModule_state_wait(MeleeModule *m) {
     u8 go;
     Character *t;
 

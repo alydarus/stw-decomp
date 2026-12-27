@@ -92,7 +92,7 @@ struct T {
 };
 extern Mtx D_80454bc0;
 extern int D_80351b98[];
-extern f32 sda13_m7b10;
+f32 sda13_m7b10 = 0.1f;
 extern void *g_effects;
 extern char *g_world;
 extern char D_80455eec[], D_8038d9e0[];

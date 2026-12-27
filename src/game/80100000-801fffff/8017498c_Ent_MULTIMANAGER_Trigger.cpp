@@ -79,7 +79,7 @@ extern World D_8035B330;
 /* activates (800669d8), stores the request, start time and on-flag, then calls its virtual 70 */
 struct Nq : VT { char x4[0x34 - 4]; int triggered_count; void *who; float start_time; char triggered[8]; unsigned char running; };
 extern "C" unsigned char Entity_is_enabled(void *);
-extern "C" void fn_80066840(void *);
+extern "C" void Entity_add_to_update_list(void *);
 extern "C" void Ent_MULTIMANAGER_clear_triggered(void *);
 extern "C" void Trigger__16Ent_MULTIMANAGERFP15EntityInterface(Nq *p, struct Entity *a) {
     if ((unsigned char)Entity_is_enabled(p) != 0) {
@@ -88,7 +88,7 @@ extern "C" void Trigger__16Ent_MULTIMANAGERFP15EntityInterface(Nq *p, struct Ent
         p->triggered_count = 0;
         p->start_time = D_8035B330.clock;
         Ent_MULTIMANAGER_clear_triggered(p);
-        fn_80066840(p);
+        Entity_add_to_update_list(p);
         p->v70();
     }
 }

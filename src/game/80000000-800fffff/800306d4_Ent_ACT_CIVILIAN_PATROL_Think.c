@@ -83,7 +83,7 @@ typedef struct T
 extern f32 D_80360434[];
 extern char D_8035b330[];
 extern A *sda_m7708;
-extern f32 sda_m77c0;
+f32 sda_m77c0;
 extern int sda_m6630;
 extern u8 Ent_GENERIC_CHAT_MANAGER_is_busy(void *);
 extern u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(void *, void *);
@@ -96,7 +96,7 @@ extern void Ent_ACT_CIVILIAN_PATROL_SetState4(T *);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState6(T *);
 extern void Activities_StartSteerBase_v2(S *, f32, int);
 extern int Rng_range(int *, int, int);
-extern void fn_8001e9c0(S *, int, int);
+extern void Activities_StartStandWait(S *, int, int);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState0(T *);
 extern void Ent_ACT_CIVILIAN_PATROL_WalkToTarget(T *, A *);
 extern void Think__14Ent_ACT_PATROLFv(T *);
@@ -247,7 +247,7 @@ void Think__23Ent_ACT_CIVILIAN_PATROLFv(T *t)
     case 6:
       a = t->owner;
       if (a->s.id != 0x6d)
-        fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x7a, 0x7b), 1);
+        Activities_StartStandWait(&t->owner->s, Rng_range(&sda_m6630, 0x7a, 0x7b), 1);
       else if (a->s.f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       break;
@@ -259,7 +259,7 @@ void Think__23Ent_ACT_CIVILIAN_PATROLFv(T *t)
       {
         if (t->gestures_left)
           t->gestures_left--;
-        fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x106, 0x10b), 1);
+        Activities_StartStandWait(&t->owner->s, Rng_range(&sda_m6630, 0x106, 0x10b), 1);
       }
       else
       {
@@ -270,13 +270,13 @@ void Think__23Ent_ACT_CIVILIAN_PATROLFv(T *t)
       a = t->owner;
       if (a->s.id != 0x6d)
       {
-        fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
+        Activities_StartStandWait(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         say(t);
       }
       else if (a->s.f0.a2)
       {
         if (t->chatting)
-          fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
+          Activities_StartStandWait(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         else
           Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       }

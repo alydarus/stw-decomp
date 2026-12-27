@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-u8 FollowProbe_IsStuck(FollowProbe *p) {
+u8 IsStuck__11FollowProbeFv(FollowProbe *p) {
     return p->is_stuck;
 }

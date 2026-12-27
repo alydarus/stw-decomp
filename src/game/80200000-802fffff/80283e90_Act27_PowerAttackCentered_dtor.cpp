@@ -10,13 +10,15 @@ struct H {
 };
 extern "C" void PowerState_end_power_attack(void *);
 struct B0 { int a; O *o; int b; };
-struct CombatActivity : B0 { virtual ~CombatActivity(); };
+struct CombatActivity : B0 { virtual ~CombatActivity(); virtual void Update() = 0; virtual void AnimEnded() = 0; };
 struct PowerAttackCenteredBase : CombatActivity { ~PowerAttackCenteredBase() {} };
 struct Act27_PowerAttackCentered : PowerAttackCenteredBase {
     int x10, x14;
     H h;
     void StopEffects();
     virtual ~Act27_PowerAttackCentered();
+    virtual void Update();
+    virtual void AnimEnded();
     void operator delete(void *) {}    /* activities lie in a slot of the character, nothing is freed */
 };
 Act27_PowerAttackCentered::~Act27_PowerAttackCentered() {

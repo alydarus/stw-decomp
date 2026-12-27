@@ -78,7 +78,6 @@ struct Skeleton {
     int body_hit_bone;
 };
 struct Reach { float squared[4]; };
-extern Reach D_802ebbe0;
 extern Matrix D_8034fec0;
 extern "C" u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit);
 /* where joint id of the fighter is */
@@ -95,7 +94,7 @@ static inline Matrix *JointOf(Character *f, int id) {
 /* does one of five points come near a hand, a foot or the weapon? */
 u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit) {
     float radius;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
-    Reach reach = D_802ebbe0;
+    Reach reach = { { 0.42249995f, 0.43560004f, 0.42249995f, 0.42249995f } };
     int i;
     V4 limb[4];
     if (f->char_type == 0x3f || f->char_type == 0x48) {

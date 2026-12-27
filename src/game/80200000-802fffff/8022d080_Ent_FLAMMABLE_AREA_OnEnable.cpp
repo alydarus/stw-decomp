@@ -11,7 +11,7 @@ struct O { char p[0x80]; int body; u8 has_body; };
 extern "C" E *D_8038d280[];
 extern "C" void OnEnable__11TriggerAreaFi(O *);
 extern "C" void RigidBody_Reset(E *);
-extern "C" void fn_8015f5b0(W **);
+extern "C" void SoundHook_OnObjectSound_stub(W **);
 static inline void set(V4 *p, float x, float y, float z, float w) { p->x = x; p->y = y; p->z = z; p->w = w; }
 extern "C" void OnEnable__18Ent_FLAMMABLE_AREAFi(O *o) {
     float w;
@@ -21,7 +21,7 @@ extern "C" void OnEnable__18Ent_FLAMMABLE_AREAFi(O *o) {
         RigidBody_Reset(e);
         e->visible = 1;
         e->playing = 1;
-        fn_8015f5b0(&e->sound);
+        SoundHook_OnObjectSound_stub(&e->sound);
         e->sound_wanted = 1;
         if (e->sound) {
             V4 v;

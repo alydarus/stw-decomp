@@ -15,7 +15,7 @@ void __ct__12SoundTriggerFv(SoundTrigger *p) {
     p->sample = 0;
     p->group = 0;
     p->priority = 0.0f;
-    p->x1c = 0.0f;
+    p->always_zero = 0.0f;
     p->range_squared = 0.0f;
     p->min_distance = 0.0f;
     p->delay = 0.0f;

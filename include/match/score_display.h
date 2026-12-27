@@ -51,7 +51,7 @@ typedef struct ScoreDisplay {
     int points_text;            /* 0x9c */
     int total_text;
     int gain_text;
-    DigitSprites xa8, xb4, xc0; /* 0xa8 */
+    DigitSprites spare_digits_1, spare_digits_2, spare_digits_3; /* 0xa8 room for 5, 10 and 5 digits; set up and never printed */
     u8 show_total;              /* 0xcc in the arena, or by debug menu byte +0x109 (800bfb04) */
     char pcd[3];
 } ScoreDisplay;

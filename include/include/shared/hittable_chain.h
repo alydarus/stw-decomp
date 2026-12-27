@@ -21,7 +21,7 @@ struct HittableObject : UpdateListEntity {
     virtual void TakeDamage();              /* +148 0x8006fdb0 */
     virtual u8 TakeHit(void *, u8, u8) = 0; /* +14c */
     virtual int IsPassable() = 0;           /* +150 */
-    virtual int OnCharacterContact();       /* +154 0x8005eee8 */
+    virtual int OnCharacterContact(const struct Character *, f32);       /* +154 0x8005eee8 */
     virtual int IsAttackTarget() = 0;       /* +158 */
     virtual struct Ent_INANIMATE_OBJECT *AsInanimateObject();    /* +15c 0x8003b12c */
     virtual struct Ent_DESTRUCTABLE *AsDestructable();           /* +160 0x80059018 */

@@ -6,7 +6,7 @@
 extern void Character_FlamingArrows(Character *);
 extern void Character_RagePickup(Character *);
 extern void Character_Invisible(Character *);
-extern void Character_StartTimer3(Character *);
+extern void Character_StartDamageBoost(Character *);
 extern void Character_StartTimer4(Character *);
 extern void Character_StartTimer5(Character *);
 void Character_RestorePowerupTimers(Character *o, const float *v) {
@@ -24,7 +24,7 @@ void Character_RestorePowerupTimers(Character *o, const float *v) {
         o->progress->timers[2] = v[2];
     }
     if (v[3] != z) {
-        Character_StartTimer3(o);
+        Character_StartDamageBoost(o);
         o->progress->timers[3] = v[3];
     }
     if (v[4] != z) {

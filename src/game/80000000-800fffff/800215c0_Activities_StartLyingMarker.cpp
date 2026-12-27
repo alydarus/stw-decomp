@@ -5,13 +5,13 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Activity_LyingMarker : Activity {
     Activity_LyingMarker(Character *);
     virtual ~Activity_LyingMarker();
 };
-extern "C" void fn_800215c0(ActivitySlot *slot) {
+extern "C" void Activities_StartLyingMarker(ActivitySlot *slot) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_LyingMarker(slot->character);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

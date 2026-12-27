@@ -29,7 +29,7 @@ void BeowulfTacticalModule_stop(O *o) {
         Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &t, o->host);
         o->host->loaded = 0;
     }
-    o->host->x23c = -6.0f;
+    o->host->nearness_unread = -6.0f;
     o->flags7c.b3 = 0;
     o->flags7c.b6 = 0;
     o->flags7c.b0 = 0;

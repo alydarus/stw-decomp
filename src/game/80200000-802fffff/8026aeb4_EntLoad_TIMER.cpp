@@ -48,7 +48,7 @@ struct Record {
     float max_seconds;
     int once;
 };
-extern "C" Ent_TIMER *fn_8026aeb4(char *self, Record **argp) {
+extern "C" Ent_TIMER *EntLoad_TIMER(char *self, Record **argp) {
     Record *s = *argp;
     Ent_TIMER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_TIMER;
     V v;

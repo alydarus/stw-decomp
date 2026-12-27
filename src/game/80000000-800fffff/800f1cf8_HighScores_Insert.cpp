@@ -24,8 +24,8 @@ typedef struct G_803a7ed0 {
 } G_803a7ed0;
 
 extern G_803a7ed0 D_803a7ed0;
-extern u32 D_80478c74;
-extern u8 D_80478c78;
+u32 D_80478c74;
+u8 D_80478c78;
 extern u8 D_80478c8d;
 
 u8 *HighScoreLevels_At(u8 *a, u32 i);

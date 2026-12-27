@@ -8,7 +8,14 @@
 #include "match/replay.h"
 struct G_803a7b14 { char p0[0x1c]; int x1c; };
 extern G_803a7b14 D_803a7b14;
-extern char D_8030af08[];
+/* texts of the shared header; they open the strings of this unit at 0x8030af08 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[14] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "GC_HW2_Release_Prefix.h", "replay frame",
+    "replayable_controller.cpp",
+    "\nReplay system: allocating replay buffer of %d bytes and validation buffer of %d bytes\n\n",
+};
 extern "C" void Debug_Printf(const char *, ...);
 
 extern "C" void ReplayController_StartSaving(ReplayController *r) {
@@ -20,7 +27,7 @@ extern "C" void ReplayController_StartSaving(ReplayController *r) {
     r->playing = 0;
     r->stopRequested = 0;
     r->pos = 0x10;
-    r->x220 = 0;
+    r->unread_220 = 0;
     D_803a7b14.x1c = r->header->checkpoint;
-    Debug_Printf(D_8030af08 + 0x221, r->header->checkpoint);
+    Debug_Printf("\nReplay system: starting to save replay, checkpoint %d\n\n", r->header->checkpoint);
 }

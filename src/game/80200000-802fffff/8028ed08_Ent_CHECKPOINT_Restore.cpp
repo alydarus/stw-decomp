@@ -28,13 +28,13 @@ extern char D_80361bf8[], D_8035b330[];
 extern "C" {
 void *TextManager_GetText(void *, int, int);
 void Banner_SetText(void *, void *);
-void fn_8015f5c0(S30 *);
+void SoundHook_OnCheckpoint_stub(S30 *);
 void EntityManager_restore_state(void *, int);
 void Character_RestoreSnapshot(void *, void *);
 void Entity_trigger_target_as_self(T *);
 }
 extern "C" void Ent_CHECKPOINT_Restore(T *t) {
-    fn_8015f5c0(&t->s30);
+    SoundHook_OnCheckpoint_stub(&t->s30);
     if (t->s30.p) {
         V3 v;
         v.z = v.y = v.x = 0.0f;

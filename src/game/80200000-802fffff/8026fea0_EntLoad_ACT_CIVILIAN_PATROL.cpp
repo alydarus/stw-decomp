@@ -15,7 +15,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033e328[];
 
 s32 Order_SetReactions(void *, void *, void *);
-s32 fn_80030554(void *, s32, s32, s32);
+s32 Ent_ACT_CIVILIAN_PATROL_init(void *, s32, s32, s32);
 s32 Ent_CHARACTER_add_order(void *, void *);
 void *EntLoad_ACT_CIVILIAN_PATROL(EntLoader *manager, LoadContext *context) {
     char *entity;
@@ -23,7 +23,7 @@ void *EntLoad_ACT_CIVILIAN_PATROL(EntLoader *manager, LoadContext *context) {
 
     record = (Record *)context->record;
     entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_CIVILIAN_PATROL;
-    fn_80030554(entity, record->waypoint_id, record->panic_order_id, record->chat_manager_id);
+    Ent_ACT_CIVILIAN_PATROL_init(entity, record->waypoint_id, record->panic_order_id, record->chat_manager_id);
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     Order_SetReactions(entity, record->base.reaction_codes, record->base.reaction_params);

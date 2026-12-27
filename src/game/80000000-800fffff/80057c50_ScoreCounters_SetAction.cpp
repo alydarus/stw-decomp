@@ -1,6 +1,6 @@
 /* ScoreCounters_SetAction @ 80057c50  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL)
    AI-generated. State change of a combo/timing tracker: on leaving the old state it decides from the hit count
-   (hits) which cues to send (ScoreCounters_AddEvent with 3, 0xa or 8), reports the count (fn_8005875c) and a long chain
+   (hits) which cues to send (ScoreCounters_AddEvent with 3, 0xa or 8), reports the count (Score_combo_step) and a long chain
    (Score_AddXp when chain >= 5) to the player's sound object (r13-0x7708 + 0xbc, + 0xd0), resets the counters and
    enters the new state; state 4 cues 8/0xa outside 0.3..1.7, and for states below 15 the per-state record
    counts repeats faster than its window (time from D_80360434) and flags when the repeat limit is passed.
@@ -23,7 +23,7 @@ struct Track {
 };
 extern "C" Character *sda_m7708;
 extern "C" f32 D_80360434[3];
-extern "C" void fn_8005875c(void *, u32);
+extern "C" void Score_combo_step(void *, u32);
 extern "C" void Score_AddXp(void *, int, u32, int, int, int, int);
 extern "C" void ScoreCounters_AddEvent(Track *, int);
 extern "C" void ScoreCounters_SetAction(Track *t, int next) {
@@ -92,7 +92,7 @@ extern "C" void ScoreCounters_SetAction(Track *t, int next) {
     if (n && !keep) {
         if (t->state == 8) t->hits = 3;
         if (t->state == 10) t->hits = 5;
-        fn_8005875c(sda_m7708->progress->score, t->hits);
+        Score_combo_step(sda_m7708->progress->score, t->hits);
     }
     if (t->chain >= 5) Score_AddXp(sda_m7708->progress->score, 1, t->chain * 0x32, light ? 0x1b : 0x37, 0, 0, -1);
     if (zero) ScoreCounters_AddEvent(t, 3);

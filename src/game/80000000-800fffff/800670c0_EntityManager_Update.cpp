@@ -1,5 +1,5 @@
 /* EntityManager_Update @ 800670c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   The tick calls 8005c81c on 80358f58. Use the member symbol instead of the undefined fn_8005c81c.
+   The tick calls 8005c81c on 80358f58. Use the member symbol instead of the undefined ActiveCharacters_think.
    AI-generated. EntityManager tick: advances the clock by the frame time, drains the ring of waiting triggers (entities[id]->
    Trigger(sender), or puts the trigger back while deferring is set), runs think__16ActiveCharactersFv inside
    the in_character_think window, then copies the update list into D_8035f280 and calls update() (vtable +0x120) on every

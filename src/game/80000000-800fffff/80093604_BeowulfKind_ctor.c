@@ -63,7 +63,7 @@ static const char *const pre_[] = {
 "sword\\variation_2\\"
 };
 extern char __vt__11BeowulfKind[];
-extern ModelChoice D_802f40e0;
+const ModelChoice D_802f40e0 = { 0, 1, 200, 0, "", 1, 0 };
 extern void __ct__19SingleCharacterKindFiii(SingleCharacterKind *, int, int, int);
 BeowulfKind *BeowulfKind_ctor(BeowulfKind *o) {
     struct { int w[0x46]; } tmp;

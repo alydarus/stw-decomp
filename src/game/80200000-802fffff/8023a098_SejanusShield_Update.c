@@ -49,8 +49,8 @@ typedef struct T
   float v40;
 } T;
 extern T D_803e3be4;
-extern const C4 sda2_m37f4;
-extern const C4 sda2_m37f8;
+const C4 sda2_m37f4 = { 0, 0, 0, 128 };
+const C4 sda2_m37f8 = { 64, 0, 128, 0 };
 extern const float sda2_m37f0;
 extern void SejanusShield_PlaceRings(S *, C4, float);
 extern void SejanusShield_PlaceRingsFading(S *, C4, float);

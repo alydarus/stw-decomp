@@ -39,8 +39,8 @@ typedef struct O {
 } O;
 extern Ent D_80300988[];
 extern char sda_m6630;
-extern f32 sda_m7d84;
-extern const C4 sda2_m51f0;
+f32 sda_m7d84 = 0.75f;
+const C4 sda2_m51f0 = { 255, 255, 255, 128 };
 extern float Rng_float(void *);
 extern int Rng_range(void *, int, int);
 extern void PageTable_AddUse(void *, H *);

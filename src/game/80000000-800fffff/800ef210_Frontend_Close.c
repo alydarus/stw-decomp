@@ -60,7 +60,7 @@ static const char *earlierText[7] = {
     "",
 };
 
-void Frontend_Close(O *o) {
+void Unload__8FrontendFv(O *o) {
     It it;
     It b;
     It e;

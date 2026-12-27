@@ -12,7 +12,7 @@ struct PowerState { char p0[0x1d]; u8 guard; };
 
 extern "C" {
 extern void *sda_m62a8;
-void fn_80021120(ActivitySlot *a, f32 *at, int mode);
+void Activities_StartBlockImpactAt(ActivitySlot *a, f32 *at, int mode);
 void PowerState_spend_power(PowerState *p, int cost);
 void Ares_FlareEffect0(void *fx, int id);
 void Health_break_shield(Health *h, int a);
@@ -54,7 +54,7 @@ extern "C" int character_missile_block_check(Character *c, f32 *at, Character *s
     bool heavy = proj->b0 || proj->b1;
     if (c->power && c->power->guard && c->char_type == 0x34) {
         set_0812(&c->activity);
-        fn_80021120(&c->activity, at, 1);
+        Activities_StartBlockImpactAt(&c->activity, at, 1);
         if (shooter && heavy) PowerState_spend_power(shooter->power, 100);
         if (sda_m62a8) Ares_FlareEffect0(sda_m62a8, 0x28);
         return true;
@@ -63,9 +63,9 @@ extern "C" int character_missile_block_check(Character *c, f32 *at, Character *s
         u8 breakable;
         set_0812(&c->activity);
         if (shooter && (shooter->char_type == 0x11 || shooter->char_type == 0x33))
-            fn_80021120(&c->activity, at, 0);
+            Activities_StartBlockImpactAt(&c->activity, at, 0);
         else
-            fn_80021120(&c->activity, at, 1);
+            Activities_StartBlockImpactAt(&c->activity, at, 1);
         breakable = c->health.stats->flags79.b4;
         if (breakable && proj->b2) {
             hit_shield(c, breakable, 30);

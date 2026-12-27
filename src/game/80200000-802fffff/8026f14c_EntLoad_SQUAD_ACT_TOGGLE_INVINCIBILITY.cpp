@@ -57,7 +57,7 @@ struct Record {
     char p0[0x40];
     int managerId;
 };
-extern "C" SquadAct *fn_8026f14c(void *, Record **record) {
+extern "C" SquadAct *EntLoad_SQUAD_ACT_TOGGLE_INVINCIBILITY(void *, Record **record) {
     Record *r = *record;
     return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) SquadAct_TOGGLE_INVINCIBILITY(r->managerId);
 }

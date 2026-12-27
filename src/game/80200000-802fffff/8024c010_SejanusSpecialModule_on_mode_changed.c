@@ -12,8 +12,8 @@ typedef struct { int x; char p[0x40]; } G;
 extern G D_803d5988;
 extern void EffectSet_stop_bomb(G *);
 extern void EffectSet_stop_volley(G *);
-extern void fn_8001e79c(F8 *, int);
-void SejanusSpecialModule_on_mode_changed(O *o) {
+extern void Activities_StartFrameWait(F8 *, int);
+void OnBattleModeChanged__20SejanusSpecialModuleFv(O *o) {
     o->flags.a0 = 0;
     o->flags.a1 = o->manager->battle_mode_b != 5;
     if (o->manager->battle_mode_b == 5) {
@@ -27,7 +27,7 @@ void SejanusSpecialModule_on_mode_changed(O *o) {
                 e->activity[0].a1 = 1;
                 e->activity[0].a4 = 1;
                 e->activity[1].a3 = 1;
-                fn_8001e79c(o->owner->activity, -1);
+                Activities_StartFrameWait(o->owner->activity, -1);
             }
         }
         o->charge_flags.a0 = o->level >= o->need;

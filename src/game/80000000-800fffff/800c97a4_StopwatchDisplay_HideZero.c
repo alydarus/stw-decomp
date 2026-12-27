@@ -11,8 +11,14 @@ typedef struct { char p[0xc]; void *xc; } D2;
 typedef struct { char p[0x18]; int text_handle; } O;
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
-extern char D_802f6288[];
-extern const S2 sda2_m6804;
+/* texts of the shared header; they open the strings of this unit at 0x802f6288 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[16] = {
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo", "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/",
+    "UI spritelists", "|%s", "%+d", "%d", "%.2d:%.2d",
+};
+const S2 sda2_m6804 = { 100, 20 };
 extern void TextManager_RemoveText(D2 *, int, int);
 extern int Font_PrintText(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
 void HideZero__16StopwatchDisplayFv(O *o) {
@@ -30,6 +36,6 @@ void HideZero__16StopwatchDisplayFv(O *o) {
         col.b = 0;
         col.a = 0;
         TextManager_RemoveText(&D_80361bf8, o->text_handle, 0);
-        o->text_handle = Font_PrintText(D_80361bf8.xc, D_802f6288 + 0x1e6, pp, &sz, &col, 0, 2, 16.0f, 0.0f);
+        o->text_handle = Font_PrintText(D_80361bf8.xc, "00:00", pp, &sz, &col, 0, 2, 16.0f, 0.0f);
     }
 }

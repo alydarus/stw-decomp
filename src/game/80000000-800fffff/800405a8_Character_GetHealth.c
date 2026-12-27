@@ -7,6 +7,6 @@ typedef struct {
     s16 hp;
 } Object_800405a8;
 
-s16 Character_GetHealth(Object_800405a8 *p) {
+s16 GetHealth__9CharacterFv(Object_800405a8 *p) {
     return p->hp;
 }

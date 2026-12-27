@@ -4,7 +4,7 @@
 #include "include/shared/character.h"
 
 
-u8 Character_IsAlive(Character *c) {
+u8 IsAlive__9CharacterFv(Character *c) {
     if (c->flags233.b3 || c->flags233.b0) return 0;
     return 1;
 }

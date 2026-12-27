@@ -3,7 +3,7 @@
 #include "match/melee_module.h"
 AIAttackTable *AttackTable_get(Character *);
 
-void fn_80142bbc(MeleeModule *m) {
+void MeleeModule_state_ring(MeleeModule *m) {
     AIAttackTable *r;
     TargetModule *targets;
 

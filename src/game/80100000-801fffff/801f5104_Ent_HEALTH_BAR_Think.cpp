@@ -11,7 +11,7 @@ extern "C" G *sda_m7504;
 extern "C" u8 Entity_is_enabled_with_parents(O *);
 extern "C" R *Entity_get_target(O *);
 extern "C" void HealthBars_ShowGauge(M *, R *, int);
-extern "C" int fn_80049518(R *);
+extern "C" int Character_GetHealthBarPicture(R *);
 extern "C" void HealthBars_Add(M *, R *, int, void *, int);
 extern "C" void HealthBars_HideGauge(M *, R *);
 extern "C" void HealthBars_Remove(M *, R *);
@@ -24,7 +24,7 @@ void Think__14Ent_HEALTH_BARFv(O *o) {
             R *r = Entity_get_target(o)->v42();
             if (r) {
                 if (o->colour == 0) o->colour = r->v45() ? 1 : 2;
-                HealthBars_Add(&sda_m7504->m, Entity_get_target(o), o->colour, o->text, fn_80049518(r));
+                HealthBars_Add(&sda_m7504->m, Entity_get_target(o), o->colour, o->text, Character_GetHealthBarPicture(r));
             } else {
                 HealthBars_Add(&sda_m7504->m, Entity_get_target(o), o->colour, o->text, 0x14);
             }

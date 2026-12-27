@@ -9,7 +9,7 @@ typedef struct { SpriteBlock *data; u16 x4; u16 base; } Blk;
 typedef Blk *Row[8];
 typedef struct { char p[8]; Row *x8; } Tb;
 typedef struct { char p[0x14]; u16 texture; } Q;
-typedef struct { char p[0x14]; int index; float x18, x1c, x20, x24, x28, x2c, x30; char p34[0x50 - 0x34]; SpriteRef sprite; } O;
+typedef struct { char p[0x14]; int index; float unread_18, unread_1c, unread_20, unread_24, unread_28, unread_2c, unread_30; char p34[0x50 - 0x34]; SpriteRef sprite; } O;
 extern u32 SpriteStore_AllocSprite(Tb *, u16);
 extern void SpriteSheet_GetFrameRect(const Q *, u32, u32 *);
 static inline Blk *blk(Tb *t, u32 h) { int j = 6; return &t->x8[h >> 16][j][h & 0xffff]; }
@@ -17,7 +17,7 @@ void LadonDecayEffect_Init(O *o, int a, Tb *t, const Q *q)
 {
     u32 ia[1];
     u32 i;
-    float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written saved f31 to o->x24 (fix for PC port) */
+    float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written saved f31 to o->unread_24 (fix for PC port) */
     o->index = a;
     for (i = 0; i < 1; i++) {
         Blk *b;
@@ -26,5 +26,5 @@ void LadonDecayEffect_Init(O *o, int a, Tb *t, const Q *q)
         SpriteSheet_GetFrameRect(q, (i & 1) + 4, &((u32 *)b->data->uv)[b->base]);
     }
     o->sprite = SPRITE_REF_FROM(blk(t, ia[0]));
-    o->x18 = 0.0f; o->x1c = 0.0f; o->x20 = 0.0f; o->x24 = w; o->x28 = 0.0f; o->x2c = 0.0f; o->x30 = 0.0f;
+    o->unread_18 = 0.0f; o->unread_1c = 0.0f; o->unread_20 = 0.0f; o->unread_24 = w; o->unread_28 = 0.0f; o->unread_2c = 0.0f; o->unread_30 = 0.0f;
 }

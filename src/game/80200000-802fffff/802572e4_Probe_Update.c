@@ -6,7 +6,7 @@ void Probe_UpdateLookPoint(Probe *, void *);
 void Probe_UpdateHeight(Probe *, void *, const V4 *);
 void Probe_UpdateCeiling(Probe *, void *, const V4 *);
 void Probe_UpdateSide(Probe *, void *, const V4 *);
-void fn_80258190(Probe *, void *, const V4 *);
+void Probe_UpdateLast_stub(Probe *, void *, const V4 *);
 
 void Probe_Update(Probe *probe, void *target, const V4 *camera) {
     CameraOrbit *orbit;
@@ -16,7 +16,7 @@ void Probe_Update(Probe *probe, void *target, const V4 *camera) {
     Probe_UpdateHeight(probe, target, camera);
     Probe_UpdateCeiling(probe, target, camera);
     Probe_UpdateSide(probe, target, camera);
-    fn_80258190(probe, target, camera);
+    Probe_UpdateLast_stub(probe, target, camera);
     orbit = probe->orbit;
     probe->saved_arm.dir_x = orbit->pos_arm.dir_x;
     probe->saved_arm.dir_y = orbit->pos_arm.dir_y;

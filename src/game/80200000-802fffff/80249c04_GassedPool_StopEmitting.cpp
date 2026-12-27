@@ -13,4 +13,4 @@ struct EffectPool {
     char p0[0xc];
     Effect *effects;
 };
-extern "C" void GassedPool_StopEmitting(EffectPool *pool, int index) { pool->effects[index].set_x10(); }
+extern "C" void StopEmitting__10GassedPoolFi(EffectPool *pool, int index) { pool->effects[index].set_x10(); }

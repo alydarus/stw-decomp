@@ -25,6 +25,7 @@ struct Rider : FrameTask {    /* vtable 0x8032E478 */
 };
 struct Module {
     virtual ~Module() {}
+    virtual void OnBattleModeChanged();    /* 0x800e7e94, empty */
     void operator delete(void *) {}    /* nothing is freed */
 };
 struct CombatModule : Module { virtual ~CombatModule() {} };

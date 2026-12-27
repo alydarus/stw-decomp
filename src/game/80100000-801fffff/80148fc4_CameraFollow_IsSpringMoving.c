@@ -7,6 +7,6 @@ typedef struct {
     u8 spring_moving;
 } Object_80148fc4;
 
-u8 CameraFollow_IsSpringMoving(Object_80148fc4 *p) {
+u8 IsSpringMoving__12CameraFollowFv(Object_80148fc4 *p) {
     return p->spring_moving;
 }

@@ -10,7 +10,6 @@ struct P { Q *block; u16 page; u16 slot; };
 struct V { f32 x, y, z; };
 struct O { char p0[0x2c]; P *quads[16]; char p6c[0x360 - 0x6c]; int live; };
 extern "C" const f32 sda2_m35b8;
-extern "C" const f32 sda2_m3560;
 extern "C" u8 CharacterBreathEffect_TouchesSphere(O *o, V *p, f32 r);
 u8 CharacterBreathEffect_TouchesSphere(O *o, V *p, f32 r) {
     P *e;
@@ -66,7 +65,7 @@ u8 CharacterBreathEffect_TouchesSphere(O *o, V *p, f32 r) {
             }
             len = x;
             {
-                f32 k = sda2_m3560 * (f32)(e->block[e->slot].size >> 16);
+                f32 k = 0.01f * (f32)(e->block[e->slot].size >> 16);
                 if (len < r + k) {
                     return 1;
                 }

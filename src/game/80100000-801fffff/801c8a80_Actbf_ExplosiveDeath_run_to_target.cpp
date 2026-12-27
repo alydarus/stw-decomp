@@ -75,7 +75,7 @@ f32 step;
 char p8[8];
 };
 extern "C" {
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_update(FxHandle *, void *);
 double atan2(double, double);
 void Path_SetGoal(void *, V3 *, int);
@@ -93,7 +93,7 @@ static inline u8 valid(FxHandle *t) {
         void *v = t->sample;
         r = 0;
         if (p == x->owner && v == x->sample) {
-            if (x->delay != 0 || (x->ax && fn_80264810(x))) r = 1;
+            if (x->delay != 0 || (x->ax && SoundVoice_IsPlaying(x))) r = 1;
         }
     } else {
         r = 0;

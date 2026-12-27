@@ -7,10 +7,10 @@ typedef struct S80206810 {
     char p24[0x30];
     BF8 flags54;
 } S80206810;
-M2C_UNK fn_80046ad0(void *);
+M2C_UNK Character_FinishDeath(void *);
 
 void Order_Death_RequestGibs(S80206810 *arg0) {
-    fn_80046ad0(arg0->owner);
+    Character_FinishDeath(arg0->owner);
     arg0->flags54.b5 = 1;
     arg0->flags54.b4 = 0;
 }

@@ -73,7 +73,7 @@ double sin(double);
 void WeaponVolume_world_points_single(int *, Matrix *, Matrix *);
 void WeaponVolume_world_points(int *, int, Matrix *, Matrix *);
 u8 CombatActivity_HitObjects(void *, Character *, Matrix *);
-u8 fn_80023f6c(HitList *, Character *);
+u8 HitList_Contains(HitList *, Character *);
 void HitList_Add(HitList *, Character *);
 float fabsf_ptr(float *);
 u8 Character_IsInHalfCircle(Character *, V4 *, V4 *, float);
@@ -137,7 +137,7 @@ u8 Act2b_SweepAttack_test_hits(Act2b_SweepAttack *s, int unused) {
         Character *other = s->base.owner->enemies.items[i];
         int result;
         if (other == 0) break;
-        if (fn_80023f6c(&s->struck, other)) continue;
+        if (HitList_Contains(&s->struck, other)) continue;
         if (other->flags234.b1) continue;
         drop = s->base.owner->pos.y - other->pos.y;
         if (fabsf_ptr(&drop) > 1.5f) {

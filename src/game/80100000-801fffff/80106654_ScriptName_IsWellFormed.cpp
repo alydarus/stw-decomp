@@ -6,7 +6,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct WC { u16 c; WC() {} WC(const WC &o) : c(o.c) {} };
 struct Str;
-extern "C" char D_802fa548[];
+/* texts of the shared header; they open the strings of this unit at 0x802fa548 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "GC_HW2_Release_Prefix.h",
+};
 extern "C" WC at__10UNI_STRINGCFUs(Str *, u16);
 extern "C" u16 *c_str__10UNI_STRINGFv(Str *);
 extern "C" u16 len__10UNI_STRINGCFv(Str *);
@@ -34,7 +39,7 @@ extern "C" u8 ScriptName_IsWellFormed(Str *s) {
     if (!islow(at__10UNI_STRINGCFUs(s, 0))) {
         char buf[0x100];
         narrow(buf, c_str__10UNI_STRINGFv(s));
-        Debug_PrintFileMessage(true, D_802fa548 + 0x1a1, buf);
+        Debug_PrintFileMessage(true, "names (%s) must begin with a..z", buf);
         return 0;
     }
     for (i = 0; i < len__10UNI_STRINGCFv(s); i++) {
@@ -44,7 +49,7 @@ extern "C" u8 ScriptName_IsWellFormed(Str *s) {
         {
             char buf[0x100];
             narrow(buf, c_str__10UNI_STRINGFv(s));
-            Debug_PrintFileMessage(true, D_802fa548 + 0x1c1, buf);
+            Debug_PrintFileMessage(true, "names (%s) must only contain the letters a..z, the digits 0..9 and _", buf);
             return 0;
         }
     }

@@ -4,7 +4,7 @@
 void MeleeModule_set_state(MeleeModule *, int);
 void MeleeModule_roll_attack(MeleeModule *, u8);
 
-s32 fn_80142d60(MeleeModule *m) {
+s32 MeleeModule_state_flank_b(MeleeModule *m) {
     u8 go;
 
     if (m->base.target->state30c.b2) {

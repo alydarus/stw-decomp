@@ -16,7 +16,7 @@ s32 Order_SetReactions(void *, void *, void *);
 s32 Ent_CHARACTER_add_order(void *, void *);
 void *Ent_ACT_KILLZONE_ctor(void *, s32, s32, s32, s32);
 void *Memory_Alloc(s32, void *, void *, s32, s32);
-char *fn_8026b99c(EntLoader *manager, LoadContext *context) {
+char *EntLoad_ACT_KILLZONE(EntLoader *manager, LoadContext *context) {
     char *entity;
     Record *record;
 

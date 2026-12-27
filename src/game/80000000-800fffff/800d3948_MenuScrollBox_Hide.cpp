@@ -42,9 +42,9 @@ struct MenuScrollBox {
     }
 };
 
-extern "C" void MenuScrollBox_Hide(MenuScrollBox *list);
+extern "C" void Hide__13MenuScrollBoxFv(MenuScrollBox *list);
 
-void MenuScrollBox_Hide(MenuScrollBox *list) {
+void Hide__13MenuScrollBoxFv(MenuScrollBox *list) {
     int sum = 0;
     for (u8 i = list->first; i < list->count; i++) {
         sum += list->items[i]->height();

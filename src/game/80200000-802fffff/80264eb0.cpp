@@ -20,15 +20,15 @@ struct Base {
         x44 = 0.0f;
     }
 };
-struct A : Base { int x84; int x88; A() { x88 = 0; } };
-struct C1_80265264 : Base { int x84; C1_80265264() { x84 = 0; } };
-struct C2 : Base { int x84; C2() { x84 = 0; } };
-struct S_802651f8 { int x0; float x4; S_802651f8() : x0(0), x4(0.0f) {} };
+struct SoundStreamVoice : Base { int x84; int x88; SoundStreamVoice() { x88 = 0; } };
+struct SoundVoice2D : Base { int x84; SoundVoice2D() { x84 = 0; } };
+struct SoundVoice3D : Base { int x84; SoundVoice3D() { x84 = 0; } };
+struct SoundLevel { int x0; float x4; SoundLevel() : x0(0), x4(0.0f) {} };
 static H g1(0x7fff);
 static H g2(0x4000);
-A D_80449aa0;
-A D_80449b2c[2];
-C1_80265264 D_80449c44[4];
-C2 D_80449e64[0x18];
-S_802651f8 D_8044ab24[5];
+SoundStreamVoice D_80449aa0;
+SoundStreamVoice D_80449b2c[2];
+SoundVoice2D D_80449c44[4];
+SoundVoice3D D_80449e64[0x18];
+SoundLevel D_8044ab24[5];
 static const float g_f = log(2.0);

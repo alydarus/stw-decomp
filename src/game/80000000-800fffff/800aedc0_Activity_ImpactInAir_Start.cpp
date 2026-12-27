@@ -109,7 +109,7 @@ void SetMoveGoal__8ActivityFRC4Vec4(Act_800aedc0 *a, const V4 *goal);
 void ActorAnimView_CaptureBlendPose(void *anim);
 void MatrixBlock_StartClip(void *anim, void *anim2);
 void *SoundTables_PickCharacterSound(Character *c, u32 kind);
-void fn_801806ac(H *h, void *item);
+void FxHandle_attach(H *h, void *item);
 void FxHandle_play(H *h, const V4 *pos);
 void Character_RumbleLong(Character *c);
 void Character_RumbleShort(Character *c);
@@ -263,7 +263,7 @@ extern "C" void Start__20Activity_ImpactInAirFPC2V4P9CharacterPC2V4iii(Act_800ae
         v = *vel;
         if (v.z >= 10.0f) {
             if (!a->fx.def)
-                fn_801806ac(&a->fx, SoundTables_PickCharacterSound(a->owner, 0x12));
+                FxHandle_attach(&a->fx, SoundTables_PickCharacterSound(a->owner, 0x12));
             if (!a->fx.valid() && a->fx.def)
                 FxHandle_play(&a->fx, &a->owner->pos);
         }

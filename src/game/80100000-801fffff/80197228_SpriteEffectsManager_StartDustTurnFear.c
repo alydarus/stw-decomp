@@ -8,8 +8,8 @@ typedef struct {
     char p0[SPRITE_EFFECTS_AT(0x1f54)];
     void *dust;
 } SpriteEffectsManager;
-void fn_800b9f68(void *, const void *pos);
+void DustEffects_StartTurnFear(void *, const void *pos);
 void SpriteEffectsManager_StartDustTurnFear(SpriteEffectsManager *table, const void *pos) {
     void *pool = table->dust;
-    if (pool != 0) fn_800b9f68(pool, pos);
+    if (pool != 0) DustEffects_StartTurnFear(pool, pos);
 }

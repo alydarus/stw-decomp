@@ -6,6 +6,7 @@
 /* vtable 0x8031cd00 */
 struct Module {
     virtual ~Module() {}
+    virtual void OnBattleModeChanged();    /* 0x800e7e94, empty */
     void operator delete(void *) {}     /* the DOL has no delete test: the module lies in the character */
 };
 /* vtable 0x8031ccf0 */
@@ -23,5 +24,6 @@ struct SejanusSpecialModule : CombatModule {
     char p4[0x7c - 4];
     Charge x7c;
     virtual ~SejanusSpecialModule();
+    virtual void OnBattleModeChanged();    /* 0x8024c010 */
 };
 SejanusSpecialModule::~SejanusSpecialModule() {}

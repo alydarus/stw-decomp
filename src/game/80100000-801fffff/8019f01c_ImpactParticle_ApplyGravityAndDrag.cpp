@@ -30,7 +30,7 @@ struct O_8019f01c {
     V3_8019f01c x4;
 };
 
-extern "C" f32 D_803007c8[];
+extern "C" const f32 D_803007c8[7] = { 19.82f, 19.82f, 19.82f, 2.0f, 19.82f, 19.82f, 19.82f };
 extern "C" f32 sda_m7528;
 
 extern "C" void ImpactParticle_ApplyGravityAndDrag(O_8019f01c *o)

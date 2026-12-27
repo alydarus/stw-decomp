@@ -20,7 +20,7 @@ struct T { u16 id; char p2[2]; float x4; };
 struct P { V4 v; V4 x10; };
 struct DD { char p0[0x13904]; u16 x3904; };
 extern "C" {
-extern u32 sda_m734c;
+u32 sda_m734c;
 extern T *sda_m7354;
 extern P *sda_m733c;
 extern void *sda_m7538;

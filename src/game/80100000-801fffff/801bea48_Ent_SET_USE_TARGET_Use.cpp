@@ -59,7 +59,7 @@ extern "C" u8 Entity_is_enabled_with_parents(void *);
 extern "C" u8 PlayerProgress_GetKeys(void *);
 extern "C" void PlayerProgress_UseKey(void *);
 extern "C" void EntityManager_trigger(void *, int, void *);
-extern "C" void fn_80066840(void *);
+extern "C" void Entity_add_to_update_list(void *);
 struct O {
     char p[0x78]; int key_rule; char q[4]; int refused_target; char r[0x9c - 0x84]; TT *user; unsigned state; float start; char s[4]; u8 without_shot; 
 };
@@ -76,5 +76,5 @@ extern "C" void Use__18Ent_SET_USE_TARGETFP15EntityInterfaceUc(O *o, VO *a, u8 b
     o->without_shot = b;
     o->start = D_8035b330.x40;
     o->state = 1;
-    fn_80066840(o);
+    Entity_add_to_update_list(o);
 }

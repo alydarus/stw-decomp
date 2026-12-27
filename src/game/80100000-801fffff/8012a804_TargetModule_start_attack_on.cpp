@@ -48,7 +48,7 @@ struct MsgSlot {
 extern "C" {
 extern char D_802fab8c[];
 void Debug_Printf(const char *, ...);
-s32 fn_8007bb7c(void);
+s32 Debug_FlushPrint_stub(void);
 }
 namespace {
 
@@ -95,7 +95,7 @@ struct MsgRing {
                 at = 0;
         } while (at != first);
         Debug_Printf(&D_802fab8c[0x172]);
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         return 0;
     }
 

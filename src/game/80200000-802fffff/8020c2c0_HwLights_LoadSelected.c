@@ -9,7 +9,7 @@ extern int D_8033967c[3];
 extern int D_80339670[3];
 extern L D_803d8a28[];
 extern LO D_803daa28[];
-extern u32 sda_m6604;
+u32 sda_m6604;
 extern float sda_m7ca8;
 extern float sda_m7ca4;
 extern void GXInitLightDir(LO *, float, float, float);

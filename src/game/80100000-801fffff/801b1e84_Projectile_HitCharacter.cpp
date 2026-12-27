@@ -31,11 +31,11 @@ struct O {
 typedef struct { V4 p0; V4 p1; } Sg;
 extern P40 *sda_m7708;
 extern "C" {
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
 void SoundSystem_PlayAt(int, O *, int);
 u8 Character_IsPointInSphere(P40 *, V4 *);
-u8 fn_801b24c0(O *, P40 *);
+u8 Projectile_IsTargetMoving(O *, P40 *);
 u8 Character_IsPointNearRomanPriest(P40 *, Sg *, int, u8, int *);
 u8 Character_HitTestPoints(P40 *, Sg *, int, int *, u8, float);
 void SoundSystem_PlayWeaponSound(int, P40 *);
@@ -53,7 +53,7 @@ static inline u8 Valid(FxHandle *h) {
         void *id = h->sample;
         ok = 0;
         if (h == r->owner && id == r->sample) {
-            if (r->delay != 0 || (r->ax != 0 && fn_80264810(r))) ok = 1;
+            if (r->delay != 0 || (r->ax != 0 && SoundVoice_IsPlaying(r))) ok = 1;
         }
     } else {
         ok = 0;
@@ -84,7 +84,7 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     int k;
     int res;
     if (Character_IsPointInSphere(e, &s->p1)) {
-    hit = fn_801b24c0(o, e);
+    hit = Projectile_IsTargetMoving(o, e);
     u8 okv;
     /* & and not &&: the call is made whatever first is (bl at 0x801b1ee8, and. at 0x801b1ef4) */
     if (first & Character_IsPointNearRomanPriest(e, s, 2, hit, &k)) okv = 1;

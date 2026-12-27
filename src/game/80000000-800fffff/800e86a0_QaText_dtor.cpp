@@ -7,13 +7,13 @@ extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
 /* the constructor is written out in 800e8778 */
-struct T_803a3028 {
+struct QaText {
     u8 x0;
     int x4;     /* handles of the two texts, valid while xc is set (QaText_Hide 800e8714) */
     int x8;
     u8 xc;
-    ~T_803a3028();
+    ~QaText();
 };
-extern "C" void QaText_Reset(T_803a3028 *);
+extern "C" void QaText_Reset(QaText *);
 
-T_803a3028::~T_803a3028() { QaText_Reset(this); }
+QaText::~QaText() { QaText_Reset(this); }

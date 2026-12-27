@@ -6,9 +6,9 @@
 #include "include/game/inl_shared.h"
 #include "include/shared/character.h"
 typedef struct O { ActivityData base; char p10[0x2c - 0x10]; f32 at02c; } O;
-extern "C" void Act39_FallLoop_Update(O *o);
+extern "C" void Update__14Act39_FallLoopFv(O *o);
 static inline f32 cur_of(const Character *t) { return t->yaw; }
-extern "C" void Act46_WallImpact_Update(O *o) {
+extern "C" void Update__16Act46_WallImpactFv(O *o) {
     Character *t = o->base.owner;
     f32 d = wrap(o->at02c - cur_of(t), 6.2831855f);
     if (d < -0.125f) d = -0.125f;
@@ -16,5 +16,5 @@ extern "C" void Act46_WallImpact_Update(O *o) {
     d = wrap(d + cur_of(t), 6.2831855f);
     if (t->yaw != d) t->yaw_changed = 1;
     t->yaw = d;
-    Act39_FallLoop_Update(o);
+    Update__14Act39_FallLoopFv(o);
 }

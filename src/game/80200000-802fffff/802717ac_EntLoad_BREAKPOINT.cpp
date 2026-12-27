@@ -9,7 +9,7 @@ extern char D_8033e328[];
 
 void Ent_BREAKPOINT_init(void *, M2C_UNK *);
 
-void *fn_802717ac(void *loader, void *context) {
+void *EntLoad_BREAKPOINT(void *loader, void *context) {
     M2C_UNK sp8;
     void *var_r31;
 

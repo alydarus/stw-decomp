@@ -2,6 +2,6 @@
    In the class table at 0x80316594. The type at +0xc4 is zero. */
 
 #include "include/shared/character.h"
-extern "C" bool Character_IsPlayer(Character *c) {
+extern "C" bool IsPlayer__9CharacterFv(Character *c) {
     return c->char_type == 0;
 }

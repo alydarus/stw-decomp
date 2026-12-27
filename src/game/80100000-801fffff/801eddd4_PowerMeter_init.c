@@ -7,5 +7,5 @@ void __ct__10PowerMeterFv(PowerState *power) {
     power->decrement = 8;
     power->current = 0;
     power->filling_blocked = 0;
-    power->x10 = 0.0f;
+    power->unread_10 = 0.0f;
 }

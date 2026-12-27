@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { struct Bits8 b; } OB;
 typedef struct { int x; char p[0x40]; } G;
-extern char D_80311958[], D_8033d0ec[];
+extern char D_80311958[], __vt__17Act3b_LadderClimb[];
 extern G D_803af484;
 extern u8 Act3b_LadderClimb_CheckClips(Act3b_LadderClimb *);
 extern void Act3b_LadderClimb_SetStartPoint(Act3b_LadderClimb *);
@@ -20,7 +20,7 @@ static inline void init(Act3b_LadderClimb *o, Character *a, int z, int one) {
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 4, 27, 27);
     o->base.owner = a;
     o->base.id = 0x3b;
-    o->base.vtbl = D_8033d0ec;
+    o->base.vtbl = __vt__17Act3b_LadderClimb;
 }
 Act3b_LadderClimb *__ct__17Act3b_LadderClimbFP9CharacterPv(Act3b_LadderClimb *o, Character *a, void *p) {
     init(o, a, 0, 1);

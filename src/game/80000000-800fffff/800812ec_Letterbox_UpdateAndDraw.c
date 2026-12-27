@@ -27,7 +27,7 @@ int sda_m73e8;
 typedef struct { u8 r, g, b, a; } GXColor;
 extern GXColor sda2_m2148;
 extern void Camera_SetupView(S *);
-extern void fn_8008154c(S *);
+extern void Camera_SetScreenProjection(S *);
 extern void Camera_RestorePerspective(S *);
 extern void RenderState_apply(void *);
 extern void RenderState_SetTevMode(int);
@@ -62,7 +62,7 @@ void Letterbox_UpdateAndDraw(void) {
         if (sda_m73e8 == 0 || sda_m73e8 == 0x40) sda13_m73e4 = 0;
     }
     if (sda_m73e8 == 0) return;
-    fn_8008154c(&D_803849c8);
+    Camera_SetScreenProjection(&D_803849c8);
     GXClearVtxDesc();
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXSetVtxDesc(9, 1);

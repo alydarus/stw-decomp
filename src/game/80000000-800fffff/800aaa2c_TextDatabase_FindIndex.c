@@ -3,7 +3,7 @@
 typedef struct { char p[4]; char *x4; } P;
 typedef struct { char p[0x24]; unsigned count; P *entries; } O;
 extern int stricmp(void *, void *);
-int TextDatabase_FindIndex(const O *o, void *key) {
+int FindIndex__12TextDatabaseFPCc(const O *o, void *key) {
     unsigned n;
     P *p;
     unsigned i;

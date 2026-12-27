@@ -82,9 +82,9 @@ void DirtPlumeEffect_Init(E *, void *, Ent *, void *, void *);
 extern char D_8033d618[];
 extern char D_8030b4f8[];
 extern char *sda_m7bd0;
-extern char *sda_m7c10;
-extern char *sda_m7c0c, *sda_m7c08, *sda_m7c04, *sda_m7c00, *sda_m7bfc, *sda_m7bf8, *sda_m7bf4, *sda_m7bf0, *sda_m7bec, *sda_m7be8,
-    *sda_m7be4, *sda_m7be0, *sda_m7bdc, *sda_m7bd8, *sda_m7bd4;
+char *sda_m7c10 = "DATA\\PARTICLES\\";
+extern char *sda_m7c08, *sda_m7c04, *sda_m7c00, *sda_m7bfc, *sda_m7bf8, *sda_m7bf4, *sda_m7bf0, *sda_m7bec, *sda_m7be8, *sda_m7be4, *sda_m7be0, *sda_m7bdc, *sda_m7bd8, *sda_m7bd4;
+char *sda_m7c0c = "dirt_plume_smallest_startup1.dat";
 static inline u32 bsw(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
 static inline u16 sw(u16 x) { return ((x >> 8) & 0xff) | ((x & 0xff) << 8); }
 static inline void S32(u32 *p) { *p = bsw(*p); }
@@ -181,3 +181,33 @@ extern "C" void DirtPlumePool_Init(O *o, int cnt, L *l) {
     o->startup[13] = &o->startups[13];
     o->startup[14] = &o->startups[14];
 }
+
+char *sda_m7c08 = "dirt_plume_smallest_startup2.dat";
+
+char *sda_m7c04 = "dirt_plume_smallest_startup3.dat";
+
+char *sda_m7c00 = "dirt_plume_small_startup1.dat";
+
+char *sda_m7bfc = "dirt_plume_small_startup2.dat";
+
+char *sda_m7bf8 = "dirt_plume_small_startup3.dat";
+
+char *sda_m7bf4 = "dirt_plume_medium_startup1.dat";
+
+char *sda_m7bf0 = "dirt_plume_medium_startup2.dat";
+
+char *sda_m7bec = "dirt_plume_medium_startup3.dat";
+
+char *sda_m7be8 = "dirt_plume_large_startup1.dat";
+
+char *sda_m7be4 = "dirt_plume_large_startup2.dat";
+
+char *sda_m7be0 = "dirt_plume_large_startup3.dat";
+
+char *sda_m7bdc = "dirt_plume_biggest_startup1.dat";
+
+char *sda_m7bd8 = "dirt_plume_biggest_startup2.dat";
+
+char *sda_m7bd4 = "dirt_plume_biggest_startup3.dat";
+
+char *sda_m7bd0 = "app_dirt";

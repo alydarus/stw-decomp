@@ -54,7 +54,7 @@ struct EntityManager {
     char p0[0x3c];
     int names;
 };
-extern "C" Ent_KEY_SEQUENCE *fn_8026ce94(EntityManager *self, Record **argp) {
+extern "C" Ent_KEY_SEQUENCE *EntLoad_KEY_SEQUENCE(EntityManager *self, Record **argp) {
     Record *s = *argp;
     Ent_KEY_SEQUENCE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_KEY_SEQUENCE;
     u32 i;

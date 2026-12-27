@@ -40,10 +40,10 @@ extern f32 sda_m8000;
 u32 EntityManager_first_pickup(EntityManager *m);
 u32 EntityManager_next_pickup(EntityManager *m, u32 it);
 Pickup *EntityManager_get_pickup(EntityManager *m, u32 it);
-Pickup *PowerTacticalModule_pick_pickup(PowerTacticalModule *m);
+Pickup *PickOrder__19PowerTacticalModuleFv(PowerTacticalModule *m);
 }
 
-Pickup *PowerTacticalModule_pick_pickup(PowerTacticalModule *m)
+Pickup *PickOrder__19PowerTacticalModuleFv(PowerTacticalModule *m)
 {
     PowerState *power = m->base.tactical.base.host->power;
     f32 best = 1e30f;

@@ -30,12 +30,19 @@ typedef struct Label {
 } Label;
 
 extern char D_80361bf8[];
-extern char D_802fa2b8[];
+/* texts of the shared header; they open the strings of this unit at 0x802fa2b8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[22] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+    "FRONT_END::open_section()\n", "WORLD\\fe.mtl", "WORLD", "text\\", "fake_int", "GC_HW2_Release_Prefix.h", "",
+    "Loading level %s\n", "EXIT", "fake_bool", "UI",
+};
 extern Screen *sda_m74e0;
 void TextManager_RemoveText(void *texts, int id, int font);
 int sprintf(char *, const char *, ...);
 void V3_Set(V4 *out, f32 x, f32 y, f32 z);
-void *fn_80100574(void *texts, int font);
+void *Texts_GetFont(void *texts, int font);
 int Font_PrintText(void *font, char *text, V4 *pos, Size *size, C4 *col, int align, int b, f32 scale, f32 d);
 
 extern const C4 sda2_m2118;
@@ -59,7 +66,7 @@ void Draw__12NumberWidgetFv(Label *l)
     if (!l->hidden) {
         if (l->shown != l->counter->value) release(l);
         if (l->text_id != -1) return;
-        sprintf(buf, D_802fa2b8 + 0x23c, l->counter->value);
+        sprintf(buf, "%d", l->counter->value);
         l->shown = l->counter->value;
         switch (l->font) {
         case 0:
@@ -94,17 +101,17 @@ void Draw__12NumberWidgetFv(Label *l)
         case 1:
         case 4:
         case 7:
-            l->text_id = Font_PrintText(fn_80100574(D_80361bf8, l->font), buf, &pos, &s, &c, 1, 2, font_height, 0.0f);
+            l->text_id = Font_PrintText(Texts_GetFont(D_80361bf8, l->font), buf, &pos, &s, &c, 1, 2, font_height, 0.0f);
             break;
         case 2:
         case 5:
         case 8:
-            l->text_id = Font_PrintText(fn_80100574(D_80361bf8, l->font), buf, &pos, &s, &c, 0, 2, font_height, 0.0f);
+            l->text_id = Font_PrintText(Texts_GetFont(D_80361bf8, l->font), buf, &pos, &s, &c, 0, 2, font_height, 0.0f);
             break;
         case 3:
         case 6:
         case 9:
-            l->text_id = Font_PrintText(fn_80100574(D_80361bf8, l->font), buf, &pos, &s, &c, 2, 2, font_height, 0.0f);
+            l->text_id = Font_PrintText(Texts_GetFont(D_80361bf8, l->font), buf, &pos, &s, &c, 2, 2, font_height, 0.0f);
             break;
         }
     } else {

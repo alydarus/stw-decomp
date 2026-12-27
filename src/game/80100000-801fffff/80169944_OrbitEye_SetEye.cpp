@@ -8,7 +8,7 @@ struct Vec4 {
 };
 struct Object { char p0[0x10]; Vec4 eye; int x20; Vec4 orbit_pos; };
 
-extern "C" void OrbitEye_SetEye(Object *o, const Vec4 *v) {
+extern "C" void SetEye__8OrbitEyeFRC4Vec4RC10FocusPointf(Object *o, const Vec4 *v) {
     f32 w, z, y, x;
     x = v->x;
     y = v->y;

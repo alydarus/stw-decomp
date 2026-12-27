@@ -13,7 +13,7 @@ extern Gl *g_69c0;
 struct TB { Ent *e; char pad[0x10]; };
 extern TB tbl;
 extern "C" u8 Entity_is_enabled(S *);
-extern "C" void fn_80066840(S *);
+extern "C" void Entity_add_to_update_list(S *);
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void SoundSystem_PlayAt(int, float *, int);
@@ -26,7 +26,7 @@ extern "C" void Trigger__18Ent_FLAMMABLE_AREAFP15EntityInterface(S *s) {
         if (!s->b1c || s->b7c) {
             if (s->b7c) {
                 s->v70 = 0.0f;
-                fn_80066840(s);
+                Entity_add_to_update_list(s);
             } else {
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m58), 1);
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m5c), 1);
@@ -49,7 +49,7 @@ extern "C" void Trigger__18Ent_FLAMMABLE_AREAFP15EntityInterface(S *s) {
                 }
                 s->v70 = 0.0f;
                 s->b7c = 0;
-                fn_80066840(s);
+                Entity_add_to_update_list(s);
             }
         }
     }

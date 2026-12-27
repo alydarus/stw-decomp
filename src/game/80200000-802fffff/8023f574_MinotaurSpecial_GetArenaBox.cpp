@@ -25,7 +25,7 @@ static f32 D_80448284[8];      /* +0x9c output box */
 extern f32 D_80448234[4], D_80448244[4], D_80448284[8];
 #endif
 extern "C" {
-extern f32 D_80478058;
+f32 D_80478058 = 8.0f;
 extern f32 sda2_m36e0;
 void MinotaurSpecial_GetArenaBox(V4 *o);
 }

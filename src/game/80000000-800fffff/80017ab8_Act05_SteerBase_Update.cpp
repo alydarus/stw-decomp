@@ -27,7 +27,7 @@ struct Act05_SteerBase : Activity {
     void Update();
 };
 extern "C" double atan2(double, double);
-extern "C" float sda_m8000;
+extern "C" float sda_m8000 = 50.0f;
 extern "C" float D_80360434[];
 /* returns whether the owner now has the wanted direction (the DOL tests the low byte, 0x80017d78) */
 extern "C" u8 Character_TurnBy(Character *, float, float);

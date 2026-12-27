@@ -1,6 +1,6 @@
 /* Ent_MEDUSA_BLAST_HitBody @ 800991d4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra; review and fixes: GPT-6.3 Astra) */
 /* Field names: blast_time, radius: 80099928 sets +0x38 to the start plus MedusaBeamEffect_GetBlastDelay and passes +0x44 as the range */
-/* Reaction of a body to a hit, by mode: 2 shakes it (fn_80020ed4, or fn_80020bdc for the other branch),
+/* Reaction of a body to a hit, by mode: 2 shakes it (Activities_StartImpactInAirAtWithVelocity, or Activities_StartImpactAnimAt for the other branch),
    1 hands it to Character_KillToStone, 0 makes it flinch at random or posts a message to its brain (+0x548).
    Evidence:
    - fn_80206100 forwards r3 (8020610c, 8007c198/b4) and returns f1 (8007c1d0, 800996b8..c4).
@@ -20,7 +20,7 @@
    - float constants checked in the DOL .sdata2: 0.2, 0.0, 10, 5, 12, 0.75, 0.3, 0.6 (single), 0.5, 3.0, 0.0 (double).
    - bit fields are named by mask (m80 = most significant bit, as MWCC packs them).
    ORIGINAL READS AN UNSET VALUE (CONTRIBUTING "Unset reads"): only shake[0..2] are written; the array reaches
-   fn_80020ed4 at 80099544..4c, then 800aecc4 and 800aedc0. 800aee1c puts it in r27 and 800af358 reads shake[3].
+   Activities_StartImpactInAirAtWithVelocity at 80099544..4c, then 800aecc4 and 800aedc0. 800aee1c puts it in r27 and 800af358 reads shake[3].
    ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose, it is what both binaries do): when all ten ring slots are busy the
    post calls the diagnostic 8007bad8 and the stub 8007bb7c, which returns (li r3,1; blr), then sets the slot
    pointer to null and still makes the three stores through it (DOL 8009936c..80 and 80099888..9c, one per inlined
@@ -57,12 +57,12 @@ extern u8 sda_m7068[2];
 f32 Rng_float(int *seed);
 void SteeringHelper_look_at(void *, Hit *, f32);
 void TargetModule_suspend(void *);
-void fn_80020ed4(ActivitySlot *, const V4 &, f32 *, int);
-void fn_80020bdc(ActivitySlot *, const V4 &, int);
+void Activities_StartImpactInAirAtWithVelocity(ActivitySlot *, const V4 &, f32 *, int);
+void Activities_StartImpactAnimAt(ActivitySlot *, const V4 &, int);
 void Character_KillToStone(Character *, Hit *, f32, f32);
 void Activities_StartRunScared(ActivitySlot *, const V4 &, f32, f32);
 void Debug_Printf(const char *, ...);
-s32 fn_8007bb7c(void);
+s32 Debug_FlushPrint_stub(void);
 }
 
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4638
@@ -124,7 +124,7 @@ static inline void tell(Hit *h, Character *b) {
             if (++at == 10) at = 0;
         } while (at != first);
         Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         m = 0; /* ring full: the original stores through the null slot below (see header) */
     post:
         m->arg.blast = (struct BlastEntity *)(h);
@@ -181,9 +181,9 @@ extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Character *b, int mode, f32 ran
             rx->data.flags.half.f4 = 1;
             b->activity.data.flags.half.f11 = 1;
             if (t > 0.75f || b->flags234.b0)
-                fn_80020ed4(&b->activity, h->v20, shake, 1);
+                Activities_StartImpactInAirAtWithVelocity(&b->activity, h->v20, shake, 1);
             else
-                fn_80020bdc(rx, h->v20, 2);
+                Activities_StartImpactAnimAt(rx, h->v20, 2);
         }
         return;
     }
@@ -207,3 +207,10 @@ extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Character *b, int mode, f32 ran
             tell(h, b);
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

@@ -35,8 +35,11 @@ void PtrArray_Alloc_character(void *, int, const char *);
 
 struct F12 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; F12() : a0(1), a1(1) {} };
 struct V3 { f32 x, y, z; void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
-struct EntityBase { virtual void v0(); };
+#include "include/shared/entity_base.h"
 struct EntityInterface : EntityBase {
+    virtual int vm2();
+    virtual ~EntityInterface();
+#include "include/shared/entity_interface_slots.h"
     s16 x4, x6; int x8, xc; s16 x10; F12 f12; u8 p13; f32 x14, x18, x1c; f32 p20; f32 x24, x28, x2c; f32 p30; V3 x34; f32 p40; u8 x44; u8 p45[3];
     EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0), x14(0.0f), x18(0.0f), x1c(0.0f), x44(1) { x24 = 0.0f; x28 = 0.0f; x2c = 0.0f; x34.x = 0.0f; x34.y = -30.0f; x34.z = 0.0f; }
 };
@@ -53,8 +56,8 @@ struct S450b {
 };
 struct S450 : S450b {
     u16 p74; H76 f76;
-    char p78[0x8c - 0x78]; int owner, target; s8 slot; char p95[0xa8 - 0x95]; s16 goal_region; u8 last_point, has_goal, xac; u8 pad; f32 xb0; u8 post_set; char pb5[0xcc - 0xb5];
-    S450() : owner(0), target(0), slot(-1), goal_region(-2), last_point(0), has_goal(0), xac(1), xb0(0.0f) {}
+    char p78[0x8c - 0x78]; int owner, target; s8 slot; char p95[0xa8 - 0x95]; s16 goal_region; u8 last_point, has_goal, pass_by_radius; u8 pad; f32 unread_b0; u8 post_set; char pb5[0xcc - 0xb5];
+    S450() : owner(0), target(0), slot(-1), goal_region(-2), last_point(0), has_goal(0), pass_by_radius(1), unread_b0(0.0f) {}
 };
 struct M564 {
     int a, b; F8 f0, f1; u8 p[2];
@@ -65,6 +68,7 @@ struct M5f4 { char p[8]; };
 struct Own { void *o; int a, b, c; };
 struct Me40 { char p[0x2c]; };
 struct Character : EntityInterface {
+    virtual ~Character();
     Q48 sin_yaw;
     char p58[0x68 - 0x58];
     M44 xform;
@@ -86,7 +90,7 @@ struct Character : EntityInterface {
     F8 f239;
     F8 f23a;
     F8 f23b;
-    f32 x23c;
+    f32 nearness_unread;
     u8 hang_time;
     char p241[0x24c - 0x241];
     char m24c[0x2d8 - 0x24c];
@@ -112,7 +116,7 @@ struct Character : EntityInterface {
     int order_next;
     int combat_mgr;
     int input_order;
-    int x550;
+    int order_unused;
     char p554[0x560 - 0x554];
     int reaction_table;
     M564 m564;
@@ -292,9 +296,9 @@ Character::Character() : char_type(0x55) {
     combat_mgr = 0;
     input_order = 0;
     reaction_table = 0;
-    x550 = 0;
+    order_unused = 0;
     m564.Reset();
-    x23c = -6.0f;
+    nearness_unread = -6.0f;
     m2d8.c = this;
     state30c = 0;
     sliding = 0;
@@ -345,8 +349,8 @@ SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, links, Shared
     AT(S450b, self, Shared_PathBody, x70));
 SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, goal_area) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, owner, Shared_PathBody, owner) &&
     AT(S450, target, Shared_PathBody, target) && AT(S450, slot, Shared_PathBody, slot) && AT(S450, goal_region, Shared_PathBody, goal_region) &&
-    AT(S450, last_point, Shared_PathBody, last_point) && AT(S450, has_goal, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
-    AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, post_set, Shared_PathBody, post_set) &&
+    AT(S450, last_point, Shared_PathBody, last_point) && AT(S450, has_goal, Shared_PathBody, has_goal) && AT(S450, pass_by_radius, Shared_PathBody, pass_by_radius) &&
+    AT(S450, pad, Shared_PathBody, xad) && AT(S450, unread_b0, Shared_PathBody, unread_b0) && AT(S450, post_set, Shared_PathBody, post_set) &&
     sizeof(S450) == sizeof(Shared_PathBody));
 SAME_LAYOUT(Own, AT(Own, o, Shared_CellLink, self) && AT(Own, a, Shared_CellLink, cell) && AT(Own, b, Shared_CellLink, prev) &&
     AT(Own, c, Shared_CellLink, next) && sizeof(Own) == sizeof(Shared_CellLink));
@@ -355,14 +359,14 @@ SAME_LAYOUT(Character, AT(Character, sin_yaw, Shared_Character, sin_yaw) && AT(C
     AT(Character, m0e0, Shared_Character, anim) && AT(Character, alliance_group, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
     AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) && AT(Character, f236, Shared_Character, flags236) &&
     AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) &&
-    AT(Character, f23b, Shared_Character, flags23b) && AT(Character, x23c, Shared_Character, x23c) && AT(Character, hang_time, Shared_Character, hang_time) &&
+    AT(Character, f23b, Shared_Character, flags23b) && AT(Character, nearness_unread, Shared_Character, nearness_unread) && AT(Character, hang_time, Shared_Character, hang_time) &&
     AT(Character, m24c, Shared_Character, activity) && AT(Character, m2d8, Shared_Character, walk_activity) && AT(Character, f308, Shared_Character, flags308) &&
     AT(Character, state30c, Shared_Character, state30c) && AT(Character, m310, Shared_Character, health) && AT(Character, m450, Shared_Character, path) &&
     AT(Character, crowd_key, Shared_Character, crowd_key) && AT(Character, crowd, Shared_Character, crowd) && AT(Character, chain_self, Shared_Character, chain_self) &&
     AT(Character, prev_in_crowd, Shared_Character, prev_in_crowd) && AT(Character, next_in_crowd, Shared_Character, next_in_crowd) && AT(Character, queue_count, Shared_Character, queue_count) &&
     AT(Character, queue, Shared_Character, queue) && AT(Character, queue_room, Shared_Character, queue_room) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
-    AT(Character, input_order, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) && AT(Character, reaction_table, Shared_Character, reaction_table) &&
+    AT(Character, input_order, Shared_Character, input_order) && AT(Character, order_unused, Shared_Character, order_unused) && AT(Character, reaction_table, Shared_Character, reaction_table) &&
     AT(Character, m564, Shared_Character, ladder) && AT(Character, m570, Shared_Character, nearby) && AT(Character, m578, Shared_Character, nearby_dist2) &&
     AT(Character, nearby_count, Shared_Character, nearby_count) && AT(Character, nearby_max, Shared_Character, nearby_max) && AT(Character, m588, Shared_Character, enemies) &&
     AT(Character, m590, Shared_Character, enemy_dist2) && AT(Character, enemy_count, Shared_Character, enemy_count) && AT(Character, enemy_max, Shared_Character, enemy_max) &&

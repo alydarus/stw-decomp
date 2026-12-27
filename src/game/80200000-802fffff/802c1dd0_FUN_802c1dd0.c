@@ -3,7 +3,7 @@
    is bUseSerialIO. */
 #include "match/ctx.h"
 
-extern u8 D_804766E0[];    /* unsized: the DOL addresses it in full (lis/addi), not through r13 */
+u8 D_804766E0[8];    /* unsized: the DOL addresses it in full (lis/addi), not through r13 */
 
 u8 GetUseSerialIO(void) {
     return D_804766E0[0];

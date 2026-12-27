@@ -15,7 +15,7 @@
 
 struct Pool { int x0, x4; int count; Ent *ents; Ent **live; };
 
-extern "C" void AresFirePool_Stop(Pool *o, int k);
+extern "C" void Stop__12AresFirePoolFi(Pool *o, int k);
 
 static inline void free_ent(Pool *o, int k, int first)
 {
@@ -34,7 +34,7 @@ static inline void free_ent(Pool *o, int k, int first)
     }
 }
 
-void AresFirePool_Stop(Pool *o, int k)
+void Stop__12AresFirePoolFi(Pool *o, int k)
 {
     free_ent(o, k, 0);
 }

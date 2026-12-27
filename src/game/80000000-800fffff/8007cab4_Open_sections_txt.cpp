@@ -70,3 +70,8 @@ extern "C" void Open_sections_txt(void) {
     PackedFile f11;
     OpenFile(&f11, "data/sections.txt");
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "gendata.pak",
+};

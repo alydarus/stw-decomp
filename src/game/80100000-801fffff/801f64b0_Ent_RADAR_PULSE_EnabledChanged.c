@@ -22,9 +22,9 @@ extern char D_8035b330[];
 extern Hud *sda_m7504;
 extern u8 Entity_is_enabled_with_parents(O *);
 extern void *EntityManager_get_entity_mapped(char *, int);
-extern void fn_800c8edc(char *, void *);
-extern void fn_800c8f38(char *, void *);
-extern void fn_80066840(O *);
+extern void Radar_StartPulse(char *, void *);
+extern void Radar_StopPulse(char *, void *);
+extern void Entity_add_to_update_list(O *);
 extern void Entity_remove_from_update_list(O *);
 void EnabledChanged__15Ent_RADAR_PULSEFv(O *o) {
     unsigned i;
@@ -37,16 +37,16 @@ void EnabledChanged__15Ent_RADAR_PULSEFv(O *o) {
             v = o->times[i];
             if (v != k) {
                 o->timers[i] = D_80360434.x0 + v;
-                fn_800c8edc(sda_m7504->radar, p);
-                fn_80066840(o);
+                Radar_StartPulse(sda_m7504->radar, p);
+                Entity_add_to_update_list(o);
             } else {
-                fn_800c8edc(sda_m7504->radar, p);
+                Radar_StartPulse(sda_m7504->radar, p);
             }
         }
     } else {
         for (i = 0; i < o->count; i++) {
             p = EntityManager_get_entity_mapped(D_8035b330, o->targets[i]);
-            fn_800c8f38(sda_m7504->radar, p);
+            Radar_StopPulse(sda_m7504->radar, p);
             Entity_remove_from_update_list(o);
         }
     }

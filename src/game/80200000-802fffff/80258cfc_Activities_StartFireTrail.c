@@ -6,7 +6,7 @@
 void Activities_Destroy(ActivitySlot *);
 void *Actc8_FireTrail_ctor(void *, void *, void *);
 void *Activities_placement_new(M2C_UNK, ActivitySlot *);
-void fn_80022bb8(ActivitySlot *, int);
+void Activity_OnStarted_stub(ActivitySlot *, int);
 
 void Activities_StartFireTrail(ActivitySlot *arg0, void *arg1) {
     void *temp_r3;
@@ -16,5 +16,5 @@ void Activities_StartFireTrail(ActivitySlot *arg0, void *arg1) {
     if (temp_r3 != 0U) {
         Actc8_FireTrail_ctor(temp_r3, arg0->character, arg1);
     }
-    fn_80022bb8(arg0, 0);
+    Activity_OnStarted_stub(arg0, 0);
 }

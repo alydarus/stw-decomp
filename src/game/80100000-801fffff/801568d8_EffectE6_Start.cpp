@@ -21,7 +21,7 @@ struct Effect {    /* vtable 0x803250D4 */
     Effect *next;
 };
 /* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
-extern "C" u8 fn_80264810(SoundVoice *);    /* SoundStream_is_active */
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);    /* SoundStream_is_active */
 extern "C" {
 extern SoundTable sda_m6e00;
 extern int sda_m6630;    /* random number state */
@@ -52,6 +52,6 @@ static inline void Play(C_80324fe4 *o, const Vec4 &pos, void * owner, SoundTable
     }
     if (o->next) o->next->v14(pos, owner);
 }
-extern "C" void EffectE6_Start(C_80324fe4 *o, const Vec4 &pos, void *owner) {
+extern "C" void Start__8EffectE6FRC4Vec4Pv(C_80324fe4 *o, const Vec4 &pos, void *owner) {
     Play(o, pos, owner, &sda_m6e00);
 }

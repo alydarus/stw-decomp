@@ -4,7 +4,7 @@
 void MeleeModule_run_state(MeleeModule *);
 void MeleeModule_read_notes(MeleeModule *);
 
-void fn_80142698(MeleeModule *m) {
+void MeleeModule_update(MeleeModule *m) {
     f32 t;
     u8 answer;
     CombatManager *c2;

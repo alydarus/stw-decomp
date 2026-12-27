@@ -10,9 +10,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct RGBA { u8 r, g, b, a; };
-extern signed char sda13_m75f4;
-extern u32 sda13_m75f8;
-extern RGBA sda2_m7340;
+signed char sda13_m75f4;
+u32 sda13_m75f8;
+extern const RGBA sda2_m7340 = { 0, 0, 0, 255 };
 struct ActiveCharacters { char p[8]; Character *characters; char pc[4]; u32 count; void think(); };
 extern "C" void Character_think(Character *);
 extern "C" void Profiler_Mark(RGBA *, int);

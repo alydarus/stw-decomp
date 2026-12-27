@@ -104,3 +104,180 @@ DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
     o->group = a;
     return o;
 }
+
+/* the folder of the model of each character type; the order is that of the names at 8031ca1c */
+char D_80318280[85][64] = {
+    "DATA\\CHR_MDLS\\SPARTAN\\",       /*  0 Sparky */
+    "DATA\\CHR_MDLS\\HYDRA\\DGHTR\\",  /*  1 Hydra */
+    "DATA\\CHR_MDLS\\RMN_ARCH\\",      /*  2 Roman Archer */
+    "DATA\\CHR_MDLS\\RMN_GRNT\\",      /*  3 Roman Grunt */
+    "DATA\\CHR_MDLS\\RMN_HGNT\\",      /*  4 Roman Heavy Grunt */
+    "DATA\\CHR_MDLS\\RMN_CENT\\",      /*  5 Roman Centurion */
+    "DATA\\CHR_MDLS\\PRA_LGNY\\",      /*  6 Praetorian Legionary */
+    "DATA\\CHR_MDLS\\PRA_ASSN\\",      /*  7 Praetorian Assassin */
+    "DATA\\CHR_MDLS\\SPT_HOPL\\",      /*  8 Spartan Hoplite */
+    "DATA\\CHR_MDLS\\MINOTAUR\\",      /*  9 Minotaur */
+    "DATA\\CHR_MDLS\\CYCLOPS\\",       /* 10 Cyclops */
+    "DATA\\CHR_MDLS\\SPT_SWRD\\",      /* 11 Spartan Swordsman */
+    "DATA\\CHR_MDLS\\ATH_ARCH\\",      /* 12 Athenian Archer */
+    "DATA\\CHR_MDLS\\BAR_WARR\\",      /* 13 Barbarian Warrior */
+    "DATA\\CHR_MDLS\\CASTOR\\",        /* 14 Castor */
+    "DATA\\CHR_MDLS\\POLLUX\\",        /* 15 Pollux */
+    "DATA\\CHR_MDLS\\CRASSUS\\",       /* 16 Crassus */
+    "DATA\\CHR_MDLS\\SEJANUS\\",       /* 17 Sejanus */
+    "DATA\\CHR_MDLS\\LEONIDAS\\",      /* 18 Leonidas */
+    "NOT IN USE",                      /* 19 Spartan Commander */
+    "DATA\\CHR_MDLS\\SKL_WARR\\",      /* 20 Skeleton Warrior */
+    "DATA\\CHR_MDLS\\RMN_GRNT\\ZOMBIE\\", /* 21 Roman Zombie */
+    "DATA\\CHR_MDLS\\STONE\\",         /* 22 Stoned Character */
+    "DATA\\CHR_MDLS\\CIV_MAN\\",       /* 23 Prisoner Man */
+    "DATA\\CHR_MDLS\\CIV_WMAN\\",      /* 24 Prisoner Woman */
+    "DATA\\CHR_MDLS\\MEDUSA\\",        /* 25 Medusa */
+    "DATA\\CHR_MDLS\\MEDUSA\\SNAKE\\", /* 26 Medusa Snake */
+    "DATA\\CHR_MDLS\\PRA_ARCH\\",      /* 27 Praetorian Archer */
+    "DATA\\CHR_MDLS\\PRA_GRNT\\",      /* 28 Praetorian Grunt */
+    "DATA\\CHR_MDLS\\RMN_HGNT\\SNOW\\", /* 29 Roman Heavy Grunt (Snow) */
+    "DATA\\CHR_MDLS\\RMN_CENT\\SNOW\\", /* 30 Roman Centurion (Snow) */
+    "DATA\\CHR_MDLS\\RMN_PRIE\\",      /* 31 Roman Priest */
+    "DATA\\CHR_MDLS\\BURNT\\",         /* 32 Burnt Corpse */
+    "DATA\\CHR_MDLS\\CIV_MAN\\",       /* 33 Civilian Man */
+    "DATA\\CHR_MDLS\\CIV_WMAN\\",      /* 34 Civilian Woman */
+    "DATA\\CHR_MDLS\\BAR_AXTH\\",      /* 35 Barbarian Axe-Thrower */
+    "DATA\\CHR_MDLS\\BAR_BSRK\\",      /* 36 Barbarian Berserker */
+    "DATA\\CHR_MDLS\\BAR_GHUL\\",      /* 37 Barbarian Ghoul */
+    "DATA\\CHR_MDLS\\HYDRA\\MOTHR\\HEAD\\", /* 38 Amazon Huntress */
+    "DATA\\CHR_MDLS\\HYDRA\\MOTHR\\NECK\\", /* 39 Amazon Warrior */
+    "DATA\\CHR_MDLS\\SKL_ARCH\\",      /* 40 Skeleton Archer */
+    "DATA\\CHR_MDLS\\PRA_CARN\\",      /* 41 Praetorian Carnifex */
+    "DATA\\CHR_MDLS\\PRA_INFR\\",      /* 42 Praetorian Infernus */
+    "DATA\\CHR_MDLS\\GLD_GRNT\\",      /* 43 Gladiator - Grunt */
+    "DATA\\CHR_MDLS\\GLD_RNGD\\",      /* 44 Gladiator - Ranged */
+    "DATA\\CHR_MDLS\\GLD_HEAV\\",      /* 45 Gladiator - Heavy */
+    "DATA\\CHR_MDLS\\GIG_WARR\\",      /* 46 Gigantes Warrior */
+    "DATA\\CHR_MDLS\\GIG_BOSS\\",      /* 47 Gigantes Boss */
+    "DATA\\CHR_MDLS\\GIG_PET\\",       /* 48 Gigantes Pet */
+    "DATA\\CHR_MDLS\\TIBERIUS\\",      /* 49 Tiberius */
+    "DATA\\CHR_MDLS\\ARCHIMDS\\",      /* 50 Archimedes */
+    "DATA\\CHR_MDLS\\SEJANUS\\UNDEAD\\", /* 51 Sejanus - Undead */
+    "DATA\\CHR_MDLS\\MARS\\",          /* 52 Ares */
+    "DATA\\CHR_MDLS\\BEOWULF\\",       /* 53 Beowulf */
+    "NOT IN USE",                      /* 54 Hippolyta */
+    "DATA\\CHR_MDLS\\ELEKTRA\\",       /* 55 Elektra */
+    "DATA\\CHR_MDLS\\NEMESIS\\",       /* 56 Nemesis */
+    "DATA\\CHR_MDLS\\LADON\\",         /* 57 Ladon */
+    "NOT IN USE",                      /* 58 Typhon */
+    "NOT IN USE",                      /* 59 Harpy */
+    "DATA\\CHR_MDLS\\SPT_SGNT\\",      /* 60 Spartan Sergeant */
+    "DATA\\CHR_MDLS\\RMN_GRNT\\ELITE\\", /* 61 Roman Grunt (Elite) */
+    "NOT IN USE",                      /* 62 Roman Heavy Grunt (Elite) */
+    "DATA\\CHR_MDLS\\DUMMY\\",         /* 63 Dummy Collision */
+    "NOT IN USE",                      /* 64 Roman Centurion (Elite) */
+    "NOT IN USE",                      /* 65 Roman Centurion (Zombie) */
+    "DATA\\CHR_MDLS\\PRA_CENT\\",      /* 66 Praetorian Centurion */
+    "DATA\\CHR_MDLS\\HYDRA\\MOTHR\\",  /* 67 Hydra Mother Head */
+    "DATA\\CHR_MDLS\\HYDRA\\DGHTR\\NECK\\", /* 68 Hydra Headless Neck */
+    "DATA\\CHR_MDLS\\HYDRA\\DGHTR\\HEAD\\", /* 69 Hydra Decapitated Head */
+    "DATA\\CHR_MDLS\\BAR_WARR\\VER_B\\", /* 70 Barbarian Warrion (ver2) */
+    "DATA\\CHR_MDLS\\BAR_WARR\\VER_C\\", /* 71 barbarian Warrior (ver3) */
+    "DATA\\CHR_MDLS\\DUMMY\\",         /* 72 Dummy Collision NBT */
+    "DATA\\CHR_MDLS\\SPT_ELTE\\",      /* 73 Spartan Elite */
+    "DATA\\CHR_MDLS\\CIV_MAN\\ATHENIAN\\", /* 74 Civ Man (Athenian) */
+    "DATA\\CHR_MDLS\\CIV_WMAN\\ATHENIAN\\", /* 75 Civ Woman (Athenian) */
+    "DATA\\CHR_MDLS\\TALOS\\",         /* 76 Talos */
+    "DATA\\CHR_MDLS\\SPT_SAPR\\",      /* 77 Spartan Sapper */
+    "DATA\\CHR_MDLS\\POLLUX\\ZOMBIE\\", /* 78 Pollux (Zombie) */
+    "DATA\\CHR_MDLS\\RMN_GRNT\\WEAK\\", /* 79 Roman Grunt (Weak) */
+    "",                                /* 80 Spartan (with Sword) */
+    "",                                /* 81 Spartan (with Dagger) */
+    "",                                /* 82 Spartan (with Spear) */
+    "",                                /* 83 Spartan (with Axe) */
+    "",                                /* 84 Spartan (with 2Swords) */
+};
+/* the short name of each type, which the file names of its model begin with */
+char D_803197c0[85][64] = {
+    "SPATN",                           /*  0 Sparky */
+    "HYDRA",                           /*  1 Hydra */
+    "RARCH",                           /*  2 Roman Archer */
+    "RGRT",                            /*  3 Roman Grunt */
+    "HRGRT",                           /*  4 Roman Heavy Grunt */
+    "RCENT",                           /*  5 Roman Centurion */
+    "P_LGN",                           /*  6 Praetorian Legionary */
+    "P_ASN",                           /*  7 Praetorian Assassin */
+    "SHOPL",                           /*  8 Spartan Hoplite */
+    "MINO",                            /*  9 Minotaur */
+    "CYCLP",                           /* 10 Cyclops */
+    "SSWRD",                           /* 11 Spartan Swordsman */
+    "AARCH",                           /* 12 Athenian Archer */
+    "BWARR",                           /* 13 Barbarian Warrior */
+    "CASTR",                           /* 14 Castor */
+    "POLLX",                           /* 15 Pollux */
+    "CRSUS",                           /* 16 Crassus */
+    "SEJNS",                           /* 17 Sejanus */
+    "LNIDS",                           /* 18 Leonidas */
+    "NIU",                             /* 19 Spartan Commander */
+    "SKWAR",                           /* 20 Skeleton Warrior */
+    "RGRT",                            /* 21 Roman Zombie */
+    "STONE",                           /* 22 Stoned Character */
+    "MAN",                             /* 23 Prisoner Man */
+    "WOMAN",                           /* 24 Prisoner Woman */
+    "MDUSA",                           /* 25 Medusa */
+    "SNAKE",                           /* 26 Medusa Snake */
+    "PARCH",                           /* 27 Praetorian Archer */
+    "PGRT",                            /* 28 Praetorian Grunt */
+    "HRGRT",                           /* 29 Roman Heavy Grunt (Snow) */
+    "RCENT",                           /* 30 Roman Centurion (Snow) */
+    "RPRST",                           /* 31 Roman Priest */
+    "BURNT",                           /* 32 Burnt Corpse */
+    "MAN",                             /* 33 Civilian Man */
+    "WOMAN",                           /* 34 Civilian Woman */
+    "AXTHR",                           /* 35 Barbarian Axe-Thrower */
+    "BSERK",                           /* 36 Barbarian Berserker */
+    "GHOUL",                           /* 37 Barbarian Ghoul */
+    "HYDRA",                           /* 38 Amazon Huntress */
+    "HYDRA",                           /* 39 Amazon Warrior */
+    "SKARC",                           /* 40 Skeleton Archer */
+    "P_CRN",                           /* 41 Praetorian Carnifex */
+    "P_INF",                           /* 42 Praetorian Infernus */
+    "GGRT",                            /* 43 Gladiator - Grunt */
+    "GRNGD",                           /* 44 Gladiator - Ranged */
+    "GHEAV",                           /* 45 Gladiator - Heavy */
+    "GWARR",                           /* 46 Gigantes Warrior */
+    "GBOSS",                           /* 47 Gigantes Boss */
+    "GWARR",                           /* 48 Gigantes Pet */
+    "TIBERIUS",                        /* 49 Tiberius */
+    "ARCHI",                           /* 50 Archimedes */
+    "UDSEJ",                           /* 51 Sejanus - Undead */
+    "MARS",                            /* 52 Ares */
+    "BWULF",                           /* 53 Beowulf */
+    "NIU",                             /* 54 Hippolyta */
+    "ELKTR",                           /* 55 Elektra */
+    "NMSIS",                           /* 56 Nemesis */
+    "LADON",                           /* 57 Ladon */
+    "NIU",                             /* 58 Typhon */
+    "NIU",                             /* 59 Harpy */
+    "SSGNT",                           /* 60 Spartan Sergeant */
+    "RGRT",                            /* 61 Roman Grunt (Elite) */
+    "NIU",                             /* 62 Roman Heavy Grunt (Elite) */
+    "DUMMY",                           /* 63 Dummy Collision */
+    "NIU",                             /* 64 Roman Centurion (Elite) */
+    "RCENT",                           /* 65 Roman Centurion (Zombie) */
+    "NIU",                             /* 66 Praetorian Centurion */
+    "HYDRA",                           /* 67 Hydra Mother Head */
+    "HYDRA",                           /* 68 Hydra Headless Neck */
+    "HYDRA",                           /* 69 Hydra Decapitated Head */
+    "BWARR",                           /* 70 Barbarian Warrion (ver2) */
+    "BWARR",                           /* 71 barbarian Warrior (ver3) */
+    "DUMMY",                           /* 72 Dummy Collision NBT */
+    "SELTE",                           /* 73 Spartan Elite */
+    "MAN",                             /* 74 Civ Man (Athenian) */
+    "WOMAN",                           /* 75 Civ Woman (Athenian) */
+    "TALOS",                           /* 76 Talos */
+    "SSAPR",                           /* 77 Spartan Sapper */
+    "POLLX",                           /* 78 Pollux (Zombie) */
+    "RGRT",                            /* 79 Roman Grunt (Weak) */
+    "",                                /* 80 Spartan (with Sword) */
+    "",                                /* 81 Spartan (with Dagger) */
+    "",                                /* 82 Spartan (with Spear) */
+    "",                                /* 83 Spartan (with Axe) */
+    "",                                /* 84 Spartan (with 2Swords) */
+};

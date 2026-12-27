@@ -41,7 +41,7 @@ extern void AnimClip_SumRootMotion(G *, f32 *, int, int);
 extern f32 fabsf_ptr(void *);
 extern void AssassinTacticalModule_dodge(T *, int, int);
 extern void Debug_Printf(const char *, ...);
-extern void fn_8007bb7c(void);
+extern void Debug_FlushPrint_stub(void);
 static inline void rel(S *o, int st) {
     int i;
     for (i = 0; i < 10; i++) {
@@ -71,7 +71,7 @@ static inline E *push2(S *s, int st) {
         if (h == 10) h = 0;
     } while (h != h0);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 static inline E *push(B *b, int st) {

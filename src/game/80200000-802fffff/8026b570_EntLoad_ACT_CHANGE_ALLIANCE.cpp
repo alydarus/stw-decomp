@@ -16,7 +16,7 @@ extern char D_8033e328[];
 
 int Ent_ACT_CHANGE_ALLIANCE_init(void *, s32, u8, s32);
 
-void *fn_8026b570(EntLoader *manager, LoadContext *context) {
+void *EntLoad_ACT_CHANGE_ALLIANCE(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 

@@ -18,10 +18,18 @@ struct Matrix {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
+/* EFFECT_MODEL_DTOR_IN_PLACE: for a source with the destructor of a derived class, where the compiler puts the two base destructors in place */
+#ifdef EFFECT_MODEL_DTOR_IN_PLACE
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
+#define EFFECT_MODEL_DTOR {}
+#else
+#define EFFECT_MODEL_DTOR ;
+#endif
 struct StaticModel {
     int x0, x4;
     StaticModel() { x0 = 0; }
-    virtual ~StaticModel();
+    virtual ~StaticModel() EFFECT_MODEL_DTOR
 };
 struct StaticModelInstance : StaticModel {
     Colour colour;
@@ -35,7 +43,7 @@ struct StaticModelInstance : StaticModel {
         colour.b = 0xff;
         colour.a = 0xff;
     }
-    virtual ~StaticModelInstance();
+    virtual ~StaticModelInstance() EFFECT_MODEL_DTOR
 };
 
 #endif

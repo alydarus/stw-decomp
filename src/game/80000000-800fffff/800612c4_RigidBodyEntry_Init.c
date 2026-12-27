@@ -25,7 +25,7 @@ typedef struct StaticModel StaticModel;
 typedef struct RigidBodyEntry { char *name; StaticModel *model; unsigned modelIndex; unsigned xc; } RigidBodyEntry;
 extern int strlen(const char *);
 extern char *strcpy(char *, const char *);
-extern char D_80316CA0[];
+char D_80316CA0[] = "flipbook.cpp";
 extern void *Memory_Alloc(int, char *, const char *, int, int);
 void RigidBodyEntry_Init(RigidBodyEntry *entry, char *name, StaticModel *model, unsigned modelIndex, unsigned c) {
     int n = strlen(name) + 1;

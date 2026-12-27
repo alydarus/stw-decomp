@@ -10,11 +10,18 @@ typedef struct Ent_MISSION_FAILED {
     const char *text;
 } Ent_MISSION_FAILED;
 
-void fn_8015f5c4(Effect **, const char *);
+void SoundHook_SetName_stub(Effect **, const char *);
 void Sound_BuildEffectList(const char *, Effect **, void *);
 
 void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *e, const char *text, void *unused) {
     e->text = text;
     Sound_BuildEffectList("MISSION_FAILED", &e->effect, 0);
-    fn_8015f5c4(&e->effect, "MISSION_FAILED");
+    SoundHook_SetName_stub(&e->effect, "MISSION_FAILED");
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

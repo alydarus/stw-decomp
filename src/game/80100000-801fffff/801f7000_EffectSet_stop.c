@@ -14,11 +14,11 @@ typedef struct EffectSet {
 
 struct Beam { u8 on; f32 x4; };
 
-void fn_801f7260(SejanusBomb *);
+void SejanusBomb_stop_fog(SejanusBomb *);
 void MissileVolley_stop(Throw *);
 
 void EffectSet_stop(EffectSet *set) {
-    fn_801f7260(set->x0);
+    SejanusBomb_stop_fog(set->x0);
     MissileVolley_stop(set->x4);
     set->x8->on = 0;
 }

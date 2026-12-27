@@ -3,6 +3,9 @@
  * table ends with -1. Their texts are the pool of this unit (8030432a to 80305cd8). */
 typedef struct NameId { const char *name; int id; } NameId;
 
+/* texts of the shared header; they open the strings of this unit at 0x803041b8 */
+#include "include/shared/pixel_format_names.h"
+
 /* what a character does */
 NameId D_80337770[54] = {
     { "ORDER_ATTACK", 0 },

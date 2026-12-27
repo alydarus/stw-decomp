@@ -7,6 +7,6 @@ typedef struct {
     u8 selectable;
 } Object_800d88d8;
 
-u8 MenuButton_IsSelectable(Object_800d88d8 *p) {
+u8 IsSelectable__10MenuButtonFv(Object_800d88d8 *p) {
     return p->selectable;
 }

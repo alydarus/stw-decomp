@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct D_80312e64 : Shared_Ent_ACT_MURDER { D_80312e64(int); };
+struct Ent_ACT_MURDER : Shared_Ent_ACT_MURDER { Ent_ACT_MURDER(int); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -18,7 +18,7 @@ char *EntLoad_ACT_MURDER(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = (Record *)context->record;
-    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80312e64(record->target_id);
+    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_MURDER(record->target_id);
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     return entity;

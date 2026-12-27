@@ -6,7 +6,7 @@
 struct PowerGuard { char p0[0x1d]; unsigned char guard; };    /* PowerState +0x1d (power_state.h) */
 extern "C" void Character_TakeOutBow(Character *);
 extern "C" void Character_SetHeldMissile(Character *, int);
-extern "C" void Activity_BowStance_AnimEnded(Activity *a) {
+extern "C" void AnimEnded__18Activity_BowStanceFv(Activity *a) {
     Character *o = a->owner;
     switch (o->anim.clip_id) {
     case 0x6b:

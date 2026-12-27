@@ -10,9 +10,11 @@ typedef unsigned int u32;
 typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 texture; u16 cell_width; u16 cell_height; char p1a[2]; } Rec;    /* as in 80243b78 */
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char p0[4]; u8 count; u8 x5; char p6[2]; void *effects; void *slots; char sprites[0x1c]; Rec sprite; } O;
-extern char *sda13_m7e58;
+/* texts of the shared header; they open the strings of this unit at 0x802f97c0 */
+#include "include/shared/pixel_format_names.h"
+char *sda13_m7e58 = "app_env";
 extern char D_8031cc00[0x40];
-extern char D_802f97c0[0x200];
+
 extern char D_dtor[0x40];
 extern int stricmp(void *, char *);
 extern void LadonEffects_InitSprites(char *, int, Rec *);
@@ -61,7 +63,7 @@ void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
         o->effects = 0;
     }
     if (n) {
-        o->effects = (char *)new (D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4) Emitter[n];
+        o->effects = (char *)new (D_8031cc00, "GC_HW2_Release_Prefix.h", 0x38, 4) Emitter[n];
     }
     n2 = o->count;
     if (o->slots) {
@@ -69,7 +71,7 @@ void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
         o->slots = 0;
     }
     if (n2) {
-        o->slots = Memory_Alloc(n2 * 4, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
+        o->slots = Memory_Alloc(n2 * 4, D_8031cc00, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->count; k++) {
         int sz;

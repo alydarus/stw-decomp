@@ -122,7 +122,7 @@ typedef struct SoundTrigger2D { /* 0x34 bytes, 803bf8b4: a stream */
     f32 volume, full_volume;
     f32 fade_out, fade_in;
     f32 delay;
-    u8 x30;                     /* operation 42 */
+    u8 operation_42;                     /* operation 42 */
 } SoundTrigger2D;
 
 typedef struct SoundTrigger {   /* 0x44 bytes, 803b5e98: a stream at a place */
@@ -135,7 +135,7 @@ typedef struct SoundTrigger {   /* 0x44 bytes, 803b5e98: a stream at a place */
     void *sample;               /* the one picked last */
     int group;                  /* 3 or 4 */
     f32 priority;
-    f32 x1c;
+    f32 always_zero;                    /* only the constructor writes it, SoundTrigger_Equals compares it */
     f32 range_squared;
     f32 min_distance;
     f32 delay;
@@ -223,10 +223,10 @@ typedef struct ScriptState {
     char sfx_bank[100];
     char stream_bank[100];
     f32 pitch_low, pitch_high, volume_low, volume;
-    f32 x1d0;          /* set to 1, never read */
+    f32 unread_1d0;          /* set to 1, never read */
     f32 fade_out, fade_in, delay;
     u32 moves;
-    u32 x1e4;                 /* value of operation 11: may start again while it plays (8015c424) */
+    u32 may_restart;                 /* value of operation 11: may start again while it plays (8015c424) */
     int last_index[8];        /* for each kind: the entry made last */
     u8 has_index[8];
     u8 stop_group[8];         /* stops what plays in this group */
@@ -240,9 +240,9 @@ typedef struct ScriptState {
     u32 loop;
     u8 has_instance, instance_on;
     char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
-    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; only stored and compared (80180580) */
+    int operation_42;                 /* value of operation 42, 0 for music and menu sounds; only stored and compared (80180580) */
     u32 has_reverb;
-    u32 x2a8;                 /* value of operation 43, which no script uses */
+    u32 operation_43;                 /* value of operation 43, which no script uses */
     u8 reverb;
     char p2ad[3];
     int reverb_time;

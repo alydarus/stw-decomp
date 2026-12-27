@@ -8,11 +8,11 @@ typedef struct { char p[0x51]; u8 x51; } G;
 typedef struct { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; Q *pad; } O;
 extern G D_803a64dc;
 extern void Tactics_SetTypeRunSpeed(char *, float);
-extern u8 fn_80040be4(Character *);
-extern void fn_8001fd10(ActivityData *, V3 *);
-extern void fn_8001fca8(ActivityData *, V3 *);
-extern void fn_8001e79c(ActivityData *, int);
-extern void fn_8001fd78(ActivityData *);
+extern u8 Character_IsSneaking_stub(Character *);
+extern void Activities_StartWalk(ActivityData *, V3 *);
+extern void Activities_StartRun(ActivityData *, V3 *);
+extern void Activities_StartFrameWait(ActivityData *, int);
+extern void Activities_StartIdleLocomotion(ActivityData *);
 static inline void set3(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 void PlayerInput_UpdateRunWalk(O *o) {
     V3 s;
@@ -24,24 +24,24 @@ void PlayerInput_UpdateRunWalk(O *o) {
             if (D_803a64dc.x51) Tactics_SetTypeRunSpeed((char *)&o->owner->health, 3.0f);
             else Tactics_SetTypeRunSpeed((char *)&o->owner->health, 1.100000023841858f);
             f = 0;
-            if (fn_80040be4(o->owner)) f = 1;
+            if (Character_IsSneaking_stub(o->owner)) f = 1;
             else if (o->pad->magnitude < 0.800000011920929f) f = 1;
             if (f) {
                 Character *e = o->owner;
                 Q *q = o->pad;
                 set3(&s, e->pos.x + q->dir_x, e->pos.y + q->dir_y, e->pos.z + q->dir_z);
-                fn_8001fd10(&e->activity.data, &s);
+                Activities_StartWalk(&e->activity.data, &s);
             } else {
                 Character *e = o->owner;
                 Q *q = o->pad;
                 set3(&t.v, e->pos.x + q->dir_x, e->pos.y + q->dir_y, e->pos.z + q->dir_z);
-                fn_8001fca8(&e->activity.data, &t.v);
+                Activities_StartRun(&e->activity.data, &t.v);
             }
         } else {
             ActivityData *p = &o->owner->activity.data;
             if (p->flags.half.f2) {
-                if (p->id == 0xa) fn_8001e79c(p, -1);
-                else if (p->id != 0) fn_8001fd78(p);
+                if (p->id == 0xa) Activities_StartFrameWait(p, -1);
+                else if (p->id != 0) Activities_StartIdleLocomotion(p);
             }
         }
     }

@@ -83,7 +83,7 @@ struct Mgr20 { char x0[0x20]; O *camera_data; };
 Mgr3c D_803C2AC0;
 Mgr24 D_803C2B00;
 extern Mgr20 D_803C2B28;
-extern "C" void fn_80066840(void *);
+extern "C" void Entity_add_to_update_list(void *);
 extern "C" void Trigger__24Ent_ANIMATED_CAMERA_DATAFP15EntityInterface(Single *p) {
     p->time = 0.0f;
     p->index = 0;
@@ -92,6 +92,6 @@ extern "C" void Trigger__24Ent_ANIMATED_CAMERA_DATAFP15EntityInterface(Single *p
     D_803C2AC0.camera_data = q;
     D_803C2B00.camera_data = q;
     D_803C2B28.camera_data = q;
-    fn_80066840(p);
+    Entity_add_to_update_list(p);
     q->v70();
 }

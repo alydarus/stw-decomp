@@ -33,11 +33,13 @@ struct Text {
             xc = 0;
         }
     }
+    virtual int FindIndex(const char *name);    /* 0x800aa060 */
     char *xc, *x10, *x14, *x18, *x1c, *x20;
 };
 struct TextDatabase : Text {    /* vtable 0x8031BCB0 */
     char p24[4];
     int x28;
     virtual ~TextDatabase();
+    virtual int FindIndex(const char *name);
 };
 TextDatabase::~TextDatabase() {}

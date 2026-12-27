@@ -34,3 +34,8 @@ void BallistaArray_Init(BallistaArray *array, int capacity) {
     BallistaArray_Allocate(array, capacity, "ballistas");
     Clear(array);
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[1] = {
+    "GC_HW2_Release_Prefix.h",
+};

@@ -9,7 +9,7 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; } X;
 typedef struct { char p[SPRITE_EFFECTS_AT(0x1f6c)]; void *impact; } SpriteEffectsManager;
 extern const C3 sda2_m2100;
-extern const float sda2_m52f8;
+const float sda2_m52f8 = 0.0f;
 extern X *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
 extern void Add__10ImpactPoolFPvRC12ImpactConfig(void *, void *, X *);
 void SpriteEffectsManager_StartImpactBloodCloud(SpriteEffectsManager *o, void *a, const C3 *col) {

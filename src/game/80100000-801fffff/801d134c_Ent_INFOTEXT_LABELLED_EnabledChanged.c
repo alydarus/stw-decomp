@@ -23,7 +23,7 @@ typedef struct {
 
 extern Display *sda13_m7504;
 extern u8 Entity_is_enabled_with_parents(Ent_INFOTEXT_LABELLED *infotext);
-extern void fn_80066840(Ent_INFOTEXT_LABELLED *infotext);
+extern void Entity_add_to_update_list(Ent_INFOTEXT_LABELLED *infotext);
 extern void Entity_remove_from_update_list(Ent_INFOTEXT_LABELLED *infotext);
 extern void Show__8MessagesFPCciUif(Messages *messages, void *text, int kind, u32 priority, f32 time);
 extern void Remove__8MessagesFPCci(Messages *messages, void *text, int kind);
@@ -33,7 +33,7 @@ extern void Hide__8TextPairFv(TextPair *pair);
 void Ent_INFOTEXT_LABELLED_EnabledChanged(Ent_INFOTEXT_LABELLED *infotext) {
     if (Entity_is_enabled_with_parents(infotext) != 0 && infotext->active == 0) {
         infotext->frame = 0;
-        fn_80066840(infotext);
+        Entity_add_to_update_list(infotext);
         if (infotext->as_text_pair != 0) {
             TextPair_Show(&sda13_m7504->text_pair, infotext->text, 1);
             return;

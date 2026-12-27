@@ -45,7 +45,7 @@ static inline void body(ReplayController *o, unsigned z) {
     h->x0 = q[0] + (q[1] << 8) + (q[2] << 16) + (q[3] << 24);
     for (i = z; i < h->size; i++) h->data[i] = q[i + 4];
     o->pos += o->frame->size + 4;
-    o->x220 = 0;
+    o->unread_220 = 0;
     Debug_Printf("\nReplay system: starting replay\n\n");
 }
 void ReplayController_StartReplay(ReplayController *o) {

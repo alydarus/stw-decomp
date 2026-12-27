@@ -20,9 +20,11 @@ typedef struct {
     void **pages;
 } LadonDecayPool;
 
-extern const SheetUse D_8047f668;
-extern char D_8033f958[];
-extern char D_8030e940[];
+/* texts of the shared header; they open the strings of this unit at 0x8030e940 */
+#include "include/shared/pixel_format_names.h"
+const SheetUse D_8047f668 = { "app_env", 1 };
+char D_8033f958[] = "ladon_decay.cpp";
+
 extern void *LadonDecayEffect_ctor(void *, s16);
 extern void *LadonDecayEffect_dtor(void *, s16);
 extern int stricmp(const char *, const char *);
@@ -42,7 +44,7 @@ extern void LadonDecayEffect_Init(LadonDecayEffect *, int, SpriteStore *, const 
     }
 
 static inline void *alloc_8027d904(u32 size) {
-    return Memory_Alloc(size, D_8033f958, D_8030e940 + 0x17a, 0x38, 4);
+    return Memory_Alloc(size, D_8033f958, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }
 
 static inline void call_80268d78(char *p) {

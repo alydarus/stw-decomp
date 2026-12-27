@@ -6,7 +6,7 @@
 
 void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 
-void Act2a_PowerAttackResist_AnimEnded(ActivityData *p) {
+void AnimEnded__23Act2a_PowerAttackResistFv(ActivityData *p) {
     Character *o = p->owner;
     o->anim.time = 0.0f;
     o->anim.frame = 0;

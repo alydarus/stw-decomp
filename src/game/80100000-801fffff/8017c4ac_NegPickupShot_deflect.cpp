@@ -32,7 +32,7 @@ struct V4 {
 #include "include/shared/character.h"
 struct BF_8017c4ac { u8 b0_3 : 4; u8 b4 : 1; u8 b5_7 : 3; };
 struct O_8017c4ac { V4 pos; V4 vel; Character *shooter; Character *target; char p28[4]; f32 hit_time; BF_8017c4ac flags30; };
-extern "C" f32 sda_m7de4;
+extern "C" f32 sda_m7de4 = 15.0f;
 extern "C" void *sda_m69c0;
 extern "C" Character *sda_m7708;
 extern "C" void NegPickupShot_reflect(O_8017c4ac *, V4 *);

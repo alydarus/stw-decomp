@@ -18,5 +18,5 @@ void __ct__14SoundTrigger2DFv(SoundTrigger2D *p) {
     p->full_volume = 0.0f;
     p->fade_out = 0.0f;
     p->delay = 0.0f;
-    p->x30 = 0;
+    p->operation_42 = 0;
 }

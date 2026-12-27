@@ -8,7 +8,7 @@ struct Vec4 {
 };
 struct Elem_8020ef94 {
     char p0[0x28];
-    Vec4 x28, x38;
-    Elem_8020ef94() { x28.Set(0.0f, 0.0f, 0.0f); x38.Set(0.0f, 0.0f, 0.0f); }
+    Vec4 unread_28, unread_38;
+    Elem_8020ef94() { unread_28.Set(0.0f, 0.0f, 0.0f); unread_38.Set(0.0f, 0.0f, 0.0f); }
 };
-extern "C" void FlashEffect_ctor(Elem_8020ef94 *self) { self->x28.Set(0.0f, 0.0f, 0.0f); self->x38.Set(0.0f, 0.0f, 0.0f); }
+extern "C" void FlashEffect_ctor(Elem_8020ef94 *self) { self->unread_28.Set(0.0f, 0.0f, 0.0f); self->unread_38.Set(0.0f, 0.0f, 0.0f); }

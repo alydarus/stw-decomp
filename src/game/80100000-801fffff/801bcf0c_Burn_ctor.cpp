@@ -4,12 +4,12 @@
 #include "match/ctx.h"
 
 /* the symbol name comes from the initialiser; members as in Burns_RemoveAt (801bd728) and its neighbours */
-struct E_801bcf0c {
+struct Burn {
     char p0[0x20];
     int x20, x24;
     u8 bit28 : 1;
     int x2c;
-    E_801bcf0c();
+    Burn();
 };
 
-E_801bcf0c::E_801bcf0c() : x20(0), x24(0), bit28(0), x2c(0) {}
+Burn::Burn() : x20(0), x24(0), bit28(0), x2c(0) {}

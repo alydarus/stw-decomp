@@ -33,7 +33,7 @@ static inline void restart(Character *e) {
     e->anim.frame = 0;
     MatrixBlock_StartClip(&e->anim, &e->anim);
 }
-void Act2b_SweepAttack_AnimEnded(S *s) {
+void AnimEnded__17Act2b_SweepAttackFv(S *s) {
     Character *e = s->base.owner;
     switch (e->anim.clip_id) {
     case 0x75:

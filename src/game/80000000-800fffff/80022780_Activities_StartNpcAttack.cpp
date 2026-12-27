@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct X;
 struct Act67_NpcAttack : Activity {
     Act67_NpcAttack(Character *, X *, int);
@@ -14,5 +14,5 @@ struct Act67_NpcAttack : Activity {
 extern "C" void Activities_StartNpcAttack(ActivitySlot *slot, X *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Act67_NpcAttack(slot->character, a, b);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

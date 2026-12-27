@@ -20,9 +20,10 @@ typedef struct Row
 {
   Cell c[64];
 } Row;
-extern Row *sda_m63a0;
-extern char D_8033d530[];
-extern char D_8030ad88[];
+Row *sda_m63a0;
+char D_8033d530[] = "gc_models.cpp";
+/* texts of the shared header; they open the strings of this unit at 0x8030ad88 */
+#include "include/shared/pixel_format_names.h"
 extern void *D_80443e80[64][64];
 extern void *Memory_Alloc(u32, char *, char *, int, int);
 extern void memset(void *, int, int);
@@ -51,7 +52,7 @@ void TerrainPatches_BuildDisplayList(u32 a, u32 b)
   {
     return;
   }
-  D_80443e80[b][a] = Memory_Alloc(0x120, D_8033d530, D_8030ad88 + 0x172, 0xa1, 0x20);
+  D_80443e80[b][a] = Memory_Alloc(0x120, D_8033d530, "gc_models.cpp", 0xa1, 0x20);
   memset(D_80443e80[b][a], 0, 0x120);
   DCFlushRange(D_80443e80[b][a], 0x120);
   k = (a * 4) + (b * 0x400);

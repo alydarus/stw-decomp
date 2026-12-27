@@ -4,6 +4,6 @@
    it as; the call target is the game's own function. */
 typedef unsigned char u8;
 struct LeashEye { u8 turn_to_heading(float a, void *t, u8 f); };
-extern "C" u8 LeashEye_TurnToHeading(LeashEye *o, float a, void *t) {
+extern "C" u8 TurnToHeading__8LeashEyeFfRC10FocusPoint(LeashEye *o, float a, void *t) {
     return o->turn_to_heading(a, t, 1);
 }

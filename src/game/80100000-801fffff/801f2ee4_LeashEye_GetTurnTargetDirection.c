@@ -3,4 +3,4 @@
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
 typedef struct { char p0[0x74]; Vec4 turn_to_target; } Obj_80331db0;
-Vec4 *LeashEye_GetTurnTargetDirection(Obj_80331db0 *self) { return &self->turn_to_target; }
+Vec4 *GetTurnTargetDirection__8LeashEyeFv(Obj_80331db0 *self) { return &self->turn_to_target; }

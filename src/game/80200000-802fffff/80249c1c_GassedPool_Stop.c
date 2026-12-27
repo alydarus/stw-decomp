@@ -15,7 +15,7 @@ static inline void scan(L *l, E *e, int z) {
         }
     }
 }
-void GassedPool_Stop(L *l, int idx) {
+void Stop__10GassedPoolFi(L *l, int idx) {
     E *e = (E *)((char *)l->arr + idx * 0x82c);
     GassedEffect_ReleaseSprites(e);
     scan(l, e, 0);

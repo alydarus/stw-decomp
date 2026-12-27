@@ -35,7 +35,7 @@ static const char *const pre_[] = {
 
 
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, int, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, int, u32);
 inline void *operator new[](unsigned long s) { return Memory_Alloc(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline void *operator new(unsigned long s) { return Memory_Alloc(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct ModelTint { char p[0x48]; ModelTint(); };
@@ -54,7 +54,7 @@ struct H {
 };
 struct B_8032f998 : A {
     Projectile *x10; int x14; int x18; int x1c; u32 x20; float x24; float x28;
-    virtual void f();
+    virtual void Move();
     B_8032f998(u32 n, int k) : A(n, k), x10(0), x14(0), x18(0), x1c(0), x20(n), x24(30.0f), x28(-7.0f) {
         x10 = new Projectile[n];
         for (u32 i = 0; i < n; i++) { x10[i].x60 = 0; x10[i].x70 = -1; x10[i].x74 = -1; }
@@ -62,7 +62,7 @@ struct B_8032f998 : A {
 };
 struct ArrowEmitter : B_8032f998 {
     H *x30; A *x34;
-    virtual void f();
+    virtual void Move();
     ArrowEmitter(int k, u32 n);
 };
 ArrowEmitter::ArrowEmitter(int k, u32 n) : B_8032f998(n, k) {

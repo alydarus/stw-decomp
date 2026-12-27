@@ -7,6 +7,6 @@ typedef struct {
     int height;
 } Object_800d889c;
 
-int MenuScrollBox_GetHeight(Object_800d889c *p) {
+int GetHeight__13MenuScrollBoxFv(Object_800d889c *p) {
     return p->height;
 }

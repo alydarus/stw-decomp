@@ -10,8 +10,14 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 extern "C" void *Memory_Alloc(u32, char *, char *, int, int);
 extern "C" void Memory_Free(void *);
-extern "C" char D_803115d0[], D_802df550[];
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115d0, D_802df550 + 0x19c, 0x38, 4); }
+extern "C" char D_803115d0[];
+/* texts of the shared header; they open the strings of this unit at 0x802df550 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[2] = {
+    "Do %d about the DVD\n", "Unknown DVD code %d\n",
+};
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline void operator delete(void *p) { Memory_Free(p); }
 struct PackFile;
 struct FileRecord {
@@ -48,6 +54,11 @@ struct PackedFile : FileState {
     virtual ~PackedFile();
     virtual u8 Open(const u16 *);
     virtual u8 Close();
+    virtual int IsOpen();
+    virtual u8 PutBack(u8);
+    virtual u32 Read(char *, u32);
+    virtual bool FillBuffer();
+    virtual int Flush();
 };
 PackedFile::~PackedFile() {
     if (record) {

@@ -15,7 +15,7 @@ char vfilter[4];
 typedef struct { u8 b[7]; } K7;
 extern int sda2_m7ffc;
 extern int sda2_m8000;
-extern C3 sda_m7ff0;
+C3 sda_m7ff0 = { 128, 128, 128 };
 extern G *sda_m7ff8;
 u8 sda_m7ffb = 1;
 u8 sda_m738a;

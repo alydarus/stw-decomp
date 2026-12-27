@@ -13,13 +13,13 @@ struct Ent_SHRINE {
 };
 extern "C" {
 u8 Entity_is_enabled_with_parents(Ent_SHRINE *);       /* enabled? */
-void fn_80066840(Ent_SHRINE *);     /* adds it to the list of active ones */
+void Entity_add_to_update_list(Ent_SHRINE *);     /* adds it to the list of active ones */
 void Ent_SHRINE_SetUsedUp(Ent_SHRINE *);
 }
 u8 *Ent_SHRINE::Load(u8 *data) {
     left = *data++;
     left |= (u16)(*data++ << 8);
     if (left == 0) Ent_SHRINE_SetUsedUp(this);
-    else if (Entity_is_enabled_with_parents(this)) fn_80066840(this);
+    else if (Entity_is_enabled_with_parents(this)) Entity_add_to_update_list(this);
     return data;
 }

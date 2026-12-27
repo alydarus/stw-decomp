@@ -15,10 +15,10 @@ extern "C" void *EntityManager_get_entity_mapped(void *mgr, u32 id);
 extern "C" u32 strlen(const char *s);
 extern "C" u32 max_u32(u32 *minimum, u32 *key);
 extern "C" void Sound_BuildEffectList(char *name, Base **head, u32 *out);
-extern "C" void fn_8015f5c4(Base **head, char *name);
+extern "C" void SoundHook_SetName_stub(Base **head, char *name);
 extern char D_8035b330[];
 extern f32 D_80477c80;
-extern u32 D_80477f5c;
+u32 D_80477f5c = 3;
 void Ent_VOICEOVER::resolve() {
     if (ent) x4c = EntityManager_get_entity_mapped(D_8035b330, ent);
     x54 = (u32)(len * D_80477c80);
@@ -27,7 +27,7 @@ void Ent_VOICEOVER::resolve() {
         x54 = (u32)(D_80477c80 * (f32)max_u32(&D_80477f5c, &key));
     }
     Sound_BuildEffectList(x2c, &x48, 0);
-    fn_8015f5c4(&x48, x2c);
+    SoundHook_SetName_stub(&x48, x2c);
     x20 = x34;
     s35();
 }

@@ -1,4 +1,4 @@
-/* 80070680 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80070680 */
+/* 80070680 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PlaneArray_alloc */
 //CPP
 #include "match/ctx.h"
 
@@ -6,7 +6,7 @@
 typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" {
-extern const char D_803174e8[];    /* name of this file */
+char D_803174e8[] = "grid_element_load.cpp";    /* name of this file */
 void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
 /* header string table; the linker kept only its strings, which open this file's pool at 0x802ee958 */
@@ -39,4 +39,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_80070680(Array<Plane> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void PlaneArray_alloc(Array<Plane> *a, u32 n, const char *name) { a->Allocate(n, name); }

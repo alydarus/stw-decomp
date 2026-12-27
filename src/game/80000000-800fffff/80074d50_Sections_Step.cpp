@@ -27,7 +27,7 @@ extern "C" void Loading_End(void);
 extern "C" void System_OnSectionSwitchEnd(void *);
 extern "C" void System_OnSectionSwitchStart(void *);
 extern "C" void WString_TrimHandles(int);
-extern "C" void fn_80007678(int);
+extern "C" void WString_TrimLetters(int);
 extern "C" char D_80365d8c[];
 extern "C" int Sections_Step(Sections *o);
 int Sections_Step(Sections *o) {
@@ -60,7 +60,7 @@ int Sections_Step(Sections *o) {
             System_OnSectionSwitchStart(D_80365d8c);
             o->current->v18();
             WString_TrimHandles(1);
-            fn_80007678(0x4000);
+            WString_TrimLetters(0x4000);
             Sections_OnClose(o, o->current->v1c());
             o->state = 0;
             break;

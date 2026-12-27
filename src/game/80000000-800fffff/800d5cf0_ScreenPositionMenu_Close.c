@@ -6,7 +6,7 @@ typedef struct { int x0, x4, x8, xc; } Entry;
 typedef struct { Entry *entries; u16 x4; u16 first; } Page;
 typedef struct { int x0; Page *page; u32 index; } Cursor;
 
-void ScreenPositionMenu_Close(Cursor *c) {
+void Close__18ScreenPositionMenuFv(Cursor *c) {
     int i;
     Page *page;
     u32 index;

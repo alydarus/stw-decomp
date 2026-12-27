@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-void *CameraFollow_GetPredictedTargetPoint(CameraFollow *p) {
+void *GetPredictedTargetPoint__12CameraFollowFv(CameraFollow *p) {
     return &p->predicted_point;
 }

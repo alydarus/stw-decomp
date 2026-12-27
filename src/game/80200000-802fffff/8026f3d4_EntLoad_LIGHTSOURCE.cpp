@@ -41,7 +41,7 @@ struct Record {
     char p20[0x18];
     unsigned red, green, blue;
     float range;
-    int x48, kind;
+    int unread_48, kind;
 };
 
 struct LoadContext {
@@ -51,20 +51,26 @@ struct LoadContext {
 };
 
 extern "C" {
-    extern char D_8033e328[], D_8030daf8[];
+    extern char D_8033e328[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+#include "include/shared/pixel_format_names.h"
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
     void *Memory_Alloc(unsigned, char *, const char *, int, unsigned);
     void *__ct__15Ent_LIGHTSOURCEFv(void *);
     void Ent_LIGHTSOURCE_init(void *, const InitData *);
 }
 
-extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
+extern "C" void *EntLoad_LIGHTSOURCE(void *, LoadContext *ctx)
 {
     void *entity;
     const Record *record = ctx->record;
     InitData data;
     float w;
 
-    entity = Memory_Alloc(sizeof(Ent_LIGHTSOURCE), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_LIGHTSOURCE), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity)
         entity = __ct__15Ent_LIGHTSOURCEFv(entity);
 
@@ -72,7 +78,7 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     float z = record->z;
     float x = record->x;
     data.position = Vec4(x, y, z, w);
-    data.flag10 = record->x48 == 1;
+    data.flag10 = record->unread_48 == 1;
     data.yaw = record->yaw;
     data.kind = record->kind;
     data.colour = Vec4((u8)record->red, (u8)record->green, (u8)record->blue, 128.0f);

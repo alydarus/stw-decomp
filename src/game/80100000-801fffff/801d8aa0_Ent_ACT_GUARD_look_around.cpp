@@ -4,7 +4,7 @@
  * the owner's skeleton has it (+0x188, anim_data at +0xc), starts the turn on the activity towards the player
  * (sda_m7708; Xbox 0x97e3d pushes the player global), else state 3. The owner is re-read after the call (Xbox 0x97e20).
  * Callees as the binary shows (#14): fn_80206120 returns the int it adds to 0xf5 (forwards r3/r4 to 8007c1dc, as in the
- * reviewed SoundTables_PickCharacterSound); fn_8001ed4c takes the activity and the target Character.
+ * reviewed SoundTables_PickCharacterSound); Activities_StartTurnToTarget takes the activity and the target Character.
  * The caller 801d8a18 returns void; Xbox 0x97e50..58 sets state and exits without a result. GC 8001ed8c loads the activity owner; 800152ec writes owner+0x30c and 80015314 reads target+6. Reviewed by GPT-6.2 Astra. */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
@@ -21,7 +21,7 @@ struct Ai {
 extern "C" Rnd sda_m6630;
 extern "C" Character *sda_m7708;
 extern "C" int Rng_int(Rnd *rng, int max);
-extern "C" void fn_8001ed4c(ActivitySlot *a, Character *target, int anim, int p3);
+extern "C" void Activities_StartTurnToTarget(ActivitySlot *a, Character *target, int anim, int p3);
 
 extern "C" void Ent_ACT_GUARD_look_around(Ai *self)
 {
@@ -32,7 +32,7 @@ extern "C" void Ent_ACT_GUARD_look_around(Ai *self)
     }
     anim = Rng_int(&sda_m6630, 4) + 0xf5;
     if (self->owner->anim.skeleton->anim_data[anim]) {
-        fn_8001ed4c(&self->owner->activity, sda_m7708, anim, 0);
+        Activities_StartTurnToTarget(&self->owner->activity, sda_m7708, anim, 0);
     } else {
         self->state = 3;
     }

@@ -47,3 +47,5 @@ void CharacterLighting_UpdateVisibility(Fade *f, void *object, u8 now) {
     f->first = 0;
     if (f->running) CharacterLighting_UpdateAlpha(f);
 }
+
+const float sda_m7e6c = 0.3f;

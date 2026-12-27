@@ -79,7 +79,7 @@ extern "C" Font *Font_ctor(Font *o, char *name, int a, int type, u32 w, u32 h, u
     __construct_array(o->slots, FontSlot_ctor, FontSlot_dtor, 8, 0x48);
     __construct_array(o->records.s, __ct__5TableFv, FontTable_dtor, 0x194, 0x48);
     o->pages = 0;
-    o->x7624 = 0;
+    o->unread_7624 = 0;
     o->textureId = a;
     char buf[0x100];
     PackedFile f;
