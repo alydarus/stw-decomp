@@ -1,4 +1,5 @@
 /* DrawLists_Clear @ 8007fc34  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: empties the list of every material and sets the end mark; DrawList_Add follows. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct N { int a; int b; struct N *c; };

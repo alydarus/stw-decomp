@@ -1,4 +1,5 @@
 /* col_call @ 800dfe1c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: white Lights_StartOnWeapon for 0.08 s when an attack starts (80024884); sister functions LightList_Start...Flash. */
 /* 800dfcb8 assigns light ID 8 to byte +9. 800e0710 indexes the Lights array at +0x14 with that byte before calling 800e0f28. */
 #include "match/ctx.h"
 #include "include/shared/character.h"

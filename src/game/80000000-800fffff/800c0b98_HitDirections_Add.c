@@ -1,4 +1,5 @@
 /* HitDirections_Add @ 800c0b98  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: stores a place that the arrows of HitDirections_Update point to; callers: projectiles that start. */
 /* Remembers a position the arrows of 800c080c point to (801b782c, 801b7a48). */
 #include "match/user_interface.h"
 

@@ -1,4 +1,5 @@
 /* 8011f94c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func MenuItemsTable_Find */
+/* Name: the search of the name table of the script that holds the items (8010e688: script->items). */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,6 @@
 /* CharacterOrder_Finish @ 8002ebcc  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: clears the running mark, marks the character done for its squad, fires the trigger and puts the character back to its default
+   order; callers: five orders when they are over. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"

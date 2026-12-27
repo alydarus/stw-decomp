@@ -1,4 +1,5 @@
 /* Path_FindStartNode @ 8008afe8  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: ladder node, else the nearest reachable one (Path_FindReachableStartNode). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/path_body.h"

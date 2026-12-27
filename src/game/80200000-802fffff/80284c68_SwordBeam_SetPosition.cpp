@@ -1,4 +1,5 @@
 /* 80284c68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func SwordBeam_SetPosition */
+/* Name: sets the matrix of the beam (0.4 wide, its height) at the place; stands after SwordBeam_GrowTo; caller Faller_Update. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/identity_matrix.h"

@@ -1,4 +1,5 @@
 /* call_pool_init @ 8007d3f4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Name: calls DrawLists_Clear on the materials of the renderer; caller System_ClearDrawLists. */
 #include "match/ctx.h"
 typedef struct {
     char p0[0xcc];

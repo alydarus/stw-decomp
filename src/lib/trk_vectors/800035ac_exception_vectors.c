@@ -1,7 +1,8 @@
 /* TRK exception vectors @ 800035ac .. 80005430  EXACT GC/2.7 - alydarus (AI-generated: Claude Opus 5.6)
    Entries of the table gTRKInterruptVectorTable of the MetroTRK library (it starts with the text "Metrowerks Target Resident Kernel
    for PowerPC" at 0x800034ac; 0x100 bytes per vector). dolphin_trk.c copies them to low memory. The original is an assembly file:
-   every entry keeps r2-r4 in SPRG1-3, turns address translation on and enters the handler 802bf2dc with the vector number in r3. */
+   every entry keeps r2-r4 in SPRG1-3, turns address translation on and enters the handler 802bf2dc with the vector number in r3.
+   Names: that number and the name of the exception in the PowerPC manual; no name where the processor defines none. */
 extern void __TRK_reset(void);
 extern void TRKInterruptHandler(void);
 void TRKVector_0F00_PerformanceMonitor_body(void);

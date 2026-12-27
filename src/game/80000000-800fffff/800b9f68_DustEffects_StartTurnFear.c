@@ -1,4 +1,5 @@
 /* DustEffects_StartTurnFear @ 800b9f68  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: as DustEffects_StartTurn with other settings; only caller SpriteEffectsManager_StartDustTurnFear. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef unsigned short u16;

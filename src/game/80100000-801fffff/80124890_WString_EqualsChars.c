@@ -1,4 +1,5 @@
 /* WString_EqualsChars @ 80124890  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: compares a UNI_STRING with a text of 8-bit letters, 1 if they are equal. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern u16 sda13_m78b8;

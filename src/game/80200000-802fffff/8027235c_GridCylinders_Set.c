@@ -1,4 +1,5 @@
 /* GridCylinders_Set @ 8027235c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: sets pointer and count of a span of the cell; EntLoad_GRID_COLLISION_CYLINDERS 8026a914 uses it for the cylinders. */
 #include "match/ctx.h"
 typedef struct S8027235c {
     s32 x0;

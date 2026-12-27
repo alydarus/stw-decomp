@@ -1,4 +1,5 @@
 /* Ent_SAMPLED_EFFECT_vm4 @ 80234b04  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: slot +10 of the class table 8033ca34 = Start. */
 /* GC 8033ca10 names entity_classes_sampled_effect.cpp. 802348b0 sets the
    position, sound and point list. 80234ac0 saves the id and strip index
    (80192a08 -> 801a54cc, indexed by 801a584c). 80195060 returns the handle released by 80193e28.

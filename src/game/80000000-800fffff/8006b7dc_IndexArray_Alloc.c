@@ -1,5 +1,7 @@
 /* WaypointList_alloc @ 8006b7dc EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Evidence: 8006c124 passes the text "dependent waypoints". 80067ad0 also uses this four-byte array for "ladder handles". */
+/* Name: allocates an array of words with its count; the pair of IndexArray_Free; names such as "ladder handles", "multimanager targets".
+   */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802edc2c[] = {

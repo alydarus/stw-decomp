@@ -1,4 +1,5 @@
 /* Ent_PLAYER_BLOCK_init @ 8028f6a0  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: EntLoad_PLAYER_BLOCK 80271c4c calls it on the new object with the record. */
 /* Entity type 211 (vtable 80340628) set-up from its level record: six floats from +0x3c and the byte +0x54 (the flag
    8028f6dc tests). */
 #include "match/ctx.h"

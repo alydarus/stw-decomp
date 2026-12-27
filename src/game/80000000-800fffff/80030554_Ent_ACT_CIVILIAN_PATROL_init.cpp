@@ -1,4 +1,5 @@
 /* 80030554 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_CIVILIAN_PATROL_init */
+/* Name: EntLoad_ACT_CIVILIAN_PATROL 8026fea0 calls it on the new object with waypoint, chat manager and panic order. */
 /* Field names: end_activity (80048e18 takes it as the activity to start at the end); chat_manager_id, panic_order_id,
    waypoint_id (8006a218 finds the entity by this number); move_style (800ed910). */
 //CPP

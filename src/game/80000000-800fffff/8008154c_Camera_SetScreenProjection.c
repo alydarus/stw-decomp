@@ -1,4 +1,6 @@
 /* Camera_SetScreenProjection @ 8008154c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: identity matrices and an orthographic projection of the size of the screen; callers draw flat things (letterbox, sprites, bars);
+   Camera_RestorePerspective follows. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef unsigned short u16;

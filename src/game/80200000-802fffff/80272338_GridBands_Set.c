@@ -1,4 +1,5 @@
 /* GridBands_Set @ 80272338  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: sets pointer and count of a span of the cell; EntLoad_GRID_COLLISION_RECTANGLES 8026ab34 uses it for the bands. */
 #include "match/ctx.h"
 typedef struct S80272338 {
     void *x0;

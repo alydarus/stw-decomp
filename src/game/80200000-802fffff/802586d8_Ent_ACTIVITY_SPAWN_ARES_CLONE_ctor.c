@@ -1,4 +1,5 @@
 /* Ent_ACTIVITY_SPAWN_ARES_CLONE_ctor @ 802586d8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: constructor (sets the class table 8033dfcc, type 0x46); only caller EntLoad_ACTIVITY_SPAWN_ARES_CLONE 80271908. */
 /* left: AresCloneActivity in match/ares.h. */
 #include "include/shared/types.h"
 /* the order that spawns the clones of Ares (80271908), type 0x46 */

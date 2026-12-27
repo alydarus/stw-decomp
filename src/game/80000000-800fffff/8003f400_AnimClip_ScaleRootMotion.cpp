@@ -1,4 +1,6 @@
 /* 8003f400 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimClip_ScaleRootMotion */
+/* Name: scales x and z of every key but the first and of the travel; AnimDb_Load 8003cc60 calls it for clips marked SCALED with the scale
+   of the character. */
 //CPP
 #include "match/ctx.h"
 

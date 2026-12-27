@@ -1,5 +1,6 @@
 /* Activities_StartStandWait @ 8001e9c0  EXACT GC/2.7 -O4,s -str pool (gen:start); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * The slot layout is the one of the matched siblings 8001ee8c, 8001ef08 and 8001f080: the activity is built in place, and the owner at +0x80 is the character every activity constructor stores at +4. Owner is the character, under the name its constructor (0x800134e0) uses. */
+/* Name: new Act6d_StandWait(-1, a, b). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 

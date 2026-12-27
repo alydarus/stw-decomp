@@ -1,4 +1,6 @@
 /* 801d72d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_LADDER_mark_blocked_user */
+/* Name: sets flags56c.b6 of a character other than the player when Ent_LADDER_block_overlap has set b5; caller Ent_LADDER_update_combat.
+   */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"

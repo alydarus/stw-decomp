@@ -1,4 +1,6 @@
 /* GrabModule_TryNearTarget @ 8018d3fc  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: takes the target of the character as the victim when it is nearer than 5 m and the timer ran out; only caller GrabModule_Evaluate.
+   */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"

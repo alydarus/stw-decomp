@@ -36,7 +36,7 @@ template <class T, int N> struct Arr {
     T &operator[](int i) { return m[i]; }
 };
 
-struct BattleStats {
+struct BattleStatsRecord {
     f32 x0[15];
     u8 gore_colour[3];
     u8 p3f;
@@ -45,7 +45,7 @@ struct BattleStats {
     u8 p54[0x80 - 0x54];
     s16 keyword_count;
     u8 p82[2];
-    BattleStats() : keyword_count(0) {}
+    BattleStatsRecord() : keyword_count(0) {}
     void init_x40()
     {
         s8 j;
@@ -55,7 +55,7 @@ struct BattleStats {
 };
 
 struct Table_803c2e54 {
-    BattleStats rec[87];
+    BattleStatsRecord rec[87];
     u8 x2cdc[0x3f];
     u8 x2d1b;
     s16 x2d1c;

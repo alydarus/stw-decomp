@@ -1,4 +1,5 @@
 /* HydraHeads_GetHeadKey @ 8014af84  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: returns head_key of the head whose character is given; HydraKind Draw compares it with the number of the texture. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct E { char pad[0x20]; void *k; };

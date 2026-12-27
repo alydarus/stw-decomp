@@ -1,4 +1,5 @@
 /* GridBoxes_Set @ 80272350  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: sets pointer and count of a span of the cell; EntLoad_GRID_COLLISION_RECTANGLES 8026ab34 uses it for the plain boxes. */
 #include "match/ctx.h"
 typedef struct S80272350 {
     void *x0;

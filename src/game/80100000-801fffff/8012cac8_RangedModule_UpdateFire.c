@@ -1,4 +1,5 @@
 /* RangedModule_UpdateFire @ 8012cac8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Name: too close, still waiting or ready to fire: sets the priority; only caller RangedModule_update. */
 #include "match/ctx.h"
 #include "match/combat_module.h"
 /* RangedModule: too close (host health +0x10 under 2.5^2) stops firing; else count the timer +0x44 down by the

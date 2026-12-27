@@ -1,4 +1,5 @@
 /* RigidBody_SetMatrix @ 800d9600  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: sets or removes the matrix that RigidBody_Pose applies to all parts. */
 /* Sets or removes the matrix that 800d906c applies to every part of a rigid body. */
 #include "match/ctx.h"
 

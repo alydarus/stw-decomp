@@ -1,4 +1,5 @@
 /* col_call2 @ 800e0204  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: blue Lights_StartAt whose size and time grow with the strength; callers: arrow shot 800a3e3c and arrow hit 8004c5d8. */
 /* 800dfcb8 assigns light ID 8 to byte +9. 800e06e0 indexes the Lights array at +0x14 with that byte before calling 800e0dec. */
 #include "match/ctx.h"
 

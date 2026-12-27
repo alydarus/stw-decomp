@@ -1,4 +1,6 @@
 /* Ent_ACT_DETECT_DAMAGE_LinkHost @ 80036020  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: finds the entity of the id, keeps its character and hittable object and tells the order of the host; only caller
+   Ent_ACT_DETECT_DAMAGE_Think. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

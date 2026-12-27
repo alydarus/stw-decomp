@@ -1,4 +1,5 @@
 /* Health_SetMax @ 800a22cc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: sets the health and the max_health of the character type. */
 /* Names from health_generated.h and battlestats_generated.h (MAX_HEALTH). */
 #include "match/ctx.h"
 #include "include/shared/character.h"

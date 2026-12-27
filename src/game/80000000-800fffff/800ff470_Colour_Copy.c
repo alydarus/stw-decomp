@@ -1,6 +1,7 @@
 /* fn_800ff470 @ 800ff470  EXACT GC/2.7 (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5)
  * Copies a 4-byte record byte by byte.
  * Structural twin 80276708 (e42a817), the same field-by-field copy with four floats. */
+/* Name: copies the four bytes of a colour; only caller Camera_SetScreen. */
 #include "match/ctx.h"
 
 typedef struct {

@@ -1,4 +1,5 @@
 /* Ent_ANIMATION_init @ 80227ac8  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: EntLoad_ANIMATION 8026ba40 calls it on the new object with the record. */
 #include "include/shared/entity.h"
 /* fields as 80227b1c uses them */
 typedef struct AnimationSetup {

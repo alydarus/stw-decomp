@@ -1,4 +1,5 @@
 /* Highlight_StartPulse @ 800e26b4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: sets kind 0, which Highlight_Update 800e2610 gives to Highlight_UpdatePulse. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct Q { f32 a, b, c, d, e; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; int n; };

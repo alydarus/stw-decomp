@@ -1,4 +1,6 @@
 /* fn_801887f0 @ 801887f0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Name: only caller: the effect of script operation 45 (load_bank); the counterpart 80188858 is Sound_UnloadBank; hands name and number to
+   LgSnd_LoadBank. */
 /* When r13-0x6cbd is set, walk the list at r13-0x6cb0 (next at +0xc). The DOL extracts the low byte
  * once at 80188814 and compares it with the position at 80188820. LgSnd_LoadBank is just blr and its
  * recorded prototype takes no arguments. This caller loads e->x0 into r3 and the full id into r4

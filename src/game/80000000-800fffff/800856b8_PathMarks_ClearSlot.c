@@ -1,4 +1,5 @@
 /* PathMarks_ClearSlot @ 800856b8  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: clears the two bits (open, closed) of one search in the marks of all waypoints; caller Path_ClearSearch. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct E { u32 w; char pad[0x28]; };

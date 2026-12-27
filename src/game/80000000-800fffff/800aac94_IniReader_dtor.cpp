@@ -1,4 +1,5 @@
 /* IniReader_dtor @ 800aac94  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: the symbol is __dt__9IniReaderFv. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

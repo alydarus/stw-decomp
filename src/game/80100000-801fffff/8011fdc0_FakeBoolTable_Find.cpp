@@ -1,4 +1,5 @@
 /* 8011fdc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func FakeBoolTable_Find */
+/* Name: the same search, called with script->bools. */
 //CPP
 #include "match/ctx.h"
 

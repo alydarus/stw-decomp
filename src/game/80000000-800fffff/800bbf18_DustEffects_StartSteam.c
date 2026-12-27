@@ -1,4 +1,5 @@
 /* DustEffects_StartSteam @ 800bbf18  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: one steam particle; only caller SpriteEffectsManager_StartDustSteam. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef unsigned char u8; typedef unsigned short u16;

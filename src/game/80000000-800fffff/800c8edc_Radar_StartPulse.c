@@ -1,4 +1,5 @@
 /* Radar_StartPulse @ 800c8edc  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: makes the time of the marker negative = it pulses; callers RADAR_PULSE and RADAR_DOTS when hit. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct E { char pad[8]; f32 v; int x; char *k; char r[0x54]; };

@@ -1,4 +1,5 @@
 /* Ent_TYPE_156_init @ 8018f648  EXACT with GC/2.7 -O4,s (variant base-np) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: EntLoad_BALLISTA3 8026f994 calls it on the new object with the record. */
 /* GC 8026f994 passes the descriptor in r4. 801912f0 uses base, spin and tilt, 801900dc the angle step and 80190d94 both countdowns. */
 #include "match/ctx.h"
 

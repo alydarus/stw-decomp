@@ -1,4 +1,5 @@
 /* IniReader_ctorOpen @ 800aaba4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: the symbol __ct__9IniReaderFPCc is the constructor that takes a file name. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

@@ -1,4 +1,5 @@
 /* Texts_GetFont @ 80100574  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: returns the font of the given number (table at +0xc); both callers print with it. */
 #include "match/ctx.h"
 struct BCx { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
 struct BEx { char pad[0x352]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };

@@ -1,4 +1,5 @@
 /* MenuScreen_SetScoreText @ 800f4e54  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: copies the text into one of the lines of the menu screen; only caller Frontend_SetScoreText 800f44a4. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 char *strcpy(char *, const char *);

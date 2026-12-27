@@ -1,4 +1,5 @@
 /* HydraHeads_SetMultimanagerId @ 80149a54  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: stores one of the seven multimanager ids of the record; only caller EntLoad_HYDRA_HEADS_MANAGER 8026cf54. */
 #include "match/ctx.h"
 extern s32 sda13_m68a8;
 extern char D_80448BC0[];

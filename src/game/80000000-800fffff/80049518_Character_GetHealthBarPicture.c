@@ -1,5 +1,7 @@
 /* enum_map @ 80049518  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    char_type: include/include/character_generated.h; the case numbers are the CT_ values of game_enums.h. */
+/* Name: number by character type; HealthBar_Show uses it as the row of the table of picture places 802f60a8; callers HealthBars_QueueHit
+   of the three hit functions. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"

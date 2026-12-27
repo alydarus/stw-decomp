@@ -1,4 +1,6 @@
 /* 800238e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_SetRateForDistance */
+/* Name: sets the rate of the step from the distance to cover (1.2 over 4 m, 1.33 over 2 m, else 1.5); only caller
+   CombatActivity_AdjustStepToReach 80023444. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"

@@ -1,4 +1,5 @@
 /* 80123c08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func TexturePageTable_Find */
+/* Name: the same search, called with script->pages. */
 //CPP
 #include "match/ctx.h"
 

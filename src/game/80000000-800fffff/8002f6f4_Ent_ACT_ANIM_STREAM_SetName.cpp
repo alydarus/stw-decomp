@@ -1,4 +1,5 @@
 /* 8002f6f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_ANIM_STREAM_SetName */
+/* Name: copies the name into the order and builds its sounds; only caller EntLoad_ACT_ANIM_STREAM 802707a8. */
 //CPP
 #include "match/ctx.h"
 

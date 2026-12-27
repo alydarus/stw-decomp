@@ -1,4 +1,6 @@
 /* AnimSlot_FromScriptNumber @ 8003cbf0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+/* Name: looks the number of an entity record up in a table of 140 pairs and returns the animation slot; only caller EntLoad_ACT_ANIMATE
+   80269c4c. */
 typedef short s16;
 typedef struct E { s16 slot; s16 pad; unsigned key; } E;
 typedef struct Tab { E e[140]; } Tab;

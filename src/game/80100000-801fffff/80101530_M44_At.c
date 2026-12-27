@@ -1,4 +1,5 @@
 /* M44_At @ 80101530  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: address of the element i, j; only caller M44_Set. */
 #include "match/ctx.h"
 struct BCx { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
 struct BEx { char pad[0x352]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };

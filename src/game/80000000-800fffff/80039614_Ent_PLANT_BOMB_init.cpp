@@ -1,4 +1,5 @@
 /* 80039614 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_PLANT_BOMB_init */
+/* Name: EntLoad_PLANT_BOMB 80271d80 calls it on the new object with place, trigger and new character type. */
 //CPP
 #include "match/ctx.h"
 

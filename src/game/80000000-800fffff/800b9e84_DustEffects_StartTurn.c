@@ -1,4 +1,5 @@
 /* DustEffects_StartTurn @ 800b9e84  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: one dust particle in a random direction; only caller SpriteEffectsManager_StartDustTurn. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef unsigned short u16;

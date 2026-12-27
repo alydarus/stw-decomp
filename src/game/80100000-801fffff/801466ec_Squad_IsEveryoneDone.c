@@ -1,4 +1,5 @@
 /* Squad_IsEveryoneDone @ 801466ec  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: 1 if every member has flags239.b3; SquadManager Think then goes on to the next trigger. */
 #include "match/ctx.h"
 #include "match/ai_character.h"
 extern s32 sda13_m68a8;

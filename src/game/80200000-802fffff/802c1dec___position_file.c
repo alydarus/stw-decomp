@@ -1,4 +1,6 @@
 /* 802c1dec EXACT GC/2.7 -proc gekko -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH2 func fn_802c1dec; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: the MSL file function: checks GetTRKConnected, turns the mode 0, 1, 2 into the TRK one and calls TRKPositionFile; stands before
+   __close_file and __open_file. */
 /* GC 802c1e18 calls GetTRKConnected, 802c1e68 calls TRKPositionFile. */
 #include "match/ctx.h"
 int GetTRKConnected(void);

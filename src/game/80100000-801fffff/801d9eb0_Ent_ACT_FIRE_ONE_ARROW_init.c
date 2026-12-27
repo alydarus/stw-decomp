@@ -3,6 +3,7 @@
    8006901c holds "ET_ACT_FIRE_ONE_ARROW" for the same number, and so does the Xbox build.
    init: the loader calls it on the new object right after its constructor.
    target_id: 801d9eb8 looks +0x54 up as an entity id and keeps the entity at +0x58. */
+/* Name: EntLoad_ACT_FIRE_ONE_ARROW 8026e5ac calls it on the new object with the target. */
 #include "match/ctx.h"
 
 typedef struct {

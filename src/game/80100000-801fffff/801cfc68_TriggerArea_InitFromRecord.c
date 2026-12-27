@@ -1,4 +1,6 @@
 /* TriggerArea_InitFromRecord @ 801cfc68  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Name: copies the eight words of the record and the filters used by TriggerArea_check_crossing; caller EntLoad_SPATIAL_TRIGGER 8026bcc8.
+   */
 #include "match/ctx.h"
 /* Trigger of 801cfd90 / 801cfe68: count (+0x20) and the frame it was enabled (+0x24), then the three filters of 801cf764
  * (direction, once, condition) and the eight words of the entity record (+0x44..+0x60). */

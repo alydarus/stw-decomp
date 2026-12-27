@@ -1,4 +1,5 @@
 /* Highlight_StartGreenFlash @ 800e2b00  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: like Highlight_StartBlueFlash but kind 3 and +100 in green; Pickup_Trigger calls it for health. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct Q { f32 a, b, c, d, e; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; int n; };

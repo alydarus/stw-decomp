@@ -1,4 +1,5 @@
 /* Int_Abs @ 8013039c  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: returns the absolute value of the number. */
 #include "match/ctx.h"
 struct BCx { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
 struct BEx { char pad[0x352]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };

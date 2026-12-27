@@ -1,4 +1,5 @@
 /* col @ 800dfb8c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: calls Bling_EnableBlur; callers are the pause; the pair of SceneLighting_DisableBlur. */
 /* 800e82c8 passes D_8038d9e0. 800df6a8 copies SceneLighting.base (+0x116c) to the same RGBA global. */
 #include "match/ctx.h"
 

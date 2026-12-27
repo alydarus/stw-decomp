@@ -1,4 +1,5 @@
 /* IniReader_Close @ 800aac44  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: closes the stream if it is open; stands between constructor and destructor of IniReader. */
 /* Closes the parser. Parser as in 800de878. */
 //CPP
 #include "match/ctx.h"

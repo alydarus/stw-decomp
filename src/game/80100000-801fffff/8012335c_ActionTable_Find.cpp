@@ -1,4 +1,5 @@
 /* 8012335c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func ActionTable_Find */
+/* Name: the same search, called with script->names; the value found is appended to an ActionList. */
 //CPP
 #include "match/ctx.h"
 

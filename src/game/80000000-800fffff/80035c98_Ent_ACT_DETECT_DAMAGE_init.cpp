@@ -1,4 +1,5 @@
 /* 80035c98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_DETECT_DAMAGE_init */
+/* Name: EntLoad_ACT_DETECT_DAMAGE 8026d174 calls it on the new object with target, bone and place. */
 //CPP
 #include "match/ctx.h"
 

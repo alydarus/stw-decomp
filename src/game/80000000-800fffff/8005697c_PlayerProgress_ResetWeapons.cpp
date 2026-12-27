@@ -1,4 +1,5 @@
 /* 8005697c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PlayerProgress_ResetWeapons */
+/* Name: copies the weapon tiers, owned weapons and powers of the level (CHARACTER_PROGRESSION.TXT) into the current ones. */
 /* Field names: level_power_flags, level_weapon_owned, level_weapon_tier, power_flags, weapon_owned, weapon_tier
    (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT). */
 //CPP

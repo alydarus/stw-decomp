@@ -1,4 +1,5 @@
 /* Radar_SetShown @ 800c6610  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: EntLoad_WORLDSPAWN2 8026cb98 passes the radar and a bool. */
 /* 8026cb98 passes a bool */
 #include "match/ctx.h"
 

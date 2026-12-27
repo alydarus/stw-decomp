@@ -1,4 +1,5 @@
 /* 8003f84c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PackedFile_ReadRootKey */
+/* Name: reads the 16 bytes of one key (place and w) from the file, swapped by the caller AnimDb_Load 8003cc60. */
 //CPP
 #include "match/ctx.h"
 

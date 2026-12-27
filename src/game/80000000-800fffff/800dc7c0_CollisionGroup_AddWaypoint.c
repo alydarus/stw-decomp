@@ -1,4 +1,5 @@
 /* CollisionGroup_AddWaypoint @ 800dc7c0  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: puts the waypoint into the first free place (-1) of the group. */
 /* Adds a waypoint number to the first free slot; 800dc984 walks the planes and the waypoints of a set. */
 #include "match/ctx.h"
 

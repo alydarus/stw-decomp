@@ -1,4 +1,5 @@
 /* 80290ff8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func DebugFont_Printf */
+/* Name: prints a formatted text at a place with the debug font; stands among the DebugFont functions. */
 #include "match/ctx.h"
 #include "include/shared/va_list.h"
 int vsprintf(char *buf, const char *fmt, va_list ap);

@@ -1,4 +1,5 @@
 /* Tactics_UnflagGroup @ 800a2548  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: clears the flag that Tactics_FlagGroup sets and takes one from the count. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/health.h"

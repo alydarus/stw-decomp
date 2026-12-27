@@ -1,4 +1,5 @@
 /* RigidBody_GetSaveState @ 800d9018  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: 0 to 3 for stopped at the start, stopped, playing forward, playing back; only caller Ent_ANIMATION_Save 80227fb0. */
 /* State of a rigid body as a number (80227fb0 stores it). frame: read by 800d906c. */
 #include "match/ctx.h"
 

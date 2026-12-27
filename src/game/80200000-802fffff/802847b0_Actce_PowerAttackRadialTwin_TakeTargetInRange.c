@@ -1,4 +1,5 @@
 /* 802847b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func Actce_PowerAttackRadialTwin_TakeTargetInRange */
+/* Name: first target not yet hit whose distance is inside the growing radius, marks it as hit; only caller the Update. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef struct { void *w0; f32 f4; u8 flag; } Rec;

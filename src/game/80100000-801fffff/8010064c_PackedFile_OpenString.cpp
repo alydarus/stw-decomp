@@ -1,4 +1,5 @@
 /* PackedFile_OpenString @ 8010064c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: opens the file of the UNI_STRING through the open slot of the class. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

@@ -4,6 +4,7 @@
  * GC 80055c74/80055c78 pass the pointer at +0xbc; the callee writes the scale table through +0xa4 at 800567bc.
  * GC 80055c78 calls PlayerProgress_BoostScaleTables at 80056778.
  */
+/* Name: raises the damage tables and adds 30 s to damage_boost_time. */
 /* Field names: progress (character_generated.h); damage_boost_time (80055858 counts the timed power-ups down). */
 #include "match/ctx.h"
 #include "include/shared/character.h"

@@ -1,4 +1,5 @@
 /* CollisionGroup_AddPlane @ 800dc778  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: puts plane and hull into the first free place of the group; caller HullSet_AddPlatformHull 8007061c. */
 /* Puts a plane and its hull (8007061c passes Plane *, Hull * and a count) in the first free slot. */
 #include "match/ctx.h"
 

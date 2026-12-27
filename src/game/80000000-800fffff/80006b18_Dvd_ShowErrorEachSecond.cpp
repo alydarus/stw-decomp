@@ -1,4 +1,5 @@
 /* Dvd_ShowErrorEachSecond @ 80006b18  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: calls Dvd_ShowErrorScreen when the second of OSGetTime has changed; called by the loops that wait for the disc. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

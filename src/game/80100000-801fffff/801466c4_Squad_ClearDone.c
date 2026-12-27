@@ -1,4 +1,5 @@
 /* Squad_ClearDone @ 801466c4  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* Name: clears flags239.b3 of every member; the orders set it when a character is done; caller SquadManager_SetActivity. */
 #include "match/ctx.h"
 #include "match/ai_character.h"
 extern s32 sda13_m68a8;

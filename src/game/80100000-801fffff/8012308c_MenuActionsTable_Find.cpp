@@ -1,4 +1,5 @@
 /* 8012308c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func MenuActionsTable_Find */
+/* Name: the same search, called with script->actions. */
 //CPP
 #include "match/ctx.h"
 

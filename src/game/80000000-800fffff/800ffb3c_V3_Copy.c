@@ -1,6 +1,7 @@
 /* fn_800ffb3c @ 800ffb3c  EXACT GC/2.7 (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5)
  * Copies three floats (+0x0, +0x4, +0x8) from the second parameter to the first.
  * Structural twin 8027672c (e42a817), which copies the same three floats and then stores a word at +0xc. */
+/* Name: copies three floats. */
 #include "match/ctx.h"
 
 typedef struct {

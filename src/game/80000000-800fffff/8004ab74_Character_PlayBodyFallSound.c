@@ -1,4 +1,5 @@
 /* Character_PlayBodyFallSound @ 8004ab74  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: sound 0x18 to 0x1b by the kind of ground; callers: death while standing and flying impact, when the body reaches the ground. */
 /* Field names: surface_type (80042258: ground under the feet, its normal and surface, roof above). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

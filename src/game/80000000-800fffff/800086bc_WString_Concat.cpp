@@ -1,4 +1,5 @@
 /* 800086bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func cat__FRC2WSRC2WS */
+/* Name: operator+ of UNI_STRING: a new string of both lengths, first the letters of a, then of b. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/pixel_format_names.h"

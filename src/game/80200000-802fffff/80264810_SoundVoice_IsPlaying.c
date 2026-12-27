@@ -1,4 +1,5 @@
 /* SoundVoice_IsPlaying @ 80264810  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Name: takes a SoundVoice and returns 1 if its AX voice exists and its state is not 0 (the old name said SoundStream). */
 #include "match/ctx.h"
 #include "include/sound.h"
 typedef struct S80264810 {

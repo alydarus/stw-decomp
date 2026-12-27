@@ -1,4 +1,5 @@
 /* Activities_StartArrowOnGround @ 80021200  EXACT GC/2.7 -O4,s -str pool (gen:start); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Name: new Activity_ArrowOnGround with the object that hit. */
 /* slot and owner: Character.activity (+0x24c, 0x80 bytes) and Character.activity_owner (+0x2cc) in include/include/w6_types.h;
    the old activity is destroyed through its table, the new one is built in place by the constructor 0x800b14d0 */
 #include "match/ctx.h"

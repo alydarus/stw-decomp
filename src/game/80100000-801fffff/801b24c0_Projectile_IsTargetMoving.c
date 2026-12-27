@@ -1,4 +1,5 @@
 /* Projectile_IsTargetMoving @ 801b24c0  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: 1 if the character moved more than half a unit per second in this frame; only caller Projectile_HitCharacter. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"

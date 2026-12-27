@@ -1,4 +1,5 @@
 /* Alliance_ResetRelations @ 800ab148  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: sets all 22 x 22 relations from Alliance_GetDefaultRelation, then counts and limits; caller Level_Restart. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct M { unsigned r[22]; };

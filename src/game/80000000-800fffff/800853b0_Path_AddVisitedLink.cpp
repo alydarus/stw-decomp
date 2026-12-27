@@ -1,4 +1,6 @@
 /* Path_AddVisitedLink @ 800853b0 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
+/* Name: puts the link into the table of up to 300 links that the path is built from; caller Path_StepSearch after the waypoint is closed.
+   */
 //CPP
 struct It { short a, b; float c; };
 struct A { char p[4]; It *tab; char q[0x60 - 8]; short n; };

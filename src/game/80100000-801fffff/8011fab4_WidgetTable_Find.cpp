@@ -1,4 +1,5 @@
 /* 8011fab4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func WidgetTable_Find */
+/* Name: the same search, called with script->widgets. */
 //CPP
 #include "match/ctx.h"
 

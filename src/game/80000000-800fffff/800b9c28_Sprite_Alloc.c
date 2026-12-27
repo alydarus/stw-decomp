@@ -1,4 +1,5 @@
 /* 800b9c28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func Sprite_Alloc */
+/* Name: takes a sprite from the store and gives it the first picture of the sheet; the pair of Sprite Free. */
 #include "match/ctx.h"
 #include "match/sprite_block.h"
 typedef struct { u8 pad[8]; char *p8; } C;

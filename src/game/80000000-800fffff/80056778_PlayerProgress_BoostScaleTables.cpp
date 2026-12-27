@@ -1,4 +1,5 @@
 /* 80056778 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PlayerProgress_BoostScaleTables */
+/* Name: sets the six damage tables of PlayerProgress_InitScaleTables to 2, 3, 4; only caller is the start of the damage boost 80055c60. */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,5 @@
 /* 801700c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __as__15BattleStatsBaseFRC15BattleStatsBase */
+/* Name: the symbol is __as__15BattleStatsBaseFRC15BattleStatsBase. */
 //CPP
 #include "match/ctx.h"
 

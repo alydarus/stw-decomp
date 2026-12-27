@@ -10,6 +10,7 @@
    their number, +0xb04 / +0xb08 the 12-byte target entries and their number (801d3f70, 801d4034, 801d388c); +0x48 / +0x4c a
    period and the time left of it (801d3450); +0x44 a frame countdown to the next pass (801d3450).
    800ab310 maps a value to an alliance row; the loader has already passed the same value through it once. */
+/* Name: EntLoad_KILLZONE 8026b844 calls it on the new object. */
 #include "match/ctx.h"
 
 typedef struct {

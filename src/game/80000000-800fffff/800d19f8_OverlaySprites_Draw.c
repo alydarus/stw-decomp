@@ -1,4 +1,5 @@
 /* OverlaySprites_Draw @ 800d19f8  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name: hands every sprite of the list to the sprite manager; caller Display_DrawSprites. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct S { int a, b; };

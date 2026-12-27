@@ -141,7 +141,7 @@ Nearly every guide has the same parts: what the system does, its objects, the or
 - **A function that ends in `_stub`** has an empty body in the finished game, or always gives the same answer. Its name says who calls it and when, not what the makers once did there. Such places are good hooks for a mod. Example: `Character_IsSneaking_stub` 80040be4 always says no; if it said yes, the hero would walk instead of run, and soldiers behind him would not notice him.
 - **A member called `unread_30` or `..._unread`** is written, but no code was found that reads it: changing it does nothing. `never_set` and `always_zero` are the opposite: code tests them, but nothing ever gives them a value.
 - **Real names and invented names.** The original names are mostly lost. Names of functions were chosen by people and AI from texts in the program and from what the code does. Some are wrong. If a name and the code disagree, believe the code. The guides say so where it matters.
-- **Names without meaning:** `Activities_StartFrameWait`, `FUN_...`: not named yet. `x1c`, `m5c`, `p20`: a field known only by its distance.
+- **Names without meaning:** `fn_8005ade4`, `FUN_...`, `__sinit_...`: nearly all are start-up functions of one source file; the comment at the top says what they set up. `x1c`, `m5c`, `p20`: a field known only by its distance.
 - **Names such as `Load__5LevelFv`** come from the compiler: function `Load` of the class `Level`.
 - **Global data:** `D_8038f4f4` stands at that address. `sda_m7704` (also `sda13_m7704`) is a small variable at 8047FC80 minus 0x7704, so 8047857c. `sda2_m65c8` is a constant at 80482300 minus 0x65c8.
 - **Switches in a byte:** `b0` is the highest bit (0x80), `b7` the lowest (0x01). A name like `f40` gives the value instead: 0x40.

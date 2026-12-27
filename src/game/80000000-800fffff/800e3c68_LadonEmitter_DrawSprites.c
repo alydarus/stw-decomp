@@ -1,4 +1,5 @@
 /* loop19 @ 800e3c68  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Name: hands the 19 sprites of the emitter to the sprite manager. */
 /* GC 800e3310 builds 19 handles per emitter with entries at +0x10. 800e3cd0 frees the same handles and 800a94a8 reads each slot at +4. */
 #include "match/ctx.h"
 
