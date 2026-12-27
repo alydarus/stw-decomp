@@ -14,7 +14,7 @@ struct Owner { char pad[0x18]; Tab tab; };
 extern Owner D_80359ce0;
 extern "C" Pair *Table_get_word(Tab *t, int i);
 
-extern int D_8031afd8[8][3];
+extern "C" int D_8031afd8[8][3];
 
 struct S {
     char x0[0x100];

@@ -121,7 +121,7 @@ extern CameraControl D_803a871c;
 extern Camera D_803849c8;
 extern char D_80448bc0[], D_80447ecc[], D_8035b330[], D_803a7b14[];
 extern MenuText D_8031d160[];
-extern char D_8031cd20[][0x1f];
+extern "C" char D_8031cd20[][0x1f];
 extern void *D_804575a0[];
 extern Character *sda13_m7708;
 extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;

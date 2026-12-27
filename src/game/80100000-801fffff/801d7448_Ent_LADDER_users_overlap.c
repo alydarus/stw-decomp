@@ -7,7 +7,13 @@ typedef struct Skeleton { char p[4]; int n; char p8[0x624 - 8]; u8 b624; } Skele
 extern float D_803cc298[];
 static inline float *mtx(Character *e) {
     if (e->anim.skeleton == 0) return D_803cc298;{ __typeof__(e->anim.skeleton) vc10; 
+#ifdef __MWERKS__
     return (float *)(((char *)e->anim.bone_matrices) + (((vc10 = e->anim.skeleton)->b624 < vc10->n ? e->anim.skeleton->b624 : e->anim.skeleton->b624) << 6));
+#else
+    /* for other compilers: C does not say whether vc10 is set before vc10->n is read. Both choices are the same number. */
+    vc10 = e->anim.skeleton;
+    return (float *)((char *)e->anim.bone_matrices + (vc10->b624 << 6));
+#endif
 }}
 int Ent_LADDER_users_overlap(void *unused, Character *a, Character *b, float r) {
     float *m;
