@@ -43,7 +43,14 @@ struct TargetModule {
 
 
 extern EntityManager D_8035b330;
-extern char D_803028f0[];
+/* texts of the shared header; they open the strings of this unit at 0x803028f0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern "C" int Debug_Printf(const char *, ...);
@@ -90,7 +97,7 @@ extern "C" void CombatManager_post_note8(CombatManager *m, Character *c) {
         CombatManager_SetTarget(m, c->uid, 1, 0);
     }
     r_ = &m->ring;
-    RING_POSTR(8, D_803028f0 + 0x172, s)
+    RING_POSTR(8, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
     s->arg.sender = c;
     s->arg2.kind = 1;
     s->flag = 1;

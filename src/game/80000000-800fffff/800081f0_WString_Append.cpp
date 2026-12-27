@@ -27,7 +27,14 @@ struct Handle {
 
 extern "C" {
 extern char D_80311570[];
-extern char D_802df2c0[];
+/* texts of the shared header; they open the strings of this unit at 0x802df2c0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern Buf *sda_m7864;
 void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 void Memory_Free(void *p);
@@ -46,7 +53,7 @@ struct HandleList {
         u32 words = (cap * 2 * sizeof(Handle *) + 3) >> 2;
         cap *= 2;
         count = 0;
-        items = (Handle **)Memory_Alloc(words * 4, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+        items = (Handle **)Memory_Alloc(words * 4, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (u32 i = 0; i < n; i++)
             new (&items[count++]) Handle *(old[i]);
         Memory_Free(old);

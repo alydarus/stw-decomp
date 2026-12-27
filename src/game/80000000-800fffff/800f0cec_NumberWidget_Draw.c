@@ -30,7 +30,20 @@ typedef struct Label {
 } Label;
 
 extern char D_80361bf8[];
-extern char D_802fa2b8[];
+/* texts of the shared header; they open the strings of this unit at 0x802fa2b8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[22] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+    "FRONT_END::open_section()\n", "WORLD\\fe.mtl", "WORLD", "text\\", "fake_int", "GC_HW2_Release_Prefix.h", "",
+    "Loading level %s\n", "EXIT", "fake_bool", "UI",
+};
 extern Screen *sda_m74e0;
 void TextManager_RemoveText(void *texts, int id, int font);
 int sprintf(char *, const char *, ...);
@@ -59,7 +72,7 @@ void Draw__12NumberWidgetFv(Label *l)
     if (!l->hidden) {
         if (l->shown != l->counter->value) release(l);
         if (l->text_id != -1) return;
-        sprintf(buf, D_802fa2b8 + 0x23c, l->counter->value);
+        sprintf(buf, "%d", l->counter->value);
         l->shown = l->counter->value;
         switch (l->font) {
         case 0:

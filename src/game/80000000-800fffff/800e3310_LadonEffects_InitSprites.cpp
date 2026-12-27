@@ -23,7 +23,18 @@ extern "C" void *Memory_Alloc(u32, const char *, const char *, int, u32);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
 extern "C" void __ct__10SpritePageFv(void *, int);
 char D_8031cc00[] = "ladon_effects.cpp";
-extern const char D_802f97c0[];
+/* texts of the shared header; they open the strings of this unit at 0x802f97c0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[1] = {
+    "app_env",
+};
 extern char D_8038b774[];
 extern "C" void SpriteSheet_GetFrameRect(const Ob *o, int a, u8 *uv);
 extern "C" void SpriteManager_NewKeySet(char *src, Handle *out);
@@ -49,16 +60,16 @@ extern "C" void LadonEffects_InitSprites(T *t, int n, const Ob *o)
         c = t->count;
         if (t->entries) { __destroy_new_array(t->entries, (ConstructorDestructor)__dt__10SpritePageFv); t->entries = 0; }
         if (c) t->entries = (Handle *)__construct_new_array(
-            Memory_Alloc(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
+            Memory_Alloc(c * sizeof(Handle) + 0x10, D_8031cc00, "GC_HW2_Release_Prefix.h", 0x38, 4),
             (ConstructorDestructor)__ct__10SpritePageFv, (ConstructorDestructor)__dt__10SpritePageFv, sizeof(Handle), c);
         c = t->count << 4;
         if (t->subs) { __destroy_new_array(t->subs, (ConstructorDestructor)__dt__10SpritePageFv); t->subs = 0; }
         if (c) t->subs = (Handle *)__construct_new_array(
-            Memory_Alloc(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
+            Memory_Alloc(c * sizeof(Handle) + 0x10, D_8031cc00, "GC_HW2_Release_Prefix.h", 0x38, 4),
             (ConstructorDestructor)__ct__10SpritePageFv, (ConstructorDestructor)__dt__10SpritePageFv, sizeof(Handle), c);
         c = (int)(t->count + 7) >> 3;
         if (t->used) { Memory_Free(t->used); t->used = 0; }
-        if (c) t->used = (u8 *)Memory_Alloc(c, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
+        if (c) t->used = (u8 *)Memory_Alloc(c, D_8031cc00, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         k = 0;
         for (int i = 0; i < t->count; i++) {

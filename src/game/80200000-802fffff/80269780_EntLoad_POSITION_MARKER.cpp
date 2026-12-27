@@ -7,7 +7,19 @@
 typedef unsigned long size_t;
 struct V3 { float x, y, z; };
 struct Q { char p[0xc]; V3 pos; float yaw; char p1c[0x38 - 0x1c]; int wait_time; int node_id; int next_id; int x44; };
-extern char D_8033e328[], D_8030daf8[];
+extern char D_8033e328[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) { return p; }
@@ -16,7 +28,7 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct Ent_POSITION_MARKER : EntityInterface { float pos14[4]; int next_id; int x28; int wait_time; float yaw; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); void init(int, int, V3 *, float, int); };
 extern "C" Ent_POSITION_MARKER *fn_80269780(void *u, Q **pa) {
     Q *a = *pa;
-    void *p = operator new(sizeof(Ent_POSITION_MARKER), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    void *p = operator new(sizeof(Ent_POSITION_MARKER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     Ent_POSITION_MARKER *o = new (p) Ent_POSITION_MARKER;
     V3 v;
     v.x = a->pos.x;

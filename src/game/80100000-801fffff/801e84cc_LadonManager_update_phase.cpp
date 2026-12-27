@@ -46,7 +46,14 @@ struct EntityManager;
 extern "C" T0 D_80360434;
 extern "C" Character *sda_m7708;
 extern "C" EntityManager D_8035b330;
-extern "C" char D_80302e90[];
+/* texts of the shared header; they open the strings of this unit at 0x80302e90 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void ActRideLadon_set_action(void *, int, int);
 extern "C" Gun *EntityManager_find_by_name(EntityManager *, const char *, int);
@@ -85,7 +92,7 @@ void LadonManager_update_phase(O *o) {
             if (o->phase_time > l20) {
                 o->flags.b6 = 0;
                 o->flags.b3 = 1;
-                if (!o->roof_gun) o->roof_gun = EntityManager_find_by_name(&D_8035b330, D_80302e90 + 0x172, 0);
+                if (!o->roof_gun) o->roof_gun = EntityManager_find_by_name(&D_8035b330, "_SPWN_[roof_gun]_gun_romans", 0);
                 if (o->roof_gun) {
                     o->roof_gun->s35();
                     if (!o->roof_gun->active) EntityManager_trigger(&D_8035b330, o->roof_gun->uid, o);

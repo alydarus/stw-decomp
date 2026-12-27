@@ -25,7 +25,18 @@ struct M {
     char p4b0[0x4b8 - 0x4b0]; Character *first_free; Character *last_free; unsigned int free_count; Character *first_corpse; Character **corpse_link;
 };
 struct D { char p[0x28]; unsigned int index; };
-extern char D_802ec560[];
+/* texts of the shared header; they open the strings of this unit at 0x802ec560 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[1] = {
+    "GC_HW2_Release_Prefix.h",
+};
 extern void *sda_m69c0;
 extern "C" void fn_8005cf30(M *);
 extern "C" void ActiveCharacters_Deactivate(M *, Character *, int, int);
@@ -51,7 +62,7 @@ static inline Character *pop(M *m) {
         ActiveCharacters_Deactivate(m, e, e->char_type, 0);
         e->flags239.b2 = 0;
     } else {
-        Debug_Printf(D_802ec560 + 0x18a, m->corpse_count);
+        Debug_Printf("Failed to find a corpse to deactivate.  Num available to deactivate SHOULD be: %d\n", m->corpse_count);
     }
     return e;
 }
@@ -76,7 +87,7 @@ extern "C" Character *ActiveCharacters_Activate(M *m, int type, const D *d) {
         e = m->characters + d->index;
     }
     if (!e) {
-        Debug_Printf(D_802ec560 + 0x1dd, kind);
+        Debug_Printf("Failed to create a character?  Route taken was %d\r\n", kind);
         return 0;
     }
     m->kinds[type]->Add(e);

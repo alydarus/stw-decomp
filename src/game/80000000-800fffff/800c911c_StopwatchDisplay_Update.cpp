@@ -49,7 +49,19 @@ struct Gm { char p[0x1c60]; f32 alpha; };
 extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
-extern char D_802f6288[];
+/* texts of the shared header; they open the strings of this unit at 0x802f6288 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[15] = {
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo", "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/",
+    "UI spritelists", "|%s", "%+d", "%d",
+};
 extern Gm *D_8047877c;
 int sprintf(char *s, const char *format, ...);
 void TextManager_RemoveText(D2 *, int, int);
@@ -84,7 +96,7 @@ void StopwatchDisplay_Update(O *o) {
     u32 sc = t - mn * 60;
     if (mn > 99) mn = 99;
     char buf[12];
-    sprintf(buf, D_802f6288 + 0x1dc, mn, sc);
+    sprintf(buf, "%.2d:%.2d", mn, sc);
     V4 tp(D_8038d1b4.h14 - 50, D_8038d1b4.h16 + 60, 0.0f);
     S2 sz = { 100, 20 };
     Tm *tm = o->stopwatch;

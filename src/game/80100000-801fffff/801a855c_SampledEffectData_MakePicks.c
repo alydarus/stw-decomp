@@ -15,7 +15,18 @@ extern R sda_m6630;
 extern int Rng_range(R *, int, int);
 extern void *Memory_Alloc(int, void *, char *, int, int);
 extern char D_8032eab8[];
-extern char D_80301058[];
+/* texts of the shared header; they open the strings of this unit at 0x80301058 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[1] = {
+    "samples.dat",
+};
 typedef struct E
 {
   int start_air_resist;
@@ -74,7 +85,7 @@ static inline E *newE(u32 n)
 {
   E *a = 0;
   if (n)
-    a = Memory_Alloc(n * sizeof(E), D_8032eab8, D_80301058 + 0x17e, 0x38, 4);
+    a = Memory_Alloc(n * sizeof(E), D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4);
   return a;
 }
 static inline u8 eq4(Q *p, Q *q)

@@ -34,7 +34,22 @@ struct T8032c850 {
 };
 
 extern EntityManager D_8035b330;
-extern char D_802fe560[];
+/* texts of the shared header; they open the strings of this unit at 0x802fe560 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[37] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "multimanager times", "multimanager targets",
+    "multimanager flags", "relay handles", "relay activity flags", "relay framecounts", "relay triggered flags",
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};
 extern "C" int stricmp(char *str1, char *str2);
 extern "C" void Character_SetInvincible(Character *c, int flag);
 extern "C" void EntityManager_send_f68(EntityManager *m, int uid, T8032c850 *o);
@@ -48,11 +63,11 @@ extern "C" void Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface(T8032c850 *
     c = (Character *)((VO *)e)->s42();
     if (c == 0) return;
     name = D_8035b330.names + self->name;
-    if (stricmp(name, D_802fe560 + 0x2e3) == 0) {
+    if (stricmp(name, "UNREACHABLE_ON") == 0) {
         Character_SetInvincible(c, 1);
-    } else if (stricmp(name, D_802fe560 + 0x2f2) == 0) {
+    } else if (stricmp(name, "UNREACHABLE_OFF") == 0) {
         Character_SetInvincible(c, 0);
-    } else if (stricmp(name, D_802fe560 + 0x302) == 0) {
+    } else if (stricmp(name, "REMOVE") == 0) {
         EntityManager_send_f68(&D_8035b330, e->uid, self);
     } else {
         for (u32 i = 0; i < c->queue_count; i++) {

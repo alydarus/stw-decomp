@@ -35,7 +35,19 @@ struct Ent_LADDER {
     Ent_LADDER();
 };
 extern "C" {
-extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
+extern char D_8033e328[], D_80361bf8[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 char *TextManager_FindText(void *, void *, int);
@@ -43,7 +55,7 @@ void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, con
 void TriggerArea_set_boxes(Ent_LADDER *, int, void *);
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref);
 }
-inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
+inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     Data *d = ref->data;
     Ent_LADDER *x = new Ent_LADDER;

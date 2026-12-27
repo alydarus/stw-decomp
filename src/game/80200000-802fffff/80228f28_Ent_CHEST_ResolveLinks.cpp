@@ -89,7 +89,14 @@ struct SlotTables {
 };
 
 /* file string pool; "GC_HW2_Release_Prefix.h" is at +0x172, after the PIXEL_FORMAT names */
-extern "C" const char D_80308b20[];
+/* texts of the shared header; they open the strings of this unit at 0x80308b20 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern "C" Heap D_8033a788;
 extern "C" SlotTables D_80359ce0;
 extern "C" char D_8035b330[];
@@ -142,7 +149,7 @@ void Ent_CHEST::ResolveLinks()
     closed_model = &D_80359ce0.slots[slot];
     opening_entity = EntityManager_get_entity_mapped(D_8035b330, opening_entity_id);
     if (Ent_CHEST_IsTrapped(this)) {
-        helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
+        helper = new (&D_8033a788, "GC_HW2_Release_Prefix.h", 0x33, 4) Helper;
         FxHandle_attach_by_id(helper, 0x3b, 0);
     }
     Ident(&m);

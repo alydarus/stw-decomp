@@ -8,7 +8,19 @@
 
 typedef unsigned int u32;
 extern "C" {
-extern char D_8033e328[], D_8030daf8[];
+extern char D_8033e328[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 void memset(void *, int, u32);
 void *Memory_Alloc(u32, char *, const char *, int, int);
 char *strcpy(char *, const char *);
@@ -39,7 +51,7 @@ extern "C" {
 void init__16Ent_MOCAP_ENTITYFP1P(void *, Request *);
 void *EntLoad_MOCAP_ENTITY(Strings *s, BankRef *ref);
 }
-inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
+inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct Ent_MOCAP_ENTITY { char p[0x50]; Ent_MOCAP_ENTITY(); };
 void *EntLoad_MOCAP_ENTITY(Strings *s, BankRef *ref) {
     Bank *bank = ref->bank;

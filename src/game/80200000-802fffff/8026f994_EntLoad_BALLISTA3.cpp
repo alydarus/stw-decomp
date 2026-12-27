@@ -25,7 +25,20 @@ struct B { R *record; char p4[0x4c]; u32 ballistas; };
 struct O;
 extern "C" {
 extern char D_8033e328[];
-extern char D_8030daf8[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[14] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+    "GC_HW2_Release_Prefix.h", "Character %d (whose character type is %s) is using test animation '%s'\n",
+    "NEW_WEAPON",
+};
 void *Memory_Alloc(u32, char *, char *, int, int);
 O *__ct__13Ent_BALLISTA3Fv(void *);
 int stricmp(char *, void *);
@@ -39,7 +52,7 @@ void TriggerArea_set_boxes(O *, int, void *);
 extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
     O *o;
     R *r = b->record;
-    o = (O *)Memory_Alloc(sizeof(Ent_BALLISTA3), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    o = (O *)Memory_Alloc(sizeof(Ent_BALLISTA3), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (o) o = __ct__13Ent_BALLISTA3Fv(o);
     {
         Desc d;
@@ -71,7 +84,7 @@ extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
         d.destroyed_master = r->destroyed_master;
         d.has_body = 0;
         d.has_flipbook = 0;
-        if (stricmp(D_8030daf8 + 0x22d, a->names + r->body_name)) {
+        if (stricmp("", a->names + r->body_name)) {
             d.has_body = 1;
             d.body_name = a->names + r->body_name;
             d.world_index = r->world_index;

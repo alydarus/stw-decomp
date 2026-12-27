@@ -14,7 +14,14 @@
 extern "C" {
 extern u8 sda_m6cbd;
 extern char D_8032e2b0[];
-extern char D_802feb78[];
+/* texts of the shared header; they open the strings of this unit at 0x802feb78 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 void *SoundStream_Load(const char *name);
 }
@@ -22,7 +29,7 @@ void *SoundStream_Load(const char *name);
 /* a node from the heap of this file */
 struct NewNode : SampleNode {
     NewNode(void *s, SampleNode *p) : SampleNode(s, p) {}
-    void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4); }
+    void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 };
 static inline void Append(SoundTrigger *to, void *sample) {
     if (to->last) {

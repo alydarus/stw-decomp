@@ -21,7 +21,14 @@ struct O {
 };
 
 char D_8032e6f0[] = "sprite_effects_game_dependent_public_datatypes.cpp";
-extern char D_802ff9a8[];
+/* texts of the shared header; they open the strings of this unit at 0x802ff9a8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern int sda_m6a98;
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void *__construct_new_array(void *block, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n);
@@ -30,7 +37,7 @@ extern "C" void *__ct__4Vec3Fv(void *, short);
 extern "C" void PointCloud_Init(O *o, int n, const V4 *src)
 {
     o->x0 = n;
-    o->x4 = (V3 *)__construct_new_array(Memory_Alloc(n * sizeof(V3) + 0x10, D_8032e6f0, D_802ff9a8 + 0x172, 0x38, 4),
+    o->x4 = (V3 *)__construct_new_array(Memory_Alloc(n * sizeof(V3) + 0x10, D_8032e6f0, "GC_HW2_Release_Prefix.h", 0x38, 4),
                                         __ct__4Vec3Fv, 0, sizeof(V3), n);
     if (src) {
         for (int i = 0; i < n; i++) {

@@ -9,7 +9,18 @@ typedef struct {
 } D;
 typedef struct { D *d; char p4[0x10]; void *group; int group_size; } L;
 extern char D_8033e328[];
-extern char D_8030daf8[];
+/* texts of the shared header; they open the strings of this unit at 0x8030daf8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[11] = {
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/", "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+};
 extern char D_8038ca98[];
 extern char *sda_m7538;
 extern void *Memory_Alloc(int, char *, char *, int, int);
@@ -23,7 +34,7 @@ void *EntLoad_CHARACTER(void *self, L *l) {
     D *d;
     V4 b, a;
     d = l->d;
-    p = Memory_Alloc(sizeof(Ent_CHARACTER), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    p = Memory_Alloc(sizeof(Ent_CHARACTER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__13Ent_CHARACTERFv(p);
     b.x = d->xc;
     b.y = d->y;

@@ -24,7 +24,19 @@ struct Gm { char p[0x1c60]; f32 alpha; };
 extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
-extern char D_802f6288[];
+/* texts of the shared header; they open the strings of this unit at 0x802f6288 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions before this one */
+static const char *earlierText[16] = {
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo", "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/",
+    "UI spritelists", "|%s", "%+d", "%d", "%.2d:%.2d",
+};
 extern Gm *D_8047877c;
 int Font_PrintText(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 void StopwatchDisplay_ShowZero(O *o);
@@ -35,6 +47,6 @@ void StopwatchDisplay_ShowZero(O *o) {
         S2 sz = { 100, 20 };
         C4 col;
         col.set(0x80, 0, 0, D_8047877c->alpha);
-        o->text_handle = Font_PrintText(D_80361bf8.xc, D_802f6288 + 0x1e6, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+        o->text_handle = Font_PrintText(D_80361bf8.xc, "00:00", &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
     }
 }

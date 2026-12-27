@@ -22,9 +22,17 @@ typedef struct {
     char blocks[0x1c];
     Sprite sprite;
 } Pool;
+/* texts of the shared header; they open the strings of this unit at 0x8030b870 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 char *sda13_m7bc8 = "app_smoke";
 extern char D_8033d628[0x40];
-extern char D_8030b870[0x200];
+
 extern int stricmp(char *, char *);
 extern void CharacterBreathSprites_Init(char *, int, Sprite *);
 extern void __destroy_new_array(void *, void *);
@@ -70,7 +78,7 @@ void CharacterBreathPool_Init(Pool *pool, int amount, const SpriteArray *sprites
         pool->items = 0;
     }
     if (itemCount) {
-        void *memory = Memory_Alloc(itemCount * 0x370 + 0x10, D_8033d628, D_8030b870 + 0x17c, 0x38, 4);
+        void *memory = Memory_Alloc(itemCount * 0x370 + 0x10, D_8033d628, "GC_HW2_Release_Prefix.h", 0x38, 4);
         pool->items = __construct_new_array(memory, (char *)CharacterBreathEffect_ctor, CharacterBreathEffect_dtor, 0x370, itemCount);
     }
     pointerCount = pool->capacity;
@@ -79,7 +87,7 @@ void CharacterBreathPool_Init(Pool *pool, int amount, const SpriteArray *sprites
         pool->active = 0;
     }
     if (pointerCount) {
-        pool->active = Memory_Alloc(pointerCount * 4, D_8033d628, D_8030b870 + 0x17c, 0x38, 4);
+        pool->active = Memory_Alloc(pointerCount * 4, D_8033d628, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < pool->capacity; k++) {
         int offset;

@@ -22,7 +22,14 @@ typedef struct Row
 } Row;
 Row *sda_m63a0;
 char D_8033d530[] = "gc_models.cpp";
-extern char D_8030ad88[];
+/* texts of the shared header; they open the strings of this unit at 0x8030ad88 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern void *D_80443e80[64][64];
 extern void *Memory_Alloc(u32, char *, char *, int, int);
 extern void memset(void *, int, int);
@@ -51,7 +58,7 @@ void TerrainPatches_BuildDisplayList(u32 a, u32 b)
   {
     return;
   }
-  D_80443e80[b][a] = Memory_Alloc(0x120, D_8033d530, D_8030ad88 + 0x172, 0xa1, 0x20);
+  D_80443e80[b][a] = Memory_Alloc(0x120, D_8033d530, "gc_models.cpp", 0xa1, 0x20);
   memset(D_80443e80[b][a], 0, 0x120);
   DCFlushRange(D_80443e80[b][a], 0x120);
   k = (a * 4) + (b * 0x400);

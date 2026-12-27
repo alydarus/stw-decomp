@@ -67,7 +67,14 @@ struct T {
     R *fuse_sound;
 };
 
-extern char D_80308d80[];
+/* texts of the shared header; they open the strings of this unit at 0x80308d80 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 char D_8033abf0[] = "entity_classes_destructable.cpp";
 extern "C" void HittableObject_SetPlace(T *t, V4 *v, int n);
 extern "C" void Flipbook_Restart(Flipbook *g);
@@ -92,21 +99,21 @@ extern "C" void Ent_DESTRUCTABLE_Setup(T *t, const S *s) {
     t->sparks = -1;
     switch (t->setup.kind) {
     case 0:
-        Sound_BuildEffectList(D_80308d80 + 0x172, &t->sound, 0);
+        Sound_BuildEffectList("DESTRUCTABLE_AMPHORA", &t->sound, 0);
         break;
     case 1:
-        Sound_BuildEffectList(D_80308d80 + 0x187, &t->sound, 0);
+        Sound_BuildEffectList("DESTRUCTABLE_CRATE", &t->sound, 0);
         break;
     case 2:
-        t->fuse_sound = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
-        Sound_BuildEffectList(D_80308d80 + 0x1b2, &t->sound, 0);
+        t->fuse_sound = new (D_8033abf0, "GC_HW2_Release_Prefix.h", 0x33, 4) R;
+        Sound_BuildEffectList("DESTRUCTABLE_EXPLOSIVE_BUCKET", &t->sound, 0);
         break;
     case 3:
-        Sound_BuildEffectList(D_80308d80 + 0x1d0, &t->sound, 0);
+        Sound_BuildEffectList("DESTRUCTABLE_HI_EX_BARREL", &t->sound, 0);
         break;
     case 4:
-        t->fuse_sound = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
-        Sound_BuildEffectList(D_80308d80 + 0x1ea, &t->sound, 0);
+        t->fuse_sound = new (D_8033abf0, "GC_HW2_Release_Prefix.h", 0x33, 4) R;
+        Sound_BuildEffectList("DESTRUCTABLE_POWDER_KEG", &t->sound, 0);
         break;
     }
     if (t->fuse_sound) {
