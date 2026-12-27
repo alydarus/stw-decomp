@@ -106,13 +106,13 @@ your disc image with the new program in it; open it in Dolphin.
 of the table held the new list, and one fire used it, with 5 to 8 flames alive and at another place each time. Without a memory card and with the
 controller scripted; nobody has played it for longer.
 
-## 6. Raising a limit: 255 soldiers instead of 170
+## 6. Raising a limit: 200 soldiers instead of 170
 
 The fixed limits stand in `include/include/shared/limits.h`, each as one number. The table in [`spawning_and_limits.md`](spawning_and_limits.md), section 6, says what
 each one covers, what else has to change and how far it was tried. As an example, the soldiers:
 
 ```c
-#define MAX_CHARACTERS 255
+#define MAX_CHARACTERS 200
 ```
 
 That makes room. The level file still asks for its own number of bodies (160 in level 1), and its spawners still fill only their places. So this mod asks for more bodies and calls men
