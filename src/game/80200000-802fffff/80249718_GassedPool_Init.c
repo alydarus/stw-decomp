@@ -36,6 +36,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_smoke",
 };
+const Kind sda2_m3480 = { "app_smoke", 32 };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void GassedPool_Init(O *o, u16 key, const SpriteArray *sprites) {
     u32 cnt;

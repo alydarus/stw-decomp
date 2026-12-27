@@ -40,6 +40,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_torch",
 };
+extern const K sda2_m6688 = { "app_torch", 1 };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void TorchEffects_Init(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;

@@ -2,13 +2,7 @@
 #include "match/sprite_store.h"
 typedef struct { float x, y, z, w; } V3;
 /* texts of the shared header; they open the strings of this unit at 0x8030e7a8 */
-static const char *pixelFormatName[18] = {
-    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
-    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
-    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
-    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
-    "COMPRESSED_PIXEL_FORMAT_COUNT",
-};
+#include "include/shared/pixel_format_names.h"
 const SheetUse sda2_m2cf8 = { "app_smoke", 1 };
 extern float sda2_m2ce0;
 extern const float sda2_m2cdc = -1.0f;

@@ -11,13 +11,7 @@
 
 extern "C" char D_8032ea10[] = "priestess_offence_effects.cpp";
 /* texts of the shared header; they open the strings of this unit at 0x80300d30 */
-static const char *pixelFormatName[18] = {
-    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
-    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
-    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
-    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
-    "COMPRESSED_PIXEL_FORMAT_COUNT",
-};
+#include "include/shared/pixel_format_names.h"
 /* texts of the functions before this one */
 static const char *earlierText[1] = {
     "app_priestess",

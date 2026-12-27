@@ -25,6 +25,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_smoke",
 };
+const SheetUse sda2_m2890 = { "app_smoke", 1 };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void PriestessSteamPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg) {
     u32 cnt;

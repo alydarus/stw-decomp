@@ -37,6 +37,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_glowballs",
 };
+const K sda2_m4150 = { "app_glowballs", 1 };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void FlashPool_Init(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;

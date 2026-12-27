@@ -25,6 +25,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_glowballs",
 };
+const SheetUse sda2_m3cf0 = { "app_glowballs", 1 };
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void MagicDustPool_Init(EffectPool8 *o, u16 key, const SpriteSheetList *cfg) {
     u32 cnt;
