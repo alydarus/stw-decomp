@@ -385,12 +385,13 @@ class Model:
         later = []                                        # starts of whole sections: only for data that nothing else places
         while todo or later:
             if not todo:
-                k, i, a = later.pop(0); x, v = self.O[k].syms[i][1:3]
+                at, k, i, a = later.pop(0); x, v = self.O[k].syms[i][1:3]          # what the compiler named itself comes after the rest
                 for j, y in enumerate(self.O[k].syms):
-                    if y[1] == x and j != i and y[4] != SECTION and y[0] and (k, j) not in self.placed: put(k, j, a + y[2] - v)
+                    if y[1] == x and j != i and y[4] != SECTION and y[0] and (y[0][0] == '@') == at and (k, j) not in self.placed: put(k, j, a + y[2] - v)
+                if not at: later.append((True, k, i, a))
                 continue
             k, i = todo.popleft(); o = self.O[k]; n, x, v, z, t, b = o.syms[i]; a = self.placed[(k, i)]; raw = o.secs[x][4]
-            if n.startswith('...'): later.append((k, i, a)); continue
+            if n.startswith('...'): later.append((False, k, i, a)); continue
             s = self.orig.where(a); good = s is not None and a + z <= self.orig.sec[s][1]; here = {}
             for off, ty, si, add in o.rel.get(x, ()) if raw is not None and good else ():
                 if not v <= off < v + z: continue
