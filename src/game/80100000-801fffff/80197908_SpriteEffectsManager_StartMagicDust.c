@@ -3,9 +3,10 @@
    8019ad50 prints its counts as "Magic dust", and its loader 8021ff90 is in "twinkle_effect.cpp".
    Passes its other arguments on to 80220510, the one function it calls. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 struct V3;
 typedef struct {
-    char p0[0x1f5c];
+    char p0[SPRITE_EFFECTS_AT(0x1f5c)];
     void *magicDust;
 } SpriteEffectsManager;
 void MagicDustPool_Start(void *, const struct V3 *pos, const struct V3 *b, const void *c, void *d);

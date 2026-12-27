@@ -2,13 +2,14 @@
 /* Class table 80330ca8: the class declares its destructor first, so the compiler writes the table with this source. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/trigger_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-struct M1 { char pad[0x2ac]; u32 cnt; ~M1() { while (cnt) cnt--; } };
-struct M2 { char pad[0x7fc]; u32 cnt; ~M2() { while (cnt) cnt--; } };
+struct M1 { char pad[MAX_CHARACTERS * 4 + 4]; u32 cnt; ~M1() { while (cnt) cnt--; } };
+struct M2 { char pad[MAX_CHARACTERS * 12 + 4]; u32 cnt; ~M2() { while (cnt) cnt--; } };
 struct Ent_KILLZONE : TriggerArea {
     virtual ~Ent_KILLZONE();
  char pad[0x5c - 0x20]; M1 m1; M2 m2;

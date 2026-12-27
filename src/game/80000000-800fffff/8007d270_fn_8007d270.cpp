@@ -1,4 +1,5 @@
 /* fn_8007d270 @ 8007d270  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+#include "include/shared/limits.h"
 struct Mat { float m[16]; };
 struct Obj {
     int p0[6];
@@ -16,7 +17,7 @@ struct Obj {
     unsigned char bb0, bb1, padb2[2];
     char sub[0x20];
 };
-char D_80361d40[0x4000];
+char D_80361d40[FRAME_SCRATCH_SIZE];
 static Mat gm;
 char greg[12];
 Obj D_80365d8c;

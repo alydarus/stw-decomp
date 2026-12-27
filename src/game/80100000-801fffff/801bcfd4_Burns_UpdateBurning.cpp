@@ -8,6 +8,7 @@
      derives from EntityInterface instead of declaring its own slot list. */
 /* E is the Burn and T the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 #include "include/gc_types.h"
@@ -40,9 +41,8 @@ struct E {
 
 /* 170 entries fill 0x1fe0; 801bd728 reads the signed count at +0x1fe0 */
 struct T {
-    E x0[170];
-    signed char count;
-    char x1fe1[3];
+    E x0[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
 };
 

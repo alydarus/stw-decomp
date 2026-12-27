@@ -1,6 +1,7 @@
 /* 80196074 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StartFireKind9; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* fire (+0x1f78): 80192a3c builds it as effect type 12, which 80193aec names "fire"; the debug overlay
    8019ad50 prints its counts as "Fire", and its loader 801f9138 is in "fire_effects2.cpp".
@@ -31,8 +32,8 @@ struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
-    Array<Slot, 500> slot;
-    Array<Effect, 500> effect;
+    Array<Slot, MAX_EFFECT_HANDLES> slot;
+    Array<Effect, MAX_EFFECT_HANDLES> effect;
     char p1f4c[0x1f78 - 0x1f4c];
     FireSystem *fire;
     int FreeSlot();
@@ -43,14 +44,14 @@ extern "C" Effect FireEffects_spawn_at(FireSystem *, const Vec4 *, Path *, int, 
 extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, const Effect *, char *);
 inline int SpriteEffectsManager::FreeSlot() {
     int i = 0;
-    while (i < 500 && slot[i].index != -1) i++;
+    while (i < MAX_EFFECT_HANDLES && slot[i].index != -1) i++;
     return i;
 }
 inline int SpriteEffectsManager::Add(const Effect *e) {
     char name[0x100];
     SpriteEffectsManager_GetTypeName(this, e, name);
     int i = FreeSlot();
-    if (i < 500) {
+    if (i < MAX_EFFECT_HANDLES) {
         Effect *to = &effect[count];
         to->id = e->id;
         to->system = e->system;
@@ -62,7 +63,7 @@ inline int SpriteEffectsManager::Add(const Effect *e) {
     return -1;
 }
 extern "C" int SpriteEffectsManager_StartFireKind9(SpriteEffectsManager *o, const Vec4 *at, void *a) {
-    if (o->fire && 500 - o->count >= 1) {
+    if (o->fire && MAX_EFFECT_HANDLES - o->count >= 1) {
         const Effect &e = FireEffects_spawn_at(o->fire, at, o->fire->paths[8], 9, a);
         if (e.system) return o->Add(&e);
     }

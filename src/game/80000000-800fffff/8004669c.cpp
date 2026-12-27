@@ -1,6 +1,7 @@
 /* 8004669c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Kill__9CharacterFP9Character */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/ctx.h"
 /* A character is killed (by killer, or by nothing): marks it dead, frees its body and, when the player
@@ -22,7 +23,7 @@ struct Character {
     void Kill(Character *killer);
 };
 struct Handle { char p[6]; u16 id; };
-struct G { char p[0x350]; int x350[1]; };
+struct G { char p[POOL_AT(0x350)]; int x350[1]; };
 extern G D_80358f58;
 extern Character *sda_m7708;    /* the player */
 extern "C" {

@@ -4,8 +4,9 @@
    torch (+0x1f68): 80192a3c builds it as effect type 6, which 80193aec names "torch"; the debug overlay
    8019ad50 prints its counts as "Torches", and its loader 800dcd00 is in "torch_effects.cpp". */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef struct {
-    char p0[0x1f50];
+    char p0[SPRITE_EFFECTS_AT(0x1f50)];
     void *sample;
     char p1f54[0x1f68 - 0x1f54];
     void *torch;

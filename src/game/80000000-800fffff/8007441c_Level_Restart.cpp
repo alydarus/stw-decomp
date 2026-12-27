@@ -5,6 +5,7 @@
    Xbox 0010e4f0/50e/51c/527 sets the eye, constructs a three-component offset, adds it and sets the target. */
 /* Field names: sticks (8005686c). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/input_device.h"
 
 struct V4 {
@@ -27,7 +28,7 @@ struct Camera {
 struct Players {
     char p0[8];
     Character *main;
-    char p0c[0x4c4 - 0xc];
+    char p0c[POOL_AT(0x4c4) - 0xc];
     Character *x4c4;
     Character **x4c8;
 };

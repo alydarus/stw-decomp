@@ -1,11 +1,12 @@
 /* 801729d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RefillSpawner_Think */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { char p[0x70]; u8 alliance_group; } K;    /* Ent_CHARACTER */
 typedef struct { K *first; } KP;
-typedef struct { char p[0x4aa]; u16 max_active; u16 min_free; u16 active_count; } G;
+typedef struct { char p[POOL_AT(0x4aa)]; u16 max_active; u16 min_free; u16 active_count; } G;
 typedef struct { char p[0x1c]; u8 active; char p1d[3]; u32 max_alive; u32 total_limit; u32 batch; u32 delay_ticks; char p30[0x44 - 0x30]; KP *entities; char p48[0x54 - 0x48]; u32 alive_count; u32 spawned_total; u32 timer; u8 first; u8 refilling; } O;
 extern G D_80358f58;
 extern char D_8038ca98[];

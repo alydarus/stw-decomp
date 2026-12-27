@@ -5,6 +5,7 @@
    801be078..80 forms the last object offset (index * 0x30 + 0x24) before the indexed load. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/G3/hnd.h"
 #include "include/shared/character.h"
@@ -27,9 +28,8 @@ struct Burn {
     FxHandle flame;
 };
 struct Burns {
-    Burn burn[170];
-    s8 count;
-    char pad[3];
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
 };
 extern "C" void Burns_Extinguish(Burns *t, Character *key) {

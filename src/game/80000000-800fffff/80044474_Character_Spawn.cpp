@@ -37,6 +37,7 @@
    Object pointers passed at 80044588, 8004495c, 80044a4c, 80044d6c and 80045138..80045174 replace integer
    placeholders in the catalogue. Constructors 8002ed34, 800e51bc, 8002a6b0 and 801d8e9c return the object. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/limits.h"
 #include "include/entity_iface_803145bc.h"
 #include "include/game_enums.h"
 #include "include/identity_8034c0fc.h"
@@ -153,7 +154,7 @@ struct ActiveCharacters {
     char p18[4];
     int spawned_in_post_update_count;
     u8 in_update;
-    char p21[0x350 - 0x21];
+    char p21[POOL_AT(0x350) - 0x21];
     int per_type[0x57];
 };
 

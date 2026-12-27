@@ -24,6 +24,7 @@
 /* Field names: player_input (80044474); cell_link, prev_cell (80044474, 80049390: cell of the 40 x 40 grid);
    path_active, path_last_point (800ecdbc); path (Path::SetActive 8008ad54). */
 #include "include/character_hit_800468e0.h"
+#include "include/shared/limits.h"
 
 struct Anim;
 struct ActorAnimView {
@@ -88,7 +89,7 @@ struct Character : EntityInterface {
     void delete_orders();
 };
 struct ActiveCharacters {
-    char p0[0x350];
+    char p0[POOL_AT(0x350)];
     int per_type[0x57];
 };
 

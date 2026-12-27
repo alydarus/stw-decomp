@@ -2,11 +2,12 @@
 /* impact (+0x1f6c): 80192a3c builds it as effect type 7, which 80193aec names "impact"; the debug overlay
    8019ad50 prints its counts as "Impacts", and its loader 8019d244 is in "environment_effects.cpp". */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; } X;
-typedef struct { char p[0x1f6c]; void *impact; } SpriteEffectsManager;
+typedef struct { char p[SPRITE_EFFECTS_AT(0x1f6c)]; void *impact; } SpriteEffectsManager;
 extern const C3 sda2_m2100;
 extern const float sda2_m52f8;
 extern X *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);

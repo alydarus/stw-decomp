@@ -5,6 +5,7 @@
    slot 7 (800e36d4, 801c01d8) read it. The same holds for the float in f1. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* V800bc6f4: the interface of the pools whose entries the table holds. Slot layout from the 24 DOL
  * vtables of this shape (0x8031c1e4 to 0x80342594), all of which override slot 4; every other slot that a
@@ -40,8 +41,8 @@ struct Effect {
 struct SpriteEffectsManager {
     char pad0[8];
     int count;
-    int slot[500];
-    Effect effect[500];
+    int slot[MAX_EFFECT_HANDLES];
+    Effect effect[MAX_EFFECT_HANDLES];
 };
 
 extern "C" int SpriteEffectsManager_IsPointInEffect(SpriteEffectsManager *table, int h, const V4 *point, f32 radius) {

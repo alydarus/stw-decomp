@@ -1,6 +1,7 @@
 /* 80194014 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StopEffect */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/ctx.h"
 /* Tells the system of an effect to stop it, and with now set also takes it out of the table.
@@ -25,8 +26,8 @@ struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
-    Array<Slot, 500> slot;
-    Array<Effect, 500> effect;
+    Array<Slot, MAX_EFFECT_HANDLES> slot;
+    Array<Effect, MAX_EFFECT_HANDLES> effect;
 };
 extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, Effect *, char *);
 extern "C" void SpriteEffectsManager_StopEffect(SpriteEffectsManager *o, int *handle, u8 now);
@@ -44,7 +45,7 @@ static inline void release(SpriteEffectsManager *o, int *handle) {
         e->system = last->system;
         e->type = last->type;
         o->effect[o->count].system = 0;
-        for (int i = 0; i < 500; i++) {
+        for (int i = 0; i < MAX_EFFECT_HANDLES; i++) {
             if (o->count == o->slot[i].index) {
                 o->slot[i].index = k;
                 break;

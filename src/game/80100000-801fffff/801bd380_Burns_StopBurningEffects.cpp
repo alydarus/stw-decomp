@@ -4,6 +4,7 @@
    identify position, stats, hp and order_next. 801bd728 copies the flame handle at +20. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/G3/hnd.h"
 #include "include/shared/character.h"
@@ -26,9 +27,8 @@ struct Burn {
     H flame;
 };
 struct Burns {
-    Burn burn[170];
-    s8 count;
-    char pad[3];
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
     void stopE(Burn *e, int f) {
         Character *o = e->who;

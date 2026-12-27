@@ -3,9 +3,10 @@
    pointers at +0x1f50..+0x1fbc of the world object and hands each non-null one to its own handler. The DOL
    visits slots 18 and 19 (+0x1f98, +0x1f9c) right after slot 7, then 8..17 and 20..27; that order is kept. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct SpriteEffectsManager {
-    char p0[0x1f50];
+    char p0[SPRITE_EFFECTS_AT(0x1f50)];
     void *sys[28];
 } SpriteEffectsManager;
 

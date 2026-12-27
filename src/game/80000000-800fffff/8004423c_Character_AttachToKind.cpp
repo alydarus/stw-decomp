@@ -15,6 +15,7 @@
    the map edge; 80041c88 adds two of them); scale (800473c8 scales the matrix by it); height (800489fc takes half of
    it); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/game_enums.h"
 
 struct Skeleton { u8 prefix[0x61c]; int battle_table; };
@@ -33,7 +34,7 @@ struct V3 { f32 x, y, z; };
 struct Tb { Skeleton *e[10]; u8 count; };
 struct T98 { u8 p0[0x98]; };
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct G { u8 p0[0x4b0]; f32 x4b0; };
+struct G { u8 p0[POOL_AT(0x4b0)]; f32 x4b0; };
 
 struct O {
     u8 p0[0x54];

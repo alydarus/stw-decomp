@@ -3,11 +3,12 @@
  * As in 80173628, the indices (801738ac, 801738f8) and entity/info pointers (80173938..3c) are unchecked.
  * Struct layouts (ActiveCharacters, Alliances, Info, Entity, ET_MAN_COUNTER fields limit/kind/arg) and CharacterType follow sibling 80173628_Ent_MAN_COUNTER_Think.cpp and include/include/game_enums.h. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/game_enums.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p0[0x350]; int per_type[0x57]; } ActiveCharacters;
+typedef struct { char p0[POOL_AT(0x350)]; int per_type[0x57]; } ActiveCharacters;
 typedef struct { u32 mask[0x16]; } Alliances;
 typedef struct { char p0[0xc]; u16 xc; } Info;
 typedef struct { char p0[0x30]; Info *info; } Entity;

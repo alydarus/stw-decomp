@@ -1,5 +1,6 @@
 /* 8019ad50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_UpdateDebugTexts */
 #include "match/effects_managers.h"
+#include "include/shared/limits.h"
 /* debug overlay: one line per particle system; k is the loop counter first and the used count in every block after */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -348,7 +349,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         c0c.g = c10.g;
         c0c.b = c10.b;
         c0c.a = c10.a;
-        { int t = (o->sampleMemory + o->dustMemory + o->powerdustMemory + o->magicDustMemory + o->deathfogMemory + o->pickupMemory + o->torchMemory + o->impactMemory + o->sparksMemory + o->flashMemory + o->gassedMemory + o->vaporisedMemory + o->fireMemory + o->fireballMemory + o->priestessBallMemory + o->priestessSteamMemory + o->flamethrowerMemory + o->hydrafireMemory + o->ladonMemory + o->bloodgushMemory + o->dirtPlumeMemory + o->shrineMemory + o->characterBreathMemory + o->minataurSnortMemory + o->bangMemory + o->aresFireMemory + o->characterFireMemory + o->ladonDecayMemory) >> 10; sprintf(buf, "Total handles in use : %d of %d\nMemory for all systems : %dk\nMemory for samples : %dk\nTotal memory usage : %dk\n", o->count, 500, t, o->memoryForSamples >> 10, t + (o->memoryForSamples >> 10)); }
+        { int t = (o->sampleMemory + o->dustMemory + o->powerdustMemory + o->magicDustMemory + o->deathfogMemory + o->pickupMemory + o->torchMemory + o->impactMemory + o->sparksMemory + o->flashMemory + o->gassedMemory + o->vaporisedMemory + o->fireMemory + o->fireballMemory + o->priestessBallMemory + o->priestessSteamMemory + o->flamethrowerMemory + o->hydrafireMemory + o->ladonMemory + o->bloodgushMemory + o->dirtPlumeMemory + o->shrineMemory + o->characterBreathMemory + o->minataurSnortMemory + o->bangMemory + o->aresFireMemory + o->characterFireMemory + o->ladonDecayMemory) >> 10; sprintf(buf, "Total handles in use : %d of %d\nMemory for all systems : %dk\nMemory for samples : %dk\nTotal memory usage : %dk\n", o->count, MAX_EFFECT_HANDLES, t, o->memoryForSamples >> 10, t + (o->memoryForSamples >> 10)); }
         o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c14, 1, 2, 12.0f, 0.0f);
     }
 }

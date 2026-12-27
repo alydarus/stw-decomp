@@ -3,10 +3,11 @@
    same 28 subsystem pointers at +0x1f50 (same visiting order: 0..7, 18, 19, 8..17, 20..27), each handed to its
    second handler, then SpriteEffectsManager_RemoveDebugTexts(w) and the float at +0x0 is reset to 0.0f (.sdata2 checked). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct SpriteEffectsManager {
     f32 x0;
-    char p4[0x1f50 - 4];
+    char p4[SPRITE_EFFECTS_AT(0x1f50) - 4];
     void *sys[28];
 } SpriteEffectsManager;
 

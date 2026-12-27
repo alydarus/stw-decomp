@@ -4,9 +4,10 @@
    80223f1c passes the vector and 7 in r4/r5. This wrapper forwards both to 8024ca60.
    Its matched callee also models an incoming f6 for w. The caller does not supply six floats. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 struct V3;
 typedef struct {
-    char p0[0x1fac];
+    char p0[SPRITE_EFFECTS_AT(0x1fac)];
     void *bang;
 } SpriteEffectsManager;
 void BangPool_Start(void *, const struct V3 *pos, int a);

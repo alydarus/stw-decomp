@@ -1,6 +1,7 @@
 /* 801952e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StartMinataurSnort; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/ctx.h"
 
@@ -25,8 +26,8 @@ struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
-    Array<Slot, 500> slot;
-    Array<Effect, 500> effect;
+    Array<Slot, MAX_EFFECT_HANDLES> slot;
+    Array<Effect, MAX_EFFECT_HANDLES> effect;
     char p1f4c[0x1fa4 - 0x1f4c];
     void *characterBreath;
     void *minataurSnort;
@@ -38,14 +39,14 @@ extern "C" Effect Start__17MinataurSnortPoolFPv(void *, const Settings *);
 extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, const Effect *, char *);
 inline int SpriteEffectsManager::FreeSlot() {
     int i = 0;
-    while (i < 500 && slot[i].index != -1) i++;
+    while (i < MAX_EFFECT_HANDLES && slot[i].index != -1) i++;
     return i;
 }
 inline int SpriteEffectsManager::Add(const Effect *e) {
     char name[0x100];
     SpriteEffectsManager_GetTypeName(this, e, name);
     int i = FreeSlot();
-    if (i < 500) {
+    if (i < MAX_EFFECT_HANDLES) {
         Effect *to = &effect[count];
         to->id = e->id;
         to->system = e->system;
@@ -58,7 +59,7 @@ inline int SpriteEffectsManager::Add(const Effect *e) {
 }
 static const Settings defaults = { 0, 10, 100, 15.0f, 40, 0.9f };
 extern "C" int SpriteEffectsManager_StartMinataurSnort(SpriteEffectsManager *o, int owner) {
-    if (o->characterBreath && 500 - o->count >= 1) {
+    if (o->characterBreath && MAX_EFFECT_HANDLES - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
         const Effect &e = Start__17MinataurSnortPoolFPv(o->minataurSnort, &s);

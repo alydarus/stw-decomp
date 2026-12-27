@@ -1,11 +1,12 @@
 /* 80194a3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_Free */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/ctx.h"
 typedef struct Part Part;         /* one of the 29 managers of a level, each of its own type */
 typedef struct SpriteEffectsManager {
     char p0[4];
     void *buffer;
-    char p8[0x1f4c - 8];
+    char p8[SPRITE_EFFECTS_AT(0x1f4c) - 8];
     Part *part[29];
     char p1fc0[0x2038 - 0x1fc0];
     int sound[34];

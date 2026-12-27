@@ -1,9 +1,10 @@
 /* 8005bd60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActiveCharacters_MoveCorpseToFront */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct Character Character;
-typedef struct O { char p[0x4c4]; Character *head; Character **tail; } O;
+typedef struct O { char p[POOL_AT(0x4c4)]; Character *head; Character **tail; } O;
 extern void fn_8005cf30(O *);
 void ActiveCharacters_MoveCorpseToFront(O *o, Character *x) {
     Character *cur;

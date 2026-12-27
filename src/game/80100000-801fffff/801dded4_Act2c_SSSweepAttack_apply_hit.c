@@ -4,6 +4,7 @@
    character fields are named as in character_generated.h and health_generated.h; the character fields are named as
    in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct G { char p0[8]; Character *character; char pc[0x4aa - 0xc]; u16 x4aa; } G;
+typedef struct G { char p0[8]; Character *character; char pc[POOL_AT(0x4aa) - 0xc]; u16 x4aa; } G;
 typedef struct O { char p0[4]; Character *owner; char p8[8]; u32 x10; f32 x14; } O;
 extern G D_80358f58;
 extern u32 D_8038ca98[];

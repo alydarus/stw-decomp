@@ -10,6 +10,7 @@
    this function never reads it. Before: a machine-tuned draft with byte-offset casts and `i = ++i % 2000`.
    The indirect calls load +0x18 at 800671c4 and +0x120 at 8006728c. The 2000-word ring spans +0x48..+0x1f87 and the argument ring starts at +0x1f88. */
 #include "include/shared/character.h"
+#include "include/shared/limits.h"
 typedef float f32;
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -61,7 +62,7 @@ struct FrameTime { f32 x0, dt; char p8[8]; };
 extern FrameTime D_80360434;
 extern Character *sda_m7708;
 extern char D_8038d3c8[], D_80358f58[], D_803d837c[];
-ListedEntity *D_8035f280[1024];    /* the entities to update in this frame; nothing tests the limit. The next variable known stands 0x1068 bytes behind the start */
+ListedEntity *D_8035f280[MAX_UPDATED_ENTITIES];    /* the entities to update in this frame; nothing tests the limit. The next variable known stands 0x1068 bytes behind the start */
 extern "C" {
 u8 GameState_BlocksTriggers(char *);
 void think__16ActiveCharactersFv(char *);

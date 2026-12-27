@@ -11,6 +11,7 @@
      its padding byte, i.e. the implicit operator=.
    - .sdata2 (checked by hand): 0.0f at r2-0x4cb8.
    801d4330..434c calls the same +8 slot with the target in r4 and owner+0x4c in r5. Here both pointers are null. */
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -30,10 +31,10 @@ struct Hold {
     u8 b8, count, ba;
 };
 struct Ent_KILLZONE {
-    char p0[0x304];
+    char p0[KILLZONE_LINKS];
     Binding **bindings;
     u32 nbindings;
-    char p30c[0xb04 - 0x30c];
+    char p30c[KILLZONE_TARGETS - (KILLZONE_LINKS + 8)];
     Hold *holds;
     u32 nholds;
 };

@@ -3,6 +3,7 @@
    "scripted masters", "masters")); pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/ctx.h"
 // Entity loading, pass one and two of a level: walks the entity records of the level file and lets the creator of each
@@ -544,7 +545,7 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
                 Mark__7LoadLogFPCc(D_803d843c, buf1);
             }
         }
-        ActiveCharacters_AddKind(D_80358f58, 0x16, 0xaa);
+        ActiveCharacters_AddKind(D_80358f58, 0x16, MAX_CHARACTERS);
         sprintf(buf2, "after loading models & anims for STONE_CHARACTER");
         Mark__7LoadLogFPCc(D_803d843c, buf2);
         ActiveCharacters_Alloc(D_80358f58, total, x);

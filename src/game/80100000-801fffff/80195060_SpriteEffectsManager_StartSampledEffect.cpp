@@ -5,6 +5,7 @@
    SampledEffectPool_Start reads a halfword through its argument in r8 at 801a58bc. 801a6c38 reads input position.w.
    801941b4 and 80194d78 also index the two fixed arrays. 801a5b34..40 writes the three handle words. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/limits.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #undef MSL_INLINE
@@ -50,8 +51,8 @@ struct Viewer {
 struct SpriteEffectsManager {
     char p0[8];
     int count;
-    Arr<int, 500> index;
-    Arr<Handle, 500> slots;
+    Arr<int, MAX_EFFECT_HANDLES> index;
+    Arr<Handle, MAX_EFFECT_HANDLES> slots;
     EffectBank *bank;
     void *pool;
 };
@@ -64,7 +65,7 @@ void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, Handle *, char *);
 
 static inline int first_free(SpriteEffectsManager *em) {
     int i;
-    for (i = 0; i < 500 && em->index[i] != -1; i++) {
+    for (i = 0; i < MAX_EFFECT_HANDLES && em->index[i] != -1; i++) {
     }
     return i;
 }
@@ -72,7 +73,7 @@ static inline int first_free(SpriteEffectsManager *em) {
 static inline int add(SpriteEffectsManager *em, Handle *h, char *scratch) {
     SpriteEffectsManager_GetTypeName(em, h, scratch);
     int i = first_free(em);
-    if (i < 500) {
+    if (i < MAX_EFFECT_HANDLES) {
         int n = em->count;
         em->slots[n].b = h->b;
         em->slots[n].data = h->data;
@@ -86,7 +87,7 @@ static inline int add(SpriteEffectsManager *em, Handle *h, char *scratch) {
 
 extern "C" int SpriteEffectsManager_StartSampledEffect(SpriteEffectsManager *em, const V4 *at, u16 id, int a, EmitterParams *params, u8 cull) {
     char scratch[0xf4];
-    if (em->pool && 500 - em->count >= 1) {
+    if (em->pool && MAX_EFFECT_HANDLES - em->count >= 1) {
         int culled = 0;
         if (cull) {
             culled = 1;

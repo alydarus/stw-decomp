@@ -6,6 +6,7 @@
  */
 /* Field names: flags233, flags352, health_mode (character_generated.h). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/N1/vt.h"
 
 struct Flags8 { u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1; };
@@ -21,7 +22,7 @@ struct Ch : VO {
 struct View_80358f58 {
     char p0[8];
     Ch *x8;
-    char pc[0x4a8 - 0xc];
+    char pc[POOL_AT(0x4a8) - 0xc];
     u16 size;
 };
 struct Opts_803a64dc {

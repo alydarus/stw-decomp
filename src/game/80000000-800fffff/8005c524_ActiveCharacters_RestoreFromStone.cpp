@@ -7,12 +7,13 @@
 //CPP
 enum { CT_STONE_CHARACTER = 0x16 };
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
 struct Character;
 struct W { char p[0x4c]; u8 b4c; char p4d[3]; virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16();  virtual void f17(Character *); virtual void f18(Character *); };
-struct O { char p[0xa8]; W *kinds[0x55]; };
+struct O { char p[POOL_AT(0xa8)]; W *kinds[0x55]; };
 extern "C" void *sda_m6a54;
 extern "C" const float sda2_m7330, sda2_m7320;
 extern "C" void SpriteEffectsManager_StartDustRestoreFromStone(void *, V3 *);

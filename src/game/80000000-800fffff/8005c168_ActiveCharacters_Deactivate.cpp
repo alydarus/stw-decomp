@@ -9,6 +9,7 @@
    reserved: characters below this index never go to the free list (8005af3c, second argument). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
@@ -17,7 +18,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Character;
 struct Kind { char p0[0x50]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void Remove(Character *); };
-struct ActiveCharacters { char p0[0x8]; Character *characters; char pc[0x9c]; Kind *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; s16 x4a4; u16 reserved; char p4a8[0x6]; u16 active; char p4b0[0x8]; Character *first_free; Character *last_free; int free_count; };
+struct ActiveCharacters { char p0[0x8]; Character *characters; char pc[POOL_AT(0xa8) - 0xc]; Kind *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; s16 x4a4; u16 reserved; char p4a8[0x6]; u16 active; char p4b0[0x8]; Character *first_free; Character *last_free; int free_count; };
 extern "C" char D_803c8678[];
 extern "C" void Character_Deactivate(Character *);
 extern "C" void Burns_RemoveCharacter(void *, Character *);

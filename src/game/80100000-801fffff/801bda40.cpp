@@ -1,6 +1,7 @@
 /* 801bda40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Light__5BurnsFP9CharactersfPv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* Puts a character on fire (or renews its burning): one entry in the table of burning characters.
    The new entry is filled through one setter per field: the DOL indexes the table again for every field
@@ -76,10 +77,9 @@ struct Burn {
     void SetSpread(int s) { spread = s; }
 };
 struct Burns {
-    Burn burn[170];
+    Burn burn[MAX_CHARACTERS];
     /* ORIGINAL FAULT: s8 for 170 places, and never tested against 170: above 127 the index is negative. */
-    s8 count;
-    char p1fe1[3];
+    BurnCount count;
     int silent;
     void Spread(Character *);    /* 0x801be3dc */
     void Light(Character *who, short time, float length, void *by);

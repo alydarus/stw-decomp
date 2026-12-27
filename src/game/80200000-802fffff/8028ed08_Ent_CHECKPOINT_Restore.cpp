@@ -1,13 +1,14 @@
 /* 8028ed08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func Ent_CHECKPOINT_Restore */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 // variant 0: D_80479030.b = 1;         sda
 struct V3 { f32 x, y, z; };
 struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct S30 { P *p; };
 struct T { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); char pad[0x14]; int x18; u32 character_limit; int characters_kept_free; int path_budget; int target_budget; int walk_budget; S30 s30; };
-struct G { char pad[0x4a8]; u16 h4a8; u16 h4aa; u16 h4ac; char pad2[0x10]; };
+struct G { char pad[POOL_AT(0x4a8)]; u16 h4a8; u16 h4aa; u16 h4ac; char pad2[0x10]; };
 extern G D_80358f58;
 struct H { char pad[0x1390e]; u16 a; u16 b; u16 c; char pad2[0x10]; };
 extern H D_8038f4f4;

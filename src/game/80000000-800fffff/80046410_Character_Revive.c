@@ -4,10 +4,11 @@
    (8005bf10 / 8005c168); enemy_count, neighbour_count (8005d27c / 8005d87c: nearest first); flags56c, flags56d,
    ladder (801d6424 stores the ladder); aim_target (801d9f38). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
-typedef struct G { char p[0x350]; int per_type[1]; } G;
+typedef struct G { char p[POOL_AT(0x350)]; int per_type[1]; } G;
 extern G D_80358f58;
 extern void Character_SetHeldMissile(Character *, int);
 extern void GridElement_touch_triggers_player(void *, Character *, void *);

@@ -5,13 +5,14 @@
  */
 /* Field names: flags233, flags352, health_mode (character_generated.h). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/N1/vt.h"
 #include "include/shared/character.h"
 
 struct View_80358f58 {
     char p0[8];
     Character *x8;
-    char pc[0x4a8 - 0xc];
+    char pc[POOL_AT(0x4a8) - 0xc];
     u16 size;
 };
 

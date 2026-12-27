@@ -5,12 +5,13 @@
    Slot +0x24 of that vtable. enable_frame / frame: 801cf734 compares the same two words, and 80170e74
    adds the frame time only when its copy of +0x44 of the entity manager has changed. +0xb08: the number of 12-byte target entries at +0xb04 (801d3f70, 801d4034). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct Character Character;
 typedef struct {
     char p0[0x24];
     int enable_frame;
-    char p28[0xb08 - 0x28];
+    char p28[KILLZONE_TARGETS + 4 - 0x28];
     u32 target_count;
 } Ent_KILLZONE;
 typedef struct {

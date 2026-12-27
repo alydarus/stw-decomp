@@ -3,9 +3,10 @@
    8019ad50 prints its counts as "Gassings", and its loader 8027c6e0 is in "vaporise_effect.cpp".
    Passes its other arguments on to 8027ceb4, the one function it calls. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 struct V4;
 typedef struct {
-    char p0[0x1f74];
+    char p0[SPRITE_EFFECTS_AT(0x1f74)];
     void *vaporised;
 } SpriteEffectsManager;
 void VaporisedPool_Start_b(void *, const struct V4 *pos, void *b);

@@ -1,6 +1,7 @@
 /* 801620cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_801620cc_cpp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* Static initialiser of one C++ unit. GC .ctors entry 0x802de0c4 points here. Same start as 801f6d84 (clean): two
  * halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) and a table of five RGB5A1 colours, then the
@@ -34,7 +35,7 @@ struct M44 {
 };
 
 struct KindCharacterList {
-    u8 x0[0x1e0];
+    u8 x0[MAX_WIDE_CHARACTERS * 8];
     u8 x1e0;
     KindCharacterList() : x1e0(0) {}
     ~KindCharacterList();    /* 80162230 */

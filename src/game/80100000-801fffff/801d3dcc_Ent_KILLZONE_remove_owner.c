@@ -4,6 +4,7 @@
    +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
    +0x50 holds the Character 801d42a4 takes from +0 of a link. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct Character Character;
 typedef struct {
@@ -16,7 +17,7 @@ typedef struct {
     u16 countdown;
     char p46[0x50 - 0x46];
     Character *link_owner;
-    char p54[0x304 - 0x54];
+    char p54[KILLZONE_LINKS - 0x54];
     KillzoneLink **links;
     u32 link_count;
 } Ent_KILLZONE;

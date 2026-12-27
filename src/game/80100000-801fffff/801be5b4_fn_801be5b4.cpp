@@ -15,6 +15,7 @@
  * GC 801be778 calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
@@ -61,11 +62,11 @@ struct E_801bcf0c {
 };
 
 struct T_803c8678 {
-    E_801bcf0c x0[0xaa];
-    u8 x1fe0;
+    E_801bcf0c x0[MAX_CHARACTERS];
+    BurnCount x1fe0;
     int x1fe4;
     void Burns_Reset() {
-        for (int i = 0; i < 0xaa; i++) {
+        for (int i = 0; i < MAX_CHARACTERS; i++) {
             x0[i].x0 = 0;
             x0[i].x4 = 0;
             x0[i].x10 = 0.0f;

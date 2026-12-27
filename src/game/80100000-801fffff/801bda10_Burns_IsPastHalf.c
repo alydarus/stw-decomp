@@ -2,6 +2,7 @@
  * GC 801bd890 passes a Burn. 801bda40 sets start and end at +8 and +0xc.
  * 801bda1c reads Clock.now at 80360434. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct Character Character;
 typedef struct Burn {
@@ -18,9 +19,8 @@ typedef struct Burn {
 } Burn;
 
 typedef struct Burns {
-    Burn burn[170];
-    s8 count;
-    char p1fe1[3];
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
 } Burns;
 

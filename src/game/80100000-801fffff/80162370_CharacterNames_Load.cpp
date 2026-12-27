@@ -1,6 +1,7 @@
 /* 80162370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharacterNames_Load */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 struct UNI_STRING { void *buffer; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 struct PackedFile {
@@ -14,7 +15,7 @@ extern "C" void NameArray_Free(P *);
 extern "C" void Memory_Free(void *);
 struct P { char **data; u32 n; P() : data(0), n(0) {} ~P() { NameArray_Free(this); } static void operator delete(void *p) { Memory_Free(p); } };
 struct S { P *a; char p4[0x150]; P *b; };
-struct G { char p[0x1fc]; u32 x[0x55]; };
+struct G { char p[POOL_AT(0x1fc)]; u32 x[0x55]; };
 extern "C" { char D_80325100[] = "character_names.cpp"; }
 extern "C" int D_80361bf8[];
 extern "C" char *D_8031bc8c[];

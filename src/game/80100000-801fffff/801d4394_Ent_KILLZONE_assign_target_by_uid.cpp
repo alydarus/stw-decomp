@@ -9,6 +9,7 @@
    target_uid / users: compared with, and raised in, the 12-byte target entries (+4 is the uid 801d3f70 stores). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 struct Listener { virtual void notify(Character *target, f32 *time, f32 weight); };
@@ -31,7 +32,7 @@ struct Ent_KILLZONE {
     char p47;
     f32 period;
     f32 time_left;
-    char p50[0xb04 - 0x50];
+    char p50[KILLZONE_TARGETS - 0x50];
     KillzoneTarget *targets;
     u32 target_count;
     KillzoneTarget &target_at(u32 i) { return targets[i]; }

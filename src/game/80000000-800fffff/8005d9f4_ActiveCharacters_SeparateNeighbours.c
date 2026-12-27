@@ -5,17 +5,18 @@
    (character_generated.h) and a neighbour count of 0; 8005d27c then adds the neighbours (index and squared distance), nearest first.
    max_dist2: the walk over the neighbours stops at the first one further than this. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[4]; float y; char p8[0x14 - 8]; u8 neighbours[0xf]; u8 neighbour_count; float dist2[0xf]; } Node;
-typedef struct { Character **sorted; char p4[0xc]; unsigned count; char p14[0x4b4 - 0x14]; float max_dist2; char p4b8[0x4cc - 0x4b8]; Node *nodes; } ActiveCharacters;
+typedef struct { char p[4]; float y; char p8[0x14 - 8]; CharacterIndex neighbours[MAX_NEIGHBOURS]; u8 neighbour_count; float dist2[MAX_NEIGHBOURS]; } Node;
+typedef struct { Character **sorted; char p4[0xc]; unsigned count; char p14[POOL_AT(0x4b4) - 0x14]; float max_dist2; char p4b8[0x4cc - 0x4b8]; Node *nodes; } ActiveCharacters;
 extern float fabsf_ptr(float *);
 extern void Character_SeparatePair(ActiveCharacters *, Character *, Character *, float *, Node *, Node *);
 void ActiveCharacters_SeparateNeighbours(ActiveCharacters *o) {
     unsigned i;
     Character *a, *b;
     int j;
-    u8 k;
+    CharacterIndex k;
     float t, u;
     for (i = 0; i < o->count; i++) {
         a = o->sorted[i];

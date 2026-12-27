@@ -7,13 +7,14 @@
    +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
    picks_target (+0x1e): 801d41a4 gives a target only to the links that have it; 801d42a4 tells the others about the first one. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef struct KillzoneLink KillzoneLink;
 typedef struct {
     char p0[0x44];
     u16 countdown;
-    char p46[0x304 - 0x46];
+    char p46[KILLZONE_LINKS - 0x46];
     KillzoneLink **links;
     u32 link_count;
 } Ent_KILLZONE;
@@ -45,7 +46,7 @@ struct KillzoneLink {
 typedef struct { char p0[8]; Character *character; } Globals;
 typedef struct { char p0[0x40]; } EntityManager;
 extern EntityManager D_8035b330;
-extern KillzoneLink D_803cac8c[170];
+extern KillzoneLink D_803cac8c[MAX_CHARACTERS];
 extern Globals D_80358f58;
 extern u8 Entity_is_enabled_with_parents(Ent_SHOOTER *shooter);
 extern Ent_KILLZONE *EntityManager_get_entity_mapped(EntityManager *manager, int id);
@@ -55,7 +56,7 @@ extern void Ent_SHOOTER_clear_target(Ent_SHOOTER *shooter);
 static inline KillzoneLink *alloc_link(void) {
     KillzoneLink *link;
     int i;
-    for (i = 0; i < 170; i++) {
+    for (i = 0; i < MAX_CHARACTERS; i++) {
         link = &D_803cac8c[i];
         if (link->in_use == 0) {
             link->in_use = 1;
@@ -65,7 +66,7 @@ static inline KillzoneLink *alloc_link(void) {
     return 0;
 }
 static inline void add_shooter(Ent_KILLZONE *killzone, Ent_SHOOTER *shooter, int target_mode, int target_uid) {
-    if (killzone->link_count != 0xaa) {
+    if (killzone->link_count != MAX_CHARACTERS) {
         KillzoneLink *link = alloc_link();
         KillzoneLink **slot;
         link->owner = 0;

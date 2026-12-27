@@ -1,8 +1,9 @@
 /* 8005be24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActiveCharacters_ReleaseCorpse */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 typedef short s16;
-typedef struct { char p[0x4a4]; s16 cnt; char q[0x4c4 - 0x4a6]; Character *head; Character **tail; } O;
+typedef struct { char p[POOL_AT(0x4a4)]; s16 cnt; char q[0x4c4 - 0x4a6]; Character *head; Character **tail; } O;
 extern void fn_8005cf30(O *);
 extern void ActiveCharacters_Remove(O *, Character *, int);
 int ActiveCharacters_ReleaseCorpse(O *o, Character *e) {

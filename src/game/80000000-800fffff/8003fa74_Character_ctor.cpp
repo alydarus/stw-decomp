@@ -3,6 +3,7 @@
    layout and class name from character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* 8003fa74: constructor of the large actor object (0xe88 bytes used). Evidence for the less obvious parts:
    - three vtable stores at 8003faa4 / 8003fab0 / 8003fb14: two base classes, then this class;
@@ -327,7 +328,7 @@ Character::Character() : char_type(0x55) {
     }
     xform = D_8034c0fc;
     enemy_max = 5;
-    nearby_max = 0xf;
+    nearby_max = MAX_NEIGHBOURS;
     PtrArray_Alloc_character_b(&m588, enemy_max, 0);
     PtrArray_Alloc_character(&m590, enemy_max, 0);
     PtrArray_Alloc_character_b(&m570, nearby_max, 0);

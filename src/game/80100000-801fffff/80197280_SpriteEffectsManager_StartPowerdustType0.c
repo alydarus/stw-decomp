@@ -3,9 +3,10 @@
    8019ad50 prints its counts as "powerdust", and its loader 802887c8 is in "powerdust.cpp".
    Passes its other arguments on to 80288e9c, which passes both vectors to 802890d0 (XYZ). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 struct V3;
 typedef struct {
-    char p0[0x1f58];
+    char p0[SPRITE_EFFECTS_AT(0x1f58)];
     void *powerdust;
 } SpriteEffectsManager;
 void PowerdustPool_Start_a(void *, const struct V3 *a, const struct V3 *b);

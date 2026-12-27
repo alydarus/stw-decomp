@@ -3,9 +3,10 @@
    8019ad50 prints its counts as "Dust", and its loader 800b8704 is in "dust_effects.cpp".
    800bb2e4 reads the owner position at +0x14 and bone data at +0x188 and +0x18c. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 struct O;
 typedef struct {
-    char p0[0x1f54];
+    char p0[SPRITE_EFFECTS_AT(0x1f54)];
     void *dust;
 } SpriteEffectsManager;
 void DustEffects_StartSkeletalGib(void *, const struct O *owner);

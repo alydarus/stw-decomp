@@ -8,6 +8,7 @@
    users (+0xa of a target entry) is what 801d388c lowers when the link lets go of the target. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
@@ -43,7 +44,7 @@ typedef struct Ent_KILLZONE
   u8 user_limit;
   float period;
   float time_left;
-  char p50[0xb04 - 0x50];
+  char p50[KILLZONE_TARGETS - 0x50];
   KillzoneTarget &At(U i) { return targets[i]; }
   KillzoneTarget *targets;
   unsigned int target_count;
@@ -90,7 +91,7 @@ extern "C" void Ent_KILLZONE_assign_least_used_target(Ent_KILLZONE *killzone, Ki
         return;
     }
     best = 0xc8;
-    bi = 0xaa;
+    bi = MAX_CHARACTERS;
     for (i = 0; i < killzone->target_count; i++) {
         KillzoneTarget *e;
         if (link->last_target && link->owner && (e = &killzone->At(i))->Is(link->last_target) && link->owner) {
@@ -106,7 +107,7 @@ extern "C" void Ent_KILLZONE_assign_least_used_target(Ent_KILLZONE *killzone, Ki
             bi = i;
         }
     }
-    if (bi == 0xaa) {
+    if (bi == MAX_CHARACTERS) {
         return;
     }
     KillzoneTarget *e = &killzone->At(bi);

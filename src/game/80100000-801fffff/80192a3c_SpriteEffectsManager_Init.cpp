@@ -12,6 +12,7 @@
    owner and list are the names 80199a60 gives the two pointers it stores behind the 33 keys of this argument. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* SpriteEffectsManager_Init: builds the particle-effect managers named in the level's key table (one slot per effect type).
    Xbox partner: 0x16ab30 (one pointer argument, ret 4), called at 0x135cd9; its constructor is 0x16aa60. Case 0's library
@@ -139,8 +140,8 @@ struct SpriteEffectsManager {
     float x0;
     int x4;
     int count;
-    int slot[500];
-    char effect[0x1f4c - 0x7dc];    /* 500 of 0xc bytes */
+    int slot[MAX_EFFECT_HANDLES];
+    char effect[MAX_EFFECT_HANDLES * 0xc];    /* 500 of 0xc bytes */
     SampledEffectData *sampledData;
     E00 *sample;
     E01 *dust; E02 *powerdust; E03 *magicDust; E04 *deathfog; E05 *pickup; E06 *torch; E07 *impact;
@@ -168,7 +169,7 @@ extern "C" void SpriteEffectsManager_Init(SpriteEffectsManager *o, const S18 *p)
     o->priestessBallMemory = 0; o->priestessSteamMemory = 0; o->flamethrowerMemory = 0; o->ladonMemory = 0; o->bloodgushMemory = 0; o->dirtPlumeMemory = 0; o->characterBreathMemory = 0; o->minataurSnortMemory = 0;
     o->bangMemory = 0; o->aresFireMemory = 0;
     o->characterFireMemory = 0; o->hydrafireMemory = 0; o->ladonDecayMemory = 0;
-    for (int i = 0; i < 500; i++) o->slot[i] = -1;
+    for (int i = 0; i < MAX_EFFECT_HANDLES; i++) o->slot[i] = -1;
     SpriteEffectsManager_ResetDebugTexts(o);
     Cfg *cfg = &d->cfg;
     for (u16 k = 0; k < 33; k++) {

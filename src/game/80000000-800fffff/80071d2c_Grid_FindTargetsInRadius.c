@@ -2,11 +2,12 @@
 /* Character fields pos_x/y/z (+0x14..+0x1c) and char_type (+0xc4) from include/include/character_generated.h;
    Cell::first (+0x100) and next_in_cell (+0x61c) from sibling 8007204c_Grid_FindEnemiesInCone.cpp. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct { char p[0x100]; Character *first; } Cell;
 typedef struct N { struct N *x0; Character *x4; } N;
-typedef struct { char p[0x7fc]; N *head; char pad[0x10]; } L;
+typedef struct { char p[MAX_CHARACTERS * 12 + 4]; N *head; char pad[0x10]; } L;
 /* Radius in f1 as at 80071c04 and caller 801283a0. */
 extern void Grid_GetCellsInRadius(void *, const V3 *, float, Cell **, int, u8 *);
 extern void HitList170_Init(L *, u8);

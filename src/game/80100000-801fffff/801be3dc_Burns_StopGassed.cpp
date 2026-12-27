@@ -8,6 +8,7 @@
  * GC 801be4ec copies screamIn with an unsigned halfword load. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/G3/hnd.h"
 #include "include/shared/character.h"
 
@@ -24,9 +25,8 @@ struct Burn {
 extern "C" void FxHandle_play(FxHandle *, void *);
 
 struct Burns {
-    Burn burn[170];
-    s8 count;
-    char p1fe1[3];
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
 
     void removeAt(int index)

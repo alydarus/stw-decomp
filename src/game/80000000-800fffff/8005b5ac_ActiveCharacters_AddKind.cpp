@@ -1,6 +1,7 @@
 /* 8005b5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActiveCharacters_AddKind; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: kind_count, kinds, per_kind (8005b5ac). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #define StoneKind Shared_StoneKind
 #define AresKind Shared_AresKind
 #define TalosKind Shared_TalosKind
@@ -17,7 +18,7 @@ extern "C" {
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct { void *a[10]; u8 count; } C;
-typedef struct { char p0[0x24]; void *arr[0x20]; u32 kind_count; C *kinds[0x55]; int per_kind[0x55]; } O;
+typedef struct { char p0[0x24]; void *arr[MAX_TYPES_IN_LEVEL]; u32 kind_count; C *kinds[0x55]; int per_kind[0x55]; } O;
 extern char D_80316af8[];
 extern char D_8034df78[];
 extern void *Memory_Alloc(int, char *, const char *, int, int);

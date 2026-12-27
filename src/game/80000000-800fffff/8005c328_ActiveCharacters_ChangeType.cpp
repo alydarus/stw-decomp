@@ -5,6 +5,7 @@
    health: stats and hp, with max_health at +0x52 of the stats (health_generated.h, battlestats_generated.h). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 typedef short s16;
 struct Character;
 struct W { char p[0x50]; virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void Remove(Character *); virtual void v18(Character *); };
-struct ActiveCharacters { char p[0xa8]; W *kinds[0x55]; };
+struct ActiveCharacters { char p[POOL_AT(0xa8)]; W *kinds[0x55]; };
 extern "C" void Character_DetachFromKind(Character *);
 extern "C" void Character_SetWeaponAnims(Character *, W *, int);
 extern "C" void SetTypeFromOwner__7TacticsFv(Health *);

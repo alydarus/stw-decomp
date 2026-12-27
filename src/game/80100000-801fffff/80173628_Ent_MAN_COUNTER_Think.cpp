@@ -10,10 +10,11 @@
    GC 8017371c visits the first 19 groups. The mask row uses the low byte (801736f4).
    As at 80173680, 801736f8 and 80173754..8017375c, the indices and entity info link are unchecked. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/game_enums.h"
 
 struct ActiveCharacters {
-    char p0[0x350];
+    char p0[POOL_AT(0x350)];
     int per_type[0x57];
 };
 struct Alliances { u32 mask[0x16]; };

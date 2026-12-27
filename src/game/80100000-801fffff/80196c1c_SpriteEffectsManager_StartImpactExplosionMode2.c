@@ -2,13 +2,14 @@
 /* impact (+0x1f6c): 80192a3c builds it as effect type 7, which 80193aec names "impact"; the debug overlay
    8019ad50 prints its counts as "Impacts", and its loader 8019d244 is in "environment_effects.cpp". */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 /* [FP-SOUP1] clean rewrite in the style of exact sibling 80197770: colour copied to a second C3 (d = c) after the V4 stores, impact reloaded into q right before the call (the u8 copy blocks the load from moving up). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; } X;
-typedef struct { char p[0x1f6c]; void *impact; } SpriteEffectsManager;
+typedef struct { char p[SPRITE_EFFECTS_AT(0x1f6c)]; void *impact; } SpriteEffectsManager;
 extern char sda_m6630;
 extern const C3 sda2_m54d0;
 extern const float sda2_m5330;

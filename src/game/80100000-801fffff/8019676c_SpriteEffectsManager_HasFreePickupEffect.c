@@ -3,6 +3,7 @@
    8019ad50 prints its counts as "Pickups", and its loader 801a181c is in "pickup_effects.cpp".
    used and capacity are the two values it prints for this pool as "Pickups : %d of %d". */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef struct {
     char p0[4];
     s32 capacity;
@@ -10,7 +11,7 @@ typedef struct {
     s32 used;
 } PickupPool;
 typedef struct {
-    char p0[0x1f64];
+    char p0[SPRITE_EFFECTS_AT(0x1f64)];
     PickupPool *pickup;
 } SpriteEffectsManager;
 s32 SpriteEffectsManager_HasFreePickupEffect(SpriteEffectsManager *table) {

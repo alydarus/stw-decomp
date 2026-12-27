@@ -3,8 +3,9 @@
    8019ad50 prints its counts as "Priestess steam", and its loader 80293170 is in "priestess_steam_cloud.cpp".
    Passes its other arguments on to 80293778, the one function it calls. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef struct {
-    char p0[0x1f84];
+    char p0[SPRITE_EFFECTS_AT(0x1f84)];
     void *priestessSteam;
 } SpriteEffectsManager;
 void PriestessSteamPool_Start(void *, const void *a, const void *b);

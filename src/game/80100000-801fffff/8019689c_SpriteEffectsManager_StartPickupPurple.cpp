@@ -1,6 +1,7 @@
 /* 8019689c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StartPickupPurple; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* pickup (+0x1f64): 80192a3c builds it as effect type 5, which 80193aec names "pickup"; the debug overlay
    8019ad50 prints its counts as "Pickups", and its loader 801a181c is in "pickup_effects.cpp". */
@@ -22,8 +23,8 @@ struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
-    Array<Slot, 500> slot;
-    Array<Effect, 500> effect;
+    Array<Slot, MAX_EFFECT_HANDLES> slot;
+    Array<Effect, MAX_EFFECT_HANDLES> effect;
     char p1f4c[0x1f64 - 0x1f4c];
     void *pickup;
     int FreeSlot();
@@ -34,14 +35,14 @@ extern "C" Effect PickupPool_Start(void *, const void *, const Vec4 *, int);
 extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, const Effect *, char *);
 inline int SpriteEffectsManager::FreeSlot() {
     int i = 0;
-    while (i < 500 && slot[i].index != -1) i++;
+    while (i < MAX_EFFECT_HANDLES && slot[i].index != -1) i++;
     return i;
 }
 inline int SpriteEffectsManager::Add(const Effect *e) {
     char name[0x100];
     SpriteEffectsManager_GetTypeName(this, e, name);
     int i = FreeSlot();
-    if (i < 500) {
+    if (i < MAX_EFFECT_HANDLES) {
         Effect *to = &effect[count];
         to->id = e->id;
         to->system = e->system;
@@ -53,7 +54,7 @@ inline int SpriteEffectsManager::Add(const Effect *e) {
     return -1;
 }
 extern "C" int SpriteEffectsManager_StartPickupPurple(SpriteEffectsManager *o, const void *owner, const Vec4 *at) {
-    if (o->pickup && 500 - o->count >= 1) {
+    if (o->pickup && MAX_EFFECT_HANDLES - o->count >= 1) {
         const Effect &e = PickupPool_Start(o->pickup, owner, at, 1);
         if (e.system) return o->Add(&e);
     }

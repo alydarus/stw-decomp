@@ -6,11 +6,12 @@
    +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
    +0xa of a target entry is the user count 801d388c lowers and 801d4394 / 801d45fc raise. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { char p[0xa]; u8 users; char pb; } KillzoneTarget;
 typedef struct { char p[0x1c]; u8 target_mode; char p1d; u8 picks_target; } KillzoneLink;
-typedef struct { char p[0x44]; short countdown; char p46; u8 user_limit; char p48[8]; struct Character *link_owner; char p54[4]; u8 has_owner_listener; char p59[0x304 - 0x59]; KillzoneLink **links; u32 link_count; char p30c[0xb04 - 0x30c]; KillzoneTarget *targets; u32 target_count; } Ent_KILLZONE;
+typedef struct { char p[0x44]; short countdown; char p46; u8 user_limit; char p48[8]; struct Character *link_owner; char p54[4]; u8 has_owner_listener; char p59[KILLZONE_LINKS - 0x59]; KillzoneLink **links; u32 link_count; char p30c[KILLZONE_TARGETS - (KILLZONE_LINKS + 8)]; KillzoneTarget *targets; u32 target_count; } Ent_KILLZONE;
 extern const int sda_m6878;
 extern void Ent_KILLZONE_assign_target_by_uid(Ent_KILLZONE *, KillzoneLink *);
 extern void Ent_KILLZONE_assign_least_used_target(Ent_KILLZONE *, KillzoneLink *);

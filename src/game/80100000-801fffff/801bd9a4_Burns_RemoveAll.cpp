@@ -3,6 +3,7 @@
  * 801bdeac and 801be3dc clear the two low bits and remove their entries. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 struct Burn {
@@ -10,8 +11,8 @@ struct Burn {
     char p4[0x30 - 4];
 };
 struct Burns {
-    Burn burn[170];
-    s8 count;
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
 };
 
 extern "C" void Burns_Extinguish(Burns *, Character *);

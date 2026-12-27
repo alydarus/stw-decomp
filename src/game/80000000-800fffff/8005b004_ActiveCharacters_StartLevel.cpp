@@ -16,12 +16,13 @@
  */
 /* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/s_80358f58.h"
 
 extern "C" {
 
 typedef struct {
-    char p0[0x4ae];
+    char p0[POOL_AT(0x4ae)];
     s16 active;
     f32 x4b0;
     f32 max_dist2;

@@ -7,6 +7,7 @@
  * The messages are string literals pooled at D_8030d848 (GC lis/addi/addi at 0x80268dbc). Pointer arrays (u8 *) as the unsigned compares cmplw at 0x80268e04 / 0x80268e14.
  * The offsets into that pool are now written as the texts they point at, as in 8026918c. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* texts of the unit, in the order of its string pool at 0x8030d848 */
 static const char *const pre_[] = {
@@ -84,7 +85,7 @@ void Memory_Free(void *ptr) {
         }
     }
     if (prev == 0xffffffffU && next == 0xffffffffU) {
-        if (sda_m61ac == 2500U) {
+        if (sda_m61ac == MAX_FREE_BLOCKS) {
             OSPanic("gc_memory_manager.cpp", 0x156, "Out of fragments in memory manager.");
         }
         D_8044e550[sda_m61ac] = start;

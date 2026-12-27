@@ -7,6 +7,7 @@
 #define MATCH_EFFECTS_MANAGERS_H
 
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* one pool: capacity, used, the elements and a pointer to each (allocator 80212870 and its siblings) */
 typedef struct EffectPool {
@@ -39,8 +40,8 @@ typedef struct SpriteEffectsManager {
     f32 x0;
     int x4;
     int count;
-    int slot[500];
-    SpriteEffect effect[500];
+    int slot[MAX_EFFECT_HANDLES];
+    SpriteEffect effect[MAX_EFFECT_HANDLES];
     void *sampledData;
     void *sample, *dust, *powerdust, *magicDust, *deathfog, *pickup, *torch, *impact, *gassed, *vaporised, *fire, *fireball, *priestessBall, *priestessSteam;
     void *flamethrower, *ladon, *bloodgush, *dirtPlume, *sparks, *flash, *shrine, *characterBreath, *minataurSnort, *bang, *aresFire, *characterFire, *hydrafire, *ladonDecay;

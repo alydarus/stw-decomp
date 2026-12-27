@@ -3,12 +3,13 @@
    (8005c9d0). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef short s16;
 struct Order;
-struct Pool { char p0[0x4c4]; Character *first_corpse; };
+struct Pool { char p0[POOL_AT(0x4c4)]; Character *first_corpse; };
 extern "C" void Order_Death_RequestGibs(Order *);
 extern "C" void ActiveCharacters_WakeCorpsesOnPlatform(Pool *o, int id) {
     Character *next;

@@ -11,6 +11,7 @@
  *   the test stays in f1 for both calls, so the weight is that literal.
  * - .sdata2 (checked by hand): 0.0f at r2-0x4cb8. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 struct Target;
 struct Listener {
@@ -27,7 +28,7 @@ struct Ent_KILLZONE {
     char pad0[0x4c];
     f32 time_left;
     Target *link_owner;
-    char pad54[0x304 - 0x54];
+    char pad54[KILLZONE_LINKS - 0x54];
     KillzoneLink **links;
     u32 link_count;
 };

@@ -1,12 +1,13 @@
 /* 8019433c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_Update */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef float f32;
 /* Names of the pools: SpriteEffectsManager_Init 80192a3c */
 typedef struct O {
     f32 frame;        /* part of a 1/60 s frame that has passed */
-    char p4[0x1f50 - 4];
+    char p4[SPRITE_EFFECTS_AT(0x1f50) - 4];
     void *sample;
     void *dust;
     void *powerdust;

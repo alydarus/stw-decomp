@@ -1,12 +1,13 @@
 /* 801be180 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Burns_StartGassed; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* E is the Burn and M the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
 struct H8 { u8 h : 4, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 typedef struct E { Character *who; int by; float start; float end; float lit; int sound; short screamIn; struct H8 flags; char p1b; int over; char p20[0x10]; } E;
-typedef struct M { E e[170]; s8 n; char p1fe1[3]; int silent; } M;
+typedef struct M { E e[MAX_CHARACTERS]; BurnCount n; int silent; } M;
 extern float D_80360434[];
 extern char *sda_m69c0;
 extern void Burns_Extinguish(M *, Character *);

@@ -7,6 +7,7 @@
  * GC 801bd7c0 copies screamIn with an unsigned halfword load. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/G3/hnd.h"
 
 struct Character {
@@ -28,9 +29,8 @@ typedef struct Burn {
 } Burn;
 
 typedef struct Burns {
-    Burn burn[170];
-    s8 count;
-    char p1fe1[3];
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
 } Burns;
 

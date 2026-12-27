@@ -23,6 +23,7 @@
    the stub 8007bb7c, which returns, and gives back a null slot; the three payload stores still go through it
    (801e2a50..60). Xbox: 0x6ebc0 returns 0 after the diagnostic. No guard is added. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 extern "C" {
 extern u32 D_8038ca98[];
@@ -130,7 +131,7 @@ struct Character {
 struct World {
     char p0[8];
     Character *list;
-    char pc[0x4aa - 0xc];
+    char pc[POOL_AT(0x4aa) - 0xc];
     u16 count;
 };
 

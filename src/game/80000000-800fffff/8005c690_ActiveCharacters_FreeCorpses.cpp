@@ -9,6 +9,7 @@
    reserved: characters below this index never go to the free list (8005af3c, second argument). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
@@ -34,7 +35,7 @@ struct W { char p[0x50];
     virtual void d16();
     virtual void Remove(Character *);
 };
-struct O { char p[8]; Character *characters; char pc[0xa8 - 0xc]; W *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; short corpse_count; u16 reserved; char p4a8[0x4ae - 0x4a8]; u16 active; char p4b0[0x4b8 - 0x4b0]; Character *first_free; Character *last_free; int free_count; Character *first_corpse; Character **corpse_link; };
+struct O { char p[8]; Character *characters; char pc[POOL_AT(0xa8) - 0xc]; W *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; short corpse_count; u16 reserved; char p4a8[0x4ae - 0x4a8]; u16 active; char p4b0[0x4b8 - 0x4b0]; Character *first_free; Character *last_free; int free_count; Character *first_corpse; Character **corpse_link; };
 extern "C" {
 extern char D_803c8678[];
 void Character_Deactivate(Character *);

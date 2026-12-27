@@ -5,6 +5,7 @@
    reserved: characters below this index never go to the free list (8005b1c8). in_update: 8005c9d0 sets this around 8005ce28. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -13,7 +14,7 @@ struct Character;
 struct CharacterArray { Character *p; int n; };
 struct IndexArray { int *p; int n; };
 struct Heap;
-struct ActiveCharacters { char p0[0x8]; CharacterArray characters; u32 count; IndexArray spawned_in_post_update; int spawned_in_post_update_count; u8 in_update; char p21[0x485]; u16 reserved; u16 size; u16 max_active; u16 min_free; u16 active; };
+struct ActiveCharacters { char p0[0x8]; CharacterArray characters; u32 count; IndexArray spawned_in_post_update; int spawned_in_post_update_count; u8 in_update; char p21[POOL_AT(0x4a6) - 0x21]; u16 reserved; u16 size; u16 max_active; u16 min_free; u16 active; };
 extern Heap D_8034df78;
 extern IndexArray sda_m6f78;
 extern "C" void PoseCache_Alloc(Heap *, int);

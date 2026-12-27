@@ -5,10 +5,11 @@
    free list (+0x4b8 first, +0x4bc last, +0x4c0 count, links at Character +0x604/+0x608): 8005b1c8 fills it, 8005bf10 takes from it.
    characters, size, reserved: 8005af3c (reserved is its second argument, size the third). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef unsigned short u16;
 typedef struct Character { char p[0x604]; struct Character *prev_free; struct Character *next_free; char q[0xea0 - 0x60c]; } Character;
 typedef struct { char p[0x608]; Character *arr[1]; } BN;
-typedef struct { char p[8]; Character *characters; char pc[0x4a4 - 0xc]; u16 corpse_count; u16 reserved; u16 size; char p4aa[0x4b8 - 0x4aa]; Character *first_free; Character *last_free; int free_count; void *first_corpse; void **corpse_link; } ActiveCharacters;
+typedef struct { char p[8]; Character *characters; char pc[POOL_AT(0x4a4) - 0xc]; u16 corpse_count; u16 reserved; u16 size; char p4aa[0x4b8 - 0x4aa]; Character *first_free; Character *last_free; int free_count; void *first_corpse; void **corpse_link; } ActiveCharacters;
 void ActiveCharacters_InitFreeList(ActiveCharacters *o) {
     int i;
     Character *e;

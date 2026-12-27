@@ -3,8 +3,9 @@
    8019ad50 prints its counts as "Dust", and its loader 800b8704 is in "dust_effects.cpp".
    Passes its other arguments on to 800bb678, which forwards the position to 800bc058 (XYZ). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef struct {
-    char p0[0x1f54];
+    char p0[SPRITE_EFFECTS_AT(0x1f54)];
     void *dust;
 } SpriteEffectsManager;
 void DustEffects_StartPlasmaImpact(void *, const void *pos);

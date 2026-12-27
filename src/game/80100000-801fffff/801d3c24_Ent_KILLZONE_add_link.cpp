@@ -9,6 +9,7 @@
    The listener is the second base of the ET_ACT_KILLZONE order (801d9d20). D_80358f58+8 is a Character; +6 its uid. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 struct Ent_KILLZONE;
@@ -38,17 +39,17 @@ struct Ent_KILLZONE {
     f32 time_left;
     char p50[0x58 - 0x50];
     u8 has_owner_listener;
-    char p59[0x304 - 0x59];
+    char p59[KILLZONE_LINKS - 0x59];
     KillzoneLink **links;
     u32 link_count;
 };
 struct Globals { char p0[8]; Character *character; };
-extern "C" KillzoneLink D_803cac8c[0xaa];
+extern "C" KillzoneLink D_803cac8c[MAX_CHARACTERS];
 extern "C" Globals D_80358f58;
 
 static inline KillzoneLink *alloc_link() {
     int i;
-    for (i = 0; i < 0xaa; i++) {
+    for (i = 0; i < MAX_CHARACTERS; i++) {
         KillzoneLink *link = &D_803cac8c[i];
         if (link->in_use == 0) {
             link->in_use = 1;
@@ -61,7 +62,7 @@ static inline KillzoneLink *alloc_link() {
 extern "C" void Ent_KILLZONE_add_link(Ent_KILLZONE *killzone, Character *owner, Listener *listener) {
     KillzoneLink *link;
     KillzoneLink **slot;
-    if (killzone->link_count >= 0xaa) return;
+    if (killzone->link_count >= MAX_CHARACTERS) return;
     link = alloc_link();
     link->owner = owner;
     link->listener = listener;

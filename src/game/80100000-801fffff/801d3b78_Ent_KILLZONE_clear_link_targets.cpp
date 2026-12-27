@@ -4,12 +4,13 @@
    +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use. The listener call is the one of 801d4034. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 struct Character;
 struct Ent_SHOOTER;
 struct Listener { virtual void notify(Character *target, f32 *time, f32 weight); };
 struct KillzoneLink { Character *owner; Character *target; Listener *listener; Ent_SHOOTER *shooter; };
-struct Ent_KILLZONE { char p0[0x304]; KillzoneLink **links; u32 link_count; };
+struct Ent_KILLZONE { char p0[KILLZONE_LINKS]; KillzoneLink **links; u32 link_count; };
 extern "C" void Ent_SHOOTER_clear_target(Ent_SHOOTER *shooter);
 
 extern "C" void Ent_KILLZONE_clear_link_targets(Ent_KILLZONE *killzone, Character *target) {

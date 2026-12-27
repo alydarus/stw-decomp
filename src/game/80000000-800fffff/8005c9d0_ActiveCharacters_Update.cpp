@@ -10,6 +10,7 @@
    corpse_time: 8005c25c starts it at 0. spawned_in_post_update_count: length of the list at +0x14 that 8005cf8c walks; in_update brackets the 8005ce28 call. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ struct Obj {
     virtual void Remove(Character *);
 };
 typedef struct M {
-    char p0[8]; Character *characters; char pc[0x1c - 0xc]; int spawned_in_post_update_count; u8 in_update; char p21[0xa8 - 0x21]; Obj *kinds[0x55]; char p1fc[0x4a4 - 0x1fc];
+    char p0[8]; Character *characters; char pc[0x1c - 0xc]; int spawned_in_post_update_count; u8 in_update; char p21[POOL_AT(0xa8) - 0x21]; Obj *kinds[0x55]; char p1fc[0x4a4 - 0x1fc];
     short corpse_count; u16 reserved; char p4a8[2]; u16 max_active; u16 min_free; u16 active; char p4b0[8]; Character *first_free; Character *last_free; int free_count; Character *first_corpse; Character **corpse_link;
 } M;
 extern "C" void Character_Deactivate(Character *);

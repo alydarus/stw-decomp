@@ -1,6 +1,7 @@
 /* 801bd460 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Burns_UpdateGassed; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* T is the Burn and O the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 #include "include/sound.h"
 typedef struct 
@@ -18,7 +19,7 @@ typedef struct
 } T;
 typedef struct 
 {
-  char p[0x1fe4];
+  char p[MAX_CHARACTERS * 0x30 + 4];
   int silent;
 } O;
 extern f32 D_80360434[];

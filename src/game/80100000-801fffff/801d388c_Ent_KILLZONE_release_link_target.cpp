@@ -7,6 +7,7 @@
 // colour (element pointer: 7 REG; plain compare in either order: 1 REG).
 /* 801d4bd8..e0 writes the id, pitch and position through the channel pointer. The sound lookup requires a registered id (801d3b00..04). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 struct Player { virtual void play(Character *id, void *pos, f32 pitch); };
@@ -27,10 +28,10 @@ struct Ent_KILLZONE {
     u8 base_priority;
     char p47;
     f32 range;
-    char pos[0x304 - 0x4c];
+    char pos[KILLZONE_LINKS - 0x4c];
     Voice **voices;
     u32 voice_count;
-    char p30c[0xb04 - 0x30c];
+    char p30c[KILLZONE_TARGETS - (KILLZONE_LINKS + 8)];
     Sound *sounds;
     u32 sound_count;
 };

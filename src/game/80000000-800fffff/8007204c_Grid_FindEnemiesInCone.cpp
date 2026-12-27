@@ -11,6 +11,7 @@
    - 800724cc..500 builds 170 twelve-byte hits. The half angle is the float at 8047b228 (pi/4).
    - The alliance byte at +0x232 indexes the alliance masks (Character layout, 22 groups and sentinel 0x16). */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/limits.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #undef MSL_INLINE
@@ -104,7 +105,7 @@ struct Hit {
 };
 
 struct HitList {
-    Hit nodes[170];
+    Hit nodes[MAX_CHARACTERS];
     Hit *free;
     Hit *head;
     int capacity;

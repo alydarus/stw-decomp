@@ -1,6 +1,7 @@
 /* 80194e68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StartFireball; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* fireball (+0x1f7c): 80192a3c builds it as effect type 14, which 80193aec names "fireball"; the debug overlay
    8019ad50 prints its counts as "Fireballs", and its loader 8019f480 is in "fireball_effects.cpp". */
@@ -21,8 +22,8 @@ struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
-    Array<Slot, 500> slot;
-    Array<Effect, 500> effect;
+    Array<Slot, MAX_EFFECT_HANDLES> slot;
+    Array<Effect, MAX_EFFECT_HANDLES> effect;
     char p1f4c[0x1f7c - 0x1f4c];
     void *fireball;
     int FreeSlot();
@@ -33,14 +34,14 @@ extern "C" Effect FireballPool_StartAt(void *, const void *, int);
 extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, const Effect *, char *);
 inline int SpriteEffectsManager::FreeSlot() {
     int i = 0;
-    while (i < 500 && slot[i].index != -1) i++;
+    while (i < MAX_EFFECT_HANDLES && slot[i].index != -1) i++;
     return i;
 }
 inline int SpriteEffectsManager::Add(const Effect *e) {
     char name[0x100];
     SpriteEffectsManager_GetTypeName(this, e, name);
     int i = FreeSlot();
-    if (i < 500) {
+    if (i < MAX_EFFECT_HANDLES) {
         Effect *to = &effect[count];
         to->id = e->id;
         to->system = e->system;
@@ -52,7 +53,7 @@ inline int SpriteEffectsManager::Add(const Effect *e) {
     return -1;
 }
 extern "C" int SpriteEffectsManager_StartFireball(SpriteEffectsManager *o, const void *owner, int kind) {
-    if (o->fireball && 500 - o->count >= 1) {
+    if (o->fireball && MAX_EFFECT_HANDLES - o->count >= 1) {
         const Effect &e = FireballPool_StartAt(o->fireball, owner, kind);
         if (e.system) return o->Add(&e);
     }

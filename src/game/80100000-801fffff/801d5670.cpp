@@ -1,6 +1,7 @@
 /* 801d5670 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_801d5670_cpp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* Static initialiser of one C++ unit. GC .ctors entry 0x802de1c4 points here. Same start as 801f6d84 (clean): two
  * halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) and a table of five RGB5A1 colours, then the
@@ -45,4 +46,4 @@ static H16 sda_m687c(0x4000);
 static M44 D_803cac40(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803cac80[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 int sda_m6878 = sda_m7ffc >> 1;
-KillzoneLink D_803cac8c[0xaa];
+KillzoneLink D_803cac8c[MAX_CHARACTERS];

@@ -3,10 +3,11 @@
    the Xbox build names type 54 ET_KILLZONE.
    Slot +0x20 of that vtable. +0xb08: the number of 12-byte target entries at +0xb04 (801d3f70, 801d4034). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct Character Character;
 typedef struct {
-    char p0[0xb08];
+    char p0[KILLZONE_TARGETS + 4];
     u32 target_count;
 } Ent_KILLZONE;
 

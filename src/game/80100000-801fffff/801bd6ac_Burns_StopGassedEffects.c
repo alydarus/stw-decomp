@@ -5,6 +5,7 @@
  * 801abeac takes the member at +4 and passes its list at +0xc0 to 8024a528 and 8024a6f4.
  * GC 801bb320 also uses World for sda13_m69c0. The handle follows match/G3/hnd.h. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 #include "include/sound.h"
@@ -23,9 +24,8 @@ typedef struct Burn {
 } Burn;
 
 typedef struct Burns {
-    Burn burn[170];
-    s8 count;
-    char p1fe1[3];
+    Burn burn[MAX_CHARACTERS];
+    BurnCount count;
     int silent;
 } Burns;
 

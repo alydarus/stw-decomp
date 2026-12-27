@@ -4,10 +4,11 @@
  * The adjacent removal routine clears that same bit at 80161e30..80161e40 and moves the byte at +4
  * at 80161e8c..90. The original does not check the 60-entry capacity before indexing at 80161e1c. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef struct Entry { Character *ch; u8 x4; } Entry;
-typedef struct Registry { Entry entries[60]; u8 count; } Registry;
+typedef struct Registry { Entry entries[MAX_WIDE_CHARACTERS]; u8 count; } Registry;
 
 /* ORIGINAL FAULT: the 61st character of a kind is written behind the list. */
 void KindCharacterList_Add(Registry *r, Character *c)

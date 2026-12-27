@@ -1,12 +1,13 @@
 /* SpriteEffectsManager_ctor @ 80192904  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/effects_managers.h"
 /* deathfog, hydrafire and ladonDecay are left out here. */
 extern char SpriteEffect_ctor[];
 void __construct_array(void *, void *, void *, int, int);
 SpriteEffectsManager *SpriteEffectsManager_ctor(SpriteEffectsManager *table) {
     table->x4 = 0;
-    __construct_array(table->effect, SpriteEffect_ctor, 0, sizeof(SpriteEffect), 500);
+    __construct_array(table->effect, SpriteEffect_ctor, 0, sizeof(SpriteEffect), MAX_EFFECT_HANDLES);
     table->sampledData = 0;
     table->sample = 0;
     table->dust = 0;

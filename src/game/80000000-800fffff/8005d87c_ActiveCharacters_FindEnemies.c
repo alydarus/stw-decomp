@@ -6,16 +6,17 @@
    enemies: 80055b08 walks this list. A neighbour goes in when its alliance bit is set in the row of 8038ca98.
    8005d0b8 copies masks 0x40 (dead), 0x80 and 0x20 from Character.flags233 into node bytes +0x10..12. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct Node { char p0[4]; float y; char p8[8]; u8 dead, flags233_bit80, flags233_bit20, alliance_group; u8 neighbours[0xf]; u8 neighbour_count; float d[15]; } Node;
-typedef struct ActiveCharacters { Character **sorted; char p4[0xc]; u32 n; char p14[0x4b8]; Node *nodes; } ActiveCharacters;
+typedef struct Node { char p0[4]; float y; char p8[8]; u8 dead, flags233_bit80, flags233_bit20, alliance_group; CharacterIndex neighbours[MAX_NEIGHBOURS]; u8 neighbour_count; float d[MAX_NEIGHBOURS]; } Node;
+typedef struct ActiveCharacters { Character **sorted; char p4[0xc]; u32 n; char p14[POOL_AT(0x4cc) - 0x14]; Node *nodes; } ActiveCharacters;
 extern int D_8038ca98[];
 extern const float sda2_m7304;
 extern float fabsf_ptr(float *);
 
-static inline Character *ent(ActiveCharacters *o, u8 k) { return o->sorted[k]; }
+static inline Character *ent(ActiveCharacters *o, CharacterIndex k) { return o->sorted[k]; }
 static inline u8 push(Character *e, float v, void *id) {
     if (e->enemy_count == e->enemy_max) return 0;
     e->enemy_dist2.items[e->enemy_count] = v;

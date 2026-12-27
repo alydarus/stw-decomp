@@ -1,6 +1,7 @@
 /* 8005dee0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8005dee0_cpp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* Static initialiser of one C++ unit. Same start as 801f6d84 (clean): two halfwords in small data, a 4x4 matrix
  * (identity with m[3][1] = -2000) and a table of five RGB5A1 colours, then the statics of this unit.
@@ -75,7 +76,7 @@ struct ActiveCharacters {
     int x10;
     Array<int> x14;
     char p1c[8];
-    W *x24[0x20];
+    W *x24[MAX_TYPES_IN_LEVEL];
     u32 xa4;
     int xa8[0x55];
     int x1fc[0x55];

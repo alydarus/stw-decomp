@@ -8,6 +8,7 @@
    index: 0xffffffff in the spawn data means any character. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
@@ -21,7 +22,7 @@ struct H {
     virtual void Add(Character *);
 };
 struct M {
-    char p0[8]; Character *characters; char pc[0xa8 - 0xc]; H *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; short corpse_count; char p4a6[4]; u16 max_active; char p4ac[2]; u16 active;
+    char p0[8]; Character *characters; char pc[POOL_AT(0xa8) - 0xc]; H *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; short corpse_count; char p4a6[4]; u16 max_active; char p4ac[2]; u16 active;
     char p4b0[0x4b8 - 0x4b0]; Character *first_free; Character *last_free; unsigned int free_count; Character *first_corpse; Character **corpse_link;
 };
 struct D { char p[0x28]; unsigned int index; };

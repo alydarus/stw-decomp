@@ -5,6 +5,7 @@
 /* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -41,7 +42,7 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
-struct Ent_KILLZONE : TriggerArea { char pad[0x18]; char b1[0x2a8]; int *p1; int n1; char b2[0x7f8]; int *p2; int n2; Ent_KILLZONE() { p1 = (int *)b1; n1 = 0; p2 = (int *)b2; n2 = 0; } virtual ~Ent_KILLZONE(); };
+struct Ent_KILLZONE : TriggerArea { char pad[0x18]; char b1[MAX_CHARACTERS * 4]; int *p1; int n1; char b2[MAX_CHARACTERS * 12]; int *p2; int n2; Ent_KILLZONE() { p1 = (int *)b1; n1 = 0; p2 = (int *)b2; n2 = 0; } virtual ~Ent_KILLZONE(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
