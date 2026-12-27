@@ -11,7 +11,6 @@ typedef struct { u8 r0 : 3; u8 b10 : 1; u8 r1 : 3; u8 b1 : 1; char p[0xb]; } Pad
 typedef struct { char p[4]; u16 w; u16 h; } Rm;
 typedef struct { u32 w, h, c; } Sz;
 typedef struct { int a, b, c; u32 d; } Inf;
-extern char D_80303b80[];
 extern char D_80303c80[];
 extern S88 D_80449e64[];
 extern S88 D_80449c44[];
@@ -107,7 +106,7 @@ static inline u8 TrigB(Pad *cur, int i) {
     return r;
 }
 void InternalMovie_play(const char *name, int unused) {
-    char path[256];
+    char path[256] = "zz";
     Sz sz;
     Inf inf;
     u32 i;
@@ -119,7 +118,6 @@ void InternalMovie_play(const char *name, int unused) {
     u32 n;
     Ctl *ctl;
     Pad *cur;
-    *(B256 *)path = *(B256 *)D_80303b80;
     strcat(path, name);
     if (strlen(path) >= 4 && stricmp(path + strlen(path) - 4, ".pss") == 0)
         strcpy(path + strlen(path) - 4, ".thp");
