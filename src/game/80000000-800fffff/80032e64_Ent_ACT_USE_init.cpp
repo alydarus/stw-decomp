@@ -12,11 +12,11 @@ struct Order {
     char p0[0x54];
     int target_id;
     char p58[0x5c - 0x58];
-    u8 x5c;
+    u8 unread_5c;
     u8 ready;
 };
 extern "C" void Ent_ACT_USE_init(Order *o, int a) {
     o->target_id = a;
-    o->x5c = 0;
+    o->unread_5c = 0;
     o->ready = 0;
 }

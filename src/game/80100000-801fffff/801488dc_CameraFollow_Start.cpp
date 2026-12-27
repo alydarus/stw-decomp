@@ -18,7 +18,7 @@ struct S90 {
 struct CameraFollow;
 extern "C" {
 void CameraFocus_SetTarget(CameraFollow *, void *);
-void fn_80163a2c(CameraFollow *, V4 *);
+void CameraFollow_GetTargetPoint(CameraFollow *, V4 *);
 void Spring_SetLevel(S90 *, int);
 float CameraFocus_GetTargetHeight(CameraFollow *);
 void CameraDeadZone_Reset(void *, V4 *, float);
@@ -54,7 +54,7 @@ public:
 void CameraFollow::Start(Entity *target, const Vec4 &, float f) {
     x24 = V4(0.0f, 2.25f, 0.0f);
     CameraFocus_SetTarget(this, target);
-    fn_80163a2c(this, &x4);
+    CameraFollow_GetTargetPoint(this, &x4);
     xb4 = x4c = x3c = x4;
     xc4 = 0.0f;
     SetFov(f);

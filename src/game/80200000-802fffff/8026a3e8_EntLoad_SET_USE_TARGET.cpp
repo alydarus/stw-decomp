@@ -54,7 +54,7 @@ struct P;
 struct Ent_SET_USE_TARGET : TriggerArea { float position[4], offset[4]; unsigned char turned; float heading; int x6c; float x70, x74; int key_rule, x7c, refused_target; char *text; int x88, condition, name, alliance_group, x98; void *user; int state; float start; int xa8; unsigned char without_shot; Ent_SET_USE_TARGET() {} virtual ~Ent_SET_USE_TARGET(); void set(P *); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
-struct S { int x0, x4, version; V3 pos; float yaw; char q[0x38 - 0x1c]; int box_count; int x3c; int boxes; int mode; int turned; int key_rule; int condition; int x54; int name; int alliance_group; int x60; int refused_target; int marker_id; int x6c; int text_database; int x74; int text_name; float delay, hold; V3 v84; int clip_id; };
+struct S { int x0, x4, version; V3 pos; float yaw; char q[0x38 - 0x1c]; int box_count; int x3c; int boxes; int mode; int turned; int key_rule; int condition; int x54; int name; int alliance_group; int unread_60; int refused_target; int marker_id; int x6c; int text_database; int x74; int text_name; float delay, hold; V3 v84; int clip_id; };
 struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j; char *text; int l, m; char *n; int o, q; };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
@@ -73,7 +73,7 @@ extern "C" Ent_SET_USE_TARGET *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     d.text = TextManager_FindText(D_80361bf8, self->names + s->text_name, EntityManager_find_text_database((char *)self, s->text_database));
     d.h = s->key_rule;
     if (d.h == 1) d.h = 10;
-    d.i = s->x60;
+    d.i = s->unread_60;
     d.j = s->refused_target;
     d.l = s->marker_id;
     t.x = s->pos.x; t.y = s->pos.y; t.z = s->pos.z;

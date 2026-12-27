@@ -13,7 +13,7 @@ typedef struct Key { char *name; u32 marker; } Key;
 typedef struct KeyTable { Key key[6]; } KeyTable;
 typedef struct Mark { u32 frame; u32 marker; } Mark;
 extern const KeyTable D_802e04c0;    /* "FRAME ", "MARKER_1 " .. "MARKER_5 " */
-extern char *fn_802cd05c(const char *, const char *);    /* strstr */
+extern char *strstr(const char *, const char *);    /* strstr */
 extern int strlen(const char *);                    /* strlen */
 extern int sscanf(const char *, const char *, ...); /* sscanf */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
@@ -1582,7 +1582,7 @@ static const char *earlierText[54] = {
 };
 /* finds the next number that follows key and moves the text past the key */
 static inline u8 NextNumber(char **text, const char *key, u32 *value) {
-    *text = fn_802cd05c(*text, key);
+    *text = strstr(*text, key);
     if (*text) {
         *text += strlen(key);
         sscanf(*text, "%d", value);

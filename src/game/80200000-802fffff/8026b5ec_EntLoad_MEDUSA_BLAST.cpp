@@ -1,7 +1,7 @@
 /* EntLoad_MEDUSA_BLAST @ 8026b5ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, Gemini 4 Carbon, Codex GPT-6.3 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: 80067ad0 calls this for entity type 0x33 (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13e060 for 0x33 next to the text "ET_MEDUSA_BLAST"; the 69 types named in both
- * builds have the same numbers (GC names: 8006901c). The function is now called fn_8026b5ec, the name 80067ad0
+ * builds have the same numbers (GC names: 8006901c). The function is now called EntLoad_MEDUSA_BLAST, the name 80067ad0
  * calls. */
 /* radius: +0x44 of the entity (80099928, 80099ad0). */
 /* Entity type 51 loader factory (called by EntityManager_LoadPassOne case 51; Xbox partner 0x13e060).
@@ -38,8 +38,8 @@ struct S {
     int target_id;
     char p3c[4];
     f32 radius;
-    int x44;
-    int x48;
+    int startles_people;
+    int no_rumble;
 };
 
 struct UpdateListEntity : EntityInterface {
@@ -55,11 +55,11 @@ struct UpdateListEntity : EntityInterface {
 struct Ent_MEDUSA_BLAST : UpdateListEntity {
     V4 x20;
     char p30[0x14];
-    f32 x44;
+    f32 startles_people;
     char p48[4];
     u8 b4c_0 : 1, b4c_1 : 1;
     void *x50;
-    Ent_MEDUSA_BLAST(const V4 &p, f32 r, u8 a) { x20 = p; x44 = r; b4c_1 = a; x50 = 0; ResetState(); }
+    Ent_MEDUSA_BLAST(const V4 &p, f32 r, u8 a) { x20 = p; startles_people = r; b4c_1 = a; x50 = 0; ResetState(); }
     virtual void Start();                           /* +010 80098e98 */
     virtual void Stop();                           /* +014 80098ec4 */
     virtual void Trigger(EntityInterface *);          /* +018 80099928 */
@@ -87,12 +87,12 @@ inline void *operator new(unsigned long size, char *file, const char *name, int 
     return Memory_Alloc(size, file, name, line, align);
 }
 
-extern "C" Ent_MEDUSA_BLAST *fn_8026b5ec(void *, S **pp) {
+extern "C" Ent_MEDUSA_BLAST *EntLoad_MEDUSA_BLAST(void *, S **pp) {
     u8 a;
     S *s = *pp;
     V4 t(s->xc);
-    a = s->x44 != 0;
-    bool b = s->x48;
+    a = s->startles_people != 0;
+    bool b = s->no_rumble;
     f32 r = s->radius;
     Ent_MEDUSA_BLAST *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MEDUSA_BLAST(t, r, a);
     Ent_MEDUSA_BLAST_init(o, s->target_id, b);

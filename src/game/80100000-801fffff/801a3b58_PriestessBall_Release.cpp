@@ -10,7 +10,7 @@ typedef struct Handle { Slot16 *x0; char p4[2]; u16 x6; } Handle;
 typedef struct IdPool { char p0[8]; int x8; u16 xc; char pe[0x14 - 0xe]; u8 *used_bits; } IdPool;
 typedef struct O {
     char p0[0x10]; void *position;
-    char p14[4]; u8 x18;
+    char p14[4]; u8 unread_18;
     char p19[0x30 - 0x19]; u16 block[8];
     char p40[0x1640 - 0x40]; Handle *refs[128];
     char p1840[0x1a40 - 0x1840]; IdPool *pool; char tail[0x1a98 - 0x1a44];
@@ -38,5 +38,5 @@ extern "C" void PriestessBall_Release(O *o)
         free_id(o->pool, o->block[i]);
     }
     o->position = 0;
-    o->x18 = 0;
+    o->unread_18 = 0;
 }

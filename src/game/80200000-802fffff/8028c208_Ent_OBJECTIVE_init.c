@@ -4,22 +4,22 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern u8 sda13_m6ffc;
 char D_8033fc48[] = "entity_classes_objective.cpp";
 
-void fn_8015f5c4(struct Script **, const char *);
+void SoundHook_SetName_stub(struct Script **, const char *);
 void Sound_BuildEffectList(const char *, struct Script **, void *);
 void *Memory_Alloc(int size, const char *pool, const char *file, int line, int align);
 
 /* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte
-   sda13_m6ffc. 6 bytes are allocated for x20 when triggers are counted. */
+   sda13_m6ffc. 6 bytes are allocated for unused_block when triggers are counted. */
 void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, const char *text, const char *name, const char *message, u8 kind, u8 needed, u32 target0,
                  u32 target1, u32 target2, u32 target3, u32 target4, u32 target5, u32 target6, u32 target7, u32 target8,
                  u32 target9) {
-    e->x2c = a1;
+    e->unread_2c = a1;
     e->text = text;
     e->message = message;
     e->kind = kind;
     e->triggers_needed = needed;
     if (e->triggers_needed != 0) {
-        e->x20 = Memory_Alloc(6, D_8033fc48, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        e->unused_block = Memory_Alloc(6, D_8033fc48, "GC_HW2_Release_Prefix.h", 0x38, 4);
         if (e->kind == 1) {
             sda13_m6ffc = sda13_m6ffc + e->triggers_needed;
         }
@@ -40,7 +40,7 @@ void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, const char *text, const char *
     e->targets[8] = target8;
     e->targets[9] = target9;
     Sound_BuildEffectList(name, &e->script, 0);
-    fn_8015f5c4(&e->script, name);
+    SoundHook_SetName_stub(&e->script, name);
 }
 
 /* the texts at the end of the pool of this unit; no function of the program reads them */

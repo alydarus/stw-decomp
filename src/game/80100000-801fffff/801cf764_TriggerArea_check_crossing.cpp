@@ -16,7 +16,7 @@ struct CharacterCalls {
 extern "C" {
 u8 Entity_parent_allows(void *);
 u8 Entity_is_enabled(void *);
-u8 fn_80040be4(Character *);
+u8 Character_IsSneaking_stub(Character *);
 u8 IsFriendOfPlayer__9CharacterFv(Character *);
 u8 PlayerProgress_GetKeys(void *);
 void PlayerProgress_UseKey(void *);
@@ -56,7 +56,7 @@ void TriggerArea::check_crossing(Character *b, u8 f) {
     }
     switch (x30) {
     case 5:
-        if (fn_80040be4(b)) {
+        if (Character_IsSneaking_stub(b)) {
             return;
         }
         break;

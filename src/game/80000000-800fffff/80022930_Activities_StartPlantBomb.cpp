@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Actd2_PlantBomb : Activity {
     Actd2_PlantBomb(Character *, int, int, int);
     virtual ~Actd2_PlantBomb();
@@ -13,5 +13,5 @@ struct Actd2_PlantBomb : Activity {
 extern "C" void Activities_StartPlantBomb(ActivitySlot *slot, int a, int b, int c) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Actd2_PlantBomb(slot->character, a, b, c);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

@@ -64,7 +64,7 @@ typedef union
 } PPCWGPipe;
 extern volatile PPCWGPipe GXWGFifo;
 void GP_SetHangWatch(int);
-void fn_80081278(void *);
+void Renderer_BeginLights_stub(void *);
 void HwLights_UpdateViewSpace(void);
 void Profiler_Mark(const char *, int);
 void RenderState_SetTevMode(int);
@@ -119,7 +119,7 @@ void Renderer_DrawOpaquePass(void *unused1, int unused2)
     sda_m73ff = 0;
     GP_SetHangWatch(2);
   }
-  fn_80081278(D_803849c8);
+  Renderer_BeginLights_stub(D_803849c8);
   HwLights_UpdateViewSpace();
   if (!sda_m73f8)
   {

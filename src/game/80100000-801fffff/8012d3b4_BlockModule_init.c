@@ -25,7 +25,7 @@ typedef struct Flags8 {
 
 typedef struct O_8012d3b4 {
     char pad0[0x3a];
-    u8 x3a;
+    u8 unread_3a;
     char pad3b[0x4c - 0x3b];
     f32 block_time_left;
     f32 next_time;
@@ -62,7 +62,7 @@ void BlockModule_init(O_8012d3b4 *o) {
     o->f75.m80 = 0;
     o->state = 0;
     o->attack_kind = 11;
-    o->x3a = 1;
+    o->unread_3a = 1;
     o->last_guard_time = -1.0f;
     o->last_type4_arg5_time = -10.0f;
 }

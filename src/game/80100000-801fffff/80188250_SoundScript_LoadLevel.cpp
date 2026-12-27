@@ -138,7 +138,7 @@ char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 void memset(void *, int, int);
 char *LevelPak_GetName(void);
-int fn_802c9f14(char *, const char *, ...);
+int sprintf(char *, const char *, ...);
 void __ct__10UNI_STRINGFPCc(Str *, char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
@@ -147,14 +147,14 @@ int Memory_Free(void *);
 void SoundScript_Parse(u8 *, void *, int);
 void SoundScript_OnGlobalRecord(void);
 void SoundScript_LoadFotg(void);
-void fn_8015bbb8(char *);
-void fn_801885f4(void);
+void Load__8QueueSetFv(char *);
+void SoundScript_BeforeCharacters_stub(void);
 void SoundScript_LoadCharacter(u32);
-void fn_801887ec(void);
+void SoundScript_AfterCharacters_stub(void);
 void FxHandle2D_attach_by_id(A10 *, int, int);
-void fn_8015bdc8(void);
+void Load__9RageMusicFv(void);
 void *WeaponReverbs_ctor(void *);
-void fn_8015bf40(void *);
+void Load__13WeaponReverbsFv(void *);
 }
 
 static inline u32 bsw(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }

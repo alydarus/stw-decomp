@@ -201,7 +201,7 @@ void SpriteEffectsManager_StopEffect(void *, int *, int);
 
 void Lights_TurnOff(void *, s8);
 
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 
 void FxHandle_stop(FxHandle *);
 
@@ -229,7 +229,7 @@ static inline u8 Valid(FxHandle *h) {
 
         if (h == r->owner && id == r->sample) {
 
-            if (r->delay != 0 || (r->ax != 0 && fn_80264810(r))) ok = 1;
+            if (r->delay != 0 || (r->ax != 0 && SoundVoice_IsPlaying(r))) ok = 1;
 
         }
 

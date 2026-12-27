@@ -16,7 +16,7 @@ extern SoundTrigger *sda_m6d90;
 extern SoundTrigger *sda_m6d94;
 extern SoundTrigger2D *sda_m6d98;
 extern MusicTrack *sda_m6d9c;
-extern "C" u8 fn_80264810(SoundStream *);
+extern "C" u8 SoundVoice_IsPlaying(SoundStream *);
 extern "C" u8 MusicStream_IsPlaying(struct MusicStream *, void *);
 
 static inline u8 PlaysAt(SoundTrigger *h) {
@@ -24,7 +24,7 @@ static inline u8 PlaysAt(SoundTrigger *h) {
     if (h->channel != 0) {
         SoundStream *s = h->channel->voice;
         on = 0;
-        if (h->sample == s->stream && (s->delay || (s->ax && fn_80264810(s))))
+        if (h->sample == s->stream && (s->delay || (s->ax && SoundVoice_IsPlaying(s))))
             on = 1;
     } else {
         on = 0;
@@ -37,7 +37,7 @@ static inline u8 Plays(SoundTrigger2D *h) {
     if (h->channel != 0) {
         SoundStream *s = h->channel->voice;
         on = 0;
-        if (h->sample == s->stream && (s->delay || (s->ax && fn_80264810(s))))
+        if (h->sample == s->stream && (s->delay || (s->ax && SoundVoice_IsPlaying(s))))
             on = 1;
     } else {
         on = 0;

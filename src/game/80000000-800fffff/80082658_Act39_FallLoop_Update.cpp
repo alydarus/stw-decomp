@@ -41,7 +41,7 @@ void SoundSystem_PlayCharacterSound(Character *, int, int);
 void FxHandle_stop(FxHandle *);
 void FxHandle_update(FxHandle *, V3 *);
 void FxHandle_play(FxHandle *, V3 *);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Order_Death_RequestGibs(void *);
 void ActorAnimView_CaptureBlendPose(void *);
@@ -73,7 +73,7 @@ static inline void Play(Character *a, int motion, int loop) {
 /* whether the stream still plays the sound that this owner started on it */
 static inline u8 PlayingOn(SoundVoice *s, FxHandle *owner, void *id) {
     u8 playing = 0;
-    if (owner == s->owner && id == s->sample && (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))) playing = 1;
+    if (owner == s->owner && id == s->sample && (s->delay != 0 || (s->ax != 0 && SoundVoice_IsPlaying(s)))) playing = 1;
     return playing;
 }
 static inline u8 OnStream(FxHandle *sound) {

@@ -25,14 +25,14 @@ struct PlayerInput {
     u8 locked;              /* a scene has control of the player */
 };
 extern "C" {
-void fn_8001e79c(ActivityData *, int);
-void fn_8001fd78(ActivityData *);
+void Activities_StartFrameWait(ActivityData *, int);
+void Activities_StartIdleLocomotion(ActivityData *);
 void PlayerInput_UpdateMovement(PlayerInput *);
 void PlayerInput_UpdateComboState(PlayerInput *);
 void PlayerInput_UpdateTargets(PlayerInput *);
 void PlayerInput_UpdateRunWalk(PlayerInput *);
 /* each of these returns 1 when it has used the input of this frame */
-u8 fn_8002ba28(PlayerInput *);
+u8 PlayerInput_TryMove_stub(PlayerInput *);
 u8 PlayerInput_TrySSAttack(PlayerInput *);
 u8 PlayerInput_UpdateBow(PlayerInput *);
 u8 PlayerInput_TryUse(PlayerInput *);
@@ -49,7 +49,7 @@ void FxHandle_play(FxHandle *, float *position);    /* starts it */
 void FxHandle_stop(FxHandle *);                     /* stops it */
 u8 PowerState_is_guard_active(void *combat);
 u8 PowerState_is_lightning_active(void *combat);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void Think__11PlayerInputFv(PlayerInput *in);
 }
 enum { ATTACK_BUFFER_EMPTY = 4, ACTIVITY_IDLE_LOCOMOTION = 10, SOUND_AURA_END = 123 };
@@ -61,7 +61,7 @@ static inline u8 IsAlive(FxHandle *h) {
         SoundVoice *v = h->channel->voice;
         void *sample = h->sample;
         alive = 0;
-        if (h == v->owner && sample == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
+        if (h == v->owner && sample == v->sample && (v->delay || (v->ax && SoundVoice_IsPlaying(v)))) alive = 1;
     } else {
         alive = 0;
     }
@@ -80,9 +80,9 @@ void Think__11PlayerInputFv(PlayerInput *in) {
         if (action->flags.half.f2) {
             int current = action->id;
             if (current == ACTIVITY_IDLE_LOCOMOTION) {
-                fn_8001e79c(action, -1);
+                Activities_StartFrameWait(action, -1);
             } else if (current) {
-                fn_8001fd78(action);
+                Activities_StartIdleLocomotion(action);
             }
         }
     }
@@ -97,7 +97,7 @@ void Think__11PlayerInputFv(PlayerInput *in) {
         return;
     }
     if (PlayerInput_TrySSAttack(in)) return;
-    if (fn_8002ba28(in)) return;
+    if (PlayerInput_TryMove_stub(in)) return;
     if (PlayerInput_UpdateBow(in)) return;
     if (PlayerInput_TryShieldBash(in)) return;
     if (PlayerInput_TryPowerAttack(in)) return;

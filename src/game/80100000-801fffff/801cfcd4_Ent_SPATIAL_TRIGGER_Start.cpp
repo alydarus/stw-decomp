@@ -15,7 +15,7 @@ struct Trigger : EntityInterface {
     virtual void vf120();
 };
 extern "C" {
-void fn_80066840(Trigger *);
+void Entity_add_to_update_list(Trigger *);
 
 void Start__19Ent_SPATIAL_TRIGGERFv(Trigger *trigger) {
     trigger->count = 0;
@@ -25,7 +25,7 @@ void Start__19Ent_SPATIAL_TRIGGERFv(Trigger *trigger) {
     trigger->enabledFrame = 0;
     if (trigger->once == 0) {
         trigger->pendingArg = trigger;
-        fn_80066840(trigger);
+        Entity_add_to_update_list(trigger);
         trigger->vf120();
     }
 }

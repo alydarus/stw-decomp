@@ -1,13 +1,13 @@
 /* EntLoad_INTENSE_LIGHTSOURCE @ 80270efc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80270efc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * GC 80067ad0, case 192, calls this loader at 0x8006898c. Xbox 0x136277, case 192 (0x137cdd),
  * calls 0x1410a0 and records ET_INTENSE_LIGHTSOURCE (0x2a5494).
- * Keep the fn_80270efc linkage used by 80067ad0. */
+ * Keep the EntLoad_INTENSE_LIGHTSOURCE linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 
 /* Makes the object of a placement record: constructor 0x8027c30c, then its setup function 0x8027c3d0.
    The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x80270f70.
-   x1c is not filled here either, the setup function copies it as it is (0x8027c3d0). */
+   unread_1c is not filled here either, the setup function copies it as it is (0x8027c3d0). */
 typedef unsigned char u8;
 extern "C" char D_8033e328[];
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -38,8 +38,8 @@ struct Setup {
     Vector4 pos;
     float size, width_scale;
     Rgb x18;
-    bool no_x1c;
-    Vector4 x1c;
+    bool without_1c;
+    Vector4 unread_1c;
     int kind;
 };
 struct Record {
@@ -56,7 +56,7 @@ public:
     Ent_INTENSE_LIGHTSOURCE();    /* 0x8027c30c */
 };
 extern "C" void Ent_INTENSE_LIGHTSOURCE_init(Ent_INTENSE_LIGHTSOURCE *, const Setup *);
-extern "C" Ent_INTENSE_LIGHTSOURCE *fn_80270efc(void *, Record **record) {
+extern "C" Ent_INTENSE_LIGHTSOURCE *EntLoad_INTENSE_LIGHTSOURCE(void *, Record **record) {
     Record *r = *record;
     Ent_INTENSE_LIGHTSOURCE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_INTENSE_LIGHTSOURCE;
     Setup s;
@@ -64,7 +64,7 @@ extern "C" Ent_INTENSE_LIGHTSOURCE *fn_80270efc(void *, Record **record) {
     s.size = r->size;
     s.width_scale = r->width_scale;
     s.x18.set(r->red, r->green, r->blue);
-    s.no_x1c = true;
+    s.without_1c = true;
     s.kind = r->kind;
     Ent_INTENSE_LIGHTSOURCE_init(o, &s);
     return o;

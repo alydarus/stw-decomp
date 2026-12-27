@@ -14,13 +14,13 @@ typedef struct {
 
 extern s32 sda13_m6878;
 extern u8 Entity_is_enabled_with_parents(Ent_KILLZONE *killzone);
-extern void fn_80066840(Ent_KILLZONE *killzone);
+extern void Entity_add_to_update_list(Ent_KILLZONE *killzone);
 extern void ResetState__11TriggerAreaFv(Ent_KILLZONE *killzone);
 
 void Start__12Ent_KILLZONEFv(Ent_KILLZONE *killzone) {
     ResetState__11TriggerAreaFv(killzone);
     killzone->countdown = sda13_m6878;
     if (Entity_is_enabled_with_parents(killzone) != 0) {
-        fn_80066840(killzone);
+        Entity_add_to_update_list(killzone);
     }
 }

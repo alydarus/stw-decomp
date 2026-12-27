@@ -22,7 +22,7 @@ static inline void playS(Character *o, int st, float sp) {
 }
 struct Act20_Attack : Activity {
     virtual ~Act20_Attack();
-    char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; Bits8 x70; char p71[3]; int x74;
+    char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char unread_6c; char p6d[3]; Bits8 x70; char p71[3]; int x74;
     int GetNextAnim(int b);
     void quit() {
         byte().hi.b2 = 1;
@@ -53,7 +53,7 @@ void Act20_Attack::AnimEnded() {
             ((H16 *)this)->h6 = 2;
             x70.b0 = 0;
             x34 = 0;
-            x6c = 0;
+            unread_6c = 0;
         } else {
             loop(owner, 0x1a);
             quit();

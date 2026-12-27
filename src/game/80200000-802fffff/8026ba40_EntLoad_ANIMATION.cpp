@@ -57,7 +57,7 @@ struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float yaw; char q[0x2c - 0x1c]; int parent; char r[0x38 - 0x30]; int model; int back_and_forth; int x40; int clip; int placed; };
 struct Desc { V4 p; float a; int b; int c; unsigned char d; unsigned char e; int f; };
-extern "C" void fn_80227ac8(void *, Desc *);
+extern "C" void Ent_ANIMATION_init(void *, Desc *);
 extern "C" Ent_ANIMATION *EntLoad_ANIMATION(S8026ba40 *self, S **argp) {
     S *s = *argp;
     void *p = operator new(sizeof(Ent_ANIMATION), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
@@ -73,7 +73,7 @@ extern "C" Ent_ANIMATION *EntLoad_ANIMATION(S8026ba40 *self, S **argp) {
     d.d = s->back_and_forth != 0;
     d.e = b48;
     d.f = s->parent;
-    fn_80227ac8(o, &d);
+    Ent_ANIMATION_init(o, &d);
     return o;
 }
 

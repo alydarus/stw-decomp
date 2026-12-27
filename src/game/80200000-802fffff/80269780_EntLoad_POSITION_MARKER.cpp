@@ -20,7 +20,7 @@ inline void *operator new(size_t, void *p) { return p; }
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_POSITION_MARKER : EntityInterface { float pos14[4]; int next_id; int x28; int wait_time; float yaw; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); void init(int, int, V3 *, float, int); };
-extern "C" Ent_POSITION_MARKER *fn_80269780(void *u, Q **pa) {
+extern "C" Ent_POSITION_MARKER *EntLoad_POSITION_MARKER(void *u, Q **pa) {
     Q *a = *pa;
     void *p = operator new(sizeof(Ent_POSITION_MARKER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     Ent_POSITION_MARKER *o = new (p) Ent_POSITION_MARKER;

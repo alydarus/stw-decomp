@@ -8,7 +8,7 @@ struct Ring { struct Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; }
 extern "C" {
 #endif
 int Debug_Printf(const char *, ...);
-void fn_8007bb7c(void);
+void Debug_FlushPrint_stub(void);
 #ifdef __cplusplus
 }
 #endif
@@ -20,5 +20,5 @@ void fn_8007bb7c(void);
     do { (SLOT) = &r_->slot[i_]; \
         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; } \
         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
-    Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = NULL; \
+    Debug_Printf(MSG); Debug_FlushPrint_stub(); (SLOT) = NULL; \
     done_##SLOT:

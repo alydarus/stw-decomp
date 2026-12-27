@@ -421,7 +421,7 @@ extern "C" int SoundScript_OnCharacterRecord(ScriptState *p, int arg)
             p->new_settings = 0;
             ClearDef(&D_803afe68[sda13_m6d0c]);
             strlen(p->file);
-            SoundDef3D_Init(p->min_distance, p->max_distance, p->doppler, p->priority, p->falloff, p->pitch_low, p->pitch_high, p->volume_low, &D_803afe68[sda13_m6d0c], p->file, p->chance, p->x2a0, p->bank, b, p->flags, p->volume, p->delay);
+            SoundDef3D_Init(p->min_distance, p->max_distance, p->doppler, p->priority, p->falloff, p->pitch_low, p->pitch_high, p->volume_low, &D_803afe68[sda13_m6d0c], p->file, p->chance, p->operation_42, p->bank, b, p->flags, p->volume, p->delay);
             if (s1c) {
                 D_803af484.c910++;
                 D_803af484.t0.l[D_803af484.c910 * D_803af484.t0.n].push(&D_803afe68[sda13_m6d0c]);
@@ -442,7 +442,7 @@ extern "C" int SoundScript_OnCharacterRecord(ScriptState *p, int arg)
             p->new_settings = 0;
             strlen(p->file);
             ResetTrigger(&D_803b5e98[sda13_m6d04]);
-            SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->file, p->chance, p->min_distance, p->max_distance, p->priority, p->falloff, p->delay, p->x2a0, p->volume, p->fade_in, p->fade_out, p->flags, p->x7);
+            SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->file, p->chance, p->min_distance, p->max_distance, p->priority, p->falloff, p->delay, p->operation_42, p->volume, p->fade_in, p->fade_out, p->flags, p->x7);
             if (s1c) {
                 if (!p->has_index[p->kind]) {
                     D_803af484.c914++;

@@ -10,9 +10,9 @@ inline void operator delete(void *p) { Memory_Free(p); }
 typedef unsigned short u16;
 typedef unsigned char u8;
 struct Obj { virtual ~Obj(); };
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 extern "C" void FxHandle2D_stop(FxHandle2D *);
-inline bool Has(SoundVoice *v, FxHandle2D *h, void *sample) { return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v))); }
+inline bool Has(SoundVoice *v, FxHandle2D *h, void *sample) { return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v))); }
 inline bool IsPlaying(FxHandle2D *h) { return h->channel ? Has(h->channel->voice, h, h->sample) : false; }
 struct Vec4;
 struct Effect {    /* vtable 0x803250D4 */

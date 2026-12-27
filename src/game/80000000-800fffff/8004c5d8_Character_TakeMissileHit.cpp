@@ -61,14 +61,14 @@ u8 attack_comes_from_front(Obj *, void *);
 u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void ScoreCounters_AddEvent(char *, int);
 void PowerState_spend_power(Cnt *, int);
-void fn_800e0204(char *, f32, V4 *);
+void LightList_StartArrowFlash(char *, f32, V4 *);
 void Swarm_start_on_target(char *, Obj *, void *);
 void Character_AlertNeighboursOfHit(Obj *, Obj *, int);
 void Character_notify_ai_of_hit(Obj *, Obj *, int);
 int Character_ApplyDamage(Obj *, int, Obj *, int);
 void Character_TakeSimpleDamage(Obj *, int, Obj *);
 void CountHit__7TacticsFP9Character(Cfg **, Obj *);
-void fn_80022860(Bits *, Obj *);
+void Activities_StartZombieRiseFrom(Bits *, Obj *);
 void SoundSystem_PlayCharacterSound(Obj *, int, int);
 void Speech_react_to_hit(Obj *);
 void Speech_say_line5_if_near(Obj *);
@@ -76,7 +76,7 @@ void Speech_say_line6_if_near(Obj *);
 void Character_AwardRescueXp(Obj *, bool);
 char *Ent_CHARACTER_NAME_OVERRIDE_find(Obj *);
 void CharacterNames_MakeName(char *, char *, int, int);
-int fn_80049518(Obj *);
+int Character_GetHealthBarPicture(Obj *);
 void HealthBars_QueueHit(char *, void *, char *, int, int, int, int);
 void Character_SpawnBloodSpurt(Obj *, void *, bool, int);
 void Activities_StartExplosiveDeath(Bits *, Obj *, int, int);
@@ -276,7 +276,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
             PowerState_spend_power(att->power, 100);
             mt = Bone(o, type);
             Origin(&mv, mt); mv.w = w;
-            fn_800e0204(D_8038d9e0, 1.0f, &mv);
+            LightList_StartArrowFlash(D_8038d9e0, 1.0f, &mv);
         }
         if (fl->b7) {
             Cnt *c;
@@ -313,7 +313,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
         return 0;
     }
     if (o->char_type == 0x15 && o->anim_id == 0xc9 && o->anim_time < 0.05f * (f32)o->skeleton->anim_data[o->anim_id]->meta.impact.start_pain) {
-        fn_80022860(Mark(o), att);
+        Activities_StartZombieRiseFrom(Mark(o), att);
         return 1;
     }
     if (p7 && att) Character_AlertNeighboursOfHit(o, att, 3);
@@ -342,7 +342,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
             CharacterNames_MakeName(D_803c1e58, buf, o->char_type, o->uid);
             s = buf;
         }
-        HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawn_point, s, fn_80049518(o), o->stats->max_health, sv, r);
+        HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawn_point, s, Character_GetHealthBarPicture(o), o->stats->max_health, sv, r);
     }
     Character_SpawnBloodSpurt(o, dir, dead, type);
     kd = hard;

@@ -2,7 +2,7 @@
 /* Members as in match/ent_classes.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { void *vt; char p4[0x54 - 4]; void *listener_vtbl; int killzone_id; int target_mode; int target_uid; int marker_id; u8 x68; char p69[0x7c - 0x69]; int target; int killzone; int time; } O;
+typedef struct { void *vt; char p4[0x54 - 4]; void *listener_vtbl; int killzone_id; int target_mode; int target_uid; int marker_id; u8 unread_68; char p69[0x7c - 0x69]; int target; int killzone; int time; } O;
 extern char D_80312684[];
 extern char D_80331494[];
 extern void __ct__14CharacterOrderFii(O *, int, int);
@@ -18,7 +18,7 @@ O *Ent_ACT_KILLZONE_ctor(O *o, int a, int b, int c, int d) {
     o->target_mode = c;
     o->target_uid = d;
     o->marker_id = a;
-    o->x68 = 0;
+    o->unread_68 = 0;
     Ent_ACT_KILLZONE_init_reactions(o);
     return o;
 }

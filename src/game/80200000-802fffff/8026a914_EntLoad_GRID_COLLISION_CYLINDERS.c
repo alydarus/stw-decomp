@@ -7,6 +7,6 @@ typedef struct { char p0[0x44]; int cylinders[2]; char p4c[0x110 - 0x4c]; } Tile
 extern Tile (*sda_m7538)[40];
 typedef struct { char p[0x38]; int cell_x, cell_z; char q[4]; int cylinders, count; } E;
 typedef struct { char p[0x38]; int data; } T;
-void fn_8027235c(int *, int, int, int);
+void GridCylinders_Set(int *, int, int, int);
 
-void *fn_8026a914(T *t, E **pe) { E *e = *pe; fn_8027235c(sda_m7538[e->cell_x][e->cell_z].cylinders, t->data + e->cylinders, e->count, 0); return 0; }
+void *EntLoad_GRID_COLLISION_CYLINDERS(T *t, E **pe) { E *e = *pe; GridCylinders_Set(sda_m7538[e->cell_x][e->cell_z].cylinders, t->data + e->cylinders, e->count, 0); return 0; }

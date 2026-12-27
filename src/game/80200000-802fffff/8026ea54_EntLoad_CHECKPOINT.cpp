@@ -25,7 +25,7 @@ extern C *Memory_Alloc(int, void *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, void * heap, char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
 struct Ent_CHECKPOINT : Shared_Ent_CHECKPOINT { Ent_CHECKPOINT(); };
 extern void init__14Ent_CHECKPOINTFRC4Info(C *, T *);
-C *fn_8026ea54(X *o, Y *y) {
+C *EntLoad_CHECKPOINT(X *o, Y *y) {
     C *c;
     Q *a = y->record;
     T t;

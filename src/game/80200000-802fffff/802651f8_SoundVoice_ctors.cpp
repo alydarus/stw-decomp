@@ -35,26 +35,26 @@ struct Base {
         last_distance = 0.0f;
     }
 };
-struct A : Base {
+struct SoundStreamVoice : Base {
     int sample;
     int stream;
-    A();
+    SoundStreamVoice();
 };
-struct C1_80265264 : Base {
+struct SoundVoice2D : Base {
     int sample;
-    C1_80265264();
+    SoundVoice2D();
 };
-struct C2 : Base {
+struct SoundVoice3D : Base {
     int sample;
-    C2();
+    SoundVoice3D();
 };
-struct S_802651f8 {
+struct SoundLevel {
     int x0;
     f32 x4;
-    S_802651f8();
+    SoundLevel();
 };
 
-S_802651f8::S_802651f8() : x0(0), x4(0.0f) {}
-C2::C2() { sample = 0; }
-C1_80265264::C1_80265264() { sample = 0; }
-A::A() { stream = 0; }
+SoundLevel::SoundLevel() : x0(0), x4(0.0f) {}
+SoundVoice3D::SoundVoice3D() { sample = 0; }
+SoundVoice2D::SoundVoice2D() { sample = 0; }
+SoundStreamVoice::SoundStreamVoice() { stream = 0; }

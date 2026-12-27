@@ -4,7 +4,7 @@
 
 #include "match/G3/hnd.h"
 extern "C" void *SoundTables_PickCharacterSound(void *, int);
-extern "C" void fn_801806ac(H *, void *);
+extern "C" void FxHandle_attach(H *, void *);
 extern "C" void FxHandle_play(H *, void *);
 extern "C" void ElectrocutedPattern_Start(void *, struct Target *, int, void *, u8);
 struct Target { char p0[0x14]; float pos[4]; };
@@ -18,7 +18,7 @@ extern "C" void Plasma_StartElectrocuted(T *t, Target *a, int b) {
     t->count = 8;
     rel(&t->sound);
     t->target = 0;
-    fn_801806ac(&t->sound, SoundTables_PickCharacterSound(a, 0x31));
+    FxHandle_attach(&t->sound, SoundTables_PickCharacterSound(a, 0x31));
     FxHandle_play(&t->sound, a->pos);
     ElectrocutedPattern_Start(t->pattern5, a, b, t->bolt, t->count);
 }

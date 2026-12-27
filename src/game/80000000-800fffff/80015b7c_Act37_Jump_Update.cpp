@@ -6,8 +6,8 @@
 
 #include "match/G2/act3.h"
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
-static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && fn_80264810(v)); }
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
+static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && SoundVoice_IsPlaying(v)); }
 static inline bool Plays(SoundVoice *v, FxHandle *h, void *sample) {
     bool r = false;
     if (h == v->owner && sample == v->sample) r = IsAlive(v);
@@ -26,7 +26,7 @@ extern void *gSnd;
 extern float gSd, gSe;
 extern "C" void SpriteEffectsManager_StartDustThud(void *, V4 *);
 extern "C" void Character_TakeFallDamage(Character *, float);
-extern "C" void fn_8004aae0(Character *, Character *);
+extern "C" void Character_PlayLandSound(Character *, Character *);
 extern "C" void FxHandle_stop(H *);
 extern "C" void FxHandle_play(H *, V4 *);
 extern "C" void FxHandle_update(H *, V4 *);
@@ -69,7 +69,7 @@ void Act37_Jump::Update() {
                 if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) SpriteEffectsManager_StartDustThud(gSnd, &p);
             }
             Character_TakeFallDamage(owner, 0.0f);
-            fn_8004aae0(owner, owner);
+            Character_PlayLandSound(owner, owner);
             if (h.def) FxHandle_stop(&h);
             {
                 Character *q = owner;

@@ -27,7 +27,7 @@ void PowerBars_InitCells(void *a, void *b, int r, u32 c, Pt p, float f);
 void HealthBars_InitIcons(void *a, void *b, u8 r, u32 c);
 void ScoreDisplay_LayoutNumbers(void *a, void *b, u8 r, u32 c);
 void PowerGauge_InitIcon(void *a, void *b, u8 r, u32 c);
-void fn_800cb5a8(void *a, void *b, int r, u32 c);
+void HealthBars_InitGlows(void *a, void *b, int r, u32 c);
 void PowerBars_InitGlows(void *a, void *b, u8 r, u32 c);
 void PowerBars_SetLevels(void *a, int x, int y);
 void ScoreDisplay_LayoutBar(void *a, void *b, u8 r, u32 c);
@@ -92,7 +92,7 @@ void Start__13UserInterfaceFv(UserInterface *ui)
 
     r = (u8)(sda_m7e88 + sda_m7e84);
     c = 0;
-    fn_800cb5a8(ui->health_bars, &ui->sprites, r, c);
+    HealthBars_InitGlows(ui->health_bars, &ui->sprites, r, c);
     c += 6;
     for (; c >= 16; c -= 16) r++;
     PowerBars_InitGlows(ui->power_bar, &ui->sprites, r, c);

@@ -11,7 +11,7 @@
 
 extern "C" {
 Character *Group_Refresh(AttackGroup *s, u8 i, u8 sel);
-int fn_800a2548(Health *h, s8 i);
+int Tactics_UnflagGroup(Health *h, s8 i);
 int Tactics_FlagGroup(Health *h, s8 i, Character *who);
 
 }
@@ -24,14 +24,14 @@ extern "C" Character *Tactics_RefreshGroup(Health *h, s8 i, u8 sel)
     Character *who;
 
     if (was != 0 && s->leader != was) {
-        fn_800a2548(h, i);
+        Tactics_UnflagGroup(h, i);
     }
     who = s->leader;
     if (who != 0) {
         if (!s->flags.b0 && who->health.slot == 1) {
             Tactics_FlagGroup(h, i, who);
         } else if (s->flags.b0 && who->health.slot != 1) {
-            fn_800a2548(h, i);
+            Tactics_UnflagGroup(h, i);
         }
     }
     return r;

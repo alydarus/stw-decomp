@@ -11,7 +11,7 @@ static inline void ct(SampleNode *e, void *n, SampleNode *prev) {
     e->prev = prev;
     e->next = 0;
 }
-void SoundTrigger2D_Init(SoundTrigger2D *l, void *key, u8 chance, float priority, float volume, float fadeIn, float fadeOut, float delay, int x2a0, int flags, u8 unused) {
+void SoundTrigger2D_Init(SoundTrigger2D *l, void *key, u8 chance, float priority, float volume, float fadeIn, float fadeOut, float delay, int operation_42, int flags, u8 unused) {
     void *n;
     SampleNode *e;
     if (sda_m6cbd == 0) return;
@@ -37,5 +37,5 @@ void SoundTrigger2D_Init(SoundTrigger2D *l, void *key, u8 chance, float priority
     l->fade_in = fadeIn;
     l->fade_out = fadeOut;
     l->delay = delay;
-    l->x30 = x2a0 != 0;
+    l->operation_42 = operation_42 != 0;
 }

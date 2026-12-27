@@ -30,15 +30,15 @@ struct Grid {
 };
 struct O {
     Grid x0, x8;
-    u8 x10[0x900];
-    int x910, x914;
-    u8 x918[0x55];
+    u8 entries[0x900];
+    int unread_910, unread_914;
+    u8 unread_918[0x55];
 };
 extern "C" void SoundEvents_Clear(O *o) {
-    o->x910 = -1;
-    o->x914 = -1;
+    o->unread_910 = -1;
+    o->unread_914 = -1;
     o->x0.clear();
     o->x8.clear();
-    memset(o->x10, 0, sizeof(o->x10));
-    memset(o->x918, 0, sizeof(o->x918));
+    memset(o->entries, 0, sizeof(o->entries));
+    memset(o->unread_918, 0, sizeof(o->unread_918));
 }

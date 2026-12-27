@@ -6,11 +6,11 @@
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-struct T_804792e0 {
+struct DestructableTypes {
     void *x0;
     int x4;
-    ~T_804792e0();
+    ~DestructableTypes();
 };
-extern "C" void DestructableTypes_Clear(T_804792e0 *);
+extern "C" void DestructableTypes_Clear(DestructableTypes *);
 
-T_804792e0::~T_804792e0() { DestructableTypes_Clear(this); }
+DestructableTypes::~DestructableTypes() { DestructableTypes_Clear(this); }

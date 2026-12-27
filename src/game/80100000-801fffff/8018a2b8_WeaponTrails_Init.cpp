@@ -37,12 +37,12 @@ struct WeaponTrail {
     WeaponTrailPathPart d[0xc];
     int xf48;
     char pf4c[8];
-    E1 *xf54;
+    E1 *empty_object;
     static u32 sn;
     static int sx;
     WeaponTrail() : x510(0), xa2c(0xc), xf48(0xc) {
         if (sn++ == 0) sx = 0;
-        xf54 = new E1;
+        empty_object = new E1;
     }
 };
 struct WeaponTrails {

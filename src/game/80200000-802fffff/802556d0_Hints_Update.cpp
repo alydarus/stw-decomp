@@ -173,13 +173,13 @@ extern "C" void Hints_Update(Hints *o) {
         o->presses += pr7();
         o->presses += pr6();
         o->presses += pr5();
-        if (o->xf3) o->presses = 0;
+        if (o->ignore_presses) o->presses = 0;
         lim = 15.0f;
         if (o->current->number == 0x22) lim = 0.0f;
         if (o->presses >= 2 || o->shown_time > lim) {
             SoundStreams_Stop(2);
             SoundSystem_PlayStream2D(0x7f);
-            o->xf5 = 0;
+            o->unread_f5 = 0;
             quit(o);
         }
     } else if (!o->current) {
@@ -226,7 +226,7 @@ extern "C" void Hints_Update(Hints *o) {
             else o->since_last = 22.5f;
         }
     }
-    o->xd8 += D_80360434.x4;
+    o->unread_d8 += D_80360434.x4;
     o->since_last += D_80360434.x4;
     o->shown_time += D_80360434.x4;
     o->since_pause += D_80360434.x4;

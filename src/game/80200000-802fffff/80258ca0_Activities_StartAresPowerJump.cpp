@@ -9,12 +9,12 @@ extern "C" {
 /* the activity slot of a character (Character+0x24c, 0x80 bytes); the word after it is Character+0x2cc,
    activity_owner in include/include/w6_types.h (written by 8001e67c) */
 void Activities_Destroy(ActivitySlot *);
-void fn_80022bb8(ActivitySlot *, int);
+void Activity_OnStarted_stub(ActivitySlot *, int);
 
 void Activities_StartAresPowerJump(ActivitySlot *arg0, void *arg1) {
 
     Activities_Destroy(arg0);
     new (arg0) Actc7_AresPowerJump(arg0->character, (const V4 *)arg1);
-    fn_80022bb8(arg0, 0);
+    Activity_OnStarted_stub(arg0, 0);
 }
 }

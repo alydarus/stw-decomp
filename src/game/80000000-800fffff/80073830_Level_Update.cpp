@@ -76,7 +76,7 @@ void ActiveCharacters_UpdateActivities(void *);
 void ActiveCharacters_Update(void *);
 void Update__9GamePauseFv(PS *);
 void GameState_Update(void *);
-void fn_80074654(void);
+void Level_OnUpdate_stub(void);
 void Level_CheckRestartAndWarps(G *);
 u8 Level_CheckLevelChange(G *);
 void SoundSystem_Update(void);
@@ -84,7 +84,7 @@ void ReplayController_SyncRandom(void *);
 void ReplayController_NextFrame(void *);
 void CameraState_Update(void *);
 void Camera_update_view_matrix(void *);
-void call_pool_init(void);
+void Renderer_ClearDrawLists(void);
 void Level_DrawObjects(void *);
 void Frame_DrawOverlays(void);
 float Time_GetFrameLength(void *, int);
@@ -181,7 +181,7 @@ extern "C" int Update__5LevelFv(G *g) {
     mark(255, 255, 0);
     Update__9GamePauseFv(&sda_m7068);
     GameState_Update(D_8038d3c8);
-    fn_80074654();
+    Level_OnUpdate_stub();
     Level_CheckRestartAndWarps(g);
     if (Level_CheckLevelChange(g)) return 0;
     if (D_8035b330.xa) {
@@ -193,7 +193,7 @@ extern "C" int Update__5LevelFv(G *g) {
     ReplayController_NextFrame(&D_80447ecc);
     CameraState_Update(D_803a871c);
     Camera_update_view_matrix(&D_80365d8c);
-    call_pool_init();
+    Renderer_ClearDrawLists();
     Level_DrawObjects(D_803a8210);
     mark(0, 0, 255);
     Frame_DrawOverlays();

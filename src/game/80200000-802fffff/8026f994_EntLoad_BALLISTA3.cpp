@@ -36,7 +36,7 @@ static const char *earlierText[14] = {
 void *Memory_Alloc(u32, char *, char *, int, int);
 O *__ct__13Ent_BALLISTA3Fv(void *);
 int stricmp(char *, void *);
-void fn_8018f648(O *, Desc *);
+void Ent_BALLISTA3_init(O *, Desc *);
 void TriggerArea_set_boxes(O *, int, void *);
 }
 #define SHARED_OWN_V3
@@ -88,7 +88,7 @@ extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
             d.flipbook = r->flipbook;
         }
         d.linked_entity = r->linked_entity;
-        fn_8018f648(o, &d);
+        Ent_BALLISTA3_init(o, &d);
     }
     TriggerArea_set_boxes(o, r->box_count, a->data + r->boxes);
     b->ballistas++;

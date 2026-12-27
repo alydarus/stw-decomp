@@ -186,7 +186,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFi(InGameMenu *menu, int page) {
         MenuItem **line = &menu->pause_lines.items[i++];
         *line = menu->gap;
     }
-    menu->x44 = 0;
+    menu->unread_44 = 0;
     {
         MenuItem **line = &menu->pause_lines.items[i++];
         *line = menu->resume = new MenuButton(TextManager_GetText(D_80361bf8, RESUME_GAME, 0), 1, PauseMenus_Resume);

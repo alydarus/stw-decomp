@@ -6,7 +6,7 @@
 void Activities_Destroy(ActivitySlot *);
 void *Actc5_AwakenDead_ctor(void *, void *, void *, s32, f32);
 void *Activities_placement_new(M2C_UNK, ActivitySlot *);
-void fn_80022bb8(ActivitySlot *, int);
+void Activity_OnStarted_stub(ActivitySlot *, int);
 
 void Activities_StartAwakenDead(ActivitySlot *arg0, void *arg1, s32 arg2, f32 farg0) {
     void *temp_r3;
@@ -16,5 +16,5 @@ void Activities_StartAwakenDead(ActivitySlot *arg0, void *arg1, s32 arg2, f32 fa
     if (temp_r3 != 0U) {
         Actc5_AwakenDead_ctor(temp_r3, arg0->character, arg1, arg2, farg0);
     }
-    fn_80022bb8(arg0, 0);
+    Activity_OnStarted_stub(arg0, 0);
 }

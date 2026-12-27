@@ -33,7 +33,7 @@ double __frsqrte(double);
 extern f32 D_804782E0[];
 void FxHandle_update(FxHandle *, P *);
 void ProjectileEmitter_UpdateCollisions(O *, int);
-double fn_802d1e80(double);
+double asin(double);
 double cos(double);
 double sin(double);
 }

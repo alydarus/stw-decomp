@@ -9,7 +9,7 @@
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
 /* the entity (id at +4, fn_800666ac = Entity_trigger_target_as_self) starts the activity embedded at +0x24c of its
-   character (fn_800227f0 = Activities_StartZombieRise) on the first call, later calls trigger it */
+   character (Activities_StartZombieRise = Activities_StartZombieRise) on the first call, later calls trigger it */
 typedef struct Character Character;
 typedef struct Order {
     int x0;
@@ -23,7 +23,7 @@ typedef struct Order {
     u8 x54[4];
     u8 started;
 } Order;
-void fn_800227f0(ActivityData *, int);
+void Activities_StartZombieRise(ActivityData *, int);
 void Character_SetOrder(Character *, void *, int);
 void Entity_trigger_target_as_self(Order *, int);
 void Think__25Ent_ACTIVITY_SPAWN_ZOMBIEFv(Order *ent, int arg) {
@@ -33,7 +33,7 @@ void Think__25Ent_ACTIVITY_SPAWN_ZOMBIEFv(Order *ent, int arg) {
         return;
     }
     if (ent->started == 0) {
-        fn_800227f0(rise, ent->id != 0);
+        Activities_StartZombieRise(rise, ent->id != 0);
         ent->started = 1;
         return;
     }

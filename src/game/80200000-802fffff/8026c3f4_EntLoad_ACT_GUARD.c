@@ -17,7 +17,7 @@ s32 Ent_CHARACTER_add_order(void *, void *);
 void *Ent_ACT_GUARD_ctor(void *);
 s32 Ent_ACT_GUARD_init(void *, s32, s32, s32, s32, s32, s32);
 void *Memory_Alloc(s32, void *, void *, s32, s32);
-void *fn_8026c3f4(EntLoader *manager, LoadContext *context) {
+void *EntLoad_ACT_GUARD(EntLoader *manager, LoadContext *context) {
     s32 awake;
     s32 hold_first;
     char *entity;

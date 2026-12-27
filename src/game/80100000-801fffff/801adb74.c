@@ -1,4 +1,6 @@
 /* 801adb74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801adb74 */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it builds the six save headers of 32 bytes at 803c7588. */
 #include "match/ctx.h"
 typedef struct { f32 m[4][4]; } Matrix44;
 extern char SaveHeader_Init[];

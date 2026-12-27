@@ -42,7 +42,7 @@ struct M44 {
     }
 };
 
-struct E_801bcf0c {
+struct Burn {
     void *x0;
     int x4;
     int x8;
@@ -57,11 +57,11 @@ struct E_801bcf0c {
     u8 bit28 : 1;
     char p29[3];
     int x2c;
-    E_801bcf0c() : x20(0), x24(0), bit28(0), x2c(0) {}
+    Burn() : x20(0), x24(0), bit28(0), x2c(0) {}
 };
 
-struct T_803c8678 {
-    E_801bcf0c x0[0xaa];
+struct Burns {
+    Burn x0[0xaa];
     u8 x1fe0;
     int x1fe4;
     void Burns_Reset() {
@@ -77,12 +77,12 @@ struct T_803c8678 {
         x1fe0 = 0;
         x1fe4 = 0;
     }
-    T_803c8678() { Burns_Reset(); }
-    ~T_803c8678() { }
+    Burns() { Burns_Reset(); }
+    ~Burns() { }
 };
 
 static H16 sda_m6920(0x7fff);
 static H16 sda_m691c(0x4000);
 static M44 D_803c8620(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803c8660[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-T_803c8678 D_803c8678;
+Burns D_803c8678;

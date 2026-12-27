@@ -37,8 +37,8 @@ struct U16Array { u16 *p; int n; u16 &operator[](int i) { return p[i]; } };
 struct PlaneArray { V4 *p; int n; V4 &operator[](int i) { return p[i]; } };
 struct Hull { char p0[8]; V4 max; V4 min; U16Array types; U16Array models; PlaneArray planes; };
 extern "C" {
-void fn_80070680(PlaneArray *a, u32 n, const char *name);
-void fn_800706f4(U16Array *a, u32 n, const char *name);
+void PlaneArray_alloc(PlaneArray *a, u32 n, const char *name);
+void U16Array_alloc(U16Array *a, u32 n, const char *name);
 u32 HullSet_Read(Hull *o, char **pp);
 }
 static inline void Swap(void *p) {
@@ -79,9 +79,9 @@ u32 HullSet_Read(Hull *o, char **pp) {
     ReadV3(pp, t);
     o->min = V4(t.x, t.y, t.z);
     *pp += 0x10;
-    fn_80070680(&o->planes, n, "planes");
-    fn_800706f4(&o->models, m + 1, "model indices");
-    fn_800706f4(&o->types, 6, "collision type indices");
+    PlaneArray_alloc(&o->planes, n, "planes");
+    U16Array_alloc(&o->models, m + 1, "model indices");
+    U16Array_alloc(&o->types, 6, "collision type indices");
     o->models[0] = 0;
     o->types[0] = 0;
     for (i = 0; i < n;) {

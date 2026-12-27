@@ -25,14 +25,14 @@ static inline void loop(Character *o, int st) {
 }
 struct Act3a_Teeter : Activity {
     virtual ~Act3a_Teeter();
-    int x10;
+    int always_zero;
     void AnimEnded();
 };
 void Act3a_Teeter::AnimEnded() {
     Character *o = owner;
     switch (o->anim.clip_id) {
     case 0x11c:
-        if (x10 == 0) {
+        if (always_zero == 0) {
             if (((Bits8 *)o->progress)->b0) {
                 loop(o, 0);
                 byte().hi.b2 = 1;

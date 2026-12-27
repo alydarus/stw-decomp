@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct __vt__10D_80313778 : Shared_Ent_ACT_USE { __vt__10D_80313778(); };
+struct __vt__11Ent_ACT_USE : Shared_Ent_ACT_USE { __vt__11Ent_ACT_USE(); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -16,12 +16,12 @@ int Order_SetReactions(void *, u32 *, u32 *);
 int Ent_ACT_USE_init(void *, s32);
 int Ent_CHARACTER_add_order(void *, void *);
 
-void *fn_8026a618(EntLoader *manager, LoadContext *context) {
+void *EntLoad_ACT_USE(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 
     record = (Record *)context->record;
-    entity = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) __vt__10D_80313778;
+    entity = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) __vt__11Ent_ACT_USE;
     Ent_ACT_USE_init(entity, record->target_id);
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     Order_SetReactions(entity, record->base.reaction_codes, record->base.reaction_params);

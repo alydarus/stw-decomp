@@ -25,10 +25,10 @@ struct Effect {    /* vtable 0x803250D4 */
     Effect *next;
 };
 /* one of the voices at 0x80449aa0 .. 0x80449e64, see 0x80263f98 */
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 extern "C" void FxHandle_stop(FxHandle *);    /* stops the sound and frees the handle */
 inline bool IsUsedBy(SoundVoice *v, FxHandle *h, void *sample) {
-    return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)));
+    return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v)));
 }
 inline bool HandlePlays(FxHandle *h) {
     if (!h->active) return false;

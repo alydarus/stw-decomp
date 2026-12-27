@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct D_80312bcc : Shared_Ent_ACT_PATHFIND_TO_POINT { D_80312bcc(); };
+struct Ent_ACT_PATHFIND_TO_POINT : Shared_Ent_ACT_PATHFIND_TO_POINT { Ent_ACT_PATHFIND_TO_POINT(); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -15,15 +15,15 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033e328[];
 
 s32 Order_SetReactions(void *, void *, void *);
-s32 fn_80035500(void *, s32, s32, s32);
+s32 Ent_ACT_PATHFIND_TO_POINT_init(void *, s32, s32, s32);
 s32 Ent_CHARACTER_add_order(void *, void *);
 void *EntLoad_ACT_PATHFIND_TO_POINT(EntLoader *manager, LoadContext *context) {
     char *entity;
     Record *record;
 
     record = (Record *)context->record;
-    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80312bcc;
-    fn_80035500(entity, record->target_id, record->move_style, record->end_activity);
+    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_PATHFIND_TO_POINT;
+    Ent_ACT_PATHFIND_TO_POINT_init(entity, record->target_id, record->move_style, record->end_activity);
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     Order_SetReactions(entity, record->base.reaction_codes, record->base.reaction_params);

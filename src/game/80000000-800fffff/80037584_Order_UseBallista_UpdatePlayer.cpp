@@ -95,8 +95,8 @@ void Ent_BALLISTA3_Fire(Class_v8032e4c4 *v);
 void FxHandle_update(FxHandle *s, const V4 *at);
 void SoundSystem_PlayAt(int kind, const V4 *at, int variant);
 void *SoundTables_Pick(int kind, int col);
-void fn_801806ac(FxHandle *s, void *id);
-u8 fn_80264810(SoundVoice *s);
+void FxHandle_attach(FxHandle *s, void *id);
+u8 SoundVoice_IsPlaying(SoundVoice *s);
 void FxHandle_stop(FxHandle *s);
 void FxHandle_play(FxHandle *s, const V4 *at);
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out);
@@ -121,7 +121,7 @@ static inline u8 playing(FxHandle *h)
         void *serial = h->sample;
         u8 yes = 0;
         if (h == s->owner && serial == s->sample) {
-            if (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))
+            if (s->delay != 0 || (s->ax != 0 && SoundVoice_IsPlaying(s)))
                 yes = 1;
         }
         return yes;
@@ -208,7 +208,7 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
     }
     if (pad_01_held(*pad) && Ent_BALLISTA3_CanFire(g->ballista)) {
         if (g->ballista->kind == 2) {
-            if (g->fire_sound.def == 0) fn_801806ac(&g->fire_sound, SoundTables_Pick(0x24, 0));
+            if (g->fire_sound.def == 0) FxHandle_attach(&g->fire_sound, SoundTables_Pick(0x24, 0));
             if (g->fire_sound.def != 0 && !playing(&g->fire_sound) && D_80360434[0] >= g->fire_sound_time) {
                 g->fire_sound_time = 0.0f;
                 FxHandle_stop(&g->fire_sound);
@@ -236,7 +236,7 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
             EffectSet_stop_beam(D_803d5988);
             if (playing(&g->fire_sound)) FxHandle_stop(&g->fire_sound);
             if (pad_01_held(*pad) && !Ent_BALLISTA3_CanFire(g->ballista)) {
-                if (g->blocked_sound.def == 0) fn_801806ac(&g->blocked_sound, SoundTables_Pick(0x25, 0));
+                if (g->blocked_sound.def == 0) FxHandle_attach(&g->blocked_sound, SoundTables_Pick(0x25, 0));
                 if (g->blocked_sound.def != 0 && !playing(&g->blocked_sound)) FxHandle_play(&g->blocked_sound, &g->fighter->pos);
             }
         }

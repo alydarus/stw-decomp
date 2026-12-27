@@ -21,8 +21,8 @@ extern "C" void *sda_m6a54;
 extern "C" int sda_m6630;
 extern "C" V *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
-extern "C" void fn_80020ddc(ActivityData *, void *);
-extern "C" void Activities_StartDeathStanding_v1(ActivityData *, void *, const int *);
+extern "C" void Activities_StartImpactInAirAt(ActivityData *, void *);
+extern "C" void Activities_StartDeathStandingFrom(ActivityData *, void *, const int *);
 extern "C" void Order_Death_RequestGibs(void *);
 extern "C" void Character_SpawnGibs(Character *);
 extern "C" void WorldEffects_StartCharacterExplosion(void *, Character *, float);
@@ -59,11 +59,11 @@ extern "C" void Trigger__29Ent_APPLY_EFFECT_TO_CHARACTERFP15EntityInterface(T *t
             if (o->flags234.b0) {
                 ActivityData *s = &o->activity.data;
                 setBits(s);
-                fn_80020ddc(s, &o->prev_pos);
+                Activities_StartImpactInAirAt(s, &o->prev_pos);
             } else {
                 ActivityData *s = &o->activity.data;
                 setBits(s);
-                Activities_StartDeathStanding_v1(s, 0, 0);
+                Activities_StartDeathStandingFrom(s, 0, 0);
             }
             Order_Death_RequestGibs(((void *)o->order_next));
             break;

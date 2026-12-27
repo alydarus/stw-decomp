@@ -16,7 +16,7 @@
    - When the ring is full the post returns a null slot and it is still written to: the original does that (Xbox 0xc5199, no test). */
 extern "C" {
 void Debug_Printf(const char *, ...);
-s32 fn_8007bb7c(void);
+s32 Debug_FlushPrint_stub(void);
 /* the texts of this source file: those of the shared headers come first; "+++ .. Failed to find a message??????" */
 extern struct Texts { char headers[0x172]; char no_message[0x5c]; } D_802fb8f8;
 }
@@ -60,7 +60,7 @@ struct NoteRing : MsgRing {
                 at = 0;
         } while (at != first);
         Debug_Printf(D_802fb8f8.no_message);
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         return 0; /* ring full: the caller still writes through it (see above) */
     }
 };

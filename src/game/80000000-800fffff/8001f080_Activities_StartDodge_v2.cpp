@@ -9,10 +9,10 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Act1f_Dodge : Activity { Act1f_Dodge(Character *, u8, int, f32, u8, int); virtual ~Act1f_Dodge(); };    /* constructor 0x8001043c */
-extern "C" void fn_8001f080(ActivitySlot *slot, u8 side, int b, u8 c, int d, f32 f) {
+extern "C" void Activities_StartDodge_v2(ActivitySlot *slot, u8 side, int b, u8 c, int d, f32 f) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act1f_Dodge(slot->character, side, b, f, c, d);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

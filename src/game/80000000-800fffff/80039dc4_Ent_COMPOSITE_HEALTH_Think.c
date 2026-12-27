@@ -16,9 +16,9 @@ typedef unsigned int u32;
 typedef short s16;
 typedef struct { char p[0x68]; Character *character; u32 uid; } P;
 typedef struct { char p[0x20]; Character *owner; char p24[0x68 - 0x24]; char members[0x28]; s8 count; char p91[3]; float max_health; } O;
-extern void fn_8001e79c(ActivityData *, int);
+extern void Activities_StartFrameWait(ActivityData *, int);
 extern void Character_ApplyDamage(Character *, int, void *, int);
-extern void Activities_StartDeathStanding_v1(ActivityData *, void *, const int *);
+extern void Activities_StartDeathStandingFrom(ActivityData *, void *, const int *);
 static inline u8 valid(P *p) {
     u8 r;
     if (p->character == 0) r = 0;
@@ -39,7 +39,7 @@ void Think__20Ent_COMPOSITE_HEALTHFv(O *o) {
     if (e->activity.data.flags.half.f2 || e->activity.data.flags.half.f1) f = 1;
     if (f) {
         ActivityData *s = &e->activity.data;
-        if (s->id != 0) fn_8001e79c(s, -1);
+        if (s->id != 0) Activities_StartFrameWait(s, -1);
     }
     sum = 0;
     for (i = 0; i < o->count; i++) {
@@ -51,7 +51,7 @@ void Think__20Ent_COMPOSITE_HEALTHFv(O *o) {
     if (sum != 0 && u == 0) u = 1;
     if (u < h->health.hp) {
         Character_ApplyDamage(h, h->health.hp - u, 0, 1);
-        if (o->owner->flags233.b1) Activities_StartDeathStanding_v1(&o->owner->activity.data, 0, 0);
+        if (o->owner->flags233.b1) Activities_StartDeathStandingFrom(&o->owner->activity.data, 0, 0);
     } else if (u > h->health.hp) {
         h->health.hp = u;
     }

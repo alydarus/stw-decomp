@@ -15,7 +15,7 @@ extern char D_8033e328[];
 
 int Init__12SquadManagerFi(void *, s32);
 
-void *fn_8026da60(EntLoader *manager, LoadContext *context) {
+void *EntLoad_SQUAD_MANAGER(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 

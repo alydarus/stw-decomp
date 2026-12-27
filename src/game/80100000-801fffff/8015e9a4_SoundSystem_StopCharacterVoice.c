@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 extern void *sda_m6ca4;
 extern SoundTrigger *sda_m6d94;
-extern u8 fn_80264810(SoundStream *);
+extern u8 SoundVoice_IsPlaying(SoundStream *);
 extern void SoundTrigger_Stop(SoundTrigger *);
 static inline void body(SoundTrigger *q, void *character) {
     u8 ok = 0;
@@ -17,7 +17,7 @@ static inline void body(SoundTrigger *q, void *character) {
         if (p) {
             SoundStream *r = p->voice;
             if (q->sample == r->stream) {
-                if (r->delay != 0 || (r->ax != 0 && fn_80264810(r))) ok = 1;
+                if (r->delay != 0 || (r->ax != 0 && SoundVoice_IsPlaying(r))) ok = 1;
             }
         }
     }

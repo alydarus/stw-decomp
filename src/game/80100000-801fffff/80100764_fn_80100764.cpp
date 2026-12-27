@@ -1,4 +1,6 @@
 /* fn_80100764 @ 80100764  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it puts the default values into the saved game 803a7b14 and the saved options 803a7ed0. */
 struct Mat { float m[16]; };
 struct E { char b[0xc]; };
 static Mat gm;

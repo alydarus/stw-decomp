@@ -17,7 +17,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033e328[];
 void Ent_SAMPLED_EFFECT_Setup(void *, char *name, void *points, s32 count);
 
-void *fn_8026be80(EntLoader *manager, LoadContext *context) {
+void *EntLoad_SAMPLED_EFFECT(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 

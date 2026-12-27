@@ -8,7 +8,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033e328[];
 
 
-void *fn_80271acc(void *loader, void *context) {
+void *EntLoad_ARES_FIREBALL(void *loader, void *context) {
     void *var_r0;
 
     var_r0 = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARES_FIREBALL;

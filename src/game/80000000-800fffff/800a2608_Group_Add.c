@@ -4,7 +4,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct Group { Character *leader; char p4[0xe]; u8 count; Bits8 flags13; } Group;
-extern void fn_800a2770(Group *, Character *);
+extern void Group_OnMemberAdded_stub(Group *, Character *);
 void Group_Add(Group *l, Character *e, u8 slot) {
     Character *prev = 0;
     int mode;
@@ -53,5 +53,5 @@ void Group_Add(Group *l, Character *e, u8 slot) {
         break;
     case 3: break;
     }
-    fn_800a2770(l, e);
+    Group_OnMemberAdded_stub(l, e);
 }

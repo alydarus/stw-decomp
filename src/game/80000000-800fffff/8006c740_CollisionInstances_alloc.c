@@ -37,7 +37,7 @@ typedef struct CollisionInstances {
 extern char D_803174D0[];    /* name of this file */
 extern void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 /* name says what the memory is for; the release build does not use it */
-void fn_8006c740(CollisionInstances *a, int n, const char *name) {
+void CollisionInstances_alloc(CollisionInstances *a, int n, const char *name) {
     a->data = Memory_Alloc(n * 4, D_803174D0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     a->count = n;
 }

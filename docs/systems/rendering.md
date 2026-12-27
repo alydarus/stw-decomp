@@ -31,7 +31,7 @@ Most of what a level looks like is data: scenery and materials in `WORLD\MODELS.
 | Materials (80) | 803662e4, 0x14 bytes each | `MaterialDatabase_LoadMaterials` 8007f4f4 | layer, texture, priority |
 | Layers (20) | 80365f74, 0x2c bytes each | `MaterialDatabase_load_layers` 8007f230 | culling, blending, alpha and depth test |
 | Textures (64) | 803669c4, 0x20 bytes each | `MaterialDatabase_Load` 8007f714 | from `TEXTURES.TPL`; numbers 0 to 3 are the ground textures and stay loaded |
-| Draw lists (10,000 nodes of 12 bytes) | 80367224 | emptied every frame by `call_pool_init` 8007d3f4 -> 8007fc34 | the first nodes are the list heads, one per material |
+| Draw lists (10,000 nodes of 12 bytes) | 80367224 | emptied every frame by `Renderer_ClearDrawLists` 8007d3f4 -> 8007fc34 | the first nodes are the list heads, one per material |
 | Ground patches (64 x 64) | 803e3e80 (points), 80443e80 (lists) | `TerrainPatches_Init` 8023dedc | see 2.2 |
 
 Files of a level, all under `ENV\<level>\WORLD\`, in the order in which 80062b00 reads them:
@@ -135,7 +135,7 @@ The screen is cleared to the fog colour (80081b58), so far things disappear with
  9 Renderer_DrawBlendedPass 80080c20     see-through materials by priority, then
       SpriteDrawList_Draw 80220c58          world sprites -> Bling_Draw 8024ff10 (glow) -> black fade -> screen sprites (HUD, text)
 10 game logic, sound, CameraState_Update 8016598c, Camera_update_view_matrix 8007d114
-11 call_pool_init 8007d3f4               empties the material lists
+11 Renderer_ClearDrawLists 8007d3f4               empties the material lists
 12 Level_DrawObjects 80124b18            fills the lists and sprite pages for the next frame
 13 Frame_DrawOverlays 80081f48           Video_SwapBuffers 8000664c (waits for the chip and the screen), then Letterbox_UpdateAndDraw 800812ec
 ```

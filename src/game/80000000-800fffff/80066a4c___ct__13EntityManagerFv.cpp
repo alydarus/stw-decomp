@@ -31,12 +31,12 @@ struct Vec {
 struct Parser { char p[0x2c]; Parser(); };
 struct EntityManager {
     int x0; int x4; u8 x8; u8 x9; u8 xa; int xc; int x10; int x14; int x18; int x1c; int x20; int x24; int x28; int x2c; int x30; int x34; int x38; int x3c;
-    float x40; int x44; char big[0x3ec8 - 0x48]; int x3ec8; int x3ecc; u8 x3ed0; u8 x3ed1; u8 x3ed2; u8 x3ed3; int x3ed4; int x3ed8; int x3edc;
+    float x40; int x44; char big[0x3ec8 - 0x48]; int x3ec8; int x3ecc; u8 x3ed0; u8 x3ed1; u8 x3ed2; u8 x3ed3; int x3ed4; int unread_3ed8; int x3edc;
     u8 x3ee0; u8 x3ee1; u8 x3ee2; u8 x3ee3; int x3ee4; short x3ee8; char p3eea[6]; Vec a; Vec b; Parser particle_parser; u8 x3f34; u8 x3f35; int x3f38; int x3f3c; int x3f40; int x3f44; int x3f48;
     EntityManager();
 };
 EntityManager::EntityManager() : x0(0), x4(0), x8(0), x9(0), xa(0), xc(0), x10(0), x14(0), x18(0), x1c(0), x20(0), x24(0), x28(0), x2c(0), x30(0), x34(0), x38(0), x3c(0),
-    x40(0.0f), x44(0), x3ec8(0), x3ecc(0), x3ed0(0), x3ed1(0), x3ed2(0), x3ed3(0), x3ed8(0), x3edc(0), x3ee4(0), x3ee8(0) {
+    x40(0.0f), x44(0), x3ec8(0), x3ecc(0), x3ed0(0), x3ed1(0), x3ed2(0), x3ed3(0), unread_3ed8(0), x3edc(0), x3ee4(0), x3ee8(0) {
     x3f34 = 0;
     x3f35 = 0;
     x3f38 = 0;

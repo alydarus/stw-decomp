@@ -59,7 +59,7 @@ struct Record {
     char p0[0x38];
     int delay;
 };
-extern "C" Ent_REMOVER *fn_8026bf10(char *self, Record **argp) {
+extern "C" Ent_REMOVER *EntLoad_REMOVER(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_REMOVER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

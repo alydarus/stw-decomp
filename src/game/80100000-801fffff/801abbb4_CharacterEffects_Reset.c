@@ -54,7 +54,7 @@ void LadonDecays_Reset(void *);
 void CharactersVaporised_Reset(void *);
 void PowerDusts_Reset(void *);
 void GigantesGibs_Reset(void *);
-void fn_80292a58(void *);
+void InfernusGibs_Reset(void *);
 
 void CharacterEffects_Reset(Effects *o) {
     CharactersGassed_Reset(o->m_characters_gassed);
@@ -70,7 +70,7 @@ void CharacterEffects_Reset(Effects *o) {
     StandardGibs_Reset(o->standardgibs);
     HydraGibs_Reset(o->m_hydra_gibs);
     GigantesGibs_Reset(o->m_giganties_gibs);
-    fn_80292a58(o->m_infernus_gibs);
+    InfernusGibs_Reset(o->m_infernus_gibs);
     SkeletalGibs_Reset(o->m_skeletal_gibs);
     CharacterBreaths_Reset(o->m_character_breaths);
     MinataurSnorts_Reset(o->m_minataur_snorts);

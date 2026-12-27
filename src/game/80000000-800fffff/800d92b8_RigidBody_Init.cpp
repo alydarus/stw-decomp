@@ -56,7 +56,7 @@ int sda_m7100;
 File *Sections_GetCurrent(char *);
 int sprintf(char *, const char *, ...);
 void Sound_BuildEffectList(char *, void *, void *);
-void fn_8015f5c4(void *, char *);
+void SoundHook_SetName_stub(void *, char *);
 void *Memory_Alloc(u32, void *, const char *, int, int);
 void RigidBody_Reset(RigidBody *);
 void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *listener, void *xa0, const M44 *mat);
@@ -106,7 +106,7 @@ void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x3
     else Copy(dir, "");
     sprintf(path, "%sWORLD\\%s", dir, name);
     Sound_BuildEffectList(path, o->sound, 0);
-    fn_8015f5c4(o->sound, name);
+    SoundHook_SetName_stub(o->sound, name);
     if (mat) {
         o->matrix = *mat;
         o->has_matrix = 1;

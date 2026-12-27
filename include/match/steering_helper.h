@@ -33,7 +33,7 @@ typedef struct SteeringHelper {
     f32 goal_pos[4];
     f32 path_goal[4];
     AIChar *target;             /* 0x50 80136414 looks at its state before it walks */
-    s32 x54;
+    s32 unread_54;                      /* 0x54 only the constructor sets it, as unread_84 to unread_a4 */
     s8 pathfind_forced;         /* 0x58 by 80134860; 80135100 clears it when it takes a new path */
     u8 x59[3];
     void *look_target;          /* 0x5c an entity: 8004a71c passes a character, 800991d4 a blast */
@@ -49,12 +49,12 @@ typedef struct SteeringHelper {
     s32 move_mode;              /* 0x78 80135100 passes "is it 1" to 800ecdbc */
     f32 goal_dist_sq;
     f32 look_time;
-    f32 x84;
-    f32 x88;
-    f32 x8c[4];
-    f32 x9c;
-    f32 xa0;
-    f32 xa4;
+    f32 unread_84;
+    f32 unread_88;
+    f32 unread_8c[4];
+    f32 unread_9c;
+    f32 unread_a0;
+    f32 unread_a4;
     u8 xa8[4];
     s32 walk_anim;
     s32 state;

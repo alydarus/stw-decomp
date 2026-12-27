@@ -17,7 +17,7 @@ extern char D_8033e328[];
 
 int Ent_ACT_HURT_init(void *, s32, s32, s32);
 
-void *fn_80271814(EntLoader *manager, LoadContext *context) {
+void *EntLoad_ACT_HURT(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 

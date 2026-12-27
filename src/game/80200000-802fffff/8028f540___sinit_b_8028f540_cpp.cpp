@@ -40,15 +40,15 @@ struct Mtx44 {
 
 /* the unit's global object, used from many units; FUN_8028f054 sets +0x0 = 0, +0x4 = 6, +0x8 = 0 and
    Cutscene_dtor is its out-of-line destructor */
-struct O_804575a0 {
+struct Cutscene {
     void *x0;
     int x4;
     int x8;
-    ~O_804575a0() { }
+    ~Cutscene() { }
 };
 
 static U16Obj sda_m6028(0x7fff);
 static U16Obj sda_m6024(0x4000);
 static Mtx44 D_80457548(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static Rgb5a1 D_80457588[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-O_804575a0 D_804575a0;
+Cutscene D_804575a0;

@@ -75,7 +75,7 @@ struct Character : EntityInterface {
     CharacterOrder *order_next;
     CombatManager *combat_mgr;
     CharacterOrder *player_input;
-    EntityInterface *x550;
+    EntityInterface *order_unused;
     char p554[0x560 - 0x554];
     CharacterOrder *reaction_table;
     char p564[0x5d1 - 0x564];
@@ -104,7 +104,7 @@ void Character_ClearUseObject(Character *c);
 void Character_RemoveFromTriggers(Character *c);
 void Tactics_NotifyAttackersTargetGone(Health *h);
 void KindCharacterList_Remove(void *o, Character *c);
-void fn_8001e808(HitActivity *a, int frames);
+void Activities_StartFrameWaitInactive(HitActivity *a, int frames);
 void SoundSystem_StopCharacterVoice(Character *c);
 void PathSlots_Release(char *t, S450 *o);
 void SetActive__4PathFb(S450 *o, u8 on);
@@ -158,9 +158,9 @@ inline void Character::delete_orders() {
         delete reaction_table;
         reaction_table = 0;
     }
-    if (x550) {
-        delete x550;
-        x550 = 0;
+    if (order_unused) {
+        delete order_unused;
+        order_unused = 0;
     }
     order_cur = 0;
 }
@@ -178,7 +178,7 @@ extern "C" void Character_Deactivate(Character *c) {
     c->f234.f80 = 0;
     c->f233.f01 = 0;
     c->f234.f02 = 0;
-    fn_8001e808(act, -1);
+    Activities_StartFrameWaitInactive(act, -1);
     SoundSystem_StopCharacterVoice(c);
     if (c->order_cur) {
         c->order_cur->OnLeave(c, 0);
@@ -240,6 +240,6 @@ SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Chara
     AT(Character, path, Shared_Character, path) && AT(Character, path_last_point, Shared_Character, path.last_point) && AT(Character, path_active, Shared_Character, path.has_goal) &&
     AT(Character, squad, Shared_Character, crowd) && AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) &&
     AT(Character, order_cur, Shared_Character, order_cur) && AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) &&
-    AT(Character, combat_mgr, Shared_Character, combat_mgr) && AT(Character, player_input, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) &&
+    AT(Character, combat_mgr, Shared_Character, combat_mgr) && AT(Character, player_input, Shared_Character, input_order) && AT(Character, order_unused, Shared_Character, order_unused) &&
     AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, prev_cell, Shared_Character, prev_cell) &&
     AT(Character, cell_link, Shared_Character, link));

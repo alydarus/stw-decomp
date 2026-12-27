@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void fn_80046ad0(Character *);
+extern "C" void Character_FinishDeath(Character *);
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 struct Act37_Jump : Activity {
     virtual ~Act37_Jump();
@@ -43,7 +43,7 @@ void Act37_Jump::AnimEnded() {
         break;
     case 0x115:
         loop(o, 0x116);
-        fn_80046ad0(owner);
+        Character_FinishDeath(owner);
         break;
     case 0x116:
         rewind(o);

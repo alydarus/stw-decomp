@@ -7,8 +7,8 @@ typedef struct IntenseLightSetup {
     f32 width_scale;        /* 0x14 */
     u16 red_green;          /* 0x18 */
     u8 blue;
-    u8 no_x1c;              /* 0x1b x1c is not given to the light */
-    V4 x1c;
+    u8 without_1c;              /* 0x1b unread_1c is not given to the light */
+    V4 unread_1c;
     int kind;               /* 0x2c */
 } IntenseLightSetup;
 typedef struct Ent_INTENSE_LIGHTSOURCE {
@@ -25,10 +25,10 @@ void Ent_INTENSE_LIGHTSOURCE_init(Ent_INTENSE_LIGHTSOURCE *self, const IntenseLi
     self->setup.width_scale = setup->width_scale;
     self->setup.red_green = setup->red_green;
     self->setup.blue = setup->blue;
-    self->setup.no_x1c = setup->no_x1c;
-    self->setup.x1c.x = setup->x1c.x;
-    self->setup.x1c.y = setup->x1c.y;
-    self->setup.x1c.z = setup->x1c.z;
-    self->setup.x1c.w = setup->x1c.w;
+    self->setup.without_1c = setup->without_1c;
+    self->setup.unread_1c.x = setup->unread_1c.x;
+    self->setup.unread_1c.y = setup->unread_1c.y;
+    self->setup.unread_1c.z = setup->unread_1c.z;
+    self->setup.unread_1c.w = setup->unread_1c.w;
     self->setup.kind = setup->kind;
 }

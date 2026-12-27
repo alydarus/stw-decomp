@@ -12,11 +12,11 @@
 
 #include "include/sound.h"
 
-extern "C" bool fn_80264810(SoundVoice *s);
+extern "C" bool SoundVoice_IsPlaying(SoundVoice *s);
 
 static inline bool Live(SoundVoice *v)
 {
-    return v->delay || (v->ax && fn_80264810(v));
+    return v->delay || (v->ax && SoundVoice_IsPlaying(v));
 }
 static inline bool HeldBy(SoundVoice *v, FxHandle2D *h, void *sample)
 {

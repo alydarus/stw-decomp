@@ -11,10 +11,10 @@ typedef struct Ent_OBJECTIVE {
     struct Ent_OBJECTIVE *prev, *next;    /* 0x14 update list */
     u8 x1c;
     char p1d[3];
-    void *x20;                      /* 6 bytes, allocated when triggers are counted */
+    void *unused_block;                      /* 6 bytes, allocated when triggers are counted */
     const char *text;               /* 0x24 found by its name in the text database (8026c1a8) */
     const char *message;            /* 0x28 shown on the screen, 0 none */
-    int x2c;
+    int unread_2c;                      /* 0x2c stored by 8028c208, no code reads it */
     u8 state;                       /* 0x30 0 open, 1 done, 2 given up (8028c3ac, 8028cb00) */
     u8 step;                        /* 0x31 of 8028c45c, 9: switch the targets on at once and end (8028cb60) */
     u8 triggers_needed;             /* 0x32 0: the first one is enough */

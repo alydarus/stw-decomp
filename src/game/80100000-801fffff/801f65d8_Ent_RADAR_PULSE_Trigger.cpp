@@ -25,9 +25,9 @@ extern "C" GG D_80360434;
 extern "C" char D_8035b330[];
 extern "C" Hud *sda_m7504;
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
-extern "C" void fn_800c8f38(char *, void *);
-extern "C" void fn_800c8edc(char *, void *);
-extern "C" void fn_80066840(O *);
+extern "C" void Radar_StopPulse(char *, void *);
+extern "C" void Radar_StartPulse(char *, void *);
+extern "C" void Entity_add_to_update_list(O *);
 extern "C" void Trigger__15Ent_RADAR_PULSEFP15EntityInterface(O *o) {
     u8 any = 0;
     float zero = 0.0f;
@@ -37,12 +37,12 @@ extern "C" void Trigger__15Ent_RADAR_PULSEFP15EntityInterface(O *o) {
         float v = o->times[i];
         if (v != zero) {
             o->timers[i] = D_80360434.v + v;
-            fn_800c8edc(sda_m7504->radar, e);
-            fn_80066840(o);
+            Radar_StartPulse(sda_m7504->radar, e);
+            Entity_add_to_update_list(o);
         } else {
             any = 1;
-            if (o->b38) fn_800c8f38(sda_m7504->radar, e);
-            else fn_800c8edc(sda_m7504->radar, e);
+            if (o->b38) Radar_StopPulse(sda_m7504->radar, e);
+            else Radar_StartPulse(sda_m7504->radar, e);
         }
     }
     if (any) o->b38 = !o->b38;

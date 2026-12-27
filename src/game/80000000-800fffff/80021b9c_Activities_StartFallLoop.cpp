@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Act39_FallLoop : Activity {
     Act39_FallLoop(Character *);
     virtual ~Act39_FallLoop();
@@ -13,5 +13,5 @@ struct Act39_FallLoop : Activity {
 extern "C" void Activities_StartFallLoop(ActivitySlot *slot) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Act39_FallLoop(slot->character);
-    fn_80022bb8(slot->storage, 1);
+    Activity_OnStarted_stub(slot->storage, 1);
 }

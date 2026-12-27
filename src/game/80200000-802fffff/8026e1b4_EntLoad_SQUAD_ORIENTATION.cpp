@@ -40,12 +40,12 @@ struct Entity_8033C6A4 : EntityInterface {    /* vtable 0x8033C6A4 */
 };
 struct Record {
     char p0[0x38];
-    int x38;
-    float x3c;
+    int unread_38;
+    float unread_3c;
 };
 extern "C" EntityInterface *EntLoad_SQUAD_ORIENTATION(void *, Record **record) {
     Record *r = *record;
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Entity_8033C6A4(r->x38, r->x3c);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Entity_8033C6A4(r->unread_38, r->unread_3c);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

@@ -58,7 +58,7 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
+extern "C" Ent_USE_MARKER *EntLoad_USE_MARKER(EntityManager *self, Record **argp) {
     Record *s = *argp;
     Ent_USE_MARKER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_USE_MARKER;
     float loc[3];

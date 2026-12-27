@@ -18,7 +18,7 @@ static const char *earlierText[11] = {
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 struct Ent_RADAR_DOTS { Ent_RADAR_DOTS(int *, unsigned char, unsigned char, bool, void *); char d[0x44]; };
-extern "C" Ent_RADAR_DOTS *fn_8026e3f4(void *unused, Q **pp) {
+extern "C" Ent_RADAR_DOTS *EntLoad_RADAR_DOTS(void *unused, Q **pp) {
     Q *q = *pp;
     return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_RADAR_DOTS((int *)q->ids, q->kind, q->count, q->pulse_when_hit, q->team);
 }

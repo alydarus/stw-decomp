@@ -8,12 +8,12 @@ typedef float f32;
 struct Character;
 struct Tg;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Owner;
 struct Owner;
 struct Actb7_Throw : Activity { Actb7_Throw(Character *, Character *, Tg *); virtual ~Actb7_Throw(); };    /* constructor 0x80027518 */
 extern "C" void Activities_StartThrow(ActivitySlot *slot, Character *a, Tg *b) {
     delete (Activity *)slot->storage;
     new (slot->storage) Actb7_Throw(slot->character, a, b);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

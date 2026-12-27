@@ -35,14 +35,14 @@ extern "C" void Score_AddXp(void *score, int a, int dmg, int id, int b, int c, i
 extern "C" int ScaleDamageForDifficulty(Character *victim, Character *attacker, int dmg);
 extern "C" int hit_resolve_block(Character *victim, Character *attacker, void *pt, int *dmg, bool forced);
 extern "C" void ScoreCounters_AddEvent(void *t, int ev);
-extern "C" void fn_800a0288(Health *h);
+extern "C" void Tactics_ResetMullerCounts(Health *h);
 extern "C" void PowerState_add_hit_to_meter(void *power, int hp);
 extern "C" int character_peek_damage_result(Character *c, int dmg, Character *by);
 extern "C" void Speech_say_line6_if_near(Character *a);
 extern "C" void Character_AwardRescueXp(Character *c, bool killed);
 extern "C" void *Ent_CHARACTER_NAME_OVERRIDE_find(Character *c);
 extern "C" void CharacterNames_MakeName(void *tbl, void *buf, int type, int uid);
-extern "C" int fn_80049518(Character *c);
+extern "C" int Character_GetHealthBarPicture(Character *c);
 extern "C" void HealthBars_QueueHit(void *hud, void *a, void *b, int c, int maxhp, int before, int after);
 extern "C" void CountAttack__7TacticsFP9Character(Health *h, Character *a);
 extern "C" void Character_notify_ai_of_hit(Character *v, Character *a, int x);
@@ -52,7 +52,7 @@ extern "C" void Score_fatality(void *score, int exp, int maxhp);
 extern "C" void Speech_react_to_kill(Character *c);
 extern "C" bool Character_TakeSimpleDamage(Character *c, int dmg, Character *by);
 extern "C" int Character_ApplyDamage(Character *c, int dmg, Character *by, int force);
-extern "C" void fn_80022860(void *act, Character *by);
+extern "C" void Activities_StartZombieRiseFrom(void *act, Character *by);
 extern "C" void Activities_StartExplosiveDeath(void *act, Character *by, int a, int b);
 extern "C" void Character_SpawnHitEffects(Character *v, Character *a, bool killed, float dmg);
 extern "C" void Character_StartImpactReaction(Character *v, int impact, Character *a, float *p, int x);
@@ -177,7 +177,7 @@ ret0:
         }
         if (dmg == 0) impact = 3;
     }
-    fn_800a0288(&a->health);
+    Tactics_ResetMullerCounts(&a->health);
     int hp_before = self->health.hp;
     if (a->char_type == 0) {
         FB(g_sg.flags)->b80 = 1; g_sg.hits_landed++;
@@ -209,7 +209,7 @@ ret0:
         void *shownName = Ent_CHARACTER_NAME_OVERRIDE_find(self);
         unsigned char buf[0x100];
         if (!shownName) { CharacterNames_MakeName(D_803c1e58, buf, self->char_type, self->uid); shownName = buf; }
-        HealthBars_QueueHit((char *)g_hud->data, ((SpawnedBy *)self)->spawn_point, shownName, fn_80049518(self), *(short *)&self->health.stats->max_health, hp_before, hp_after);
+        HealthBars_QueueHit((char *)g_hud->data, ((SpawnedBy *)self)->spawn_point, shownName, Character_GetHealthBarPicture(self), *(short *)&self->health.stats->max_health, hp_before, hp_after);
     }
     bool can_react;
     bool immune;
@@ -270,7 +270,7 @@ after_react:
         && self->anim.time < 0.05f * (float)((AnimClip *)self->anim.skeleton->anim_data[self->anim.clip_id])->meta.impact.start_pain) {
         Character_ApplyDamage(self, dmg, a, 0);
         EndActivity(self);
-        fn_80022860(&self->activity, a);
+        Activities_StartZombieRiseFrom(&self->activity, a);
         { int r = 1; if (killed) r = 2; return r; }
     }
     StatsX *vs = (StatsX *)self->health.stats;

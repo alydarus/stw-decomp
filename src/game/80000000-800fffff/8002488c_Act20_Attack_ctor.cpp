@@ -60,7 +60,7 @@ extern Game score_80448bc0;
 extern char noise_8038d9e0[];
 extern Character *sda_m7708;
 extern "C" {
-void fn_800dfe1c(void *, Character *);
+void LightList_StartWeaponFlash(void *, Character *);
 void ScoreCounters_AddEvent(void *, int);
 void CombatManager_PostAttacked(void *, Character *);
 }
@@ -78,7 +78,7 @@ Act20_Attack::Act20_Attack(Character *o, Character *a, const V4 *b, int motion, 
     case 1: o->flags5d0.b5 = 1;
     }
     if (o->char_type == 0) motion = Pick(motion);
-    else if (target && target->char_type == 0) fn_800dfe1c(noise_8038d9e0, o);
+    else if (target && target->char_type == 0) LightList_StartWeaponFlash(noise_8038d9e0, o);
     f1 = 0;
     f2 = 0;
     if (o->char_type == 0x2e || o->char_type == 0x30 || o->char_type == 0x2f) {

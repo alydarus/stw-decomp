@@ -1573,22 +1573,22 @@ static const char *const pre_[] = {
 
 typedef unsigned char u8;
 #include "match/anim_clip.h"
-char *fn_802cd05c(const char *, const char *);
+char *strstr(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-void fn_8003ef1c(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+void AnimMeta_parse_loop(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int start, end;
     char *p;
     u8 ok;
     a->meta.loop.busy = 1;
     a->meta.loop.type = 3;
-    p = fn_802cd05c(text, "LOOP_START");
+    p = strstr(text, "LOOP_START");
     if (p != 0) {
         sscanf(p + strlen("LOOP_START"), "%d", &start);
     }
     /* ORIGINAL FAULT: start is never set when the text has no LOOP_START; whatever the stack holds is stored */
     a->meta.loop.loop_start = --start;
-    p = fn_802cd05c(text, "LOOP_END");
+    p = strstr(text, "LOOP_END");
     if (p != 0) {
         sscanf(p + strlen("LOOP_END"), "%d", &end);
         ok = 1;

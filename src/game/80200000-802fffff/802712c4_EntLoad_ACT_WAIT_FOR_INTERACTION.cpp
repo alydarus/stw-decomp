@@ -9,7 +9,7 @@
    Grey area: the members are still raw offsets; the file string of operator new is an offset into the pool D_8030daf8. */
 typedef unsigned int u32;
 struct Spec { char p0[0x38]; int spawn_point; char p3c[4]; char reaction_codes[0x18]; char reaction_params[0x18]; u32 idle_kind; char p74[4]; int text_database; char p7c[4]; int text_name; };
-struct D_80314324 { char p0[0x60]; D_80314324(int, char *); };
+struct Ent_ACT_WAIT_FOR_INTERACTION { char p0[0x60]; Ent_ACT_WAIT_FOR_INTERACTION(int, char *); };
 struct Group;
 struct Loader { char p0[0xc]; Group **entities; char p10[0x3c - 0x10]; char *names; };
 extern "C" {
@@ -23,16 +23,16 @@ static const char *earlierText[11] = {
 void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 char *TextManager_FindText(void *, void *, int);
-void Ent_CHARACTER_add_order(Group *, D_80314324 *);
-void Order_SetReactions(D_80314324 *, void *, void *);
-D_80314324 *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp);
+void Ent_CHARACTER_add_order(Group *, Ent_ACT_WAIT_FOR_INTERACTION *);
+void Order_SetReactions(Ent_ACT_WAIT_FOR_INTERACTION *, void *, void *);
+Ent_ACT_WAIT_FOR_INTERACTION *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp);
 }
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-D_80314324 *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp) {
+Ent_ACT_WAIT_FOR_INTERACTION *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp) {
     Spec *s = *pp;
     int id = EntityManager_find_text_database(o, s->text_database);
     char *text = TextManager_FindText(D_80361bf8, o->names + s->text_name, id);
-    D_80314324 *x = new D_80314324(s->idle_kind, text);
+    Ent_ACT_WAIT_FOR_INTERACTION *x = new Ent_ACT_WAIT_FOR_INTERACTION(s->idle_kind, text);
     Group *g = o->entities[s->spawn_point];
     Ent_CHARACTER_add_order(g, x);
     Order_SetReactions(x, s->reaction_codes, s->reaction_params);

@@ -1,5 +1,5 @@
 /* PlayerInput_TryJumpAttack @ 8002d6e4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
-   AI-generated. If the fighter is in state 0x37 and fn_80040be4 says no, checks the first id of the brain's list
+   AI-generated. If the fighter is in state 0x37 and Character_IsSneaking_stub says no, checks the first id of the brain's list
    against two flag tables; on success aims a unit z vector by the fighter's yaw, asks Character_FindEnemyInDirection for a target
    within 10 and drops it unless it stands no higher (kinds 0x3f/0x48 may stand up to 2 higher), sets three move
    bits and moves toward the target or toward the fighter's own ground point.
@@ -42,7 +42,7 @@ struct Ctl {
 extern "C" {
 extern Rec D_80385940[];
 extern Rec D_80385970[];
-u8 fn_80040be4(void *);
+u8 Character_IsSneaking_stub(void *);
 Character *Character_FindEnemyInDirection(Character *f, V4 *dir, u8 skip, Character **exclude, u8 count, f32 range);
 void Activities_StartJumpAttackTarget(ActivitySlot *m, Character *t, int k);
 void Activities_StartJumpAttackPoint(ActivitySlot *m, V4 *at, int k);
@@ -57,7 +57,7 @@ u8 PlayerInput_TryJumpAttack(Ctl *o)
     u8 ok;
     Character *t;
     IdList *l;
-    if (o->f->activity.data.id == 0x37 && !fn_80040be4(o->f)) {
+    if (o->f->activity.data.id == 0x37 && !Character_IsSneaking_stub(o->f)) {
         l = o->brain->list;
         if (l->last >= 0) {
             int k = *l->ids;

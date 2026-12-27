@@ -33,7 +33,7 @@ struct V3 { f32 x, y, z; };
 struct Tb { Skeleton *e[10]; u8 count; };
 struct T98 { u8 p0[0x98]; };
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct G { u8 p0[0x4b0]; f32 x4b0; };
+struct G { u8 p0[0x4b0]; f32 large_size_limit; };
 
 struct O {
     u8 p0[0x54];
@@ -74,7 +74,7 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s);
 void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     u8 n;
     o->f5d1.b0 = 0;
-    if (p->z > D_80358f58.x4b0) {
+    if (p->z > D_80358f58.large_size_limit) {
         KindCharacterList_Add(D_803c1b50, o);
     }
     o->weapon_anims = t;

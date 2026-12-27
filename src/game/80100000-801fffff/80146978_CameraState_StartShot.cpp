@@ -20,7 +20,7 @@ struct T {
     char p18[0x2c];
     int kind;
     char p48[4];
-    int x4c;
+    int unread_4c;
     f32 speed;
     int mode;
 };
@@ -93,7 +93,7 @@ extern "C" void CameraState_StartShot(O *c, const T *s)
     V4 at(s->at);
     int kind = s->kind;
     int mode = s->mode;
-    int n = s->x4c;
+    int n = s->unread_4c;
     V4 target;
 
     if (t >= 0.0f)

@@ -61,7 +61,7 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" Ent_SET_CONTROL *fn_8026b1ac(EntityManager *self, Record **argp) {
+extern "C" Ent_SET_CONTROL *EntLoad_SET_CONTROL(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_SET_CONTROL), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

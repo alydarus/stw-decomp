@@ -5,7 +5,7 @@ typedef struct Dst { char p0[0x18]; float a, b, c, d, e; int f, g, h, i, j, k, l
 int strlen(const char *);
 char *strcpy(char *, const char *);
 void Sound_BuildEffectList(char *, char *, void *);
-void fn_8015f5c4(char *, char *);
+void SoundHook_SetName_stub(char *, char *);
 void Ent_ANIM_COMPOUND_Setup(Dst *d, const Src *s, const char *nm) {
     char buf[100];
     unsigned n, i;
@@ -21,7 +21,7 @@ void Ent_ANIM_COMPOUND_Setup(Dst *d, const Src *s, const char *nm) {
                 if (buf[i] == ']') buf[i] = ')';
             }
             Sound_BuildEffectList(buf, d->name, 0);
-            fn_8015f5c4(d->name2, buf);
+            SoundHook_SetName_stub(d->name2, buf);
         }
     }
 }

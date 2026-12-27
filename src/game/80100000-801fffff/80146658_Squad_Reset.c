@@ -8,12 +8,12 @@ typedef struct CharSlot {
     s32 index;
     s16 count;
     s16 max_count;
-    s8 x10;
-    s8 x11;
-    s16 x12;
-    s16 x14;
+    s8 unread_10;
+    s8 unread_11;
+    s16 unread_12;
+    s16 unread_14;
     u8 x16[2];
-    s32 x18;
+    s32 unread_18;
     u8 x1c[4];
 } CharSlot;
 void UnlinkAll__9GroupLinkFv(Character **);
@@ -29,9 +29,9 @@ void Squad_Reset(CharSlot *s) {
     s->count = 0;
     s->max_count = 0;
     s->index = -1;
-    s->x11 = 0;
-    s->x12 = 0;
-    s->x14 = 0;
-    s->x18 = 0;
-    s->x10 = 0;
+    s->unread_11 = 0;
+    s->unread_12 = 0;
+    s->unread_14 = 0;
+    s->unread_18 = 0;
+    s->unread_10 = 0;
 }

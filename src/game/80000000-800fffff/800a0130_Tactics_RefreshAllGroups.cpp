@@ -34,7 +34,7 @@ struct Owner {
     Character *farthest_attacker;
 };
 extern "C" Character *Group_Refresh(AttackGroup *, u8 i, int);
-extern "C" void fn_800a2548(Owner *, s8 i);
+extern "C" void Tactics_UnflagGroup(Owner *, s8 i);
 extern "C" void Tactics_FlagGroup(Owner *, s8 i, Character *);
 extern "C" void CombatManager_LeaveMelee(void *, void *, int);
 
@@ -42,11 +42,11 @@ inline Character *RefreshSlot(Owner *o, s8 i)
 {
     Character *old = o->slot[i].character;
     Character *found = Group_Refresh(&o->slot[i], i, 1);
-    if (old != 0 && o->slot[i].character != old) fn_800a2548(o, i);
+    if (old != 0 && o->slot[i].character != old) Tactics_UnflagGroup(o, i);
     Character *now = o->slot[i].character;
     if (now != 0) {
         if (!o->slot[i].b80 && now->state == 1) Tactics_FlagGroup(o, i, now);
-        else if (o->slot[i].b80 && now->state != 1) fn_800a2548(o, i);
+        else if (o->slot[i].b80 && now->state != 1) Tactics_UnflagGroup(o, i);
     }
     return found;
 }

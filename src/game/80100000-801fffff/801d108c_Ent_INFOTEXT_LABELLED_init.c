@@ -6,14 +6,14 @@ int sda_m7d28 = 3;
 extern float sda_m8000;
 extern const float sda2_m4cd8 = 0.05f;
 extern void Sound_BuildEffectList(void *, void *, void *);
-extern void fn_8015f5c4(void *, void *);
+extern void SoundHook_SetName_stub(void *, void *);
 extern unsigned strlen(void *);
 extern unsigned __cvt_fp2unsigned(float);
 extern unsigned max_u32(void *, unsigned *);
 void Ent_INFOTEXT_LABELLED_init(O *o, void *a, unsigned b, void *c, u8 d) {
     o->text = a;
     Sound_BuildEffectList(c, o->sound, 0);
-    fn_8015f5c4(o->sound, c);
+    SoundHook_SetName_stub(o->sound, c);
     o->frame = 0;
     o->frames = b;
     o->b2c = d;

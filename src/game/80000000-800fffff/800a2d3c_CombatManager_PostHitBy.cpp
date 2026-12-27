@@ -8,7 +8,7 @@
 
 /* GC 800a2f58..5c keeps the null slot store if 8007bb7c returns on a full ring. */
 extern "C" int Debug_Printf(const char *, ...);
-extern "C" void fn_8007bb7c(void);
+extern "C" void Debug_FlushPrint_stub(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {

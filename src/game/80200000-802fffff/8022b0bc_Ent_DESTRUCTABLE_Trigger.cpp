@@ -13,7 +13,7 @@ extern EntityManager D_8035b330;
 u8 Entity_is_enabled(EntityInterface *);       /* it and its parents are enabled */
 void Entity_set_enabled(EntityInterface *, int on);      /* Entity_set_enabled */
 void EntityManager_trigger(EntityManager *, int id, EntityInterface *by);     /* triggers an entity */
-void fn_80066840(EntityInterface *);     /* adds it to the list of active ones */
+void Entity_add_to_update_list(EntityInterface *);     /* adds it to the list of active ones */
 }
 /* the function 0x8022ae44, expanded here */
 inline void Ent_DESTRUCTABLE::Destroy(Character *by) {
@@ -22,7 +22,7 @@ inline void Ent_DESTRUCTABLE::Destroy(Character *by) {
     Entity_set_enabled(this, 0);
     if (break_delay != 0.0f) EntityManager_trigger(&D_8035b330, break_target, this);
     if (!by) break_delay = 0.2f;
-    fn_80066840(this);
+    Entity_add_to_update_list(this);
     Think();
 }
 void Ent_DESTRUCTABLE::Trigger(EntityInterface *by) {

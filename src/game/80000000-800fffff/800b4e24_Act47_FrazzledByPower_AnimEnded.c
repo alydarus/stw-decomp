@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef struct T { ActivityData base; char p10[0x24 - 0x10]; FxHandle sound; } T;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip();
-extern u8 fn_80264810(SoundVoice *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern void FxHandle_stop(void *);
 static inline void setState(Character *a, int s) {
     if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
@@ -36,7 +36,7 @@ static inline u8 valid(T *t) {
         void *v = t->sound.sample;
         r = 0;
         if (p == x->owner && v == x->sample) {
-            if (x->delay != 0 || (x->ax && fn_80264810(x))) r = 1;
+            if (x->delay != 0 || (x->ax && SoundVoice_IsPlaying(x))) r = 1;
         }
     } else {
         r = 0;

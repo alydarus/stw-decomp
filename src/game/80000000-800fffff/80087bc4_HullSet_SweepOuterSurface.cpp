@@ -99,7 +99,7 @@ inline u8 OutsideHullHeight(f32 y, const Vec3 *d, const HullBounds *b, f32 r) {
 }
 
 // 800b71bc: li r3, 0; blr
-extern "C" int fn_800b71bc(const void *hull);
+extern "C" int HullSet_OnHullVisited_stub(const void *hull);
 
 // Does the point lie outside the (grown) bounds of this hull?
 inline u8 OutsideHull(const HullBounds *b, f32 r, const Vec3 &point) {
@@ -144,7 +144,7 @@ extern "C" int HullSet_SweepOuterSurface(const HullSet *set, const Vec3 *p, cons
   for (; i < end; i++) {
     hullFirst = hulls[i].FirstPlane();
     hull = (const HullBounds *)&planes[hullFirst];
-    fn_800b71bc(hull);
+    HullSet_OnHullVisited_stub(hull);
     if (!OutsideHullHeight(y, d, hull, r)) {
       int flags = hull->flags;
       if (!(flags & 0x8000) && (flags & 1)) {
@@ -184,7 +184,7 @@ extern "C" int HullSet_SweepOuterSurface(const HullSet *set, const Vec3 *p, cons
           for (otherIndex = first; otherIndex < end; otherIndex++) {
             otherFirst = set->HullAt(otherIndex).firstPlane;
             other = (const HullBounds *)&planes[otherFirst];
-            fn_800b71bc(other);
+            HullSet_OnHullVisited_stub(other);
             if (other->Id() == hull->Id()) continue;
             if (OutsideHull(other, r, point)) continue;
             if (other->flags & 0x8000) continue;

@@ -6,7 +6,7 @@
 #undef CameraFocus
 #include "include/shared/camera_focus.h"
 extern "C" {
-void fn_80163a2c(CameraFocusData *, f32 *);
+void CameraFollow_GetTargetPoint(CameraFocusData *, f32 *);
 }
 class FixedFocus : public CameraFocus {    /* its class table, 803252d8, is written with this source */
 public:
@@ -16,6 +16,6 @@ public:
 void FixedFocus::Update() {
     CameraFocusData *o = (CameraFocusData *)this;
     if (o->kind != 3) {
-        fn_80163a2c(o, &o->point.x);
+        CameraFollow_GetTargetPoint(o, &o->point.x);
     }
 }

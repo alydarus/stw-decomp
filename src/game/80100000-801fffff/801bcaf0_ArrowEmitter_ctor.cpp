@@ -35,7 +35,7 @@ static const char *const pre_[] = {
 
 
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, int, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, int, u32);
 inline void *operator new[](unsigned long s) { return Memory_Alloc(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline void *operator new(unsigned long s) { return Memory_Alloc(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct ModelTint { char p[0x48]; ModelTint(); };

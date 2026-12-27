@@ -1,10 +1,10 @@
 /* PadInputs_Init @ 800797a8 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
 #include "match/ctx.h"
 #include "match/input_device.h"
-extern void fn_8007d268(void);
+extern void PadInputs_OnInit_stub(void);
 void PadInputs_Init(InputDevice *device) {
     PadInput *pad;
-    fn_8007d268();
+    PadInputs_OnInit_stub();
     device->move_pad.device = device;
     device->move_pad.enabled = 0;
     device->sticks_pad.device = device;

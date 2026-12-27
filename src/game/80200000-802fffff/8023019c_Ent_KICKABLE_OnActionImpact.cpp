@@ -12,7 +12,7 @@ struct T { E *tab; int pad[4]; };
 struct O { char pad0[0xb4]; int index; };
 extern "C" T D_8038d280;
 extern "C" void RigidBody_Reset(E *);
-extern "C" void fn_8015f5b0(Q **);
+extern "C" void SoundHook_OnObjectSound_stub(Q **);
 extern "C" void Ent_KICKABLE_SetState(O *, int);
 extern "C" void OnActionImpact__12Ent_KICKABLEFv(O *o) {
     E *e;
@@ -22,7 +22,7 @@ extern "C" void OnActionImpact__12Ent_KICKABLEFv(O *o) {
     RigidBody_Reset(e);
     e->v54 = 1;
     e->v55 = 1;
-    fn_8015f5b0(&e->obj);
+    SoundHook_OnObjectSound_stub(&e->obj);
     e->vc = 1;
     if (e->obj) {
         V4 t;

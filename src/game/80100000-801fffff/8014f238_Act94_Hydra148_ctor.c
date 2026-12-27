@@ -45,7 +45,7 @@ R *HydraHeads_Get(void);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void *SoundEvents_PickSound(char *, int);
-void fn_801806ac(FxHandle *, void *);
+void FxHandle_attach(FxHandle *, void *);
 static inline void init(O *o, Character *a, int z, int one) {
     o->base.vtbl = D_80311958;
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 13, 18, 18);
@@ -132,6 +132,6 @@ O *Act94_Hydra148_ctor(O *o, Character *a, s8 c, V4 v) {
     r->goal_radius[k] = sda2_m5d0c;
     r->goal_limit[k] = sda2_m5d08;
     h = SoundEvents_PickSound(D_803af484, 0x70);
-    if (h) fn_801806ac(&o->sound, h);
+    if (h) FxHandle_attach(&o->sound, h);
     return o;
 }

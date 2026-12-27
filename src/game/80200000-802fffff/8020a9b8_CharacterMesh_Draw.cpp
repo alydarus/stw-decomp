@@ -30,7 +30,7 @@ extern char D_80338aa0[];
 extern int sda_m744c;
 void *sda_m743c;
 extern void __ct__8Matrix44Fv(void);
-extern int fn_802c3060(void *, void (*)(void), void *, int, int);
+extern int __construct_array(void *, void (*)(void), void *, int, int);
 extern void RenderState_apply(void *);
 extern void RenderState_SetTevMode(int);
 extern void RenderState_SetTextureStages(int);

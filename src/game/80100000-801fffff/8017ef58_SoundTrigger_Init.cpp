@@ -38,7 +38,7 @@ static inline void Append(SoundTrigger *to, void *sample) {
     to->samples++;
 }
 extern "C" void SoundTrigger_Init(SoundTrigger *t, const char *name, u8 chance, f32 min_distance, f32 max_distance, f32 priority, f32 falloff, f32 delay,
-                            int x2a0, f32 volume, f32 fade_in, f32 fade_out, int flags, u8) {
+                            int operation_42, f32 volume, f32 fade_in, f32 fade_out, int flags, u8) {
     if (sda_m6cbd) {
         t->samples = 0;
         Append(t, SoundStream_Load(name));
@@ -53,6 +53,6 @@ extern "C" void SoundTrigger_Init(SoundTrigger *t, const char *name, u8 chance, 
         t->fade_in = fade_in;
         t->fade_out = fade_out;
         t->delay = delay;
-        t->b2 = x2a0 != 0;
+        t->b2 = operation_42 != 0;
     }
 }

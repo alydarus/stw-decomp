@@ -40,7 +40,7 @@ static inline void Append(SoundDef3D *to, void *sample) {
     to->samples++;
 }
 extern "C" void SoundDef3D_Init(f32 min_distance, f32 max_distance, f32 doppler, f32 priority, f32 falloff, f32 pitch_low, f32 pitch_high, f32 volume_low, SoundDef3D *c, const char *name,
-                            u8 chance, int x2a0, u8, int, int flags, f32 volume, f32 delay) {
+                            u8 chance, int operation_42, u8, int, int flags, f32 volume, f32 delay) {
     if (sda_m6cbd) {
         c->samples = 0;
         Append(c, SoundSample_Load(name, 1));
@@ -56,6 +56,6 @@ extern "C" void SoundDef3D_Init(f32 min_distance, f32 max_distance, f32 doppler,
         c->volume_low = volume_low;
         c->volume = volume;
         c->delay = delay;
-        c->b0 = x2a0 != 0;
+        c->b0 = operation_42 != 0;
     }
 }

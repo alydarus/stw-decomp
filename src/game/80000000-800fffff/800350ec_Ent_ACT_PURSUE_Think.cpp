@@ -69,7 +69,7 @@ extern World D_80358f58;
 extern char D_8035b330[];
 EntityInterface *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 Ent_ACT_PURSUE_CheckTargetMoved(Ent_ACT_PURSUE *c, const V4 *p, int region);
-void fn_8001e79c(ActivitySlot *a, int frames);
+void Activities_StartFrameWait(ActivitySlot *a, int frames);
 u8 Path_IsWalkBlocked(PathBody *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
 void Path_RequestKeepTarget(PathBody *nav, int a, V4 *goal, s16 region, void *b);
 u8 Path_SkipReachablePoint(PathBody *nav, int *acc);
@@ -96,7 +96,7 @@ extern "C" void Think__14Ent_ACT_PURSUEFv(Ent_ACT_PURSUE *c) {
     V4 *pos = ((CharacterFns *)c->target)->get_pos();
     int reg = ((const CharacterFns *)c->target)->get_region();
     if (!Ent_ACT_PURSUE_CheckTargetMoved(c, pos, reg)) {
-        fn_8001e79c(&c->pawn->activity, -1);
+        Activities_StartFrameWait(&c->pawn->activity, -1);
         return;
     }
     if (!Path_IsWalkBlocked(&c->pawn->path, 0, pos, reg, 1, c->pawn->radius)) {
@@ -119,6 +119,6 @@ extern "C" void Think__14Ent_ACT_PURSUEFv(Ent_ACT_PURSUE *c) {
     if (c->seen.x < 2000.0f)
         Activities_StartMove10_Run(&c->pawn->activity, c->seen, 0.1f);
     else
-        fn_8001e79c(&c->pawn->activity, -1);
+        Activities_StartFrameWait(&c->pawn->activity, -1);
 }
 

@@ -58,8 +58,8 @@ struct V {
 struct Ent_ACT_FIRE_ONE_ARROW { char p[0x20]; Character *owner; char q[0x58 - 0x24]; V *target; };
 extern "C" void Activities_StartAxeThrowRelease(void *, V *, float);
 extern "C" void Activities_StartAxeThrowReady(void *);
-extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
-extern "C" void fn_800222e4(void *);
+extern "C" void CharacterOrder_Finish(Ent_ACT_FIRE_ONE_ARROW *);
+extern "C" void Activities_StartAxeThrowAim(void *);
 static inline u8 chk(Character *r) {
     u8 ok = 0;
     if (r->health.flags42.b1 && r->health.flags42.b2) ok = 1;
@@ -84,10 +84,10 @@ extern "C" void Ent_ACT_FIRE_ONE_ARROW_think_axe(Ent_ACT_FIRE_ONE_ARROW *order) 
         break;
     case 0x5f:
         Activities_StartAxeThrowReady(activity);
-        fn_8002ebcc(order);
+        CharacterOrder_Finish(order);
         break;
     default:
-        fn_800222e4(activity);
+        Activities_StartAxeThrowAim(activity);
         break;
     }
 }

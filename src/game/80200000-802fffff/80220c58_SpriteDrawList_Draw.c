@@ -27,7 +27,7 @@ extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void SpriteDrawList_DrawPage(O *);
 extern void Bling_Draw(void);
 extern void Screen_FillColour(int, int, int, int);
-extern void fn_8008154c(char *);
+extern void Camera_SetScreenProjection(char *);
 extern void Camera_RestorePerspective(char *);
 extern void memset(void *, int, int);
 static inline void walk(int f) {
@@ -77,7 +77,7 @@ void SpriteDrawList_Draw(void) {
     if (sda2_m3cc0 != sda_m654c) {
         Screen_FillColour(0, 0, 0, (int)(255.0f * sda_m654c));
     }
-    fn_8008154c(D_803849c8);
+    Camera_SetScreenProjection(D_803849c8);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);

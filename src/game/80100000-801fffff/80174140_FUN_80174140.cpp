@@ -24,7 +24,7 @@ struct AnimSoundEntity {    /* vtable 0x8032BB00 */
 extern char D_8035b330[];    /* the entity manager */
 extern "C" Entity *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
 extern "C" u8 Entity_is_enabled_with_parents(AnimSoundEntity *);      /* is the entity switched on */
-extern "C" void fn_80066840(AnimSoundEntity *);    /* puts the entity into the list of active ones */
+extern "C" void Entity_add_to_update_list(AnimSoundEntity *);    /* puts the entity into the list of active ones */
 extern "C" void Entity_remove_from_update_list(AnimSoundEntity *);    /* takes it out of the list */
 extern "C" void Announcer_disable(void);
 inline void AnimSoundEntity::FindActor() {
@@ -33,7 +33,7 @@ inline void AnimSoundEntity::FindActor() {
 void AnimSoundEntity::EnabledChanged() {
     if (Entity_is_enabled_with_parents(this)) {
         FindActor();
-        fn_80066840(this);
+        Entity_add_to_update_list(this);
         if (flags.b4) Announcer_disable();
     } else {
         actor = 0;

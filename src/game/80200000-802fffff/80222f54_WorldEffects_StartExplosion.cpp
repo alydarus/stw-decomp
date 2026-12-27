@@ -52,7 +52,7 @@ extern "C" void SpriteEffectsManager_StartBang(void *, const V3 *, int);
 extern "C" void LightList_StartExplosionFlash(char *, const V3 *, float);
 extern "C" void WorldSparks_Start(char *, const V3 *, int, int, void *, const V3 *);
 extern "C" void SoundSystem_PlayAt(int, const V3 *, int);
-extern "C" void fn_80246d60(char *, const V3 *, int);
+extern "C" void WorldEffects_OnFarExplosion_stub(char *, const V3 *, int);
 extern "C" void SpriteEffectsManager_StartDustExplosionSize0(void *, const V3 *);
 extern "C" void SpriteEffectsManager_StartDustExplosionSize1(void *, const V3 *);
 extern "C" void SpriteEffectsManager_StartDustExplosionSize2(void *, const V3 *);
@@ -119,7 +119,7 @@ extern "C" void WorldEffects_StartExplosion(void *unused, const V3 *p, long t, i
     case 3:
         SpriteEffectsManager_StartBang(sda_m6a54, p, type);
         if (mode == 2) {
-            fn_80246d60(sda_m69c0, p, sub);
+            WorldEffects_OnFarExplosion_stub(sda_m69c0, p, sub);
         }
     case 0:
         switch (sub) {

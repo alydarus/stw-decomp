@@ -41,7 +41,7 @@ struct Record {
     char p20[0x18];
     unsigned red, green, blue;
     float range;
-    int x48, kind;
+    int unread_48, kind;
 };
 
 struct LoadContext {
@@ -63,7 +63,7 @@ static const char *earlierText[11] = {
     void Ent_LIGHTSOURCE_init(void *, const InitData *);
 }
 
-extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
+extern "C" void *EntLoad_LIGHTSOURCE(void *, LoadContext *ctx)
 {
     void *entity;
     const Record *record = ctx->record;
@@ -78,7 +78,7 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     float z = record->z;
     float x = record->x;
     data.position = Vec4(x, y, z, w);
-    data.flag10 = record->x48 == 1;
+    data.flag10 = record->unread_48 == 1;
     data.yaw = record->yaw;
     data.kind = record->kind;
     data.colour = Vec4((u8)record->red, (u8)record->green, (u8)record->blue, 128.0f);

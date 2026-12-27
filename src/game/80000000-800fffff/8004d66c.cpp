@@ -31,13 +31,13 @@ extern "C" int Character_ApplyDamage(Character *c, int dmg, Character *by, int f
 extern "C" void Character_SpawnShieldSparks(Character *v, Character *a, int x);
 extern "C" void Character_SpawnHeadSparks(Character *v, Character *a);
 extern "C" void SoundSystem_PlayWeaponSound(int k, Character *v);
-extern "C" void fn_800210a4(void *act, Character *a, int k, int t);
+extern "C" void Activities_StartBlockImpactFrom(void *act, Character *a, int k, int t);
 extern "C" void Plasma_StartShieldBolt(void *t, Character *a, Character *b);
 extern "C" void PowerState_spend_power(void *power, int v);
 extern "C" void Character_SpawnBlockSparks(Character *v, Character *a);
 extern "C" void Tactics_CountHitTaken(Health *h, int k, Character *a);
 extern "C" void CountX34__7TacticsFP9Character(Health *h, Character *a);
-extern "C" void fn_800a0288(Health *h);
+extern "C" void Tactics_ResetMullerCounts(Health *h);
 extern "C" unsigned short Impact_ToDeathImpact(unsigned short imp);
 extern "C" void Character_StartImpactReaction(Character *v, unsigned short impact, Character *a, float *p, int x);
 extern "C" void Character_notify_ai_of_hit(Character *v, Character *a, int x);
@@ -156,7 +156,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     Plasma_StartShieldBolt(D_803d6c24, a, self);
                 } else {
                     EndActivity(self);
-                    fn_800210a4(&self->activity, a, 4, 0x32);
+                    Activities_StartBlockImpactFrom(&self->activity, a, 4, 0x32);
                     Plasma_StartShieldBolt(D_803d6c24, self, a);
                     PowerState_spend_power(self->power, 100);
                     return;
@@ -168,7 +168,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                         return;
                     }
                     EndActivity(self);
-                    fn_800210a4(&self->activity, a, 4, 0);
+                    Activities_StartBlockImpactFrom(&self->activity, a, 4, 0);
                     Character_SpawnBlockSparks(self, a);
                     PowerState_spend_power(self->power, 100);
                     return;
@@ -199,7 +199,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                         return;
                     }
                     EndActivity(self);
-                    fn_800210a4(&self->activity, a, 4, 0);
+                    Activities_StartBlockImpactFrom(&self->activity, a, 4, 0);
                     Character_SpawnBlockSparks(self, a);
                     PowerState_spend_power(self->power, 100);
                     return;
@@ -212,11 +212,11 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
     if (!p3 && !power && !FB(self->flags234)->b80 && FB(self->flags5d0)->b40 && FB(self->state30c)->b40 && front && self->char_type == 0) {
         FB(a->flags239)->b08 = 1;
         EndActivity(self);
-        fn_800210a4(&self->activity, a, 0xf, 0);
+        Activities_StartBlockImpactFrom(&self->activity, a, 0xf, 0);
         CountX34__7TacticsFP9Character(&self->health, a);
         Character_SpawnBlockSparks(self, a);
     } else {
-        fn_800a0288(&a->health);
+        Tactics_ResetMullerCounts(&a->health);
         if (!hard) imp = ImpactFor(self, imp);
         bool killed = false;
         if (FB(self->flags233)->b40 && !FB(self->flags233)->b10) killed = true;

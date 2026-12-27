@@ -20,7 +20,7 @@ f32 sda_m7c30 = 2.0f;
 extern char sda_m70d8;
 void EntityManager_trigger(void *, int, void *);
 void RigidBody_Reset(Q *);
-void fn_8015f5b0(Lis **);
+void SoundHook_OnObjectSound_stub(Lis **);
 void CollisionGroups_Disable(void *, int);
 void CollisionGroups_Enable(void *, int);
 }
@@ -33,7 +33,7 @@ struct T {
         RigidBody_Reset(q);
         q->visible = 1;
         q->playing = 1;
-        fn_8015f5b0(&q->sound);
+        SoundHook_OnObjectSound_stub(&q->sound);
         q->sound_wanted = 1;
         if (q->sound) {
             V4 v;
@@ -55,7 +55,7 @@ struct T {
         RigidBody_Reset(q);
         q->visible = 1;
         q->playing = 1;
-        fn_8015f5b0(&q->sound);
+        SoundHook_OnObjectSound_stub(&q->sound);
         q->sound_wanted = 1;
         if (q->sound) {
             V4 v;

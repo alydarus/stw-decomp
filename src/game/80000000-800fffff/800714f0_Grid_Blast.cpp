@@ -61,7 +61,7 @@ struct Cell { char p0[0x100]; Character *first; char p104[0x110 - 0x104]; };
 struct Grid { Cell cells[40][40]; };
 extern "C" {
 void Character_TakeBlast(f32 range, f32 distance, f32 damage, Character *c, const V4 *from, const V4 *way, u8 loud, Character *by, u8 fades);
-void fn_80020ed4(ActivityData *, const V4 *, V4 *, int);
+void Activities_StartImpactInAirAtWithVelocity(ActivityData *, const V4 *, V4 *, int);
 void GridElement_blast(Cell *, const V4 *, void *, f32, f32);
 void GridElement_blast_triggers(Cell *, const V4 *);
 void Grid_Blast(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare);
@@ -94,7 +94,7 @@ void Grid_Blast(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud,
                         s.flags.half.f4 = 1;
                         s.flags.half.f11 = 1;
                         V4 u = *way * r / dist;
-                        fn_80020ed4(&s, p, &u, 1);
+                        Activities_StartImpactInAirAtWithVelocity(&s, p, &u, 1);
                     }
                 }
             }

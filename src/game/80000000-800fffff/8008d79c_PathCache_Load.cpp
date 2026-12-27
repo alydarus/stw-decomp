@@ -85,7 +85,7 @@ static inline int load_cached(s16 a, s16 b, PathBody *q) {
     q->waypoint_index = 0;
     q->start_node = a;
     q->goal_node = b;
-    q->x68 = -1;
+    q->unread_68 = -1;
     q->busy = 1;
     q->waypoint_count = n;
     (*(Path_8008d79c *)&q->waypoints)[0] = a;

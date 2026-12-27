@@ -7,7 +7,7 @@
 
 extern "C" {
 int Debug_Printf(const char *, ...);
-void fn_8007bb7c(void);
+void Debug_FlushPrint_stub(void);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb8f8
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -54,7 +54,7 @@ struct Ring : MsgRing {
         } while (i != start);
         const char *msg = "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n";
         Debug_Printf(msg);
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         return 0;
     }
     MsgSlot *Send(int type) {

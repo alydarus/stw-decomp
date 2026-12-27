@@ -19,10 +19,10 @@ u8 is_fire_lane_clear(Character *, float, float, Character *, void *);
 void Actc0_FlameAttack_warn_in_aim(O *);
 u8 Actc0_FlameAttack_burn_in_front(O *);
 void *SoundEvents_PickSound(void *, int);
-void fn_801806ac(FxHandle *, void *);
+void FxHandle_attach(FxHandle *, void *);
 void FxHandle_play(FxHandle *, V3 *);
 void FxHandle_stop(FxHandle *);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 int Flamethrowers_Start(void *, Character *);
 int Steams_Start(void *, V3 *, int, Character *, V3 *, float);
 void Flamethrowers_Stop(void *, int *);
@@ -47,7 +47,7 @@ static inline u8 valid(FxHandle *h) {
         void *id = h->sample;
         u8 ok = 0;
         if (me == q->owner && id == q->sample) {
-            if (q->delay || (q->ax && fn_80264810(q))) ok = 1;
+            if (q->delay || (q->ax && SoundVoice_IsPlaying(q))) ok = 1;
         }
         return ok;
     }
@@ -89,7 +89,7 @@ void Update__17Actc0_FlameAttackFv(O *o) {
         if (o->time > 0.333f && fabsf_ptr(&t) < 0.7853982f && is_fire_lane_clear(o->base.owner, 0.925f, tgt, o->target, o->reach)) {
             if (o->sound.def == 0) {
                 void *s = SoundEvents_PickSound(D_803af484, 0x11);
-                if (s) fn_801806ac(&o->sound, s);
+                if (s) FxHandle_attach(&o->sound, s);
             }
             if (o->sound.def && !valid(&o->sound)) FxHandle_play(&o->sound, &(*(V3 *)&o->base.owner->pos));
             o->flamethrower = Flamethrowers_Start(sda_m69c0 + 0x148, o->base.owner);

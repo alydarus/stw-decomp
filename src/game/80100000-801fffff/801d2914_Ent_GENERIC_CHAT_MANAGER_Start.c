@@ -14,10 +14,10 @@ typedef struct {
     s8 start_pending;    /* set by 801d2df0 when a conversation starts, cleared by 801d2944 */
 } Ent_GENERIC_CHAT_MANAGER;
 
-extern void fn_80066840(Ent_GENERIC_CHAT_MANAGER *chat);
+extern void Entity_add_to_update_list(Ent_GENERIC_CHAT_MANAGER *chat);
 
 void Start__24Ent_GENERIC_CHAT_MANAGERFv(Ent_GENERIC_CHAT_MANAGER *chat) {
     chat->state = 0;
     chat->start_pending = 0;
-    fn_80066840(chat);
+    Entity_add_to_update_list(chat);
 }

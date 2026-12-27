@@ -12,7 +12,7 @@ struct Ent_VOICEOVER : Shared_Ent_VOICEOVER { Ent_VOICEOVER(Own *, const S *); }
 void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 extern "C++" inline void *operator new(unsigned long size, void * heap, const char *file, M2C_UNK line, M2C_UNK align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 
-void *fn_8027041c(void *arg0, void **arg1) {
+void *EntLoad_VOICEOVER(void *arg0, void **arg1) {
     void *var_r0;
 
     var_r0 = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_VOICEOVER((Own *)(arg0), (const S *)(*arg1));

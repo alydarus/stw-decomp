@@ -10,7 +10,7 @@ void Deactivate__13Ent_OBJECTIVEFv(void *);
 /* field names are address names */
 struct Obj { char pad0[0x30]; u8 v30; u8 v31; char pad32[3]; u8 v35; };
 unsigned char Entity_is_enabled_with_parents(struct Obj *);
-void fn_80066840(struct Obj *);
+void Entity_add_to_update_list(struct Obj *);
 
 void Ent_OBJECTIVE_EnabledChanged(struct Obj *obj)
 {
@@ -20,10 +20,10 @@ void Ent_OBJECTIVE_EnabledChanged(struct Obj *obj)
             if (obj->v35 != 0) {
                 sda13_m6070 = *(f32 *)D_80360434;
                 obj->v31 = 0;
-                fn_80066840(obj);
+                Entity_add_to_update_list(obj);
             } else {
                 obj->v31 = 9;
-                fn_80066840(obj);
+                Entity_add_to_update_list(obj);
             }
         }
     } else {

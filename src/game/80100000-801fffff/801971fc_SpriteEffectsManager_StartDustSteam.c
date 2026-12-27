@@ -8,8 +8,8 @@ typedef struct {
     char p0[0x1f54];
     void *dust;
 } SpriteEffectsManager;
-void fn_800bbf18(void *, const void *a, const struct V3 *b);
+void DustEffects_StartSteam(void *, const void *a, const struct V3 *b);
 void SpriteEffectsManager_StartDustSteam(SpriteEffectsManager *table, const void *a, const struct V3 *b) {
     void *pool = table->dust;
-    if (pool != 0) fn_800bbf18(pool, a, b);
+    if (pool != 0) DustEffects_StartSteam(pool, a, b);
 }

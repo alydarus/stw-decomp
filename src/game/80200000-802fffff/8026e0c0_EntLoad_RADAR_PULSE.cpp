@@ -64,7 +64,7 @@ struct Record {
     float times[26];
     u32 targets[26];
 };
-extern "C" Ent_RADAR_PULSE *fn_8026e0c0(char *self, Record **argp) {
+extern "C" Ent_RADAR_PULSE *EntLoad_RADAR_PULSE(char *self, Record **argp) {
 
     void *p = operator new(sizeof(Ent_RADAR_PULSE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_RADAR_PULSE *o = new (p) Ent_RADAR_PULSE;

@@ -21,7 +21,7 @@ extern char D_8038F4F4[];
 extern char D_803AF484[];
 extern char *sda13_m69c0;
 extern struct Character *sda13_m7708;
-void fn_80046ad0(void *);
+void Character_FinishDeath(void *);
 void Character_SpawnGibs(void *);
 void SetActive__4PathFb(void *, int);
 void Tactics_NotifyAttackersTargetGone(void *);
@@ -65,7 +65,7 @@ void OnEnter__17Order_DeathPriestFP15EntityInterface(struct Obj *obj)
         }
         obj->flags54.b1 = 1;
     }
-    fn_80046ad0(obj->actor);
+    Character_FinishDeath(obj->actor);
     obj->flags54.b2 = 1;
     obj->flags54.b3 = 0;
     CharactersVaporised_Start(sda13_m69c0 + 212, 1, 1.0f, obj->actor);

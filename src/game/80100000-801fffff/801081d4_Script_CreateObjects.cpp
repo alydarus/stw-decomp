@@ -87,7 +87,7 @@ extern "C" void __as__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
 extern "C" void __dt__10UNI_STRINGFv(String *, int);
 extern "C" void WString_Append(String *, const String *);
-extern "C" void cat(String *, const String *, const String *);
+extern "C" void WString_Concat(String *, const String *, const String *);
 extern "C" unsigned short *c_str__10UNI_STRINGFv(const String *);
 extern "C" unsigned int cnt__10StringListCFv(const StringList *);    /* number of words */
 extern "C" unsigned char StringList_HasAtLeast(const StringList *, int);    /* at least so many words? */
@@ -131,11 +131,11 @@ LIST(LineWidget, LineWidgetList)
 extern "C" FakeBool *NewItem__12FakeBoolListFv(PoolData *);
 extern "C" FakeInt *NewItem__11FakeIntListFv(PoolData *);
 
-extern "C" Widget **fn_8011fab4(NameTable *, const String *);
-extern "C" Items **fn_8011f94c(NameTable *, const String *);
-extern "C" FakeBool **fn_8011fdc0(NameTable *, const String *);
-extern "C" FakeInt **fn_80122ef8(NameTable *, const String *);
-extern "C" Label **fn_80120450(NameTable *, const String *);
+extern "C" Widget **WidgetTable_Find(NameTable *, const String *);
+extern "C" Items **MenuItemsTable_Find(NameTable *, const String *);
+extern "C" FakeBool **FakeBoolTable_Find(NameTable *, const String *);
+extern "C" FakeInt **FakeIntTable_Find(NameTable *, const String *);
+extern "C" Label **LabelTable_Find(NameTable *, const String *);
 extern "C" void MenuItemsLookup_ctor(Found *, NameTable *, const String *);
 extern "C" Items *MenuItemsLookup_Get(Found *);
 extern "C" void insert__11WidgetTableFRC10UNI_STRINGRCi(NameTable *, const String *, Widget *const *);
@@ -286,7 +286,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
             value = ScriptWord_GetByte(&number);
             __dt__10UNI_STRINGFv(&number, -1);
             if ((int)value != -1) {
-                if (fn_80122ef8(&script->ints, StringList_At(words, count)) == 0) {
+                if (FakeIntTable_Find(&script->ints, StringList_At(words, count)) == 0) {
                     numberInt = NewItem__11FakeIntListFv(&script->pools->ints);
                     __as__10UNI_STRINGFRC10UNI_STRING(&numberInt->name, StringList_At(words, count));
                     insert__12FakeIntTableFRC10UNI_STRINGRCi(&script->ints, StringList_At(words, count), &numberInt);
@@ -299,7 +299,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
             __ct__10UNI_STRINGFPCc(&text, "\r\n");
             for (i = 0; count = cnt__10StringListCFv(words), (unsigned short) i < count; i = i + 1) {
                 __ct__10UNI_STRINGFPCc(&space, " ");
-                cat(&spaced, StringList_At(words, i & 0xffff), &space);
+                WString_Concat(&spaced, StringList_At(words, i & 0xffff), &space);
                 WString_Append(&text, &spaced);
                 __dt__10UNI_STRINGFv(&spaced, -1);
                 __dt__10UNI_STRINGFv(&space, -1);
@@ -431,7 +431,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                         __dt__10UNI_STRINGFv(&text, -1);
                         return 0;
                     }
-                } else if (fn_80120450(&script->labels, StringList_At(words, 1)) != 0) {
+                } else if (LabelTable_Find(&script->labels, StringList_At(words, 1)) != 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -534,7 +534,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         ScriptLineIterator_Next(&it);
     }
     __ct__10UNI_STRINGFPCc(&trueKey, "true");
-    known = fn_8011fdc0(&script->bools, &trueKey);
+    known = FakeBoolTable_Find(&script->bools, &trueKey);
     __dt__10UNI_STRINGFv(&trueKey, -1);
     if (known == 0) {
         trueFlag = NewItem__12FakeBoolListFv(&script->pools->bools);
@@ -544,7 +544,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         trueFlag->value = 1;
     }
     __ct__10UNI_STRINGFPCc(&falseKey, "false");
-    known = fn_8011fdc0(&script->bools, &falseKey);
+    known = FakeBoolTable_Find(&script->bools, &falseKey);
     __dt__10UNI_STRINGFv(&falseKey, -1);
     if (known == 0) {
         falseFlag = NewItem__12FakeBoolListFv(&script->pools->bools);
@@ -554,7 +554,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         falseFlag->value = 0;
     }
     __ct__10UNI_STRINGFPCc(&slot1DateKey, "la_slot_1_date");
-    known = fn_80120450(&script->labels, &slot1DateKey);
+    known = LabelTable_Find(&script->labels, &slot1DateKey);
     __dt__10UNI_STRINGFv(&slot1DateKey, -1);
     if (known == 0) {
         slotDate1Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -564,7 +564,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotDate1Label->text = script->pools->slotDate[0];
     }
     __ct__10UNI_STRINGFPCc(&slot2DateKey, "la_slot_2_date");
-    known = fn_80120450(&script->labels, &slot2DateKey);
+    known = LabelTable_Find(&script->labels, &slot2DateKey);
     __dt__10UNI_STRINGFv(&slot2DateKey, -1);
     if (known == 0) {
         slotDate2Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -574,7 +574,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotDate2Label->text = script->pools->slotDate[1];
     }
     __ct__10UNI_STRINGFPCc(&slot3DateKey, "la_slot_3_date");
-    known = fn_80120450(&script->labels, &slot3DateKey);
+    known = LabelTable_Find(&script->labels, &slot3DateKey);
     __dt__10UNI_STRINGFv(&slot3DateKey, -1);
     if (known == 0) {
         slotDate3Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -584,7 +584,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotDate3Label->text = script->pools->slotDate[2];
     }
     __ct__10UNI_STRINGFPCc(&slot4DateKey, "la_slot_4_date");
-    known = fn_80120450(&script->labels, &slot4DateKey);
+    known = LabelTable_Find(&script->labels, &slot4DateKey);
     __dt__10UNI_STRINGFv(&slot4DateKey, -1);
     if (known == 0) {
         slotDate4Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -594,7 +594,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotDate4Label->text = script->pools->slotDate[3];
     }
     __ct__10UNI_STRINGFPCc(&slot5DateKey, "la_slot_5_date");
-    known = fn_80120450(&script->labels, &slot5DateKey);
+    known = LabelTable_Find(&script->labels, &slot5DateKey);
     __dt__10UNI_STRINGFv(&slot5DateKey, -1);
     if (known == 0) {
         slotDate5Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -604,7 +604,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotDate5Label->text = script->pools->slotDate[4];
     }
     __ct__10UNI_STRINGFPCc(&slot1HighscoreKey, "la_slot_1_highscore");
-    known = fn_80120450(&script->labels, &slot1HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot1HighscoreKey);
     __dt__10UNI_STRINGFv(&slot1HighscoreKey, -1);
     if (known == 0) {
         slotHighscore1Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -614,7 +614,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore1Label->text = script->pools->slotHighscore[0];
     }
     __ct__10UNI_STRINGFPCc(&slot2HighscoreKey, "la_slot_2_highscore");
-    known = fn_80120450(&script->labels, &slot2HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot2HighscoreKey);
     __dt__10UNI_STRINGFv(&slot2HighscoreKey, -1);
     if (known == 0) {
         slotHighscore2Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -624,7 +624,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore2Label->text = script->pools->slotHighscore[1];
     }
     __ct__10UNI_STRINGFPCc(&slot3HighscoreKey, "la_slot_3_highscore");
-    known = fn_80120450(&script->labels, &slot3HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot3HighscoreKey);
     __dt__10UNI_STRINGFv(&slot3HighscoreKey, -1);
     if (known == 0) {
         slotHighscore3Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -634,7 +634,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore3Label->text = script->pools->slotHighscore[2];
     }
     __ct__10UNI_STRINGFPCc(&slot4HighscoreKey, "la_slot_4_highscore");
-    known = fn_80120450(&script->labels, &slot4HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot4HighscoreKey);
     __dt__10UNI_STRINGFv(&slot4HighscoreKey, -1);
     if (known == 0) {
         slotHighscore4Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -644,7 +644,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore4Label->text = script->pools->slotHighscore[3];
     }
     __ct__10UNI_STRINGFPCc(&slot5HighscoreKey, "la_slot_5_highscore");
-    known = fn_80120450(&script->labels, &slot5HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot5HighscoreKey);
     __dt__10UNI_STRINGFv(&slot5HighscoreKey, -1);
     if (known == 0) {
         slotHighscore5Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -654,7 +654,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore5Label->text = script->pools->slotHighscore[4];
     }
     __ct__10UNI_STRINGFPCc(&slot6HighscoreKey, "la_slot_6_highscore");
-    known = fn_80120450(&script->labels, &slot6HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot6HighscoreKey);
     __dt__10UNI_STRINGFv(&slot6HighscoreKey, -1);
     if (known == 0) {
         slotHighscore6Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -664,7 +664,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore6Label->text = script->pools->slotHighscore[5];
     }
     __ct__10UNI_STRINGFPCc(&slot7HighscoreKey, "la_slot_7_highscore");
-    known = fn_80120450(&script->labels, &slot7HighscoreKey);
+    known = LabelTable_Find(&script->labels, &slot7HighscoreKey);
     __dt__10UNI_STRINGFv(&slot7HighscoreKey, -1);
     if (known == 0) {
         slotHighscore7Label = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -674,7 +674,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         slotHighscore7Label->text = script->pools->slotHighscore[6];
     }
     __ct__10UNI_STRINGFPCc(&playerHighscoreKey, "la_player_highscore");
-    known = fn_80120450(&script->labels, &playerHighscoreKey);
+    known = LabelTable_Find(&script->labels, &playerHighscoreKey);
     __dt__10UNI_STRINGFv(&playerHighscoreKey, -1);
     if (known == 0) {
         playerHighscoreLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -684,7 +684,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         playerHighscoreLabel->text = script->pools->playerHighscore;
     }
     __ct__10UNI_STRINGFPCc(&totaltimeKey, "la_totaltime");
-    known = fn_80120450(&script->labels, &totaltimeKey);
+    known = LabelTable_Find(&script->labels, &totaltimeKey);
     __dt__10UNI_STRINGFv(&totaltimeKey, -1);
     if (known == 0) {
         totalTimeLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -694,7 +694,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         totalTimeLabel->text = script->pools->totalTime;
     }
     __ct__10UNI_STRINGFPCc(&totalkillsKey, "la_totalkills");
-    known = fn_80120450(&script->labels, &totalkillsKey);
+    known = LabelTable_Find(&script->labels, &totalkillsKey);
     __dt__10UNI_STRINGFv(&totalkillsKey, -1);
     if (known == 0) {
         totalKillsLabel = (Label *)((NamedItemList *)&script->pools->labels)->NewItem();
@@ -714,7 +714,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         __ct__10UNI_STRINGFPCc(&text2, "\r\n");
         for (i = 0; count = cnt__10StringListCFv(words), (unsigned short) i < count; i = i + 1) {
             __ct__10UNI_STRINGFPCc(&space2, " ");
-            cat(&spaced2, StringList_At(words, i & 0xffff), &space2);
+            WString_Concat(&spaced2, StringList_At(words, i & 0xffff), &space2);
             WString_Append(&text2, &spaced2);
             __dt__10UNI_STRINGFv(&spaced2, -1);
             __dt__10UNI_STRINGFv(&space2, -1);
@@ -725,14 +725,14 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                     MenuItemsLookup_ctor(&found, &script->items, StringList_At(words, 1));
                     items = MenuItemsLookup_Get(&found);
                     __dt__10UNI_STRINGFv(&found.key, -1);
-                    if (StringList_HasAtLeast(words, 3) && (fn_8011fab4(&script->widgets, StringList_At(words, 2)) != 0 ||
-                                                   fn_8011f94c(&script->items, StringList_At(words, 2)) != 0)) {
+                    if (StringList_HasAtLeast(words, 3) && (WidgetTable_Find(&script->widgets, StringList_At(words, 2)) != 0 ||
+                                                   MenuItemsTable_Find(&script->items, StringList_At(words, 2)) != 0)) {
                         __as__10UNI_STRINGFRC10UNI_STRING(&items->name, StringList_At(words, 1));
                         for (j = 2; count = cnt__10StringListCFv(words), (unsigned short)j < count; j = j + 1) {
                             Items **list = 0;
-                            widget = fn_8011fab4(&script->widgets, StringList_At(words, i = j & 0xffff));
+                            widget = WidgetTable_Find(&script->widgets, StringList_At(words, i = j & 0xffff));
                             if (widget == 0) {
-                                list = fn_8011f94c(&script->items, StringList_At(words, i));
+                                list = MenuItemsTable_Find(&script->items, StringList_At(words, i));
                             }
                             if (widget == 0 && list == 0) {
                                 __dt__10UNI_STRINGFv(&text2, -1);

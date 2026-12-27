@@ -1573,10 +1573,10 @@ static const char *const pre_[] = {
 
 struct Vec3 { f32 x, y, z; };
 extern "C" {
-char *fn_802cd05c(const char *, const char *);
+char *strstr(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-unsigned char fn_8003d9d0(AnimClip *, char *);
+unsigned char AnimMeta_weapon_id(AnimClip *, char *);
 double __frsqrte(double);
 }
 extern f32 D_804782E0[16];
@@ -1611,7 +1611,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline bool Find(const char *text, const char *key, const char *fmt, void *v) {
-    char *q = fn_802cd05c(text, key);
+    char *q = strstr(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), fmt, v);
         return true;
@@ -1626,7 +1626,7 @@ extern "C" void AnimMeta_parse_grab(AnimClip *a, char *text, int index) {    /* 
     a->meta.grab.busy = 1;
     a->meta.grab.type = 1;
     a->meta.grab.z_was_negative = 0;
-    a->meta.grab.weapon = fn_8003d9d0(a, text);
+    a->meta.grab.weapon = AnimMeta_weapon_id(a, text);
     Find(text, "FRAMES_TO_GRAB", "%d", &n);
     a->meta.grab.frames_to_grab = --n;
     a->meta.grab.grab_time = 0.05f * (f32)(u32)n;

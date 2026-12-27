@@ -7,7 +7,7 @@ struct Flags23a { u8 : 1; u8 b6 : 1; u8 : 6; };
 struct Flags24d { u8 : 3; u8 b4 : 1; u8 : 4; };
 struct Obj { char pad0[0x20]; struct Character *character; };
 void Activities_StartGetUp(ActivitySlot *);
-void fn_8002ebcc();
+void CharacterOrder_Finish();
 
 void Think__17Ent_ACT_RESURRECTFv(struct Obj *obj)
 {
@@ -20,6 +20,6 @@ void Think__17Ent_ACT_RESURRECTFv(struct Obj *obj)
         Activities_StartGetUp(&obj->character->activity);
     } else if (character->activity.data.flags.half.f2) {
         character->flags23a.b1 = 0;
-        fn_8002ebcc(obj);
+        CharacterOrder_Finish(obj);
     }
 }

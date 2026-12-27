@@ -42,7 +42,7 @@ struct Ent_RELAY : UpdateListEntity {    /* vtable 0x8032D3A8 */
     virtual void Trigger(EntityInterface *by);
 };
 extern "C" {
-void fn_80066840(EntityInterface *);    /* switches an entity on */
+void Entity_add_to_update_list(EntityInterface *);    /* switches an entity on */
 void Entity_remove_from_update_list(EntityInterface *);    /* switches it off */
 u8 Entity_is_enabled(EntityInterface *);      /* enabled, with its parents */
 void Ent_RELAY_roll_delays(Ent_RELAY *);
@@ -54,7 +54,7 @@ void Ent_RELAY::Trigger(EntityInterface *by) {
         Entity_remove_from_update_list(this);
         Ent_RELAY_roll_delays(this);
         who = by;
-        fn_80066840(this);
+        Entity_add_to_update_list(this);
         Activated();
     }
 }

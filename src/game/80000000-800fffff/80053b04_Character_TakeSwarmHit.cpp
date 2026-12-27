@@ -9,11 +9,11 @@
    - Character+0x53c is the current order (Class_v803145bc, header entity_iface_803145bc.h, same interface as PR #69):
      80053b98..ba4 loads the vptr straight into r12, a real virtual call.
    - The amount word goes to both calls without extsh (80053b78/b8c/bb4), so the order slot and Character_ApplyDamage take int.
-   - Activities_StartDeathStanding_v1 forwards its second argument to the activity constructor __ct__1DFP2OwP1Si,
+   - Activities_StartDeathStandingFrom forwards its second argument to the activity constructor __ct__1DFP2OwP1Si,
      which tests it as a pointer (800ad850): the attacker, declared as in the other callers.
    - r13-0x69c0 is D_804792c0 (0x804792c0), passed to Character_SpawnBloodCloud together with the victim. */
 /* Review: the catalogue repeats fn at 86 addresses. Use the address for this external entry.
-   The compiled death-activity wrapper at 80020f54 exports fn_80020f54. */
+   The compiled death-activity wrapper at 80020f54 exports Activities_StartDeathStandingFrom. */
 #include "include/character_hit_800468e0.h"
 
 extern void *D_804792c0;
@@ -21,7 +21,7 @@ extern "C" {
 int Character_ApplyDamage(Ch *victim, int amount, Ch *from, bool force);
 void SoundSystem_PlayCharacterSound(Ch *c, u32 snd, int type);
 void Character_SpawnBloodCloud(void *e, const Ch *c);
-void Activities_StartDeathStanding_v1(HitActivity *t, Ch *from, const int *b);
+void Activities_StartDeathStandingFrom(HitActivity *t, Ch *from, const int *b);
 }
 
 extern "C" int Character_TakeSwarmHit(Ch *victim, Ch *from) {
@@ -40,7 +40,7 @@ extern "C" int Character_TakeSwarmHit(Ch *victim, Ch *from) {
         }
         HitActivity *act = &victim->activity;
         act->set_0812();
-        Activities_StartDeathStanding_v1(act, from, 0);
+        Activities_StartDeathStandingFrom(act, from, 0);
         return 1;
     }
     return 0;

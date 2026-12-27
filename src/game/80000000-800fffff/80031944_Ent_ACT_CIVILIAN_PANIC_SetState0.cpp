@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 /* the body that a link points to */
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 static inline u8 IsAlive(FxHandle *h) {
     u8 alive;
     if (!h->active) {
@@ -18,7 +18,7 @@ static inline u8 IsAlive(FxHandle *h) {
         SoundVoice *v = h->channel->voice;
         void *sample = h->sample;
         alive = 0;
-        if (h == v->owner && sample == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
+        if (h == v->owner && sample == v->sample && (v->delay || (v->ax && SoundVoice_IsPlaying(v)))) alive = 1;
     } else {
         alive = 0;
     }

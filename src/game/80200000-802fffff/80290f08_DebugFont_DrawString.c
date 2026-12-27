@@ -1,6 +1,6 @@
 /* 80290f08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DebugFont_DrawString */
 #include "match/ctx.h"
-/* Draws a text into the external frame buffer with the 8x8 debug font; only fn_80290ff8 (the printf in front of it)
+/* Draws a text into the external frame buffer with the 8x8 debug font; only DebugFont_Printf (the printf in front of it)
    calls it. *x and *y are the column and the row in characters.
    sda13_m5ffc = frame buffer, sda_m5ff8 = width in pixels (set by 80290ff0 and 80290fe4), 2 bytes per pixel.
    A font pixel is 2 by 2 screen pixels, of which the left one is set in both lines.

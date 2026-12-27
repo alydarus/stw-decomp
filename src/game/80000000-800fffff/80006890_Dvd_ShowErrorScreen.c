@@ -1,6 +1,6 @@
 /* Dvd_ShowErrorScreen @ 80006890  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued machine-tuned source: SDK names for the callees, no casts on the
-   fn_80290ff8 coordinates (the s16 prototype converts them).
+   DebugFont_Printf coordinates (the s16 prototype converts them).
    Disc error screen: for DVD drive states -1/4/5/6/11 it draws the message for the current language (one line
    per newline, centred on 32 columns, rows 5, 7, ...) into the frame buffer, shows it and polls until the state
    changes; state 0 restores the other frame buffer and returns.
@@ -27,10 +27,10 @@ void SoundVoices_Resume(void);
 void DebugFont_SetFrameBuffer(void *fb);
 void Video_FillFrameBuffer(int colour);
 u32 strlen(const char *s);
-void fn_80290ff8(s16 x, s16 y, const char *fmt, ...);
+void DebugFont_Printf(s16 x, s16 y, const char *fmt, ...);
 void DCFlushRange(void *addr, u32 n);
 void VISetBlack(int black);
-void fn_800894fc(u8 a);
+void Pad_poll(u8 a);
 void OSResetSystem(int reset, u32 code, int force);
 
 void Dvd_ShowErrorScreen(void)
@@ -71,7 +71,7 @@ void Dvd_ShowErrorScreen(void)
             char *p = line;
             for (; (c = *msg) != 0 && c != '\n'; msg++) *p++ = c;
             if (c == '\n') msg++;
-            fn_80290ff8((0x20 - strlen(line)) >> 1, y, line);
+            DebugFont_Printf((0x20 - strlen(line)) >> 1, y, line);
         }
         DCFlushRange(sda_m792c, ((sda_m7ff8->fb_width + 0xf) & 0xfff0) * sda_m7ff8->xfb_height * 2);
         VISetNextFrameBuffer(sda_m792c);
@@ -81,7 +81,7 @@ void Dvd_ShowErrorScreen(void)
             VISetBlack(0);
             VIFlush();
             VIWaitForRetrace();
-            if (status != -1) fn_800894fc(0);
+            if (status != -1) Pad_poll(0);
             if (sda_m738a && status != -1) OSResetSystem(1, 0, 0);
             status = DVDGetDriveStatus();
         }

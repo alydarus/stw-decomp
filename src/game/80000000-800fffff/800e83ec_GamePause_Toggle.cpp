@@ -28,7 +28,7 @@ extern Display *sda_m7504;
 void Hide__7DisplayFv(Display *);
 void Objectives_FillMenu(GameState *);
 void PauseMenus_Open(Menus *);
-void fn_800dfb8c(Mission *);
+void SceneLighting_EnableBlur(Mission *);
 void Display_Show(Display *);
 void Objectives_OnMenuClosed(GameState *);
 void DebugMenu_Close(DebugMenu *);
@@ -47,7 +47,7 @@ struct GamePause {
             Hide__7DisplayFv(sda_m7504);
             Objectives_FillMenu(&D_8038d3c8);
             PauseMenus_Open(sda_m7500);
-            fn_800dfb8c(&D_8038d9e0);
+            SceneLighting_EnableBlur(&D_8038d9e0);
             paused = 1;
         }
     }

@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 struct Track;
-extern "C" void fn_800e3c68(Track *);
+extern "C" void LadonEmitter_DrawSprites(Track *);
 struct TrackSet {
     char p0[5];
     u8 count;
@@ -13,5 +13,5 @@ struct TrackSet {
     void UpdateAll();
 };
 void TrackSet::UpdateAll() {
-    for (u8 i = 0; i < count; i++) fn_800e3c68(track[i]);
+    for (u8 i = 0; i < count; i++) LadonEmitter_DrawSprites(track[i]);
 }

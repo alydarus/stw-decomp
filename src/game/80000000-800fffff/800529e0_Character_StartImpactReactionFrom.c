@@ -5,14 +5,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u16 Impact_ToDeathImpact(u16);
-extern void fn_80020bdc(ActivityData *, void *, u16);
+extern void Activities_StartImpactAnimAt(ActivityData *, void *, u16);
 extern void Activities_StartImpactAnim_v3(ActivityData *, void *, u16, float);
-extern void fn_80020ddc(ActivityData *, void *);
-extern void fn_80020ed4(ActivityData *, void *, V3 *, int);
+extern void Activities_StartImpactInAirAt(ActivityData *, void *);
+extern void Activities_StartImpactInAirAtWithVelocity(ActivityData *, void *, V3 *, int);
 extern void Activities_StartDodge(ActivityData *, int, void *, int, int);
-extern void fn_800212d8(ActivityData *, void *, int);
-extern void fn_80020fc4(ActivityData *, void *, void *);
-extern void fn_80021348(ActivityData *);
+extern void Activities_StartArrowDeathAt(ActivityData *, void *, int);
+extern void Activities_StartDeathStandingAt(ActivityData *, void *, void *);
+extern void Activities_StartArrowOnGround(ActivityData *);
 extern float sda2_m7914;
 extern float sda2_m7970;
 extern float sda2_m7930;
@@ -41,7 +41,7 @@ void Character_StartImpactReactionFrom(Character *o, u16 id, void *a, V3 *v, int
     case 0xe:
         id = 1;
     case 0: case 1: case 2: case 6:
-        fn_80020bdc(&o->activity.data, a, id);
+        Activities_StartImpactAnimAt(&o->activity.data, a, id);
         break;
     case 0x11:
         Activities_StartImpactAnim_v3(s, a, id, 3.0f);
@@ -56,36 +56,36 @@ void Character_StartImpactReactionFrom(Character *o, u16 id, void *a, V3 *v, int
         Activities_StartImpactAnim_v3(s, a, id, 7.5f);
         break;
     case 3: case 5: case 0x13: case 0x15: case 0x23: case 0x25:
-        fn_80020bdc(&o->activity.data, a, id);
+        Activities_StartImpactAnimAt(&o->activity.data, a, id);
         break;
     case 4:
-        fn_80020ddc(s, a);
+        Activities_StartImpactInAirAt(s, a);
         break;
     case 0x14: case 0x17:
         if (v->z < 0.1f) {
             set3(v, 0.0f, 5.0f, 6.0f);
         }
-        fn_80020ed4(&o->activity.data, a, v, 1);
+        Activities_StartImpactInAirAtWithVelocity(&o->activity.data, a, v, 1);
         break;
     case 0x24: case 0x27:
         set3(v, 0.0f, 10.0f, 12.0f);
-        fn_80020ed4(&o->activity.data, a, v, 1);
+        Activities_StartImpactInAirAtWithVelocity(&o->activity.data, a, v, 1);
         break;
     case 0xb:
         Activities_StartDodge(s, 3, 0, 1, 1);
         break;
     case 0xc:
-        fn_800212d8(s, a, b);
+        Activities_StartArrowDeathAt(s, a, b);
         break;
     case 7:
-        if (v->z > 1.0f) fn_80020ed4(s, a, v, 1);
-        else fn_80020ddc(s, a);
+        if (v->z > 1.0f) Activities_StartImpactInAirAtWithVelocity(s, a, v, 1);
+        else Activities_StartImpactInAirAt(s, a);
         break;
     case 8:
-        fn_80020fc4(s, a, 0);
+        Activities_StartDeathStandingAt(s, a, 0);
         break;
     case 0xd:
-        fn_80021348(s);
+        Activities_StartArrowOnGround(s);
         break;
     }
 }

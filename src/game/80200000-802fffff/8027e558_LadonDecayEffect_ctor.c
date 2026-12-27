@@ -6,8 +6,8 @@ typedef struct LadonDecayEffect {
     V4 pos;
     char p10[4];
     int index;                  /* 0x14 */
-    V4 x18;
-    V4 x28;
+    V4 unread_18;
+    V4 unread_28;
     LadonDecaySmoke smoke[1];   /* 0x38 */
 } LadonDecayEffect;
 extern char LadonDecayParticle_ctor[];
@@ -16,12 +16,12 @@ void __construct_array(void *, void *, void *, int, int);
 
 LadonDecayEffect *LadonDecayEffect_ctor(LadonDecayEffect *self) {
     f32 zero = 0.0f;
-    self->x18.x = zero;
-    self->x18.y = zero;
-    self->x18.z = zero;
-    self->x28.x = zero;
-    self->x28.y = zero;
-    self->x28.z = zero;
+    self->unread_18.x = zero;
+    self->unread_18.y = zero;
+    self->unread_18.z = zero;
+    self->unread_28.x = zero;
+    self->unread_28.y = zero;
+    self->unread_28.z = zero;
     __construct_array(self->smoke, LadonDecayParticle_ctor, LadonDecayParticle_dtor, sizeof(LadonDecaySmoke), 1);
     return self;
 }

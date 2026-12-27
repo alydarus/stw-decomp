@@ -25,7 +25,7 @@ typedef struct { Character *target; Character *owner; int shotCountdown; float s
 extern int sda_m6630;
 extern float sda_m8000;
 extern u8 Character_IsShotClear(Character *, Character *);
-extern void fn_800222e4(ActivityData *);
+extern void Activities_StartAxeThrowAim(ActivityData *);
 extern void Activities_StartAxeThrowRelease(ActivityData *, Character *, float);
 extern float Rng_float(void *);
 extern int Rng_int(void *, int);
@@ -44,7 +44,7 @@ static inline u8 st(T *t, u8 flag, ActivityData *s0) {
         switch (((Character *)((char *)s - 0x24c))->activity.data.id) {
         case 0x5d: {
             if (!flag || Character_IsShotClear(t->owner, t->target)) {
-                fn_800222e4(&t->owner->activity.data);
+                Activities_StartAxeThrowAim(&t->owner->activity.data);
                 break;
             }
             return 0;
@@ -57,7 +57,7 @@ static inline u8 st(T *t, u8 flag, ActivityData *s0) {
                         u8 b = 0;
                         if (w->health.flags42.b1 && w->health.flags42.b2) b = 1;
                         if (!b) {
-                            fn_800222e4(s);
+                            Activities_StartAxeThrowAim(s);
                         } else if (Character_IsShotClear(t->owner, w)) {
                             float q;
                             if (t->useShotParam == 0) {
@@ -86,15 +86,15 @@ static inline u8 st(T *t, u8 flag, ActivityData *s0) {
             break;
         }
         case 0x5f:
-            fn_800222e4(s);
+            Activities_StartAxeThrowAim(s);
             break;
         default:
-            fn_800222e4(s);
+            Activities_StartAxeThrowAim(s);
             break;
         }
         }
     } else {
-        fn_800222e4(s0);
+        Activities_StartAxeThrowAim(s0);
     }
     return 1;
 }

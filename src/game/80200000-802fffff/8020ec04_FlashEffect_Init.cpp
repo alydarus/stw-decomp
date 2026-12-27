@@ -2,9 +2,9 @@
    Clean rewrite of the opt_propagation-off match: no pragmas, no char ** arithmetic.
    Stores the pool, allocates a handle (8019a390), decodes it to the element (table entry h >> 16, element
      h & 0xffff of the entry's array at +0x18), passes &uv[idx] of the element's buffer to 8019a8f8, then clears
-     x28 (x, y, z) and x38..x40.
-   Unset read the original made: the DOL saves f31 (8020ec10) and stores it into x28.w (8020ec90) without ever
-     writing it; `x28 = V4(0, 0, 0)` copies the temporary's unset w, as in 8024cb14 and 80240c34 (same V4).
+     unread_28 (x, y, z) and unread_38..unread_40.
+   Unset read the original made: the DOL saves f31 (8020ec10) and stores it into unread_28.w (8020ec90) without ever
+     writing it; `unread_28 = V4(0, 0, 0)` copies the temporary's unset w, as in 8024cb14 and 80240c34 (same V4).
    Grey call, Arr<T, N>: &uv[idx] is (buf + idx*4) then +0x100 in the same register (8020ec74..8020ec78), the
      8024d398 shape.
    Grey call, accessors get()/at(): the DOL reads the entry's array pointer as tab + ((h >> 16)*0x20 + 0x18) with
@@ -36,8 +36,8 @@ struct O {
     u16 x4;
     char p6[0x24 - 6];
     Em *sprite;
-    V4 x28;
-    f32 x38, x3c, x40;
+    V4 unread_28;
+    f32 unread_38, unread_3c, unread_40;
 };
 
 extern "C" u32 SpriteStore_AllocSprite(Q *q, int key);
@@ -48,8 +48,8 @@ extern "C" void FlashEffect_Init(O *o, Q *q, const R *r) {
     o->x4 = SpriteStore_AllocSprite(q, r->texture);
     o->sprite = q->get(o->x4);
     SpriteSheet_GetFrameRect(r, 0, &o->sprite->buf->uv[o->sprite->idx]);
-    o->x28 = V4(0.0f, 0.0f, 0.0f);
-    o->x38 = 0.0f;
-    o->x3c = 0.0f;
-    o->x40 = 0.0f;
+    o->unread_28 = V4(0.0f, 0.0f, 0.0f);
+    o->unread_38 = 0.0f;
+    o->unread_3c = 0.0f;
+    o->unread_40 = 0.0f;
 }

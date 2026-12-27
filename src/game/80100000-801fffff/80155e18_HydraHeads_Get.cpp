@@ -123,14 +123,14 @@ inline void HydraHeads::Reset() {
     }
 }
 extern HydraHeads *sda_m6ee8;
-extern "C" void fn_80066840(HydraHeads *);
+extern "C" void Entity_add_to_update_list(HydraHeads *);
 extern "C" HydraHeads *HydraHeads_Get() {
     if (sda_m6ee8 == 0) {
         /* made in place in its block: the original keeps both pointers (mr r30, r31 at 0x80155e9c) */
         HydraHeads *heads = new (operator new(sizeof(HydraHeads), D_80323858, "GC_HW2_Release_Prefix.h", 0x33, 4)) HydraHeads;
         sda_m6ee8 = heads;
         heads->Reset();
-        fn_80066840(heads);
+        Entity_add_to_update_list(heads);
     }
     return sda_m6ee8;
 }

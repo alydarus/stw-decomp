@@ -19,7 +19,7 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern void Debug_Printf(char *, ...);
-extern void fn_8007bb7c(void);
+extern void Debug_FlushPrint_stub(void);
 static inline void rel(MsgRing *t) {
     int k;
     for (k = 0; k < 10; k++) {
@@ -52,7 +52,7 @@ static inline MsgSlot *alloc(MsgRing *t) {
         if (k == 10) k = 0;
     } while (k != start);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 void Tactics_NotifyShieldBash(Health *o) {

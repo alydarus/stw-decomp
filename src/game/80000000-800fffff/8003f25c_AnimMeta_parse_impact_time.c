@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 char D_80315fb0[] = "FRAMES_TO_IMPACT ";
-extern char *fn_802cd05c(const char *, const char *);
+extern char *strstr(const char *, const char *);
 extern int strlen(const char *);
 extern int sscanf(const char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
@@ -1596,7 +1596,7 @@ static const char *earlierText[72] = {
     "MARKER_5 ",
 };
 static inline u8 geti(char *s, const char *key, int *v) {
-    char *p = fn_802cd05c(s, key);
+    char *p = strstr(s, key);
     if (p) {
         sscanf(p + strlen(key), "%d", v);
         return 1;
@@ -1604,7 +1604,7 @@ static inline u8 geti(char *s, const char *key, int *v) {
     return 0;
 }
 static inline u8 getf(char *s, const char *key, float *v) {
-    char *p = fn_802cd05c(s, key);
+    char *p = strstr(s, key);
     if (p) {
         sscanf(p + strlen(key), "%f", v);
         return 1;

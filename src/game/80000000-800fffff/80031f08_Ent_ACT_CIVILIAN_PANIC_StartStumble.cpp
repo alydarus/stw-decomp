@@ -7,8 +7,8 @@
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned u32;
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
-static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && fn_80264810(v)); }
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
+static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && SoundVoice_IsPlaying(v)); }
 static inline bool Plays(SoundVoice *v, FxHandle *h, void *sample) {
     bool r = false;
     if (h == v->owner && sample == v->sample) r = IsAlive(v);
@@ -22,7 +22,7 @@ struct H : FxHandle {
     }
 };
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
-extern "C" void fn_801806ac(void *, void *);
+extern "C" void FxHandle_attach(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
@@ -31,8 +31,8 @@ extern "C" double cos(double);
 extern "C" double sin(double);
 extern float sda2_m7c70;
 struct O2 { char p[0x20]; Character *owner; char q[0x5c - 0x24]; float target_x, target_y, target_z, target_w; int state, prev_state; float x74; H h; };
-extern "C" void fn_80020bdc(void *, V4 *, int);
-extern "C" void fn_80020ed4(void *, V4 *, V4 *, int);
+extern "C" void Activities_StartImpactAnimAt(void *, V4 *, int);
+extern "C" void Activities_StartImpactInAirAtWithVelocity(void *, V4 *, V4 *, int);
 extern "C" float Rng_float(void *);
 static inline int rndi(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
 static inline float wrap(float v) { return v - 6.2831855f * (float)rndi(v / 6.2831855f); }
@@ -61,7 +61,7 @@ static inline void first0(O2 *o) {
     {
         Character *t = o->owner;
         s3f_(&pos.x, t->pos.x + v.x, t->pos.y + v.y, t->pos.z + v.z);
-        fn_80020bdc(&t->activity, &pos, 1);
+        Activities_StartImpactAnimAt(&t->activity, &pos, 1);
     }
 }
 static inline void first1(O2 *o, V4 *u) {
@@ -72,7 +72,7 @@ static inline void first1(O2 *o, V4 *u) {
     {
         Character *t = o->owner;
         s3f_(&pos.x, t->pos.x + v.x, t->pos.y + v.y, t->pos.z + v.z);
-        fn_80020ed4(&t->activity, &pos, u, 1);
+        Activities_StartImpactInAirAtWithVelocity(&t->activity, &pos, u, 1);
     }
 }
 static inline void tail(O2 *o, float a, float z, float w) {
@@ -117,7 +117,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartStumble(O2 *o) {
     if (!o->h.valid()) {
         void *r = SoundTables_PickCharacterSound(o->owner, 0x34);
         if (r) {
-            fn_801806ac(&o->h, r);
+            FxHandle_attach(&o->h, r);
             FxHandle_play(&o->h, &o->owner->pos.x);
         }
     }

@@ -120,7 +120,7 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    { const char *msg = D_802fb6c8.no_message; Debug_Printf(msg); fn_8007bb7c(); }
+    { const char *msg = D_802fb6c8.no_message; Debug_Printf(msg); Debug_FlushPrint_stub(); }
     return 0;
 }
 static inline struct Slot *Send(struct Ring *r, int type) {

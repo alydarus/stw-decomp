@@ -16,7 +16,7 @@ extern "C" void Light__5BurnsFP9CharactersfPv(D *, Character *, s16, float, void
 extern "C" void Burns_StartGassed(D *, Character *, s16, float, int);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void Activities_StartFallLoop(Bits8 *);
-extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
+extern "C" void Activities_StartDeathStandingFrom(Bits8 *, Character *, const int *);
 extern "C" void Entity_trigger_target_with_sender(O *, void *);
 extern "C" void Trigger__12Ent_ACT_HURTFP15EntityInterface(O *o, void *a);
 static inline void kill(Character *e) {
@@ -31,7 +31,7 @@ static inline void kill(Character *e) {
         f->b4 = 1;
         f[1].b3 = 1;
         if (e->flags234.b0) Activities_StartFallLoop(f);
-        else Activities_StartDeathStanding_v1(f, e, 0);
+        else Activities_StartDeathStandingFrom(f, e, 0);
     }
 }
 void Trigger__12Ent_ACT_HURTFP15EntityInterface(O *o, void *a) {

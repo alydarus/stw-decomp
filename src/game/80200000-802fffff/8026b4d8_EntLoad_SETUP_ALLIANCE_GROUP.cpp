@@ -46,7 +46,7 @@ struct Record {
     int group;
     int relation[18];
 };
-extern "C" Ent_SETUP_ALLIANCE_GROUP *fn_8026b4d8(char *self, Record **argp) {
+extern "C" Ent_SETUP_ALLIANCE_GROUP *EntLoad_SETUP_ALLIANCE_GROUP(char *self, Record **argp) {
     Record *s = *argp;
     u32 j;
     Ent_SETUP_ALLIANCE_GROUP *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SETUP_ALLIANCE_GROUP(s->group);

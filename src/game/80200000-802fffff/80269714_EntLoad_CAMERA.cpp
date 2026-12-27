@@ -9,7 +9,7 @@ extern char D_8033e328[];
 
 M2C_UNK Ent_CAMERA_init(void *, void *);
 
-void *fn_80269714(char *arg0, void **arg1) {
+void *EntLoad_CAMERA(char *arg0, void **arg1) {
     void *var_r31;
     void *temp_r30;
 

@@ -44,7 +44,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
     MatrixBlock_StartClip(&owner->anim, &owner->anim);
 }
 
-extern "C" void fn_80046ad0(Character *);
+extern "C" void Character_FinishDeath(Character *);
 
 extern "C" void AnimEnded__22Activity_DeathStandingFv(OwnActivity *a)
 {
@@ -57,6 +57,6 @@ extern "C" void AnimEnded__22Activity_DeathStandingFv(OwnActivity *a)
     case 0xbc: case 0xbd: case 0xbe: case 0xbf: case 0xc0: case 0xc1: case 0xc2: case 0xc3:
         play(owner, state, clip_end(owner, current_state(owner)), 0.0f, 0);
         a->base.owner->flags234.b1 = 1;
-        fn_80046ad0(a->base.owner);
+        Character_FinishDeath(a->base.owner);
     }
 }

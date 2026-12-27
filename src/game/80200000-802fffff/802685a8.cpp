@@ -34,11 +34,11 @@ template <class T> struct Pool {
 };
 struct A { int x; };
 struct B { int x, y; };
-struct Elem_80267e88 { int a, b, c; Elem_80267e88(); };
+struct UnusedEntry { int a, b, c; UnusedEntry(); };
 static H g1(0x7fff);
 static H g2(0x4000);
 struct SoundStreamList : Pool<A> { SoundStreamList(int n) : Pool<A>(n) {} ~SoundStreamList(); };
-struct Blk_802686d4 : Pool<B> { Blk_802686d4(int n) : Pool<B>(n) {} ~Blk_802686d4(); };
+struct UnusedPointerList : Pool<B> { UnusedPointerList(int n) : Pool<B>(n) {} ~UnusedPointerList(); };
 SoundStreamList D_8044e4ac(8);
-Elem_80267e88 qa[4];
-Blk_802686d4 pb(8);
+UnusedEntry qa[4];
+UnusedPointerList pb(8);

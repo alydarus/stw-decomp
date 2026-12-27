@@ -44,7 +44,7 @@ struct Mgr_80076f84 {
     Slot_80076f84 slots[0x48];
     Arr_80076f84<Entry_80076f84, 0x48> entries;
     Rec_80076f84 *recs;
-    s32 x7624;
+    s32 unread_7624;
     s32 sprite;
     s32 page;
 };

@@ -18,7 +18,7 @@ struct TargetList {
 };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" u8 fn_80023f6c(void *, Character *);
+extern "C" u8 HitList_Contains(void *, Character *);
 extern "C" void CombatActivity_SetState2(void *);
 extern "C" void CombatActivity_SetState5(void *);
 struct Act2d_SSSweepSequence {
@@ -50,7 +50,7 @@ extern "C" void Act2d_SSSweepSequence_choose_target(Act2d_SSSweepSequence *a) {
     for (u8 i = 0; i < a->base.owner->enemy_count; i++) {
         Character *p = (*(TargetList *)&a->base.owner->enemies.items)[i];
         e = p;
-        if (p && !p->flags234.b0 && !p->flags234.b1 && !fn_80023f6c(a->hit, p)) {
+        if (p && !p->flags234.b0 && !p->flags234.b1 && !HitList_Contains(a->hit, p)) {
             found = 1;
             break;
         }

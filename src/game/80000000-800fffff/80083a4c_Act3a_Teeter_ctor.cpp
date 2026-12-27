@@ -19,7 +19,7 @@ static inline void loop(Character *o, int st) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct Act3a_Teeter : Activity {
-    int x10; float x14;
+    int always_zero; float x14;
     virtual void d0();
     Act3a_Teeter(Character *o);
 };
@@ -31,6 +31,6 @@ Act3a_Teeter::Act3a_Teeter(Character *o) : Activity(o, 0x3a) {
     o->hang_time = 0;
     loop(o, 0x11c);
     x14 = ((float *)((Bits8 *)o->progress))[1];
-    x10 = 0;
+    always_zero = 0;
     o->flags235.b0 = 0;
 }

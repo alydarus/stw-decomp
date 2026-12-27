@@ -12,8 +12,8 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
-    char p0[0x34]; int health; char sound[4]; int x3c; f32 delay; char p44[4]; int max_health; char p4c[4];
-    u32 *target; char p54[4]; u32 *breaking; char p5c[4]; int hit_entity_id; int x64; char p68[0x188 - 0x68]; char destroy_sound[4];
+    char p0[0x34]; int health; char sound[4]; int unread_3c; f32 delay; char p44[4]; int max_health; char p4c[4];
+    u32 *target; char p54[4]; u32 *breaking; char p5c[4]; int hit_entity_id; int unread_64; char p68[0x188 - 0x68]; char destroy_sound[4];
 } Ent_INANIMATE_OBJECT;
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x80309508 */
 static const char *pixelFormatName[18] = {
@@ -27,10 +27,10 @@ extern "C" extern void *sda_m7538;
 extern "C" extern void Sound_BuildEffectList(char *, char *, void *);
 extern "C" extern u32 strlen(const char *);
 extern "C" extern int sprintf(char *, const char *, ...);
-extern "C" extern void fn_8015f5ac(char *);
+extern "C" extern void SoundHook_OnInanimateObject_stub(char *);
 extern "C" extern void Grid_DropPointToFloor(void *, V4 *);
 extern "C" extern void HittableObject_SetPlace(Ent_INANIMATE_OBJECT *, V4 *, int);
-extern "C" extern void fn_8006b7dc(u32 **, int, char *);
+extern "C" extern void IndexArray_Alloc(u32 **, int, char *);
 extern "C" void Ent_INANIMATE_OBJECT_Setup(Ent_INANIMATE_OBJECT *o, V4 *pos, int health, u32 delay, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name);
 static inline int isSet(const u32 *list, int i) { return list[i] != 0; }
 void Ent_INANIMATE_OBJECT_Setup(Ent_INANIMATE_OBJECT *o, V4 *pos, int health, u32 delay, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name) {
@@ -43,21 +43,21 @@ void Ent_INANIMATE_OBJECT_Setup(Ent_INANIMATE_OBJECT *o, V4 *pos, int health, u3
         sprintf(buf, "%s_DESTROY", name);
         Sound_BuildEffectList(buf, o->destroy_sound, 0);
     }
-    fn_8015f5ac(name);
+    SoundHook_OnInanimateObject_stub(name);
     Grid_DropPointToFloor(sda_m7538, pos);
     HittableObject_SetPlace(o, pos, d);
-    o->x3c = c;
+    o->unread_3c = c;
     o->health = health;
     o->max_health = health;
     o->delay = delay;
     o->hit_entity_id = e;
-    o->x64 = f;
+    o->unread_64 = f;
     n = 0;
     for (i = 0; i < 10; i++) {
         if (isSet(target, i)) n++;
     }
-    fn_8006b7dc(&o->target, n, "inanimate object target points");
-    fn_8006b7dc(&o->breaking, n, "inanimate object breaking points");
+    IndexArray_Alloc(&o->target, n, "inanimate object target points");
+    IndexArray_Alloc(&o->breaking, n, "inanimate object breaking points");
     k = 0;
     for (i = 0; i < 10; i++) {
         if (isSet(target, i)) {

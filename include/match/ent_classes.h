@@ -184,7 +184,7 @@ typedef struct Ent_ACT_ANIMATE {
     int anim;                       /* 0x54 (80033cf0) */
     u8 counted;
     int limit;                      /* 0x5c times when counted, else seconds */
-    u8 x60, x61, stop_on_leave, turn_first;    /* 0x62 (80033ff4), 0x63 (80033cf0) */
+    u8 sets_move_goal, unread_61, stop_on_leave, turn_first;    /* 0x62 (80033ff4), 0x63 (80033cf0) */
     f32 yaw;                        /* 0x64 (80269c4c) */
     int state;                      /* 0x68 (80033cf0) */
     u32 count;
@@ -390,7 +390,7 @@ typedef struct ActLadon {
     Bits8 flags68;
     u8 x69[3];
     int damage;                     /* 0x6c */
-    int x70;
+    int unread_70;                      /* 0x70 5, or the number of message 0x12 (801e8f80); no code reads it */
     f32 health_timer;               /* 0x74 */
 } ActLadon;                         /* 0x78 bytes */
 
@@ -955,11 +955,11 @@ typedef struct LadonManager {
     struct { int key, next, target_id, trigger_id; } markers[180];      /* 0x38 (801e9290) */
     int marker_count;               /* 0xb78 */
     int message_type;               /* 0xb7c (801e8f80) */
-    int xb80, xb84;
+    int unread_b80, xb84;
     u8 xb88[0xb98 - 0xb88];
     int xb98;
     f32 xb9c, xba0;
-    f32 xba4;                       /* 801e8390, 801e8408 store a float */
+    f32 unread_ba4;                       /* 801e8390, 801e8408 store a float */
     int message_arg;                /* 0xba8 */
 } LadonManager;                     /* 0xbac bytes */
 

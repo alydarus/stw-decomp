@@ -18,7 +18,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern void Debug_Printf(const char *, ...);
-extern s32 fn_8007bb7c(void);
+extern s32 Debug_FlushPrint_stub(void);
 
 
 typedef struct {
@@ -135,7 +135,7 @@ void ArchiIdleModule_read_notes(Module *module) {
                         if (at == 10) at = 0;
                     } while (at != first);
                     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-                    fn_8007bb7c();
+                    Debug_FlushPrint_stub();
                     slot = NULL;
                 found:
                     slot->arg.sender = nav->target;

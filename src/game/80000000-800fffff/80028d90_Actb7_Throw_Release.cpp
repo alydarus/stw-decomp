@@ -10,7 +10,7 @@
      (int a0, int a1)) share the Xbox default body 0x144b70 with +0x24/+0x28, whose group overrides 801750e4/80175164
      (published (char *, int)) forward the word unchanged to the same slot of each member.
    - P+0x24c is the 0x80-byte Activity slot and P+0x2cc the owner pointer after it (include/include/character_generated.h);
-     fn_80020ed4 (80020ed4) reads +0x80 from its first argument, i.e. that owner word.
+     Activities_StartImpactInAirAtWithVelocity (80020ed4) reads +0x80 from its first argument, i.e. that owner word.
    - Callee shapes (#14): 80020ed4 receives two addresses (&v, b) where the catalogue lists ints; 80029318 matches. 
    Review evidence: ORIGINAL READS UNSET VALUE: 80029120 stores incoming f31 as v.w (sp+0x30); 80029238 passes &v to 80020ed4. The published caller 80027898 uses Actb7_Throw_Release. */
 /* Field names: victim, victim_uid: the character that is held (checked in the destructor 80027898); throw_target: what it is thrown at (80029318);
@@ -47,7 +47,7 @@ struct A {
 };
 struct B { char p0[4]; f32 x4, x8; };
 extern "C" void Actb7_Throw_PredictTarget(A *a, V4 *t, B *b);
-extern "C" void fn_80020ed4(ActivityData *s, V4 *v, B *b, int z);
+extern "C" void Activities_StartImpactInAirAtWithVelocity(ActivityData *s, V4 *v, B *b, int z);
 static inline u8 valid(A *a) {
     if (a->p == 0) return 0;
     if (a->victim_uid != a->p->uid) {
@@ -87,5 +87,5 @@ extern "C" void Release__11Actb7_ThrowFP2V4(A *a, B *b) {
             if (k < 0.75f * b->x8) b->x4 = k;
         }
     }
-    fn_80020ed4(&a->p->activity.data, &v, b, 0);
+    Activities_StartImpactInAirAtWithVelocity(&a->p->activity.data, &v, b, 0);
 }

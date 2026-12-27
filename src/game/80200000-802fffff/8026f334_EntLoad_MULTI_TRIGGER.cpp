@@ -48,7 +48,7 @@ struct Record {
     u32 count;
     int targets[1];
 };
-extern "C" Ent_MULTI_TRIGGER *fn_8026f334(char *self, Record **argp) {
+extern "C" Ent_MULTI_TRIGGER *EntLoad_MULTI_TRIGGER(char *self, Record **argp) {
     Record *s = *argp;
     Ent_MULTI_TRIGGER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MULTI_TRIGGER;
     u32 i;

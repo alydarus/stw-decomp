@@ -13,7 +13,7 @@ typedef struct { char p[0x20]; Character *host; } A;
 extern double atan2(double, double);
 extern f32 fabsf_ptr(f32 *);
 extern void SoundEvents_PlayAt(char *, int, char *);
-extern void fn_80020ddc(ActivityData *, f32 *);
+extern void Activities_StartImpactInAirAt(ActivityData *, f32 *);
 extern int ScaleDamageForDifficulty(Character *, Character *, int);
 extern void Character_ApplyDamage(void *, int, Character *, int);
 extern void *sda_m7708;
@@ -72,7 +72,7 @@ void UpdateDetector__18Ent_ACT_HYDRA_HEADFP15EntityInterfaceUc(A *a, Character *
             f->flags.half.f1 = 1;
             f->flags.half.f4 = 1;
             f->flags.half.f11 = 1;
-            fn_80020ddc(f, &b->pos.x);
+            Activities_StartImpactInAirAt(f, &b->pos.x);
         }
         x2 = a->host;
         Character_ApplyDamage(sda_m7708, ScaleDamageForDifficulty(y, x2, 0x14), x2, 0);

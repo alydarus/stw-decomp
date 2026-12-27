@@ -10,12 +10,12 @@
 /* SoundVoice: stream (the callee FxHandle2D_play reads it up to +0x84); D: sound definition (read up to +0x28) */
 
 extern "C" u8 sda_m6cbd;
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 extern "C" void FxHandle2D_play(FxHandle2D *o);
 
 static inline u8 busy(SoundVoice *e, FxHandle2D *o, void *id) {
     u8 r = 0;
-    if (o == e->owner && id == e->sample && (e->delay != 0 || (e->ax != 0 && fn_80264810(e)))) {
+    if (o == e->owner && id == e->sample && (e->delay != 0 || (e->ax != 0 && SoundVoice_IsPlaying(e)))) {
         r = 1;
     }
     return r;

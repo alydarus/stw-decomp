@@ -5,7 +5,7 @@
 #include "match/FP/bitf1t/act1a.h"
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
-extern "C" void fn_801806ac(void *, void *);
+extern "C" void FxHandle_attach(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 extern "C" unsigned char PowerState_is_lightning_active(void *);
 extern "C" void PowerState_end_lightning(void *);
@@ -30,7 +30,7 @@ Act47_FrazzledByPower::Act47_FrazzledByPower(Character *o, Character *b, float f
     {
         void *r = SoundTables_PickCharacterSound(o, 0x12);
         if (r) {
-            fn_801806ac(&l, r);
+            FxHandle_attach(&l, r);
             if (l.b) FxHandle_play(&l, &o->pos);
         }
     }

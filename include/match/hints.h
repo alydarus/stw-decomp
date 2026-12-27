@@ -27,7 +27,7 @@ typedef struct Hints {
     u32 tip_count;                  /* 0x0cc */
     Tip *current;                   /* 0x0d0 the one on the screen */
     f32 since_last;                 /* 0x0d4 seconds since a tip was shown */
-    f32 xd8;
+    f32 unread_d8;                      /* 0x0d8 counts up, no code reads it */
     f32 shown_time;                 /* 0x0dc seconds that current has been on the screen */
     f32 fight_time;                 /* 0x0e0 seconds of the boss fight, while flags753.b1 is set */
     f32 since_pause;                /* 0x0e4 set to 0 while the game is paused */
@@ -35,9 +35,9 @@ typedef struct Hints {
     int last_clip;                  /* 0x0ec */
     u16 presses;                    /* 0x0f0 buttons pressed since current is shown; two take it away */
     u8 situation;                   /* 0x0f2 */
-    u8 xf3;                         /* 0x0f3 while set, presses stays 0 */
+    u8 ignore_presses;                         /* 0x0f3 while set, presses stays 0 */
     u8 death_counted;               /* 0x0f4 */
-    u8 xf5;
+    u8 unread_f5;                       /* 0x0f5 only set to 0 */
     u8 start_waits;                 /* 0x0f6 current starts when the game goes on (802556d0) */
     char pf7[0x738 - 0xf7];
     CommandLine *commands;          /* 0x738 the list of moves in the pause menu (8025316c) */

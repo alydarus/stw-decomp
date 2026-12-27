@@ -40,12 +40,12 @@ extern Mtx D_803cc428;
 void WeaponVolume_world_points_single(int *, OwnV4 *, Mtx *);
 void WeaponVolume_world_points(int *, int, OwnV4 *, Mtx *);
 void CombatActivity_HitObjects(int *, Character *, OwnV4 *);
-unsigned char fn_80023f6c(int *, Character *);
+unsigned char HitList_Contains(int *, Character *);
 u8 Character_HitTestWeapon(Character *, OwnV4 *, int *, Character *);
 void HitList_Add(int *, Character *);
 u8 Character_IsWeaponClash(Character *, Character *);
 void Character_PlayWeaponClashSound(Character *, Character *);
-void fn_800210a4(Bits8 *, Character *, int, int);
+void Activities_StartBlockImpactFrom(Bits8 *, Character *, int, int);
 void Character_SpawnWeaponClashFlash(Character *, void *);
 int Character_TakeMeleeHit(Character *, Character *, void *);
 inline static Mtx *GetBone(Character *o, int b)
@@ -104,7 +104,7 @@ void Act24_JumpAttack_test_hits(S *s)
   {
     return;
   }
-  if (fn_80023f6c(&s->hit_list, t))
+  if (HitList_Contains(&s->hit_list, t))
   {
     return;
   }
@@ -138,7 +138,7 @@ void Act24_JumpAttack_test_hits(S *s)
       f->b4 = 1;
       f[1].b3 = 1;
     }
-    fn_800210a4(&t->activity.data.flags.byte.hi, s->base.owner, 4, 0);
+    Activities_StartBlockImpactFrom(&t->activity.data.flags.byte.hi, s->base.owner, 4, 0);
     if ((s->base.owner->char_type == 0) || (t->char_type == 0))
     {
       Character_SpawnWeaponClashFlash(t, (s->base.owner));

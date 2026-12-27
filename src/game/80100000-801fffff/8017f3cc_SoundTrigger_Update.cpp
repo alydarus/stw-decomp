@@ -48,7 +48,7 @@ static inline f32 len2(const V4 *v)
 extern "C" {
 extern Cam D_8044ac18;
 extern u8 sda_m6cbd;
-u8 fn_80264810(SoundStream *e);
+u8 SoundVoice_IsPlaying(SoundStream *e);
 void Play__12SoundTriggerFRC6Vectori(SoundTrigger *, const V4 *, int);
 void SoundTrigger_Update(SoundTrigger *t, const V4 *p);
 }
@@ -61,7 +61,7 @@ void SoundTrigger_Update(SoundTrigger *t, const V4 *p)
     if (t->channel) {
         SoundStream *e = t->channel->voice;
         bool ok = false;
-        if (t->sample == e->stream && (e->delay != 0 || (e->ax && fn_80264810(e))))
+        if (t->sample == e->stream && (e->delay != 0 || (e->ax && SoundVoice_IsPlaying(e))))
             ok = true;
         if (ok) {
             if (t->falloff != 0.0f) {

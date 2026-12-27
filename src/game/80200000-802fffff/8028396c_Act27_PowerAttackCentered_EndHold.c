@@ -29,7 +29,7 @@ extern void CharacterFires_Stop(char *, int *);
 extern void WorldEffects_StartExplosion(char *, M44 *, int, int, float);
 extern void CameraState_Shake(char *, int);
 extern void Plasma_EndStabPower(char *);
-extern void fn_80020b5c(ActivitySlot *, Character *, int, int, int);
+extern void Activities_StartImpactAnimFrom(ActivitySlot *, Character *, int, int, int);
 extern void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern void Ares_FlareEffect0(void *, int);
 
@@ -85,8 +85,8 @@ void Act27_PowerAttackCentered_EndHold(O *o) {
         p->activity.data.flags.half.f1 = 1;
         p->activity.data.flags.half.f4 = 1;
         p->activity.data.flags.half.f11 = 1;
-        if (o->victim->flags5d0.b2) fn_80020b5c(&o->victim->activity, o->base.owner, 3, 4, 0);
-        else fn_80020b5c(&o->victim->activity, o->base.owner, 3, 3, 0);
+        if (o->victim->flags5d0.b2) Activities_StartImpactAnimFrom(&o->victim->activity, o->base.owner, 3, 4, 0);
+        else Activities_StartImpactAnimFrom(&o->victim->activity, o->base.owner, 3, 3, 0);
         if (o->victim->char_type == 0x34 && sda_m62a8) {
             SoundEvents_PlayOnCharacter(D_803af484, 0x8e, o->victim);
             Ares_FlareEffect0(sda_m62a8, 0x28);

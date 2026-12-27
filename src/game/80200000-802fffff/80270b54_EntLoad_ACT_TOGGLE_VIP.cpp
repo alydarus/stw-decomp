@@ -15,7 +15,7 @@ extern char D_8033e328[];
 
 int Ent_ACT_TOGGLE_VIP_init(void *, s32, s32);
 
-void *fn_80270b54(EntLoader *manager, LoadContext *context) {
+void *EntLoad_ACT_TOGGLE_VIP(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 

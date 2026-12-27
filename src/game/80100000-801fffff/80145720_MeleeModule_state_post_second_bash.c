@@ -120,7 +120,7 @@ static inline MsgSlot *take(MsgRing *q)
         if (j == 10) j = 0;
     } while (j != st);
     Debug_Printf(D_802fbac8.no_message);
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 

@@ -31,7 +31,7 @@ int Rng_range(char *, int, int);
 void EntityManager_spawn_pickup(World *, Item *, char *, int, int, void *, int, int, void *);
 void Entity_trigger_target_with_sender(Item *, Item *);
 u8 Ent_CHEST_CanCloseAgain(Item *);
-void fn_80066840(Item *);
+void Entity_add_to_update_list(Item *);
 void OnAnimationFinished__9Ent_CHESTFv(Item *o);
 }
 static inline int HasEffect24(const Item *o) { return o->effect == 0x18; }
@@ -60,7 +60,7 @@ void OnAnimationFinished__9Ent_CHESTFv(Item *o) {
         Entity_trigger_target_with_sender(o, o);
         if (Ent_CHEST_CanCloseAgain(o)) {
             o->time = D_8035b330.time;
-            fn_80066840(o);
+            Entity_add_to_update_list(o);
         }
     } else {
         Ent_CHEST_SetState(o, sda_m7c5c);

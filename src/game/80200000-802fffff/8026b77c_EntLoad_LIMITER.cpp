@@ -52,7 +52,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void init__11Ent_LIMITERFUcUc(void *, unsigned char, unsigned char);
 struct S { char p[0x38]; int a, b; };
-extern "C" Ent_LIMITER *fn_8026b77c(char *self, S **argp) {
+extern "C" Ent_LIMITER *EntLoad_LIMITER(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(sizeof(Ent_LIMITER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_LIMITER *o = new (p) Ent_LIMITER;

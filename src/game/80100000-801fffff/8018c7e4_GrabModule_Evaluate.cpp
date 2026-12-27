@@ -96,7 +96,7 @@ extern "C" int sda_m6630;
 extern "C" f32 Rng_float(int *);
 extern "C" void GrabModule_ChooseVictim(AI *, bool);
 extern "C" void GrabModule_TryFarTarget(AI *);
-extern "C" void fn_8018d3fc(AI *);
+extern "C" void GrabModule_TryNearTarget(AI *);
 extern "C" void GrabModule_SetState(AI *, u32);
 extern "C" void GrabModule_ReadNotes(AI *);
 
@@ -182,7 +182,7 @@ extern "C" void GrabModule_Evaluate(AI *a)
             GrabModule_ChooseVictim(a, full(&a->host->st) || Rng_float(&sda_m6630) < 0.25f);
         }
         if (a->victim == 0 && a->f114.b3 && a->navigator->target != 0)
-            fn_8018d3fc(a);
+            GrabModule_TryNearTarget(a);
         if (a->victim == 0 && a->f114.b2 && a->cooldown <= 0.0f && a->navigator->target != 0)
             GrabModule_TryFarTarget(a);
     } else if (a->host->char_type == 9 && full(&a->host->st) && a->host->f30c.b0 && !a->host->f234.b0 &&

@@ -19,10 +19,10 @@ struct CameraEntity {    /* vtable 0x8032B770 */
     f32 x50;
     void Start();
 };
-extern "C" void fn_80066840(CameraEntity *);    /* puts the entity into the list of active ones */
+extern "C" void Entity_add_to_update_list(CameraEntity *);    /* puts the entity into the list of active ones */
 void CameraEntity::Start() {
     if (!(x50 < 0.0f && x40 < 0.0f)) {
-        fn_80066840(this);
+        Entity_add_to_update_list(this);
         Update();
     }
 }

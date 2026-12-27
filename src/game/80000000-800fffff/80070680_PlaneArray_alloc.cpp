@@ -1,4 +1,4 @@
-/* 80070680 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80070680 */
+/* 80070680 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PlaneArray_alloc */
 //CPP
 #include "match/ctx.h"
 
@@ -39,4 +39,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_80070680(Array<Plane> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void PlaneArray_alloc(Array<Plane> *a, u32 n, const char *name) { a->Allocate(n, name); }

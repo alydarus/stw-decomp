@@ -34,12 +34,12 @@ struct CombatActivity2 : CombatActivity {
 };
 /* vtable 80311b84 */
 struct AttackBase : CombatActivity2 {
-    u8 x6c;
+    u8 unread_6c;
     AttackBase(Character *c, int id, Character *hit, const V4 *place);
     virtual void v0();
 };
 AttackBase::AttackBase(Character *c, int id, Character *hit, const V4 *place)
-    : CombatActivity2(c, id, hit, place), x6c(0) {
+    : CombatActivity2(c, id, hit, place), unread_6c(0) {
     c->flags239.b3 = 0;
 }
 

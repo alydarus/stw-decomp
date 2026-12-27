@@ -52,7 +52,7 @@ struct Ent_PLAYER_BLOCK : HittableObject { float pos[4], use_radius; int x50; un
 struct V4 { float x, y, z, w; };
 struct Desc { V4 p; float a, b; bool f; };
 struct S { char p[0xc]; V4 pos; char q[0x38 - 0x1c]; float a, b; int f; };
-extern "C" void fn_8028f6a0(void *, Desc *);
+extern "C" void Ent_PLAYER_BLOCK_init(void *, Desc *);
 extern "C" Ent_PLAYER_BLOCK *EntLoad_PLAYER_BLOCK(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(sizeof(Ent_PLAYER_BLOCK), D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
@@ -69,7 +69,7 @@ extern "C" Ent_PLAYER_BLOCK *EntLoad_PLAYER_BLOCK(char *self, S **argp) {
     d.a = s->a;
     d.b = s->b;
     d.f = s->f == 1;
-    fn_8028f6a0(o, &d);
+    Ent_PLAYER_BLOCK_init(o, &d);
     return o;
 }
 

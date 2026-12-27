@@ -10,7 +10,7 @@ public:
     virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 80168c58 */
     char p[0x20]; float f[4];
 };
-extern "C" void CameraFocus_SetTarget(FixedFocus *, Entity *); extern "C" void fn_80163a2c(FixedFocus *, void *);
+extern "C" void CameraFocus_SetTarget(FixedFocus *, Entity *); extern "C" void CameraFollow_GetTargetPoint(FixedFocus *, void *);
 void FixedFocus::Start(Entity *a, const Vec4 &offset, float fov) {
     const float *v = (const float *)&offset;
-    SetFov(fov); f[0] = v[0]; f[1] = v[1]; f[2] = v[2]; f[3] = v[3]; CameraFocus_SetTarget(this, a); fn_80163a2c(this, (char *)this + 4); }
+    SetFov(fov); f[0] = v[0]; f[1] = v[1]; f[2] = v[2]; f[3] = v[3]; CameraFocus_SetTarget(this, a); CameraFollow_GetTargetPoint(this, (char *)this + 4); }

@@ -93,7 +93,7 @@ void SetEye__8LeashEyeFRC4Vec4RC10FocusPointf(CameraOrbit *o, void *a, const P *
     o->moved[1] = 0;
     o->moved[0] = 0;
     o->x4 = 1.0f;
-    o->x24 = 0;
+    o->unread_24 = 0;
     o->turn_behind_requested = 0;
     o->disturbed = 0;
     o->hold_offset = 1;

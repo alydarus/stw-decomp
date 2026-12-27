@@ -1,4 +1,6 @@
 /* 801f3234 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_801f3234_cpp */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the two numbers of the shared header it builds three text lines of the leash camera page ("clip", "A", "D"). */
 //CPP
 #include "match/ctx.h"
 

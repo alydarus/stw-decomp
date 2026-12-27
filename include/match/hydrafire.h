@@ -37,7 +37,7 @@ typedef struct HydrafireEffect {
     int xba0;
     int live;                       /* 0xba4 */
     u32 next;                       /* 0xba8 slot for the next particle */
-    int xbac;
+    int unread_bac;                     /* 0xbac only set to 0 */
     SpriteSheet *sheet;             /* 0xbb0 */
 } HydrafireEffect;                  /* 0xbb4 bytes */
 

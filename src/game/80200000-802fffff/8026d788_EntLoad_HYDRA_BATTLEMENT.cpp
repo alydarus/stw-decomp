@@ -49,7 +49,7 @@ struct Record {
     char p2c[0x18];
     int kind;
 };
-extern "C" Ent_HYDRA_BATTLEMENT *fn_8026d788(char *self, Record **argp) {
+extern "C" Ent_HYDRA_BATTLEMENT *EntLoad_HYDRA_BATTLEMENT(char *self, Record **argp) {
     Record *s = *argp;
     float loc[3];
     loc[0] = s->pos.x;

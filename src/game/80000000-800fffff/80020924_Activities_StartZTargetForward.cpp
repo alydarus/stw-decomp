@@ -8,10 +8,10 @@ typedef float f32;
 struct Character;
 struct V4;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Act31_ZTargetForward : Activity { Act31_ZTargetForward(Character *, const V4 *); virtual ~Act31_ZTargetForward(); };    /* constructor 0x80019ed0 */
-extern "C" void fn_80020924(ActivitySlot *slot, const V4 *target) {
+extern "C" void Activities_StartZTargetForward(ActivitySlot *slot, const V4 *target) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act31_ZTargetForward(slot->character, target);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

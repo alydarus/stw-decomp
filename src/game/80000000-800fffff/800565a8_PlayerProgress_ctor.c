@@ -10,7 +10,7 @@ extern void ScoreCounters_ctor(StatCounters *);
 extern void Score_Reset(Score *);
 extern void PlayerProgress_InitScaleTables(PlayerProgress *);
 extern void ProgressionTable_Load(ProgressLevel *);
-extern void fn_8005697c(PlayerProgress *, void *);
+extern void PlayerProgress_ResetWeapons(PlayerProgress *, void *);
 
 PlayerProgress *PlayerProgress_ctor(PlayerProgress *p, struct Character *owner)
 {
@@ -33,7 +33,7 @@ PlayerProgress *PlayerProgress_ctor(PlayerProgress *p, struct Character *owner)
     p->timers[5] = 0.0f;
     p->timers[6] = 0.0f;
     p->vip_expiry_running = 0;
-    fn_8005697c(p, character);
+    PlayerProgress_ResetWeapons(p, character);
     p->arrow_effect = -1;
     p->x1.b2 = 0;
     return p;

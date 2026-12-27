@@ -49,7 +49,7 @@ void AXQuit(void);
 void GXAbortFrame(void);
 void GXDrawDone(void);
 
-void fn_800894fc(u8 clamp) {
+void Pad_poll(u8 clamp) {
     PadSet local;
     u32 mask;
     int i;

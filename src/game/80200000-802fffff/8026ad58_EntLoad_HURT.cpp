@@ -66,7 +66,7 @@ struct EntityManager {
     char *data;
     int names;
 };
-extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
+extern "C" L3_8033b640 *EntLoad_HURT(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(L3_8033b640), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033b640 *o = new (p) L3_8033b640;

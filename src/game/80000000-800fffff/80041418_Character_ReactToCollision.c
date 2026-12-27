@@ -12,9 +12,9 @@ extern void Character_TakeSimpleDamage(Character *, int, Character *);
 extern float Rng_float(void *);
 extern double cos(double);
 extern double sin(double);
-extern void fn_80020ed4(Bits8 *, V4 *, V3 *, int);
+extern void Activities_StartImpactInAirAtWithVelocity(Bits8 *, V4 *, V3 *, int);
 extern void Character_ApplyDamage(Character *, int, Character *, int);
-extern void fn_80020bdc(Bits8 *, V4 *, int);
+extern void Activities_StartImpactAnimAt(Bits8 *, V4 *, int);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -121,13 +121,13 @@ int Character_ReactToCollision(Character *o, f32 dt, V3 *v, u8 flag, Character *
             } else {
                 v->y = 4.0f;
             }
-            fn_80020ed4(&o->activity.data.flags.byte.hi, &tgt, v, 1);
+            Activities_StartImpactInAirAtWithVelocity(&o->activity.data.flags.byte.hi, &tgt, v, 1);
             fix(t);
             Character_ApplyDamage(o, 0x14, t->last_attacker, 0);
         } else if (l2 > 64.0f) {
-            fn_80020bdc(f, &tgt, 3);
+            Activities_StartImpactAnimAt(f, &tgt, 3);
         } else {
-            fn_80020bdc(f, &tgt, 2);
+            Activities_StartImpactAnimAt(f, &tgt, 2);
         }
     }
     return 0;

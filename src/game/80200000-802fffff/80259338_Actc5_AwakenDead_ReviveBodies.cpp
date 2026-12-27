@@ -47,13 +47,13 @@ extern char D_804494e8[];    /* the bone of a unit that holds nothing */
 extern char D_8035b330[];
 int EntityManager_spawn_pickup(void *, Character *, const void *, int, int, Character *, u8, int, const void *);
 u8 Actc5_AwakenDead_TakeKey(Actc5_AwakenDead *, int kind);
-char *fn_80043ff4(void *, u32);
+char *Character_FindQueuedOrder(void *, u32);
 void Character_SetOrder(void *, void *, u8);
 void Activities_Destroy(void *);
 void *Activities_placement_new(int, void *);
 struct Actc6_ReviveBody { char data[0x18]; Actc6_ReviveBody(Character *, unsigned char); };
 extern "C++" inline void *operator new(unsigned long size, void *slot) { return Activities_placement_new(size, slot); }
-void fn_80022bb8(void *, int);
+void Activity_OnStarted_stub(void *, int);
 int Actc5_AwakenDead_ReviveBodies(Actc5_AwakenDead *ring, u8 countOnly, float r);
 }
 static inline u8 GripBone(Grip *t) {
@@ -96,7 +96,7 @@ int Actc5_AwakenDead_ReviveBodies(Actc5_AwakenDead *ring, u8 countOnly, float r)
                     Set(&away, u->pos.x - center.x, u->pos.y - center.y, u->pos.z - center.z);
                     to = away;
                     if (to.Mag2() < rr) {
-                        char *item = fn_80043ff4(u, 0x14);
+                        char *item = Character_FindQueuedOrder(u, 0x14);
                         if (item && Actc5_AwakenDead_TakeKey(ring, u->kind)) {
                             found++;
                             if (!countOnly) {
@@ -107,7 +107,7 @@ int Actc5_AwakenDead_ReviveBodies(Actc5_AwakenDead *ring, u8 countOnly, float r)
                                 body[1].a3 = 1;
                                 Activities_Destroy(body);
                                 new ((void *)u->flags24c) Actc6_ReviveBody((Character *)u->activity_owner, 1);
-                                fn_80022bb8(u->flags24c, 0);
+                                Activity_OnStarted_stub(u->flags24c, 0);
                                 Bone *bone = WeaponBone(ring->owner);
                                 from = bone->Column(3);
                                 dir = bone->Column(2);

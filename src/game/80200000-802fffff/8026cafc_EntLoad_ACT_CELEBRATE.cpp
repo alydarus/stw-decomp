@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 #include "match/ent_new.h"
 
-struct D_803141d8 : Shared_Ent_ACT_CELEBRATE { D_803141d8(int, int); };
+struct Ent_ACT_CELEBRATE : Shared_Ent_ACT_CELEBRATE { Ent_ACT_CELEBRATE(int, int); };
 extern "C" {
 typedef struct Record {
     ActivityRecord base;
@@ -20,7 +20,7 @@ char *EntLoad_ACT_CELEBRATE(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = (Record *)context->record;
-    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_803141d8(record->counted, record->limit);
+    entity = (char *)new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_CELEBRATE(record->counted, record->limit);
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     Order_SetReactions(entity, record->base.reaction_codes, record->base.reaction_params);

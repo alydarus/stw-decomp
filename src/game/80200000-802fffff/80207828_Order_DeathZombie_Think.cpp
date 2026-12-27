@@ -56,7 +56,7 @@ extern Character *sda_m7708;
 extern char *sda_m69c0;
 extern "C" {
 void Kill__9CharacterFP9Character(Character *, Character *);
-void fn_80046ad0(Character *);
+void Character_FinishDeath(Character *);
 void Tactics_NotifyAttackersTargetGone(char *);
 void PathSlots_Release(char *, PathBody *);
 void SetActive__4PathFb(PathBody *, int);
@@ -68,13 +68,13 @@ int CharactersVaporised_Start(char *, int, f32, Character *);
 void Order_Death_Think(Knockdown *);
 void Character_Gib(Character *, Character *);
 void Character_Revive(Character *);
-void fn_800215c0(ActivityData *);
+void Activities_StartLyingMarker(ActivityData *);
 void Activities_StartGetUp(ActivityData *);
 void Character_SetOrder(Character *, void *, u8);
-void fn_8002ebcc(Knockdown *);
-void fn_8001e79c(ActivityData *, int);
-void fn_80020ddc(ActivityData *, const V3 *);
-void Activities_StartDeathStanding_v1(ActivityData *, void *, const int *);
+void CharacterOrder_Finish(Knockdown *);
+void Activities_StartFrameWait(ActivityData *, int);
+void Activities_StartImpactInAirAt(ActivityData *, const V3 *);
+void Activities_StartDeathStandingFrom(ActivityData *, void *, const int *);
 void Order_DeathZombie_GetUp(Knockdown *);
 void Think__17Order_DeathZombieFv(Knockdown *k);
 }
@@ -101,7 +101,7 @@ static inline void StartNext(Knockdown *k) {
         Character_SetOrder(k->fighter, k->next, 1);
         k->next = 0;
     } else {
-        fn_8002ebcc(k);
+        CharacterOrder_Finish(k);
     }
 }
 void Think__17Order_DeathZombieFv(Knockdown *k) {
@@ -115,7 +115,7 @@ void Think__17Order_DeathZombieFv(Knockdown *k) {
             k->fighter->health.hp = 0;
             k->fighter->flags23a.b0 = 0;
             Kill__9CharacterFP9Character(k->fighter, ((Fighter *)k->fighter)->LastAttacker());
-            if (k->flags54.b5) fn_80046ad0(k->fighter);
+            if (k->flags54.b5) Character_FinishDeath(k->fighter);
             Tactics_NotifyAttackersTargetGone((char *)&k->fighter->health);
             StopCombo(k->fighter);
             if (((void *)k->fighter->combat_mgr)) CombatManager_StopModules(((void *)k->fighter->combat_mgr));
@@ -151,10 +151,10 @@ void Think__17Order_DeathZombieFv(Knockdown *k) {
         if (!IsBusy(f->activity.data.id)) {
             if (f->flags234.b0) {
                 ((ActivityDataFns &)f->activity.data).Release();
-                fn_80020ddc(&k->fighter->activity.data, &((const Fighter *)k->fighter)->Home());
+                Activities_StartImpactInAirAt(&k->fighter->activity.data, &((const Fighter *)k->fighter)->Home());
             } else {
                 ((ActivityDataFns &)f->activity.data).Release();
-                Activities_StartDeathStanding_v1(&k->fighter->activity.data, 0, 0);
+                Activities_StartDeathStandingFrom(&k->fighter->activity.data, 0, 0);
             }
         }
     }
@@ -186,7 +186,7 @@ void Think__17Order_DeathZombieFv(Knockdown *k) {
         f = k->fighter;
         if (f->flags233.b3 || f->activity.data.id == 0xcd || k->time > 8.0f) {
             ((ActivityDataFns &)f->activity.data).Release();
-            fn_800215c0(&k->fighter->activity.data);
+            Activities_StartLyingMarker(&k->fighter->activity.data);
             k->state = Rising;
             k->fighter->flags233.b3 = 0;
             if (k->time > 3.0f) k->time = 3.0f;
@@ -219,7 +219,7 @@ void Think__17Order_DeathZombieFv(Knockdown *k) {
             StartNext(k);
             k->state = Finished;
         } else if (a->flags.half.f2 || a->flags.half.f1) {
-            fn_8001e79c(a, -1);
+            Activities_StartFrameWait(a, -1);
             k->fighter->flags234.b1 = 0;
             k->fighter->flags23a.b1 = 0;
             StartNext(k);

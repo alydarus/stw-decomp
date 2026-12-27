@@ -45,7 +45,7 @@ extern "C" void __ct__10UNI_STRINGFPCc(Str *, const char *);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
 extern "C" void __dt__10UNI_STRINGFv(Str *, int);
 extern "C" void WString_Append(Str *, Str *);
-extern "C" void cat(Str *, void *, Str *);
+extern "C" void WString_Concat(Str *, void *, Str *);
 extern "C" u16 *c_str__10UNI_STRINGFv(Str *);
 extern "C" u8 WString_Equals(Str *, void *);
 extern "C" u16 len__10UNI_STRINGCFv(Str *);
@@ -143,7 +143,7 @@ extern "C" int Script_CheckKeywords(O *o) {
         __ct__10UNI_STRINGFPCc(&line, "\r\n");
         for (i = 0; (u16)i < cnt__10StringListCFv(tk); i++) {
             __ct__10UNI_STRINGFPCc(&sp, " ");
-            cat(&t, StringList_At(tk, i), &sp);
+            WString_Concat(&t, StringList_At(tk, i), &sp);
             WString_Append(&line, &t);
             __dt__10UNI_STRINGFv(&t, -1);
             __dt__10UNI_STRINGFv(&sp, -1);

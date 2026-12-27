@@ -9,7 +9,7 @@ struct Ent_CHECKPOINT { char pad[0x14]; Info info; Str s; void init(const Info &
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void Sound_BuildEffectList(char *, Str *, void *);
-extern "C" void fn_8015f5c4(Str *, char *);
+extern "C" void SoundHook_SetName_stub(Str *, char *);
 void Ent_CHECKPOINT::init(const Info &i) {
     info = i;
     u32 n = strlen(info.name);
@@ -23,7 +23,7 @@ void Ent_CHECKPOINT::init(const Info &i) {
             if (buf[k] == ']') buf[k] = ')';
         }
         Sound_BuildEffectList(buf, &s, 0);
-        fn_8015f5c4(&s, buf);
+        SoundHook_SetName_stub(&s, buf);
     }
 }
 

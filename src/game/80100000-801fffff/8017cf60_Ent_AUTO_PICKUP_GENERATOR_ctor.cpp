@@ -39,7 +39,7 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct Ent_AUTO_PICKUP_GENERATOR;
-extern "C" void fn_80066840(Ent_AUTO_PICKUP_GENERATOR *);
+extern "C" void Entity_add_to_update_list(Ent_AUTO_PICKUP_GENERATOR *);
 struct Ent_AUTO_PICKUP_GENERATOR : UpdateListEntity {
     int *x20; u8 *x24; u8 b28, b29, b2a, b2b; int x2c; float x30, x34;
     Ent_AUTO_PICKUP_GENERATOR(unsigned n, u8 b, unsigned c, int d);
@@ -56,7 +56,7 @@ Ent_AUTO_PICKUP_GENERATOR::Ent_AUTO_PICKUP_GENERATOR(unsigned n, u8 b, unsigned 
     x34 = x30;
     x2c = d;
     b2b = b28 + 1;
-    fn_80066840(this);
+    Entity_add_to_update_list(this);
 }
 
 #include "match/as_ent_classes.h"

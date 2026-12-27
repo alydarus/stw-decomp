@@ -12,7 +12,7 @@ struct Owner;
 struct Act0e_MoveTo : Activity { Act0e_MoveTo(Character *, int id, int animId, unsigned char, unsigned char, float, float); virtual ~Act0e_MoveTo(); };    /* constructor 0x80017e34 */
 extern "C" int sda_m6630;
 extern "C" int Rng_int(void *, int);
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 extern "C" void Activities_StartMove0e_Walk(ActivitySlot *slot, const V4 *target, f32 radius) {
     int animId;
     delete (Activity *)slot->storage;
@@ -28,5 +28,5 @@ extern "C" void Activities_StartMove0e_Walk(ActivitySlot *slot, const V4 *target
         animId = Rng_int(&sda_m6630, 5) + 0xb;    /* one of the walk animations 0xb..0x10 */
     } while (!slot->character->anim.skeleton->entries[animId]);
     new (slot->storage) Act0e_MoveTo(slot->character, 0xe, animId, 0, 0, radius, 0.3f);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

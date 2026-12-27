@@ -77,7 +77,7 @@ void Grid_FindCharactersInRadius(void *, V4 *, Character **, u8 *, int, f32);
 f32 fabsf_ptr(const f32 &);
 void Character_notify_ai_of_hit(Character *, Character *, int);
 void Character_TakeBlast(f32, f32, f32, Character *, V4 *, OwnV3 *, int, Character *, int);
-void fn_80020ed4(ActivityData *, V4 *, OwnV3 *, int);
+void Activities_StartImpactInAirAtWithVelocity(ActivityData *, V4 *, OwnV3 *, int);
 void SoundSystem_PlayStreamAt(int, V4 *);
 void PowerState_spend_power(PowerState *, int);
 void SceneLighting_SetAlpha(void *, u8);
@@ -193,7 +193,7 @@ extern "C" void Update__26Actd0_PowerAttackRadialAxeFv(T *t) {
                             q->activity.data.flags.byte.hi.b1 = 1;
                             q->activity.data.flags.byte.hi.b4 = 1;
                             q->activity.data.flags.byte.lo.b3 = 1;
-                            fn_80020ed4(&q->activity.data, &pos, &imp, 0);
+                            Activities_StartImpactInAirAtWithVelocity(&q->activity.data, &pos, &imp, 0);
                         } else {
                             f32 len = My_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
                             Character_notify_ai_of_hit(q, t->base.owner, 0);

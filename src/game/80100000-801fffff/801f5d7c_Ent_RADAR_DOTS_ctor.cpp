@@ -29,7 +29,7 @@ struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEnti
 struct Arr { int *p; int n; Arr() { p = 0; n = 0; } };
 /* the allocators are C functions in their own sources: 8006b7dc for x28 and x30, 80049b80 for x38 (bl at +0xdc..+0x160);
    the label goes in r5 here, their sources do not read it */
-extern "C" void fn_8006b7dc(Arr *, int, const char *);
+extern "C" void IndexArray_Alloc(Arr *, int, const char *);
 extern "C" void PtrArray_Alloc_character(Arr *, int, const char *);
 struct Ent_RADAR_DOTS : UpdateListEntity {
     u8 b20, b21, b22; void *x24; Arr x28, x30; Arr x38; bool b40;
@@ -38,15 +38,15 @@ struct Ent_RADAR_DOTS : UpdateListEntity {
 };
 Ent_RADAR_DOTS::Ent_RADAR_DOTS(int *src, u8 a, u8 n, bool flag, void *h) : b20(a), b21(n), b22(n), x24(h) {
     if (x24) {
-        fn_8006b7dc(&x28, 0x1a, "radar dot targets");
+        IndexArray_Alloc(&x28, 0x1a, "radar dot targets");
         if (flag) {
-            fn_8006b7dc(&x30, 0x1a, "radar dot hp counters");
+            IndexArray_Alloc(&x30, 0x1a, "radar dot hp counters");
             PtrArray_Alloc_character(&x38, 0x1a, "radar dot pulse timers");
         }
     } else {
-        fn_8006b7dc(&x28, b21, 0);
+        IndexArray_Alloc(&x28, b21, 0);
         if (flag) {
-            fn_8006b7dc(&x30, b21, "radar dot hp counters");
+            IndexArray_Alloc(&x30, b21, "radar dot hp counters");
             PtrArray_Alloc_character(&x38, b21, "radar dot pulse timers");
         }
     }
