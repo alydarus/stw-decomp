@@ -16,7 +16,7 @@ typedef struct PowerState {
     unsigned threshold;
     unsigned decrement;
     unsigned current;
-    float x10;
+    float unread_10;                /* 0x10 only the constructor sets it (0) */
     unsigned char filling_blocked;
     char p15[3];
     short max_power;

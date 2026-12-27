@@ -38,8 +38,8 @@ struct S {
     int target_id;
     char p3c[4];
     f32 radius;
-    int x44;
-    int x48;
+    int startles_people;
+    int no_rumble;
 };
 
 struct UpdateListEntity : EntityInterface {
@@ -55,11 +55,11 @@ struct UpdateListEntity : EntityInterface {
 struct Ent_MEDUSA_BLAST : UpdateListEntity {
     V4 x20;
     char p30[0x14];
-    f32 x44;
+    f32 startles_people;
     char p48[4];
     u8 b4c_0 : 1, b4c_1 : 1;
     void *x50;
-    Ent_MEDUSA_BLAST(const V4 &p, f32 r, u8 a) { x20 = p; x44 = r; b4c_1 = a; x50 = 0; ResetState(); }
+    Ent_MEDUSA_BLAST(const V4 &p, f32 r, u8 a) { x20 = p; startles_people = r; b4c_1 = a; x50 = 0; ResetState(); }
     virtual void Start();                           /* +010 80098e98 */
     virtual void Stop();                           /* +014 80098ec4 */
     virtual void Trigger(EntityInterface *);          /* +018 80099928 */
@@ -85,8 +85,8 @@ extern "C" Ent_MEDUSA_BLAST *EntLoad_MEDUSA_BLAST(void *, S **pp) {
     u8 a;
     S *s = *pp;
     V4 t(s->xc);
-    a = s->x44 != 0;
-    bool b = s->x48;
+    a = s->startles_people != 0;
+    bool b = s->no_rumble;
     f32 r = s->radius;
     Ent_MEDUSA_BLAST *o = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_MEDUSA_BLAST(t, r, a);
     Ent_MEDUSA_BLAST_init(o, s->target_id, b);

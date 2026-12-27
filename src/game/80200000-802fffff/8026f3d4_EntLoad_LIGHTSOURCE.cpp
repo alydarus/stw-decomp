@@ -41,7 +41,7 @@ struct Record {
     char p20[0x18];
     unsigned red, green, blue;
     float range;
-    int x48, kind;
+    int unread_48, kind;
 };
 
 struct LoadContext {
@@ -72,7 +72,7 @@ extern "C" void *EntLoad_LIGHTSOURCE(void *, LoadContext *ctx)
     float z = record->z;
     float x = record->x;
     data.position = Vec4(x, y, z, w);
-    data.flag10 = record->x48 == 1;
+    data.flag10 = record->unread_48 == 1;
     data.yaw = record->yaw;
     data.kind = record->kind;
     data.colour = Vec4((u8)record->red, (u8)record->green, (u8)record->blue, 128.0f);

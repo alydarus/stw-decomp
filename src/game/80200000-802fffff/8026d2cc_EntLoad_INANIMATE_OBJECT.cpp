@@ -60,11 +60,11 @@ struct Record {
     float from_angle;
     float to_angle;
     int attackers;
-    int x60;
+    int unread_60;
     char breaking[0x28];
     char targets[0x28];
     int hit_entity_id;
-    int xb8;
+    int unread_b8;
 };
 struct EntityManager {
     char p0[0x3c];
@@ -77,7 +77,7 @@ extern "C" Ent_INANIMATE_OBJECT *EntLoad_INANIMATE_OBJECT(EntityManager *self, R
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    Ent_INANIMATE_OBJECT_Setup(o, loc, s->health, s->delay, s->xb8, s->attackers, s->targets, s->breaking, s->hit_entity_id, s->x60, self->names + s->name);
+    Ent_INANIMATE_OBJECT_Setup(o, loc, s->health, s->delay, s->unread_b8, s->attackers, s->targets, s->breaking, s->hit_entity_id, s->unread_60, self->names + s->name);
     if (s->round != 0) Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(o, s->width, s->from_angle, s->to_angle);
     else Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(o, s->width, s->length, s->sides);
     return o;
