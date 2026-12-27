@@ -1,4 +1,5 @@
 /* CameraFollow_UpdateFollowPoint @ 80148a10 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+#include "include/shared/camera_focus.h"
 typedef float f32; typedef unsigned char u8;
 struct V4 { f32 x, y, z, w; };
 struct CF {
@@ -14,7 +15,19 @@ void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *, f32, V4 *, f32 *, V4 *
 void CameraFollow_update_predicted_point(CF *, f32);
 }
 static inline bool Dbg() { return D_80478c18.b || D_80478c18.a; }
-extern "C" void fn_80148a10(CF *t) {
+class CameraFollow : public CameraFocus {    /* its class table, 80323820, is written with this source */
+public:
+    virtual void Update();                                                                        /* 80148a10 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 801488dc */
+    virtual Vec4 *GetRawTargetPoint();                                                            /* 80148fa4 */
+    virtual Vec4 *GetLastTargetPoint();                                                           /* 80148fac */
+    virtual Vec4 *GetPredictedTargetPoint();                                                      /* 80148fb4 */
+    virtual float GetPredictionTime();                                                            /* 80148fbc */
+    virtual int IsTargetStill(float range);                                                       /* 80148fcc */
+    virtual int IsSpringMoving();                                                                 /* 80148fc4 */
+};
+void CameraFollow::Update() {
+    CF *t = (CF *)this;
     f32 p[5];
     V4 out;
     u8 same;

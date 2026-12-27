@@ -4,7 +4,7 @@
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { char p0[0x98]; S90 block; } LeashEye;
 void Spring_SetLevel(S90 *, s32);
-void LeashEye_StartSpring(LeashEye *camera, const V4 *pos) {
+void StartSpring__8LeashEyeFRC4Vec4(LeashEye *camera, const V4 *pos) {
     camera->block.initialised = 1;
     camera->block.last_moved = 0;
     camera->block.prev_target[0] = pos->x;

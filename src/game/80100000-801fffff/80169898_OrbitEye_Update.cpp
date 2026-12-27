@@ -8,6 +8,7 @@
    (fix for PC port: set w) */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/eye_control.h"
 
 struct Vec4 {
     f32 x, y, z, w;
@@ -21,7 +22,14 @@ struct Object { char p0[0x24]; Vec4 orbit_pos; };
 u8 D_80479086;
 f32 D_80479088;
 
-extern "C" void OrbitEye_Update(Object *o, const Vec4 *from, Vec4 *out) {
+class OrbitEye : public EyeControl {    /* its class table, 80325368, is written with this source */
+public:
+    virtual void Update(const FocusPoint &from, Vec4 *out);                                       /* 80169898 */
+    virtual void SetEye(const Vec4 &eye, const FocusPoint &focus, float distance);                /* 80169944 */
+};
+void OrbitEye::Update(const FocusPoint &from_, Vec4 *out) {
+    Object *o = (Object *)this;
+    const Vec4 *from = (const Vec4 *)&from_;
     if (D_80479086) {
         Vec4 difference = *from - o->orbit_pos;
         difference.Length();

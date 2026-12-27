@@ -1,6 +1,7 @@
 /* 80191df8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BallistaEye_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/eye_control.h"
 
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
@@ -68,10 +69,15 @@ struct O { char p[0x24]; Ballista3 *ballista; };
 extern "C" {
 extern u8 sda_m6aaa;
 extern f32 sda_m6aa8;
-void BallistaEye_Update(O *o, int u, V4 *out);
 }
-void BallistaEye_Update(O *o, int u, V4 *out)
-{
+class BallistaEye : public EyeControl {    /* its class table, 8032e638, is written with this source */
+public:
+    virtual void Update(const FocusPoint &from, Vec4 *out);                                       /* 80191df8 */
+    virtual void SetEye(const Vec4 &eye, const FocusPoint &focus, float distance);                /* 80191fac */
+};
+void BallistaEye::Update(const FocusPoint &from, Vec4 *out_) {
+    O *o = (O *)this;
+    V4 *out = (V4 *)out_;
     if (sda_m6aaa != 0) {
         Ballista3 *p = o->ballista;
         f32 w;   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f0, 0xc(r5), f0 never written; fix for PC port) */

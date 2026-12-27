@@ -12,8 +12,8 @@ extern "C" void *sda_m7538;
 extern "C" V4 CameraProbe_MoveOneUnit(A *, void *, const V4 *, int);
 extern "C" u8 Grid_RayFarthestHit(void *, const V4 *, V4 *, H *, void *, float);
 static inline bool ray(A *a, const V4 *p, float tx, float ty, float tz, H *h) { V4 d(tx - p->x, ty - p->y, tz - p->z); return Grid_RayFarthestHit(sda_m7538, p, &d, h, 0, a->radius) != 0; }
-extern "C" bool FollowProbe_TraceToPoint(A *a, const V4 *p, void *b, V4 *out, V4 *nrm);
-bool FollowProbe_TraceToPoint(A *a, const V4 *p, void *b, V4 *out, V4 *nrm) {
+extern "C" bool TraceToPoint__11FollowProbeFRC4Vec4RC10FocusPointP4Vec4P4Vec4(A *a, const V4 *p, void *b, V4 *out, V4 *nrm);
+bool TraceToPoint__11FollowProbeFRC4Vec4RC10FocusPointP4Vec4P4Vec4(A *a, const V4 *p, void *b, V4 *out, V4 *nrm) {
     V4 t;
     H h;
     bool hit;

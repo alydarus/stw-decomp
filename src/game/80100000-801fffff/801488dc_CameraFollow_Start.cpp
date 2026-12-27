@@ -24,11 +24,17 @@ float CameraFocus_GetTargetHeight(CameraFollow *);
 void CameraDeadZone_Reset(void *, V4 *, float);
 }
 
-struct CameraFollow {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(float);
+#include "include/shared/camera_focus.h"
+class CameraFollow : public CameraFocus {    /* class table 80323820 */
+public:
+    virtual void Update();                                                                        /* 80148a10 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 801488dc */
+    virtual Vec4 *GetRawTargetPoint();                                                            /* 80148fa4 */
+    virtual Vec4 *GetLastTargetPoint();                                                           /* 80148fac */
+    virtual Vec4 *GetPredictedTargetPoint();                                                      /* 80148fb4 */
+    virtual float GetPredictionTime();                                                            /* 80148fbc */
+    virtual int IsTargetStill(float range);                                                       /* 80148fcc */
+    virtual int IsSpringMoving();                                                                 /* 80148fc4 */
 
     V4 x4;
     float x14;
@@ -43,16 +49,15 @@ struct CameraFollow {
     V4 xb4;
     float xc4;
 
-    void Start(void *target, float f);
 };
 
-void CameraFollow::Start(void *target, float f) {
+void CameraFollow::Start(Entity *target, const Vec4 &, float f) {
     x24 = V4(0.0f, 2.25f, 0.0f);
     CameraFocus_SetTarget(this, target);
     fn_80163a2c(this, &x4);
     xb4 = x4c = x3c = x4;
     xc4 = 0.0f;
-    v3(f);
+    SetFov(f);
     x90.x0 = 1;
     x90.x1 = 0;
     x90.x4 = x4;

@@ -2,7 +2,7 @@
 /* Virtual function: +0x74 of the class table 80331db0. */
 #include "match/ctx.h"
 #include "match/camera_orbit.h"
-void LeashEye_StopTurn(CameraOrbit *self) {
+void StopTurn__8LeashEyeFv(CameraOrbit *self) {
     self->turn_dir = 0;
     self->turn_step = 1000.0f;
     self->turn_left = 0.0f;

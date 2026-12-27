@@ -2,4 +2,4 @@
 /* Virtual function: +0x18 of the class table 80331db0. */
 #include "match/ctx.h"
 #include "match/camera_orbit.h"
-f32 LeashEye_GetArmDistance(CameraOrbit *self) { return self->arm.dist; }
+f32 GetArmDistance__8LeashEyeFv(CameraOrbit *self) { return self->arm.dist; }

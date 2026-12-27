@@ -62,7 +62,7 @@ static inline V3 mul(const V3 &a, float k) { V3 r; r.x = a.x * k; r.y = a.y * k;
 static inline V3 add(const V3 &a, const V3 &b) { V3 r; r.x = a.x + b.x; r.y = a.y + b.y; r.z = a.z + b.z; return r; }
 static inline void mulp(V3 *r, V4 *a, float k) { r->x = a->x * k; r->y = a->y * k; r->z = a->z * k; }
 static inline void cp(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-extern "C" void RailEye_SetShot(O *o, const D *d) {
+extern "C" void SetShot__7RailEyeFPC10CameraShot(O *o, const D *d) {
     float w;
     cp(&o->rail_start, EntityManager_get_entity_mapped(D_8035b330, d->rail_start)->pos());
     cp(&o->rail_end, EntityManager_get_entity_mapped(D_8035b330, d->rail_end)->pos());

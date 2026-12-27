@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 extern u8 CameraProbe_TracePoint(void *, V3 *, void *, V4 *);
-u8 FollowProbe_IsWayClear(void *a, V3 *b, void *c, float r) {
+u8 IsWayClear__11FollowProbeFRC4Vec4RC10FocusPointf(void *a, V3 *b, void *c, float r) {
     V4 out;
     u8 res = 1;
     if (CameraProbe_TracePoint(a, b, c, &out)) {

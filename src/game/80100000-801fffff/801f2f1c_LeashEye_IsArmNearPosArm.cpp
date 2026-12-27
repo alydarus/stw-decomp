@@ -4,7 +4,7 @@
 typedef struct { f32 x, y, z, w; } Vec4;
 #include "match/camera_orbit.h"
 static inline bool Near(f32 value, f32 target, f32 range) { return value <= target + range && target - range <= value; }
-extern "C" int LeashEye_IsArmNearPosArm(CameraOrbit *self, f32 range) {
+extern "C" int IsArmNearPosArm__8LeashEyeFf(CameraOrbit *self, f32 range) {
     if (Near(self->arm.dist, self->pos_arm.dist, range) && Near(self->arm.height, self->pos_arm.height, range)) return 1;
     return 0;
 }

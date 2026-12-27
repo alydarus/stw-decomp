@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-u8 FollowProbe_WasBlocked(FollowProbe *p) {
+u8 WasBlocked__11FollowProbeFv(FollowProbe *p) {
     return p->was_blocked;
 }

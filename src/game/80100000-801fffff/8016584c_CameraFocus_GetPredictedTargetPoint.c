@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-void *CameraFocus_GetPredictedTargetPoint(CameraFocus *p) {
+void *GetPredictedTargetPoint__11CameraFocusFv(CameraFocus *p) {
     return &p->point;
 }

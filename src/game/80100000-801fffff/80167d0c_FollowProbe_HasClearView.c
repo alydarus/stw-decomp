@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-u8 FollowProbe_HasClearView(FollowProbe *p) {
+u8 HasClearView__11FollowProbeFv(FollowProbe *p) {
     return p->has_clear_view;
 }

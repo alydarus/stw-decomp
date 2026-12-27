@@ -4,7 +4,7 @@
 
 #include "match/camera_state.h"
 
-u8 CameraFollow_IsTargetStill(CameraFollow *o, f32 r) {
+u8 IsTargetStill__12CameraFollowFf(CameraFollow *o, f32 r) {
     if (o->last_target_point.x < o->target_point.x - r || o->last_target_point.x > o->target_point.x + r) return 0;
     if (o->last_target_point.y < o->target_point.y - r || o->last_target_point.y > o->target_point.y + r) return 0;
     if (o->last_target_point.z < o->target_point.z - r || o->last_target_point.z > o->target_point.z + r) return 0;

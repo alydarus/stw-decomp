@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-void *CameraFocus_GetRawTargetPoint(CameraFocus *p) {
+void *GetRawTargetPoint__11CameraFocusFv(CameraFocus *p) {
     return &p->point;
 }

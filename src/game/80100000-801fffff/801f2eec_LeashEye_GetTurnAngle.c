@@ -2,4 +2,4 @@
 /* Virtual function: +0x48 of the class table 80331db0. */
 #include "match/ctx.h"
 #include "match/camera_orbit.h"
-f32 LeashEye_GetTurnAngle(CameraOrbit *self) { return self->turn_left; }
+f32 GetTurnAngle__8LeashEyeFv(CameraOrbit *self) { return self->turn_left; }

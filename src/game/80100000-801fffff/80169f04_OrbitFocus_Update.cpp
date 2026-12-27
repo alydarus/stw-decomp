@@ -1,6 +1,7 @@
 /* 80169f04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OrbitFocus_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/camera_focus.h"
 
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -14,7 +15,7 @@ struct V4 {
     void RotY(f32 a) { f32 c = cosf(a); f32 s = sinf(a); f32 ox = x; x = ox * c + z * s; z = ox * -s + z * c; }
 };
 struct Pad { char p0[4]; f32 zoom; char p8[4]; f32 pitch, yaw; };
-struct OrbitFocus {
+struct OrbitFocusData {
     char p0[4];
     V4 pos;
     char p14[4];
@@ -32,7 +33,14 @@ inline f32 WrapAngle(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f)
 inline f32 Deadzone(f32 t, f32 k) { if (t > 0.0f) t += k; else t -= k; return t; }
 
 // Orbit camera update from pad input: zoom, yaw and pitch, then place the camera around its target.
-extern "C" void OrbitFocus_Update(OrbitFocus *c) {
+class OrbitFocus : public CameraFocus {    /* its class table, 80325510, is written with this source */
+public:
+    virtual void Update();                                                                        /* 80169f04 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016a390 */
+    virtual void StartOrbit(float fov, float min_distance, float max_distance, V4 *eye, V3 *direction);/* 80169cb4 */
+};
+void OrbitFocus::Update() {
+    OrbitFocusData *c = (OrbitFocusData *)this;
     Pad *in = ActiveCharacters_GetPlayerStick(D_80358f58);
     if (in->zoom > 0.005f || in->zoom < -0.005f) {
         c->dist -= CameraStick_CubicCurve(in->zoom, 8.0f);

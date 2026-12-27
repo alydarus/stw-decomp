@@ -1,7 +1,9 @@
 /* 8016b9e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RailFocus_Update */
 #include "match/ctx.h"
+#include "include/shared/camera_focus.h"
+extern "C" {
 typedef unsigned char u8;
-typedef struct { float x, y, z, w; } V4;
+struct V4 { float x, y, z, w; };
 typedef struct { char p[0x10]; float yaw; char p14[0xc]; } BUF;
 typedef struct { char p[4]; V4 point; float yaw; char p18[0x3c - 0x18]; char spring[0x24]; char dead_zone[4]; } O;
 extern void fn_80163a2c(O *, BUF *);
@@ -13,7 +15,14 @@ static inline u8 within(V4 *a, V4 *b, float e) {
     if (b->z < a->z - e || b->z > a->z + e) return 0;
     return 1;
 }
-void RailFocus_Update(O *o) {
+}
+class RailFocus : public CameraFocus {    /* its class table, 803256f0, is written with this source */
+public:
+    virtual void Update();                                                                        /* 8016b9e8 */
+    virtual void Start(Entity *target, const Vec4 &offset, float fov);                            /* 8016bae8 */
+};
+void RailFocus::Update() {
+    O *o = (O *)this;
     V4 out;
     BUF buf;
     fn_80163a2c(o, &buf);

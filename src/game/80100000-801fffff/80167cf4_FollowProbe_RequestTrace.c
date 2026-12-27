@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-void FollowProbe_RequestTrace(FollowProbe *p, int a) {
+void RequestTrace__11FollowProbeFi(FollowProbe *p, int a) {
     p->trace_requested = a;
 }

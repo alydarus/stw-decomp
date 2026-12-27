@@ -4,6 +4,6 @@
 
 #include "match/camera_state.h"
 
-f32 CameraFocus_GetFov(CameraFocus *p) {
+f32 GetFov__11CameraFocusFv(CameraFocus *p) {
     return p->fov;
 }

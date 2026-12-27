@@ -4,7 +4,7 @@
 
 #include "match/camera_state.h"
 
-void FollowProbe_Reset(FollowProbe *p) {
+void Reset__11FollowProbeFv(FollowProbe *p) {
     p->search_state = 1;
     p->side = 1;
     p->minus_turns = 0;
