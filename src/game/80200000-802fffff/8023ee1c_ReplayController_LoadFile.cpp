@@ -154,3 +154,8 @@ extern "C" u8 ReplayController_LoadFile(O *o) {
     }
     return 1;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[1] = {
+    ".val",
+};

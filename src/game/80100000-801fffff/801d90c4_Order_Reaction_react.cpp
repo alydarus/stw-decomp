@@ -266,3 +266,10 @@ SAME_LAYOUT(Stats, AT(Stats, arrow_block_skill, Shared_BattleStats, arrow_block_
 SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) &&
     AT(Character, stats, Shared_Character, health.stats) && AT(Character, f352, Shared_Character, health.flags42) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, combat_mgr, Shared_Character, combat_mgr));
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

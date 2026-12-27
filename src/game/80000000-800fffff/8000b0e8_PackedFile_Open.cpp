@@ -277,3 +277,8 @@ u8 PackedFile::Open(const u16 *wname) {
     x0->buffered += end - beg;
     return 1;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[2] = {
+    "a+b", "wb",
+};

@@ -70,3 +70,8 @@ BeowulfTacticalModule::BeowulfTacticalModule(CombatManager *a, Character *b, Tar
     }
     D_80448BC0.f.b1 = 1;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[1] = {
+    "Failed to put a fire ball into beowulfs hand.... skipping",
+};

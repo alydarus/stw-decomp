@@ -90,3 +90,10 @@ extern "C" void Ent_GENERIC_CHAT_MANAGER_play_end(Ent_GENERIC_CHAT_MANAGER *chat
         chat->state = 0;
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

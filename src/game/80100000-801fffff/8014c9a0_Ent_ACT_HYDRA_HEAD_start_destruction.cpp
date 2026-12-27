@@ -86,3 +86,14 @@ void Ent_ACT_HYDRA_HEAD_start_destruction(O *o) {
     r2 = EntityManager_find_by_name(&D_8035b330, "_MM_Cutscene_L07C", 1);
     if (r2 && !((EntityCalls *)r1)->v52()) EntityManager_trigger(&D_8035b330, r2->uid, o);
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[43] = {
+    "HHA_NO_MODE_SET", "HHA_RECALC", "HHA_IDLE", "HHA_TAKE_DAMAGE", "HHA_STATIC", "HHA_FRAZZLE", "HHA_WRITHE",
+    "HHA_HIDE_WAITING", "HHA_HIDE", "HHA_DUCK", "HHA_TAKE_A_HIT_NEXT_FRAME", "HHA_EMERGING", "HHA_EMERGE_FORCED",
+    "HHA_EMERGE_REQUESTED", "HHA_ATTACK", "HMA_BREATH_ATTACK", "HHA_EMERGING_HEADLESS", "HHA_REGROWING_HEAD",
+    "HHA_REGROWN", "HHA_EXPLODING", "HHA_DEAD", "NUM_HEAD_ACTIONS", "????", ".toggle", ".reset", ".minus", ".pf_on",
+    ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off", ".ladder_up", ".ladder_down", ".limit_up",
+    ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove", ".unreachable_on", ".unreachable_off",
+    ".open", ".close",
+};

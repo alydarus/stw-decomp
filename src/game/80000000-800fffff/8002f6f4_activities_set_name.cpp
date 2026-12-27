@@ -33,3 +33,11 @@ extern "C" void fn_8002f6f4(NamedOrder *o, const char *name) {
     strcpy(o->name, name);
     Sound_BuildEffectList(name, &o->script, 0);
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[21] = {
+    "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", ".toggle",
+    ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off", ".ladder_up",
+    ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

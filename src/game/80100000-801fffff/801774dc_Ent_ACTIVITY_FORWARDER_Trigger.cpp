@@ -76,3 +76,8 @@ extern "C" void Trigger__22Ent_ACTIVITY_FORWARDERFP15EntityInterface(T8032c850 *
         }
     }
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[1] = {
+    "GC_HW2_Release_Prefix.h",
+};

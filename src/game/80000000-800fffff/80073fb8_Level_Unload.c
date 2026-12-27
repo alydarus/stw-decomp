@@ -194,3 +194,16 @@ void Level_Unload(Level *level)
   Memory_PrintReport();
 }
 
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[27] = {
+    "Alliance group %s: num active %d, limit %d\n", "Alliance group %s: num active %d\n",
+    "Chars: %d live + %d dead = %d (<= %d) [built %d]", "chr: %s: %s", "yes", "no",
+    "Health: %d/%d, laying: %s. BM: %s  in_air: %d", "Dead: %d, Dying: %d, expect rsrct: %d, has been dying: %d",
+    " - ", "tgt: '%s'. tctl %d. nohit: %d, muller: %d(%d) ", "<NO COMBAT MANAGER> nohit: %d, muller: %d(%d) ",
+    "alli: %d, tgtble: %d.  Attackers: %d, registered: %d, effective: %d", "Anim: %s, file: %s",
+    "Anim file: NOT_FOUND????", "Activity: '%s' ", "DEAD", "type: %s  material: %s  normal: x)%.2f y)%.2f z)%.2f",
+    "0", "1", "pf_id:%d model_id:%d off:%s fence:%s los:%s cam:%s", "TERRAIN  normal: x)%.2f y)%.2f z)%.2f",
+    "pf_id:MODEL_ID_TERRAIN model_id:MODEL_ID_TERRAIN off:0 fence:0 los:0 cam:0", "not valid",
+    "cam (x)%3.2f (y)%3.2f (z)%3.2f (fov)%3.2f %s", "cam (x)%3.2f (y)%3.2f (z)%3.2f (fov)%3.2f",
+    "box (x)%3.2f (y)%3.2f (z)%3.2f  chr (%.2f, %.2f, %.2f)  ", "box (x)%3.2f (y)%3.2f (z)%3.2f  chr ( - - - )  ",
+};

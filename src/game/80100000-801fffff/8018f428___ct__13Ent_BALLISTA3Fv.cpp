@@ -44,3 +44,10 @@ Ent_BALLISTA3::Ent_BALLISTA3() : xcc(0), xd0(0), xd8(0), xdc(0), xe4(0), xfc(0) 
 
 #include "match/as_ent_classes.h"
 SAME_SIZE(Ent_BALLISTA3, Shared_Ent_BALLISTA3);
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

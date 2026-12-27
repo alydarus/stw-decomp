@@ -33,3 +33,10 @@ Ent_SHRINE::Ent_SHRINE() : x58(0), x5c(0) {
     x4c = new (D_8033bf90, "GC_HW2_Release_Prefix.h", 0x33, 4) Order_PrayAtShrine(this);
     x50 = -1;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

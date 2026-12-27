@@ -144,3 +144,8 @@ extern "C" void EntityManager_reset(EntityManager *m) {
     m->frames = 0;
     SceneLightingState_Reset(D_803d837c);
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[2] = {
+    "globals", "fe_load",
+};

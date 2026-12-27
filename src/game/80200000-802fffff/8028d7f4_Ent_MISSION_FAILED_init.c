@@ -18,3 +18,10 @@ void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *e, const char *text, void *unus
     Sound_BuildEffectList("MISSION_FAILED", &e->effect, 0);
     fn_8015f5c4(&e->effect, "MISSION_FAILED");
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[20] = {
+    ".toggle", ".reset", ".minus", ".pf_on", ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off",
+    ".ladder_up", ".ladder_down", ".limit_up", ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove",
+    ".unreachable_on", ".unreachable_off", ".open", ".close",
+};

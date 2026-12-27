@@ -85,3 +85,8 @@ int TextManager::LoadFont(const char *name, u32 idx, bool localised)
     if (replace) return idx;
     return fontCount++;
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[1] = {
+    " ",
+};

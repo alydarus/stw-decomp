@@ -54,3 +54,10 @@ Ent_RADAR_DOTS::Ent_RADAR_DOTS(int *src, u8 a, u8 n, bool flag, void *h) : b20(a
     b40 = flag;
 }
 
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[24] = {
+    "radar pulse times", "radar pulse timers", "radar pulse targets", ".toggle", ".reset", ".minus", ".pf_on",
+    ".pf_off", ".pf_ab", ".pf_ba", ".ladder_on", ".ladder_off", ".ladder_up", ".ladder_down", ".limit_up",
+    ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove", ".unreachable_on", ".unreachable_off",
+    ".open", ".close", "GC_HW2_Release_Prefix.h",
+};

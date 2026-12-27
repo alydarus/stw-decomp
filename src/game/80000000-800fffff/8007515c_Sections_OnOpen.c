@@ -35,3 +35,11 @@ void Sections_OnOpen(O *o, u8 f) {
     }
     fn_80269184();
 }
+
+/* the texts at the end of the pool of this unit; no function of the program reads them */
+static const char *unreadText[4] = {
+    "Memory check on close\n",
+    "Memory leak! Some memory has not been freed during closedown. Mem at startup = %s, mem at closedown = %s - Gil\n",
+    "ps2malloc detailed report follows:\n",
+    "The game is now in an infinite loop waiting for you to break into it and start tracking down the memory leak ;-)\n",
+};
