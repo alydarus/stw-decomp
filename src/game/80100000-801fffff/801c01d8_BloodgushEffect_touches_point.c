@@ -15,6 +15,6 @@ typedef struct { f32 x, y, z; } V3;
 
 u8 Bloodgush_touches_point(Item *, V3 *, f32);
 
-u8 BloodgushEffect_touches_point(Pool *pool, s32 index, V3 *point, f32 radius) {
+u8 TouchesSphere__13BloodgushPoolFiPC2V4f(Pool *pool, s32 index, V3 *point, f32 radius) {
     return Bloodgush_touches_point(&pool->base[index], point, radius);
 }

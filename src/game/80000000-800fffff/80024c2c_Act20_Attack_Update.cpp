@@ -83,7 +83,7 @@ void Act20_Attack_StartLinkedAnim(Attack *);
 void Tactics_ClearMullerCounts(Stats **);
 }
 
-extern "C" void Act20_Attack_Update(Attack *a)
+extern "C" void Update__12Act20_AttackFv(Attack *a)
 {
     if (a->tgt && a->tgtId != a->tgt->uid) a->tgt = 0;
     if (a->knock) UpdateHitFreeze__11Actb7_ThrowFv(a);

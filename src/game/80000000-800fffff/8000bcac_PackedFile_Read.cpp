@@ -33,8 +33,8 @@ struct FileRecord {
 extern "C" u32 MinIntRef(const u32 *, const u32 *);
 extern "C" u32 File_ReadUnaligned(char *, u32, FileRecord *);
 extern "C" void CopyBytes(char *, const char *, u32);
-extern "C" u32 PackedFile_Read(PackedFile *file, char *dst, u32 n);
-u32 PackedFile_Read(PackedFile *file, char *dst, u32 n) {
+extern "C" u32 Read__10PackedFileFPcUi(PackedFile *file, char *dst, u32 n);
+u32 Read__10PackedFileFPcUi(PackedFile *file, char *dst, u32 n) {
     FileRecord *record;
     PackedFile *pack;
     u32 position;

@@ -3,6 +3,8 @@
    returns the emitter to the pool at +0x1c) and swap-removes the entry from the active pointer list.
    The w word is written through a reference accessor of the emitter, as in 8024d398 (addi r0,i*16,0xc + lwzx/stwx
    in the DOL). The published source needed `opt_common_subs off`, a volatile reread of the count and casts. */
+#include "match/ctx.h"
+#include "include/shared/effect_pool.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -47,9 +49,12 @@ static inline void remove(S *p, int idx)
         }
     }
 }
-extern "C" void PriestessSteamPool_Stop(S *p, int idx);
-void PriestessSteamPool_Stop(S *p, int idx)
-{
+extern "C" void Stop__18PriestessSteamPoolFi(S *p, int idx);
+struct PriestessSteamPool : EffectPool {    /* its class table, 80342594, is written with this source */
+    virtual void Stop(int index);                                 /* 802935c8 */
+};
+void PriestessSteamPool::Stop(int idx) {
+    S *p = (S *)this;
     release(&p->ents[idx], p->pages);
     remove(p, idx);
 }

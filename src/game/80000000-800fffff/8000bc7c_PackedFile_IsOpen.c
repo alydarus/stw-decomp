@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { char p[0x34]; u32 length; char p38[0x14]; void *pack; } Obj;
-int PackedFile_IsOpen(Obj **pp) {
+int IsOpen__10PackedFileFv(Obj **pp) {
     Obj *o = *pp;
     return o != 0 && (o->length != 0 || o->pack != 0);
 }

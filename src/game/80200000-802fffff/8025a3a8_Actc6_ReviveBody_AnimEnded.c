@@ -16,7 +16,7 @@ static inline void setState(Character *p, int s) {
     { f32 e = 0.05f * (f32)p->anim.loop_end_frame; p->anim.loop_length = e - p->anim.loop_start; }
     MatrixBlock_StartClip(&p->anim, &p->anim);
 }
-void Actc6_ReviveBody_AnimEnded(Actc6_ReviveBody *s) {
+void AnimEnded__16Actc6_ReviveBodyFv(Actc6_ReviveBody *s) {
     Character *p;
     if (s->loops) {
         p = s->base.owner;

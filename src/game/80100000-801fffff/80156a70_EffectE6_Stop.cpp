@@ -42,7 +42,7 @@ static inline bool Valid(FxHandle2D *s) {
     }
     return ok;
 }
-extern "C" void EffectE6_Stop(C_80324fe4 *o) {
+extern "C" void Stop__8EffectE6Fv(C_80324fe4 *o) {
     if (Valid(&o->sound)) FxHandle2D_stop(&o->sound);
     if (o->next) o->next->Stop();
 }

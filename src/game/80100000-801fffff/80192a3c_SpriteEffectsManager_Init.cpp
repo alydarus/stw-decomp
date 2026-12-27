@@ -12,6 +12,7 @@
    owner and list are the names 80199a60 gives the two pointers it stores behind the 33 keys of this argument. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/effect_pool.h"
 
 /* SpriteEffectsManager_Init: builds the particle-effect managers named in the level's key table (one slot per effect type).
    Xbox partner: 0x16ab30 (one pointer argument, ret 4), called at 0x135cd9; its constructor is 0x16aa60. Case 0's library
@@ -72,65 +73,150 @@ struct ME { int a, b, c, d; u8 f; char p11[7]; int e, g, h, i, j;
 struct MF { int a, b, c; u8 f; char pd[0xf]; int d, e, g; char p28[8]; int h, i;
     MF() { a = 0; b = 0; c = 0; d = 0; e = 0; g = 0; f = 0; i = 0; h = 0; } };
 
-struct Fx { Fx() {} virtual void Update(); };
-struct E00 : Fx { int x4, x8, xc; MF m; E00() {} virtual void Update(); };
-struct E01 : Fx { int x4; MA m; char p2c[0x20]; E01() { } virtual void Update(); };
-struct E02 : Fx { int x4; MA m; char p2c[0x20]; E02() { } virtual void Update(); };
-struct E03 : Fx { int x4; MA m; char p2c[0x20]; E03() { } virtual void Update(); };
-struct E04 : Fx { int x4; MA m; char p2c[0x3c]; int x68; E04() { x68 = 0;} virtual void Update(); };
-struct E05 : Fx { int x4; int x8; int xc; int x10; ME m; char p40[0x1c]; E05() { } virtual void Update(); };
-struct E06 : Fx { int x4; MA m; char p2c[0x20]; E06() { } virtual void Update(); };
-struct E07 : Fx { int x4; MA m; char p2c[0x20]; E07() { } virtual void Update(); };
-struct E08 : Fx { int x4; MA m; char p2c[0x3c]; int x68; E08() { x68 = 0;} virtual void Update(); };
-struct E09 : Fx { int x4; MA m; char p2c[0x20]; E09() { } virtual void Update(); };
-struct E10 : Fx { int x4; int x8; MA m; char p30[0x20]; E10() { } virtual void Update(); };
-struct E11 : Fx { int x4; MA m; char p2c[0x20]; E11() { } virtual void Update(); };
-struct E12 : Fx { int x4; int x8; MA m; char p30[0x80]; E12() { } virtual void Update(); };
-struct E14 : Fx { int x4; int x8; MA m; char p30[0x38]; E14() { } virtual void Update(); };
-struct E16 : Fx { int x4; int x8; MD m; char p30[0x1c]; E16() { } virtual void Update(); };
-struct E17 : Fx { int x4; MA m; char p2c[0x20]; E17() { } virtual void Update(); };
-struct E19 : Fx { int x4; MC m; char p2c[0x1c]; E19() { } virtual void Update(); };
-struct E20 : Fx { int x4; MC m; char p2c[0x1c]; E20() { } virtual void Update(); };
-struct E22 : Fx { int x4; MC m; char p2c[0x1c]; E22() { } virtual void Update(); };
-struct E24 : Fx { int x4; int x8; int xc; MD m; char p34[0x9f4]; E24() { } virtual void Update(); };
-struct E25 : Fx { int x4; MA m; char p2c[0x20]; E25() { } virtual void Update(); };
-struct E26 : Fx { int x4; MC m; char p2c[0x1c]; E26() { } virtual void Update(); };
-struct E27 : Fx { int x4; MC m; char p2c[0x1c]; E27() { } virtual void Update(); };
-struct E28 : Fx { int x4; MA m; char p2c[0x3c]; E28() { } virtual void Update(); };
+struct SampledEffectPool : EffectPool { int x4, x8, xc; MF m; SampledEffectPool() {}
+    virtual void vm2();                                           /* 801a8208 */
+    virtual void vm3();                                           /* 801a820c */
+    virtual void StopEmitting(int index);                         /* 801a53c4 */
+    virtual void Stop(int index);                                 /* 801a5400 */
+};
+struct DustEffects : EffectPool { int x4; MA m; char p2c[0x20]; DustEffects() { }
+    virtual void Stop(int index);                                 /* 800b9b48 */
+};
+struct PowerdustPool : EffectPool { int x4; MA m; char p2c[0x20]; PowerdustPool() { }
+    virtual void Stop(int index);                                 /* 80288cfc */
+};
+struct MagicDustPool : EffectPool { int x4; MA m; char p2c[0x20]; MagicDustPool() { }
+    virtual void Stop(int index);                                 /* 802203b0 */
+};
+struct DeathfogPool : EffectPool { int x4; MA m; char p2c[0x3c]; int x68; DeathfogPool() { x68 = 0;}
+    virtual void StopEmitting(int index);                         /* 80208cac */
+    virtual void Stop(int index);                                 /* 80208cec */
+};
+struct PickupPool : EffectPool { int x4; int x8; int xc; int x10; ME m; char p40[0x1c]; PickupPool() { }
+    virtual void Stop(int index);                                 /* 801a1fc4 */
+    virtual void AttachTrail(int index);                          /* 801a1e6c */
+    virtual void DetachTrail(int index);                          /* 801a1ef8 */
+};
+struct TorchEffects : EffectPool { int x4; MA m; char p2c[0x20]; TorchEffects() { }
+    virtual void Stop(int index);                                 /* 800dd1c0 */
+};
+struct ImpactPool : EffectPool { int x4; MA m; char p2c[0x20]; ImpactPool() { }
+    virtual void Stop(int index);                                 /* 8019d6cc */
+};
+struct SparkEffects : EffectPool { int x4; MA m; char p2c[0x3c]; int x68; SparkEffects() { x68 = 0;}
+    virtual void StopEmitting(int index);                         /* 801fe5f4 */
+    virtual void Stop(int index);                                 /* 801fe548 */
+};
+struct FlashPool : EffectPool { int x4; MA m; char p2c[0x20]; FlashPool() { }
+    virtual void Stop(int index);                                 /* 8020eb58 */
+};
+struct GassedPool : EffectPool { int x4; int x8; MA m; char p30[0x20]; GassedPool() { }
+    virtual void vm2();                                           /* 8024a0a8 */
+    virtual void vm3();                                           /* 8024a0ac */
+    virtual void StopEmitting(int index);                         /* 80249c04 */
+    virtual void Stop(int index);                                 /* 80249c1c */
+};
+struct VaporisedPool : EffectPool { int x4; MA m; char p2c[0x20]; VaporisedPool() { }
+    virtual void Stop(int index);                                 /* 8027cbcc */
+};
+struct FireEffects : EffectPool { int x4; int x8; MA m; char p30[0x80]; FireEffects() { }
+    virtual void vm2();                                           /* 801fd250 */
+    virtual void vm3();                                           /* 801fd254 */
+    virtual void StopEmitting(int index);                         /* 801faae4 */
+    virtual void Stop(int index);                                 /* 801faafc */
+    virtual void Boost(int index, int, f32);                      /* 801fac28 */
+};
+struct FireballPool : EffectPool { int x4; int x8; MA m; char p30[0x38]; FireballPool() { }
+    virtual void StopEmitting(int index);                         /* 8019f438 */
+    virtual void Stop(int index);                                 /* 8019f44c */
+    virtual void SetPosition(int index, const V4 *position);      /* 8019f46c */
+};
+struct PriestessBallPool : EffectPool { int x4; int x8; MD m; char p30[0x1c]; PriestessBallPool() { }
+    virtual void StopEmitting(int index);                         /* 801a3448 */
+    virtual void Stop(int index);                                 /* 801a3428 */
+    virtual void SetPosition(int index, const V4 *position);      /* 801a3460 */
+};
+struct PriestessSteamPool : EffectPool { int x4; MA m; char p2c[0x20]; PriestessSteamPool() { }
+    virtual void Stop(int index);                                 /* 802935c8 */
+};
+struct FlamethrowerPool : EffectPool { int x4; MC m; char p2c[0x1c]; FlamethrowerPool() { }
+    virtual void StopEmitting(int index);                         /* 801c241c */
+    virtual void Stop(int index);                                 /* 801c23f0 */
+    virtual int TouchesSphere(int index, const V4 *point, f32 radius);/* 801c2434 */
+};
+struct LadonEffects : EffectPool { int x4; MC m; char p2c[0x1c]; LadonEffects() { }
+    virtual void StopEmitting(int index);                         /* 800e36a4 */
+    virtual void StartEmitting(int index);                        /* 800e36bc */
+    virtual void Stop(int index);                                 /* 800e35f8 */
+    virtual int TouchesSphere(int index, const V4 *point, f32 radius);/* 800e36d4 */
+};
+struct BloodgushPool : EffectPool { int x4; MC m; char p2c[0x1c]; BloodgushPool() { }
+    virtual void StopEmitting(int index);                         /* 801c01b8 */
+    virtual void Stop(int index);                                 /* 801c0198 */
+    virtual int TouchesSphere(int index, const V4 *point, f32 radius);/* 801c01d8 */
+};
+struct DirtPlumePool : EffectPool { int x4; int x8; int xc; MD m; char p34[0x9f4]; DirtPlumePool() { } };
+struct ShrinePool : EffectPool { int x4; MA m; char p2c[0x20]; ShrinePool() { }
+    virtual void StopEmitting(int index);                         /* 80225998 */
+    virtual void Stop(int index);                                 /* 802258ec */
+    virtual void SetStrength(int index, int strength);            /* 802259c4 */
+};
+struct CharacterBreathPool : EffectPool { int x4; MC m; char p2c[0x1c]; CharacterBreathPool() { }
+    virtual void StopEmitting(int index);                         /* 80245400 */
+    virtual void Stop(int index);                                 /* 80245334 */
+    virtual int TouchesSphere(int index, const V4 *point, f32 radius);/* 80245418 */
+};
+struct MinataurSnortPool : EffectPool { int x4; MC m; char p2c[0x1c]; MinataurSnortPool() { }
+    virtual void StopEmitting(int index);                         /* 80242560 */
+    virtual void Stop(int index);                                 /* 80242534 */
+};
+struct BangPool : EffectPool { int x4; MA m; char p2c[0x3c]; BangPool() { }
+    virtual void Stop(int index);                                 /* 8024c84c */
+};
 struct AresFirePool { AresFirePool(); char p[0x6c]; };  // ctor AresFirePool_ctor
-struct E30 : Fx { int x4; int x8; MA m; char p30[0x5c]; E30() { } virtual void Update(); };
-struct E31 : Fx { int x4; MC m; char p2c[0x1c]; E31() { } virtual void Update(); };
-struct E32 : Fx { int x4; MA m; char p2c[0x20]; int x4c; E32() { x4c = 0;} virtual void Update(); };
+struct CharacterFirePool : EffectPool { int x4; int x8; MA m; char p30[0x5c]; CharacterFirePool() { }
+    virtual void vm2();                                           /* 80278c64 */
+    virtual void vm3();                                           /* 80278c68 */
+    virtual void StopEmitting(int index);                         /* 802776fc */
+    virtual void Stop(int index);                                 /* 80277714 */
+    virtual void Pulse(int index, int, int);                      /* 80277734 */
+};
+struct HydrafirePool : EffectPool { int x4; MC m; char p2c[0x1c]; HydrafirePool() { }
+    virtual void StopEmitting(int index);                         /* 8027a6b0 */
+    virtual void Stop(int index);                                 /* 8027a684 */
+    virtual int TouchesSphere(int index, const V4 *point, f32 radius);/* 8027a6c8 */
+};
+struct LadonDecayPool : EffectPool { int x4; MA m; char p2c[0x20]; int x4c; LadonDecayPool() { x4c = 0;} };
 extern "C" {
-void SampledEffectPool_Init(E00 *o, u16 key, SampledEffectData *lib, struct D44 *d);
+void SampledEffectPool_Init(SampledEffectPool *o, u16 key, SampledEffectData *lib, struct D44 *d);
 void SpriteEffectsManager_ResetDebugTexts(struct SpriteEffectsManager *o);
-void DustEffects_Init(E01 *o, u16 key, const Cfg *cfg);
-void PowerdustPool_Init(E02 *o, u16 key, const Cfg *cfg);
-void MagicDustPool_Init(E03 *o, u16 key, const Cfg *cfg);
-void DeathfogPool_Init(E04 *o, u16 key, const Cfg *cfg);
-void PickupPool_Init(E05 *o, u16 key, const Cfg *cfg);
-void TorchEffects_Init(E06 *o, u16 key, const Cfg *cfg);
-void ImpactPool_Init(E07 *o, u16 key, const Cfg *cfg);
-void SparkEffects_init(E08 *o, u16 key, const Cfg *cfg);
-void FlashPool_Init(E09 *o, u16 key, const Cfg *cfg);
-void GassedPool_Init(E10 *o, u16 key, const Cfg *cfg);
-void VaporisedPool_Init(E11 *o, u16 key, const Cfg *cfg);
-void init__11FireEffectsFUsPC4List(E12 *o, u16 key, const Cfg *cfg);
-void FireballPool_Init(E14 *o, u32 key, const Cfg *cfg);
-void PriestessBallPool_Init(E16 *o, int key, const Cfg *cfg);
-void PriestessSteamPool_Init(E17 *o, u16 key, const Cfg *cfg);
-void FlamethrowerEffect_init(E19 *o, int key, const Cfg *cfg);
-void LadonEffects_Init(E20 *o, int key, const Cfg *cfg);
-void BloodgushEffect_init(E22 *o, int key, const Cfg *cfg);
-void DirtPlumePool_Init(E24 *o, int key, const Cfg *cfg);
-void ShrinePool_Init(E25 *o, u16 key, const Cfg *cfg);
-void CharacterBreathPool_Init(E26 *o, int key, const Cfg *cfg);
-void MinataurSnortPool_Init(E27 *o, int key, const Cfg *cfg);
-void BangPool_Init(E28 *o, u16 key, const Cfg *cfg);
+void DustEffects_Init(DustEffects *o, u16 key, const Cfg *cfg);
+void PowerdustPool_Init(PowerdustPool *o, u16 key, const Cfg *cfg);
+void MagicDustPool_Init(MagicDustPool *o, u16 key, const Cfg *cfg);
+void DeathfogPool_Init(DeathfogPool *o, u16 key, const Cfg *cfg);
+void PickupPool_Init(PickupPool *o, u16 key, const Cfg *cfg);
+void TorchEffects_Init(TorchEffects *o, u16 key, const Cfg *cfg);
+void ImpactPool_Init(ImpactPool *o, u16 key, const Cfg *cfg);
+void SparkEffects_init(SparkEffects *o, u16 key, const Cfg *cfg);
+void FlashPool_Init(FlashPool *o, u16 key, const Cfg *cfg);
+void GassedPool_Init(GassedPool *o, u16 key, const Cfg *cfg);
+void VaporisedPool_Init(VaporisedPool *o, u16 key, const Cfg *cfg);
+void init__11FireEffectsFUsPC4List(FireEffects *o, u16 key, const Cfg *cfg);
+void FireballPool_Init(FireballPool *o, u32 key, const Cfg *cfg);
+void PriestessBallPool_Init(PriestessBallPool *o, int key, const Cfg *cfg);
+void PriestessSteamPool_Init(PriestessSteamPool *o, u16 key, const Cfg *cfg);
+void FlamethrowerEffect_init(FlamethrowerPool *o, int key, const Cfg *cfg);
+void LadonEffects_Init(LadonEffects *o, int key, const Cfg *cfg);
+void BloodgushEffect_init(BloodgushPool *o, int key, const Cfg *cfg);
+void DirtPlumePool_Init(DirtPlumePool *o, int key, const Cfg *cfg);
+void ShrinePool_Init(ShrinePool *o, u16 key, const Cfg *cfg);
+void CharacterBreathPool_Init(CharacterBreathPool *o, int key, const Cfg *cfg);
+void MinataurSnortPool_Init(MinataurSnortPool *o, int key, const Cfg *cfg);
+void BangPool_Init(BangPool *o, u16 key, const Cfg *cfg);
 void AresFirePool_Init(AresFirePool *o, u16 key, const Cfg *cfg);
-void CharacterFirePool_Init(E30 *o, u16 key, const Cfg *cfg);
-void HydrafirePool_Init(E31 *o, int key, const Cfg *cfg);
-void LadonDecayPool_Init(E32 *o, u16 key, const Cfg *cfg);
+void CharacterFirePool_Init(CharacterFirePool *o, u16 key, const Cfg *cfg);
+void HydrafirePool_Init(HydrafirePool *o, int key, const Cfg *cfg);
+void LadonDecayPool_Init(LadonDecayPool *o, u16 key, const Cfg *cfg);
 }
 
 struct D44 { char p0[0x14]; Cfg cfg; };
@@ -142,11 +228,11 @@ struct SpriteEffectsManager {
     int slot[500];
     char effect[0x1f4c - 0x7dc];    /* 500 of 0xc bytes */
     SampledEffectData *sampledData;
-    E00 *sample;
-    E01 *dust; E02 *powerdust; E03 *magicDust; E04 *deathfog; E05 *pickup; E06 *torch; E07 *impact;
-    E10 *gassed; E11 *vaporised; E12 *fire; E14 *fireball; E16 *priestessBall; E17 *priestessSteam; E19 *flamethrower; E20 *ladon;
-    E22 *bloodgush; E24 *dirtPlume; E08 *sparks; E09 *flash; E25 *shrine; E26 *characterBreath; E27 *minataurSnort; E28 *bang;
-    AresFirePool *aresFire; E30 *characterFire; E31 *hydrafire; E32 *ladonDecay;
+    SampledEffectPool *sample;
+    DustEffects *dust; PowerdustPool *powerdust; MagicDustPool *magicDust; DeathfogPool *deathfog; PickupPool *pickup; TorchEffects *torch; ImpactPool *impact;
+    GassedPool *gassed; VaporisedPool *vaporised; FireEffects *fire; FireballPool *fireball; PriestessBallPool *priestessBall; PriestessSteamPool *priestessSteam; FlamethrowerPool *flamethrower; LadonEffects *ladon;
+    BloodgushPool *bloodgush; DirtPlumePool *dirtPlume; SparkEffects *sparks; FlashPool *flash; ShrinePool *shrine; CharacterBreathPool *characterBreath; MinataurSnortPool *minataurSnort; BangPool *bang;
+    AresFirePool *aresFire; CharacterFirePool *characterFire; HydrafirePool *hydrafire; LadonDecayPool *ladonDecay;
     int memoryForSamples, sampleMemory, dustMemory, powerdustMemory, magicDustMemory, deathfogMemory, pickupMemory, torchMemory, impactMemory, sparksMemory, flashMemory, shrineMemory, gassedMemory;
     int vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory, ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory;
     int hydrafireMemory, ladonDecayMemory, characterFireMemory;
@@ -190,60 +276,60 @@ extern "C" void SpriteEffectsManager_Init(SpriteEffectsManager *o, const S18 *p)
                 o->sampledData = new SampledEffectData;
                 o->sampledData->Init(ents, res, dir);
             }
-            o->sample = new E00;
+            o->sample = new SampledEffectPool;
             SampledEffectPool_Init(o->sample, key, o->sampledData, d);
             break;
         }
         case 1:
-            o->dust = new E01;
+            o->dust = new DustEffects;
             DustEffects_Init(o->dust, key, cfg);
             break;
         case 2:
-            o->powerdust = new E02;
+            o->powerdust = new PowerdustPool;
             PowerdustPool_Init(o->powerdust, key, cfg);
             break;
         case 3:
-            o->magicDust = new E03;
+            o->magicDust = new MagicDustPool;
             MagicDustPool_Init(o->magicDust, key, cfg);
             break;
         case 4:
-            o->deathfog = new E04;
+            o->deathfog = new DeathfogPool;
             DeathfogPool_Init(o->deathfog, key, cfg);
             break;
         case 5:
-            o->pickup = new E05;
+            o->pickup = new PickupPool;
             PickupPool_Init(o->pickup, key, cfg);
             break;
         case 6:
-            o->torch = new E06;
+            o->torch = new TorchEffects;
             TorchEffects_Init(o->torch, key, cfg);
             break;
         case 7:
-            o->impact = new E07;
+            o->impact = new ImpactPool;
             ImpactPool_Init(o->impact, key, cfg);
             break;
         case 8:
-            o->sparks = new E08;
+            o->sparks = new SparkEffects;
             SparkEffects_init(o->sparks, key, cfg);
             break;
         case 9:
-            o->flash = new E09;
+            o->flash = new FlashPool;
             FlashPool_Init(o->flash, key, cfg);
             break;
         case 30:
-            o->characterFire = new E30;
+            o->characterFire = new CharacterFirePool;
             CharacterFirePool_Init(o->characterFire, key, cfg);
             break;
         case 10:
-            o->gassed = new E10;
+            o->gassed = new GassedPool;
             GassedPool_Init(o->gassed, key, cfg);
             break;
         case 11:
-            o->vaporised = new E11;
+            o->vaporised = new VaporisedPool;
             VaporisedPool_Init(o->vaporised, key, cfg);
             break;
         case 12:
-            o->fire = new E12;
+            o->fire = new FireEffects;
             init__11FireEffectsFUsPC4List(o->fire, key, cfg);
             break;
         case 29:
@@ -251,55 +337,55 @@ extern "C" void SpriteEffectsManager_Init(SpriteEffectsManager *o, const S18 *p)
             AresFirePool_Init(o->aresFire, key, cfg);
             break;
         case 14:
-            o->fireball = new E14;
+            o->fireball = new FireballPool;
             FireballPool_Init(o->fireball, key, cfg);
             break;
         case 16:
-            o->priestessBall = new E16;
+            o->priestessBall = new PriestessBallPool;
             PriestessBallPool_Init(o->priestessBall, key, cfg);
             break;
         case 17:
-            o->priestessSteam = new E17;
+            o->priestessSteam = new PriestessSteamPool;
             PriestessSteamPool_Init(o->priestessSteam, key, cfg);
             break;
         case 19:
-            o->flamethrower = new E19;
+            o->flamethrower = new FlamethrowerPool;
             FlamethrowerEffect_init(o->flamethrower, key, cfg);
             break;
         case 20:
-            o->ladon = new E20;
+            o->ladon = new LadonEffects;
             LadonEffects_Init(o->ladon, key, cfg);
             break;
         case 22:
-            o->bloodgush = new E22;
+            o->bloodgush = new BloodgushPool;
             BloodgushEffect_init(o->bloodgush, key, cfg);
             break;
         case 24:
-            o->dirtPlume = new E24;
+            o->dirtPlume = new DirtPlumePool;
             DirtPlumePool_Init(o->dirtPlume, key, cfg);
             break;
         case 25:
-            o->shrine = new E25;
+            o->shrine = new ShrinePool;
             ShrinePool_Init(o->shrine, key, cfg);
             break;
         case 26:
-            o->characterBreath = new E26;
+            o->characterBreath = new CharacterBreathPool;
             CharacterBreathPool_Init(o->characterBreath, key, cfg);
             break;
         case 27:
-            o->minataurSnort = new E27;
+            o->minataurSnort = new MinataurSnortPool;
             MinataurSnortPool_Init(o->minataurSnort, key, cfg);
             break;
         case 28:
-            o->bang = new E28;
+            o->bang = new BangPool;
             BangPool_Init(o->bang, key, cfg);
             break;
         case 31:
-            o->hydrafire = new E31;
+            o->hydrafire = new HydrafirePool;
             HydrafirePool_Init(o->hydrafire, key, cfg);
             break;
         case 32:
-            o->ladonDecay = new E32;
+            o->ladonDecay = new LadonDecayPool;
             LadonDecayPool_Init(o->ladonDecay, key, cfg);
             break;
         }

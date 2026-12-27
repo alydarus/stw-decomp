@@ -22,24 +22,25 @@ extern "C" void PowerState_end_power_attack(void *);
 extern "C" void Lights_TurnOff(void *, unsigned char);
 
 struct B0 { int a; O *o; int b; };
-struct Activity : B0 { virtual ~Activity(); virtual void v1(); };
+struct Activity : B0 { virtual ~Activity(); virtual void Update() = 0; virtual void AnimEnded() = 0; void operator delete(void *) {} };
 
 struct Actcf_PowerAttackRadialSword : Activity {
+    virtual ~Actcf_PowerAttackRadialSword();    /* first: the compiler writes the class table with this source */
     char pad[0x18 - 0x10];
     s8 slot;
-    virtual void key();
-    ~Actcf_PowerAttackRadialSword() {
-        o->invulnerable = 0;
-        PowerState_end_power_attack(o->power);
-        float z = 0.0f;
-        o->a5 = 0;
-        D_804550c8.f = z;
-        D_804550c8.c = 0;
-        if (slot != -1) Lights_TurnOff(D_8038d9e0.entries, slot);
-    }
+    virtual void Update();
+    virtual void AnimEnded();
 };
 
-extern "C" Actcf_PowerAttackRadialSword *Actcf_PowerAttackRadialSword_dtor(Actcf_PowerAttackRadialSword *p) { p->Actcf_PowerAttackRadialSword::~Actcf_PowerAttackRadialSword(); return p; }
+Actcf_PowerAttackRadialSword::~Actcf_PowerAttackRadialSword() {
+    o->invulnerable = 0;
+    PowerState_end_power_attack(o->power);
+    float z = 0.0f;
+    o->a5 = 0;
+    D_804550c8.f = z;
+    D_804550c8.c = 0;
+    if (slot != -1) Lights_TurnOff(D_8038d9e0.entries, slot);
+}
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

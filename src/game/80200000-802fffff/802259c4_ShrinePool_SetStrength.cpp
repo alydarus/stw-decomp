@@ -12,7 +12,7 @@ struct TexSequence {
 struct Marker { char p0[0xc]; int next_strength, state; u16 start_size; f32 duration, time_left; char p20[0x3c - 0x20]; TexSequence *sequence; char p40[0x78 - 0x40]; };
 struct MarkerPool { char p0[8]; Marker *markers; };
 extern "C" f32 D_80339b84[];
-extern "C" void ShrinePool_SetStrength(MarkerPool *pool, int index, int value) {
+extern "C" void SetStrength__10ShrinePoolFii(MarkerPool *pool, int index, int value) {
     Marker *m = &pool->markers[index];
     TexSequence *sequence = m->sequence;
     m->next_strength = value;

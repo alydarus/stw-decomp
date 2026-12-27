@@ -13,7 +13,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
 #include "include/shared/character.h"
 
-extern "C" void Act27_PowerAttackCentered_AnimEnded(ActivityData *activity)
+extern "C" void AnimEnded__25Act27_PowerAttackCenteredFv(ActivityData *activity)
 {
     Character *owner = activity->owner;
     switch (owner->anim.clip_id) {

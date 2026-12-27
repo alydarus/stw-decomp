@@ -29,6 +29,8 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 extern char D_803c6124[];
@@ -61,6 +63,8 @@ inline CombatActivity::~CombatActivity() {
 /* vtable 80311b70 */
 struct Act21_ShieldBash : CombatActivity {
     virtual ~Act21_ShieldBash();
+    virtual void Update();
+    virtual void AnimEnded();
 };
 Act21_ShieldBash::~Act21_ShieldBash() {
     owner->attack_state = 0;

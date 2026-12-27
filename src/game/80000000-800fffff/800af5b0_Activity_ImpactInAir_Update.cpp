@@ -66,7 +66,7 @@ void FxHandle_play(FxHandle *, V3 *);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Order_Death_RequestGibs(void *);
 void SpriteEffectsManager_StartDustImpactInAir(void *, V4 *);
-void Activity_ImpactInAir_Update(Knockdown *k);
+void Update__20Activity_ImpactInAirFv(Knockdown *k);
 }
 static inline Joint *JointOf(Character *a, int part) {
     u8 n;
@@ -152,7 +152,7 @@ static inline void Land(Knockdown *k, u8 hurt) {
     }
 }
 /* one step of an actor that was knocked off its feet: flies, lands, slides and lies down */
-void Activity_ImpactInAir_Update(Knockdown *k) {
+void Update__20Activity_ImpactInAirFv(Knockdown *k) {
     float unset;
     V4 standing;
     V4 up;

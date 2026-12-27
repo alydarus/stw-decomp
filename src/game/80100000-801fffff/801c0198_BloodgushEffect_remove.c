@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK BloodgushEffect_remove_item(void *, int);
 
-void BloodgushEffect_remove(void *o, int idx) {
+void Stop__13BloodgushPoolFi(void *o, int idx) {
     BloodgushEffect_remove_item(o, idx);
 }

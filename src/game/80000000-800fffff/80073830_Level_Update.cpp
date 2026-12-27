@@ -106,7 +106,7 @@ static inline void mark(u8 r, u8 g, u8 b) {
     c.b = b;
     Profiler_Mark(&c, 0);
 }
-extern "C" int Level_Update(G *g) {
+extern "C" int Update__5LevelFv(G *g) {
     static TI last;
     PS *s;
     u32 t = OSGetTime() / (*(u32 *)0x800000f8 / 4);

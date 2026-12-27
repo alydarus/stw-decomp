@@ -15,6 +15,6 @@ typedef struct { f32 x, y, z; } V3;
 
 u8 Flamethrower_touches_point(Item *, V3 *, f32);
 
-u8 FlamethrowerEffect_touches_point(Pool *pool, s32 index, V3 *point, f32 radius) {
+u8 TouchesSphere__16FlamethrowerPoolFiPC2V4f(Pool *pool, s32 index, V3 *point, f32 radius) {
     return Flamethrower_touches_point(&pool->base[index], point, radius);
 }

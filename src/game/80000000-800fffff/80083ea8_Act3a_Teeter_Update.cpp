@@ -29,7 +29,7 @@ static inline void Play(Character *a, int motion, int loop) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-extern "C" void Act3a_Teeter_Update(Act3a_Teeter *p) {
+extern "C" void Update__12Act3a_TeeterFv(Act3a_Teeter *p) {
     if (p->x10 == 0) {
         Character *a = p->owner;
         if (a->anim.time > 0.3f && ((Bits8 *)a->progress)->b0) {

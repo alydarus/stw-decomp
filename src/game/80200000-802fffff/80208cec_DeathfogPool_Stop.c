@@ -12,7 +12,7 @@ static inline void rem(P *p, int off, int z) { int i = z; E **a; E *t;
         }
     }
 }
-void DeathfogPool_Stop(P *p, int idx) {
+void Stop__12DeathfogPoolFi(P *p, int idx) {
     int off = idx * 0x1308;
     DeathfogField_ReleaseSprites_b(p->base + off);
     rem(p, off, 0);

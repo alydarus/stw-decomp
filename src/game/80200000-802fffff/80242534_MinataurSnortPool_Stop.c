@@ -6,6 +6,6 @@ typedef struct S80242534 {
 } S80242534;
 M2C_UNK MinataurSnortEffect_ReleaseBlocks(void *);
 
-void MinataurSnortPool_Stop(S80242534 *arg0, s32 arg1) {
+void Stop__17MinataurSnortPoolFi(S80242534 *arg0, s32 arg1) {
     MinataurSnortEffect_ReleaseBlocks(arg0->x8 + (arg1 * 0x1A78));
 }

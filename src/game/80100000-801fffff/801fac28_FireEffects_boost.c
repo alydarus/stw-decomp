@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct { int x0; f32 x4; int x8, xc; char p10[0x434 - 0x10]; } Item;
 typedef struct { char p0[0xc]; Item *items; } ItemKind;
-void FireEffects_boost(ItemKind *self, int index, int frames, f32 value) {
+void Boost__11FireEffectsFiif(ItemKind *self, int index, int frames, f32 value) {
     Item *item = &self->items[index];
     item->xc = frames;
     item->x8 = frames;

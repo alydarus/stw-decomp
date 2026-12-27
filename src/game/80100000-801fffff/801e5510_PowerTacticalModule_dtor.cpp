@@ -4,6 +4,7 @@
 
 struct TacticalModule {    /* vtable 0x803236C8 */
     virtual ~TacticalModule();    /* 0x801369b8 */
+    virtual void OnBattleModeChanged();    /* 0x801369f4 */
     void operator delete(void *) {}    /* no delete test in the destructors */
 };
 struct AssassinTacticalModule : TacticalModule {
@@ -14,6 +15,9 @@ struct GoalTacticalModule : AssassinTacticalModule {
 };
 struct PowerTacticalModule : GoalTacticalModule {    /* vtable 0x80331790 */
     virtual ~PowerTacticalModule();
+    virtual int IsOrderReady();
+    virtual void *PickOrder();
+    virtual int IsOrderValid();
 };
 PowerTacticalModule::~PowerTacticalModule() {
 }

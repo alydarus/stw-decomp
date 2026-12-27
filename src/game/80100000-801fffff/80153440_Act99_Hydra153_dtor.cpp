@@ -43,61 +43,53 @@ extern "C" Arena *HydraHeads_Get();
 extern "C" void Character_SetAllianceGroup(Character *, int);
 extern "C" void HydraHeads_EndStrain(Arena *);
 
-extern "C" char D_80323a24[];
-extern "C" ActivityData *__dt__8ActivityFv(ActivityData *, int);
-struct O : ActivityData {
+struct Act99_Hydra153 : Activity {
     char p10[0x18 - 0x10];
     s8 slot;
-    void finish() {
-        s8 i;
-        Q *q;
-        Arena *p;
-        vtbl = D_80323a24;
-        owner->flags233.b6 = 1;
-        owner->flags233.b7 = 1;
-        flags.half.f2 = 1;
-        flags.half.f1 = 1;
-        owner->health.mode = 0;
-        owner->flags233.b2 = 0;
-        Character_SetAllianceGroup(owner, 9);
-        i = slot;
-        q = HydraHeads_Get()->entity(i);
-        q->flags54.b2 = 1;
-        q->flags54.b3 = 1;
-        q->flags54.b4 = 0;
-        q->flags54.b5 = 0;
-        i = slot;
-        p = HydraHeads_Get();
-        p->push_on[i] = 1;
-        p->pull_on[i] = 1;
-        i = slot;
-        p = HydraHeads_Get();
-        if (i < 7) {
-            p->goal[i].x = D_803a8a1c.x;
-            p->goal[i].y = D_803a8a1c.y;
-            p->goal[i].z = D_803a8a1c.z;
-            p->goal[i].w = D_803a8a1c.w;
-            p->goal_radius[i] = sda_m7e24;
-            p->goal_limit[i] = sda_m7e28;
-        } else {
-            p->goal[i].x = p->goal[15].x;
-            p->goal[i].y = p->goal[15].y;
-            p->goal[i].z = p->goal[15].z;
-            p->goal[i].w = p->goal[15].w;
-            p->goal_radius[i] = 2.0f;
-            p->goal_limit[i] = 100.0f;
-        }
-        p = HydraHeads_Get();
-        if (owner == p->strained_head)
-            HydraHeads_EndStrain(HydraHeads_Get());
-    }
+    virtual ~Act99_Hydra153();    /* first: the compiler writes the class table with this source */
+    virtual void Update();
+    virtual void AnimEnded();
 };
-
-extern "C" O *Act99_Hydra153_dtor(O *o)
+Act99_Hydra153::~Act99_Hydra153()
 {
-    if (o) {
-        o->finish();
-        __dt__8ActivityFv(o, 0);
+    s8 i;
+    Q *q;
+    Arena *p;
+    owner->flags233.b6 = 1;
+    owner->flags233.b7 = 1;
+    f2 = 1;
+    f1 = 1;
+    owner->health.mode = 0;
+    owner->flags233.b2 = 0;
+    Character_SetAllianceGroup(owner, 9);
+    i = slot;
+    q = HydraHeads_Get()->entity(i);
+    q->flags54.b2 = 1;
+    q->flags54.b3 = 1;
+    q->flags54.b4 = 0;
+    q->flags54.b5 = 0;
+    i = slot;
+    p = HydraHeads_Get();
+    p->push_on[i] = 1;
+    p->pull_on[i] = 1;
+    i = slot;
+    p = HydraHeads_Get();
+    if (i < 7) {
+        p->goal[i].x = D_803a8a1c.x;
+        p->goal[i].y = D_803a8a1c.y;
+        p->goal[i].z = D_803a8a1c.z;
+        p->goal[i].w = D_803a8a1c.w;
+        p->goal_radius[i] = sda_m7e24;
+        p->goal_limit[i] = sda_m7e28;
+    } else {
+        p->goal[i].x = p->goal[15].x;
+        p->goal[i].y = p->goal[15].y;
+        p->goal[i].z = p->goal[15].z;
+        p->goal[i].w = p->goal[15].w;
+        p->goal_radius[i] = 2.0f;
+        p->goal_limit[i] = 100.0f;
     }
-    return o;
+    p = HydraHeads_Get();
+    if (owner == p->strained_head)
+        HydraHeads_EndStrain(HydraHeads_Get());
 }

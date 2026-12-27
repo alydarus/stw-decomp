@@ -6,7 +6,7 @@
 struct AF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 extern "C" void fn_80046ad0(Character *);
 struct A1 : Activity { A1(); };
-extern "C" void Act24_JumpAttack_AnimEnded(A1 *a) {
+extern "C" void AnimEnded__16Act24_JumpAttackFv(A1 *a) {
     Character *o = a->owner;
     switch (o->anim.clip_id) {
     case 0x41:

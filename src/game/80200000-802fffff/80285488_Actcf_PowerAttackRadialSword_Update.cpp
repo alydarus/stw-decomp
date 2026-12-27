@@ -39,7 +39,7 @@ void SwordBeam_GrowTo(B *, V4 *, V4 *);
 void Lights_TurnOff(void *, int);
 void PowerState_start_falling_objects(void *);
 }
-extern "C" void Actcf_PowerAttackRadialSword_Update(T *t) {
+extern "C" void Update__28Actcf_PowerAttackRadialSwordFv(T *t) {
     C3 c = {0x80, 0x80, 0x80};
     AnimClip *e = t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
     switch ((int)t->base.flags.half.f6) {

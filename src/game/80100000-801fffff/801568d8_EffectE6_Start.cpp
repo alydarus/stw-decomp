@@ -52,6 +52,6 @@ static inline void Play(C_80324fe4 *o, const Vec4 &pos, void * owner, SoundTable
     }
     if (o->next) o->next->v14(pos, owner);
 }
-extern "C" void EffectE6_Start(C_80324fe4 *o, const Vec4 &pos, void *owner) {
+extern "C" void Start__8EffectE6FRC4Vec4Pv(C_80324fe4 *o, const Vec4 &pos, void *owner) {
     Play(o, pos, owner, &sda_m6e00);
 }

@@ -7,6 +7,6 @@ typedef struct S8027a6c8 {
 u8 HydrafireEffect_TouchesSphere(void *, void *, f32);
 
 /* +0x24 of the class table; 80194284 returns what this entry returns. */
-u8 HydrafirePool_TouchesSphere(S8027a6c8 *arg0, s32 arg1, void *arg2, f32 r) {
+u8 TouchesSphere__13HydrafirePoolFiPC2V4f(S8027a6c8 *arg0, s32 arg1, void *arg2, f32 r) {
     return HydrafireEffect_TouchesSphere(arg0->x8 + (arg1 * 0xBB4), arg2, r);
 }

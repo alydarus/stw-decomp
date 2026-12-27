@@ -7,7 +7,7 @@ struct X { unsigned char a : 1, f6 : 1, c : 6; unsigned char b0 : 1, b1 : 1, fl 
 struct O { char pad[0xbc]; X *x; char pad2[0xc4 - 0xc0]; int busy; char pad3[0x5cc - 0xc8]; int mode; };
 struct B0 { int a; O *o; int b; };
 extern "C" void Character_PutAwayBow(O *); extern "C" bool PlayerProgress_HasArrowEffect(X *); extern "C" void PlayerProgress_StopArrowEffect(X *);
-struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
+struct Activity : B0 { virtual ~Activity(); void operator delete(void *) {} virtual void Update() = 0; virtual void AnimEnded() = 0; };    /* vtable 0x8031BC48: both 0 */
 struct Mid_8031bc48 : Activity {
     ~Mid_8031bc48() {
         if (o && o->busy == 0 && PlayerProgress_HasArrowEffect(o->x)) {
@@ -18,15 +18,15 @@ struct Mid_8031bc48 : Activity {
     }
 };
 struct Act52_BowPutAway : Mid_8031bc48 {
-    virtual void v1();    /* 0x800a3b40 */
-    virtual void v2();    /* 0x800a3c04 */
-    ~Act52_BowPutAway() {
-        Character_PutAwayBow(o);
-        o->mode = 0;
-        o->x->f6 = 0;
-    }
+    virtual ~Act52_BowPutAway();    /* first: the compiler writes the class table with this source */
+    virtual void Update();    /* 0x800a3b40 */
+    virtual void AnimEnded();    /* 0x800a3c04 */
 };
-extern "C" Act52_BowPutAway *Act52_BowPutAway_dtor(Act52_BowPutAway *p) { p->Act52_BowPutAway::~Act52_BowPutAway(); return p; }
+Act52_BowPutAway::~Act52_BowPutAway() {
+    Character_PutAwayBow(o);
+    o->mode = 0;
+    o->x->f6 = 0;
+}
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

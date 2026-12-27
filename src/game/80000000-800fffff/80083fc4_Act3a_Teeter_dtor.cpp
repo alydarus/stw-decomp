@@ -15,10 +15,14 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();                 /* 0x80022bbc */
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 struct Act3a_Teeter : Activity {    /* vtable 0x8031820c */
     virtual ~Act3a_Teeter();
+    virtual void Update();
+    virtual void AnimEnded();
 };
 Act3a_Teeter::~Act3a_Teeter() { owner->hang_time = 2; }
 

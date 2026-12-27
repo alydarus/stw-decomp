@@ -24,7 +24,7 @@ typedef struct O {
 static inline int *id_of(E *e) { return &e->id; }
 extern "C" s32 PickupTrail_AttachToGlow(B *b, E *e);
 
-extern "C" void PickupPool_AttachTrail(O *o, int k)
+extern "C" void AttachTrail__10PickupPoolFi(O *o, int k)
 {
     if (o->trails_used < o->trail_capacity && *id_of(&o->glow[k]) == -1) {
         PickupTrail_AttachToGlow(o->trail_order[o->trails_used], &o->glow[k]);

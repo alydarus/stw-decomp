@@ -42,8 +42,8 @@ extern "C" int File_ReadUnaligned(char *, int, FileRecord *);
 extern "C" void CopyBytes(char *, const char *, int);
 extern "C" int sda_m7fe0 = 2048;
 extern "C" int sda_m7fdc = 2048;
-extern "C" bool PackedFile_FillBuffer(PackedFile *file);
-bool PackedFile_FillBuffer(PackedFile *file) {
+extern "C" bool FillBuffer__10PackedFileFv(PackedFile *file);
+bool FillBuffer__10PackedFileFv(PackedFile *file) {
     u32 bytesRead;
     PackFile *pack = file->record->pack;
     if (pack) {

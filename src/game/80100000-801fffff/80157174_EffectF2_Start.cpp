@@ -34,7 +34,7 @@ static inline f32 LeastPriority(u32 group) { return D_803a9268[group]; }
 struct EffectF2 : Effect {    /* vtable 0x80324F94 */
     SoundRecord *entry;
 };
-extern "C" void EffectF2_Start(EffectF2 *o, const Vec4 &pos, void *owner) {
+extern "C" void Start__8EffectF2FRC4Vec4Pv(EffectF2 *o, const Vec4 &pos, void *owner) {
     if (o->entry) {
         if (!SoundStreams_IsPlaying(o->entry->group) || (SoundStreams_IsPlaying(o->entry->group) && o->entry->priority >= LeastPriority(o->entry->group)) ||
             o->entry->force) {

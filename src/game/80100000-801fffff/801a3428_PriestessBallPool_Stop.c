@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK PriestessBallPool_StopElement(void *, int);
 
-void PriestessBallPool_Stop(void *l, int idx) {
+void Stop__17PriestessBallPoolFi(void *l, int idx) {
     PriestessBallPool_StopElement(l, idx);
 }

@@ -15,7 +15,7 @@ struct EffectF2 {
     VT *obj;
 };
 extern "C" {
-void EffectF2_Update(EffectF2 *arg0) {
+void Update__8EffectF2FRC4Vec4(EffectF2 *arg0) {
     VT *temp_r3;
 
     temp_r3 = arg0->obj;

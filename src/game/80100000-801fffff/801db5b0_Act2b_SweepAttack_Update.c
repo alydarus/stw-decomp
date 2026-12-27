@@ -37,7 +37,7 @@ u8 Act2b_SweepAttack_test_hits(Attack *, int);
 void CombatActivity_SetState4(Attack *);
 void CombatActivity_SetState5(Attack *);
 
-void Act2b_SweepAttack_Update(Attack *attack)
+void Update__17Act2b_SweepAttackFv(Attack *attack)
 {
     AnimClip *move;
 

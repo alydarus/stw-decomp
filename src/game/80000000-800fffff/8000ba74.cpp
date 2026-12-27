@@ -60,6 +60,11 @@ struct PackedFile : FileState {
     virtual ~PackedFile();
     virtual u8 Open(const u16 *);
     virtual u8 Close();
+    virtual int IsOpen();
+    virtual u8 PutBack(u8);
+    virtual u32 Read(char *, u32);
+    virtual bool FillBuffer();
+    virtual int Flush();
 };
 PackedFile::~PackedFile() {
     if (record) {

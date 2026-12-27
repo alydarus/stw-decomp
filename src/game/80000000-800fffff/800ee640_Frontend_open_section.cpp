@@ -66,7 +66,7 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 
-void Frontend_open_section(Fe *fe) {
+void Load__8FrontendFv(Fe *fe) {
     char b1[0x100];
     char b2[0x100];
     char b3[0x100];

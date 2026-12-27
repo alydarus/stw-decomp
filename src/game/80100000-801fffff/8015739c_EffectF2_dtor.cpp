@@ -4,13 +4,25 @@
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 struct O { virtual ~O(); };
-struct B_803250d4 {    /* vtable 0x803250D4: destructor 0x801565e8, then f 0x80156560 */
-    virtual ~B_803250d4() { if (owner) delete owner; }
-    virtual void f();
+struct Vec4;
+struct Effect {    /* vtable 0x803250D4 */
+    virtual ~Effect() { if (owner) delete owner; }    /* 0x801565e8 */
+    virtual int GetEntry();
+    virtual void StartVariant();
+    virtual void Start(const Vec4 &at, void *user);
+    virtual void Update(const Vec4 &at);
+    virtual void Stop();
+    virtual int IsLooped();
+    virtual int IsPlaying();
     O *owner;
 };
-struct EffectF2 : B_803250d4 {
+struct EffectF2 : Effect {
     virtual ~EffectF2();
- virtual void f(); /* 0x80157394 */
+    virtual int GetEntry();
+    virtual void Start(const Vec4 &at, void *user);
+    virtual void Update(const Vec4 &at);
+    virtual void Stop();
+    virtual int IsLooped();
+    virtual int IsPlaying();
 };
 EffectF2::~EffectF2() {}

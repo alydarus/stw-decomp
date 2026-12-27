@@ -41,7 +41,7 @@ static inline bool Valid(FxHandle2D *s) {
     }
     return ok;
 }
-extern "C" u8 EffectE6_IsPlaying(C_80324fe4 *o) {
+extern "C" u8 IsPlaying__8EffectE6Fv(C_80324fe4 *o) {
     if (o->sound.def) {
         if (Valid(&o->sound)) return 1;
         if (o->next) return o->next->IsPlaying();

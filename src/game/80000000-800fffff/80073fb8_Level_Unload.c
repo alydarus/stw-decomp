@@ -131,7 +131,7 @@ static inline void clearAll(Entry *e)
     e[i].pending = 0;
   }
 }
-void Level_Unload(Level *level)
+void Unload__5LevelFv(Level *level)
 {
   System_UnbindGraphics(D_80365d8c);
   D_803a7b14.total = sda_m7708->progress->used + sda_m7708->progress->reserved;

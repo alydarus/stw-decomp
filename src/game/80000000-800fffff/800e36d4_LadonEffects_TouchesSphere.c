@@ -8,7 +8,7 @@ typedef struct { f32 x, y, z; } V;
 
 int LadonEmitter_TouchesSphere(Emitter *, V *, f32);
 
-int LadonEffects_TouchesSphere(TrackSet *set, s32 index, V *point, f32 radius)
+int TouchesSphere__12LadonEffectsFiPC2V4f(TrackSet *set, s32 index, V *point, f32 radius)
 {
     return LadonEmitter_TouchesSphere(&set->emitters[index], point, radius);
 }

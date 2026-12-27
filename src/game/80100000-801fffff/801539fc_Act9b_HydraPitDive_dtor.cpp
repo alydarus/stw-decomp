@@ -15,24 +15,23 @@ static inline void playS(Character *o, int st, float sp) {
 }
 extern "C" void Character_SetAllianceGroup(Character *, int);
 struct Act9b_HydraPitDive : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
+    virtual ~Act9b_HydraPitDive();    /* first: the compiler writes the class table with this source */
     virtual void Update(); virtual void AnimEnded();
-    virtual ~Act9b_HydraPitDive() {
-        {
-            Character *o = owner;
-            o->flags233.b6 = 1;
-            o->flags233.b7 = 0;
-        }
-        ((BF *)this)->f5 = 1;
-        ((BF *)this)->f6 = 1;
-        owner->health.mode = 0;
-        owner->flags233.b2 = 0;
-        float s = 0.2f * Rng_float(&gRnd);
-        s = 0.2f * Rng_float(&gRnd) - s;
-        int st = Rng_int(&gRnd, 2) + 0x7a;
-        Character *o = owner;
-        playS(o, st, s);
-        Character_SetAllianceGroup(owner, 9);
-    }
 };
-extern "C" Act9b_HydraPitDive *Act9b_HydraPitDive_dtor(Act9b_HydraPitDive *p) { p->Act9b_HydraPitDive::~Act9b_HydraPitDive(); return p; }
+Act9b_HydraPitDive::~Act9b_HydraPitDive() {
+    {
+        Character *o = owner;
+        o->flags233.b6 = 1;
+        o->flags233.b7 = 0;
+    }
+    ((BF *)this)->f5 = 1;
+    ((BF *)this)->f6 = 1;
+    owner->health.mode = 0;
+    owner->flags233.b2 = 0;
+    float s = 0.2f * Rng_float(&gRnd);
+    s = 0.2f * Rng_float(&gRnd) - s;
+    int st = Rng_int(&gRnd, 2) + 0x7a;
+    playS(owner, st, s);
+    Character_SetAllianceGroup(owner, 9);
+}
 

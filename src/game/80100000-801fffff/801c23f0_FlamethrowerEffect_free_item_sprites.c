@@ -4,6 +4,6 @@ typedef struct { char p0[0xbb0]; } Item;    /* 801c2464 allocates the pool's ite
 typedef struct { char p0[8]; Item *base; } Pool;
 void Flamethrower_free_sprites(Item *);
 
-void FlamethrowerEffect_free_item_sprites(Pool *pool, s32 index) {
+void Stop__16FlamethrowerPoolFi(Pool *pool, s32 index) {
     Flamethrower_free_sprites(&pool->base[index]);
 }

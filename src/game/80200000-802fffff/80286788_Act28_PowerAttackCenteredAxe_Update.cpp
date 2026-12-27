@@ -276,7 +276,7 @@ static inline void msg(T *t) {
     c = t->victim->combat_mgr;
     if (c && c->on) c->m.post(0x1000)->flag = 1;
 }
-extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
+extern "C" void Update__28Act28_PowerAttackCenteredAxeFv(T *t) {
     O *o;
     AnimClip *e;
     o = t->o;

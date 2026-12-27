@@ -12,6 +12,6 @@ struct Pickup {
 
 extern "C" u8 Entity_is_enabled_with_parents(Pickup *);
 
-extern "C" bool PowerTacticalModule_is_order_valid(PowerTacticalModule *m) {
+extern "C" bool IsOrderValid__19PowerTacticalModuleFv(PowerTacticalModule *m) {
     return m->pickup && Entity_is_enabled_with_parents(m->pickup) && m->pickup->markedMask == 0;
 }

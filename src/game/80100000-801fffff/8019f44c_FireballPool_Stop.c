@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK FireballPool_StopElement(void *, int);
 
-void FireballPool_Stop(void *o, int idx) {
+void Stop__12FireballPoolFi(void *o, int idx) {
     FireballPool_StopElement(o, idx);
 }

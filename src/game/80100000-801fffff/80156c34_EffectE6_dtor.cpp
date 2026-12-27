@@ -14,8 +14,24 @@ extern "C" u8 fn_80264810(SoundVoice *);
 extern "C" void FxHandle2D_stop(FxHandle2D *);
 inline bool Has(SoundVoice *v, FxHandle2D *h, void *sample) { return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v))); }
 inline bool IsPlaying(FxHandle2D *h) { return h->channel ? Has(h->channel->voice, h, h->sample) : false; }
-struct Effect {    /* vtable 0x803250D4, destructor 0x801565e8 */
-    virtual ~Effect() { if (x4) delete x4; } Obj *x4; };
-struct EffectE6 : Effect { FxHandle2D handle; virtual ~EffectE6(); };
-EffectE6::~EffectE6() { if (IsPlaying(&handle)) FxHandle2D_stop(&handle); }
+struct Vec4;
+struct Effect {    /* vtable 0x803250D4 */
+    virtual ~Effect() { if (owner) delete owner; }    /* 0x801565e8 */
+    virtual int GetEntry();
+    virtual void StartVariant();
+    virtual void Start(const Vec4 &at, void *user);
+    virtual void Update(const Vec4 &at);
+    virtual void Stop();
+    virtual int IsLooped();
+    virtual int IsPlaying();
+    Obj *owner;
+};
+struct EffectE6 : Effect { FxHandle2D handle; virtual ~EffectE6();
+    virtual void Start(const Vec4 &at, void *user);
+    virtual void Update(const Vec4 &at);
+    virtual void Stop();
+    virtual int IsLooped();
+    virtual int IsPlaying();
+};
+EffectE6::~EffectE6() { if (::IsPlaying(&handle)) FxHandle2D_stop(&handle); }
 

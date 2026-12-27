@@ -135,10 +135,10 @@ u8 Activity_ImpactInAir_KeepAttackersBack(Knockdown *);
 void Activity_ImpactInAir_GetUp(Knockdown *, u8);
 void Tactics_ClearNegativeMullerCount(char *);
 OwnEntity *EntityManager_get_entity_mapped(char *, u32 id);
-void Activity_ImpactInAir_AnimEnded(Knockdown *k);
+void AnimEnded__20Activity_ImpactInAirFv(Knockdown *k);
 }
 /* the motion has played to its end: go on to the next one */
-void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
+void AnimEnded__20Activity_ImpactInAirFv(Knockdown *k) {
     Character *a = k->base.owner;
     switch (a->anim.clip_id) {
     case 0x9d:

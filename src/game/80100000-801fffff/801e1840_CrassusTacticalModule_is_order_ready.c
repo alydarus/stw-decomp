@@ -8,7 +8,7 @@ extern char D_80302ac0[];
 
 void CombatManager_PostOctant(CombatManager *, u8, u8);
 
-s32 CrassusTacticalModule_is_order_ready(CrassusTacticalModule *m) {
+s32 IsOrderReady__21CrassusTacticalModuleFv(CrassusTacticalModule *m) {
     Character *target = m->base.tactical.base.target;
     Character *host;
     f32 dist2;

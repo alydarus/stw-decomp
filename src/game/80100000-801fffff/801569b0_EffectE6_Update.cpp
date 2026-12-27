@@ -41,7 +41,7 @@ static inline bool Valid(FxHandle2D *s) {
     }
     return ok;
 }
-extern "C" void EffectE6_Update(C_80324fe4 *o, const Vec4 &pos) {
+extern "C" void Update__8EffectE6FRC4Vec4(C_80324fe4 *o, const Vec4 &pos) {
     if (Valid(&o->sound)) FxHandle2D_update(&o->sound);
     if (o->next) o->next->v18(pos);
 }

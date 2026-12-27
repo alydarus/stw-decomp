@@ -23,7 +23,7 @@ static inline void play(Character *a, int id) {
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
 
-void Act63_PowerballVolley_AnimEnded(O *o) {
+void AnimEnded__21Act63_PowerballVolleyFv(O *o) {
     switch (o->state) {
     case 0:
         o->base.flags.byte.hi.b2 = 1;

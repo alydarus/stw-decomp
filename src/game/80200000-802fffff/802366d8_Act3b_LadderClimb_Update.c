@@ -3,7 +3,7 @@
 u8 Act3b_LadderClimb_Approach(Act3b_LadderClimb *);
 void Act3b_LadderClimb_UpdateMotion(Act3b_LadderClimb *);
 
-void Act3b_LadderClimb_Update(Act3b_LadderClimb *self) {
+void Update__17Act3b_LadderClimbFv(Act3b_LadderClimb *self) {
     u8 flags = WHOLE_BYTE(self->flags);
     if (!((flags >> 6) & 1) && (((flags >> 7) & 1) || Act3b_LadderClimb_Approach(self) != 0)) {
         Act3b_LadderClimb_UpdateMotion(self);

@@ -27,6 +27,8 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 extern char D_803c6124[];

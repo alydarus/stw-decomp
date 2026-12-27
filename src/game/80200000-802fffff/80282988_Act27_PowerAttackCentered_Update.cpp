@@ -71,7 +71,7 @@ void PowerState_spend_power(PowerState *, int);
 void Character_TakePowerAttackHit(Character *, Character *);
 void Act27_PowerAttackCentered_EndHold(Act27_PowerAttackCentered *);
 void Act27_PowerAttackCentered_UpdateHoldEffects(Act27_PowerAttackCentered *);
-void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s);
+void Update__25Act27_PowerAttackCenteredFv(Act27_PowerAttackCentered *s);
 }
 static inline float Squared(float v) { return v * v; }
 /* the victim may be gone and its place taken by another */
@@ -116,7 +116,7 @@ static inline void EndActivity(Character *v) {
     v->activity.data.flags.half.f11 = 1;
 }
 /* one step of the strike */
-void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s) {
+void Update__25Act27_PowerAttackCenteredFv(Act27_PowerAttackCentered *s) {
     AnimClip *motion;
     Character *f;
     if (!HasVictim(s)) s->follow_flags.b0 = 0;

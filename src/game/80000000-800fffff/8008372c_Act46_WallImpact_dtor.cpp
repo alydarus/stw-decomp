@@ -15,11 +15,15 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();                 /* 0x80022bbc */
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 #include "include/sound.h"
 extern "C" void FxHandle_stop(FxHandle *);    /* stops the sound */
 struct Act39_FallLoop : Activity {    /* vtable 0x80318234, destructor 0x8008317c */
+    virtual void Update();
+    virtual void AnimEnded();
     int x10, x14;
     FxHandle sound;
     virtual ~Act39_FallLoop() {
@@ -28,6 +32,8 @@ struct Act39_FallLoop : Activity {    /* vtable 0x80318234, destructor 0x8008317
 };
 struct Act46_WallImpact : Act39_FallLoop {    /* vtable 0x80318220 */
     virtual ~Act46_WallImpact();
+    virtual void Update();
+    virtual void AnimEnded();
 };
 /* EndLock of 8001022c: one owner load for both bits */
 static inline void EndLock(Character *a) {

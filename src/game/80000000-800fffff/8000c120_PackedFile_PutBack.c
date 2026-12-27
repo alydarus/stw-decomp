@@ -6,7 +6,7 @@
 typedef struct FileRecord { char p0[0x40]; u8 *buffer; } FileRecord;
 typedef struct PackedFile { FileRecord *record; u8 *begin; u8 *end; u8 *base; u8 *limit; u8 *cur; } PackedFile;
 
-u8 PackedFile_PutBack(PackedFile *file, u8 value) {
+u8 PutBack__10PackedFileFUc(PackedFile *file, u8 value) {
     file->cur--;
     if (file->cur < file->begin || file->end <= file->cur) {
         int offset = file->cur - file->base;

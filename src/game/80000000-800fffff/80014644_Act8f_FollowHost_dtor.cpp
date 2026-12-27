@@ -18,11 +18,15 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 /* vtable 80311768 */
 struct Act8f_FollowHost : Activity {
     virtual ~Act8f_FollowHost();
+    virtual void Update();
+    virtual void AnimEnded();
 };
 Act8f_FollowHost::~Act8f_FollowHost() {
     owner->flags236.b2 = 0;

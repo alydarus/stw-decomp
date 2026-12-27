@@ -10,7 +10,7 @@ extern char sda13_m6630;
 extern EntityInterface *D_803cc4c4[];
 extern V D_8038b5dc;
 extern "C" int Rng_int(void *, int);
-extern "C" EntityInterface *CrassusTacticalModule_pick_order(CrassusTacticalModule *m) {
+extern "C" EntityInterface *PickOrder__21CrassusTacticalModuleFv(CrassusTacticalModule *m) {
     s8 i;
     if (!m->base.tactical.base.target) return 0;
     if (m->blast) return m->blast;

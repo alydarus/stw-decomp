@@ -78,7 +78,7 @@ static inline M44 *bone_matrix(Character *c, s32 bone) {
     return &c->anim.bone_matrices[b];
 }
 
-extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
+extern "C" void Update__14Act99_Hydra153Fv(T_801530ec *t) {
     if (t->strain_kind != 6)
         return;
     S_80155e18 *g = HydraHeads_Get();

@@ -13,7 +13,7 @@ extern G D_803d5988;
 extern void EffectSet_stop_bomb(G *);
 extern void EffectSet_stop_volley(G *);
 extern void fn_8001e79c(F8 *, int);
-void SejanusSpecialModule_on_mode_changed(O *o) {
+void OnBattleModeChanged__20SejanusSpecialModuleFv(O *o) {
     o->flags.a0 = 0;
     o->flags.a1 = o->manager->battle_mode_b != 5;
     if (o->manager->battle_mode_b == 5) {
