@@ -41,7 +41,7 @@ struct M44 {
     }
 };
 
-extern "C" s8 sda_m7e60;
+extern "C" s8 sda_m7e60 = -1;
 
 struct S8_800e310c {
     u16 x0;

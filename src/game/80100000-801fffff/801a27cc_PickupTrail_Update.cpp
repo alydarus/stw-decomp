@@ -50,7 +50,7 @@ typedef struct O {
 } O;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
-extern C4 sda2_m519c;
+extern const C4 sda2_m519c = { 255, 255, 255, 32 };
 extern const float sda2_m5198;
 extern "C" void PageTable_AddUse(void *, E *);
 extern "C" void PageTable_RemoveUse(void *, E *);
@@ -172,3 +172,5 @@ extern "C" void PickupTrail_Update(O *o, u8 flag) {
         }
     }
 }
+
+const float sda2_m5198 = 3.673476e-39f;

@@ -11,8 +11,8 @@
 
 extern "C" {
 extern u8 sda_m6cbd;
-extern s8 sda_m6dcc;
-extern u32 sda_m6dd0;
+s8 sda_m6dcc;
+u32 sda_m6dd0;
 extern SoundStreamChannel **sda_m6da8;
 u8 SoundVoice_IsActive(SoundVoice *);
 }

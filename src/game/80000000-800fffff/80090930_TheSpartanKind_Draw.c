@@ -52,9 +52,9 @@ typedef struct {
     FaceSet faces;
 } TheSpartanKind;
 
-extern TextureFile *sda_m72d8;    /* "DATA\CHR_MDLS\STONE\STONE" */
+TextureFile *sda_m72d8;    /* "DATA\CHR_MDLS\STONE\STONE" */
 extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" */
-extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
+TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m662c;             /* random seed */
 extern f32 D_8031b068[];          /* face weights */
 void TextureSet_Bind(void *, int);

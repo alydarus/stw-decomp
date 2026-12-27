@@ -12,7 +12,7 @@ typedef struct { char *name; int sprites; } Kind;
 typedef struct { int key; int sprites; } Need;
 typedef struct { int count; char *need; } NeedList;
 typedef struct { char p0[4]; u16 capacity; u16 count; char *items; void **active; char store[0x1c]; Sprite sprite[2]; u32 pages; } O;
-extern char D_8033d740[];
+char D_8033d740[] = "impact_effects.cpp";
 extern void BangEffect_ctor(void);
 extern void BangEffect_dtor(void);
 extern int stricmp(char *, char *);

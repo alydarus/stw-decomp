@@ -3,13 +3,12 @@
 typedef struct { char p[0xc]; float v; char q[0x110 - 0x10]; } Cell;
 typedef struct { Cell c[0x28]; char pad[0x2a80 - 0x28 * 0x110]; } Row;
 typedef struct { Row r[0x28]; float mx; } G;
-extern float sda2_m7198;
 extern void Environment_load_collision_planes(G *);
 void Environment_load_collision(G *g) {
     float v, m;
     unsigned i, j;
     Environment_load_collision_planes(g);
-    m = sda2_m7198;
+    m = (-10000.0f);
     for (i = 0; i < 0x28; i++) {
         for (j = 0; j < 0x28; j++) {
             v = g->r[i].c[j].v;

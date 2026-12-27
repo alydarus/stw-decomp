@@ -58,7 +58,7 @@ struct PickupManager {
 };
 extern "C" {
 extern Character *sda_m7708;
-extern float sda_m7de8;
+float sda_m7de8 = 5.0f;
 extern char *sda_m7538;
 extern u8 HullSet_ContainsPointSkip2000(void *, const V4 *, float, int);
 extern u8 PickupManager_SpawnPickup(PickupManager *, QueuedPickup *, Character *, u8);

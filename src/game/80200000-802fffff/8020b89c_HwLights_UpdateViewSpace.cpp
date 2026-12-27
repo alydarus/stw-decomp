@@ -33,7 +33,7 @@ M44 D_803dea28;
 extern "C" {
 extern float D_803848a8[3][4];
 extern int sda_m6608;
-extern int D_80339670[3];
+int D_80339670[3] = { -1, -1, -1 };
 void GXInitLightPos(LightObj *, float, float, float);
 void DCFlushRange(void *, int);
 }

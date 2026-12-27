@@ -21,7 +21,10 @@ extern "C" {
 extern Light D_803d8a28[];
 extern LightObj D_803daa28[];
 extern int D_80339670[];
-extern f32 sda_m7ca0, sda_m7c9c, sda_m7c98, sda_m7c94, sda_m7c90, sda_m7c8c;
+extern f32 sda_m7ca0, sda_m7c98, sda_m7c90;
+f32 sda_m7c8c = 255.0f;
+f32 sda_m7c94 = 255.0f;
+f32 sda_m7c9c = 255.0f;
 f32 clamped_float(const f32 *v, const f32 *lo, const f32 *hi);
 void GXInitLightColor(LightObj *l, Rgba c);
 void HwLights_SetColour(int k, const Rgb *c);

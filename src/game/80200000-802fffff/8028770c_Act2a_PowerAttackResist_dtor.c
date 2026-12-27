@@ -14,7 +14,7 @@ typedef struct { Actor *actor; u32 uid; } ActorHandle;
 typedef struct { ActivityData base; ActorHandle handle; } O;
 extern char D_8033fa34[];
 extern char D_803a871c[];
-extern float sda_m7b0c;
+float sda_m7b0c = 0.5f;
 extern char *sda_m69c0;
 extern void Act2a_PowerAttackResist_EndWithBang(O *);
 extern void Act2a_PowerAttackResist_StopEffects(O *);

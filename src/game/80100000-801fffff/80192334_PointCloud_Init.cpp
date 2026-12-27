@@ -20,7 +20,7 @@ struct O {
     V3 *x4;
 };
 
-extern char D_8032e6f0[];
+char D_8032e6f0[] = "sprite_effects_game_dependent_public_datatypes.cpp";
 extern char D_802ff9a8[];
 extern int sda_m6a98;
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);

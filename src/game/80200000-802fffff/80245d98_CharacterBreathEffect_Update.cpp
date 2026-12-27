@@ -24,12 +24,6 @@ extern "C" f32 sda13_m7528;
 extern "C" Rng sda13_m6630;
 extern "C" const double sda2_m3580;
 extern "C" const double sda2_m3588;
-extern "C" const f32 sda2_m358c;
-extern "C" const f32 sda2_m3590;
-extern "C" const f32 sda2_m3594;
-extern "C" const f32 sda2_m3598;
-extern "C" const f32 sda2_m359c;
-extern "C" const f32 sda2_m35a0;
 extern "C" const f32 sda2_m35b4;
 extern "C" const f32 sda2_m35b8;
 extern "C" f32 Rng_float(Rng *);
@@ -87,7 +81,7 @@ int CharacterBreathEffect_Update(E *e, u8 full, f32 dt)
         e->timer -= dt;
         if (e->timer <= sda2_m35b8) {
             f32 r = Rng_float(&sda13_m6630);
-            e->timer = sda2_m35a0 * r + sda2_m35a0;
+            e->timer = 0.1f * r + 0.1f;
             {
                 Obj *o = e->obj;
                 Mtx *m = o->mtx;
@@ -106,7 +100,7 @@ int CharacterBreathEffect_Update(E *e, u8 full, f32 dt)
                     e->live++;
                 }
                 r = Rng_float(&sda13_m6630);
-                r = sda2_m3598 * r + sda2_m359c;
+                r = 0.25f * r + 0.75f;
                 life = (int)(e->life * r);
                 inv = sda2_m35b4 / life;
                 da = -(f32)e->col.a * inv;
@@ -117,11 +111,11 @@ int CharacterBreathEffect_Update(E *e, u8 full, f32 dt)
                 ay = m3[4] * e->scale;
                 q = Parts(e) + e->next;
                 r = Rng_float(&sda13_m6630);
-                ang = sda2_m3590 * r + sda2_m3594;
+                ang = 0.7853982f * r + (-0.3926991f);
                 c = cos(ang);
                 s = sin(ang);
                 w.x = ax * c + az * s;
-                ay += sda2_m358c * sda13_m7528;
+                ay += (-0.25f) * sda13_m7528;
                 w.y = ay;
                 w.z = ax * -s + az * c;
                 q->vel.x = w.x;

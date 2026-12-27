@@ -18,8 +18,8 @@ typedef struct {
     Character *target;
 } MissileVolley;
 
-extern u8 sda13_m66b0;
-extern u32 sda13_m66b4;
+u8 sda13_m66b0;
+u32 sda13_m66b4;
 extern f32 D_80360434[];
 void MissileVolley_fire(MissileVolley *);
 

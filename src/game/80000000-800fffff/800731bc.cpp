@@ -254,3 +254,5 @@ void Level::Load() {
     FileStream_OnLevelLoaded();
     Level_FinishLoad(this);
 }
+
+const char D_80317500[] = "std_level.cpp";

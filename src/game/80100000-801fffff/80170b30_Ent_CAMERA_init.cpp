@@ -8,7 +8,7 @@
 #include "match/ctx.h"
 
 extern "C" {
-extern char D_8032b3e8[];
+char D_8032b3e8[] = "entity_classes_camera.cpp";
 extern char D_802fe050[];
 void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 }

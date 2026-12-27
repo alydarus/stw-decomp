@@ -9,7 +9,7 @@
 #include "match/new_array.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/MWCPlusLib.h"
 
-extern "C" const char D_8032ea10[];
+extern "C" char D_8032ea10[] = "priestess_offence_effects.cpp";
 extern "C" const char D_80300d30[];
 extern "C" char D_8038b774[];
 extern "C" void __ct__10SpritePageFv(void *, int);

@@ -234,8 +234,8 @@ extern World *sda13_m69c0;
 extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
-extern s8 sda13_m6940;
-extern f32 sda13_m6944;
+s8 sda13_m6940;
+f32 sda13_m6944;
 void FxHandle_update(Sound *, const V4 *);
 void FxHandle_stop(Sound *);
 void FxHandle_attach_by_id(Sound *, int, int);

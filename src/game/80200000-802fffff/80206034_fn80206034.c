@@ -16,10 +16,10 @@ typedef struct T80205df0 {
     u32 x10;
 } T80205df0;
 
-extern s16 sda13_m6640;
-extern s16 sda13_m663c;
+s16 sda13_m6640;
+s16 sda13_m663c;
 extern T80205df0 D_803d843c;
-extern char D_803d8430[];
+char D_803d8430[12];
 extern T80205df0 *LoadLog_dtor(T80205df0 *, s16);
 void *__register_global_object(void *obj, void *dtor, void *reg);
 

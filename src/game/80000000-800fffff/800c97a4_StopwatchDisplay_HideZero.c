@@ -12,7 +12,7 @@ typedef struct { char p[0x18]; int text_handle; } O;
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
 extern char D_802f6288[];
-extern const S2 sda2_m6804;
+const S2 sda2_m6804 = { 100, 20 };
 extern void TextManager_RemoveText(D2 *, int, int);
 extern int Font_PrintText(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
 void HideZero__16StopwatchDisplayFv(O *o) {

@@ -16,7 +16,7 @@ extern void *ProjectileEmitter_LaunchAtBone(void *, void *, S *, Character *, in
 extern void Arrows_LaunchAtEntity(void *, void *, S *, Character *, int, void *, float);
 extern void *ProjectileEmitter_LaunchAtEntity(void *, void *, S *, Character *, int, void *, float);
 extern char D_803c76ec[];
-extern int D_80302220[];
+extern const int D_80302220[5] = { 6, 0, 5, 0, 5 };
 u8 sda_m6874;
 extern float sda_m8000;
 extern const float sda2_m4cb4 = 1.0f;

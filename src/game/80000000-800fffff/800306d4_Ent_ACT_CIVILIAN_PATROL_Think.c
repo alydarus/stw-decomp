@@ -83,7 +83,7 @@ typedef struct T
 extern f32 D_80360434[];
 extern char D_8035b330[];
 extern A *sda_m7708;
-extern f32 sda_m77c0;
+f32 sda_m77c0;
 extern int sda_m6630;
 extern u8 Ent_GENERIC_CHAT_MANAGER_is_busy(void *);
 extern u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(void *, void *);

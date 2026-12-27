@@ -33,7 +33,7 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-extern "C" char D_8032e728[];
+extern "C" char D_8032e728[] = "sprite_effects_manager.cpp";
 extern "C" char D_80361984[];
 extern "C" void *Memory_Alloc(size_t, char *, const char *, int, int);
 extern "C" void Memory_Free(void *);

@@ -21,7 +21,6 @@ extern int D_80351c88[];
 extern M44 D_80350938;
 extern char D_8038d9e0[];
 extern void *sda_m69c0;
-extern const float sda2_m7918;
 void WeaponVolume_world_points_single(int *, V4 *, M44 *);
 void WeaponVolume_world_points(int *, int, V4 *, M44 *);
 void ShieldVolume_world_points_single(int *, V4 *, M44 *);
@@ -67,7 +66,7 @@ void Character_SpawnBlockSparks(Character *a, Character *b) {
         float dd[4];
         V3 *d;
         V4 *p;
-        best = sda2_m7918; k = 0; d = (V3 *)dd;
+        best = 3.4028235e+38f; k = 0; d = (V3 *)dd;
         for (i = 0; i < 5; i++) {
             float l;
             s3f_(&d->x, aa[i].x - bb[1].x, aa[i].y - bb[1].y, aa[i].z - bb[1].z);

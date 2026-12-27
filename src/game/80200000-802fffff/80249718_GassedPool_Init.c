@@ -12,7 +12,7 @@ typedef struct { int key; int sprites; } Need;
 typedef struct { int count; char *need; } NeedList;
 typedef struct { char p0[4]; int capacity; int count; char *items; void **active; char store[0x1c]; u32 pages; Sprite sprite; } O;
 extern const Kind sda2_m3480;
-extern char D_8033d6c8[];
+char D_8033d6c8[] = "gassed_effects.cpp";
 extern void GassedEffect_ctor(void);
 extern void GassedEffect_dtor(void);
 extern int stricmp(char *, char *);

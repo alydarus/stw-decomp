@@ -10,7 +10,7 @@ extern u8 D_803CAAEC[];
 extern u8 D_803CAB44[];
 extern u32 D_8038ca98[];
 extern Character *sda_m7708;
-extern u32 sda_m68a8;
+u32 sda_m68a8;
 extern float sda_m8000;
 extern char sda_m6630;
 extern int Rng_percent(void *);

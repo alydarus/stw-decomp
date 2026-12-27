@@ -20,8 +20,8 @@ typedef struct {
     void **pages;
 } LadonDecayPool;
 
-extern const SheetUse D_8047f668;
-extern char D_8033f958[];
+const SheetUse D_8047f668 = { "app_env", 1 };
+char D_8033f958[] = "ladon_decay.cpp";
 extern char D_8030e940[];
 extern void *LadonDecayEffect_ctor(void *, s16);
 extern void *LadonDecayEffect_dtor(void *, s16);

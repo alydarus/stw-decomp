@@ -47,7 +47,7 @@ struct HydraHeads : Shared_HydraHeads { HydraHeads(); };
 void Reset__10HydraHeadsFv(void *);
 u8 fn_8014af84(void *, Character *);    /* 80094918 passes c, 8009491c sign-extends the result */
 extern TextureFile *sda_m72d8;
-extern TextureFile *sda_m72f0;
+TextureFile *sda_m72f0;
 extern void *sda_m6ee8;
 extern char D_8031af98[];    /* "character_variations_ps2.cpp" */
 }

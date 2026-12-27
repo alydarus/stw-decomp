@@ -40,8 +40,8 @@ struct PackedFile {
 extern "C" int MinIntRef(const int *, const int *);
 extern "C" int File_ReadUnaligned(char *, int, FileRecord *);
 extern "C" void CopyBytes(char *, const char *, int);
-extern "C" int sda_m7fe0;
-extern "C" int sda_m7fdc;
+extern "C" int sda_m7fe0 = 2048;
+extern "C" int sda_m7fdc = 2048;
 extern "C" bool PackedFile_FillBuffer(PackedFile *file);
 bool PackedFile_FillBuffer(PackedFile *file) {
     u32 bytesRead;

@@ -20,7 +20,7 @@ struct Layer {
 extern Layer D_80365f74[20];
 extern "C" {
 extern Layer *sda_m7444, *sda_m7440, *sda_m743c;
-extern int sda_m7448;
+int sda_m7448;
 void MaterialDatabase_load_layers(u8 **pp);
 }
 static inline u16 Read16(u8 *p)

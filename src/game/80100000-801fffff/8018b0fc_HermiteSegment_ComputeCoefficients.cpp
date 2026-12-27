@@ -25,10 +25,10 @@ struct C {
     V4 outTangent;
     V4 inTangent;
 };
-extern "C" f32 sda13_m7dc4;
-extern "C" f32 sda13_m7dc8;
-extern "C" f32 sda13_m7dbc;
-extern "C" f32 sda13_m7dc0;
+extern "C" f32 sda13_m7dc4 = 1.0f;
+extern "C" f32 sda13_m7dc8 = 2.0f;
+extern "C" f32 sda13_m7dbc = 2.0f;
+extern "C" f32 sda13_m7dc0 = 3.0f;
 extern "C" void HermiteSegment_ComputeCoefficients(C *c);
 void HermiteSegment_ComputeCoefficients(C *c)
 {

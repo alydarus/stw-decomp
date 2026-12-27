@@ -44,8 +44,8 @@ struct Effects {
 };
 extern "C" {
 extern Effects D_803c76ec;
-extern int D_80302234[];    /* the five shot kinds, in turn */
-extern u8 sda_m6873;        /* which one is next */
+extern const int D_80302234[5] = { 6, 0, 5, 0, 5 };    /* the five shot kinds, in turn */
+u8 sda_m6873;        /* which one is next */
 extern f32 sda_m8000;       /* frames a second */
 u8 Entity_parent_allows(Ent_ARROW_TRAP *);        /* it hangs on nothing, or Entity_is_enabled_with_parents holds for what it hangs on (0xc) */
 Thing *Entity_get_target(Ent_ARROW_TRAP *);    /* what it fires at */

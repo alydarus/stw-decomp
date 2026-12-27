@@ -46,7 +46,7 @@ struct SampledClip { char p0[0x32]; u16 texture_slot; char p34[0x10]; SampledCli
 struct EffectSample { char p0[0x20]; EffectSample(); ~EffectSample(); };
 extern "C" {
 extern char D_8032eab8[];
-extern char *sda_m7d78;
+char *sda_m7d78 = "samples.dat";
 void *Memory_Alloc(u32, char *, const char *, int, int);
 void Memory_Free(void *);
 void __ct__10UNI_STRINGFPCc(Name *, char *);

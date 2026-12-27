@@ -22,7 +22,7 @@ typedef struct Activity_800b08c0 {
     void *sound_def;
 } Activity_800b08c0;
 
-extern u8 D_8031c154[];
+u8 D_8031c154[20] = { 0, 0, 0, 0, 0, 0, 0, 0, 128, 11, 8, 192, 128, 10, 245, 176, 128, 10, 253, 16 };
 extern u8 D_8031c1b8[];
 void FxHandle_stop(void *o);
 int Character_TakeFallDamage(Character *c, f32 h);

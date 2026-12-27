@@ -148,3 +148,5 @@ extern "C" void ModelDatabase_LoadFlipbooks(Set *t) {
     }
     Memory_Free(mem);
 }
+
+const u32 sda2_m7258 = 16;

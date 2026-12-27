@@ -16,8 +16,10 @@ extern "C" {
 extern Tint D_803a7ed0;
 extern Scene D_80365d8c;
 extern Hud *sda_m7504;
-extern u8 sda_m6dbb;
-extern f32 sda_m6cf0, sda_m6cec, sda_m6ce8;
+u8 sda_m6dbb;
+f32 sda_m6ce8;
+f32 sda_m6cec;
+f32 sda_m6cf0;
 struct SoundBanks { char p0[8]; unsigned count; void *banks[4]; };
 extern SoundBanks D_80361bf8;
 void SoundMixer_SetVolume(int, f32);

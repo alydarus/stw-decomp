@@ -8,7 +8,7 @@ typedef struct M { char p[0xcc]; float a0; char pd0[0xc]; float a1; char pe0[0xc
 extern Character *sda_m7708;
 extern float sda_m8000;
 extern char sda_m6630;
-extern void *sda_m6a54;
+void *sda_m6a54;
 extern float fabsf_ptr(float *);
 extern int Rng_range(void *, int, int);
 extern void SpriteEffectsManager_StartDustTurn(void *, V4 *);

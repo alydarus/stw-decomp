@@ -1,7 +1,7 @@
 /* 8027c6e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func VaporisedPool_Init */
 #include "match/sprite_store.h"
 typedef struct { float x, y, z, w; } V3;
-extern const SheetUse sda2_m2cf8;
+const SheetUse sda2_m2cf8 = { "app_smoke", 1 };
 extern float sda2_m2ce0;
 extern const float sda2_m2cdc = -1.0f;
 typedef struct { int a, b; } S8;

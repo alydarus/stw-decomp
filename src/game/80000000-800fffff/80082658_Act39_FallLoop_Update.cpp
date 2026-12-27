@@ -32,7 +32,7 @@ struct Clock { float now, step, x8; };
 extern Camera D_803849c8;
 extern Clock D_80360434;
 extern void *sda_m6a54;
-extern float sda_m6dec;
+float sda_m6dec;
 extern float sda_m7778;
 extern "C" {
 void SpriteEffectsManager_StartDustThud(void *, V4 *);

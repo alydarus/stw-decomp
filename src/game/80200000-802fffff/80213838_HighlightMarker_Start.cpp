@@ -94,8 +94,8 @@ struct HighlightMarker {
     Matrix *MatrixAt(int i) { Matrix *first = matrix; return first + i; }
 };
 Vec4 bladeAngle_803dfaac[3];
-extern Color bladeColor_80306f08[3];
-extern Color bladeColor_80306f14[3];
+extern const Color bladeColor_80306f08[3] = { { 64, 0, 0, 128 }, { 80, 0, 0, 128 }, { 96, 0, 0, 128 } };
+extern const Color bladeColor_80306f14[3] = { { 64, 64, 64, 128 }, { 80, 80, 80, 128 }, { 96, 96, 96, 128 } };
 extern "C" void HighlightMarker_Start(HighlightMarker *b, const Vec3 *pos, int kind);
 /* puts the three blades around a point, each turned its own way */
 void HighlightMarker_Start(HighlightMarker *b, const Vec3 *pos, int kind) {

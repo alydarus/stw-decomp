@@ -4,7 +4,7 @@
    instead of byte offsets, and the unused off counter is gone; the widened k is cited at the loop. Same 174 words. */
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V3;
-extern const SheetUse sda2_m2ae8;
+const SheetUse sda2_m2ae8 = { "app_dirt", 1 };
 extern float sda2_m2ad4;
 extern const float sda2_m2ad0 = 1.0f;
 typedef struct { int a, b; } S8;

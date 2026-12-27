@@ -25,7 +25,7 @@ struct Box {    /* 0x20 bytes */
 };
 extern "C" {
 extern char D_803848e8[];
-extern float sda_m7ecc;
+float sda_m7ecc = 2.0f;
 int Frustum_ClassifyBox(void *, Vec3 *, const Vec3 *);
 }
 extern "C" void View_ClassifyBoxes(void *, Box *table, unsigned count) {

@@ -12,7 +12,7 @@ struct Arr {
     s32 x4;
 };
 
-extern char D_8033c208[];
+char D_8033c208[] = "entity_classes_squads.cpp";
 extern char D_8030a168[];
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 

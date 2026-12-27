@@ -18,7 +18,7 @@ struct OwnActivity {
 struct Game { char p0[0x750]; u16 hits; char p752; u8 hit : 1; };
 extern "C" {
 extern Game D_80448bc0;
-extern Character *sda_m7708;        /* the player */
+Character *sda_m7708;        /* the player */
 void ScoreCounters_AddEvent(char *, int);
 void CombatActivity_SetState2(OwnActivity *a);
 }

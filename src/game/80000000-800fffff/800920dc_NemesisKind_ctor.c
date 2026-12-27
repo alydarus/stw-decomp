@@ -12,7 +12,7 @@ extern s8 sda_m7939;
 extern char D_80318280[];
 extern char D_803197c0[];
 extern char D_8031af98[];
-extern ModelChoice D_802f3fd8;
+const ModelChoice D_802f3fd8 = { 0, 1, 200, 0, "", 1, 0 };
 extern char D_80359ce0[];
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);

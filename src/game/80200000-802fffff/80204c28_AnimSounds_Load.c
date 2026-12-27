@@ -35,7 +35,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern char D_80338068[];
+char D_80338068[] = "game_sound_character_anim.cpp";
 extern const char *D_8031c408[];
 extern int sprintf(char *, const char *, ...);
 extern void Sound_BuildEffectList(char *, struct Sound **, u32 *);

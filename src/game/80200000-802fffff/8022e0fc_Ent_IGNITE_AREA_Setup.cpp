@@ -57,3 +57,5 @@ void Ent_IGNITE_AREA::SetUp(const Setup &s) {
         Order_Ignite(setup.pos, s.small ? EFFECT_147 : EFFECT_148, this);
     effect->owner = this;
 }
+
+const char D_8033b778[] = "entity_classes_ignite_area.cpp";

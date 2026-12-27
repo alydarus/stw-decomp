@@ -77,7 +77,7 @@ struct T {
 };
 extern Mtx D_80454bc0;
 extern int D_80351b98[];
-extern f32 sda13_m7b08;
+f32 sda13_m7b08 = 0.5f;
 extern char *g_world;
 extern char D_80455eec[], D_8038d9e0[];
 struct E750 { char d[0x750]; };

@@ -12,7 +12,7 @@ typedef struct {
     char p0[4]; int capacity; int used; char *pool; void **item; char sprites[0x1c];
     Rec sheet;
 } O;
-extern char *sda13_m7d80;
+char *sda13_m7d80 = "app_priestess";
 extern char D_8032ea10[0x40];
 extern char D_80300d30[0x200];
 extern int stricmp(void *, char *);

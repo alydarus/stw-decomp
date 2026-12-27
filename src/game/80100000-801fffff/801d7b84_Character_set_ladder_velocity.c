@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
-extern float gv;
+float gv = 1.0f;
 int Character_set_ladder_velocity(void *t, Character *o) {
     float v;
     float w;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */

@@ -26,7 +26,7 @@ typedef struct ActiveCharacters
   char p14[0x4cc - 0x14];
   Node *nodes;
 } ActiveCharacters;
-extern int D_802df748[3];
+const int D_802df748[3] = { 13, 4, 1 };
 inline static void sortNode(Node *n)
 {
   int g;

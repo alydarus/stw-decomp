@@ -32,7 +32,7 @@ struct E {
     char *pool;
 };
 extern "C" {
-extern f32 sda13_m7d90;
+f32 sda13_m7d90 = 0.5f;
 void PageTable_RemoveUse(char *p, Spr *s);
 void ImpactParticle_ApplyGravityAndDrag(Part *p);
 int ImpactParticle_StepAlpha(char *p);

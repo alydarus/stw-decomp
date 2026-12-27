@@ -1,10 +1,10 @@
 /* Bling_FreeTextures @ 8024eb68  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern void *sda_m62f0;
-extern void *sda_m62ec;
-extern void *sda_m62e8;
-extern void *sda_m62e4;
-extern void *sda_m62e0;
+void *sda_m62f0;
+void *sda_m62ec;
+void *sda_m62e8;
+void *sda_m62e4;
+void *sda_m62e0;
 s32 Memory_Free(void *);
 void Bling_FreeTextures(void) {
     void *temp_r3;

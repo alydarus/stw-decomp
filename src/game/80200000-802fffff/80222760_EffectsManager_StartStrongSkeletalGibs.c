@@ -16,7 +16,7 @@ typedef struct { char pad0[0x1c]; V3 pos; } Camera;
 extern Camera D_803849c8;
 extern void *sda_m6a54;
 extern RGB sda2_m3c44;
-extern const RGBA sda2_m3c40;
+const RGBA sda2_m3c40 = { 128, 128, 128, 128 };
 extern void SpriteEffectsManager_StartImpactSkeletal(void *, const V3 *, RGB *);
 extern int SkeletalGibs_Start(char *, Character *, RGBA *, f32);
 static inline Mtx *getm(Character *o, Skeleton *q, int j) {

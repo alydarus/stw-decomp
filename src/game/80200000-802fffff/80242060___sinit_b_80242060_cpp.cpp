@@ -113,7 +113,7 @@ extern "C" {
 extern void *D_8033d5b8[];
 extern G8038f4f4 D_8038f4f4;
 extern u8 sda_m638a;
-extern f32 sda_m7c1c;
+f32 sda_m7c1c = 0.5f;
 void MinotaurSpecial_Evaluate_callback(void);
 void MinotaurSpecial_RunState_callback(void);
 void MinotaurSpecial_ClearVictim_callback(void);

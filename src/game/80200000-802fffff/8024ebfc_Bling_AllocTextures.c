@@ -27,7 +27,7 @@ typedef struct Gx { char p[0xc]; Tex t[5]; } Gx;
 extern char gx[];
 char D_8033d7c0[] = "gc_bling.cpp";
 extern void *m62f0, *m62ec, *m62e8, *m62e4, *m62e0;
-extern u16 hh;
+u16 hh = 448;
 typedef struct { char p[6]; u16 efbHeight; } RMode;
 extern RMode *sda_m7ff8;
 u32 GXGetTexBufferSize(u16 w, u16 h, int fmt, int mip, u8 maxlod);

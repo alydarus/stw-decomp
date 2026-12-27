@@ -75,9 +75,10 @@ extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m7010;
 extern Character *sda_m7708;      /* the player */
-extern int sda_m7300;             /* gloss of the shiney layer, set to 200 once */
-extern signed char sda_m72fc, sda_m72fa;
-extern u8 sda_m72fb;
+int sda_m7300;             /* gloss of the shiney layer, set to 200 once */
+signed char sda_m72fa;
+signed char sda_m72fc;
+u8 sda_m72fb;
 void TextureSet_Bind(void *, int);
 void CharacterLighting_Apply(void *, int);
 void CharacterMesh_Draw(SkinMesh *, Mtx44 *, int, int);

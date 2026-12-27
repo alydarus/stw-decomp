@@ -18,7 +18,7 @@ static inline void clock_set(Clock *c, f32 v)
     c->x8 = 1;
     c->xc = v;
 }
-extern f32 sda13_m654c;
+f32 sda13_m654c;
 
 extern "C" void SlowDown_Update(SlowDown *f)
 {

@@ -12,7 +12,7 @@ extern char D_80361984[];
 extern int D_80361bf8[];
 extern const char *D_8031bc8c[];
 extern char D_80365d8c[];
-extern char D_80317560[];
+char D_80317560[] = "text_manager.cpp";
 char *Sections_GetCurrent(void *);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);

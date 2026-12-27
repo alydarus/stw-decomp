@@ -9,7 +9,7 @@
 extern "C" void Memory_Free(void *);
 struct V { virtual ~V(); };
 struct Ent_MOCAP_ENTITY;
-extern Ent_MOCAP_ENTITY *sda13_m6040;
+Ent_MOCAP_ENTITY *sda13_m6040;
 struct Ent_MOCAP_ENTITY : UpdateListEntity {
     virtual ~Ent_MOCAP_ENTITY();
     char pad[0x34 - 0x20];

@@ -98,13 +98,13 @@ extern "C" {
 extern int sda_m696c;          /* Step */
 extern int sda_m6970;          /* the outcome */
 extern void *sda_m6974;        /* the mount work area */
-extern s32 sda_m697c;          /* free bytes */
-extern s32 sda_m6978;          /* free files */
+s32 sda_m697c;          /* free bytes */
+s32 sda_m6978;          /* free files */
 extern s32 sda_m6980;          /* sector size */
 extern s32 sda_m6984;          /* card size */
 extern SaveFile *sda_m6988;
-extern const char *sda_m7d70;  /* the file name */
-extern const char *sda_m7d6c;  /* the save name */
+extern const char *sda_m7d70 = "Spartan: Total Warrior\231";  /* the file name */
+extern const char *sda_m7d6c = "Spartan: Total Warrior\231         Save Data";  /* the save name */
 extern CARDFileInfo D_8032eb58;
 extern CARDStat D_8032eaec;
 extern Progress *D_803c7688[6];

@@ -7,10 +7,10 @@ typedef struct { char p[0xc]; void *anim_data[0x184]; } Skeleton;
 typedef struct { char p[0x5c]; s8 mullered_block_count; char q[4]; s8 totally_mullered_block_count; } BattleStats;
 typedef struct { char p[0x188]; Skeleton *skeleton; char q[0x310 - 0x18c]; BattleStats *stats; char r[0x340 - 0x314]; s8 muller_count_a; s8 muller_count_b; } Character;
 typedef struct { int x0; Character *owner; } Activity;
-extern s8 sda_m7255;
-extern u8 sda_m7256;
-extern s8 sda_m7253;
-extern u8 sda_m7254;
+s8 sda_m7255;
+u8 sda_m7256;
+s8 sda_m7253;
+u8 sda_m7254;
 int NextImpactLevel2Anim(Activity *o, u8 flag) {
     if (!sda_m7255) {
         sda_m7256 = 0;

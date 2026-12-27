@@ -12,7 +12,12 @@ extern f32 sda_m7bb0;
 extern f32 sda_m7bac;
 extern const s16 sda2_m32cc[4];
 extern s16 sda_m7ba0[4];
-extern s16 sda_m7b80, sda_m7b7e, sda_m7b7c, sda_m7b7a, sda_m7b78, sda_m7b76;
+s16 sda_m7b76 = 1023;
+s16 sda_m7b78 = -1024;
+s16 sda_m7b7a = 1023;
+s16 sda_m7b7c = -1024;
+s16 sda_m7b7e = 1023;
+s16 sda_m7b80 = -1024;
 s16 Clamp_s16(s16 *v, s16 *a, s16 *b);
 
 /* gains at r13-0x7bb4/-0x7bb0/-0x7bac; base levels in .sdata2 r2-0x32cc */

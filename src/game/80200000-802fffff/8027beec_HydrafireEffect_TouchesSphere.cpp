@@ -14,7 +14,6 @@ struct Emitter {
     int live;
 };
 extern "C" const f32 sda2_m2d48;
-extern "C" const f32 sda2_m2d04;
 extern "C" u8 HydrafireEffect_TouchesSphere(Emitter *emitter, V *p, f32 r);
 u8 HydrafireEffect_TouchesSphere(Emitter *emitter, V *p, f32 r) {
     P *e;
@@ -70,7 +69,7 @@ u8 HydrafireEffect_TouchesSphere(Emitter *emitter, V *p, f32 r) {
             }
             len = x;
             {
-                f32 k = sda2_m2d04 * (f32)(e->buf[e->idx].w & 0xffff);
+                f32 k = 0.005f * (f32)(e->buf[e->idx].w & 0xffff);
                 if (len < r + k) {
                     return 1;
                 }

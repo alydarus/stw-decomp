@@ -38,7 +38,7 @@ struct ModelDatabase { Mesh *mesh; u32 count; Mesh *special; Mesh *slot[0x52]; c
 extern "C" {
 extern char D_80361984[];
 extern char D_80316cb0[];
-extern char D_803d843c[];
+char D_803d843c[20];
 extern const u32 sda2_m7254;
 extern const u32 sda2_m7258;
 u32 sda_m7f38 = 20;

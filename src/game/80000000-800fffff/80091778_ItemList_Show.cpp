@@ -7,7 +7,7 @@ struct RGBA { u8 r, g, b, a; };
 struct Blk { int w[16]; };
 struct Slot { char p[0x14]; RGBA col; int x18; Blk m; };
 struct A { Blk *x0; u8 b4; char p5[0x2a8 - 5]; u8 used[1]; };
-extern "C" int trailBone_8031afb8[];
+extern "C" int trailBone_8031afb8[8] = { 9, 9, 12, 9, 12, 12, 12, 12 };
 extern "C" char sda_m662c;
 extern "C" void Random_range(char *, int, int);
 static inline void setcol(Slot *s, RGBA c) { s->col.r = c.r; s->col.g = c.g; s->col.b = c.b; s->col.a = c.a; }

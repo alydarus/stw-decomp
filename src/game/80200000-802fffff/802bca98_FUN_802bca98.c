@@ -2,7 +2,7 @@
 /* TRKNubWelcome (MetroTRK nubinit.c): TRK_board_display (802c1928) of D_80310618, the string 'MetroTRK for GAMECUBE v2.6'. */
 #include "match/ctx.h"
 
-extern const char D_80310618[];
+const char D_80310618[] = "MetroTRK for GAMECUBE v2.6";
 void TRK_board_display(const char *);
 
 void TRKNubWelcome(void) {

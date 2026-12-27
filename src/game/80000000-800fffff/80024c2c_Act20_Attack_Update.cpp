@@ -66,7 +66,7 @@ struct Attack {
     int knock;
     u16 blow_flags;
 };
-extern u8 sda_m7ffc;
+u8 sda_m7ffc = 50;
 extern "C" {
 void UpdateHitFreeze__11Actb7_ThrowFv(Attack *);
 void fn_80025330(Attack *, AnimClip *);

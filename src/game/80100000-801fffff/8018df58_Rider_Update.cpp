@@ -48,7 +48,7 @@ struct Class_v8033aa88 : EntityInterface {
 };
 struct O { char p0[4]; Character *x4; char p8[8]; f32 x10; char p14[0xc]; FxHandle sound; char p30[0x80]; Bits8 fb0; };
 extern f32 sda_m7528;
-extern f32 sda_m7da0;
+f32 sda_m7da0 = 0.6f;
 extern char *sda_m7538;
 extern "C" {
 void SoundSystem_PlayFootstep(Character *, u8);

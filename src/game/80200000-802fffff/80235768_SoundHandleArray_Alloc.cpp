@@ -18,7 +18,7 @@ struct Arr {
     u32 x4;
 };
 
-extern char D_8033cb58[];
+char D_8033cb58[] = "entity_classes_torch.cpp";
 extern char D_8030a650[];
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void __ct__8FxHandleFv(void *, int);

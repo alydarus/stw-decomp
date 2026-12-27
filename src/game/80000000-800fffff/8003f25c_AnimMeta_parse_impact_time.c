@@ -9,7 +9,7 @@
 #include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern char D_80315fb0[];
+char D_80315fb0[] = "FRAMES_TO_IMPACT ";
 extern char *fn_802cd05c(const char *, const char *);
 extern int strlen(const char *);
 extern int sscanf(const char *, const char *, ...);

@@ -75,7 +75,7 @@ char *fn_802cd05c(const char *, const char *);
 void TextureSets_SetClampWrap(void);
 }
 extern char D_80318028[];
-extern u8 D_803671c4[];
+u8 D_803671c4[96];
 extern S20 D_803669c4[];
 int sda_m7430;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f37e8

@@ -26,7 +26,7 @@ s8 sda13_m7368;
 u32 sda13_m736c;
 s8 sda13_m7366;
 u8 sda13_m7367;
-extern u8 sda13_m698a;
+u8 sda13_m698a;
 extern s32 sda_m7010;
 extern s8 sda_m738a;
 s8 sda13_m7384;

@@ -1,7 +1,7 @@
 /* 8018a420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WeaponTrails_Free */
 #include "match/ctx.h"
 typedef unsigned char u8; typedef signed char s8;
-extern int sda13_m6b00;
+int sda13_m6b00;
 extern void *sda_m6afc;
 extern void Memory_Free(void *);
 typedef struct { char p[0xf54]; void *xf54; } E;

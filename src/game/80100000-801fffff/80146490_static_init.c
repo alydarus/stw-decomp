@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 struct S { int a, b, c; };
 struct S D_803a8674;
-extern char D_803A8668[];
+char D_803A8668[12];
 short sda13_m6f14;
 short sda13_m6f18;
 void __dt__9SquadListFv(void);

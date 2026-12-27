@@ -3,8 +3,8 @@
  * in 8026918c; OSReport is 80296a30 and OSGetConsoleSimulatedMemSize is 802985d4. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-extern u8 sda_m6197;
-extern int sda_m7b50;
+u8 sda_m6197;
+int sda_m7b50 = -1;
 /* texts of the unit, in the order of its string pool at 0x8030d848 */
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",

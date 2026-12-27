@@ -11,7 +11,7 @@ struct Arr {
     s32 x4;
 };
 
-extern char D_80338088[];
+char D_80338088[] = "memory_log.cpp";
 extern char D_80305e70[];
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 

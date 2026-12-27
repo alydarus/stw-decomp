@@ -12,7 +12,6 @@ typedef unsigned int u32;
 typedef struct Node { char p0[4]; float y; char p8[8]; u8 dead, flags233_bit80, flags233_bit20, alliance_group; u8 neighbours[0xf]; u8 neighbour_count; float d[15]; } Node;
 typedef struct ActiveCharacters { Character **sorted; char p4[0xc]; u32 n; char p14[0x4b8]; Node *nodes; } ActiveCharacters;
 extern int D_8038ca98[];
-extern const float sda2_m7304;
 extern float fabsf_ptr(float *);
 
 static inline Character *ent(ActiveCharacters *o, u8 k) { return o->sorted[k]; }
@@ -43,7 +42,7 @@ void ActiveCharacters_FindEnemies(ActiveCharacters *o)
             b = &o->nodes[k];
             if (!((1 << b->alliance_group) & D_8038ca98[o->nodes[i].alliance_group])) continue;
             d = c->y - b->y;
-            if (fabsf_ptr(&d) > sda2_m7304) continue;
+            if (fabsf_ptr(&d) > 3.0f) continue;
             { float v = o->nodes[i].d[j]; void *id = ent(o, k); if (!push(e, v, id)) break; }
         }
     }

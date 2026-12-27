@@ -1,6 +1,6 @@
 /* 8027a6f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HydrafirePool_Init */
 #include "match/sprite_store.h"
-extern char *sda13_m7b30;
+char *sda13_m7b30 = "app_projectile";
 extern char D_8033f7a0[0x40];
 extern char D_8030e608[0x200];
 extern char D_dtor[0x40];

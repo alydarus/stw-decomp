@@ -11,7 +11,7 @@ typedef struct {
     s8 err;
 } PadStatus;
 extern PadStatus D_80385970[];
-extern s32 sda13_m7498;
+s32 sda13_m7498;
 
 s32 Pad_PowerButtonHeld(s32 pad) {
     switch (sda13_m7498) {

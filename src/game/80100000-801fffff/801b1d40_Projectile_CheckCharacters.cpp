@@ -29,7 +29,7 @@ struct V4 {
 struct Sg { V4 p0; V4 p1; };
 struct A { V4 pos; char p10[0x10]; V4 prev; char p30[0x10]; Character *self; Character *probe; };
 struct B { char p0[0x100]; Character *list; };
-extern "C" f32 sda_m7d68;
+extern "C" f32 sda_m7d68 = 2.0f;
 extern "C" u8 Projectile_HitCharacter(A *, Character *, Sg *, u8, u8);
 extern "C" u8 Projectile_CheckCharacters(A *a, B *b, u8 c);
 u8 Projectile_CheckCharacters(A *a, B *b, u8 c)

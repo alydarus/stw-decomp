@@ -20,8 +20,8 @@ typedef struct Row
 {
   Cell c[64];
 } Row;
-extern Row *sda_m63a0;
-extern char D_8033d530[];
+Row *sda_m63a0;
+char D_8033d530[] = "gc_models.cpp";
 extern char D_8030ad88[];
 extern void *D_80443e80[64][64];
 extern void *Memory_Alloc(u32, char *, char *, int, int);

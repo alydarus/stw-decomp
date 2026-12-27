@@ -21,7 +21,6 @@ extern unsigned sda_m7438;
 extern unsigned sda_m7c68;
 extern float sda_m654c;
 extern float sda2_m3cc0;
-extern float sda2_m3cbc;
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
@@ -76,7 +75,7 @@ void SpriteDrawList_Draw(void) {
     }
     if (D_803a64dc.xda == 0) Bling_Draw();
     if (sda2_m3cc0 != sda_m654c) {
-        Screen_FillColour(0, 0, 0, (int)(sda2_m3cbc * sda_m654c));
+        Screen_FillColour(0, 0, 0, (int)(255.0f * sda_m654c));
     }
     fn_8008154c(D_803849c8);
     GXClearVtxDesc();

@@ -68,7 +68,7 @@ struct T {
 };
 
 extern char D_80308d80[];
-extern char D_8033abf0[];
+char D_8033abf0[] = "entity_classes_destructable.cpp";
 extern "C" void HittableObject_SetPlace(T *t, V4 *v, int n);
 extern "C" void Flipbook_Restart(Flipbook *g);
 extern "C" void Flipbook_Pause(Flipbook *g);

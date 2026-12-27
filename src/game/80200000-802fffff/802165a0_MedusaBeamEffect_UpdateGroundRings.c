@@ -44,7 +44,7 @@ typedef struct T
 extern M D_8034c0fc;
 extern signed char sda_m7939;
 extern void *sda_m7538;
-extern const C4 sda2_m3f40;
+const C4 sda2_m3f40 = { 0, 128, 0, 0 };
 extern void Grid_PutPointOnGround(void *, V4 *, void *);
 inline static int rnd(f32 t)
 {

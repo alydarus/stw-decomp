@@ -235,3 +235,5 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
         m.q = 0;
     }
 }
+
+const K sda2_m6a28 = { "app_smoke", 1 };

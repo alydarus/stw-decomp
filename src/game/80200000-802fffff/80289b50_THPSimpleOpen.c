@@ -28,7 +28,7 @@ typedef struct {
     u8 pd4[0x158 - 0xd4]; int w158; u8 p15c[0x180 - 0x15c]; int w180; int w184;
 } G;
 extern G D_80455800;
-extern u8 D_804559a0[];
+u8 D_804559a0[64];
 extern int sda13_m60a0;
 void memset(void *, int, u32);
 void memcpy(void *, void *, u32);

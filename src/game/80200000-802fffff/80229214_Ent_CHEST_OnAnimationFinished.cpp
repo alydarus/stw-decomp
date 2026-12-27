@@ -23,7 +23,7 @@ extern "C" {
 extern World D_8035b330;
 extern char sda_m7c60[4], sda_m7c5c[4];
 extern char sda_m6630[4];
-extern int sda_m64c0;
+int sda_m64c0;
 void Ent_CHEST_SetState(Item *, char *);
 void Pickup_SetPosition(void *, char *);
 void Entity_set_enabled(void *, int);

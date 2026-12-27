@@ -7,7 +7,7 @@ typedef float f32;
 typedef struct { u8 r, g, b, a; } GXColor;
 typedef f32 Mtx[3][4];
 extern Mtx D_80318074;
-extern GXColor sda_m7ee0;
+GXColor sda_m7ee0 = { 255, 255, 255, 255 };
 void GXSetTexCoordGen2(int, int, int, int, int, int);
 void GXSetNumTexGens(int);
 int GXSetChanAmbColor(int, GXColor *);

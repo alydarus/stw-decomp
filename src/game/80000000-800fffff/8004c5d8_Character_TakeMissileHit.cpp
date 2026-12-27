@@ -49,7 +49,7 @@ extern Tuning D_803c2e54;
 extern char D_803c1e58[];
 extern char D_803c8678[];
 extern Obj *sda13_m7708;
-extern f32 sda_m7704;
+f32 sda_m7704;
 extern char *sda13_m7504;
 extern int sda13_m6630;
 extern const float sda2_m796c = 150.0f;

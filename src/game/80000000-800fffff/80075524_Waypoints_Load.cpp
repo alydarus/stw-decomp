@@ -82,8 +82,8 @@ void CollisionGroups_DisableWaypoints(void *);
 void PathCaches_Clear(void);
 }
 extern char D_80361984[];
-extern char D_80317550[];
-extern void *sda_m7340;
+char D_80317550[] = "a_star_load.cpp";
+void *sda_m7340;
 extern int sda_m74c8;
 extern Array<Waypoint> sda_m733c;
 extern Array<Element> sda_m73c0;

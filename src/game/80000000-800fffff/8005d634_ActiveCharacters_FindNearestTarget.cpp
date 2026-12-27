@@ -7,8 +7,6 @@
 
 struct L_8005d634 { Character **sorted; char p4[0xc]; u32 count; };
 extern "C" {
-extern f32 sda2_m7310;
-extern f32 sda2_m730c;
 extern f32 sda2_m7308;
 u8 TargetModule_can_switch_to(void *, Character *);
 }
@@ -16,7 +14,7 @@ u8 TargetModule_can_switch_to(void *, Character *);
 static inline f32 inl_8005d634_b(Character *a, Character *b) {
     f32 dy = a->pos.y - b->pos.y;
     f32 dy2 = dy * dy;
-    if (dy2 > sda2_m730c) {
+    if (dy2 > 16.0f) {
         f32 dx = a->pos.x - b->pos.x;
         f32 x2 = dx * dx;
         dy = dy * sda2_m7308;
@@ -52,7 +50,7 @@ extern "C" Character *ActiveCharacters_FindNearestTarget(L_8005d634 *l, Characte
     u32 j;
     int k;
     inl_8005d634_a(l, me, i);
-    best = sda2_m7310;
+    best = 3.4028235e+38f;
     arr = l->sorted;
     n = l->count;
     bo = 0;

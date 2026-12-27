@@ -30,7 +30,7 @@ struct PBuf {
 struct Handle { PBuf *buf; u16 x4; u16 idx; };
 struct Smoke { int life; f32 spin; f32 shade; V3 vel; SpriteRef handle; };
 
-extern const u32 sda2_m2c84;
+extern const u32 sda2_m2c84 = 0x40000000;
 extern int sda_m6630;
 extern "C" {
 int Rng_range(void *rng, int lo, int hi);

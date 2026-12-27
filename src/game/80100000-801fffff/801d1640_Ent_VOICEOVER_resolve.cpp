@@ -18,7 +18,7 @@ extern "C" void Sound_BuildEffectList(char *name, Base **head, u32 *out);
 extern "C" void fn_8015f5c4(Base **head, char *name);
 extern char D_8035b330[];
 extern f32 D_80477c80;
-extern u32 D_80477f5c;
+u32 D_80477f5c = 3;
 void Ent_VOICEOVER::resolve() {
     if (ent) x4c = EntityManager_get_entity_mapped(D_8035b330, ent);
     x54 = (u32)(len * D_80477c80);

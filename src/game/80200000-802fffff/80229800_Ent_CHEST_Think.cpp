@@ -15,8 +15,8 @@ struct EffectManager {
 };
 extern EffectManager *sda13_m69c0;
 extern void *sda13_m7538;
-extern int sda13_m7c40;
-extern int sda13_m7c44;
+int sda13_m7c40 = 6;
+int sda13_m7c44 = 4;
 struct V3 { float x, y, z; };
 extern "C" void FxHandle_update(H *, void *);
 extern "C" void Entity_remove_from_update_list(void *);

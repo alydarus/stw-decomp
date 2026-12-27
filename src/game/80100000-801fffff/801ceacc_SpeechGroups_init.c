@@ -1,8 +1,8 @@
 /* SpeechGroups_init @ 801ceacc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 extern s32 sda13_m68a8;
-extern s8 D_803CAAEC[];     /* one value per character type */
-extern s8 D_803CAB44[];
+s8 D_803CAAEC[88];     /* one value per character type */
+s8 D_803CAB44[12];
 void *memset(void *, int, int);
 
 void SpeechGroups_init(void) {

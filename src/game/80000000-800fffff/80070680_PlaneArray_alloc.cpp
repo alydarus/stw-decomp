@@ -6,7 +6,7 @@
 typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" {
-extern const char D_803174e8[];    /* name of this file */
+char D_803174e8[] = "grid_element_load.cpp";    /* name of this file */
 void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
 /* header string table; the linker kept only its strings, which open this file's pool at 0x802ee958 */

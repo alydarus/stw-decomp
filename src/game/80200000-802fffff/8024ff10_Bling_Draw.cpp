@@ -38,7 +38,7 @@ extern u32 sda_m791c;
 extern void *sda_m6550;
 extern const ColorS10 sda2_m32d8, sda2_m32d4, sda2_m32cc;
 extern const u32 sda2_m20b8, sda2_m20b4;
-extern const ColorPair sda2_m32b0;
+extern const ColorPair sda2_m32b0 = { 0x80007f, 0x7f00ff };
 struct TexObj { u32 x0[8]; };
 struct Textures {
     char p[0xc];

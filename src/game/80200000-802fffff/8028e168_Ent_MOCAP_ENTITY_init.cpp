@@ -29,7 +29,7 @@ struct PackedFile : OB { virtual void v0(); virtual void v1(u16 *, int); PackedF
 struct P { int x0; void *actor_ids[4]; char names[4][0x32]; char sound_name[4]; };
 struct Str { char d[0x10]; };
 struct T { char pad[0x20]; int x20; void *actor_ids[4]; char *paths[4]; Str sound; };
-extern char D_803403c0[];
+char D_803403c0[] = "entity_classes_mocap.cpp";
 extern "C" {
 void Sound_BuildEffectList(char *, Str *, void *);
 void fn_8015f5c4(Str *, char *);

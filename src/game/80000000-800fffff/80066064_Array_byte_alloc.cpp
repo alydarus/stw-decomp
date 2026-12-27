@@ -5,7 +5,7 @@
 
 typedef unsigned long size_t;
 extern "C" {
-extern const char D_80316ce0[];    /* "lighting.cpp" */
+char D_80316ce0[] = "lighting.cpp";    /* "lighting.cpp" */
 void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
 /* header string table; the linker kept only its strings, which open this file's pool at 0x802ecd88 */

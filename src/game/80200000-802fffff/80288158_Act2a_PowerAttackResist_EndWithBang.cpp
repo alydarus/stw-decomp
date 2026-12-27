@@ -17,7 +17,7 @@ extern E750 D_803d6c24[3];
 struct SE { char pad[0x14]; char x14[4]; };
 extern SE D_8038d9e0;
 extern char D_80455eec[];
-extern f32 sda13_m7b04;
+f32 sda13_m7b04 = 0.5f;
 extern char *g_world;
 extern void *sda13_m6a54;
 extern "C" {

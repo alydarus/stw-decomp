@@ -8,7 +8,7 @@
 typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 cell_width; u16 cell_height; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; void *pool; void *item; char sprites[0x1c]; Rec sheet; } O;
-extern char *sda13_m7d60;
+char *sda13_m7d60 = "app_blood";
 extern char D_8032fdb8[0x40];
 extern char D_80301b48[0x200];
 extern char D_dtor[0x40];

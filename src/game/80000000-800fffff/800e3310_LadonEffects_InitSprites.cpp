@@ -22,7 +22,7 @@ struct T { u8 ready; int pos; s16 cursor; int count; Handle *entries; u8 *used; 
 extern "C" void *Memory_Alloc(u32, const char *, const char *, int, u32);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
 extern "C" void __ct__10SpritePageFv(void *, int);
-extern const char D_8031cc00[];
+char D_8031cc00[] = "ladon_effects.cpp";
 extern const char D_802f97c0[];
 extern char D_8038b774[];
 extern "C" void SpriteSheet_GetFrameRect(const Ob *o, int a, u8 *uv);

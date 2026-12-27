@@ -48,7 +48,7 @@ typedef struct DisplayAttributes {
     char path[0x100];
     u8 x104, standard2;
 } DisplayAttributes;
-extern char D_8031af40[];
+char D_8031af40[] = "display_attributes.txt";
 char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int stricmp(const char *, const char *);

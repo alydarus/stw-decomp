@@ -56,7 +56,7 @@ struct D {
 extern "C" {
 extern char D_8035b330[];
 extern f32 D_80360434[];
-extern f32 sda_m7d40;
+f32 sda_m7d40 = 0.05f;
 f32 fabsf_ptr(f32 *p);
 /* 8001e704 reads the owner through r3 and four floats through r4; Xbox 0x8b070 takes one pointer (ret 4) and returns nothing */
 void SetMoveGoal__8ActivityFRC4Vec4(D *a, const V4 &v);

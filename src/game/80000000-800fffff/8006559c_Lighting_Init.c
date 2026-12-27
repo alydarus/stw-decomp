@@ -44,7 +44,7 @@ typedef struct Lighting {
     PointLights point_lights;
     SlotLight slot_light;
 } Lighting;
-extern s32 sda_m6608;
+s32 sda_m6608;
 void Lighting_SetSceneLights(Lighting *, void *);
 void PointLights_init(PointLights *);
 void FlashLight_Init(SlotLight *);

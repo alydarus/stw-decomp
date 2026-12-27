@@ -35,7 +35,7 @@ struct G_8035a138 {
     S21 x106c;
 };
 
-extern const C3 sda2_m6574;
+const C3 sda2_m6574 = { 128, 128, 255 };
 extern struct G_8035a138 D_8035a138;
 extern void Lights_StartAt(Lights *, void *, C3 *, int, int, void *, float, float, float);
 extern void FlashLight_Start(S21 *, void *, V4 *, int, float, float);

@@ -22,7 +22,7 @@ struct Cell {
 };
 
 extern "C" {
-extern u8 sda_m6cbd;
+u8 sda_m6cbd;
 extern int sda_m6630;
 int Rng_int(int *seed, int max);
 }

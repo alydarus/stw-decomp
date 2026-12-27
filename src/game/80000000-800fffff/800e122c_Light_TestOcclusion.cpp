@@ -18,7 +18,7 @@ struct G { char p00[0x1c]; V3 eye; };
 extern "C" {
 extern G D_803849c8;
 extern void *D_80478748;
-extern f32 D_80477e08;
+f32 D_80477e08 = 1000.0f;
 u8 Grid_CanCameraSee(void *, const V3 *, const V3 *);
 u8 Grid_SegmentIsBlocked(void *, const V3 *, const V3 *, int, void *, f32);
 }

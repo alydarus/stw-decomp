@@ -21,7 +21,7 @@ void *Memory_Alloc(u32 size, char *heap, const char *file, int line, u32 align);
 char *LevelPak_GetName(void);
 int FileStream_Preload(const char *path);
 extern char D_803085e0[];
-extern char D_80339bc8[];
+char D_80339bc8[] = "entity_classes_preload_anim_stream.cpp";
 void Ent_PRELOAD_ANIM_STREAM_AddPath(Cut *c, const char *name, int slot) {
     if (strlen(name)) {
         char buf[200];

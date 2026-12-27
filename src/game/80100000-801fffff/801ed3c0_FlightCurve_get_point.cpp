@@ -34,8 +34,8 @@ struct C_8018b0fc {
     V4 m1;
 };
 
-extern f32 sda_m7cfc;
-extern f32 sda_m7d00;
+f32 sda_m7cfc = 3.0f;
+f32 sda_m7d00 = 2.0f;
 extern "C" void HermiteSegment_ComputeCoefficients(C_8018b0fc *c);
 
 extern "C" void FlightCurve_get_point(C_8018b0fc *c, V4 *out, f32 *t) {

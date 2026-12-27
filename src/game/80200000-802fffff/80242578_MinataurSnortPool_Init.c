@@ -22,7 +22,7 @@ typedef struct {
     char blocks[0x1c];
     Sprite sprite;
 } Pool;
-extern char *sda13_m7c18;
+char *sda13_m7c18 = "app_smoke";
 extern char D_8033d5c8[0x40];
 extern char D_8030b2e8[0x200];
 extern int stricmp(char *, char *);
