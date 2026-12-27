@@ -16,7 +16,7 @@ typedef struct Score {
 extern void *sda13_m7504;
 extern void Advance__5ScoreFv(void *);
 
-void fn_800588c8(Score *s) {
+void Score_combo_close(Score *s) {
     int total;
 
     if (s->combo_hits >= 5) {

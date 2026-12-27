@@ -92,7 +92,7 @@ void *Memory_Alloc(int, char *, const char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char * heap, const char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
 struct RefillSpawner : Shared_RefillSpawner { RefillSpawner(); };
 struct Ent_SPAWNER : Shared_Ent_SPAWNER { Ent_SPAWNER(); };
-extern "C" Q *fn_80269904(O *o, P **pp);
+extern "C" Q *EntLoad_SPAWNER(O *o, P **pp);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -106,7 +106,7 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-extern "C" Q *fn_80269904(O *o, P **pp) {
+extern "C" Q *EntLoad_SPAWNER(O *o, P **pp) {
     P *p = *pp;
     int t = p->kind;
     Q *q;

@@ -20,7 +20,7 @@ static const char *pixelFormatName[18] = {
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
 }
 /* whether the voice still plays the sound that this owner started on it */
@@ -28,7 +28,7 @@ static inline u8 Playing(SoundVoice *s, FxHandle *owner) {
     void *id = owner->sample;
     u8 playing = 0;
     if (owner == s->owner && id == s->sample) {
-        if (s->delay != 0 || (s->ax != 0 && fn_80264810(s))) playing = 1;
+        if (s->delay != 0 || (s->ax != 0 && SoundVoice_IsPlaying(s))) playing = 1;
     }
     return playing;
 }
@@ -130,7 +130,7 @@ struct OwnEntity {
 };
 extern "C" {
 extern char entities_8035b330[];
-void fn_80046ad0(Character *);
+void Character_FinishDeath(Character *);
 u8 Activity_ImpactInAir_KeepAttackersBack(Knockdown *);
 void Activity_ImpactInAir_GetUp(Knockdown *, u8);
 void Tactics_ClearNegativeMullerCount(char *);
@@ -158,7 +158,7 @@ void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
         if (((const CharacterFns *)a)->LiesStill()) {
             float end = CurrentMotion(a)->length - 0.001f;
             ((CharacterFns *)a)->Play(a->anim.clip_id, end, 0.0f, 0);
-            fn_80046ad0(k->base.owner);
+            Character_FinishDeath(k->base.owner);
         } else {
             ((CharacterFns *)a)->Play(k->firstMotion + 3, 0.0f, 1.0f, 1);
         }

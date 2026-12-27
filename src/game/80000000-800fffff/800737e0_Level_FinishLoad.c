@@ -5,7 +5,7 @@ typedef struct Work { char p0[0xcc]; char xcc[4]; } Work;
 Work gx_80365d8c;
 extern char D_803a8210[];
 void Camera_update_view_matrix(Work *);
-void fn_8007fc34(char *);
+void DrawLists_Clear(char *);
 void MainCamera_SetupView(void);
 void Level_DrawObjects(char *);
-void Level_FinishLoad(void *unused) { Camera_update_view_matrix(&gx_80365d8c); fn_8007fc34(gx_80365d8c.xcc); MainCamera_SetupView(); Level_DrawObjects(D_803a8210); }
+void Level_FinishLoad(void *unused) { Camera_update_view_matrix(&gx_80365d8c); DrawLists_Clear(gx_80365d8c.xcc); MainCamera_SetupView(); Level_DrawObjects(D_803a8210); }

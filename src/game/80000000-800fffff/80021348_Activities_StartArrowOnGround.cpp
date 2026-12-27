@@ -5,15 +5,15 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Own;
 struct Q;
 struct Activity_ArrowOnGround : Activity {
     Activity_ArrowOnGround(Character *, Q *);
     virtual ~Activity_ArrowOnGround();
 };
-extern "C" void fn_80021348(ActivitySlot *slot) {
+extern "C" void Activities_StartArrowOnGround(ActivitySlot *slot) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_ArrowOnGround(slot->character, 0);
-    fn_80022bb8(slot->storage, 1);
+    Activity_OnStarted_stub(slot->storage, 1);
 }

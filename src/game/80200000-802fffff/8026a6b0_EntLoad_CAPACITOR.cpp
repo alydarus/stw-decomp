@@ -58,7 +58,7 @@ struct Record {
     int start_count;
     int when_full;
 };
-extern "C" Ent_CAPACITOR *fn_8026a6b0(char *self, Record **argp) {
+extern "C" Ent_CAPACITOR *EntLoad_CAPACITOR(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_CAPACITOR), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

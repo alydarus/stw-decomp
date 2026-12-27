@@ -1,4 +1,4 @@
-/* 8005ddac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005ddac */
+/* 8005ddac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActiveCharacters_ctor */
 //CPP
 #include "match/ctx.h"
 
@@ -19,7 +19,7 @@ inline void *operator new[](unsigned long n) { return Memory_Alloc(n, D_80316af8
 /* constructor 8003fa74, destructor 8004036c */
 struct Character { int vtbl[0x3a8]; Character(); ~Character(); };
 struct Array { Character *p; int n; };
-extern "C" void fn_8005ddac(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
+extern "C" void ActiveCharacters_ctor(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     a->p = new Character[n];
     a->n = n;
 }

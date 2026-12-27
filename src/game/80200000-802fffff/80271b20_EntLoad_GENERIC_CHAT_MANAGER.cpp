@@ -9,7 +9,7 @@ extern char D_8033e328[];
 
 M2C_UNK Ent_GENERIC_CHAT_MANAGER_load_sounds(void *);
 
-void *fn_80271b20(void *loader, void *context) {
+void *EntLoad_GENERIC_CHAT_MANAGER(void *loader, void *context) {
     void *var_r31;
 
     var_r31 = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_GENERIC_CHAT_MANAGER;

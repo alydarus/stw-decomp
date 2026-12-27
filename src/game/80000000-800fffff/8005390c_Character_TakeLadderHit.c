@@ -38,7 +38,7 @@ extern void Character_notify_ai_of_hit(A *, B *, int);
 extern void Highlight_StartFlash(void *);
 extern void Character_RumbleShort(B *);
 extern void Activities_StartFallLoop(struct F8 *);
-extern void fn_80020e54(struct F8 *, B *, V3 *, int);
+extern void Activities_StartImpactInAirFromWithVelocity(struct F8 *, B *, V3 *, int);
 extern double cos(double);
 extern double sin(double);
 void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
@@ -80,7 +80,7 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
             co = sin(ang);
             v.x = v.x * s + v.z * co;
             v.z = vx * -co + v.z * s;
-            fn_80020e54(&a->activity_flags, b, &v, 1);
+            Activities_StartImpactInAirFromWithVelocity(&a->activity_flags, b, &v, 1);
         }
     }
 }

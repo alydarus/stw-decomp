@@ -33,7 +33,7 @@ void Memory_Free(void *);
 void Lighting_Clear(void *);
 void BallistaArray_Free(void *);
 void Clear__6ParserFv(void *);
-void fn_8006b3dc(O *);
+void EntityManager_OnFree_stub(O *);
 }
 static inline void freeall(N *n) {
     while (n != 0) {
@@ -86,7 +86,7 @@ extern "C" void EntityManager_Free(O *o) {
     Clear__6ParserFv(o->particle_parser);
     o->clock = 0.0f;
     o->frames = 0;
-    fn_8006b3dc(o);
+    EntityManager_OnFree_stub(o);
     o->x9 = 0;
     o->x8 = 0;
     Memory_Free(o->state);

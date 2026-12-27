@@ -4,7 +4,7 @@
 
 #include "match/FP/bitf1t/act1a.h"
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
-extern "C" void fn_801806ac(void *, void *);
+extern "C" void FxHandle_attach(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 struct L { int a; unsigned int b; Bits8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct Activity_BurningRun : Activity {
@@ -13,7 +13,7 @@ struct Activity_BurningRun : Activity {
 };
 Activity_BurningRun::Activity_BurningRun(Character *o, Character *b) : Activity(o, 0xbe), x10(0) {
     o->state30c.b0 = 1;
-    fn_801806ac(&l, SoundTables_PickCharacterSound(o, 0x1e));
+    FxHandle_attach(&l, SoundTables_PickCharacterSound(o, 0x1e));
     if (l.b) FxHandle_play(&l, &o->pos);
     f2 = 0;
     f1 = 0;

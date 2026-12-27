@@ -27,7 +27,7 @@ extern Screen *sda_m74e0;
 extern const char D_802fa2b8[];    /* the strings of this file; at 0x23f "No such label" with colour codes */
 int sprintf(char *, const char *, ...);
 void TextManager_RemoveText(TextPrinter *, int text, int font);    /* takes a text away */
-Font *fn_80100574(TextPrinter *, int font);
+Font *Texts_GetFont(TextPrinter *, int font);
 int Font_PrintText(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
 char *Font_FindLineEnd(Font *, char *, u32 width, u32 *, float size);    /* where the next line starts */
 void V3_Set(Vector *, float x, float y, float z);
@@ -75,7 +75,7 @@ struct Label {
         if (this == chosen) return second ? chosenNumber[1] : chosenNumber[0];
         return second ? number[1] : number[0];
     }
-    Font *GetFont() { return fn_80100574(&D_80361bf8, font); }
+    Font *GetFont() { return Texts_GetFont(&D_80361bf8, font); }
     void Print(char *const &s, Vector &at, Extent &box, Colour &colour, float size) {
         switch (anchor) {
         case 1: case 4: case 7:

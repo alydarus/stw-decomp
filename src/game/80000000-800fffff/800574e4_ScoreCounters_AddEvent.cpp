@@ -8,7 +8,7 @@
 struct TF { float v; TF(float x) : v(x) {} };
 struct TI { int n; TI() : n(0) {} };
 extern "C" Character *sda_m7708;
-extern "C" void fn_800588c8(void *);
+extern "C" void Score_combo_close(void *);
 static inline void add(StatCounters *o, float v) {
     o->level_sum += v;
     o->level0 += v;
@@ -46,12 +46,12 @@ extern "C" void ScoreCounters_AddEvent(StatCounters *o, unsigned int e) {
     switch (e) {
     case 3:
         add(o, s2.v);
-        fn_800588c8(&sda_m7708->progress->score);
+        Score_combo_close(&sda_m7708->progress->score);
         c0.n++;
         break;
     case 4:
         add(o, s3.v);
-        fn_800588c8(&sda_m7708->progress->score);
+        Score_combo_close(&sda_m7708->progress->score);
         c2.n++;
         break;
     case 7:

@@ -15,7 +15,7 @@ void TextPair_Show(void *, const char *, int);
 void Show__8MessagesFPCciUif(void *, const char *, int, int, f32);
 const char *TextManager_GetText(void *, int, int);
 void SoundSystem_Play2D(int);
-void fn_8015f5b8(VO **);
+void SoundHook_OnMissionMessage_stub(VO **);
 void *EntityManager_get_entity_mapped(void *, u32);
 void Entity_set_enabled(void *, int);
 void Remove__8MessagesFPCci(void *, const char *, int);
@@ -43,7 +43,7 @@ extern "C" void Think__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *t) {
                 v.z = 0.0f;
                 ((VO *)t->script)->v3(&v, 0);
             }
-            fn_8015f5b8((VO **)&t->script);
+            SoundHook_OnMissionMessage_stub((VO **)&t->script);
         }
         t->step = 1;
         break;

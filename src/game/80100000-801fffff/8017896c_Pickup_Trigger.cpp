@@ -83,8 +83,8 @@ extern const float sda2_m5814, sda2_m5810;
 extern "C" void SoundSystem_PlayAt(int, V4 *, int);
 extern "C" void SoundSystem_Play2D(int);
 extern "C" void Health_Add(X310 **, int);
-extern "C" void fn_80021b08(void *);
-extern "C" void fn_800e2b00(void *);
+extern "C" void Activity_NotifyPickup(void *);
+extern "C" void Highlight_StartGreenFlash(void *);
 extern "C" void Highlight_StartBlueFlash(void *);
 extern "C" void SoundSystem_PlayStreamAt(int, V4 *);
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, O *);
@@ -96,7 +96,7 @@ extern "C" u8 PlayerProgress_GetKeys(XB *);
 extern "C" void GridElement_enter_key_triggers(void *);
 extern "C" void PlayerProgress_AddKey(XB *);
 extern "C" void Character_Invisible(O *);
-extern "C" void Character_StartTimer3(O *);
+extern "C" void Character_StartDamageBoost(O *);
 extern "C" void Character_StartTimer4(O *);
 extern "C" void Character_StartTimer5(O *);
 extern "C" void Score_AddXp(char *, int, int, int, int, int, int);
@@ -123,8 +123,8 @@ extern "C" void Trigger__6PickupFP15EntityInterface(S *s, Ent *e) {
                 }
                 {
                     Health_Add(&o->stats, (short)T(s->type));
-                    fn_80021b08(o->activity);
-                    fn_800e2b00(o->highlight);
+                    Activity_NotifyPickup(o->activity);
+                    Highlight_StartGreenFlash(o->highlight);
                 }
             }
             break;
@@ -139,7 +139,7 @@ extern "C" void Trigger__6PickupFP15EntityInterface(S *s, Ent *e) {
             }
             {
                 PowerState_add_power(o->power, T(s->type));
-                fn_80021b08(o->activity);
+                Activity_NotifyPickup(o->activity);
                 Highlight_StartBlueFlash(o->highlight);
             }
             break;
@@ -178,7 +178,7 @@ extern "C" void Trigger__6PickupFP15EntityInterface(S *s, Ent *e) {
             break;
         case 26:
             SoundSystem_PlayStreamAt(0x70, &o->pos);
-            Character_StartTimer3(o);
+            Character_StartDamageBoost(o);
             break;
         case 27:
             SoundSystem_PlayStreamAt(0x6e, &o->pos);

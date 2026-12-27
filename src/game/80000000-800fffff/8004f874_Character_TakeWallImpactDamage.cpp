@@ -70,7 +70,7 @@ void Order_Death_RequestGibs(void *);
 void Character_AwardRescueXp(Character *c, u8 killed);
 void *Ent_CHARACTER_NAME_OVERRIDE_find(Character *c);
 void CharacterNames_MakeName(void *table, void *name, int type, int id);
-int fn_80049518(Character *c);
+int Character_GetHealthBarPicture(Character *c);
 void HealthBars_QueueHit(void *target, void *a, void *name, int c, int maxHealth, int before, int after);
 void Character_SpawnWallHitDust(Character *, const V3 *);
 int Character_TakeWallImpactDamage(Character *c, V3 *speed);
@@ -159,7 +159,7 @@ int Character_TakeWallImpactDamage(Character *c, V3 *speed) {
                 CharacterNames_MakeName(D_803c1e58, buffer, c->char_type, c->uid);
                 name = buffer;
             }
-            HealthBars_QueueHit(sda_m7504->target, c->spawn_point, name, fn_80049518(c), c->health.stats->max_health, before, after);
+            HealthBars_QueueHit(sda_m7504->target, c->spawn_point, name, Character_GetHealthBarPicture(c), c->health.stats->max_health, before, after);
         }
         Character_SpawnWallHitDust(c, speed);
     }

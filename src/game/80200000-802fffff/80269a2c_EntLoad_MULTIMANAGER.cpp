@@ -48,7 +48,7 @@ struct Record {
     float times[26];
     int targets[26];
 };
-extern "C" Ent_MULTIMANAGER *fn_80269a2c(char *self, Record **argp) {
+extern "C" Ent_MULTIMANAGER *EntLoad_MULTIMANAGER(char *self, Record **argp) {
     Record *s = *argp;
     Ent_MULTIMANAGER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MULTIMANAGER;
     u32 i;

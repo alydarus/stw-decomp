@@ -6,7 +6,7 @@ typedef struct { ActivityData base; char p10[0x20 - 0x10]; Character *target; } 
 extern void *sda_m7708;
 extern int ScaleDamageForDifficulty(Character *, Character *, int);
 extern void Character_ApplyDamage(void *, int, Character *, int);
-extern void fn_80020e54(Bits8 *, Character *, V3 *, int);
+extern void Activities_StartImpactInAirFromWithVelocity(Bits8 *, Character *, V3 *, int);
 void Act94_Hydra148_throw_target(O *o) {
     Character *e = o->target;
     if (e != 0) {
@@ -26,6 +26,6 @@ void Act94_Hydra148_throw_target(O *o) {
         if (o->base.owner->char_type == 0x43) v.z = 25.0f;
         if (!o->base.owner->flags233.b1) o->target->flags235.b7 = 0;
         else o->target->flags235.b7 = 1;
-        fn_80020e54(&o->target->activity.data.flags.byte.hi, o->base.owner, &v, 0);
+        Activities_StartImpactInAirFromWithVelocity(&o->target->activity.data.flags.byte.hi, o->base.owner, &v, 0);
     }
 }

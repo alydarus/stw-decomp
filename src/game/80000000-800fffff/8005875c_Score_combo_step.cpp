@@ -14,7 +14,7 @@ extern Hud *sda_m7504;
 extern "C" int Score_scale(Score *, int);
 extern "C" void ScoreDisplay_Show(Hud *, int, int, int, int, int, int, int);
 extern "C" void Set__5ScoreFiUi(Hud *, int, int);
-extern "C" void fn_8005875c(Score *s, int hits) {
+extern "C" void Score_combo_step(Score *s, int hits) {
     s->combo_hits += hits;
     if (s->combo_hits < 10) s->combo_score += Score_scale(s, 50);
     else if (s->combo_hits < 15) s->combo_score += Score_scale(s, 100);

@@ -15,14 +15,14 @@ struct Script {
     virtual void Stop();
 };
 /* vtable 80313f40, name set by 8002f6f4 */
-struct NamedOrder : CharacterOrder {
-    virtual ~NamedOrder();
+struct Ent_ACT_ANIM_STREAM : CharacterOrder {
+    virtual ~Ent_ACT_ANIM_STREAM();
     char p10[0x54 - 0x14];
     char *name;
     Script *script;
     virtual void Think();                             /* +120 8002f780 */
 };
-NamedOrder::~NamedOrder() {
+Ent_ACT_ANIM_STREAM::~Ent_ACT_ANIM_STREAM() {
     if (name) {
         delete[] name;
         name = 0;

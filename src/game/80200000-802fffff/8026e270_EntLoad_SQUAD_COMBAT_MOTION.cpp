@@ -47,7 +47,7 @@ struct Record {
     int x38;
     int x3c;
 };
-extern "C" C_8033c584 *fn_8026e270(char *self, Record **argp) {
+extern "C" C_8033c584 *EntLoad_SQUAD_COMBAT_MOTION(char *self, Record **argp) {
     Record *s = *argp;
     return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c584(s->x38, s->x3c);
 }

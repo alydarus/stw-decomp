@@ -45,17 +45,17 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct NamedOrder { char pad0[0x5c]; NamedOrder(); };
+struct Ent_ACT_ANIM_STREAM { char pad0[0x5c]; Ent_ACT_ANIM_STREAM(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033e328[];
-extern "C" void fn_8002f6f4(NamedOrder *, char *);
-extern "C" void Order_SetReactions(NamedOrder *, char *, char *);
-extern "C" void Ent_CHARACTER_add_order(void *, NamedOrder *);
-extern "C" NamedOrder *EntLoad_ACT_ANIM_STREAM(S802707a8 *self, Record **argp) {
+extern "C" void Ent_ACT_ANIM_STREAM_SetName(Ent_ACT_ANIM_STREAM *, char *);
+extern "C" void Order_SetReactions(Ent_ACT_ANIM_STREAM *, char *, char *);
+extern "C" void Ent_CHARACTER_add_order(void *, Ent_ACT_ANIM_STREAM *);
+extern "C" Ent_ACT_ANIM_STREAM *EntLoad_ACT_ANIM_STREAM(S802707a8 *self, Record **argp) {
     Record *s = *argp;
-    NamedOrder *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) NamedOrder;
-    fn_8002f6f4(o, s->stream_name);
+    Ent_ACT_ANIM_STREAM *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_ANIM_STREAM;
+    Ent_ACT_ANIM_STREAM_SetName(o, s->stream_name);
     Ent_CHARACTER_add_order(self->entities[s->spawn_point], o);
     Order_SetReactions(o, s->reaction_codes, s->reaction_params);
     return o;

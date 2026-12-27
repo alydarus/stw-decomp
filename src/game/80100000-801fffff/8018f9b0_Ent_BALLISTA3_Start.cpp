@@ -18,7 +18,7 @@ extern struct ModelTables { char p0[0x170]; Q2 *flipbooks; } D_80359ce0;
 extern char D_8035b330[];
 extern char *sda_m7504;
 void RigidBody_Reset(Q *);
-void fn_8015f5b0(Lis **);
+void SoundHook_OnObjectSound_stub(Lis **);
 double cos(double);
 double sin(double);
 void HealthBars_Remove(void *, void *);
@@ -32,7 +32,7 @@ static inline void B(unsigned int i) {
     RigidBody_Reset(q);
     q->visible = 1;
     q->playing = 1;
-    fn_8015f5b0(&q->sound);
+    SoundHook_OnObjectSound_stub(&q->sound);
     q->sound_wanted = 1;
     if (q->sound) {
         V4 v;

@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Own;
 struct Q;
 struct Actc3_PowerRecharge : Activity {
@@ -15,5 +15,5 @@ struct Actc3_PowerRecharge : Activity {
 extern "C" void Activities_StartPowerRecharge(ActivitySlot *slot, Q *a, u8 b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Actc3_PowerRecharge(slot->character, a, b);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

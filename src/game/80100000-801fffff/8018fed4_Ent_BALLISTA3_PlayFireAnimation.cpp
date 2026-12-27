@@ -13,7 +13,7 @@ struct G { char p0[0x170]; char *x170; };
 extern E *D_8038d280[];
 extern G D_80359ce0;
 extern "C" void RigidBody_Reset(E *);
-extern "C" void fn_8015f5b0(W **);
+extern "C" void SoundHook_OnObjectSound_stub(W **);
 extern "C" void Flipbook_PlayOnce(char *, int);
 static inline void set4(V4 &t, float x, float y, float z, float w) {
     t.x = x;
@@ -30,7 +30,7 @@ extern "C" void Ent_BALLISTA3_PlayFireAnimation(O *o) {
         RigidBody_Reset(e);
         e->visible = 1;
         e->moving = 1;
-        fn_8015f5b0(&e->x8);
+        SoundHook_OnObjectSound_stub(&e->x8);
         e->xc = 1;
         if (e->x8) {
             V4 v;

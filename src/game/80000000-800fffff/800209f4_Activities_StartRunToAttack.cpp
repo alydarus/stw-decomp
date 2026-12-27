@@ -6,13 +6,13 @@
 struct Character;
 struct Vec4;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Act33_RunToAttack : Activity {
     Act33_RunToAttack(Character *, const V4 *);
     virtual ~Act33_RunToAttack();
 };
-extern "C" void fn_800209f4(ActivitySlot *slot, const V4 *a) {
+extern "C" void Activities_StartRunToAttack(ActivitySlot *slot, const V4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Act33_RunToAttack(slot->character, a);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

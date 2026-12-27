@@ -4,7 +4,7 @@
    clear, by tuning +0x2d2c below 4000 when b's is), triples it for kind 0x1f, flinches a guarded/heavy hit, else
    takes the health from Character_ApplyDamage, plays the hurt/death sounds and the reaction kind.
    The fighter flags are the ones of 8004f044 (stunned/busy are its two state tests). The flinch block at +0x24c
-   is passed to fn_80021120 as an object (the Xbox ORs the three bits in one word and calls 0x8c960 with
+   is passed to Activities_StartBlockImpactAt as an object (the Xbox ORs the three bits in one word and calls 0x8c960 with
    this = +0x230); its address comes from a &member accessor, as in 801a1e6c/8022aa94. killed is a bool (srwi
    without mask). .sdata2 values 0.5 and 0.0 checked in the DOL.
    GC 80021140/5c reads +0xc/+0x80 of flinch; 8009fb24..34 uses +0x34/+4 of hit. The contact passed in r5 at 8017c9e4 reaches 800ae800/808 as an x/z position. On the killed/kind 10 path, b must be valid at 800505f4. */
@@ -52,7 +52,7 @@ extern f32 sda_m7704;
 extern Character *sda_m7708;
 
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, Character *);
-extern "C" void fn_80021120(ActivitySlot *, const V3 *, int);
+extern "C" void Activities_StartBlockImpactAt(ActivitySlot *, const V3 *, int);
 extern "C" void CountX34__7TacticsFP9Character(Health *, Character *);
 extern "C" void Character_RumbleLong(Character *);
 extern "C" int Character_ApplyDamage(Character *, int, Character *, int);
@@ -62,7 +62,7 @@ extern "C" void Speech_say_line5_if_near(Character *);
 extern "C" void Speech_say_line6_if_near(Character *);
 extern "C" u16 Impact_ToDeathImpact(u16);
 extern "C" void Score_fatality(void *, int, int);
-extern "C" void fn_800e7404(void *, Character *);
+extern "C" void CombatManager_OnArrowHitBy(void *, Character *);
 extern "C" void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
 
 static inline int scaled(int t)
@@ -77,7 +77,7 @@ static inline void start_flinch(ActivitySlot *f, const V3 *contact, int on)
     f->data.flags.half.f1 = on;
     f->data.flags.half.f4 = on;
     f->data.flags.half.f11 = on;
-    fn_80021120(f, contact, 0);
+    Activities_StartBlockImpactAt(f, contact, 0);
 }
 
 extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *contact, u16 dmg, u8 heavy)
@@ -147,7 +147,7 @@ extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *con
             if (kind == 10 && b->char_type == 0)
                 Score_fatality(b->progress->bar, a->health.stats->experience, a->health.stats->max_health);
         } else if (a->combat_mgr) {
-            fn_800e7404(a->combat_mgr, b);
+            CombatManager_OnArrowHitBy(a->combat_mgr, b);
         }
     } else {
         kind = 9;

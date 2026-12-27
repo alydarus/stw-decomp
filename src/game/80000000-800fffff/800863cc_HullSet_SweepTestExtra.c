@@ -19,7 +19,7 @@ typedef struct HullSet {
     P4 *planes;
     u32 count;
 } HullSet;
-int fn_800b71bc(const void *);
+int HullSet_OnHullVisited_stub(const void *);
 
 static inline u8 boxhit(const HullSet *o, const V3 *p, const V3 *d, float t) {
     if (0.0f == t) {
@@ -69,7 +69,7 @@ int HullSet_SweepTestExtra(HullSet *o, const V3 *p, const V3 *d, float t) {
     for (; i < e; i++) {
         k = idx[i];
         q = &v[k];
-        fn_800b71bc(q);
+        HullSet_OnHullVisited_stub(q);
         if (i >= m) t = 0.0f;
         if (!outside(py, d, q, t) && (*(u32 *)&q->w & 1)) {
             float tmin = -1.1920929e-07f;

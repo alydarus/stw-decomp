@@ -5,7 +5,7 @@
 #include "match/tactical_module.h"
 extern AIAttackTable D_803A314C[];
 
-void fn_801368c4(TacticalModule *m) {
+void TacticalModule_init(TacticalModule *m) {
     AIAttackTable *attacks;
 
     m->base.manager->flags114.b0 = 1;

@@ -53,7 +53,7 @@ typedef struct O
 extern double sin(double);
 extern double cos(double);
 extern void Sound_BuildEffectList(void *, char *, void *);
-extern void fn_8015f5c4(char *, void *);
+extern void SoundHook_SetName_stub(char *, void *);
 extern int RigidBodies_Create(char *, int, void *, int, void *, void *, M44 *);
 extern void *Memory_Alloc(unsigned, char *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char * heap, char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
@@ -100,7 +100,7 @@ void Ent_LEVER_CreateBody(O *o)
     }
   }
   Sound_BuildEffectList(o->sound_name, o->sound, 0);
-  fn_8015f5c4(o->sound, o->sound_name);
+  SoundHook_SetName_stub(o->sound, o->sound_name);
   {
     void *k = o->parent;
     void *b = o;

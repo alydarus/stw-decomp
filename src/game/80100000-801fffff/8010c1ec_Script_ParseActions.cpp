@@ -161,8 +161,8 @@ extern const char *D_8032327c[4];    /* operatorName */
 String *StringList_At(const StringList *words, unsigned int index);
 unsigned int cnt__10StringListCFv(const StringList *words);    /* number of words */
 unsigned char StringList_HasAtLeast(const StringList *words, unsigned int count);    /* has at least count words */
-unsigned char fn_80124890(const String *word, const char *text);    /* equal */
-unsigned char fn_80124820(const String *word, const char *text);    /* different */
+unsigned char WString_EqualsChars(const String *word, const char *text);    /* equal */
+unsigned char WString_NotEqualsChars(const String *word, const char *text);    /* different */
 int WString_ToSignedInt(const String *word, int *number);
 void WideText_ToChars(char *dst, const unsigned short *src);
 const unsigned short *c_str__10UNI_STRINGFv(const String *word);
@@ -171,12 +171,12 @@ void *__ct__10UNI_STRINGFRC10UNI_STRING(void *copy, const String *word);
 void __dt__10UNI_STRINGFv(void *string, int freeIt);
 int ScriptWord_GetComparison(const void *string);    /* number of the comparison sign */
 
-Widget **fn_8011fab4(NameTable *table, const String *name);
-WidgetList **fn_8011f94c(NameTable *table, const String *name);
-ActionList **fn_8012308c(NameTable *table, const String *name);
-FakeBool **fn_8011fdc0(NameTable *table, const String *name);
-FakeInt **fn_80122ef8(NameTable *table, const String *name);
-MenuPage **fn_801231f4(NameTable *table, const String *name);
+Widget **WidgetTable_Find(NameTable *table, const String *name);
+WidgetList **MenuItemsTable_Find(NameTable *table, const String *name);
+ActionList **MenuActionsTable_Find(NameTable *table, const String *name);
+FakeBool **FakeBoolTable_Find(NameTable *table, const String *name);
+FakeInt **FakeIntTable_Find(NameTable *table, const String *name);
+MenuPage **MenuPageTable_Find(NameTable *table, const String *name);
 
 static inline unsigned char islow(int c) {
     unsigned char r = 0;
@@ -186,21 +186,21 @@ static inline unsigned char islow(int c) {
 
 /* the widget named by a word; none for "$", the widget that runs the action */
 static inline Widget **FindWidget(Script *script, const StringList *words, unsigned int pos) {
-    if (fn_80124890(StringList_At(words, pos), "$")) {
+    if (WString_EqualsChars(StringList_At(words, pos), "$")) {
         return 0;
     }
-    return fn_8011fab4(&script->widgets, StringList_At(words, pos));
+    return WidgetTable_Find(&script->widgets, StringList_At(words, pos));
 }
 
 unsigned char Script_ParseActions(Script *script, Action **link, const StringList *words, unsigned int pos)
 {
-    if (fn_80124890(StringList_At(words, pos), "IF")) {
+    if (WString_EqualsChars(StringList_At(words, pos), "IF")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeBool **flag;
             IfAction *action = (IfAction *)((IfActionList *)&script->pools->ifs)->NewItem();
             *link = &action->base;
             link = &action->base.next;
-            flag = fn_8011fdc0(&script->bools, StringList_At(words, pos + 1));
+            flag = FakeBoolTable_Find(&script->bools, StringList_At(words, pos + 1));
             if (flag) {
                 BoolCondition *condition = (BoolCondition *)((BoolConditionList *)&script->pools->boolConditions)->NewItem();
                 pos = pos + 2;
@@ -211,11 +211,11 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 FakeInt **left;
                 FakeInt **right;
                 CompareCondition *condition = (CompareCondition *)((CompareConditionList *)&script->pools->compareConditions)->NewItem();
-                left = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+                left = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
                 if (left == 0) {
                     return 0;
                 }
-                right = fn_80122ef8(&script->ints, StringList_At(words, pos + 3));
+                right = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 3));
                 if (right == 0) {
                     return 0;
                 }
@@ -233,14 +233,14 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SET")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SET")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
-            FakeBool **flag = fn_8011fdc0(&script->bools, StringList_At(words, pos + 1));
+            FakeBool **flag = FakeBoolTable_Find(&script->bools, StringList_At(words, pos + 1));
             if (flag) {
                 SetBoolAction *action = (SetBoolAction *)((SetFakeBoolActionList *)&script->pools->setBool)->NewItem();
                 *link = &action->base;
                 action->dst = *flag;
-                flag = fn_8011fdc0(&script->bools, StringList_At(words, pos + 2));
+                flag = FakeBoolTable_Find(&script->bools, StringList_At(words, pos + 2));
                 link = &action->base.next;
                 pos = pos + 3;
                 action->src = *flag;
@@ -251,11 +251,11 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 FakeInt **right;
                 SetIntAction *action = (SetIntAction *)((SetFakeIntActionList *)&script->pools->setInt)->NewItem();
                 *link = &action->base;
-                dst = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+                dst = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
                 if (dst == 0 || (at__10UNI_STRINGCFUs(first, StringList_At(words, pos + 1), 0), !islow(first[0]))) {
                     return 0;
                 }
-                left = fn_80122ef8(&script->ints, StringList_At(words, pos + 2));
+                left = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 2));
                 if (left == 0) {
                     return 0;
                 }
@@ -263,32 +263,32 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 action->dst = *dst;
                 action->left = *left;
                 if (cnt__10StringListCFv(words) - pos >= 2) {
-                    if (fn_80124890(StringList_At(words, pos), D_8032327c[0])) {
-                        right = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+                    if (WString_EqualsChars(StringList_At(words, pos), D_8032327c[0])) {
+                        right = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
                         if (right == 0) {
                             return 0;
                         }
                         action->right = *right;
                         action->op = 0;
                         pos = pos + 2;
-                    } else if (fn_80124890(StringList_At(words, pos), D_8032327c[1])) {
-                        right = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+                    } else if (WString_EqualsChars(StringList_At(words, pos), D_8032327c[1])) {
+                        right = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
                         if (right == 0) {
                             return 0;
                         }
                         action->right = *right;
                         action->op = 1;
                         pos = pos + 2;
-                    } else if (fn_80124890(StringList_At(words, pos), D_8032327c[2])) {
-                        right = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+                    } else if (WString_EqualsChars(StringList_At(words, pos), D_8032327c[2])) {
+                        right = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
                         if (right == 0) {
                             return 0;
                         }
                         action->right = *right;
                         action->op = 2;
                         pos = pos + 2;
-                    } else if (fn_80124890(StringList_At(words, pos), D_8032327c[3])) {
-                        right = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+                    } else if (WString_EqualsChars(StringList_At(words, pos), D_8032327c[3])) {
+                        right = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
                         if (right == 0) {
                             return 0;
                         }
@@ -302,13 +302,13 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "INC")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "INC")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
             IntAction *action = (IntAction *)((IncActionList *)&script->pools->inc)->NewItem();
             *link = &action->base;
-            value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+            value = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
             if (value == 0 || (at__10UNI_STRINGCFUs(first, StringList_At(words, pos + 1), 0), !islow(first[0]))) {
                 return 0;
             }
@@ -318,13 +318,13 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "DEC")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "DEC")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
             IntAction *action = (IntAction *)((DecActionList *)&script->pools->dec)->NewItem();
             *link = &action->base;
-            value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+            value = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
             if (value == 0 || (at__10UNI_STRINGCFUs(first, StringList_At(words, pos + 1), 0), !islow(first[0]))) {
                 return 0;
             }
@@ -334,7 +334,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "READ_MEMORY_CARD")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "READ_MEMORY_CARD")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((ReadMemoryCardActionList *)&script->pools->readMemoryCard)->NewItem();
             *link = action;
@@ -343,7 +343,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "FORMAT_CARD")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "FORMAT_CARD")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((FormatCardActionList *)&script->pools->formatCard)->NewItem();
             *link = action;
@@ -352,12 +352,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "LOAD")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "LOAD")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
             IntAction *action = (IntAction *)((LoadActionList *)&script->pools->load)->NewItem();
             *link = &action->base;
-            value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+            value = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
                 return 0;
             }
@@ -367,12 +367,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SAVE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SAVE")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
             IntAction *action = (IntAction *)((SaveActionList *)&script->pools->save)->NewItem();
             *link = &action->base;
-            value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+            value = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
                 return 0;
             }
@@ -382,7 +382,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "LOAD_CONFIG")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "LOAD_CONFIG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((LoadConfigActionList *)&script->pools->loadConfig)->NewItem();
             *link = action;
@@ -391,7 +391,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SAVE_CONFIG")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SAVE_CONFIG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((SaveConfigActionList *)&script->pools->saveConfig)->NewItem();
             *link = action;
@@ -400,7 +400,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "READ_MEMORY_CARD_Q")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "READ_MEMORY_CARD_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((ReadMemoryCardQActionList *)&script->pools->readMemoryCardQ)->NewItem();
             *link = action;
@@ -409,7 +409,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "FORMAT_CARD_Q")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "FORMAT_CARD_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((FormatCardQActionList *)&script->pools->formatCardQ)->NewItem();
             *link = action;
@@ -418,12 +418,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "LOAD_Q")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "LOAD_Q")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
             IntAction *action = (IntAction *)((LoadQActionList *)&script->pools->loadQ)->NewItem();
             *link = &action->base;
-            value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+            value = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
                 return 0;
             }
@@ -433,12 +433,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SAVE_Q")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SAVE_Q")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
             IntAction *action = (IntAction *)((SaveQActionList *)&script->pools->saveQ)->NewItem();
             *link = &action->base;
-            value = fn_80122ef8(&script->ints, StringList_At(words, pos + 1));
+            value = FakeIntTable_Find(&script->ints, StringList_At(words, pos + 1));
             if (value == 0) {
                 return 0;
             }
@@ -448,7 +448,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "LOAD_CONFIG_Q")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "LOAD_CONFIG_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((LoadConfigQActionList *)&script->pools->loadConfigQ)->NewItem();
             *link = action;
@@ -457,7 +457,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SAVE_CONFIG_Q")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SAVE_CONFIG_Q")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((SaveConfigQActionList *)&script->pools->saveConfigQ)->NewItem();
             *link = action;
@@ -466,7 +466,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "CHECK_REMOVAL")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "CHECK_REMOVAL")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((CheckRemovalActionList *)&script->pools->checkRemoval)->NewItem();
             *link = action;
@@ -475,7 +475,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "END_CHECK")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "END_CHECK")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((EndCheckActionList *)&script->pools->endCheck)->NewItem();
             *link = action;
@@ -484,7 +484,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "RESET_SPARTAN")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "RESET_SPARTAN")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action = (Action *)((ResetSpartanActionList *)&script->pools->resetSpartan)->NewItem();
             *link = action;
@@ -493,19 +493,19 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "HIDE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "HIDE")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
             Action *action = (Action *)((HideActionList *)&script->pools->hide)->NewItem();
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -515,19 +515,19 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SHOW")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SHOW")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
             Action *action = (Action *)((ShowActionList *)&script->pools->show)->NewItem();
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -537,12 +537,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "LOCK")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "LOCK")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action;
             Widget **widget;
             widget = FindWidget(script, words, pos + 1);
-            if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0) {
+            if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
             action = (Action *)((LockActionList *)&script->pools->lock)->NewItem();
@@ -553,12 +553,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "UNLOCK")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "UNLOCK")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action;
             Widget **widget;
             widget = FindWidget(script, words, pos + 1);
-            if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0) {
+            if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
             action = (Action *)((UnlockActionList *)&script->pools->unlock)->NewItem();
@@ -569,18 +569,18 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "FOCUS")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "FOCUS")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             FocusAction *action;
             Widget **widget;
             WidgetList **items;
             widget = FindWidget(script, words, pos + 1);
-            if (fn_80124890(StringList_At(words, pos + 1), "$")) {
+            if (WString_EqualsChars(StringList_At(words, pos + 1), "$")) {
                 items = 0;
             } else {
-                items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+                items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             }
-            if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0 && items == 0) {
+            if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$") && widget == 0 && items == 0) {
                 return 0;
             }
             action = (FocusAction *)((FocusActionList *)&script->pools->focus)->NewItem();
@@ -593,20 +593,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "ANIMATE_FROM")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "ANIMATE_FROM")) {
         if (StringList_HasAtLeast(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
             AnimateAction *action = (AnimateAction *)((AnimateFromActionList *)&script->pools->animateFrom)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -626,20 +626,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "ANIMATE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "ANIMATE")) {
         if (StringList_HasAtLeast(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
             AnimateAction *action = (AnimateAction *)((AnimateActionList *)&script->pools->animate)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -659,20 +659,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "TRANSLATE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "TRANSLATE")) {
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
             TranslateAction *action = (TranslateAction *)((TranslateActionList *)&script->pools->translate)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -686,20 +686,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "TRANSLATE_SIMPLE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "TRANSLATE_SIMPLE")) {
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
             TranslateAction *action = (TranslateAction *)((TranslateSimpleActionList *)&script->pools->translateSimple)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -713,20 +713,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "RESIZE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "RESIZE")) {
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
             ResizeAction *action = (ResizeAction *)((ResizeActionList *)&script->pools->resize)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -740,20 +740,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "RESIZE_SIMPLE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "RESIZE_SIMPLE")) {
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
             ResizeAction *action = (ResizeAction *)((ResizeSimpleActionList *)&script->pools->resizeSimple)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -767,20 +767,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "ROTATE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "ROTATE")) {
         if (StringList_HasAtLeast(words, pos + 4)) {
             WidgetList **items;
             Widget **widget;
             RotateAction *action = (RotateAction *)((RotateActionList *)&script->pools->rotate)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -792,20 +792,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "COLOUR")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "COLOUR")) {
         if (StringList_HasAtLeast(words, pos + 7)) {
             WidgetList **items;
             Widget **widget;
             ColourAction *action = (ColourAction *)((ColourActionList *)&script->pools->colour)->NewItem();
             *link = &action->base;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->base.items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->base.widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -823,12 +823,12 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SLEEP")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SLEEP")) {
         if (StringList_HasAtLeast(words, pos + 3)) {
             SleepAction *action;
             Widget **widget;
             widget = FindWidget(script, words, pos + 1);
-            if (fn_80124820(StringList_At(words, pos + 1), "$") && widget == 0) {
+            if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
             action = (SleepAction *)((SleepActionList *)&script->pools->sleep)->NewItem();
@@ -840,20 +840,20 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "RESET_POS")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "RESET_POS")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
             Action *action = (Action *)((ResetPosActionList *)&script->pools->resetPos)->NewItem();
             *link = action;
-            items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+            items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
             if (items) {
                 action->items = *items;
             } else {
-                widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                 if (widget) {
                     action->widget = *widget;
-                } else if (fn_80124820(StringList_At(words, pos + 1), "$")) {
+                } else if (WString_NotEqualsChars(StringList_At(words, pos + 1), "$")) {
                     return 0;
                 }
             }
@@ -862,7 +862,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "PLAY")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "PLAY")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             SoundAction *action = (SoundAction *)((PlayActionList *)&script->pools->play)->NewItem();
             *link = &action->base;
@@ -873,7 +873,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "SPEAK")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "SPEAK")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             SoundAction *action = (SoundAction *)((SpeakActionList *)&script->pools->speak)->NewItem();
             *link = &action->base;
@@ -884,7 +884,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "STREAM")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "STREAM")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             SoundAction *action = (SoundAction *)((StreamActionList *)&script->pools->stream)->NewItem();
             *link = &action->base;
@@ -895,7 +895,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "PLAY_MPEG")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "PLAY_MPEG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
@@ -909,7 +909,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "PLAY_LOOPED_MPEG")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "PLAY_LOOPED_MPEG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
@@ -923,7 +923,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "PLAY_FULLSCREEN_MPEG")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "PLAY_FULLSCREEN_MPEG")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
@@ -937,7 +937,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "STOP_MPEG")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "STOP_MPEG")) {
         MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
         *link = &action->base;
         link = &action->base.next;
@@ -946,16 +946,16 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         action->stay = 0;
         action->wait = 0;
         action->stop = 1;
-    } else if (fn_80124890(StringList_At(words, pos), "STOP_SPEECH")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "STOP_SPEECH")) {
         Action *action = (Action *)((StopSpeechActionList *)&script->pools->stopSpeech)->NewItem();
         *link = action;
         link = &action->next;
         pos = pos + 1;
         action->widget = 0;
-    } else if (fn_80124890(StringList_At(words, pos), "TRANSITION")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "TRANSITION")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             TransitionAction *action;
-            MenuPage **menu = fn_801231f4(&script->menus, StringList_At(words, pos + 1));
+            MenuPage **menu = MenuPageTable_Find(&script->menus, StringList_At(words, pos + 1));
             if (menu == 0) {
                 return 0;
             }
@@ -967,7 +967,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "LEVEL")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "LEVEL")) {
         if (StringList_HasAtLeast(words, pos + 2)) {
             LevelAction *action = (LevelAction *)((LevelActionList *)&script->pools->level)->NewItem();
             *link = &action->base;
@@ -977,18 +977,18 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         } else {
             return 0;
         }
-    } else if (fn_80124890(StringList_At(words, pos), "REBOOT_TO_OS")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "REBOOT_TO_OS")) {
         Action *action = (Action *)((RebootToOsActionList *)&script->pools->rebootToOs)->NewItem();
         *link = action;
         pos = pos + 1;
         link = &action->next;
-    } else if (fn_80124890(StringList_At(words, pos), "DELETE_SAVE")) {
+    } else if (WString_EqualsChars(StringList_At(words, pos), "DELETE_SAVE")) {
         Action *action = (Action *)((DeleteSaveActionList *)&script->pools->deleteSave)->NewItem();
         *link = action;
         pos = pos + 1;
         link = &action->next;
     } else {
-        ActionList **actions = fn_8012308c(&script->actions, StringList_At(words, pos));
+        ActionList **actions = MenuActionsTable_Find(&script->actions, StringList_At(words, pos));
         if (actions) {
             WidgetList **items;
             Widget **widget;
@@ -996,16 +996,16 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             *link = &action->base;
             action->actions = *actions;
             if (cnt__10StringListCFv(words) > pos + 1) {
-                items = fn_8011f94c(&script->items, StringList_At(words, pos + 1));
+                items = MenuItemsTable_Find(&script->items, StringList_At(words, pos + 1));
                 if (items) {
                     pos = pos + 1;
                     action->base.items = *items;
                 } else {
-                    widget = fn_8011fab4(&script->widgets, StringList_At(words, pos + 1));
+                    widget = WidgetTable_Find(&script->widgets, StringList_At(words, pos + 1));
                     if (widget) {
                         pos = pos + 1;
                         action->base.widget = *widget;
-                    } else if (fn_80124890(StringList_At(words, pos + 1), "$")) {
+                    } else if (WString_EqualsChars(StringList_At(words, pos + 1), "$")) {
                         pos = pos + 1;
                     }
                 }

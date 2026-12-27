@@ -48,7 +48,7 @@ u32 sda_m73a4;
 extern void *sda_m7444;
 extern int sda_m744c;
 extern float sda2_m6dbc;
-extern void fn_8008154c(void *);
+extern void Camera_SetScreenProjection(void *);
 extern void Camera_RestorePerspective(void *);
 extern void GXLoadPosMtxImm(Mtx, int);
 extern void GXLoadNrmMtxImm(Mtx, int);
@@ -114,7 +114,7 @@ extern "C" void Profiler_DrawBars(void)
   int bot;
   u32 *cnt;
   int g;
-  fn_8008154c(D_803849c8);
+  Camera_SetScreenProjection(D_803849c8);
   GXClearVtxDesc();
   GXSetVtxAttrFmt(0, 9, 1, 4, 0);
   GXSetVtxDesc(9, 1);

@@ -72,7 +72,7 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" Ent_RELAY *fn_80269f30(EntityManager *self, Record **argp) {
+extern "C" Ent_RELAY *EntLoad_RELAY(EntityManager *self, Record **argp) {
 
     void *p = operator new(sizeof(Ent_RELAY), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_RELAY *o = new (p) Ent_RELAY;

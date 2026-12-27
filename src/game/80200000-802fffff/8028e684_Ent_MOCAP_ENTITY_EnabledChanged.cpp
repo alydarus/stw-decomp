@@ -16,7 +16,7 @@ extern "C" {
 u8 Entity_is_enabled_with_parents(Ent_MOCAP_ENTITY *);
 void EntityManager_trigger(void *, u32, Ent_MOCAP_ENTITY *);
 void SoundMixer_StartMocap(void);
-void fn_80066840(Ent_MOCAP_ENTITY *);
+void Entity_add_to_update_list(Ent_MOCAP_ENTITY *);
 EntityInterface *EntityManager_get_entity_mapped(void *, u32);
 void SoundMixer_EndMocap(void);
 void FileStream_CloseAll(void);
@@ -29,7 +29,7 @@ extern "C" void Ent_MOCAP_ENTITY_EnabledChanged(Ent_MOCAP_ENTITY *t) {
         sda13_m6040 = t;
         t->b48.b0 = 1;
         t->b48.b1 = 1;
-        fn_80066840(t);
+        Entity_add_to_update_list(t);
     } else {
         u32 i;
         for (i = 0; i < 4; i++) {

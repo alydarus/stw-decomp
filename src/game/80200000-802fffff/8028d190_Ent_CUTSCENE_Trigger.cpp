@@ -24,7 +24,7 @@ struct Cutscene : CharacterOrder {
 extern "C" {
 extern World D_80358f58;
 void Character_Freeze(Character *, int);
-void fn_80066840(Cutscene *);
+void Entity_add_to_update_list(Cutscene *);
 void Ent_CUTSCENE_End(Cutscene *);
 void Trigger__12Ent_CUTSCENEFP15EntityInterface(Cutscene *self);
 }
@@ -39,7 +39,7 @@ void Trigger__12Ent_CUTSCENEFP15EntityInterface(Cutscene *self) {
     if (!self->playing) {
         self->start_waiting = 1;
         Character_Freeze(World::Player(), 0);
-        fn_80066840(self);
+        Entity_add_to_update_list(self);
         self->Think();
     } else {
         Ent_CUTSCENE_End(self);

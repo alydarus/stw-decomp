@@ -9,7 +9,7 @@ typedef struct { char p[0x20]; E *lights; A4 points; AX sounds; char effects[8];
 extern void Allocate__9Vec4ArrayFUii(A4 *, unsigned, int);
 extern void SoundHandleArray_Alloc(AX *, unsigned, const char *);
 extern void FxHandle_attach_by_id(X *, int, int);
-extern void fn_800706f4(void *, int, char *);
+extern void U16Array_alloc(void *, int, char *);
 extern void PtrArray_Alloc_active_characters(void *, unsigned, char *);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x8030a650
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -35,6 +35,6 @@ void Ent_TORCH_Setup(O *o, const V4 *src, E *x, unsigned n) {
     for (i = 0; i < n; i++) {
         if (o->lights[i].f8 > 0.1f) k++;
     }
-    fn_800706f4(o->light_ids, k, "torch light handles");
+    U16Array_alloc(o->light_ids, k, "torch light handles");
     PtrArray_Alloc_active_characters(o->effects, n, "torch effect handles");
 }

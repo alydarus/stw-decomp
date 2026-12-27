@@ -25,7 +25,7 @@ extern int sda13_m6630;
 extern Character *sda13_m7708;
 extern const f32 sda2_m7c70;
 extern const f32 sda2_m7c0c;
-void fn_8001ec7c(ActivityData *, int);
+void Activities_StartCower(ActivityData *, int);
 void Ent_ACT_CIVILIAN_PANIC_SetState0(Act *);
 void Ent_ACT_CIVILIAN_PANIC_SetState1(Act *);
 void Ent_ACT_CIVILIAN_PANIC_SetState2(Act *);
@@ -77,7 +77,7 @@ extern "C" void Think__22Ent_ACT_CIVILIAN_PANICFv(Act *o)
     case 0:
         {
             ActivityData *s = &o->ent->activity.data;
-            if (s->id != 0xb) fn_8001ec7c(s, -1);
+            if (s->id != 0xb) Activities_StartCower(s, -1);
         }
         break;
     case 1:
@@ -112,7 +112,7 @@ extern "C" void Think__22Ent_ACT_CIVILIAN_PANICFv(Act *o)
             Character *e = o->ent;
             ActivityData *s = &e->activity.data;
             if (s->id != 0xb) {
-                fn_8001ec7c(s, -1);
+                Activities_StartCower(s, -1);
                 break;
             }
             if (o->timer <= sda2_m7c70) {

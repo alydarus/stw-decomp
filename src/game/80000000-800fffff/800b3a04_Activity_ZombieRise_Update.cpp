@@ -3,7 +3,7 @@
    AI-generated. Clean rewrite of the catalogued activity step (no casts to padding views, no act3.h).
    Updates the activity's sound at +0x14 from the owner's position (FxHandle_update). If the owner's
    bit 0x40 of +0x233 is set, the activity sets its own flags 0x20 and 0x40 and, unless bit 0x10 of +0x233
-   is set, calls fn_80046ad0 on the owner. Otherwise, in state 0xc9 with bit 0x40 of +0x234 set and more
+   is set, calls Character_FinishDeath on the owner. Otherwise, in state 0xc9 with bit 0x40 of +0x234 set and more
    than 0.2 s in the state, it compares the height (m[1][3]) of bone matrices 3 and 15 with the ground
    height at +0x224: when either reaches it, it clears bit 0x40 of +0x234 and sets bits 0x20 and 0x04 of
    +0x236.
@@ -27,7 +27,7 @@ struct Act {
 extern "C" {
 extern M44 D_8038cc50;
 void FxHandle_update(FxHandle *dst, const f32 *pos);
-void fn_80046ad0(Character *u);
+void Character_FinishDeath(Character *u);
 void Update__19Activity_ZombieRiseFv(Act *a);
 }
 
@@ -52,7 +52,7 @@ void Update__19Activity_ZombieRiseFv(Act *a)
         a->activity.flags.byte.hi.b2 = 1;
         a->activity.flags.byte.hi.b1 = 1;
         if (!a->activity.owner->flags233.b3) {
-            fn_80046ad0(a->activity.owner);
+            Character_FinishDeath(a->activity.owner);
         }
     } else if (u->anim.clip_id == 0xc9 && u->flags234.b1 && u->anim.time > 0.2f) {
         Skeleton *sk = u->anim.skeleton;

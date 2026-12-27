@@ -5,7 +5,7 @@
 
 extern u8 sda13_m6cbd;
 
-void fn_801806ac(FxHandle *sound, SoundDef3D *def) {
+void FxHandle_attach(FxHandle *sound, SoundDef3D *def) {
     if (sda13_m6cbd) {
         sound->def = def;
         sound->channel = 0;

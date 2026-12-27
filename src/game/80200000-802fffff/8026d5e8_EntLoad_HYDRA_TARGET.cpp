@@ -56,7 +56,7 @@ static inline HydraHeads *getM() {
     }
     return sda_m6ee8;
 }
-extern "C" Ent_HYDRA_TARGET *fn_8026d5e8(void *u, Q **pa) {
+extern "C" Ent_HYDRA_TARGET *EntLoad_HYDRA_TARGET(void *u, Q **pa) {
     void *p = operator new(sizeof(Ent_HYDRA_TARGET), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_HYDRA_TARGET *o = new (p) Ent_HYDRA_TARGET;
     Q *a = *pa;

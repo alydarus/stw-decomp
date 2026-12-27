@@ -301,7 +301,7 @@ void Plasma_InitMedusaHair(void *o, Character *c);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
 void Character_CreateDeathOrder(Character *c);
-void fn_8001e79c(Activity *a, int frames);
+void Activities_StartFrameWait(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
 void AttachedProjectiles_DetachOwner(void *o, Character *c);
 void Character_SetTypeFlags(Character *c, u32 type);
@@ -558,7 +558,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         f239.f80 = 0;
     Activity *act = &activity;
     act->set_0812();
-    fn_8001e79c(act, -1);
+    Activities_StartFrameWait(act, -1);
     ActorAnimView_RestartClip0(anim);
     if (char_type == CT_THE_SPARTAN)
         order_default = input_order;

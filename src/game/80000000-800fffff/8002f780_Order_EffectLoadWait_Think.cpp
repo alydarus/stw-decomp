@@ -23,7 +23,7 @@ struct Listener_8002f780 {
 };
 struct Act_8002f780;
 extern "C" void Activities_StartStreamedAnim(ActivityData *a, void *p, s32 k);
-extern "C" void fn_8001e79c(ActivityData *a, s32 k);
+extern "C" void Activities_StartFrameWait(ActivityData *a, s32 k);
 extern "C" void Entity_trigger_target_as_self(Act_8002f780 *a);
 extern "C" void Character_SetOrder(Character *c, void *p, u8 k);
 struct Act_8002f780 {
@@ -48,7 +48,7 @@ struct Act_8002f780 {
     }
 };
 
-extern "C" void Think__10NamedOrderFv(Act_8002f780 *a)
+extern "C" void Think__19Ent_ACT_ANIM_STREAMFv(Act_8002f780 *a)
 {
     if (a->owner->activity.data.flags.half.f2 || a->owner->activity.data.flags.half.f1) {
         Character *c = a->owner;
@@ -59,7 +59,7 @@ extern "C" void Think__10NamedOrderFv(Act_8002f780 *a)
         } else if (c->activity.data.flags.half.f2) {
             if (a->listener != NULL)
                 a->listener->vf1c();
-            fn_8001e79c(&a->owner->activity.data, -1);
+            Activities_StartFrameWait(&a->owner->activity.data, -1);
             a->finish();
         }
     }

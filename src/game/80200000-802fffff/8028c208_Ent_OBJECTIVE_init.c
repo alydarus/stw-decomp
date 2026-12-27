@@ -4,7 +4,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern u8 sda13_m6ffc;
 char D_8033fc48[] = "entity_classes_objective.cpp";
 
-void fn_8015f5c4(struct Script **, const char *);
+void SoundHook_SetName_stub(struct Script **, const char *);
 void Sound_BuildEffectList(const char *, struct Script **, void *);
 void *Memory_Alloc(int size, const char *pool, const char *file, int line, int align);
 
@@ -40,5 +40,5 @@ void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, const char *text, const char *
     e->targets[8] = target8;
     e->targets[9] = target9;
     Sound_BuildEffectList(name, &e->script, 0);
-    fn_8015f5c4(&e->script, name);
+    SoundHook_SetName_stub(&e->script, name);
 }

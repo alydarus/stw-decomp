@@ -51,7 +51,7 @@ void GXSetFog(int, f32, f32, f32, f32, u32 *);    /* GXSetFog */
 void GXSetCopyClear(u32 *, u32);    /* GXSetCopyClear */
 void RenderState_SetTevMode(int);
 void RenderState_SetTextureStages(int);
-void fn_8008154c(void *);
+void Camera_SetScreenProjection(void *);
 void PSMTXIdentity(Mtx *);    /* PSMTXIdentity */
 void GXLoadPosMtxImm(Mtx *, int);    /* GXLoadPosMtxImm */
 void GXLoadNrmMtxImm(Mtx *, int);    /* GXLoadNrmMtxImm */
@@ -186,7 +186,7 @@ extern "C" void Bling_Draw() {
         RenderState_SetTextureStages(0x17);
         sda_m744c = 0x17;
     }
-    fn_8008154c(D_803849c8);
+    Camera_SetScreenProjection(D_803849c8);
     {
         Mtx m;
         PSMTXIdentity(&m);

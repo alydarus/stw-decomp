@@ -15,7 +15,7 @@ extern "C" void Character_RumbleShort(R *);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern "C" void Activities_StartFallLoop(Bits8 *);
-extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
+extern "C" void Activities_StartDeathStandingFrom(Bits8 *, Character *, const int *);
 extern "C" void Ent_HURT_DropIfDead(O *, int);
 extern "C" void Ent_HURT_DamageCharacter(O *o, int i);
 static inline void kill(Character *e) {
@@ -31,7 +31,7 @@ static inline void kill(Character *e) {
         f->b4 = 1;
         f[1].b3 = 1;
         if (e->flags234.b0) Activities_StartFallLoop(f);
-        else Activities_StartDeathStanding_v1(f, e, 0);
+        else Activities_StartDeathStandingFrom(f, e, 0);
     }
 }
 void Ent_HURT_DamageCharacter(O *o, int i) {

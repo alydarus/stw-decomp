@@ -8,9 +8,9 @@ extern O *D_803595d0[];
 int sda_m75c0;    /* index of the entry being run */
 u8 cnt_804786be;     /* number of entries */
 extern "C" void CharacterMesh_UpdateViewTexMatrix();
-extern "C" void fn_8020a188();
+extern "C" void CharacterMesh_AfterDrawAll_stub();
 extern "C" void CharacterKinds_CallTable1() {
     CharacterMesh_UpdateViewTexMatrix();
     for (sda_m75c0 = 0; sda_m75c0 < cnt_804786be; sda_m75c0++) D_803595d0[sda_m75c0]->v0();
-    fn_8020a188();
+    CharacterMesh_AfterDrawAll_stub();
 }

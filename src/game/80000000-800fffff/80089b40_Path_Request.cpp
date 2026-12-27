@@ -23,7 +23,7 @@ s8 PathSlots_Take(char *pool, PathBody *w);
 void PathSlots_Release(char *pool, PathBody *w);
 int Path_FindArea(PathBody *w, V4 *at);
 void Path_RunSearch(PathBody *w, int n, V4 *from, V4 *to, s16 node, s16 step, f32 radius);
-void fn_8008d010(PathBody *w);
+void Path_OnSearchDone_stub(PathBody *w);
 u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, void *speed, const V4 *start);
 }
 
@@ -68,12 +68,12 @@ u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, void *speed, const
     }
     Path_RunSearch(o, n, &from, &to, (s16)node, (s16)step, radius);
     if (o->flags76.b4) {
-        fn_8008d010(o);
+        Path_OnSearchDone_stub(o);
         o->busy = 1;
     }
     if (o->busy) {
         if (o->flags76.b3)
-            fn_8008d010(o);
+            Path_OnSearchDone_stub(o);
         PathSlots_Release(D_8038f4f4, o);
         return 1;
     }

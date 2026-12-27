@@ -34,13 +34,13 @@ struct BattleStats {
 /* the memory pool a character's combat modules are built in */
 struct Pool { char p0[4]; };
 extern "C" {
-void *fn_800e7eac(u32 size, Pool *);    /* takes a block from the pool */
+void *CombatManager_AllocModule(u32 size, Pool *);    /* takes a block from the pool */
 u32 AlignUp16(u32 size);             /* what a block of this size takes from a pool */
 void Debug_Printf(const char *, ...);
 void OSPanic(const char *file, int line, const char *, ...);
 int fflush(void *);
 }
-inline void *operator new(size_t size, Pool &pool) { return fn_800e7eac(size, &pool); }
+inline void *operator new(size_t size, Pool &pool) { return CombatManager_AllocModule(size, &pool); }
 static inline u32 PoolSize(u32 size) { return AlignUp16(size); }
 struct Character {
     char p0[0xc4];

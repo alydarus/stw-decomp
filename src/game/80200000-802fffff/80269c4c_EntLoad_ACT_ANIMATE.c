@@ -15,7 +15,7 @@ extern char D_8030daf8[];
 extern char D_8033e328[];
 extern char *D_8031ca1c[];
 extern char **sda_m7788;
-extern short fn_8003cbf0(u32);
+extern short AnimSlot_FromScriptNumber(u32);
 extern void Debug_Printf(const char *, ...);
 extern int BattleTable_AddAnimFile(int, short);
 extern void *Memory_Alloc(u32, void *, char *, int, int);
@@ -26,7 +26,7 @@ N *EntLoad_ACT_ANIMATE(M *m, D **pd) {
     D *d = *pd;
     X *x = m->entities[d->spawn_point];
     int y = x->group->char_type;
-    short k = fn_8003cbf0(d->anim);
+    short k = AnimSlot_FromScriptNumber(d->anim);
     int t;
     int stop;
     void *mem;

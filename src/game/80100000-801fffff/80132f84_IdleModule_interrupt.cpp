@@ -23,11 +23,11 @@ typedef struct { char p0[0x65]; Bits8 flags65; } S;
 typedef struct { char p0[0x28]; CombatManager *manager; Character *host; char p30[4]; S *steering; u16 priority; char p3a[2]; Character *target; char p40[4]; Character *beaten_target; char p48[4]; int state; float timer; short taunt_activity; Bits8 flags56; char p57; int order; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
-s8 fn_80206120(void *, int);
+s8 Rng_int(void *, int);
 extern "C" float Rng_float(void *);
-void fn_8001ed4c(Bits8 *, Character *, int, int);
+void Activities_StartTurnToTarget(Bits8 *, Character *, int, int);
 void IdleModule_choose_state(O *);
-void fn_80136654(S *);
+void stop_moving__14SteeringHelperFv(S *);
 static inline void apply(O *o, int s) {
     if (o->state == s) return;
     o->state = s;

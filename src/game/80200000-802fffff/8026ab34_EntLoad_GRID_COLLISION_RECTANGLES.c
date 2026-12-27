@@ -8,31 +8,31 @@ typedef struct { char p[0x4c]; char boxes[0x1c]; char kind0_boxes[8]; char kind0
 typedef struct { char p[0x38]; int cell_x; int cell_z; char p40[4]; int boxes; int count; int kind; unsigned int has_kind; int is_band; } R;
 typedef struct { char p[0x38]; char *data; } G;
 extern Cell (*sda_m7538)[40];
-extern void fn_80272338(char *, char *, int, int);
-extern void fn_80272344(char *, char *, int, int);
-extern void fn_80272350(char *, char *, int, int);
-void *fn_8026ab34(G *g, R **pr) {
+extern void GridBands_Set(char *, char *, int, int);
+extern void GridKindBoxes_Set(char *, char *, int, int);
+extern void GridBoxes_Set(char *, char *, int, int);
+void *EntLoad_GRID_COLLISION_RECTANGLES(G *g, R **pr) {
     R *r = *pr;
     if (r->has_kind) {
         int one = r->is_band == 1;
         switch (r->kind) {
         case 0:
-            if ((u8)one) fn_80272338(sda_m7538[r->cell_x][r->cell_z].kind0_bands, g->data + r->boxes, r->count, 0);
-            else fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind0_boxes, g->data + r->boxes, r->count, 0);
+            if ((u8)one) GridBands_Set(sda_m7538[r->cell_x][r->cell_z].kind0_bands, g->data + r->boxes, r->count, 0);
+            else GridKindBoxes_Set(sda_m7538[r->cell_x][r->cell_z].kind0_boxes, g->data + r->boxes, r->count, 0);
             break;
         case 1:
-            if ((u8)one) fn_80272338(sda_m7538[r->cell_x][r->cell_z].kind1_bands, g->data + r->boxes, r->count, 0);
-            else fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind1_boxes, g->data + r->boxes, r->count, 0);
+            if ((u8)one) GridBands_Set(sda_m7538[r->cell_x][r->cell_z].kind1_bands, g->data + r->boxes, r->count, 0);
+            else GridKindBoxes_Set(sda_m7538[r->cell_x][r->cell_z].kind1_boxes, g->data + r->boxes, r->count, 0);
             break;
         case 8:
-            fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind8_boxes, g->data + r->boxes, r->count, 0);
+            GridKindBoxes_Set(sda_m7538[r->cell_x][r->cell_z].kind8_boxes, g->data + r->boxes, r->count, 0);
             break;
         case 0xf:
-            fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind15_boxes, g->data + r->boxes, r->count, 0);
+            GridKindBoxes_Set(sda_m7538[r->cell_x][r->cell_z].kind15_boxes, g->data + r->boxes, r->count, 0);
             break;
         }
     } else {
-        fn_80272350(sda_m7538[r->cell_x][r->cell_z].boxes, g->data + r->boxes, r->count, 0);
+        GridBoxes_Set(sda_m7538[r->cell_x][r->cell_z].boxes, g->data + r->boxes, r->count, 0);
     }
     return 0;
 }

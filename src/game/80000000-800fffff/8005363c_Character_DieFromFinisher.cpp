@@ -55,9 +55,9 @@ struct CharacterFns : Character {
 
 extern void *D_804792c0;
 extern "C" void Character_SpawnBloodCloud(void *, Character *);
-extern "C" void Activities_StartDeathStanding_v1(ActivityData *, Character *, const int *);
-extern "C" void fn_80021034(ActivityData *, Character *, int);
-extern "C" void fn_80020ed4(ActivityData *, V4 *, V4 *, int);
+extern "C" void Activities_StartDeathStandingFrom(ActivityData *, Character *, const int *);
+extern "C" void Activities_StartDeathOnGround(ActivityData *, Character *, int);
+extern "C" void Activities_StartImpactInAirAtWithVelocity(ActivityData *, V4 *, V4 *, int);
 extern "C" void EffectsManager_StartHitSparks(void *, V4 *, V4 *);
 
 extern "C" void Character_DieFromFinisher(Character *o, Character *q) {
@@ -80,11 +80,11 @@ extern "C" void Character_DieFromFinisher(Character *o, Character *q) {
             Character_SpawnBloodCloud(D_804792c0, o);
         }
         o->anim.height = d;
-        Activities_StartDeathStanding_v1(&o->activity.data, q, 0);
+        Activities_StartDeathStandingFrom(&o->activity.data, q, 0);
         return;
     }
     if (m == 2) {
-        fn_80021034(act, q, 0);
+        Activities_StartDeathOnGround(act, q, 0);
         return;
     }
     if (m == 0) {
@@ -98,5 +98,5 @@ extern "C" void Character_DieFromFinisher(Character *o, Character *q) {
     V4 v(0.0f, 0.0f, 1.0f);
     v.rotY(q->yaw);
     v = o->pos - v;
-    fn_80020ed4(&o->activity.data, &v, &s, 1);
+    Activities_StartImpactInAirAtWithVelocity(&o->activity.data, &v, &s, 1);
 }

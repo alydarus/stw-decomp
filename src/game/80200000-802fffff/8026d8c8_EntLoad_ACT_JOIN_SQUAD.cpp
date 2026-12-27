@@ -47,7 +47,7 @@ struct Record {
     int squad_id;
     int x40;
 };
-extern "C" C_8033c464 *fn_8026d8c8(char *self, Record **argp) {
+extern "C" C_8033c464 *EntLoad_ACT_JOIN_SQUAD(char *self, Record **argp) {
     int c, b, a; Record *s;
     C_8033c464 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c464;
     s = *argp;

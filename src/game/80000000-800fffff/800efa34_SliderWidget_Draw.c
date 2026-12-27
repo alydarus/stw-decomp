@@ -77,7 +77,7 @@ extern f32 sda2_m6330;
 extern f32 sda2_m635c;
 extern void *V3_Set(L *, f32, f32, f32);
 extern E16 *First__11SpriteBlockFv(E8 *);
-extern void fn_800ffb3c(E16 *, void *);
+extern void V3_Copy(E16 *, void *);
 extern void SpriteVertex_SetWidth(E16 *, u16);
 extern void SpriteVertex_SetHeight(E16 *, int);
 extern E4 *SpriteBlock_GetUvs(E8 *);
@@ -104,7 +104,7 @@ void Draw__12SliderWidgetFv(O *o, O *other)
   oy = o->step_y * k * 0xff;
   p = (o == other) ? (o->alternate ? o->selected_alternate_image : o->selected_image) : (o->alternate ? o->alternate_image : o->image);
   s = (o == other) ? (o->alternate ? o->selected_alternate_sprite : o->selected_sprite) : (o->alternate ? o->alternate_sprite : o->sprite);
-  fn_800ffb3c(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], V3_Set(&loc, (f32) (o->x + ox + o->width / 2) / 65536.0f,
+  V3_Copy(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], V3_Set(&loc, (f32) (o->x + ox + o->width / 2) / 65536.0f,
                   sda_m74e0->y_scale * ((f32) (o->y + oy + o->height / 2) / 65536.0f), sda2_m635c));
   SpriteVertex_SetWidth(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], o->width / 0x10000);
   SpriteVertex_SetHeight(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], ((f32) (o->height / 0x10000)) * sda_m74e0->y_scale);

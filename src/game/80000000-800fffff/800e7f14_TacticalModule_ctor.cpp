@@ -10,7 +10,7 @@ void TacticalModule_act_handler();
 void TacticalModule_late_update_handler();
 void TacticalModule_update_handler();
 extern char D_80320000[]; extern char D_8031CCF0[];
-void fn_801368c4(void *);}
+void TacticalModule_init(void *);}
 typedef void (*FP)();
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = TacticalModule_update_handler; z = TacticalModule_late_update_handler; f1 = TacticalModule_act_handler; f2 = TacticalModule_stop_handler; f3 = TacticalModule_reset_handler; n = 2; } };
@@ -18,4 +18,4 @@ struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct TacticalModule : B_8031ccf0 { 
     TacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~TacticalModule(); };
-TacticalModule::TacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) { fn_801368c4(this); }
+TacticalModule::TacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) { TacticalModule_init(this); }

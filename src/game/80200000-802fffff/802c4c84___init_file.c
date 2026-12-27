@@ -21,7 +21,7 @@ typedef struct F {
     void *idle_proc;
 } F;
 extern int setvbuf(F *, char *, int, unsigned);
-extern int fn_802c1dec(), __read_file(), __write_file(), __close_file();
+extern int __position_file(), __read_file(), __write_file(), __close_file();
 void __init_file(F *file, Modes mode, char *buff, unsigned size) {
     file->handle = 0;
     file->mode = mode;
@@ -35,7 +35,7 @@ void __init_file(F *file, Modes mode, char *buff, unsigned size) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = 0;
     if (file->mode.file_kind == 1) {
-        file->position_fn = fn_802c1dec;
+        file->position_fn = __position_file;
         file->read_fn = __read_file;
         file->write_fn = __write_file;
         file->close_fn = __close_file;

@@ -92,7 +92,7 @@ extern void SceneLighting_Reset(char *);
 extern void RigidBodies_Free(char *);
 extern void EffectSet_stop(char *);
 extern void CharacterNames_Free(char *);
-extern void fn_8003d8f0(int *);
+extern void AnimDb_OnUnload_stub(int *);
 extern void Aram_ResetAnims(void);
 extern void Bling_FreeTextures(void);
 extern void Environment_reset_cells(void *);
@@ -153,7 +153,7 @@ void Level_Unload(Level *level)
   CharacterNames_Free(D_803c1e58);
   clearAll(D_803a314c);
 
-  fn_8003d8f0(&sda_m7790);
+  AnimDb_OnUnload_stub(&sda_m7790);
   Aram_ResetAnims();
   Bling_FreeTextures();
   Environment_reset_cells(sda_m7538);

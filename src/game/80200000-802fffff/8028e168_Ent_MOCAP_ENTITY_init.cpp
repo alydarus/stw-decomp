@@ -32,7 +32,7 @@ struct T { char pad[0x20]; int x20; void *actor_ids[4]; char *paths[4]; Str soun
 extern char D_803403c0[];
 extern "C" {
 void Sound_BuildEffectList(char *, Str *, void *);
-void fn_8015f5c4(Str *, char *);
+void SoundHook_SetName_stub(Str *, char *);
 void memset(void *, int, u32);
 char *LevelPak_GetName(void);
 int sprintf(char *, const char *, ...);
@@ -50,7 +50,7 @@ void Ent_MOCAP_ENTITY::init(P *p) {
     u32 i;
     x20 = p->x0;
     Sound_BuildEffectList(p->sound_name, &sound, 0);
-    fn_8015f5c4(&sound, p->sound_name);
+    SoundHook_SetName_stub(&sound, p->sound_name);
     for (i = 0; i < 4; i++) {
         actor_ids[i] = p->actor_ids[i];
         if (actor_ids[i]) {

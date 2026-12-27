@@ -41,12 +41,12 @@ struct Order
 };
 extern "C" void Entity_trigger_target_as_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 extern "C" void FxHandle_play(FxHandle *, char *);
 extern "C" u8 Ent_SHRINE_HasPower(K *);
 extern "C" void Ent_SHRINE_GivePower(K *, Character *);
 extern "C" void Activities_StopPray(ActivityData *);
-extern "C" void fn_80021a80(ActivityData *, K *);
+extern "C" void Activities_StartPray(ActivityData *, K *);
 inline static void inl(Order *a)
 {
   Character *o;
@@ -64,7 +64,7 @@ static inline u8 hmatch(SoundVoice *h, FxHandle *k)
   u8 r = 0;
   if (h->owner == k && h->sample == k->sample) {
     if (h->delay) r = 1;
-    else if (h->ax && fn_80264810(h)) r = 1;
+    else if (h->ax && SoundVoice_IsPlaying(h)) r = 1;
     else r = 0;
   }
   return r;
@@ -81,7 +81,7 @@ extern "C" void Think__18Order_PrayAtShrineFv(Order *a)
       void *kv = a->sound.sample;
       ok = 0;
       if (k == h->owner && kv == h->sample) {
-        if (h->delay || (h->ax && fn_80264810(h))) ok = 1;
+        if (h->delay || (h->ax && SoundVoice_IsPlaying(h))) ok = 1;
       }
     } else ok = 0;
     if (!ok) FxHandle_play(&a->sound, (char *)&a->owner->pos);
@@ -106,7 +106,7 @@ extern "C" void Think__18Order_PrayAtShrineFv(Order *a)
       }
       {
         ActivityData *s = &a->owner->activity.data;
-        if (s->id != 0x6b && s->flags.half.f1) fn_80021a80(s, a->shrine);
+        if (s->id != 0x6b && s->flags.half.f1) Activities_StartPray(s, a->shrine);
       }
     }
   }

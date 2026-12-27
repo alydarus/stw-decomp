@@ -24,7 +24,7 @@ extern u8 Ent_ACT_ATTACK_INANIMATE_PickTarget(S *);
 extern void Entity_trigger_target_as_self(S *);
 extern void Character_SetOrder(Character *, void *, int);
 extern u8 Ent_INANIMATE_OBJECT_IsDelayOver(Q *);
-extern void fn_8001e9c0(ActivityData *, int, int);
+extern void Activities_StartStandWait(ActivityData *, int, int);
 extern u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(Q *, V3 *, float *, void *);
 extern double cos(double);
 extern double sin(double);
@@ -65,7 +65,7 @@ void Think__24Ent_ACT_ATTACK_INANIMATEFv(S *s) {
             fin(s);
         } else {
             ActivityData *p = &s->owner->activity.data;
-            if (p->flags.half.f1 && p->id != 0x6c) fn_8001e9c0(p, 0x1a, 0);
+            if (p->flags.half.f1 && p->id != 0x6c) Activities_StartStandWait(p, 0x1a, 0);
         }
         return;
     }
@@ -105,7 +105,7 @@ void Think__24Ent_ACT_ATTACK_INANIMATEFv(S *s) {
             }
         } else if (Walk_StepToWaypoint(&(*(P2 *)&s->owner->walk_activity), &s->stand_pos, 0x10, h)) {
             ActivityData *p = &s->owner->activity.data;
-            if (p->id != 0x6c) fn_8001e9c0(p, 0x1a, 0);
+            if (p->id != 0x6c) Activities_StartStandWait(p, 0x1a, 0);
         }
     }
 }

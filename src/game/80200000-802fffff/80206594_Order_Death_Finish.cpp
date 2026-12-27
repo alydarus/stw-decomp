@@ -20,7 +20,7 @@ struct Brain {
 extern "C" {
 extern char D_80358f58[];
 void Character_SetDeadAllianceGroup(Character *);
-void fn_80046ad0(Character *);
+void Character_FinishDeath(Character *);
 void death_drop_pickups(Character *);
 void OnActorFinished__13Ent_CHARACTERFP9CharacterUc(void *, Character *, int);
 void ActiveCharacters_MoveCorpseToFront(void *, Character *);
@@ -37,7 +37,7 @@ void Order_Death_Finish(Brain *b) {
         if (!actor->flags233.b1) {
             if (IsIdle(actor)) Character_SetDeadAllianceGroup(actor);
         }
-        fn_80046ad0(b->actor);
+        Character_FinishDeath(b->actor);
     }
     if (!b->started) {
         b->started = 1;

@@ -48,7 +48,7 @@ struct Record {
     char p40[0x4];
     int blast_type;
 };
-extern "C" Ent_ARTILLERY *fn_8026d4bc(char *self, Record **argp) {
+extern "C" Ent_ARTILLERY *EntLoad_ARTILLERY(char *self, Record **argp) {
     Record *s = *argp;
     Ent_ARTILLERY *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARTILLERY;
     V v;

@@ -5,8 +5,8 @@
 #include "match/ctx.h"
 #include "match/anim_clip.h"
 typedef unsigned char u8;
-extern u8 fn_8003d9d0(AnimClip *, char *);
-extern char *fn_802cd05c(const char *, const char *);
+extern u8 AnimMeta_weapon_id(AnimClip *, char *);
+extern char *strstr(const char *, const char *);
 extern int strlen(const char *);
 extern int sscanf(const char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
@@ -1582,7 +1582,7 @@ static const char *earlierText[62] = {
     "END_GRAB",
 };
 static inline u8 get(char **ps, const char *key, int *v) {
-    *ps = fn_802cd05c(*ps, key);
+    *ps = strstr(*ps, key);
     if (*ps) {
         *ps = *ps + strlen(key);
         sscanf(*ps, "%d", v);
@@ -1591,7 +1591,7 @@ static inline u8 get(char **ps, const char *key, int *v) {
     return 0;
 }
 static inline u8 get1(char *s, const char *key, int *v) {
-    char *p = fn_802cd05c(s, key);
+    char *p = strstr(s, key);
     if (p) {
         sscanf(p + strlen(key), "%d", v);
         return 1;
@@ -1615,7 +1615,7 @@ void AnimMeta_parse_throw(AnimClip *o, char *s, int index) {    /* index: 8003cc
     int v;
     o->meta.release.busy = 1;
     o->meta.release.type = 4;
-    o->meta.release.weapon = fn_8003d9d0(o, s);
+    o->meta.release.weapon = AnimMeta_weapon_id(o, s);
     if (get1(s, "FRAMES_TO_RELEASE", &v)) o->meta.release.frames_to_release = --v;
     pain(o, s);
     o->meta.release.busy = 0;

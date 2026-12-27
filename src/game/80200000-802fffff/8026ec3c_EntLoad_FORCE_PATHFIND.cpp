@@ -62,7 +62,7 @@ struct EntityManager {
     char p0[0x38];
     char *data;
 };
-extern "C" L3_80339e48 *fn_8026ec3c(EntityManager *self, Record **argp) {
+extern "C" L3_80339e48 *EntLoad_FORCE_PATHFIND(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(L3_80339e48), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_80339e48 *o = new (p) L3_80339e48(s->point_x, s->point_y, s->point_z);

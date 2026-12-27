@@ -14,7 +14,7 @@ struct Order;
 struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; int limit; int counted; u8 started; };
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Entity_trigger_target_as_self(Order *);
-extern "C" void fn_8001e950(ActivityData *, int, int);
+extern "C" void Activities_StartCelebrate(ActivityData *, int, int);
 static inline void Finish(Order *o) {
     o->order_flags.b1 = 0;
     Character *u = o->owner;
@@ -26,7 +26,7 @@ extern "C" void Think__17Ent_ACT_CELEBRATEFv(Order *o) {
     ActivityData *anim = &o->owner->activity.data;
     if (anim->flags.half.f2 || anim->flags.half.f1) {
         if (!o->started) {
-            fn_8001e950(anim, o->limit, o->counted);
+            Activities_StartCelebrate(anim, o->limit, o->counted);
             o->started = 1;
         } else if (o->owner->activity.data.flags.half.f2) {
             Finish(o);

@@ -54,7 +54,7 @@ struct Grab {
     s8 qualifyingPlayerNotes;
     u8 type4Count;
 };
-extern "C" void fn_80020b5c(BF *, Tg *, int, int, int);
+extern "C" void Activities_StartImpactAnimFrom(BF *, Tg *, int, int, int);
 
 static inline int has(MsgRing *q, int f) { f = q->pumpMask & f; return f; }
 static inline int Cur(MsgRing *q) { return has(q, q->slot[q->cursor].type); }
@@ -113,7 +113,7 @@ extern "C" void GrabModule_ReadNotes(Grab *o) {
                     p->activityFlags[0].b1 = 1;
                     p->activityFlags[0].b4 = 1;
                     p->activityFlags[1].b3 = 1;
-                    fn_80020b5c(&o->character->activityFlags[0], e->sender, 1, 0xf, 0);
+                    Activities_StartImpactAnimFrom(&o->character->activityFlags[0], e->sender, 1, 0xf, 0);
                 }
             }
             break;

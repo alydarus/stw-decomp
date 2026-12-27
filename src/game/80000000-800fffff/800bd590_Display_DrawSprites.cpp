@@ -13,7 +13,7 @@ typedef unsigned int u32;
 
 extern "C" void Handle__8ItemListFPC7Message(void *, void *);
 
-extern "C" void fn_800d19f8(void *);
+extern "C" void OverlaySprites_Draw(void *);
 
 extern char D_8038b774[];
 
@@ -35,7 +35,7 @@ void Display::DrawSprites() {
 
     }
 
-    fn_800d19f8(&p[0xcbc]);
+    OverlaySprites_Draw(&p[0xcbc]);
 
 }
 

@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 /* unless in state 3 (+0x34), hands the vector at +4 to 80163a2c */
 #include "match/camera_state.h"
-void fn_80163a2c(CameraFocus *, f32 *);
+void CameraFollow_GetTargetPoint(CameraFocus *, f32 *);
 void FixedFocus_Update(CameraFocus *o) {
     if (o->kind != 3) {
-        fn_80163a2c(o, &o->point.x);
+        CameraFollow_GetTargetPoint(o, &o->point.x);
     }
 }

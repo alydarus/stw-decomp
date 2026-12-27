@@ -38,7 +38,7 @@ struct GoalTacticalModule {
     u8 b80 : 1, b40 : 1, b20 : 1, second : 1, first : 1;
 };
 extern "C" u8 Path_IsWalkBlocked(void *navigator, void *from, const V4 *to, int region, int d, f32 radius);
-extern "C" void fn_8001f080(void *player, u8 kind, int b, int c, int d, f32 angle);
+extern "C" void Activities_StartDodge_v2(void *player, u8 kind, int b, int c, int d, f32 angle);
 
 extern "C" u8 GoalTacticalModule_dodge_to(GoalTacticalModule *o, f32 angle)
 {
@@ -57,6 +57,6 @@ extern "C" u8 GoalTacticalModule_dodge_to(GoalTacticalModule *o, f32 angle)
     move.rotY(angle);
     V4 place = o->owner->pos + move;
     if (Path_IsWalkBlocked(&o->owner->path, 0, &place, -2, 1, ((const CharacterFns *)o->owner)->Radius())) return 0;
-    fn_8001f080(&o->owner->activity, kind, 0, 1, 1, angle);
+    Activities_StartDodge_v2(&o->owner->activity, kind, 0, 1, 1, angle);
     return 1;
 }

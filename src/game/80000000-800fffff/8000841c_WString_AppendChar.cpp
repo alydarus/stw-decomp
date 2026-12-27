@@ -32,7 +32,7 @@ static inline void push(Vec *v, A *const &x) {
 struct S { A *x0; };
 extern "C" void __ct__10UNI_STRINGFUs(S *, u16);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(S *, S *);
-extern "C" void fn_800086bc(S *, S *, S *);
+extern "C" void WString_Concat(S *, S *, S *);
 extern "C" S *__apl__10UNI_STRINGFRCc(S *s, const char *c) {
     C *b = s->x0->b;
     if (b->cnt == 0 && b->cap > b->len) {

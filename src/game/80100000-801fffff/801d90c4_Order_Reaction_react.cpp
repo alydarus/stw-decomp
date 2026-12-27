@@ -97,7 +97,7 @@ u8 CombatManager_DecideMissileReaction(CombatManager *m, Character *c, bool f);
 f32 Rng_float(Rnd *rng);
 void Character_SetOrder(Character *c, Order *next, u8 notify);
 void Debug_Printf(const char *, ...);
-void fn_8007bb7c(void);
+void Debug_FlushPrint_stub(void);
 }
 
 static inline Slot *ring_alloc(Ring *r, int type) {
@@ -120,7 +120,7 @@ static inline Slot *ring_alloc(Ring *r, int type) {
             i = 0;
     } while (i != start);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 

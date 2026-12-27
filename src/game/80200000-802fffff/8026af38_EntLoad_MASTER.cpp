@@ -41,7 +41,7 @@ static inline Ent3 *new_Ent3() {
     return p;
 }
 
-extern "C" Ent3 *fn_8026af38(S *s, U *u) {
+extern "C" Ent3 *EntLoad_MASTER(S *s, U *u) {
     Rec *rec = u->record;
     Ent3 *e = new_Ent3();
     char *name = s->data + rec->targets;

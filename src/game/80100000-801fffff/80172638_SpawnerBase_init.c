@@ -21,7 +21,7 @@ typedef struct SpawnerBase {
 extern u8 sda13_m7df8;
 void IdSpan_Set(PtrArray *, void *, s32, const char *);
 void SpawnPointArray_Alloc(PtrArray *, s32, const char *);
-void fn_8003c820(u8 **, int, const char *);
+void PoseCache_array_alloc(u8 **, int, const char *);
 
 void init__11SpawnerBaseFv(SpawnerBase *spawner, const SpawnerSetup *setup) {
     int i;
@@ -35,6 +35,6 @@ void init__11SpawnerBaseFv(SpawnerBase *spawner, const SpawnerSetup *setup) {
     own->trigger = setup->trigger;
     IdSpan_Set(&spawner->ids, spawner->setup.ids, spawner->setup.count, 0);
     SpawnPointArray_Alloc(&spawner->points, spawner->setup.count, 0);
-    fn_8003c820(&spawner->states, spawner->setup.count, 0);
+    PoseCache_array_alloc(&spawner->states, spawner->setup.count, 0);
     for (i = 0; i < spawner->stateCount; i++) spawner->states[i] = sda13_m7df8;
 }

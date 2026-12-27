@@ -39,7 +39,7 @@ double sin(double);
 int strcmp(const char *, const char *);
 void *EntityManager_get_entity_mapped(void *, int);
 int RigidBodies_Create(void *, int, char *, int, SB *, void *, M44 *);
-void fn_8003c820(u8 **, u32, const char *);
+void PoseCache_array_alloc(u8 **, u32, const char *);
 }
 static inline void tr(S *o, M44 *m) {
     f32 *a = m->m[0], *d = m->m[3], *b = m->m[1], *c = m->m[2];
@@ -97,8 +97,8 @@ extern "C" void Ent_ANIM_COMPOUND_ResolveLinks(S *o) {
     if (o->group_count) {
         u8 *ix;
         u32 j;
-        fn_8003c820(&o->start_on, o->group_count, "anim compound collision indexes");
-        fn_8003c820(&o->now_on, o->group_count, "anim compound collision state");
+        PoseCache_array_alloc(&o->start_on, o->group_count, "anim compound collision indexes");
+        PoseCache_array_alloc(&o->now_on, o->group_count, "anim compound collision state");
         for (j = 0; j < o->group_count; j++) {
             ix = o->start_on;
             u8 *st = o->now_on;

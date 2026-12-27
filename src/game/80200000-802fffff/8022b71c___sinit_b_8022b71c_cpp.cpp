@@ -63,4 +63,4 @@ static H16 sda_m64a4(0x4000);
 static M44 D_803e34f8(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803e3538[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static V4 D_803e3544 = V4(0.0f, 1.5f, 0.0f);
-T_804792e0 sda_m64a0(D_8033ac10, 6);
+DestructableTypes sda_m64a0(D_8033ac10, 6);

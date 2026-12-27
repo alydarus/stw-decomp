@@ -29,7 +29,7 @@ void Character_TakeOutBow(Character *);
 struct Ob2 *Character_GetAimTarget(Character *);
 void Character_SetBowPitch(f32 *, Character *, V4 *);
 void LightList_StartPowerFlash(char *, V4 *, f32);
-void fn_800e0204(char *, f32, V4 *);
+void LightList_StartArrowFlash(char *, f32, V4 *);
 void Character_RumbleShort(Character *);
 }
 struct Ob2 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V3 *f98(); };
@@ -138,7 +138,7 @@ Act53_BowFire::Act53_BowFire(Character *a, void *px14, unsigned int px1c, unsign
     if (f2c.b0) {
         LightList_StartPowerFlash(D_8038d9e0, &q, 0.7f);
     } else if (f2c.b1) {
-        fn_800e0204(D_8038d9e0, 0.7f, &q);
+        LightList_StartArrowFlash(D_8038d9e0, 0.7f, &q);
     }
     f6 = 0;
     if (!f2c.b2) {

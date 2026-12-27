@@ -28,7 +28,7 @@ struct Y { virtual void d0(); virtual void d1(); virtual void d2(); virtual void
 typedef struct S { ActivityData base; char p10[0x28 - 0x10]; u8 path_failed; char p29[3]; Y *target; int state;
     FxHandle trail; } S;
 extern "C" char D_8038f4f4[];
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 extern "C" void FxHandle_update(FxHandle *, float *);
 extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
@@ -49,7 +49,7 @@ static inline u8 qplay(SoundVoice *q, FxHandle *id) {
     void *v = id->sample;
     u8 r = 0;
     if (id == q->owner && v == q->sample) {
-        if (q->delay != 0 || (q->ax != 0 && fn_80264810(q))) r = 1;
+        if (q->delay != 0 || (q->ax != 0 && SoundVoice_IsPlaying(q))) r = 1;
     }
     return r;
 }

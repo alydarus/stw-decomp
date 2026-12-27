@@ -12,7 +12,7 @@ typedef struct S { char p[0x168]; char ladon_decays[1]; } S;
 extern S *sda_m69c0;
 
 extern void LadonDecays_Remove(char *, int *);
-extern void fn_80066840(O *);
+extern void Entity_add_to_update_list(O *);
 void ResetState__12LadonManagerFv(O *o) {
     float k;
     if (o->decay != -1) LadonDecays_Remove(sda_m69c0->ladon_decays, &o->decay);
@@ -29,5 +29,5 @@ void ResetState__12LadonManagerFv(O *o) {
     o->f34.b4 = 0;
     o->decay = -1;
     o->x20 = -1;
-    fn_80066840(o);
+    Entity_add_to_update_list(o);
 }

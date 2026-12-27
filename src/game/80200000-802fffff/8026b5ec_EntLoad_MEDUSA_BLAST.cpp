@@ -1,7 +1,7 @@
 /* EntLoad_MEDUSA_BLAST @ 8026b5ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, Gemini 4 Carbon, Codex GPT-6.3 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: 80067ad0 calls this for entity type 0x33 (switch on word 1 of the record). The Xbox loader switch (table
  * at 0x138791) runs the partner 0x13e060 for 0x33 next to the text "ET_MEDUSA_BLAST"; the 69 types named in both
- * builds have the same numbers (GC names: 8006901c). The function is now called fn_8026b5ec, the name 80067ad0
+ * builds have the same numbers (GC names: 8006901c). The function is now called EntLoad_MEDUSA_BLAST, the name 80067ad0
  * calls. */
 /* radius: +0x44 of the entity (80099928, 80099ad0). */
 /* Entity type 51 loader factory (called by EntityManager_LoadPassOne case 51; Xbox partner 0x13e060).
@@ -81,7 +81,7 @@ inline void *operator new(unsigned long size, char *file, const char *name, int 
     return Memory_Alloc(size, file, name, line, align);
 }
 
-extern "C" Ent_MEDUSA_BLAST *fn_8026b5ec(void *, S **pp) {
+extern "C" Ent_MEDUSA_BLAST *EntLoad_MEDUSA_BLAST(void *, S **pp) {
     u8 a;
     S *s = *pp;
     V4 t(s->xc);

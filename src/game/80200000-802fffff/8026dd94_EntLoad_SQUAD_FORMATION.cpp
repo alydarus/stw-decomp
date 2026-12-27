@@ -56,7 +56,7 @@ struct Record {
     int reaction_codes[6];      /* 0x5c given to the characters of the squad (8017053c) */
     int reaction_params[6];
 };
-extern "C" L3_8033ef34 *fn_8026dd94(char *self, Record **argp) {
+extern "C" L3_8033ef34 *EntLoad_SQUAD_FORMATION(char *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(L3_8033ef34), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033ef34 *o = new (p) L3_8033ef34(s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c, s->x50, s->x54, s->x58);

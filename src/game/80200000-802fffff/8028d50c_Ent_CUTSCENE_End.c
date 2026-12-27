@@ -27,7 +27,7 @@ typedef struct Cutscene {
 extern u8 sda13_m7e10;
 extern char D_804575A0[];
 void SoundMixer_EndCutscene(void);
-void fn_8015f5a8(Effect **);
+void SoundHook_OnCutscene_stub(Effect **);
 void Cutscene_EndCurrent(void *, Cutscene *);
 
 void Ent_CUTSCENE_End(Cutscene *o) {
@@ -35,6 +35,6 @@ void Ent_CUTSCENE_End(Cutscene *o) {
     Cutscene_EndCurrent(D_804575A0, o);
     o->playing = 0;
     sda13_m7e10 = 1;
-    fn_8015f5a8(&o->end_effect);
+    SoundHook_OnCutscene_stub(&o->end_effect);
     o->effect_waiting = 1;
 }

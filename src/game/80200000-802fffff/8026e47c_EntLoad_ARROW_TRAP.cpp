@@ -72,7 +72,7 @@ struct Record {
     float interval;
     int kind;
 };
-extern "C" Ent_ARROW_TRAP *fn_8026e47c(void *, Record **record) {
+extern "C" Ent_ARROW_TRAP *EntLoad_ARROW_TRAP(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
     return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARROW_TRAP(pos, r->interval, r->kind);

@@ -83,7 +83,7 @@ extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern char *sda_m7538;
 u8 HullSet_FindContaining(Cell *, V4 *, Hit *, int, f32);
-int fn_80049a7c(Ob *);
+int Character_TryDismountLadder(Ob *);
 }
 
 static inline V4 Above(V4 *p, f32 h) { return V4(p->x, p->y + h, p->z); }
@@ -118,7 +118,7 @@ extern "C" void Path_SetGoal(O *o, const V4 *p, u8 f) {
     o->f77.b0 = 0;
     o->f76.b5 = o->owner->f236.b7 != 0;
     o->f76.b7 = 0;
-    fn_80049a7c(o->owner);
+    Character_TryDismountLadder(o->owner);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

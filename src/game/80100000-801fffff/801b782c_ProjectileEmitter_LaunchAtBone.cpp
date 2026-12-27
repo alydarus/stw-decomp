@@ -21,7 +21,7 @@ void ProjectileEmitter_AimAtBone(float, void *, void *, s8, const V4 *, V4 *);
 double atan2(double, double);
 void Projectile_StartSounds(X *);
 void Character_NotifyIncomingMissile(void *, void *, float);
-void fn_800c0b98(char *, const V4 *);
+void HitDirections_Add(char *, const V4 *);
 }
 extern "C" X *ProjectileEmitter_LaunchAtBone(void *a, const V4 &p, G *obj, void *tgt, s8 e, u8 bit, F8 *fl, float f) {
     V4 loc;
@@ -56,7 +56,7 @@ extern "C" X *ProjectileEmitter_LaunchAtBone(void *a, const V4 &p, G *obj, void 
     if (x->unit) {
         if (obj->get()) Character_NotifyIncomingMissile(x->unit, obj->get(), x->yaw);
         else Character_NotifyIncomingMissile(x->unit, 0, x->yaw);
-        if (x->unit == sda_m7708) fn_800c0b98(sda_m7504 + 0x104, &p);
+        if (x->unit == sda_m7708) HitDirections_Add(sda_m7504 + 0x104, &p);
     }
     return x;
 }

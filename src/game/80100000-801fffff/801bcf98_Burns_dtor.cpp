@@ -6,9 +6,9 @@
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-struct T_803c8678 {
+struct Burns {
     char p0[0x1fe8];
-    ~T_803c8678();
+    ~Burns();
 };
 
-T_803c8678::~T_803c8678() {}
+Burns::~Burns() {}

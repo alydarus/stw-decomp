@@ -1,7 +1,7 @@
 /* Order_UseBallista_AimWithStick @ 80037ec8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * The controller inputs change the two angles passed to 80190a3c (Xbox counterpart 0x927b0).
  * The two guarded floats are at 0x804784c4 and 0x804784cc (loads at 80038104 and 800383d0).
- * The sound test compares the pointer at +0x78 and the word at +0x84 before calling fn_80264810.
+ * The sound test compares the pointer at +0x78 and the word at +0x84 before calling SoundVoice_IsPlaying.
  * ORIGINAL READS UNSET VALUE. The store at 80190c48 writes f31 to the fourth component
  * without an earlier definition. The caller copies four floats between separate stack
  * slots at 80038560..80038588 before the call to 80190c80.
@@ -74,8 +74,8 @@ f32 CameraStick_FifthPowerCurve(f32 v, f32 power);
 f32 fabsf_ptr(f32 *v);
 void Update__11PushCounterFf(void *rumble, f32 amount);
 void *SoundTables_Pick(int id, int flags);
-void fn_801806ac(FxHandle *h, void *sound);
-u8 fn_80264810(SoundVoice *s);
+void FxHandle_attach(FxHandle *h, void *sound);
+u8 SoundVoice_IsPlaying(SoundVoice *s);
 void FxHandle_stop(FxHandle *h);
 void FxHandle_play(FxHandle *h, Point4 *at);
 void Ent_BALLISTA3_GetAimPoint(T_5c *cam, Point4 *out, f32 pitch, f32 yaw);
@@ -107,7 +107,7 @@ static inline u8 playing(FxHandle *h)
         void *serial = h->sample;
         u8 yes = 0;
         if (h == s->owner && serial == s->sample) {
-            if (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))
+            if (s->delay != 0 || (s->ax != 0 && SoundVoice_IsPlaying(s)))
                 yes = 1;
         }
         return yes;
@@ -152,7 +152,7 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
             Update__11PushCounterFf(act->push_counter, tx);
     }
     if (act->ballista->kind == 2 && act->turn_sound.def == 0)
-        fn_801806ac(&act->turn_sound, SoundTables_Pick(0x22, 0));
+        FxHandle_attach(&act->turn_sound, SoundTables_Pick(0x22, 0));
 
     turned = 0;
     {

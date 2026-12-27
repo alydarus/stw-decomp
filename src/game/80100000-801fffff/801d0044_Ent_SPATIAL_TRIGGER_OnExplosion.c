@@ -24,7 +24,7 @@ typedef struct {
 } EntityManager;
 
 extern EntityManager D_8035b330;
-extern void fn_80066840(Ent_SPATIAL_TRIGGER *entity);
+extern void Entity_add_to_update_list(Ent_SPATIAL_TRIGGER *entity);
 extern void EntityManager_trigger(EntityManager *manager, int id, Ent_SPATIAL_TRIGGER *sender);
 
 void OnExplosion__19Ent_SPATIAL_TRIGGERFv(Ent_SPATIAL_TRIGGER *trigger) {
@@ -35,7 +35,7 @@ void OnExplosion__19Ent_SPATIAL_TRIGGERFv(Ent_SPATIAL_TRIGGER *trigger) {
             EntityManager_trigger(&D_8035b330, trigger->id, trigger);
         }
         if (trigger->triggerDelay != 0 || trigger->removeDelay != 0) {
-            fn_80066840(trigger);
+            Entity_add_to_update_list(trigger);
             trigger->start_time = D_8035b330.time;
         }
     }

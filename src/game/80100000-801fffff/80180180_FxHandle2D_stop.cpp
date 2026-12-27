@@ -3,8 +3,8 @@
  * after the block), in the earlier public revision e42a817. Shape checked against the Xbox counterpart 0x000165e0
  *: owner/id test, flag bit, then an out-of-line playing test (0x00016430 there, the playing() inline here),
  * stop, +0x4 = 0, flag cleared inside the block, +0xc = 0. Bit 0x80 of +0x8 is the first bit-field member.
- * GC 8018021c tests only the low byte of fn_80264810; 80264828/80264838 dereference the stream and read +0x146.
- * GC 80180218 calls fn_80264810 at 80264810.
+ * GC 8018021c tests only the low byte of SoundVoice_IsPlaying; 80264828/80264838 dereference the stream and read +0x146.
+ * GC 80180218 calls SoundVoice_IsPlaying at 80264810.
  * GC 80180240 calls SoundVoice_Stop at 8026498c; the callee clears two halfwords in the stream.
  */
 /* Names: the voice as in 802643a0 and 8026488c; owner and sample are written by FxHandle2D_play 8017fec0. */
@@ -13,7 +13,7 @@
 
 extern "C" {
 
-extern u8 fn_80264810(SoundVoice *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern void SoundVoice_Stop(SoundVoice *);
 
 static inline u8 owns(SoundVoice *q, FxHandle2D *o, void *sample) {
@@ -28,7 +28,7 @@ static inline u8 owns(SoundVoice *q, FxHandle2D *o, void *sample) {
 static inline u8 voice_playing(SoundVoice *q, FxHandle2D *o, void *sample) {
     u8 r = 0;
 
-    if (o == q->owner && sample == q->sample && (q->delay != 0 || (q->ax != 0 && fn_80264810(q)))) {
+    if (o == q->owner && sample == q->sample && (q->delay != 0 || (q->ax != 0 && SoundVoice_IsPlaying(q)))) {
         r = 1;
     }
     return r;

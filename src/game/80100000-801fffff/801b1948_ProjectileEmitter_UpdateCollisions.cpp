@@ -32,7 +32,7 @@ extern char *sda13_m7538;
 extern "C" {
 int SpriteEffectsManager_IsValidHandle(EffectTable *, int);
 void SpriteEffectsManager_StopEffect(EffectTable *, int *, int);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
 u8 Projectile_CheckCharacters(Projectile *, void *, int);
 void Projectile_CheckWorld(Projectile *, void *);
@@ -49,7 +49,7 @@ static inline u8 Valid(FxHandle *sound)
         void *id = sound->sample;
         ok = 0;
         if (sound == voice->owner && id == voice->sample) {
-            if (voice->delay || (voice->ax && fn_80264810(voice)))
+            if (voice->delay || (voice->ax && SoundVoice_IsPlaying(voice)))
                 ok = 1;
         }
     } else {

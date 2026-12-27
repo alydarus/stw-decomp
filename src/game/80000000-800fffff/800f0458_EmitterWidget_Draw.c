@@ -85,7 +85,7 @@ extern void V2_Rotate(float *, float angle);
 extern int *SpriteBlock_GetColours(char *);
 extern void Colour_Set(int *, u8, u8, u8, int);
 extern Q16 *First__11SpriteBlockFv(char *);
-extern void fn_800ffb3c(Q16 *, void *);
+extern void V3_Copy(Q16 *, void *);
 extern void SpriteVertex_SetWidth(Q16 *, u16);
 extern void SpriteVertex_SetHeight(Q16 *, int);
 extern int *SpriteBlock_GetUvs(char *);
@@ -172,7 +172,7 @@ void Draw__13EmitterWidgetFv(O *o)
       n = o->sprite + i;
       m = o->image->sheet->slots + ((n >> 4) * 8);
       k = n & 0xf;
-      fn_800ffb3c(First__11SpriteBlockFv(m) + k, V3_Set(w, ((float) (a + o->px[i])) / 65536.0f, sda_m74e0->y_scale * (((float) (b + o->py[i])) / 65536.0f), sda2_m635c));
+      V3_Copy(First__11SpriteBlockFv(m) + k, V3_Set(w, ((float) (a + o->px[i])) / 65536.0f, sda_m74e0->y_scale * (((float) (b + o->py[i])) / 65536.0f), sda2_m635c));
       SpriteVertex_SetWidth(First__11SpriteBlockFv(m) + k, o->width / 0x10000);
       SpriteVertex_SetHeight(First__11SpriteBlockFv(m) + k, ((float) (o->height / 0x10000)) * sda_m74e0->y_scale);
       t = o->image;

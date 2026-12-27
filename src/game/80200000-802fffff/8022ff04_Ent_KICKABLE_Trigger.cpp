@@ -45,7 +45,7 @@ struct Character : UpdateListEntity {
 extern "C" {
 extern EntityManager D_8035b330;
 u8 Entity_is_enabled(EntityInterface *);       /* it and its parents are enabled */
-void fn_80066840(EntityInterface *);     /* adds it to the list of active ones */
+void Entity_add_to_update_list(EntityInterface *);     /* adds it to the list of active ones */
 void EntityManager_trigger(EntityManager *, int id, EntityInterface *by);     /* triggers an entity */
 void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
 void Character_ClearUseObject(Character *);      /* clears carried_object */
@@ -69,7 +69,7 @@ struct Ent_KICKABLE : UpdateListEntity {
 void Ent_KICKABLE::Trigger(EntityInterface *by) {
     if (Entity_is_enabled(this) && state == 0) {
         Character *c;
-        fn_80066840(this);
+        Entity_add_to_update_list(this);
         EntityManager_trigger(&D_8035b330, x5c, this);
         if (by && (c = (Character *)by->GetCharacter()) != 0 && c->carried_object) {
             Character_ClearUseObject(c);

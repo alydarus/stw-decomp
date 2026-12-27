@@ -21,7 +21,7 @@ void Character_RumbleShort(Character *);
 void Character_Gib(Character *, Character *);
 void SoundSystem_PlayCharacterSound(Character *, int, int);
 void Activities_StartFallLoop(Bits8 *);
-void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
+void Activities_StartDeathStandingFrom(Bits8 *, Character *, const int *);
 }
 static inline void setb(Bits8 *b) {
     b[0].b1 = 1;
@@ -74,7 +74,7 @@ extern "C" void Ent_HURT_ToggleCharacter(O *o, Character *k) {
             b = &x->activity.data.flags.byte.hi;
             setb(b);
             if (x->flags234.b0) Activities_StartFallLoop(b);
-            else Activities_StartDeathStanding_v1(b, x, 0);
+            else Activities_StartDeathStandingFrom(b, x, 0);
         }
     }
     if (o->slot[idx]->flags233.b1) {

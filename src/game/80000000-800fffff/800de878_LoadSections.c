@@ -39,7 +39,7 @@ LevelList levels_80361984;
 extern Options options_803a7ed0;
 char D_8031cbf0[] = "main.cpp";
 void Debug_Printf(const char *, ...);
-int fn_80007678(int);
+int WString_TrimLetters(int);
 int WString_TrimHandles(int);
 int WString_CompactHeap(void);
 void LevelPak_Init(void);
@@ -58,13 +58,13 @@ Level *Frontend_ctor(Level *);
 void Sections_Add(LevelList *, Level *);
 void *Sections_Find(LevelList *, char *);
 void Sections_Queue(LevelList *, void *);
-void fn_800aac44(Parser *);
+void IniReader_Close(Parser *);
 void BattleTables_Init(void);
 void SoundSystem_Init(void);
 float SoundMixer_GetVolume(int);
 void MemoryCard_Init(const char *);
 void AnimStream_init(void);
-void fn_8018c234(void);
+void LevelPak_OnSectionsLoaded_stub(void);
 void __dt__9IniReaderFv(Parser *, int);
 static inline void CopyName(char *to, u32 size, const char *from) {
     while (size-- != 0 && (*to++ = *from++) != 0) ;
@@ -81,7 +81,7 @@ void LoadSections(void) {
     u8 packed;
     u32 handles;
     Debug_Printf("LEGEND BUILD %d\n", 209);
-    packed = fn_80007678(0x4000) != 0;
+    packed = WString_TrimLetters(0x4000) != 0;
     handles = WString_TrimHandles(1);
     if (!packed) {
         Debug_Printf("Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n");
@@ -142,7 +142,7 @@ void LoadSections(void) {
             void *first = Sections_Find(&levels_80361984, start);
             if (first) Sections_Queue(&levels_80361984, first);
         }
-        fn_800aac44(&p);
+        IniReader_Close(&p);
     }
     BattleTables_Init();
     SoundSystem_Init();
@@ -152,6 +152,6 @@ void LoadSections(void) {
     options_803a7ed0.a = (u8)Round(15.0f * SoundMixer_GetVolume(4)) * 0x11;
     MemoryCard_Init("DATA\\GENERIC_GRAPHICS\\MemCard\\");
     AnimStream_init();
-    fn_8018c234();
+    LevelPak_OnSectionsLoaded_stub();
     __dt__9IniReaderFv(&p, -1);
 }

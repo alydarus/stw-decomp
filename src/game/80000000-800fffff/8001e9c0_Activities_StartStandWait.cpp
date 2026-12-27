@@ -7,11 +7,11 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Owner;
 struct Act6d_StandWait : Activity { Act6d_StandWait(Character *, int, int, int); virtual ~Act6d_StandWait(); };    /* constructor 0x800134e0 */
-extern "C" void fn_8001e9c0(ActivitySlot *slot, int p1, int p2) {
+extern "C" void Activities_StartStandWait(ActivitySlot *slot, int p1, int p2) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act6d_StandWait(slot->character, -1, p1, p2);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

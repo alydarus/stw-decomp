@@ -138,7 +138,7 @@ void CameraFocus_SetTarget(void *, Character *);
 double cos(double);
 void Character_notify_ai_of_hit(Character *, Character *, int);
 void Character_TakeImpact(Character *, int, Character *, int, int);
-void fn_80020ddc(Activity *, char *);
+void Activities_StartImpactInAirAt(Activity *, char *);
 void Light__5BurnsFP9CharactersfPv(char *, Character *, int, float, void *);
 void Burns_StartGassed(char *, Character *, int, float, int);
 void Activities_StartTurnToStone(Activity *, Character *, int, u8, u8, float);
@@ -163,7 +163,7 @@ int sprintf(char *, char *, ...);
 void Character_FlamingArrows(Character *);
 void Character_Invisible(Character *);
 void Character_RagePickup(Character *);
-void fn_800ec41c(DebugMenu *);
+void DebugMenu_SaveSelections_stub(DebugMenu *);
 void Load__9DebugMenuFv(DebugMenu *);
 u8 DebugMenu_IsItemOnPage(DebugMenu *, int);
 void Display_Show(void *);
@@ -281,7 +281,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
             c->activity.Release();
-            fn_80020ddc(&menu->target->activity, D_803a871c.eyeControl->eye);
+            Activities_StartImpactInAirAt(&menu->target->activity, D_803a871c.eyeControl->eye);
         }
     }
     if (item == BurnTarget && menu->on[BurnTarget]) {
@@ -505,7 +505,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == SaveSelections) {
         menu->on[item] = 0;
-        fn_800ec41c(menu);
+        DebugMenu_SaveSelections_stub(menu);
     }
     if (item == LoadSelections) {
         menu->on[item] = 0;

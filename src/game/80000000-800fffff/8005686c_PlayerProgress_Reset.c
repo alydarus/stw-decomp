@@ -8,17 +8,17 @@ typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { char p[8]; float f8, fc, f10, f14, f18, f1c, f20; u8 b24; char q[0x29]; short max_health; char r[0xd0 - 0x50]; char score[0x2ec - 0xd0]; MoveStick *input; Sticks *sticks; int arrow_effect; } O;
 typedef struct Character { char p0[0x310]; char health[4]; } Character;
 extern void PlayerProgress_ResetCounts(void *);
-extern void fn_8005697c(void *, void *);
+extern void PlayerProgress_ResetWeapons(void *, void *);
 extern void Score_Reset(void *);
-extern void fn_800a22cc(void *, int);
+extern void Health_SetMax(void *, int);
 void PlayerProgress_Reset(O *o, Character *c) {
     PlayerProgress_ResetCounts(o);
     o->input = &gx_80365d8c.device.move;
     o->sticks = &gx_80365d8c.device.sticks;
-    fn_8005697c(o, c);
+    PlayerProgress_ResetWeapons(o, c);
     Score_Reset(o->score);
     o->f8 = 0.0f; o->fc = 0.0f; o->f10 = 0.0f; o->f14 = 0.0f; o->f18 = 0.0f; o->f1c = 0.0f; o->f20 = 0.0f;
     o->b24 = 0;
-    fn_800a22cc(c->health, (u16)o->max_health);
+    Health_SetMax(c->health, (u16)o->max_health);
     o->arrow_effect = -1;
 }

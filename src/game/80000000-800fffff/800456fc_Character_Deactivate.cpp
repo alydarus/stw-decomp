@@ -104,7 +104,7 @@ void Character_ClearUseObject(Character *c);
 void Character_RemoveFromTriggers(Character *c);
 void Tactics_NotifyAttackersTargetGone(Health *h);
 void KindCharacterList_Remove(void *o, Character *c);
-void fn_8001e808(HitActivity *a, int frames);
+void Activities_StartFrameWaitInactive(HitActivity *a, int frames);
 void SoundSystem_StopCharacterVoice(Character *c);
 void PathSlots_Release(char *t, S450 *o);
 void SetActive__4PathFb(S450 *o, u8 on);
@@ -178,7 +178,7 @@ extern "C" void Character_Deactivate(Character *c) {
     c->f234.f80 = 0;
     c->f233.f01 = 0;
     c->f234.f02 = 0;
-    fn_8001e808(act, -1);
+    Activities_StartFrameWaitInactive(act, -1);
     SoundSystem_StopCharacterVoice(c);
     if (c->order_cur) {
         c->order_cur->OnLeave(c, 0);

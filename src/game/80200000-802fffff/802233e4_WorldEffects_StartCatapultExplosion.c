@@ -89,7 +89,7 @@ extern char *sda_m69c0;
 extern void *sda_m7538;
 extern int sda_m6630;
 extern void SpriteEffectsManager_StartBang(void *, V4 *, int);
-extern void fn_80246d60(char *, V4 *, int);
+extern void WorldEffects_OnFarExplosion_stub(char *, V4 *, int);
 extern void SpriteEffectsManager_StartDustExplosionSize4(void *, V4 *);
 extern void LightList_StartExplosionFlash(void *, V3 *, float);
 extern void ExplosionRings_Start(char *, V3 *, f32);
@@ -150,7 +150,7 @@ void WorldEffects_StartCatapultExplosion(void *unused, const V4 *p, u8 flag, f32
             SpriteEffectsManager_StartBang(sda_m6a54, (V4 *) p, 10);
             if (flag)
         {
-            fn_80246d60(sda_m69c0, (V4 *) p, 2);
+            WorldEffects_OnFarExplosion_stub(sda_m69c0, (V4 *) p, 2);
         }
 
         case 0:

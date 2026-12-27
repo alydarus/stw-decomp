@@ -64,7 +64,7 @@ extern S16 *First__11SpriteBlockFv(char *);
 extern S4 *SpriteBlock_GetUvs(char *);
 extern u8 *SpriteBlock_GetAngles(char *);
 extern S4 *SpriteBlock_GetColours(char *);
-extern void fn_800ffb3c(S16 *, V3 *);
+extern void V3_Copy(S16 *, V3 *);
 extern void SpriteVertex_SetWidth(S16 *, u16);
 extern void SpriteVertex_SetHeight(S16 *, int);
 extern void SpriteUv_Set(S4 *, u8, u8, u8, u8);
@@ -93,7 +93,7 @@ void Draw__10LineWidgetFv(O *o)
   e = (*o).sprite;
   idx = e & 0xf;
   base = ((char *) (*o->image).sheet->slots) + ((e >> 4) * 8);
-  fn_800ffb3c(First__11SpriteBlockFv(base) + idx, V3_Set(&v, ((float) (o->x + (o->width / 2))) / 65536.0f, sda_m74e0->y_scale * (((float) ((*o).y + (o->height / 2))) / 65536.0f), 0.0f));
+  V3_Copy(First__11SpriteBlockFv(base) + idx, V3_Set(&v, ((float) (o->x + (o->width / 2))) / 65536.0f, sda_m74e0->y_scale * (((float) ((*o).y + (o->height / 2))) / 65536.0f), 0.0f));
   SpriteVertex_SetWidth(First__11SpriteBlockFv(base) + idx, (*o->image).width);
   SpriteVertex_SetHeight(First__11SpriteBlockFv(base) + idx, len);
   l = o->image;

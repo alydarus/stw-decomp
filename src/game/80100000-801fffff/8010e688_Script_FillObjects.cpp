@@ -143,19 +143,19 @@ extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
 extern "C" void __dt__10UNI_STRINGFv(String *, int);
 extern "C" void toInt__10UNI_STRINGCFPi(const String *, unsigned int *);    /* reads a number without sign */
 extern "C" void WString_Append(String *, const String *);
-extern "C" void cat(String *, const String *, const String *);
+extern "C" void WString_Concat(String *, const String *, const String *);
 extern "C" void at__10UNI_STRINGCFUs(unsigned short *, const String *, int);    /* one character */
 extern "C" const unsigned short *c_str__10UNI_STRINGFv(const String *);
 extern "C" unsigned int cnt__10StringListCFv(const StringList *);    /* number of words */
 extern "C" unsigned char StringList_HasAtLeast(const StringList *, int);    /* at least so many words? */
 extern "C" unsigned char StringList_IsBoolAt(const StringList *, int);
-extern "C" unsigned char fn_8010691c(const StringList *, int);
+extern "C" unsigned char StringList_IsByteAt(const StringList *, int);
 extern "C" unsigned char StringList_IsInt16At(const StringList *, int);
 extern "C" const String *StringList_At(const StringList *, int);    /* one word */
 extern "C" int ScriptWord_GetByte(const String *);    /* the number a word stands for, or -1 */
 extern "C" void WideText_ToChars(char *, const unsigned short *);
 extern "C" void WString_ToSignedInt(const String *, int *);    /* reads a number */
-extern "C" unsigned char fn_80124890(const String *, const char *);    /* equal? */
+extern "C" unsigned char WString_EqualsChars(const String *, const char *);    /* equal? */
 extern "C" void *Memory_Alloc(int, const char *, const char *, int, int);
 
 extern "C" void ScriptLineList_Begin(LineIterator *, LineList *);
@@ -177,13 +177,13 @@ extern "C" unsigned int FlipbookFrameList_Count(const FrameList *);
 extern "C" Frame *FlipbookFrameList_At(FrameList *, int);
 extern "C" int Find__7PageSetFPCc(const void *, const char *);
 
-extern "C" Widget **fn_8011fab4(NameTable *, const String *);
-extern "C" Items **fn_8011f94c(NameTable *, const String *);
-extern "C" FakeInt **fn_80122ef8(NameTable *, const String *);
-extern "C" Label **fn_80120450(NameTable *, const String *);
-extern "C" Page **fn_80123c08(NameTable *, const String *);
-extern "C" Texture **fn_801238ac(NameTable *, const String *);
-extern "C" void *fn_8012335c(NameTable *, const String *);
+extern "C" Widget **WidgetTable_Find(NameTable *, const String *);
+extern "C" Items **MenuItemsTable_Find(NameTable *, const String *);
+extern "C" FakeInt **FakeIntTable_Find(NameTable *, const String *);
+extern "C" Label **LabelTable_Find(NameTable *, const String *);
+extern "C" Page **TexturePageTable_Find(NameTable *, const String *);
+extern "C" Texture **TextureTable_Find(NameTable *, const String *);
+extern "C" void *ActionTable_Find(NameTable *, const String *);
 /* table[name]: make the pair, look it up, give the name back; one set for each table */
 extern "C" void FakeBoolLookup_ctor(Found *, NameTable *, const String *);
 extern "C" FakeBool *FakeBoolLookup_Get(Found *);
@@ -277,21 +277,21 @@ extern "C" int Script_FillObjects(Script *script)
         __ct__10UNI_STRINGFPCc(&text, "\r\n");
         for (word = 0; count = cnt__10StringListCFv(words), (unsigned short)word < count; word = word + 1) {
             __ct__10UNI_STRINGFPCc(&space, " ");
-            cat(&spaced, StringList_At(words, word & 0xffff), &space);
+            WString_Concat(&spaced, StringList_At(words, word & 0xffff), &space);
             WString_Append(&text, &spaced);
             __dt__10UNI_STRINGFv(&spaced, -1);
             __dt__10UNI_STRINGFv(&space, -1);
         }
         if (cnt__10StringListCFv(words) != 0) {
-            if (fn_80124890(StringList_At(words, 0), "/" "/") == 0) {
-                if (fn_80124890(StringList_At(words, 0), "ITEMS") == 0) {
-                    if (fn_80124890(StringList_At(words, 0), "BOOL")) {
+            if (WString_EqualsChars(StringList_At(words, 0), "/" "/") == 0) {
+                if (WString_EqualsChars(StringList_At(words, 0), "ITEMS") == 0) {
+                    if (WString_EqualsChars(StringList_At(words, 0), "BOOL")) {
                         FakeBoolLookup_ctor(&boolKey, &script->bools, StringList_At(words, 1));
                         flag = FakeBoolLookup_Get(&boolKey);
                         FakeBoolLookup_dtor(&boolKey, -1);
                         if (StringList_HasAtLeast(words, 3) && StringList_IsBoolAt(words, 2)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&flag->name, StringList_At(words, 1));
-                            flag->Set(fn_80124890(StringList_At(words, 2), "true"));
+                            flag->Set(WString_EqualsChars(StringList_At(words, 2), "true"));
                             if (3 < cnt__10StringListCFv(words)) {
                                 __ct__10UNI_STRINGFRC10UNI_STRING(&boolNumber, StringList_At(words, 3));
                                 flag->key = ScriptWord_GetByte(&boolNumber);
@@ -301,11 +301,11 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "INT")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "INT")) {
                         FakeIntLookup_ctor(&intKey, &script->ints, StringList_At(words, 1));
                         number = FakeIntLookup_Get(&intKey);
                         FakeIntLookup_dtor(&intKey, -1);
-                        if (StringList_HasAtLeast(words, 3) && fn_8010691c(words, 2)) {
+                        if (StringList_HasAtLeast(words, 3) && StringList_IsByteAt(words, 2)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&number->name, StringList_At(words, 1));
                             __ct__10UNI_STRINGFRC10UNI_STRING(&intValue, StringList_At(words, 2));
                             number->value = ScriptWord_GetByte(&intValue);
@@ -319,7 +319,7 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "MENU")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "MENU")) {
                         MenuPageLookup_ctor(&menuKey, &script->menus, StringList_At(words, 1));
                         menu = MenuPageLookup_Get(&menuKey);
                         MenuPageLookup_dtor(&menuKey, -1);
@@ -330,7 +330,7 @@ extern "C" int Script_FillObjects(Script *script)
                             __as__10UNI_STRINGFRC10UNI_STRING(&menu->name, StringList_At(words, 1));
                             for (word = 2; count = cnt__10StringListCFv(words), (word & 0xffff) < count; word = word + 1) {
                                 unsigned short k = word;
-                                Items **items = fn_8011f94c(&script->items, StringList_At(words, k));
+                                Items **items = MenuItemsTable_Find(&script->items, StringList_At(words, k));
                                 if (items) {
                                     Begin__10WidgetListCFv(&firstMember, &(*items)->widgets);
                                     __ct__14WidgetIteratorFRC14WidgetIterator(&member, &firstMember);
@@ -339,7 +339,7 @@ extern "C" int Script_FillObjects(Script *script)
                                         __pp__14WidgetIteratorFv(&member);
                                     }
                                 } else {
-                                    Widget **widget = fn_8011fab4(&script->widgets, StringList_At(words, k));
+                                    Widget **widget = WidgetTable_Find(&script->widgets, StringList_At(words, k));
                                     if (widget) {
                                         MenuPage_AddWidget(menu, *widget);
                                     } else {
@@ -352,12 +352,12 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "FONT")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "FONT")) {
                         WideText_ToChars(fontName, c_str__10UNI_STRINGFv(StringList_At(words, 1)));
                         int font = script->fonts;
                         script->fonts = font + 1;
                         D_80361bf8.LoadFont(fontName, font, true);
-                    } else if (fn_80124890(StringList_At(words, 0), "TPAGE")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "TPAGE")) {
                         TexturePageLookup_ctor(&tpageKey, &script->pages, StringList_At(words, 1));
                         page = TexturePageLookup_Get(&tpageKey);
                         TexturePageLookup_dtor(&tpageKey, -1);
@@ -370,13 +370,13 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "TEXTURE")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "TEXTURE")) {
                         TextureLookup_ctor(&textureKey, &script->textures, StringList_At(words, 1));
                         texture = TextureLookup_Get(&textureKey);
                         TextureLookup_dtor(&textureKey, -1);
                         if (StringList_HasAtLeast(words, 7) && StringList_IsInt16At(words, 3) && StringList_IsInt16At(words, 4) && StringList_IsInt16At(words, 5) && StringList_IsInt16At(words, 6)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&texture->name, StringList_At(words, 1));
-                            Page **sheet = fn_80123c08(&script->pages, StringList_At(words, 2));
+                            Page **sheet = TexturePageTable_Find(&script->pages, StringList_At(words, 2));
                             if (sheet == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -398,14 +398,14 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "SPRITE")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "SPRITE")) {
                         WidgetLookup_ctor(&spriteKey, &script->widgets, StringList_At(words, 1));
                         script->widget = WidgetLookup_Get(&spriteKey);
                         WidgetLookup_dtor(&spriteKey, -1);
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 7) && StringList_IsInt16At(words, 3) && StringList_IsInt16At(words, 4) && StringList_IsInt16At(words, 5) && StringList_IsInt16At(words, 6)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&script->widget->name, StringList_At(words, 1));
-                            Texture **found = fn_801238ac(&script->textures, StringList_At(words, 2));
+                            Texture **found = TextureTable_Find(&script->textures, StringList_At(words, 2));
                             if (found == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -447,7 +447,7 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "FLIPBOOK")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "FLIPBOOK")) {
                         WidgetLookup_ctor(&flipbookKey, &script->widgets, StringList_At(words, 1));
                         script->widget = WidgetLookup_Get(&flipbookKey);
                         WidgetLookup_dtor(&flipbookKey, -1);
@@ -479,8 +479,8 @@ extern "C" int Script_FillObjects(Script *script)
                             } else {
                                 script->widget->z = 0;
                             }
-                            while (cnt__10StringListCFv(words) >= (unsigned short)next + 2 && fn_801238ac(&script->textures, StringList_At(words, (unsigned short)next)) != 0 && StringList_IsInt16At(words, (unsigned short)next + 1)) {
-                                Texture **found = fn_801238ac(&script->textures, StringList_At(words, (unsigned short)next));
+                            while (cnt__10StringListCFv(words) >= (unsigned short)next + 2 && TextureTable_Find(&script->textures, StringList_At(words, (unsigned short)next)) != 0 && StringList_IsInt16At(words, (unsigned short)next + 1)) {
+                                Texture **found = TextureTable_Find(&script->textures, StringList_At(words, (unsigned short)next));
                                 time = 0;
                                 WString_ToSignedInt(StringList_At(words, (unsigned short)next + 1), &time);
                                 Texture *texture = *found;
@@ -502,32 +502,32 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "BUTTON")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "BUTTON")) {
                         WidgetLookup_ctor(&buttonKey, &script->widgets, StringList_At(words, 1));
                         script->widget = WidgetLookup_Get(&buttonKey);
                         WidgetLookup_dtor(&buttonKey, -1);
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 10) && StringList_IsInt16At(words, 6) && StringList_IsInt16At(words, 7) && StringList_IsInt16At(words, 8) && StringList_IsInt16At(words, 9)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&script->widget->name, StringList_At(words, 1));
-                            Texture **texture = fn_801238ac(&script->textures, StringList_At(words, 2));
+                            Texture **texture = TextureTable_Find(&script->textures, StringList_At(words, 2));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[0] = *texture;
-                            texture = fn_801238ac(&script->textures, StringList_At(words, 3));
+                            texture = TextureTable_Find(&script->textures, StringList_At(words, 3));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[1] = *texture;
-                            texture = fn_801238ac(&script->textures, StringList_At(words, 4));
+                            texture = TextureTable_Find(&script->textures, StringList_At(words, 4));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[2] = *texture;
-                            texture = fn_801238ac(&script->textures, StringList_At(words, 5));
+                            texture = TextureTable_Find(&script->textures, StringList_At(words, 5));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -570,36 +570,36 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "SLIDER")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "SLIDER")) {
                         WidgetLookup_ctor(&sliderKey, &script->widgets, StringList_At(words, 1));
                         slider = (Slider *)WidgetLookup_Get(&sliderKey);
                         script->widget = slider;
                         WidgetLookup_dtor(&sliderKey, -1);
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 13) && StringList_IsInt16At(words, 6) && StringList_IsInt16At(words, 7) && StringList_IsInt16At(words, 8) && StringList_IsInt16At(words, 9) &&
-                            fn_80122ef8(&script->ints, StringList_At(words, 10)) != 0 &&
+                            FakeIntTable_Find(&script->ints, StringList_At(words, 10)) != 0 &&
                             (at__10UNI_STRINGCFUs(first, StringList_At(words, 10), 0), first[0] >= 'a' && first[0] <= 'z') &&
                             StringList_IsInt16At(words, 11) && StringList_IsInt16At(words, 12)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&script->widget->name, StringList_At(words, 1));
-                            Texture **texture = fn_801238ac(&script->textures, StringList_At(words, 2));
+                            Texture **texture = TextureTable_Find(&script->textures, StringList_At(words, 2));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[0] = *texture;
-                            texture = fn_801238ac(&script->textures, StringList_At(words, 3));
+                            texture = TextureTable_Find(&script->textures, StringList_At(words, 3));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[1] = *texture;
-                            texture = fn_801238ac(&script->textures, StringList_At(words, 4));
+                            texture = TextureTable_Find(&script->textures, StringList_At(words, 4));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[2] = *texture;
-                            texture = fn_801238ac(&script->textures, StringList_At(words, 5));
+                            texture = TextureTable_Find(&script->textures, StringList_At(words, 5));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -647,7 +647,7 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "LABEL")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "LABEL")) {
                         LabelLookup_ctor(&labelKey, &script->labels, StringList_At(words, 1));
                         label = LabelLookup_Get(&labelKey);
                         LabelLookup_dtor(&labelKey, -1);
@@ -659,14 +659,14 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "NUM")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "NUM")) {
                         WidgetLookup_ctor(&numKey, &script->widgets, StringList_At(words, 1));
                         num = (Number *)WidgetLookup_Get(&numKey);
                         script->widget = num;
                         WidgetLookup_dtor(&numKey, -1);
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 6)) {
-                            FakeInt **counter = fn_80122ef8(&script->ints, StringList_At(words, 2));
+                            FakeInt **counter = FakeIntTable_Find(&script->ints, StringList_At(words, 2));
                             if (counter == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -704,7 +704,7 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "TEXT")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "TEXT")) {
                         WidgetLookup_ctor(&textKey, &script->widgets, StringList_At(words, 1));
                         textWidget = (TextWidget *)WidgetLookup_Get(&textKey);
                         script->widget = textWidget;
@@ -712,8 +712,8 @@ extern "C" int Script_FillObjects(Script *script)
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 8)) {
                             textWidget->pools = script->pools;
-                            Label **label = fn_80120450(&script->labels, StringList_At(words, 2));
-                            FakeInt **counter = fn_80122ef8(&script->ints, StringList_At(words, 2));
+                            Label **label = LabelTable_Find(&script->labels, StringList_At(words, 2));
+                            FakeInt **counter = FakeIntTable_Find(&script->ints, StringList_At(words, 2));
                             if ((label == 0) && (counter == 0)) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -721,16 +721,16 @@ extern "C" int Script_FillObjects(Script *script)
                             textWidget->labels[0] = label ? *label : 0;
                             textWidget->counters[0] = counter ? *counter : 0;
                             if (cnt__10StringListCFv(words) > 10) {
-                                label = fn_80120450(&script->labels, StringList_At(words, 3));
-                                counter = fn_80122ef8(&script->ints, StringList_At(words, 3));
+                                label = LabelTable_Find(&script->labels, StringList_At(words, 3));
+                                counter = FakeIntTable_Find(&script->ints, StringList_At(words, 3));
                                 textWidget->labels[1] = label ? *label : 0;
                                 textWidget->counters[1] = counter ? *counter : 0;
-                                label = fn_80120450(&script->labels, StringList_At(words, 4));
-                                counter = fn_80122ef8(&script->ints, StringList_At(words, 4));
+                                label = LabelTable_Find(&script->labels, StringList_At(words, 4));
+                                counter = FakeIntTable_Find(&script->ints, StringList_At(words, 4));
                                 textWidget->labels[2] = label ? *label : 0;
                                 textWidget->counters[2] = counter ? *counter : 0;
-                                label = fn_80120450(&script->labels, StringList_At(words, 5));
-                                counter = fn_80122ef8(&script->ints, StringList_At(words, 5));
+                                label = LabelTable_Find(&script->labels, StringList_At(words, 5));
+                                counter = FakeIntTable_Find(&script->ints, StringList_At(words, 5));
                                 textWidget->labels[3] = label ? *label : 0;
                                 textWidget->counters[3] = counter ? *counter : 0;
                                 WString_ToSignedInt(StringList_At(words, 6), &textWidget->x);
@@ -778,14 +778,14 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "LINE")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "LINE")) {
                         WidgetLookup_ctor(&lineKey, &script->widgets, StringList_At(words, 1));
                         lineWidget = WidgetLookup_Get(&lineKey);
                         script->widget = lineWidget;
                         WidgetLookup_dtor(&lineKey, -1);
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 7)) {
-                            Texture **texture = fn_801238ac(&script->textures, StringList_At(words, 2));
+                            Texture **texture = TextureTable_Find(&script->textures, StringList_At(words, 2));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -808,14 +808,14 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "EMITTER")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "EMITTER")) {
                         WidgetLookup_ctor(&emitterKey, &script->widgets, StringList_At(words, 1));
                         emitter = (Emitter *)WidgetLookup_Get(&emitterKey);
                         script->widget = emitter;
                         WidgetLookup_dtor(&emitterKey, -1);
                         script->buttons = &script->widget->actions;
                         if (StringList_HasAtLeast(words, 0x14)) {
-                            Texture **texture = fn_801238ac(&script->textures, StringList_At(words, 2));
+                            Texture **texture = TextureTable_Find(&script->textures, StringList_At(words, 2));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
@@ -901,52 +901,52 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "UP")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "UP")) {
                         if (Script_ParseActions(script, &script->buttons->up, words, 1)  == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "DOWN")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "DOWN")) {
                         if (Script_ParseActions(script, &script->buttons->down, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "LEFT")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "LEFT")) {
                         if (Script_ParseActions(script, &script->buttons->left, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "RIGHT")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "RIGHT")) {
                         if (Script_ParseActions(script, &script->buttons->right, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "TRIANGLE")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "TRIANGLE")) {
                         if (Script_ParseActions(script, &script->buttons->triangle ,words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "CROSS")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "CROSS")) {
                         if (Script_ParseActions(script, &script->buttons->cross, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "SQUARE")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "SQUARE")) {
                         if (Script_ParseActions(script, &script->buttons->square, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "CIRCLE") ) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "CIRCLE") ) {
                         if (Script_ParseActions(script, &script->buttons->circle, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "START" )) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "START" )) {
                         if (Script_ParseActions(script, &script->buttons->start, words, 1) == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(StringList_At(words, 0), "ACTIONS")) {
+                    } else if (WString_EqualsChars(StringList_At(words, 0), "ACTIONS")) {
                         MenuActionsLookup_ctor(&actionsKey, &script->actions, StringList_At(words, 1));
                         actions = MenuActionsLookup_Get(&actionsKey);
                         MenuActionsLookup_dtor(&actionsKey, -1);
@@ -954,7 +954,7 @@ extern "C" int Script_FillObjects(Script *script)
                         if (StringList_HasAtLeast(words, 2)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&actions->name, StringList_At(words, 1));
                             for (word = 2; count = cnt__10StringListCFv(words), (unsigned short)word < count; word = word + 1) {
-                                void *action = fn_8012335c(&script->names, StringList_At(words, word & 0xffff));
+                                void *action = ActionTable_Find(&script->names, StringList_At(words, word & 0xffff));
                                 if (action == 0) {
                                     __dt__10UNI_STRINGFv(&text, -1);
                                     return 0;

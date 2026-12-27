@@ -17,7 +17,7 @@ typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 s8 Rng_int(void *, int);
 float Rng_float(void *);
-void fn_8001ed4c(Bits8 *, Character *, int, int);
+void Activities_StartTurnToTarget(Bits8 *, Character *, int, int);
 void IdleModule_choose_state(O *);
 void stop_moving__14SteeringHelperFv(S *);
 static inline void apply(O *o, int s) {
@@ -73,7 +73,7 @@ void IdleModule_start_taunt(O *o) {
                 hit = 1;
                 k = Rng_int(&sda_m6630, 3) + 0xf5;
                 if (o->host->anim.skeleton->anim_data[k]) {
-                    fn_8001ed4c(&o->host->activity.data.flags.byte.hi, o->target, k, 0);
+                    Activities_StartTurnToTarget(&o->host->activity.data.flags.byte.hi, o->target, k, 0);
                     setstate(o, 4);
                 } else {
                     setstate(o, 1);
@@ -88,7 +88,7 @@ void IdleModule_start_taunt(O *o) {
                 hit = 1;
                 k = Rng_int(&sda_m6630, 4) + 0xfa;
                 if (o->host->anim.skeleton->anim_data[k]) {
-                    fn_8001ed4c(&o->host->activity.data.flags.byte.hi, o->beaten_target, k, 0);
+                    Activities_StartTurnToTarget(&o->host->activity.data.flags.byte.hi, o->beaten_target, k, 0);
                     setstate(o, 5);
                 } else {
                     setstate(o, 1);

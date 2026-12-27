@@ -69,7 +69,7 @@ struct String {
     }
 };
 
-extern "C" void cat(String *out, const String *a, const String *b);
+extern "C" void WString_Concat(String *out, const String *a, const String *b);
 
 extern "C" String *WString_Append(String *s, String *other)
 {
@@ -85,7 +85,7 @@ extern "C" String *WString_Append(String *s, String *other)
         s->h->buf->len = s->h->buf->len + other->h->buf->len;
     } else {
         String t;
-        cat(&t, s, other);
+        WString_Concat(&t, s, other);
         t.h->buf->refs++;
         s->unref();
         s->h->buf = t.h->buf;

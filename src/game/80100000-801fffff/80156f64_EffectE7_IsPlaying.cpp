@@ -22,14 +22,14 @@ struct Effect {    /* vtable 0x803250D4 */
     Effect *next;
 };
 /* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
-extern "C" u8 fn_80264810(SoundVoice *);    /* SoundStream_is_active */
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);    /* SoundStream_is_active */
 struct C_80324fbc : Effect {    /* vtable 0x80324FBC */
     FxHandle sound;
     int row;    /* 801568d8 and 80156d30 multiply this by the column count */
 };
 static inline u8 Busy(SoundVoice *v, FxHandle *s, void *sample) {
     u8 r = 0;
-    if (s == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+    if (s == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v)))) r = 1;
     return r;
 }
 static inline u8 Valid(FxHandle *s) {

@@ -3,13 +3,13 @@
 #include "include/shared/character.h"
 typedef short s16;
 typedef struct { char p[0x4a4]; s16 cnt; char q[0x4c4 - 0x4a6]; Character *head; Character **tail; } O;
-extern void fn_8005cf30(O *);
+extern void ActiveCharacters_CheckCorpseList_stub(O *);
 extern void ActiveCharacters_Remove(O *, Character *, int);
 int ActiveCharacters_ReleaseCorpse(O *o, Character *e) {
     int r = 0;
     Character **pp;
     Character *n;
-    fn_8005cf30(o);
+    ActiveCharacters_CheckCorpseList_stub(o);
     pp = &o->head;
     while ((n = *pp) != 0) {
         if (n == e) {

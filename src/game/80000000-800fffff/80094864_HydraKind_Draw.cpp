@@ -45,7 +45,7 @@ void *Memory_Alloc(int size, const char *file, const char *prefix, int line, int
 extern "C++" inline void *operator new(unsigned long size, const char * heap, const char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
 struct HydraHeads : Shared_HydraHeads { HydraHeads(); };
 void Reset__10HydraHeadsFv(void *);
-u8 fn_8014af84(void *, Character *);    /* 80094918 passes c, 8009491c sign-extends the result */
+u8 HydraHeads_GetHeadKey(void *, Character *);    /* 80094918 passes c, 8009491c sign-extends the result */
 extern TextureFile *sda_m72d8;
 extern TextureFile *sda_m72f0;
 extern void *sda_m6ee8;
@@ -94,7 +94,7 @@ void HydraKind::Draw() {
                             sda_m6ee8 = p;
                             Reset__10HydraHeadsFv(p);
                         }
-                        if (k == (s8)fn_8014af84(sda_m6ee8, c)) {
+                        if (k == (s8)HydraHeads_GetHeadKey(sda_m6ee8, c)) {
                             if (!bound[k]) {
                                 TextureRef *t = sda_m72f0[k].texture;
                                 if (t) TextureSet_Bind(t->set, t->index);

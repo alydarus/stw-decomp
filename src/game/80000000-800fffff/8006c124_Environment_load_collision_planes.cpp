@@ -9,7 +9,7 @@
 
 /* Loads the collision planes of the map (OLFS\\PLANES.COL): the 40 x 40 cells, then per collision model its dependent
    waypoints, instances and grid elements. The model index advances only for records of kind 1 (bne at 8006c5a0 skips the
-   addi at 8006c634). fn_8006c740 and fn_8006c6e8 take an int count, as their own sources do.
+   addi at 8006c634). CollisionInstances_alloc and CollisionGridElements_alloc take an int count, as their own sources do.
    Names are guesses from use. */
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -60,19 +60,19 @@ struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
 struct Cell { char p[0x110]; };
 struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
-void fn_8000ba74(PackedFile *, int);
+void __dt__10PackedFileFv(PackedFile *, int);
 void Close__10PackedFileFv(PackedFile *);
 void __ct__10UNI_STRINGFPCc(Str *, const char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
 void Environment_free_collision_planes(Grid *);
 void Environment_link_hulls(Grid *);
-void fn_8006b7dc(void *, u32, char *);
-void fn_8006c740(void *, int, char *);
-void fn_8006c6e8(void *, int, char *);
-void fn_800dc7c0(void *, u32);
-void fn_800dc7fc(void *);
-void fn_8006c844(void *, u32, char *);
+void IndexArray_Alloc(void *, u32, char *);
+void CollisionInstances_alloc(void *, int, char *);
+void CollisionGridElements_alloc(void *, int, char *);
+void CollisionGroup_AddWaypoint(void *, u32);
+void CollisionGroups_OnLoaded_stub(void *);
+void CollisionArray_alloc(void *, u32, char *);
 Disc *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
 char *Memory_Alloc(u32, char *, char *, int, int);
@@ -157,7 +157,7 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     }
     Read32(&p, cnt);
     u32 models; Read32(&p, models);
-    fn_8006c844(&sda_m70d8, models, "collision models");
+    CollisionArray_alloc(&sda_m70d8, models, "collision models");
     m = 0;
     for (k = 0; k < cnt; k++) {
         Node *e;
@@ -166,21 +166,21 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
         int c = ReadU32(&p);
         if (c != 0) {
             e = &sda_m70d8.e[m];
-            fn_8006b7dc(&e->deps, c, "dependent waypoints");
+            IndexArray_Alloc(&e->deps, c, "dependent waypoints");
             for (i = 0; i < e->deps.n; i++) e->deps.d[i] = -1;
-            for (j = 0; j < c; j++) fn_800dc7c0(&sda_m70d8.e[m], ReadU32(&p));
+            for (j = 0; j < c; j++) CollisionGroup_AddWaypoint(&sda_m70d8.e[m], ReadU32(&p));
         }
         if (a == 1) {
             e = &sda_m70d8.e[m];
-            fn_8006c740(&e->inst, b, "collision instances");
+            CollisionInstances_alloc(&e->inst, b, "collision instances");
             for (i = 0; i < e->inst.n; i++) e->inst.d[i] = 0;
-            fn_8006c6e8(&e->grid, b, "collision grid elements");
+            CollisionGridElements_alloc(&e->grid, b, "collision grid elements");
             for (i = 0; i < e->grid.n; i++) e->grid.d[i] = 0;
             m++;
         }
     }
     Environment_link_hulls(o);
-    fn_800dc7fc(&sda_m70d8);
+    CollisionGroups_OnLoaded_stub(&sda_m70d8);
     Memory_Free(buf);
     Close__10PackedFileFv(&file);
 }

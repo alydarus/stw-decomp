@@ -36,7 +36,7 @@ typedef struct U16Array {
 
 extern char D_803174E8[];
 u16 *Memory_Alloc(u32, const char *, const char *, int, int);
-void fn_800706f4(U16Array *a0, u32 a1, const char *name) {
+void U16Array_alloc(U16Array *a0, u32 a1, const char *name) {
     u16 *c0 = Memory_Alloc((a1 << 1), D_803174E8, "GC_HW2_Release_Prefix.h", 56, 4);
     a0->data = c0;
     a0->count = a1;

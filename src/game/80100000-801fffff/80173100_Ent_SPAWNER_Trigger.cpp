@@ -18,12 +18,12 @@ struct Ent_SPAWNER {    /* vtable 0x8032BD58 */
     void Trigger(EntityInterface *);
 };
 extern "C" u8 Entity_is_enabled(Ent_SPAWNER *);    /* may the entity be triggered */
-extern "C" void fn_80066840(Ent_SPAWNER *);    /* puts the entity into the list of active ones */
+extern "C" void Entity_add_to_update_list(Ent_SPAWNER *);    /* puts the entity into the list of active ones */
 void Ent_SPAWNER::Trigger(EntityInterface *) {
     if (Entity_is_enabled(this)) {
         x5c = 0;
         x60 = 0;
-        fn_80066840(this);
+        Entity_add_to_update_list(this);
         Update();
     }
 }

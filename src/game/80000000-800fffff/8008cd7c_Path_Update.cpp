@@ -75,7 +75,7 @@ extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern void *D_80478748;
 u8 HullSet_FindContaining(Cell *, V4_800b74b4 *, Hit_800b74b4 *, int, f32);
-int fn_80049a7c(Ob_8008cd7c *);
+int Character_TryDismountLadder(Ob_8008cd7c *);
 void Path_Request(O_8008cd7c *, int, V4_800b74b4 *, int, void *, void *);
 void Character_ClearStuckTimers(Ob_8008cd7c *);
 u8 Path_SkipReachablePoint(O_8008cd7c *, int *);
@@ -118,7 +118,7 @@ static inline void xff5e0(O_8008cd7c *o, V4_800b74b4 *p, u8 f) {
     o->f77.b0 = 0;
     o->f76.b5 = o->owner->f236.b7 != 0;
     o->f76.b7 = 0;
-    fn_80049a7c(o->owner);
+    Character_TryDismountLadder(o->owner);
 }
 
 extern "C" u8 Path_Update(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {

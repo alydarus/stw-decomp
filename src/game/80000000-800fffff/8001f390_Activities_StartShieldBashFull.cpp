@@ -9,10 +9,10 @@ struct Character;
 struct Hit;
 struct V4;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);
+extern "C" void Activity_OnStarted_stub(void *, int);
 struct Act21_ShieldBash : Activity { Act21_ShieldBash(Character *, Hit *, const V4 *, int, u8); virtual ~Act21_ShieldBash(); };    /* constructor 0x80026788 */
 extern "C" void Activities_StartShieldBashFull(ActivitySlot *slot, Hit *p1, const V4 *p2, int p3, u8 p4) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act21_ShieldBash(slot->character, p1, p2, p3, p4);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

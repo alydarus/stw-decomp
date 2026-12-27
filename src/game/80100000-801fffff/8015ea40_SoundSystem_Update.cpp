@@ -39,7 +39,7 @@ struct V3 {
 #include "include/shared/character.h"
 
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 /* whether the voice still plays the sound of the handle */
 template <class H> static inline u8 Playing(H *h) {
     if (h->channel) {
@@ -47,7 +47,7 @@ template <class H> static inline u8 Playing(H *h) {
         void *sample = h->sample;
         u8 r = 0;
         if (h == v->owner && sample == v->sample &&
-            (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+            (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v)))) r = 1;
         return r;
     }
     return 0;
@@ -61,7 +61,7 @@ static inline u8 Active(FxHandle *h) {
         void *sample = h->sample;
         r = 0;
         if (h == v->owner && sample == v->sample &&
-            (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+            (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v)))) r = 1;
     } else {
         r = 0;
     }
@@ -76,7 +76,7 @@ static inline u8 IsPlaying(SoundTrigger *s) {
     u8 r = 0;
     if (s->channel) {
         SoundStream *v = s->channel->voice;
-        if (s->sample == v->stream && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+        if (s->sample == v->stream && (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v)))) r = 1;
     }
     return r;
 }
@@ -86,7 +86,7 @@ static inline u8 IsPlaying(SoundTrigger2D *s) {
     if (s->channel) {
         SoundStream *v = s->channel->voice;
         r = 0;
-        if (s->sample == v->stream && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+        if (s->sample == v->stream && (v->delay != 0 || (v->ax != 0 && SoundVoice_IsPlaying(v)))) r = 1;
     } else {
         r = 0;
     }
@@ -169,7 +169,7 @@ void FxHandle2D_update(FxHandle2D *);
 void FxHandle2D_stop(FxHandle2D *);
 void SoundVoice_ApplyLevel(SoundVoice *);
 void FxHandle2D_attach(FxHandle2D *, SoundDef2D *);
-M44 fn_80160700(void *);
+M44 M44_CopyInverse(void *);
 void SoundGrid_Update(void *, const V4 *);
 void Speech_tick_cooldown(void);
 void SoundStreams_Update(void);
@@ -241,7 +241,7 @@ extern "C" void SoundSystem_Update(void) {
                     }
                 }
             }
-            mm = fn_80160700(D_80384868);
+            mm = M44_CopyInverse(D_80384868);
             M44 *g = &D_8044ac18;
             tr = V3(mm.m[0][3], mm.m[1][3], mm.m[2][3]);
             if (D_803a64dc.debug_free_camera) {

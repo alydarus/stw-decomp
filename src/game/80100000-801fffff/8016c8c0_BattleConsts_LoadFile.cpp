@@ -33,7 +33,7 @@ extern "C" void strcat(char *, const char *);
 extern "C" void WeaponVolume_InitTables(void);
 extern "C" u16 NameHashTable_Find(KT *, char *);
 extern "C" void BattleConsts_ReadCharacter(void *, s16, PackedFile *);
-extern "C" void fn_8016e88c(void *, s16);
+extern "C" void BattleConsts_AfterCharacter_stub(void *, s16);
 extern "C" void BattleConsts_ReadGlobals(void *, PackedFile *);
 extern "C" void BattleConsts_ApplyDifficulty(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fde20
@@ -128,7 +128,7 @@ extern "C" void BattleConsts_LoadFile(void *self, char *name) {
                 /* ORIGINAL FAULT: an unknown name gives k = 0xffff, a row far behind the table; no test. */
                 e = (char *)self + k * 0x84;
                 BattleConsts_ReadCharacter(e, k, &f);
-                fn_8016e88c(e, k);
+                BattleConsts_AfterCharacter_stub(e, k);
             }
         } else if (id == 0xbc) {
             BattleConsts_ReadGlobals(self, &f);

@@ -19,7 +19,7 @@ extern "C" void Flipbook_Pause(Flipbook *);
 extern "C" void Flipbook_Advance(Flipbook *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void RigidBody_Reset(RigidBody *);
-extern "C" void fn_8015f5b0(Obj **);
+extern "C" void SoundHook_OnObjectSound_stub(Obj **);
 extern "C" u8 Entity_is_enabled_with_parents(Ent_CHEST *);
 extern "C" void CollisionGroups_DisableRange(int *, int, int);
 extern "C" void CollisionGroups_EnableRange(int *, int, int);
@@ -27,7 +27,7 @@ static inline void kick(RigidBody *o) {
     RigidBody_Reset(o);
     o->visible = 1;
     o->playing = 1;
-    fn_8015f5b0((Obj **)&o->sound);
+    SoundHook_OnObjectSound_stub((Obj **)&o->sound);
     o->sound_wanted = 1;
     if (o->sound) {
         V4 v;

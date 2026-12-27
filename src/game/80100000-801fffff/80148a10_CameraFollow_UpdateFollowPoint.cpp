@@ -8,19 +8,19 @@ extern u8 g_game[];
 struct G2 { u8 a, b; };
 extern G2 D_80478c18;
 extern "C" {
-void fn_80163a2c(CF *, f32 *);
+void CameraFollow_GetTargetPoint(CF *, f32 *);
 void CameraDeadZone_Apply(char *, f32 *);
 void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *, f32, V4 *, f32 *, V4 *);
 void CameraFollow_update_predicted_point(CF *, f32);
 }
 static inline bool Dbg() { return D_80478c18.b || D_80478c18.a; }
-extern "C" void fn_80148a10(CF *t) {
+extern "C" void CameraFollow_UpdateFollowPoint(CF *t) {
     f32 p[5];
     V4 out;
     u8 same;
     f32 eps;
     t->prev = t->cur;
-    fn_80163a2c(t, p);
+    CameraFollow_GetTargetPoint(t, p);
     t->cur.x = p[0];
     t->cur.y = p[1];
     t->cur.z = p[2];

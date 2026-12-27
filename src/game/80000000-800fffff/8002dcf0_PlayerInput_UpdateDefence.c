@@ -20,10 +20,10 @@ typedef struct { char p0[4]; float frame_time; char p8[8]; } DT;
 extern DT D_80360434;
 extern T D_80385940[];
 extern T D_80385970[];
-extern u8 fn_80040be4(Character *);
+extern u8 Character_IsSneaking_stub(Character *);
 extern u8 Pad_ShieldTriggerHeld(int);
 extern u8 PowerState_is_guard_active(void *);
-extern void fn_8001ef88(ActivityData *, void *, float);
+extern void Activities_StartRoll(ActivityData *, void *, float);
 extern void Activities_StartDefenceMove(ActivityData *, int, float);
 extern void Activities_StartDefenceReady(ActivityData *);
 /* a getter as in the exact 80036f3c: the DOL loads the id again for the later test */
@@ -31,7 +31,7 @@ static inline int ActivityId(const Character *c) { return c->activity.data.id; }
 u8 PlayerInput_UpdateDefence(O *o) {
     Character *a;
     u8 f;
-    if (fn_80040be4(o->owner)) return 0;
+    if (Character_IsSneaking_stub(o->owner)) return 0;
     a = o->owner;
     f = 0;
     if (ActivityId(a) == 0x20 || ActivityId(a) == 0x2b) f = 1;
@@ -62,7 +62,7 @@ u8 PlayerInput_UpdateDefence(O *o) {
                 g = 0;
             }
             if (g) {
-                fn_8001ef88(&o->owner->activity.data, o->owner->aim_target, 0.0f);
+                Activities_StartRoll(&o->owner->activity.data, o->owner->aim_target, 0.0f);
                 return 1;
             }
             if (hh->x4) {

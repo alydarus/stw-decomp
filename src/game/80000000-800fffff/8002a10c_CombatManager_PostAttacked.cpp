@@ -47,7 +47,7 @@ extern char D_802df758[];
 extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern "C" int Debug_Printf(const char *, ...);
-extern "C" void fn_8007bb7c(void);
+extern "C" void Debug_FlushPrint_stub(void);
 
 /* The release half of RING_REL, as an inline function: with the slot pointer declared inside the loop
  * (as RING_REL does) the slot and ring pointers swap r4/r5 here; RING_POSTR below keeps the macro. */

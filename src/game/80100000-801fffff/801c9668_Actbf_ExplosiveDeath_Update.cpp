@@ -86,7 +86,7 @@ int Rng_int(Rnd *rng, int n);
 int Character_ApplyDamage(Character *c, int amount, Character *from, bool force);
 void WorldEffects_StartCharacterExplosion(char *o, Character *c, f32 t);
 void SoundSystem_PlayAt(int id, V3 *at, int c);
-void fn_80046ad0(Character *c);
+void Character_FinishDeath(Character *c);
 void Order_Death_RequestGibs(Order *o);
 void Grid_Blast(void *o, V3 *at, f32 t, int id, V4 *v, int n, Character *from, int m);
 }
@@ -164,7 +164,7 @@ extern "C" void Update__20Actbf_ExplosiveDeathFv(Actbf_ExplosiveDeath *s) {
     case 9: {
         V4 v;
         V3 *at;
-        fn_80046ad0(s->actor);
+        Character_FinishDeath(s->actor);
         s->actor->order_next->f54.f10 = 0;
         Order_Death_RequestGibs(s->actor->order_next);
         s->state = 10;

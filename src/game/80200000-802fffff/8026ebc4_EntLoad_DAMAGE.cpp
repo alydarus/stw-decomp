@@ -33,7 +33,7 @@ struct Record {
     char p0[0x38];
     int target, damage;
 };
-extern "C" Ent_DAMAGE *fn_8026ebc4(void *, Record **record) {
+extern "C" Ent_DAMAGE *EntLoad_DAMAGE(void *, Record **record) {
     Record *r = *record;
     Ent_DAMAGE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_DAMAGE;
     o->setup(r->target, r->damage);

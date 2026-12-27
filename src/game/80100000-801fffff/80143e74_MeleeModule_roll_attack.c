@@ -17,7 +17,7 @@ extern int sda_m6630;
 extern int Rng_int(int *, int);
 extern T *AttackTable_get(Character *);
 extern void Debug_Printf(const char *, ...);
-extern void fn_8007bb7c(void);
+extern void Debug_FlushPrint_stub(void);
 extern f32 sda2_m5f34;
 extern const f32 sda2_m5f14 = 2.5f;
 extern const f32 sda2_m5f4c = 1.0f;
@@ -62,7 +62,7 @@ static inline MsgSlot *qalloc(MsgRing *q, int k) {
         if (i == 10) i = 0;
     } while (i != st);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 static inline u8 isbad(u16 f) {

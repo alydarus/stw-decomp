@@ -22,7 +22,7 @@ typedef struct O {
 } O;
 extern int sda_m6630;
 int Rng_int(int *state, int maximum);
-u8 fn_80264810(SoundVoice *n);
+u8 SoundVoice_IsPlaying(SoundVoice *n);
 void FxHandle_stop(FxHandle *l);
 static inline u8 is_linked(O *o)
 {
@@ -32,7 +32,7 @@ static inline u8 is_linked(O *o)
     } else if (o->sound_link.channel) {
         SoundVoice *n = o->sound_link.channel->voice;
         void *id = o->sound_link.sample;
-        r = &o->sound_link == n->owner && id == n->sample && (n->delay != 0 || (n->ax && fn_80264810(n)));
+        r = &o->sound_link == n->owner && id == n->sample && (n->delay != 0 || (n->ax && SoundVoice_IsPlaying(n)));
     } else {
         r = 0;
     }

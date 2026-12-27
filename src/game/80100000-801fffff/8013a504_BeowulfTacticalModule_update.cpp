@@ -18,7 +18,7 @@ static const char *pixelFormatName[18] = {
 };
 extern "C" {
 void Debug_Printf(const char *, ...);
-void fn_8007bb7c();
+void Debug_FlushPrint_stub();
 }
 struct Message {
     int what;
@@ -106,7 +106,7 @@ void BeowulfTacticalModule_update(BeowulfTacticalModule *b);
         if (i == 10) i = 0; \
     } while (i != first); \
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); \
-    fn_8007bb7c(); \
+    Debug_FlushPrint_stub(); \
     MESSAGE = 0; \
     sent_##MESSAGE:
 /* one step of the brain */

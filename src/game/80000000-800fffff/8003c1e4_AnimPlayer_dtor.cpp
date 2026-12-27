@@ -7,9 +7,9 @@ struct AnimPlayer {
     char storage[0xa8]; /* Character +0xe0 to +0x188, as in 8004036c. */
     ~AnimPlayer();
 };
-extern "C" void fn_8003c238(void);
+extern "C" void AnimPlayer_OnDestroy_stub(void);
 extern "C" void MatrixBlock_dtor(AnimPlayer *, short);
 AnimPlayer::~AnimPlayer() {
-    fn_8003c238();
+    AnimPlayer_OnDestroy_stub();
     MatrixBlock_dtor(this, -1);
 }

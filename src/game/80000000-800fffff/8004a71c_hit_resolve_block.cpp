@@ -21,8 +21,8 @@ void SteeringHelper_look_at(void *steering, Character *by, f32 k);
 void TargetModule_suspend(void *navigator);
 void Character_RumbleLong(Character *c);
 void Character_notify_ai_of_hit(Character *c, Character *by, int how);
-void fn_800210a4(ActivityData *a, Character *by, int impact, int x);
-void fn_80020b5c(ActivityData *a, Character *by, int level, int impact, int x);
+void Activities_StartBlockImpactFrom(ActivityData *a, Character *by, int impact, int x);
+void Activities_StartImpactAnimFrom(ActivityData *a, Character *by, int level, int impact, int x);
 void CountX34__7TacticsFP9Character(Health *h, Character *by);
 }
 
@@ -95,11 +95,11 @@ extern "C" int hit_resolve_block(Character *victim, Character *by, void *at, int
             if ((!victim->state30c.b1 || by->activity.data.id == 0x24) && !victim->flags235.b4) {
                 if (!victim->health.flags42.b0) {
                     set_0812(&victim->activity.data);
-                    fn_800210a4(&victim->activity.data, by, 0xf, 0);
+                    Activities_StartBlockImpactFrom(&victim->activity.data, by, 0xf, 0);
                     CountX34__7TacticsFP9Character(&victim->health, by);
                 } else {
                     set_0812(&victim->activity.data);
-                    fn_80020b5c(&victim->activity.data, by, 2, 0xf, 0);
+                    Activities_StartImpactAnimFrom(&victim->activity.data, by, 2, 0xf, 0);
                 }
             } else {
                 victim->flags235.b5 = 1;

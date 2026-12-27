@@ -53,7 +53,7 @@ struct Record {
     float seconds;
     float strength;
 };
-extern "C" Ent_CAMERA_SHAKE *fn_8026c610(char *self, Record **argp) {
+extern "C" Ent_CAMERA_SHAKE *EntLoad_CAMERA_SHAKE(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(sizeof(Ent_CAMERA_SHAKE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

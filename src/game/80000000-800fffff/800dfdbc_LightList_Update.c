@@ -17,9 +17,9 @@ typedef struct LightList {
 } LightList;
 
 void Lights_Update(Lights *lights);
-void fn_800e177c(Ambient *ambient);
+void LightList_UpdateAmbient_stub(Ambient *ambient);
 
 void LightList_Update(LightList *list) {
-    fn_800e177c(&list->ambient);
+    LightList_UpdateAmbient_stub(&list->ambient);
     Lights_Update(&list->lights);
 }

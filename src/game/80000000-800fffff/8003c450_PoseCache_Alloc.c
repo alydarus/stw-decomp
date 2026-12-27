@@ -17,7 +17,7 @@ typedef struct {
 extern u8 sda_m7f97;
 extern char D_80314788[];
 extern u8 PoseCache_IsSecondRowType(O *, u32);
-extern void fn_8003c820(u8 **, u32, const char *);
+extern void PoseCache_array_alloc(u8 **, u32, const char *);
 extern char *Memory_Alloc(u32, void *, const char *, int, int);
 extern void ZeroBytes(char *, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802dfea0
@@ -47,7 +47,7 @@ void PoseCache_Alloc(O *o, u32 a) {
     for (i = 0; i < 0x55; i++) {
         if (o->types[i] && PoseCache_IsSecondRowType(o, i)) o->restCount++;
     }
-    fn_8003c820(&o->flags, o->restCount + o->firstCount, "SSSM flags");
+    PoseCache_array_alloc(&o->flags, o->restCount + o->firstCount, "SSSM flags");
     for (j = 0; j < o->flagCount; j++) o->flags[j] = sda_m7f97;
     k = o->firstCount * o->firstSize;
     n = k + o->restCount * o->restSize;

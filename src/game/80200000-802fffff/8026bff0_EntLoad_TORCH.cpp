@@ -18,7 +18,7 @@ extern char D_8033e328[];
 
 void Ent_TORCH_Setup(Ent_TORCH *, char *points, char *lights, s32 count);
 
-Ent_TORCH *fn_8026bff0(EntLoader *manager, LoadContext *context) {
+Ent_TORCH *EntLoad_TORCH(EntLoader *manager, LoadContext *context) {
     char *data;
     Record *record;
     Ent_TORCH *torch;

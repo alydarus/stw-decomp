@@ -14,7 +14,7 @@ struct Ent_MISSION_FAILED {
 extern char D_8038d3c8[];
 extern f32 sda2_m2a08;
 extern "C" void GameState_MissionFailed(void *a, const char *text);
-extern "C" void fn_8015f5b8(Effect **e);
+extern "C" void SoundHook_OnMissionMessage_stub(Effect **e);
 extern "C" void Trigger__18Ent_MISSION_FAILEDFP15EntityInterface(Ent_MISSION_FAILED *o) {
     f32 v[3];
     Effect *effect;
@@ -26,5 +26,5 @@ extern "C" void Trigger__18Ent_MISSION_FAILEDFP15EntityInterface(Ent_MISSION_FAI
         v[2] = sda2_m2a08;
         effect->v3(v, 0);
     }
-    fn_8015f5b8(&o->effect);
+    SoundHook_OnMissionMessage_stub(&o->effect);
 }

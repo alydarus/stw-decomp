@@ -139,7 +139,7 @@ Nearly every guide has the same parts: what the system does, its objects, the or
 - **From address to source:** `src/game/<range>/<address>_<name>.c` or `.cpp`. `data/functions.csv` lists every function with its file. Usually one file holds one function; some hold a few neighbours. A function of the game may then lie inside the file of an earlier address.
 - **Small numbers with a plus**, such as +0x310, are distances in bytes from the start of an object. The structures are in `include/`, the shared ones in `include/include/shared/`.
 - **Real names and invented names.** The original names are mostly lost. Names of functions were chosen by people and AI from texts in the program and from what the code does. Some are wrong. If a name and the code disagree, believe the code. The guides say so where it matters.
-- **Names without meaning:** `fn_8001e79c`, `FUN_...`: not named yet. `x1c`, `m5c`, `p20`: a field known only by its distance.
+- **Names without meaning:** `Activities_StartFrameWait`, `FUN_...`: not named yet. `x1c`, `m5c`, `p20`: a field known only by its distance.
 - **Names such as `Load__5LevelFv`** come from the compiler: function `Load` of the class `Level`.
 - **Global data:** `D_8038f4f4` stands at that address. `sda_m7704` (also `sda13_m7704`) is a small variable at 8047FC80 minus 0x7704, so 8047857c. `sda2_m65c8` is a constant at 80482300 minus 0x65c8.
 - **Switches in a byte:** `b0` is the highest bit (0x80), `b7` the lowest (0x01). A name like `f40` gives the value instead: 0x40.

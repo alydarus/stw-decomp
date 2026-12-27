@@ -16,7 +16,7 @@ typedef struct {
     int squads;
 } LoadContext;
 
-void *fn_8026b074(void *manager, LoadContext *context) {
+void *EntLoad_COUNT_ENTITY_TYPE(void *manager, LoadContext *context) {
     Record *record = context->record;
     switch (record->counted_kind) {
     case 0x60:

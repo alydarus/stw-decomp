@@ -30,7 +30,7 @@ extern "C" {
 u8 Entity_parent_allows(EntityInterface *);       /* its parents are enabled */
 void Entity_remove_from_update_list(EntityInterface *);     /* takes it out of the list of active ones */
 void Entity_trigger_target_as_self(EntityInterface *);      /* Entity_trigger_target_as_self */
-u8 fn_801466ec(Character **);
+u8 Squad_IsEveryoneDone(Character **);
 }
 /* vtable 0x8033c7c4 */
 struct SquadManager : UpdateListEntity {
@@ -49,7 +49,7 @@ void SquadManager::Think() {
     if (current) {
         current->Think();
         if (!current->IsLastingAct()) done = true;
-        else if (fn_801466ec(squad)) done = true;
+        else if (Squad_IsEveryoneDone(squad)) done = true;
     }
     if (done) {
         Entity_remove_from_update_list(this);

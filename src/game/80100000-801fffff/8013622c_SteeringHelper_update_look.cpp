@@ -32,7 +32,7 @@ struct Mover {
 } // namespace
 extern "C" {
 void Activities_StartSteerBase_v1(Mover *m, V *to, int how, f32 t);
-void fn_800209f4(Mover *m, V *to);
+void Activities_StartRunToAttack(Mover *m, V *to);
 void Activities_StartCircleTarget(Mover *m, Chr *other, FollowPoint *at, f32 a, f32 b);
 void Activities_StartCombatReady(Mover *m);
 }
@@ -106,7 +106,7 @@ extern "C" void SteeringHelper_update_look(SteeringHelper *f) {
                 f->time = 0.0f;
                 return;
             }
-            fn_800209f4(&f->chr->mover, f->target->GetPosition());
+            Activities_StartRunToAttack(&f->chr->mover, f->target->GetPosition());
         }
     }
     f->time = f->time - f->manager->frame_time;

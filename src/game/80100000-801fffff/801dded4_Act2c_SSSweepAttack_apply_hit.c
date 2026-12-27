@@ -60,14 +60,14 @@ static inline MsgSlot *qalloc(MsgRing *q, int k) {
         if (i == 10) i = 0;
     } while (i != st);
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-    fn_8007bb7c();
+    Debug_FlushPrint_stub();
     return 0;
 }
 extern void *sda_m62a8;
 extern char D_803af484[];
 extern char D_803d6c24[];
-extern void fn_80020b5c(ActivityData *, Character *, int, int, int);
-extern void fn_80020d5c(ActivityData *, Character *, int, int);
+extern void Activities_StartImpactAnimFrom(ActivityData *, Character *, int, int, int);
+extern void Activities_StartImpactInAirFrom(ActivityData *, Character *, int, int);
 extern void PowerState_spend_power(void *, int);
 extern void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern void Ares_FlareEffect0(void *, int);
@@ -80,8 +80,8 @@ void Act2c_SSSweepAttack_apply_hit(ActivityData *o, Character *q) {
     q->activity.data.flags.half.f1 = 1;
     q->activity.data.flags.half.f4 = 1;
     q->activity.data.flags.half.f11 = 1;
-    if (!q->flags234.b0) fn_80020b5c(b, o->owner, 3, 4, 0);
-    else fn_80020d5c(b, o->owner, 4, 0);
+    if (!q->flags234.b0) Activities_StartImpactAnimFrom(b, o->owner, 3, 4, 0);
+    else Activities_StartImpactInAirFrom(b, o->owner, 4, 0);
     PowerState_spend_power(q->power, 0x19);
     PowerState_spend_power(o->owner->power, 100);
     if (q->char_type == 0x34) {

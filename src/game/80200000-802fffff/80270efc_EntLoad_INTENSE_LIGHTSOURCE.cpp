@@ -1,7 +1,7 @@
 /* EntLoad_INTENSE_LIGHTSOURCE @ 80270efc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80270efc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * GC 80067ad0, case 192, calls this loader at 0x8006898c. Xbox 0x136277, case 192 (0x137cdd),
  * calls 0x1410a0 and records ET_INTENSE_LIGHTSOURCE (0x2a5494).
- * Keep the fn_80270efc linkage used by 80067ad0. */
+ * Keep the EntLoad_INTENSE_LIGHTSOURCE linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 
@@ -56,7 +56,7 @@ public:
     Ent_INTENSE_LIGHTSOURCE();    /* 0x8027c30c */
 };
 extern "C" void Ent_INTENSE_LIGHTSOURCE_init(Ent_INTENSE_LIGHTSOURCE *, const Setup *);
-extern "C" Ent_INTENSE_LIGHTSOURCE *fn_80270efc(void *, Record **record) {
+extern "C" Ent_INTENSE_LIGHTSOURCE *EntLoad_INTENSE_LIGHTSOURCE(void *, Record **record) {
     Record *r = *record;
     Ent_INTENSE_LIGHTSOURCE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_INTENSE_LIGHTSOURCE;
     Setup s;

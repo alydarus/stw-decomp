@@ -85,7 +85,7 @@ struct Character {
         flags.c10 = 1;
     }
 };
-extern "C" void fn_80021bfc(Flags *, V4 *);
+extern "C" void Activities_StartJump(Flags *, V4 *);
 struct PlayerInput {
     char p[0x20];
     Character *character;
@@ -103,11 +103,11 @@ extern "C" u8 PlayerInput_TryJump(PlayerInput *o)
                 Stick *s = o->stick;
                 if (s->active) {
                     V4 d = s->dir * (s->scale * s->scale);
-                    fn_80021bfc(&o->character->flags, &d);
+                    Activities_StartJump(&o->character->flags, &d);
                 } else {
                     V4 d(0.0f, 0.0f, 1e-06f);
                     d.rotY(o->character->angle);
-                    fn_80021bfc(&o->character->flags, &d);
+                    Activities_StartJump(&o->character->flags, &d);
                 }
                 return 1;
             }

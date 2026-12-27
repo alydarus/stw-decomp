@@ -1,4 +1,4 @@
-/* 8006c844 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006c844 */
+/* 8006c844 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CollisionArray_alloc */
 //CPP
 #include "match/ctx.h"
 
@@ -41,4 +41,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_8006c844(Array<CollisionModel> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void CollisionArray_alloc(Array<CollisionModel> *a, u32 n, const char *name) { a->Allocate(n, name); }

@@ -74,7 +74,7 @@ struct Record {
     float interval;
     int style, killzone_id, target_mode, target_uid;
 };
-extern "C" Ent_SHOOTER *fn_8026df6c(void *, Record **record) {
+extern "C" Ent_SHOOTER *EntLoad_SHOOTER(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
     return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SHOOTER(pos, r->killzone_id, r->target_mode, r->target_uid, r->interval, r->style);

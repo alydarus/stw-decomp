@@ -7,7 +7,7 @@ struct MusicQueue { int *Add(const int &item); };
 extern "C" {
 extern char D_8044e3b4[], D_8044e394[];
 extern void Clear__10MusicQueueFv(void *);
-extern void fn_80006b18(void);
+extern void Dvd_ShowErrorEachSecond(void);
 extern unsigned DTKGetState(void);
 extern void DTKSetState(int);
 extern void MusicStream_Update(void);
@@ -21,7 +21,7 @@ void MusicStream_Shutdown(void) {
     ((MusicQueue *)D_8044e3b4)->Add(z);
     q = (Playlist *)D_8044e3b4;
     while (q->count != 0 && DTKGetState() != 0) {
-        fn_80006b18();
+        Dvd_ShowErrorEachSecond();
         if (DTKGetState() == 2) DTKSetState(0);
         MusicStream_Update();
     }

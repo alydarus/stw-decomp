@@ -14,7 +14,7 @@
 
 extern "C" {
 void Debug_Printf(const char *fmt, ...);
-s32 fn_8007bb7c(void);
+s32 Debug_FlushPrint_stub(void);
 }
 
 static const char *const pixel_names[] = {
@@ -93,7 +93,7 @@ struct MsgRing {
                 at = 0;
         } while (at != first);
         Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         return 0;
     }
 };

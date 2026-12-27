@@ -50,7 +50,7 @@ extern "C" {
 extern EntityManager D_8035b330;
 void Entity_set_enabled(Entity *, int on);      /* Entity_set_enabled */
 void EntityManager_trigger(EntityManager *, int id, Entity *by);     /* triggers an entity */
-void fn_80066840(Entity *);     /* adds it to the list of active ones */
+void Entity_add_to_update_list(Entity *);     /* adds it to the list of active ones */
 }
 /* vtable 0x8033acb8 */
 struct Ent_DESTRUCTABLE : UpdateListEntity {
@@ -70,6 +70,6 @@ void Ent_DESTRUCTABLE::Destroy(Character *by) {
     Entity_set_enabled(this, 0);
     if (delay != 0.0f) EntityManager_trigger(&D_8035b330, x6c, this);
     if (!by) delay = 0.2f;
-    fn_80066840(this);
+    Entity_add_to_update_list(this);
     Think();
 }

@@ -6,7 +6,7 @@
 struct Character;
 struct Vec4;
 inline void *operator new(unsigned long, void *place) { return place; }
-extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+extern "C" void Activity_OnStarted_stub(void *, int);    /* Activity_post_start */
 struct Act1a_Charge : Activity {
     Act1a_Charge(Character *, Character *, const Vec4 *);
     virtual ~Act1a_Charge();
@@ -14,5 +14,5 @@ struct Act1a_Charge : Activity {
 extern "C" void Activities_StartCharge_v2(ActivitySlot *slot, const Vec4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Act1a_Charge(slot->character, 0, a);
-    fn_80022bb8(slot->storage, 0);
+    Activity_OnStarted_stub(slot->storage, 0);
 }

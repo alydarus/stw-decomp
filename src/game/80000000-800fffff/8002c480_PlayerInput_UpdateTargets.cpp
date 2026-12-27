@@ -16,7 +16,7 @@ struct ModeState { ModeList *list; char p4[0x28 - 4]; };
 typedef struct Ctl { char p0[0x20]; Character *ent; char p24[0x58 - 0x24]; ModeState *mode; char p5c[0xc0 - 0x5c]; } Ctl;
 
 extern "C" {
-u8 fn_80040be4(Character *e);
+u8 Character_IsSneaking_stub(Character *e);
 u8 Pad_ShieldTriggerHeld(int m);
 u8 Pad_BowButtonHeld(int m);
 int PlayerInput_UpdateLockTarget(Ctl *c);
@@ -32,7 +32,7 @@ extern "C" void PlayerInput_UpdateTargets(Ctl *c)
 {
     Character *e;
 
-    if (fn_80040be4(c->ent)) {
+    if (Character_IsSneaking_stub(c->ent)) {
         return;
     }
     if (Pad_ShieldTriggerHeld(c->mode->list->first->id)) {

@@ -1583,10 +1583,10 @@ static const char *const pre_[] = {
 
 struct Vec3 { f32 x, y, z; };
 extern "C" {
-char *fn_802cd05c(const char *, const char *);
+char *strstr(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-int fn_8003d9d0(AnimClip *, char *);
+int AnimMeta_weapon_id(AnimClip *, char *);
 double __frsqrte(double);
 }
 extern f32 D_804782E0[16];
@@ -1627,7 +1627,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline bool Find(const char *text, const char *key, const char *fmt, void *v) {
-    char *q = fn_802cd05c(text, key);
+    char *q = strstr(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), fmt, v);
         return true;
@@ -1640,7 +1640,7 @@ extern "C" void AnimMeta_parse(AnimClip *a, char *text, int index, int checks) {
     a->meta.impact.busy = 1;
     a->meta.impact.type = 1;
     a->meta.impact.z_was_negative = 0;
-    bool uo = fn_802cd05c(text, "USE_OFFSET_ONLY") != 0;
+    bool uo = strstr(text, "USE_OFFSET_ONLY") != 0;
     if (uo) {
         f32 v[4];
         int fr, st, en;
@@ -1725,16 +1725,16 @@ extern "C" void AnimMeta_parse(AnimClip *a, char *text, int index, int checks) {
             a->meta.impact.frames_to_impact = (u32)(a->meta.impact.end_pain + a->meta.impact.start_pain) >> 1;
         }
         a->meta.impact.impact_time = 0.05f * (f32)(u32)a->meta.impact.frames_to_impact;
-        w = fn_8003d9d0(a, text);
-        if (fn_802cd05c(text, "SHIELD_SPARTAN") != 0) {
+        w = AnimMeta_weapon_id(a, text);
+        if (strstr(text, "SHIELD_SPARTAN") != 0) {
             sh = 0;
-        } else if (fn_802cd05c(text, "SHIELD_GRUNT") != 0) {
+        } else if (strstr(text, "SHIELD_GRUNT") != 0) {
             sh = 4;
-        } else if (fn_802cd05c(text, "WEAPON_CRASSUS_RIGHT_FOOT") != 0) {
+        } else if (strstr(text, "WEAPON_CRASSUS_RIGHT_FOOT") != 0) {
             sh = 5;
-        } else if (fn_802cd05c(text, "WEAPON_LEGIONARY_RIGHT_FOOT") != 0) {
+        } else if (strstr(text, "WEAPON_LEGIONARY_RIGHT_FOOT") != 0) {
             sh = 5;
-        } else if (fn_802cd05c(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
+        } else if (strstr(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
             sh = 5;
         } else {
             sh = 8;

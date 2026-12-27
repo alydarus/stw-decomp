@@ -23,7 +23,7 @@ typedef struct {
 
 extern EntityManager D_8035B330;
 void EntityManager_trigger(EntityManager *, int, void *);
-void fn_80066840(Trigger *);
+void Entity_add_to_update_list(Trigger *);
 
 void OnProjectile__19Ent_SPATIAL_TRIGGERFv(Trigger *trigger, void *unused, void *arg) {
     if (!trigger->active) {
@@ -33,7 +33,7 @@ void OnProjectile__19Ent_SPATIAL_TRIGGERFv(Trigger *trigger, void *unused, void 
             EntityManager_trigger(&D_8035B330, trigger->id, arg);
         }
         if (trigger->triggerDelay != 0 || trigger->removeDelay != 0) {
-            fn_80066840(trigger);
+            Entity_add_to_update_list(trigger);
             trigger->startTime = D_8035B330.clock;
         }
     }

@@ -27,7 +27,7 @@ struct M {
 struct D { char p[0x28]; unsigned int index; };
 extern char D_802ec560[];
 extern void *sda_m69c0;
-extern "C" void fn_8005cf30(M *);
+extern "C" void ActiveCharacters_CheckCorpseList_stub(M *);
 extern "C" void ActiveCharacters_Deactivate(M *, Character *, int, int);
 extern "C" void Debug_Printf(const char *, ...);
 extern "C" void CharacterEffects_RemoveForCharacter(void *, Character *);
@@ -42,7 +42,7 @@ static inline Character *unl(M *m, Character *t) {
 }
 static inline Character *pop(M *m) {
     Character *e;
-    fn_8005cf30(m);
+    ActiveCharacters_CheckCorpseList_stub(m);
     e = m->first_corpse;
     if (e) {
         m->first_corpse = e->next_corpse;

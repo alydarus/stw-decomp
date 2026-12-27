@@ -51,7 +51,7 @@ extern "C" {
 void FxHandle_update(FxHandle *, V3 *);
 void Character_TakeImpact(Character *, u16, Character *, int, int);
 void Character_SetAllianceGroupIfAlive(Character *, int);
-u8 fn_80264810(SoundVoice *);
+u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
 void Character_TakeKnockdownDamage(Character *, Character *);
 void Character_TakeFallDamage(Character *, float);
@@ -59,9 +59,9 @@ u8 Activity_ImpactInAir_CanGetUp(Knockdown *);
 void Activity_ImpactInAir_GetUp(Knockdown *, int);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
-void fn_8004ab74(Character *, Character *);
+void Character_PlayBodyFallSound(Character *, Character *);
 void *SoundTables_PickCharacterSound(Character *, int);
-void fn_801806ac(FxHandle *, void *);
+void FxHandle_attach(FxHandle *, void *);
 void FxHandle_play(FxHandle *, V3 *);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Order_Death_RequestGibs(void *);
@@ -101,7 +101,7 @@ static inline u8 Playing(FxHandle *sound) {
         void *id = sound->sample;
         u8 playing = 0;
         if (owner == s->owner && id == s->sample) {
-            if (s->delay || (s->ax && fn_80264810(s))) playing = 1;
+            if (s->delay || (s->ax && SoundVoice_IsPlaying(s))) playing = 1;
         }
         return playing;
     }
@@ -179,10 +179,10 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
                 k->stage = 2;
                 k->base.owner->flags234.b1 = 1;
             }
-            fn_8004ab74(k->base.owner, k->base.owner);
+            Character_PlayBodyFallSound(k->base.owner, k->base.owner);
         } else if (k->base.owner->vel.y < sda_m6dec) {
             if (!k->base.owner->flags233.b1 && !Playing(&k->sound) && !k->sound.def) {
-                fn_801806ac(&k->sound, SoundTables_PickCharacterSound(k->base.owner, 0x12));
+                FxHandle_attach(&k->sound, SoundTables_PickCharacterSound(k->base.owner, 0x12));
                 if (k->sound.def) FxHandle_play(&k->sound, &(*(V3 *)&k->base.owner->pos));
             }
             if (k->base.owner->vel.y < 2.0f * sda_m7778) {

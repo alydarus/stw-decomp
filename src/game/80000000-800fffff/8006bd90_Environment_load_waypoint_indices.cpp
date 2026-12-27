@@ -57,7 +57,7 @@ struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
 struct Cell { char p[0x110]; };
 struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
-void fn_8000ba74(PackedFile *, int);
+void __dt__10PackedFileFv(PackedFile *, int);
 void Close__10PackedFileFv(PackedFile *);
 void __ct__10UNI_STRINGFPCc(Str *, const char *);
 char *c_str__10UNI_STRINGFv(Str *);

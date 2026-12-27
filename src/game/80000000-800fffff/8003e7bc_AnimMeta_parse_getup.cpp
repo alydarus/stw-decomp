@@ -1563,19 +1563,19 @@ static const char *const pre_[] = {
 typedef unsigned char u8;
 #include "match/anim_clip.h"
 extern "C" {
-char *fn_802cd05c(const char *, const char *);
+char *strstr(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
 }
 static inline bool Find(const char *text, const char *key, int *v) {
-    char *q = fn_802cd05c(text, key);
+    char *q = strstr(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), "%d", v);
         return true;
     }
     return false;
 }
-extern "C" void fn_8003e7bc(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+extern "C" void AnimMeta_parse_getup(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int x, y;
     a->meta.getup.busy = 1;
     a->meta.getup.type = 2;

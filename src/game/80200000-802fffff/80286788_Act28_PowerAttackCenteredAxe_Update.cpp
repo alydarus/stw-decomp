@@ -46,7 +46,7 @@ struct MsgRing {
             if (k == 10) k = 0;
         } while (k != start);
         Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-        fn_8007bb7c();
+        Debug_FlushPrint_stub();
         return 0;
     }
     struct Slot *post(int type) {
@@ -203,8 +203,8 @@ extern "C" {
     void SpriteEffectsManager_StartDustPowerAttack(void *, V3 *);
     void SpriteEffectsManager_StartImpactPowerAttack(void *, V3 *);
     void LightList_StartPowerFlash(void *, V3 *, f32);
-    void fn_80020e54(Act *, O *, V3 *, int);
-    void fn_80020b5c(Act *, O *, int, int, int);
+    void Activities_StartImpactInAirFromWithVelocity(Act *, O *, V3 *, int);
+    void Activities_StartImpactAnimFrom(Act *, O *, int, int, int);
     void SoundEvents_PlayOnCharacter(void *, int, O *);
     void Ares_FlareEffect0(void *, int);
 }
@@ -267,8 +267,8 @@ static inline void msg(T *t) {
     Mgr *c;
     t->o->flags5d0.a3 = 0;
     t->victim->act.stun();
-    if (t->victim->flags5d0.a2) fn_80020b5c(&t->victim->act, t->o, 3, 4, 0);
-    else fn_80020b5c(&t->victim->act, t->o, 3, 3, 0);
+    if (t->victim->flags5d0.a2) Activities_StartImpactAnimFrom(&t->victim->act, t->o, 3, 4, 0);
+    else Activities_StartImpactAnimFrom(&t->victim->act, t->o, 3, 3, 0);
     if (t->victim->char_type == CT_ARES && sda13_m62a8) {
         SoundEvents_PlayOnCharacter(D_803af484, 0x8e, t->victim);
         Ares_FlareEffect0(sda13_m62a8, 0x28);
@@ -345,7 +345,7 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
                         v.y = 20.0f;
                         v.z = 0.0f;
                         t->victim->act.stun();
-                        fn_80020e54(&t->victim->act, t->o, &v, 0);
+                        Activities_StartImpactInAirFromWithVelocity(&t->victim->act, t->o, &v, 0);
                     }
                     t->victim->f23b.a2 = 1;
                 }

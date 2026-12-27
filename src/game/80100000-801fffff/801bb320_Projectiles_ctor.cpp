@@ -61,11 +61,11 @@ struct M44 {
     }
 };
 #include "include/sound.h"
-extern "C" int fn_80264810(SoundVoice *);
+extern "C" int SoundVoice_IsPlaying(SoundVoice *);
 static inline u8 Plays(SoundVoice *v, FxHandle *h, void *sample) {
     u8 r = 0;
     if (h == v->owner && sample == v->sample) {
-        if (v->delay || (v->ax && (u8)fn_80264810(v))) r = 1;
+        if (v->delay || (v->ax && (u8)SoundVoice_IsPlaying(v))) r = 1;
     }
     return r;
 }

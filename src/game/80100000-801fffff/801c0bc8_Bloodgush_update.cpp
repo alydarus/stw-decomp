@@ -49,8 +49,8 @@ extern "C" int Rng_range(char *, int, int);
 extern "C" char *Grid_GetHeightAndNormal(char *, V4 *, V4 *, float *);
 extern "C" u8 HullSet_Sweep(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void BloodPools_Add(char *, void *, void *, C4 *);
-extern "C" signed char fn_801c1b38(Sl *);
-extern "C" s16 fn_801c1acc(Sl *, s16);
+extern "C" signed char Bloodgush_GetAlphaStep(Sl *);
+extern "C" s16 Bloodgush_GetSizeStep(Sl *, s16);
 extern "C" void SpriteSheet_GetFrameRect(Q *, bool, C4 *);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
@@ -175,9 +175,9 @@ extern "C" int Bloodgush_update(O *o, u8 flag, float dt) {
                         }
                     }
                     {
-                        C4 *c = c1p(hh); c->a += fn_801c1b38(s);
+                        C4 *c = c1p(hh); c->a += Bloodgush_GetAlphaStep(s);
                         {
-                            int a = fn_801c1acc(s, o->life); u32 t = a + (*(u32 *)&p->w >> 16);
+                            int a = Bloodgush_GetSizeStep(s, o->life); u32 t = a + (*(u32 *)&p->w >> 16);
                             x = t;
                             x = t | (t << 16);
                             p->w = *(f32 *)&x;

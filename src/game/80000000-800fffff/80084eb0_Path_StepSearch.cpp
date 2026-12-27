@@ -64,7 +64,7 @@ void PathMark_ClearOpen(Mark *);
 f32 PathMark_GetCost(Mark *);
 u8 Path_IsGoalNode(PathBody *, s16);
 void Path_BuildFromNode(PathBody *, s16);
-Edge *fn_80085450(PathBody *, s16);
+Edge *Path_GetWaypointLinks(PathBody *, s16);
 u8 PathMark_IsClosed(Mark *);
 u8 PathMark_IsOpen(Mark *);
 int PathQueue_FindNode(PathBody *, s16, Link *);
@@ -73,7 +73,7 @@ void PathMark_SetOpen(Mark *);
 u8 Path_PushLink(PathBody *, Link *);
 void PathQueue_SiftUp(Heap *, Link *, int);
 void PathMark_SetClosed(Mark *);
-u8 fn_800853b0(PathBody *, Link *);
+u8 Path_AddVisitedLink(PathBody *, Link *);
 u8 Path_BuildToNearest(PathBody *);
 int Path_StepSearch(PathBody *o, int *steps);
 }
@@ -96,7 +96,7 @@ int Path_StepSearch(PathBody *o, int *steps)
             Path_BuildFromNode(o, cur.from);
             return 3;
         }
-        for (Edge *l = fn_80085450(o, cur.to); l->to != -1; l++) {
+        for (Edge *l = Path_GetWaypointLinks(o, cur.to); l->to != -1; l++) {
             if (!l->open) continue;
             Node *node = GetNode(l->to);
             if (!node->b80) continue;
@@ -124,7 +124,7 @@ int Path_StepSearch(PathBody *o, int *steps)
             }
         }
         if (cur.to != -1) PathMark_SetClosed(GetMark(cur.to));
-        if (!fn_800853b0(o, &cur) || full) break;
+        if (!Path_AddVisitedLink(o, &cur) || full) break;
         D_8038f4f4.count++;
         if (--*steps < 1) return 1;
     }

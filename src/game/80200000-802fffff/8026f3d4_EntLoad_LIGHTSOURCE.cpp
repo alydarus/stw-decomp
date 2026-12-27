@@ -57,7 +57,7 @@ extern "C" {
     void Ent_LIGHTSOURCE_init(void *, const InitData *);
 }
 
-extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
+extern "C" void *EntLoad_LIGHTSOURCE(void *, LoadContext *ctx)
 {
     void *entity;
     const Record *record = ctx->record;

@@ -81,11 +81,11 @@ struct G7504 {
 extern "C" {
 extern G7504 *sda_m7504;
 s32 MinIntRef(const s32 &a, const s32 &b);
-void EntLoad_TYPE_85_helper2(f32 a, f32 b, f32 c, f32 d);
-void EntLoad_TYPE_85_helper3(void *p, u8 on);
+void Clouds_SetParameters(f32 a, f32 b, f32 c, f32 d);
+void Radar_SetShown(void *p, u8 on);
 }
 
-extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
+extern "C" void *EntLoad_WORLDSPAWN2(Self *self, Ctx *ctx)
 {
     Rec *rec = ctx->record;
 
@@ -98,9 +98,9 @@ extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
     ctx->fog = MinIntRef((s32)rec->fog, 1000);
     ctx->base.set(rec->base_r, rec->base_g, rec->base_b, rec->base_a);
     rec->cloud_scale *= 1600.0f;
-    EntLoad_TYPE_85_helper2(rec->cloud_height, rec->cloud_scale, rec->cloud_speed, rec->cloud_angle);
+    Clouds_SetParameters(rec->cloud_height, rec->cloud_scale, rec->cloud_speed, rec->cloud_angle);
     Rgba c = { rec->text_r, rec->text_g, rec->text_b, 0x80 };
     self->text_colour = c;
-    EntLoad_TYPE_85_helper3(sda_m7504->radar, rec->show_radar != 0);
+    Radar_SetShown(sda_m7504->radar, rec->show_radar != 0);
     return 0;
 }

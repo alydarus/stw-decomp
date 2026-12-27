@@ -8,7 +8,7 @@ typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct O { ActivityData base; char p10[0x18 - 0x10]; Bits8 flags18; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
-extern void fn_80046ad0(Character *);
+extern void Character_FinishDeath(Character *);
 static inline void setState(Character *a, int s, float d, float e, int loop) {
     if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
     a->anim.clip_id = s;
@@ -38,7 +38,7 @@ void AnimEnded__22Activity_ArrowOnGroundFv(O *o) {
             setState(a, 0xb4, a->anim.skeleton->anim_data[a->anim.clip_id]->length - 0.001f, 0.0f, 0);
             break;
         }
-        fn_80046ad0(o->base.owner);
+        Character_FinishDeath(o->base.owner);
     } else {
         switch (a->anim.clip_id) {
         case 0xb5:

@@ -14,7 +14,7 @@ extern "C" void __ct__10SpriteRectFv();
 extern "C" void __ct__11SpritePlaceFv();
 struct Sheet { char places[16][16]; char rects[16][4]; char p140[0x40]; char angles[16]; int kind; char p194[4]; };
 extern "C" void SetKind__6KeySetFi(Sheet *, int);
-extern "C" void fn_80220b94(Sheet *);
+extern "C" void KeySet_OnDefaultSheet_stub(Sheet *);
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void __construct_array(void *, void (*)(), void (*)(), u32, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f5710
@@ -39,7 +39,7 @@ static inline Sheet *NewSheet() {
 }
 extern "C" void SpriteManager_AddDefaultSheet(O *o) {
     o->sheet[o->count] = NewSheet();
-    fn_80220b94(o->sheet[o->count]);
+    KeySet_OnDefaultSheet_stub(o->sheet[o->count]);
     SetKind__6KeySetFi(o->sheet[o->count], 0x7fffffff);
     o->count++;
     if (o->count > o->most) o->most = o->count;

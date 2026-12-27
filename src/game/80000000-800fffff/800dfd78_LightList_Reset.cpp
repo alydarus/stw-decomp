@@ -16,9 +16,9 @@ struct LightList {
     Ambient ambient;
 };
 extern "C" void Lights_Reset(Lights *);
-extern "C" void fn_800e1744(Ambient *);
+extern "C" void LightList_SetBlingColour(Ambient *);
 extern "C" void LightList_Reset(LightList *l) {
-    fn_800e1744(&l->ambient);
+    LightList_SetBlingColour(&l->ambient);
     Lights_Reset(&l->lights);
     l->next = 0;
     l->xe = 0;

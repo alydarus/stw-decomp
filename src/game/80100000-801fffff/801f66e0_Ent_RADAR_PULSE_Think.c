@@ -45,7 +45,7 @@ extern T0 D_80360434;
 extern EntityManager D_8035b330;
 extern Holder *sda_m7504;
 extern void *EntityManager_get_entity_mapped(EntityManager *m, s32 id);
-extern void fn_800c8f38(Rec *tab, void *key);
+extern void Radar_StopPulse(Rec *tab, void *key);
 extern void Entity_remove_from_update_list(O_801f66e0 *o);
 
 void Think__15Ent_RADAR_PULSEFv(O_801f66e0 *o) {
@@ -55,7 +55,7 @@ void Think__15Ent_RADAR_PULSEFv(O_801f66e0 *o) {
     for (i = 0; i < o->count; i++) {
         if (o->times[i]) {
             if (o->timers[i] < D_80360434.now) {
-                fn_800c8f38(sda_m7504->tab, EntityManager_get_entity_mapped(&D_8035b330, o->targets[i]));
+                Radar_StopPulse(sda_m7504->tab, EntityManager_get_entity_mapped(&D_8035b330, o->targets[i]));
             } else {
                 done = 0;
             }

@@ -4,12 +4,12 @@
 typedef unsigned char u8;
 typedef struct Character Character;
 typedef struct O { char p[0x4c4]; Character *head; Character **tail; } O;
-extern void fn_8005cf30(O *);
+extern void ActiveCharacters_CheckCorpseList_stub(O *);
 void ActiveCharacters_MoveCorpseToFront(O *o, Character *x) {
     Character *cur;
     Character **prev;
     u8 found;
-    fn_8005cf30(o);
+    ActiveCharacters_CheckCorpseList_stub(o);
     prev = &o->head;
     found = 0;
     while ((cur = *prev) != 0) {

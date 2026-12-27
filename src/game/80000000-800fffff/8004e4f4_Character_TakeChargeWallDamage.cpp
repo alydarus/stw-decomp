@@ -50,8 +50,8 @@ extern "C" {
 u16 battle_damage_table_damage(int table, int anim);  /* damage */
 u16 battle_damage_table_impact(int table, int anim);  /* impact */
 u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
-void fn_8001ea34(Activity *);
-void fn_80020ddc(Activity *, Vec4 *);
+void Activities_StartStandWait270(Activity *);
+void Activities_StartImpactInAirAt(Activity *, Vec4 *);
 double cos(double);
 double sin(double);
 void SoundSystem_PlayCharacterSound(void *, int, int);
@@ -123,11 +123,11 @@ void Character_TakeChargeWallDamage(Character *c) {
             float x = 0.0f, y = 0.0f, z = 4.0f;
             Vec4 at;
             at.Set(c->x + (x * co + z * si), c->y + y, c->z + (x * -si + z * co), w);
-            fn_80020ddc(&c->activity, &at);
+            Activities_StartImpactInAirAt(&c->activity, &at);
         } else {
             Activity *act = &c->activity;
             act->End();
-            fn_8001ea34(act);
+            Activities_StartStandWait270(act);
         }
     }
 }

@@ -102,7 +102,7 @@ extern Renderer D_8038b774;
 extern char D_80361bf8[];    /* the texts */
 extern struct Frontend *sda_m74e0;
 void Profiler_MarkRgb(int red, int green, int blue);    /* colour of the time bar */
-void fn_80006b18();
+void Dvd_ShowErrorEachSecond();
 void Update_pads(Game *, void *);
 void Camera_update_view_matrix(Game *);
 f32 Time_GetFrameLength(Game *, int);
@@ -152,7 +152,7 @@ struct Frontend {
 };
 bool Frontend::Update() {
     Profiler_MarkRgb(0, 0xff, 0);
-    fn_80006b18();
+    Dvd_ShowErrorEachSecond();
     Update_pads(&D_80365d8c, 0);
     Camera_update_view_matrix(&D_80365d8c);
     MovieAction_Update();

@@ -23,7 +23,7 @@ struct Stream {
     u16 active;
     u32 id;
 };
-extern "C" u8 fn_80264810(Stream *);
+extern "C" u8 SoundVoice_IsPlaying(Stream *);
 struct Link {
     u32 id;
     u32 kind;    /* 0: none */
@@ -38,7 +38,7 @@ struct Link {
             Stream *s = *stream;
             u32 i = id;
             alive = 0;
-            if (this == s->link && i == s->id && (s->active || (s->references && fn_80264810(s)))) alive = 1;
+            if (this == s->link && i == s->id && (s->active || (s->references && SoundVoice_IsPlaying(s)))) alive = 1;
         } else {
             alive = 0;
         }

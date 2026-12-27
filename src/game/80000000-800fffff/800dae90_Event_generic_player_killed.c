@@ -37,6 +37,6 @@ static const char *const pre_802f9060[] = {
 };
 
 void Sound_BuildEffectList(void *, void *, void *);
-void fn_800dae90(char *a0) {
+void Event_generic_player_killed(char *a0) {
     Sound_BuildEffectList(("GENERIC_PLAYER_KILLED"), (a0 + 168), 0);
 }

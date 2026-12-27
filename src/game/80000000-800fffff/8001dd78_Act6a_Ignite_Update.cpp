@@ -16,7 +16,7 @@ struct Impact { virtual void v0(); };
 extern "C" char D_803AF484[];
 extern "C" Character *sda13_m7708;    /* the player's character */
 extern "C" void *SoundEvents_PickSound(void *, int);
-extern "C" void fn_801806ac(FxHandle *, void *);
+extern "C" void FxHandle_attach(FxHandle *, void *);
 extern "C" void FxHandle_play(FxHandle *, const V4 *);
 extern "C" void Character_RumbleShort(void *);
 struct Act6a_Ignite : Activity {
@@ -35,7 +35,7 @@ void Act6a_Ignite::Update() {
         if (owner == sda13_m7708) {
             void *effect = SoundEvents_PickSound(D_803AF484, 18);
             if (effect) {
-                fn_801806ac(&fx, effect);
+                FxHandle_attach(&fx, effect);
                 FxHandle_play(&fx, &owner->pos);
             }
         }

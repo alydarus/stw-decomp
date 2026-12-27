@@ -39,17 +39,17 @@ struct Mtx44 {
 };
 
 /* two words cleared by the constructor; WaypointAStarArray_dtor is the out-of-line destructor */
-extern "C" void WaypointAStarArray_Free(struct O_804788c0 *);
+extern "C" void WaypointAStarArray_Free(struct WaypointAStarArray *);
 
-struct O_804788c0 {
+struct WaypointAStarArray {
     u32 x0;
     u32 x4;
-    O_804788c0() : x0(0), x4(0) {}
-    ~O_804788c0() { WaypointAStarArray_Free(this); }
+    WaypointAStarArray() : x0(0), x4(0) {}
+    ~WaypointAStarArray() { WaypointAStarArray_Free(this); }
 };
 
 static U16Obj sda_m73c8(0x7fff);
 static U16Obj sda_m73c4(0x4000);
 static Mtx44 D_80385208(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static Rgb5a1 D_80385248[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-O_804788c0 sda_m73c0;
+WaypointAStarArray sda_m73c0;

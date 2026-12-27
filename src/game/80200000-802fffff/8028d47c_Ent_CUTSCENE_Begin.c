@@ -30,16 +30,16 @@ extern char D_804575A0[];
 extern f32 D_80360434[4];
 extern char D_8035B330[];
 void EntityManager_trigger(void *, u32, Cutscene *);
-void fn_80066840(Cutscene *);
-void fn_8015f5a8(Effect **);
+void Entity_add_to_update_list(Cutscene *);
+void SoundHook_OnCutscene_stub(Effect **);
 void Cutscene_Start(void *, Cutscene *);
 
 void Ent_CUTSCENE_Begin(Cutscene *o) {
     Cutscene_Start(D_804575A0, o);
     o->playing = 1;
-    fn_80066840(o);
+    Entity_add_to_update_list(o);
     sda13_m7e10 = 0;
-    fn_8015f5a8(&o->start_effect);
+    SoundHook_OnCutscene_stub(&o->start_effect);
     o->effect_waiting = 1;
     o->skip_time = 1.5f + D_80360434[0];
     if (o->start_target != 0) {

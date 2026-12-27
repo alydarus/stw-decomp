@@ -67,7 +67,7 @@ public:
     Ent_LEVER();    /* 0x802307ec */
     void setup(const Setup &s);    /* 0x80230978 */
 };
-extern "C" Ent_LEVER *fn_8026a154(Loader *loader, Record **records) {
+extern "C" Ent_LEVER *EntLoad_LEVER(Loader *loader, Record **records) {
     Ent_LEVER *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_LEVER;
     Record *r = records[0];
     Setup s;

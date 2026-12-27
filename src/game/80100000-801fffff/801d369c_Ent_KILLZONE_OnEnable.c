@@ -22,7 +22,7 @@ extern EntityManager D_8035b330;
 extern void OnEnable__11TriggerAreaFi(Ent_KILLZONE *killzone);
 extern u8 Entity_is_enabled_with_parents(Ent_KILLZONE *killzone);
 extern void Ent_KILLZONE_clear_link_targets(Ent_KILLZONE *killzone, Character *target);
-extern void fn_80066840(Ent_KILLZONE *killzone);
+extern void Entity_add_to_update_list(Ent_KILLZONE *killzone);
 
 void OnEnable__12Ent_KILLZONEFi(Ent_KILLZONE *killzone) {
     OnEnable__11TriggerAreaFi(killzone);
@@ -30,6 +30,6 @@ void OnEnable__12Ent_KILLZONEFi(Ent_KILLZONE *killzone) {
         while (killzone->target_count) killzone->target_count--;
         Ent_KILLZONE_clear_link_targets(killzone, 0);
         killzone->enable_frame = D_8035b330.frame;
-        fn_80066840(killzone);
+        Entity_add_to_update_list(killzone);
     }
 }

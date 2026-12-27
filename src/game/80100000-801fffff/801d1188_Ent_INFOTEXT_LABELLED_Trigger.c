@@ -14,13 +14,13 @@ typedef struct {
 } Ent_INFOTEXT_LABELLED;
 
 extern u8 Entity_parent_allows(Ent_INFOTEXT_LABELLED *infotext);
-extern void fn_8015f5b4(Sound **sound);
+extern void SoundHook_OnSpeech_stub(Sound **sound);
 extern void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
 
 void Trigger__21Ent_INFOTEXT_LABELLEDFP15EntityInterface(Ent_INFOTEXT_LABELLED *infotext) {
     if (Entity_parent_allows(infotext) != 0) {
         infotext->start_sound = 1;
-        fn_8015f5b4(&infotext->sound);
+        SoundHook_OnSpeech_stub(&infotext->sound);
         Entity_set_enabled(infotext, 1);
     }
 }

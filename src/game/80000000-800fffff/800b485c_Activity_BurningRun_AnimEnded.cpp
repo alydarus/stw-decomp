@@ -37,7 +37,7 @@ struct WeaponHandle {
 struct OwnActivity { void *p0; Character *actor; char p8[0x20 - 8]; int state; };
 extern "C" {
 void Character_ApplyDamage(Character *, int, Character *, int);
-void fn_80046ad0(Character *);
+void Character_FinishDeath(Character *);
 void AnimEnded__19Activity_BurningRunFv(OwnActivity *a);
 }
 static inline float ClipLength(const Character *a) { return a->anim.skeleton->anim_data[a->anim.clip_id]->length; }
@@ -51,7 +51,7 @@ void AnimEnded__19Activity_BurningRunFv(OwnActivity *a) {
         int damage = a->actor->health.hp;
         Character_ApplyDamage(a->actor, damage, (*(WeaponHandle *)&a->actor->last_attacker).Get(), 1);
         a->state = 3;
-        fn_80046ad0(a->actor);
+        Character_FinishDeath(a->actor);
     } else {
         actor->anim.time = 0.0f;
         actor->anim.frame = 0;

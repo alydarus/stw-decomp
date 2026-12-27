@@ -23,7 +23,7 @@ extern RigidBodies D_8038d280;
 void RigidBody_Reset(RigidBody *);
 void RigidBody_Finish(RigidBody *, u8 notify);
 void RigidBody_Pose(RigidBody *);
-void fn_8015f5b0(BodySound **);                      /* empty */
+void SoundHook_OnObjectSound_stub(BodySound **);                      /* empty */
 }
 
 struct BodyClip : RigidBody {
@@ -33,7 +33,7 @@ struct BodyClip : RigidBody {
         RigidBody_Reset(this);
         visible = 1;
         playing = 1;
-        fn_8015f5b0(&Sound());
+        SoundHook_OnObjectSound_stub(&Sound());
         sound_wanted = 1;
         if (sound) {
             BodyPlace at;

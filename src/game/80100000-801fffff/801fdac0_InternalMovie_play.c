@@ -53,8 +53,8 @@ int THPSimplePreLoad(int);
 u32 OSGetTick(void);
 u32 VIGetRetraceCount(void);
 u32 THPSimpleGetTotalFrame(void);
-void fn_800894fc(int);
-void fn_80006b18(void);
+void Pad_poll(int);
+void Dvd_ShowErrorEachSecond(void);
 void Video_BeginFrame(void);
 u32 THPSimpleDecode(u32);
 void THPSimpleDrawCurrentFrame(Rm *, u32, u32, u32, u32);
@@ -152,8 +152,8 @@ void InternalMovie_play(const char *name, int unused) {
     cur = D_80385970;
     while (n--) {
         int k;
-        fn_800894fc(0);
-        fn_80006b18();
+        Pad_poll(0);
+        Dvd_ShowErrorEachSecond();
         Video_BeginFrame();
         if (THPSimpleDecode(frame) == 1) OSPanic("gc_internal_movie_interface.cpp", 0x1c1, "Something wrong with video.");
         THPSimpleDrawCurrentFrame(sda_m7ff8, x, y, sz.w, sz.h);

@@ -12,7 +12,7 @@ struct O { char p[0x20]; Character *actor; Bits8 flags24; char p25[7]; W *playin
 extern "C" Character *sda_m7708;
 extern "C" void *D_8031c408[];
 extern "C" u8 Ent_BOSS_MONITOR_is_new_clip(O *);
-extern "C" void fn_8015f5bc(void *);
+extern "C" void SoundHook_OnBossClip_stub(void *);
 extern "C" void FindActor__15AnimSoundEntityFv(O *);
 extern "C" void Think__16Ent_BOSS_MONITORFv(O *o);
 void Think__16Ent_BOSS_MONITORFv(O *o) {
@@ -26,7 +26,7 @@ void Think__16Ent_BOSS_MONITORFv(O *o) {
             N *n;
             o->last_clip = o->actor->anim.clip_id;
             o->flags24.b1 = 1;
-            fn_8015f5bc(D_8031c408[o->last_clip]);
+            SoundHook_OnBossClip_stub(D_8031c408[o->last_clip]);
             if (o->playing && o->playing->v6()) o->playing->v5();
             o->playing = 0;
             for (n = o->sounds; n; n = n->next) {

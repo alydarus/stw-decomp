@@ -9,7 +9,7 @@ typedef unsigned long size_t;
 inline void *operator new(size_t, void *place) { return place; }
 struct Character;
 /* the running activity is built in the slot itself, its owner stands behind it */
-extern "C" void fn_80022bb8(ActivitySlot *, int);
+extern "C" void Activity_OnStarted_stub(ActivitySlot *, int);
 /* constructor: 8001d064 */
 struct S;
 struct Act69_Kick : Activity {
@@ -19,5 +19,5 @@ struct Act69_Kick : Activity {
 extern "C" void Activities_StartKick(ActivitySlot *slot, int a, S *b, const V4 *c, f32 t) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act69_Kick(slot->character, a, b, *c, t);
-    fn_80022bb8(slot, 0);
+    Activity_OnStarted_stub(slot, 0);
 }

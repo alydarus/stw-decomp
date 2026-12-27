@@ -7,25 +7,25 @@
 
 struct E_8033ac10;
 
-struct T_804792e0 {
+struct DestructableTypes {
     E_8033ac10 *x0;
     int x4;
 
-    T_804792e0(E_8033ac10 *entries, int count);
-    ~T_804792e0();
+    DestructableTypes(E_8033ac10 *entries, int count);
+    ~DestructableTypes();
 };
 
-extern "C" void DestructableTypes_ctor(T_804792e0 *o, E_8033ac10 *p, int n, int x8);
+extern "C" void DestructableTypes_ctor(DestructableTypes *o, E_8033ac10 *p, int n, int x8);
 
-extern "C" void DestructableTypes_Clear(T_804792e0 *);
+extern "C" void DestructableTypes_Clear(DestructableTypes *);
 
-inline T_804792e0::T_804792e0(E_8033ac10 *entries, int count) {
+inline DestructableTypes::DestructableTypes(E_8033ac10 *entries, int count) {
     DestructableTypes_ctor(this, entries, count, 0);
 }
 
-inline T_804792e0::~T_804792e0() {
+inline DestructableTypes::~DestructableTypes() {
     DestructableTypes_Clear(this);
 }
 
-extern T_804792e0 sda_m64a0;
+extern DestructableTypes sda_m64a0;
 #endif

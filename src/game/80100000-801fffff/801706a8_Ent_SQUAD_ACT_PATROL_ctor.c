@@ -27,7 +27,7 @@ extern char D_80316CF0[];
 extern char __vt__5Order[];
 extern char D_8032B2B8[];
 extern char __vt__20Ent_SQUAD_ACT_PATROL[];
-SquadAct *fn_801706a8(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+SquadAct *Ent_SQUAD_ACT_PATROL_ctor(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->vtbl = D_80314708;
     arg0->vtbl = D_80316CF0;
     arg0->entity_target_id = 0;

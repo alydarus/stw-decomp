@@ -22,8 +22,8 @@ extern void Character_RumbleLong(Character *);
 extern void Order_Death_RequestGibs(void *);
 extern int ZombiesRising_Start(char *, float *);
 extern void *SoundTables_Pick(int, int);
-extern void fn_801806ac(FxHandle *, void *);
-extern u8 fn_80264810(SoundVoice *);
+extern void FxHandle_attach(FxHandle *, void *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern void FxHandle_play(FxHandle *, float *);
 extern double atan2(double, double);
 extern float Rng_float(int *);
@@ -55,7 +55,7 @@ static inline u8 qplay(SoundVoice *q, FxHandle *id) {
     void *v = id->sample;
     u8 r = 0;
     if (id == q->owner && v == q->sample) {
-        if (q->delay != 0 || (q->ax != 0 && fn_80264810(q))) r = 1;
+        if (q->delay != 0 || (q->ax != 0 && SoundVoice_IsPlaying(q))) r = 1;
     }
     return r;
 }
@@ -94,7 +94,7 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
     }
     s->rising = ZombiesRising_Start(sda_m69c0->rising_zombies, &s->base.owner->pos.x);
     if (s->sound.def == 0) {
-        fn_801806ac(&s->sound, SoundTables_Pick(0x45, 0));
+        FxHandle_attach(&s->sound, SoundTables_Pick(0x45, 0));
         if (s->sound.def != 0) {
             if (!playing(s)) FxHandle_play(&s->sound, &s->base.owner->pos.x);
         }

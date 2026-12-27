@@ -35,14 +35,14 @@ struct PlayerInput {
     u8 power_armed;
 };
 extern "C" {
-u8 fn_80040be4(Character *);
+u8 Character_IsSneaking_stub(Character *);
 u8 Pad_MeterAttackTriggerHeld(int);
 u8 Pad_ShieldTriggerHeld(int);
 u8 PowerState_is_meter_over_threshold(void *);
 }
 enum { ATTACK_BUFFER_A = 0, ATTACK_BUFFER_EMPTY = 4 };
 extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
-    if (!Pad_ShieldTriggerHeld(*(*in->pad)->map) && !fn_80040be4(in->owner) && !in->power_armed) {
+    if (!Pad_ShieldTriggerHeld(*(*in->pad)->map) && !Character_IsSneaking_stub(in->owner) && !in->power_armed) {
         Character *c = in->owner;
         if (c->activity.data.id == 32) {
             if (PressedB0(in->pad)) in->attack_buffer = ATTACK_BUFFER_A;

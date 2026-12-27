@@ -4,7 +4,7 @@
 
 #include "match/G3/act.h"
 struct AF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-extern "C" void fn_80046ad0(Character *);
+extern "C" void Character_FinishDeath(Character *);
 struct A1 : Activity { A1(); };
 extern "C" void Act24_JumpAttack_AnimEnded(A1 *a) {
     Character *o = a->owner;
@@ -17,7 +17,7 @@ extern "C" void Act24_JumpAttack_AnimEnded(A1 *a) {
         break;
     case 0x115:
         loop(o, 0x116);
-        fn_80046ad0(a->owner);
+        Character_FinishDeath(a->owner);
         break;
     case 0x116:
         rewind(o);

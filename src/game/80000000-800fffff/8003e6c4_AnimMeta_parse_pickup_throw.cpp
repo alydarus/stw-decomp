@@ -1562,21 +1562,21 @@ static const char *const pre_[] = {
 typedef unsigned char u8;
 #include "match/anim_clip.h"
 extern "C" {
-char *fn_802cd05c(const char *, const char *);
+char *strstr(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
 }
 static char sPickup[] = "PICKUP ";
 static char sThrow[] = "THROW ";
-extern "C" void fn_8003e6c4(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+extern "C" void AnimMeta_parse_pickup_throw(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
     a->meta.pickup.busy = 1;
     a->meta.pickup.type = 1;
     a->meta.impact.z_was_negative = 0;
-    char *p = fn_802cd05c(text, sPickup);
+    char *p = strstr(text, sPickup);
     sscanf(p + strlen(sPickup), "%d", &v);
     a->meta.pickup.pickup = --v;
-    p = fn_802cd05c(text, sThrow);
+    p = strstr(text, sThrow);
     sscanf(p + strlen(sThrow), "%d", &v);
     a->meta.pickup.throw_frame = --v;
     a->meta.pickup.busy = 0;

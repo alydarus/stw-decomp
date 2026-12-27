@@ -69,7 +69,7 @@ struct Attack {
 extern u8 sda_m7ffc;
 extern "C" {
 void UpdateHitFreeze__11Actb7_ThrowFv(Attack *);
-void fn_80025330(Attack *, AnimClip *);
+void Act20_Attack_OnChainStage_stub(Attack *, AnimClip *);
 void Act20_Attack_UpdateChainWindow(Attack *, AnimClip *);
 void CombatActivity_DropTargetKeepGoal(Attack *);
 void CombatActivity_CheckBlocked(Attack *);
@@ -90,7 +90,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     int type = a->owner->Type();
     AnimClip *w = a->owner->skeleton->anim_data[a->owner->state];
     if (type == 0) {
-        fn_80025330(a, w);
+        Act20_Attack_OnChainStage_stub(a, w);
         Act20_Attack_UpdateChainWindow(a, w);
         CombatActivity_DropTargetKeepGoal(a);
     }

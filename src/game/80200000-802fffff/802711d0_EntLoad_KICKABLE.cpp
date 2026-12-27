@@ -1,7 +1,7 @@
 /* EntLoad_KICKABLE @ 802711d0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802711d0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * GC 80067ad0, case 195, calls this loader at 0x800689c8. Xbox 0x136277, case 195 (0x137d5e),
  * calls 0x1412b0 and records ET_KICKABLE (0x2a4c90). GC 8006901c also names this type.
- * Keep the fn_802711d0 linkage used by 80067ad0. */
+ * Keep the EntLoad_KICKABLE linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 
@@ -64,7 +64,7 @@ public:
     Ent_KICKABLE();    /* 0x8022fa30 */
     void setup(const Setup &s);    /* 0x8022fb8c */
 };
-extern "C" Ent_KICKABLE *fn_802711d0(Loader *loader, Record **record) {
+extern "C" Ent_KICKABLE *EntLoad_KICKABLE(Loader *loader, Record **record) {
     Record *r = *record;
     Ent_KICKABLE *o = new Ent_KICKABLE;
     Setup s;

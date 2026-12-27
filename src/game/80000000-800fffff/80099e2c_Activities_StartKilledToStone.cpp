@@ -10,8 +10,8 @@ inline void *operator new(unsigned long size, ActivitySlot *slot) { return Activ
 struct Act90_KilledToStone { char data[0x24]; Act90_KilledToStone(Character *); };
 
 extern "C" void Activities_Destroy(ActivitySlot *);
-extern "C" void fn_80022bb8(ActivitySlot *, int);
+extern "C" void Activity_OnStarted_stub(ActivitySlot *, int);
 extern "C" void Activities_StartKilledToStone(ActivitySlot *slot) {
     Activities_Destroy(slot);
-    new (slot) Act90_KilledToStone(slot->character);fn_80022bb8(slot, 1);
+    new (slot) Act90_KilledToStone(slot->character);Activity_OnStarted_stub(slot, 1);
 }

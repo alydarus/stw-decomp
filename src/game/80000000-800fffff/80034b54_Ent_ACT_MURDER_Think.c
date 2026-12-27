@@ -11,9 +11,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef struct { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8 death_on_ground; } O;
 extern void Character_ApplyDamage(Character *, int, void *, int);
-extern void fn_80021034(struct Bits8 *, void *, int);
-extern void fn_80020d5c(struct Bits8 *, void *, int, int);
-extern void Activities_StartDeathStanding_v1(struct Bits8 *, void *, int *);
+extern void Activities_StartDeathOnGround(struct Bits8 *, void *, int);
+extern void Activities_StartImpactInAirFrom(struct Bits8 *, void *, int, int);
+extern void Activities_StartDeathStandingFrom(struct Bits8 *, void *, int *);
 static inline void setb(Character *e) {
     e->activity.data.flags.half.f1 = 1;
     e->activity.data.flags.half.f4 = 1;
@@ -29,17 +29,17 @@ void Think__14Ent_ACT_MURDERFv(O *o) {
     if (o->death_on_ground) {
         if (e->activity.data.id == 0x40) return;
         setb(e);
-        fn_80021034(&o->owner->activity.data.flags.byte.hi, 0, 1);
+        Activities_StartDeathOnGround(&o->owner->activity.data.flags.byte.hi, 0, 1);
         return;
     }
     setb(e);
     e = o->owner;
     if (e->flags234.b1 || o->death_on_ground) {
-        fn_80021034(&e->activity.data.flags.byte.hi, 0, 0);
+        Activities_StartDeathOnGround(&e->activity.data.flags.byte.hi, 0, 0);
     } else if (e->flags234.b0) {
-        fn_80020d5c(&e->activity.data.flags.byte.hi, 0, 0xf, 0);
+        Activities_StartImpactInAirFrom(&e->activity.data.flags.byte.hi, 0, 0xf, 0);
     } else {
         int v = 0xb6;
-        Activities_StartDeathStanding_v1(&o->owner->activity.data.flags.byte.hi, 0, &v);
+        Activities_StartDeathStandingFrom(&o->owner->activity.data.flags.byte.hi, 0, &v);
     }
 }

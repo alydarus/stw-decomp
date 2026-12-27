@@ -30,7 +30,7 @@ typedef struct O {
 extern Character *sda_m7708;
 extern W D_803a871c;
 extern char *sda_m69c0;
-extern u8 fn_80264810(SoundVoice *);
+extern u8 SoundVoice_IsPlaying(SoundVoice *);
 extern void SoundSystem_PlayAt(int, void *, int);
 extern void FxHandle_attach_by_id(void *, int, int);
 extern void FxHandle_play(FxHandle *, void *);
@@ -45,7 +45,7 @@ static inline u8 vok(FxHandle *s) {
         void *id = s->sample;
         u8 r = 0;
         if (s == v->owner && id == v->sample) {
-            if (v->delay || (v->ax && fn_80264810(v))) r = 1;
+            if (v->delay || (v->ax && SoundVoice_IsPlaying(v))) r = 1;
         }
         return r;
     }

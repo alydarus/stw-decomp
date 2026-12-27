@@ -17,7 +17,7 @@ void Entity_trigger_target_with_sender(EntityInterface *, EntityInterface *by);
 EntityInterface *EntityManager_get_entity_mapped(EntityManager *, u32 id);
 void Entity_set_enabled(EntityInterface *, int);
 u8 Entity_is_enabled_with_parents(EntityInterface *);
-s8 fn_800d9018(RigidBody *);
+s8 RigidBody_GetSaveState(RigidBody *);
 }
 
 struct Part_8033a418 { virtual void OnAnimationFinished() = 0; };
@@ -67,7 +67,7 @@ u8 *Ent_ANIMATION::Save(u8 *to, int *room) {
     *room -= 2;
     if (parent_id && Entity_is_enabled_with_parents(EntityManager_get_entity_mapped(&D_8035b330, parent_id))) parent_on = 1;
     to[0] = parent_on;
-    to[1] = fn_800d9018(&D_8038d280.bodies[body]);
+    to[1] = RigidBody_GetSaveState(&D_8038d280.bodies[body]);
     return to + 2;
 }
 

@@ -15,7 +15,7 @@ extern "C" float D_80360434[];
 extern "C" S *sda_m69c0;
 extern "C" char D_8035b330[];
 extern "C" u8 Entity_is_enabled(O *);
-extern "C" void fn_80066840(O *);
+extern "C" void Entity_add_to_update_list(O *);
 extern "C" W *EntityManager_get_entity_mapped(void *, unsigned);
 extern "C" int MedusaBeams_Alloc(void *, int);
 extern "C" float MedusaBeamEffect_StartRise(void *, V3 *, float);
@@ -24,7 +24,7 @@ extern "C" void Ent_MEDUSA_BLAST_HitBodies(O *, int, float);
 extern "C" void Trigger__16Ent_MEDUSA_BLASTFP15EntityInterface(O *o) {
     if (!Entity_is_enabled(o)) return;
     if (o->active != 0) return;
-    fn_80066840(o);
+    Entity_add_to_update_list(o);
     if (o->target_id) {
         o->target = EntityManager_get_entity_mapped(D_8035b330, o->target_id);
         o->v20 = *o->target->pos();

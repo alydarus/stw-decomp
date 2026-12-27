@@ -4,14 +4,14 @@
    every entry keeps r2-r4 in SPRG1-3, turns address translation on and enters the handler 802bf2dc with the vector number in r3. */
 extern void __TRK_reset(void);
 extern void TRKInterruptHandler(void);
-void fn_80004400(void);
+void TRKVector_0F00_PerformanceMonitor_body(void);
 
-asm void fn_800035ac(void) {
+asm void TRKVector_0100_SystemReset(void) {
     nofralloc
     b __TRK_reset
 }
 
-asm void fn_800036ac(void) {
+asm void TRKVector_0200_MachineCheck(void) {
     nofralloc
     mtsprg 1, r2
     mfsrr0 r2
@@ -34,7 +34,7 @@ asm void fn_800036ac(void) {
     rfi
 }
 
-asm void fn_800037ac(void) {
+asm void TRKVector_0300_DSI(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -51,7 +51,7 @@ asm void fn_800037ac(void) {
     rfi
 }
 
-asm void fn_800038ac(void) {
+asm void TRKVector_0400_ISI(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -68,7 +68,7 @@ asm void fn_800038ac(void) {
     rfi
 }
 
-asm void fn_800039ac(void) {
+asm void TRKVector_0500_ExternalInterrupt(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -85,7 +85,7 @@ asm void fn_800039ac(void) {
     rfi
 }
 
-asm void fn_80003aac(void) {
+asm void TRKVector_0600_Alignment(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -102,7 +102,7 @@ asm void fn_80003aac(void) {
     rfi
 }
 
-asm void fn_80003bac(void) {
+asm void TRKVector_0700_Program(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -119,7 +119,7 @@ asm void fn_80003bac(void) {
     rfi
 }
 
-asm void fn_80003cac(void) {
+asm void TRKVector_0800_FloatUnavailable(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -136,7 +136,7 @@ asm void fn_80003cac(void) {
     rfi
 }
 
-asm void fn_80003dac(void) {
+asm void TRKVector_0900_Decrementer(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -153,7 +153,7 @@ asm void fn_80003dac(void) {
     rfi
 }
 
-asm void fn_800040ac(void) {
+asm void TRKVector_0C00_SystemCall(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -170,7 +170,7 @@ asm void fn_800040ac(void) {
     rfi
 }
 
-asm void fn_800041ac(void) {
+asm void TRKVector_0D00_Trace(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -187,7 +187,7 @@ asm void fn_800041ac(void) {
     rfi
 }
 
-asm void fn_800042ac(void) {
+asm void TRKVector_0E00_FloatAssist(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -204,12 +204,12 @@ asm void fn_800042ac(void) {
     rfi
 }
 
-asm void fn_800043ac(void) {
+asm void TRKVector_0F00_PerformanceMonitor(void) {
     nofralloc
-    b fn_80004400
+    b TRKVector_0F00_PerformanceMonitor_body
 }
 
-asm void fn_800043cc(void) {
+asm void TRKVector_0F20_AltiVecUnavailable(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -226,7 +226,7 @@ asm void fn_800043cc(void) {
     rfi
 }
 
-asm void fn_80004400(void) {
+asm void TRKVector_0F00_PerformanceMonitor_body(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -243,7 +243,7 @@ asm void fn_80004400(void) {
     rfi
 }
 
-asm void fn_800044ac(void) {
+asm void TRKVector_1000_InstructionTLBMiss(void) {
     nofralloc
     mtsprg 1, r2
     mfcr r2
@@ -276,7 +276,7 @@ kept:
     rfi
 }
 
-asm void fn_800045ac(void) {
+asm void TRKVector_1100_DataLoadTLBMiss(void) {
     nofralloc
     mtsprg 1, r2
     mfcr r2
@@ -309,7 +309,7 @@ kept:
     rfi
 }
 
-asm void fn_800046ac(void) {
+asm void TRKVector_1200_DataStoreTLBMiss(void) {
     nofralloc
     mtsprg 1, r2
     mfcr r2
@@ -342,7 +342,7 @@ kept:
     rfi
 }
 
-asm void fn_800047ac(void) {
+asm void TRKVector_1300_InstructionBreakpoint(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -359,7 +359,7 @@ asm void fn_800047ac(void) {
     rfi
 }
 
-asm void fn_800048ac(void) {
+asm void TRKVector_1400_SystemManagement(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -376,7 +376,7 @@ asm void fn_800048ac(void) {
     rfi
 }
 
-asm void fn_80004aac(void) {
+asm void TRKVector_1600(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -393,7 +393,7 @@ asm void fn_80004aac(void) {
     rfi
 }
 
-asm void fn_80004bac(void) {
+asm void TRKVector_1700_ThermalManagement(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -410,7 +410,7 @@ asm void fn_80004bac(void) {
     rfi
 }
 
-asm void fn_800050ac(void) {
+asm void TRKVector_1C00(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -427,7 +427,7 @@ asm void fn_800050ac(void) {
     rfi
 }
 
-asm void fn_800051ac(void) {
+asm void TRKVector_1D00(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -444,7 +444,7 @@ asm void fn_800051ac(void) {
     rfi
 }
 
-asm void fn_800052ac(void) {
+asm void TRKVector_1E00(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3
@@ -461,7 +461,7 @@ asm void fn_800052ac(void) {
     rfi
 }
 
-asm void fn_800053ac(void) {
+asm void TRKVector_1F00(void) {
     nofralloc
     mtsprg 1, r2
     mtsprg 2, r3

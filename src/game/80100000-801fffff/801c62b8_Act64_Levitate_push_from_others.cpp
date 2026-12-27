@@ -6,7 +6,7 @@
 
 /* Pushes a unit away from the listed units (x570) that are closer than 4.5 and adds the push to *out. Units of hostile
    teams are skipped (bne at 0x801c631c), so only its own and other non-hostile teams count. A set bit in D_8038ca98 means
-   hostile: fn_800ab148 sets it when Alliance_GetDefaultRelation gives 3, and that gives 1 for two units of the same ordinary team.
+   hostile: Alliance_ResetRelations sets it when Alliance_GetDefaultRelation gives 3, and that gives 1 for two units of the same ordinary team.
    The vector operators are members, as in 800436a0: the DOL keeps the stores of the scaled difference (0xc(r1) to
    0x14(r1), 0x801c645c to 0x801c6474), the temporary that the division works on. hostile() is the helper of 8004a1ac
    (80048ac4 makes the same test and calls it ally(), which is the wrong way round). */

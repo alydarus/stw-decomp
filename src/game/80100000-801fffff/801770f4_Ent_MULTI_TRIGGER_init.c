@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 #include "match/entity_base.h"
 typedef struct Ent148 { EntBase base; u8 x14[4]; u8 ids[8]; s32 mode; } Ent148;
-void fn_8006b7dc(u8 *, s32, void *);
+void IndexArray_Alloc(u8 *, s32, void *);
 void Ent_MULTI_TRIGGER_init(Ent148 *e, s32 a, s32 b) {
     e->mode = a;
-    fn_8006b7dc(e->ids, b, 0);
+    IndexArray_Alloc(e->ids, b, 0);
 }

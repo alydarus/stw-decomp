@@ -17,7 +17,7 @@ typedef struct Shot {
 } Shot;
 extern char *sda13_m69c0;
 extern char D_803AF484[];
-void fn_801806ac(FxHandle *, void *);
+void FxHandle_attach(FxHandle *, void *);
 void FxHandle_play(FxHandle *, const Vec4 *);
 void *SoundEvents_PickSound(char *, int);
 s32 PriestessesAttacking_Start(void *, Shot *);
@@ -32,7 +32,7 @@ void NegPickupShot_Init(Shot *shot, struct Character *shooter, struct Character 
     shot->pos.w = at->w;
     def = SoundEvents_PickSound(D_803AF484, 0xF);
     if (def != 0) {
-        fn_801806ac(&shot->sound, def);
+        FxHandle_attach(&shot->sound, def);
         FxHandle_play(&shot->sound, &shot->pos);
     }
     zero = 0.0f;

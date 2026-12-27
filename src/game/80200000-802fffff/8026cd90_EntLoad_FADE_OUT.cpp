@@ -13,7 +13,7 @@ extern char D_8033e328[];
 extern char D_8030daf8[];
 extern "C" void *Memory_Alloc(int, void *, void *, int, int);
 extern "C" void *__ct__12Ent_FADE_OUTFPCUcf(void *, C3, float);
-extern "C" void *fn_8026cd90(void *unused, Q **pp) {
+extern "C" void *EntLoad_FADE_OUT(void *unused, Q **pp) {
     Q *q = *pp;
     C3 c = { (u8)q->red, (u8)q->green, (u8)q->blue };
     void *m = Memory_Alloc(sizeof(Ent_FADE_OUT), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);

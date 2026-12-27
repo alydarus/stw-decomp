@@ -10,7 +10,7 @@ typedef unsigned int u32;
 struct Character;
 struct Link;
 #include "include/sound.h"
-extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" u8 SoundVoice_IsPlaying(SoundVoice *);
 struct Link : FxHandle {
     /* same body as in 8002a824 */
     u8 IsAlive() {
@@ -21,7 +21,7 @@ struct Link : FxHandle {
             SoundVoice *v = channel->voice;
             void *mine = sample;
             alive = 0;
-            if (this == v->owner && mine == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
+            if (this == v->owner && mine == v->sample && (v->delay || (v->ax && SoundVoice_IsPlaying(v)))) alive = 1;
         } else {
             alive = 0;
         }

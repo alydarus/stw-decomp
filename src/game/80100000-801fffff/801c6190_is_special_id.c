@@ -7,4 +7,4 @@ extern char D_80448BC0[];
 extern char D_803A871C[];
 extern u8 sda13_m6cbd;
 //@ 801c6190 PoseCache_IsSecondRowType
-s32 fn_801c6190(char *p, s32 id) { s32 r = 0; if (id == 0x1A || id == 0x35 || id == 0xF5) r = 1; return r; }
+s32 is_special_id(char *p, s32 id) { s32 r = 0; if (id == 0x1A || id == 0x35 || id == 0xF5) r = 1; return r; }

@@ -133,8 +133,8 @@ struct Table {
 extern "C" {
 extern RecA4 *D_8038d280[4];
 extern Table D_80359ce0;
-void fn_800d9600(RecA4 *, M44 *);
-void fn_80061234(Rec68 *, M44 *);
+void RigidBody_SetMatrix(RecA4 *, M44 *);
+void ModelEntry_SetMatrix(Rec68 *, M44 *);
 }
 
 extern "C" void Ent_BALLISTA3_Draw(Ent_BALLISTA3 *o) {
@@ -161,6 +161,6 @@ extern "C" void Ent_BALLISTA3_Draw(Ent_BALLISTA3 *o) {
     d.translate(o->pivot);
     d.rotY(o->yaw);
     d.translate(o->pos);
-    if (o->hasRigidBody) fn_800d9600(&D_8038d280[0][o->bodyIndex], &d);
-    if (o->hasModel) fn_80061234(&D_80359ce0.models[o->modelIndex], &d);
+    if (o->hasRigidBody) RigidBody_SetMatrix(&D_8038d280[0][o->bodyIndex], &d);
+    if (o->hasModel) ModelEntry_SetMatrix(&D_80359ce0.models[o->modelIndex], &d);
 }

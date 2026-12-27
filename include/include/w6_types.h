@@ -97,7 +97,7 @@ struct CombatManager {
     struct Character * owner; /* 0x0fc [D]  */
     int char_class; /* 0x100 [D] owner->char_type */
     void * navigator; /* 0x104 [D] TargetModule_ctor, 0xd0 bytes */
-    void * steering; /* 0x108 [D] FUN_80134670, 0xc0 bytes */
+    void * steering; /* 0x108 [D] SteeringHelper_ctor, 0xc0 bytes */
     void * ranged_helper; /* 0x10c [D]  */
     uchar _pad_110[0x8];
     float frame_time; /* 0x118 [D]  */
@@ -146,8 +146,8 @@ struct Health {
     uchar _pad_00e[0x12];
     float retaliate_f; /* 0x020 [I] 0.1 + 0.1*byte+0x40  (Tactics_NotifyAttackAllowed) */
     uchar _pad_024[0x8];
-    int reserved2c; /* 0x02c [I] cleared by FUN_800a0288 */
-    uchar muller_count_a; /* 0x030 [D] consecutive-hit counters reset by FUN_800a0288 */
+    int reserved2c; /* 0x02c [I] cleared by Tactics_ResetMullerCounts */
+    uchar muller_count_a; /* 0x030 [D] consecutive-hit counters reset by Tactics_ResetMullerCounts */
     uchar muller_count_b; /* 0x031 [D]  */
     uchar muller_count_c; /* 0x032 [D]  */
     uchar _pad_033[0x5];

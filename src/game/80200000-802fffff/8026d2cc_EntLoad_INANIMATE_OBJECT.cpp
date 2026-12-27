@@ -70,7 +70,7 @@ struct EntityManager {
     char p0[0x3c];
     char *names;
 };
-extern "C" Ent_INANIMATE_OBJECT *fn_8026d2cc(EntityManager *self, Record **argp) {
+extern "C" Ent_INANIMATE_OBJECT *EntLoad_INANIMATE_OBJECT(EntityManager *self, Record **argp) {
     Ent_INANIMATE_OBJECT *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_INANIMATE_OBJECT;
     Record *s = *argp;
     float loc[3];

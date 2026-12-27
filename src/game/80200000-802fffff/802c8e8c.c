@@ -22,7 +22,7 @@ extern int __flush_all(void);
 extern long ftell(F *);
 extern int __flush_buffer(F *, unsigned *);
 extern void free(void *);
-extern F *fn_802c4d60(void);
+extern F *__find_unopened_file(void);
 extern void __stdio_atexit(void);
 extern void clearerr(F *);
 extern void __begin_critical_region(int);
@@ -85,7 +85,7 @@ F *fopen(const char *name, const char *mode)
 {
     F *file;
     __begin_critical_region(2);
-    file = freopen(name, mode, fn_802c4d60());
+    file = freopen(name, mode, __find_unopened_file());
     __end_critical_region(2);
     return file;
 }

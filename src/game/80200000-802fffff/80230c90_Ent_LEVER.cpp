@@ -30,7 +30,7 @@ u8 Entity_is_enabled(EntityInterface *);       /* it and its parents are enabled
 u8 Entity_is_enabled_with_parents(EntityInterface *);
 void Entity_trigger_target_with_sender(EntityInterface *, EntityInterface *by);
 void Entity_remove_from_update_list(EntityInterface *);
-void fn_80066840(EntityInterface *);           /* puts it into the list of active ones */
+void Entity_add_to_update_list(EntityInterface *);           /* puts it into the list of active ones */
 void EntityManager_trigger(EntityManager *, int id, EntityInterface *by);
 void Character_SetOrder(Character *, Order *, u8);
 void PlayerProgress_UseKey(PlayerProgress *);
@@ -79,7 +79,7 @@ struct Ent_LEVER : UpdateListEntity, Part_8033bd08, Part_8033bd20 {
     virtual u8 CanUse(void *);
     virtual void Think();
 };
-extern "C" void fn_80230ec4(Ent_LEVER *);
+extern "C" void Ent_LEVER_OnPulled_stub(Ent_LEVER *);
 
 void Ent_LEVER::Start() {
     user = 0;
@@ -94,7 +94,7 @@ void Ent_LEVER::vm34() {}
 void Ent_LEVER::Trigger(EntityInterface *by) {
     if (Entity_is_enabled(this) && !busy && !(once == 1 && uses)) {
         if (by) {
-            fn_8015f5b0(&sound);
+            SoundHook_OnObjectSound_stub(&sound);
             if (sound) sound->StartAt(&position, 0);
             order->ResetState();
             Character *c = (Character *)by->GetCharacter();
@@ -103,7 +103,7 @@ void Ent_LEVER::Trigger(EntityInterface *by) {
                 order->owner = c;
                 Character_SetOrder(c, order, 1);
             } else {
-                fn_80230ec4(this);
+                Ent_LEVER_OnPulled_stub(this);
                 pulled = 1;
             }
         }
@@ -123,7 +123,7 @@ void Ent_LEVER::minus(int) {
     }
 }
 
-extern "C" void fn_80230ec4(Ent_LEVER *) {}
+extern "C" void Ent_LEVER_OnPulled_stub(Ent_LEVER *) {}
 
 void Ent_LEVER::OnActionStarted() {
     if (!locked) {
@@ -142,7 +142,7 @@ void Ent_LEVER::OnActionImpact() {
         }
         BodyClipAt(lock_body)->Play();
         pull_time = D_8035b330.time;
-        fn_80066840(this);
+        Entity_add_to_update_list(this);
     }
 }
 

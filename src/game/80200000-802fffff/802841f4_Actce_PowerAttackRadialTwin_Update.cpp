@@ -13,7 +13,7 @@ void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Actce_PowerAttackRadialTwin_CollectTargets(T *);
 void PowerState_spend_power(void *, int);
-void *fn_802847b0(T *, f32);
+void *Actce_PowerAttackRadialTwin_TakeTargetInRange(T *, f32);
 void Character_TakePowerAttackHit(void *, Character *);
 void Plasma_AddRadiusBolt(void *, void *, f32);
 void Plasma_StopRadiusPower(void *);
@@ -47,7 +47,7 @@ extern "C" void Update__27Actce_PowerAttackRadialTwinFv(T *t) {
         t->v14 += 0.1f;
         if (t->v14 < 8.0f) {
             if (t->b11 <= 0) {
-                void *r = fn_802847b0(t, t->v14 * t->v14);
+                void *r = Actce_PowerAttackRadialTwin_TakeTargetInRange(t, t->v14 * t->v14);
                 if (r) {
                     Character_TakePowerAttackHit(r, t->base.owner);
                     Plasma_AddRadiusBolt(D_803d6c24, r, t->v14);

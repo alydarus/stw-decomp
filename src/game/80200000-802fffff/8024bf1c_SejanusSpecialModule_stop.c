@@ -12,7 +12,7 @@ extern void Charge_stop(void *);
 extern void EffectSet_set_volley_sweep(void *, int);
 extern void EffectSet_stop_bomb(void *);
 extern void EffectSet_stop_volley(void *);
-extern void fn_8001e79c(void *, int);
+extern void Activities_StartFrameWait(void *, int);
 void SejanusSpecialModule_stop(O *o) {
     P *character;
     D_80448bc0.v753.a1 = 0;
@@ -28,7 +28,7 @@ void SejanusSpecialModule_stop(O *o) {
         character->v24c.a1 = 1;
         character->v24c.a4 = 1;
         character->v24d.a3 = 1;
-        fn_8001e79c(&o->character->v24c, -1);
+        Activities_StartFrameWait(&o->character->v24c, -1);
     }
     o->v70.a1 = 1;
     o->v54 = 0.0f;
