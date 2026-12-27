@@ -28,3 +28,20 @@ int DebugMenu_SyncLinkedItems(DebugMenu *menu, int id, int both) {
     }
     return r;
 }
+
+/* items that are switched together (numbers of the texts at 8031d160) */
+E D_80322c00[13] = {
+    { 207, 42, 1 },    /* Invincible = Invincible */
+    { 208, 57, 1 },    /* Debug Free Cam = Debug Free Camera */
+    { 75, 57, 1 },    /* Debug Free Camera = Debug Free Camera */
+    { 58, 57, 0 },    /* Sparky Untargettable = Debug Free Camera */
+    { 76, 57, 0 },    /* Sparky Untargettable = Debug Free Camera */
+    { 76, 58, 1 },    /* Sparky Untargettable = Sparky Untargettable */
+    { 209, 61, 1 },    /* Toggle UI = Toggle UI */
+    { 210, 65, 1 },    /* Adjust camera = Adjustable */
+    { 211, 66, 1 },    /* Create fixed cam = Create Fixed */
+    { 212, 78, 1 },    /* Cam finder = Cam Finder */
+    { 213, 85, 1 },    /* Cam follow = Camera Follow Target */
+    { 214, 204, 1 },    /* Make movie = Make movie */
+    { 215, 33, 1 },    /* Level reset = Level Reset */
+};

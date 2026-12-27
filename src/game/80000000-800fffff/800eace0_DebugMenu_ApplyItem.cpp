@@ -580,3 +580,42 @@ SAME_LAYOUT(Character, AT(Character, keys, Shared_Character, progress) && AT(Cha
     AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) && AT(Character, brain, Shared_Character, order_cur) &&
     AT(Character, loot, Shared_Character, order_next) && AT(Character, level, Shared_Character, link.cell));
 SAME_LAYOUT(Game, AT(Game, flags234, Shared_Character, flags234) && AT(Game, damage, Shared_Character, health.mode));
+
+/* the names of the bones, for "Cross on Bone" */
+extern "C" char D_8031cd20[35][31] = {
+    /*   0 */ "PELVIS",
+    /*   1 */ "RIGHT_THIGH",
+    /*   2 */ "RIGHT_LOWER_LEG",
+    /*   3 */ "RIGHT_FOOT",
+    /*   4 */ "ABS",
+    /*   5 */ "TORSO",
+    /*   6 */ "HEAD",
+    /*   7 */ "RIGHT_UPPER_ARM",
+    /*   8 */ "RIGHT_ELBOW",
+    /*   9 */ "RIGHT_HAND",
+    /*  10 */ "LEFT_UPPER_ARM",
+    /*  11 */ "LEFT_ELBOW",
+    /*  12 */ "LEFT_HAND",
+    /*  13 */ "LEFT_THIGH",
+    /*  14 */ "LEFT_LOWER_LEG",
+    /*  15 */ "LEFT_FOOT",
+    /*  16 */ "JAW",
+    /*  17 */ "VERTEBRA_1",
+    /*  18 */ "VERTEBRA_2",
+    /*  19 */ "VERTEBRA_3",
+    /*  20 */ "VERTEBRA_4",
+    /*  21 */ "VERTEBRA_5",
+    /*  22 */ "NECK",
+    /*  23 */ "ABS_2",
+    /*  24 */ "MANDIBLE_1",
+    /*  25 */ "MANDIBLE_2",
+    /*  26 */ "MANDIBLE_3",
+    /*  27 */ "MANDIBLE_4",
+    /*  28 */ "",
+    /*  29 */ "",
+    /*  30 */ "",
+    /*  31 */ "",
+    /*  32 */ "",
+    /*  33 */ "",
+    /*  34 */ "",
+};
