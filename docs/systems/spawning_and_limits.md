@@ -142,7 +142,7 @@ It does **not** wait at the live limit of the checkpoint, it only needs a free b
 1. **More men in one fight, inside the old pool:** raise the LIMITER of the side, then the live limit of the checkpoint (not above the pool size).
 2. **Larger pool:** header word 7. Up to 170 without any code change.
    *Tried in the game: 170 in level 1 (160 in the original) loads and plays.*
-3. **More than 170:** first move the neighbour table, see the next section.
+3. **More than 170:** `MAX_CHARACTERS` first, see the next section.
 4. **Faster reinforcements:** word 22, and a smaller word 16 so a batch fits earlier.
    *Tried in the game: works exactly: delay 2.0 gave one man every 120 steps, delay 1.0 with batch 2 two men after 60 steps.*
 5. **Endless battle:** word 15 = 0 with a refill spawner. **A fixed number of enemies:** word 15 = that number.
@@ -161,6 +161,40 @@ It does **not** wait at the live limit of the checkpoint, it only needs a free b
 
 ## 6. Limits, and what a bigger battle needs
 
+### The limits as numbers in the source
+
+`include/include/shared/limits.h` holds each of these limits as one number. Change it there and build (`building_a_mod.md`, section 6): tables, loops and the places behind
+the tables follow. With the original numbers the program is byte for byte that of the disc.
+
+| Limit | Constant | Original | What else has to change | Highest value tried in the game |
+|---|---|---|---|---|
+| Soldiers (pool) in all tables made for them: neighbours, burning and gassed, kill zones, radius query | `MAX_CHARACTERS` | 170 | the pool itself: header word 7 of the level; live limit of the checkpoint; LIMITER. Above 255 also `CharacterIndex` (next row) | 400. 200 alive in level 1; 255 and 400 alive in the Roman arena; at 255 also 254 men on fire at once and a radius query that found 255. Kill zones: not tried |
+| Number of a soldier in the neighbour table | `CharacterIndex`, `CHARACTER_INDEX_MAX` | one byte, 255 | for more than 255: `unsigned short` and `0xffff`; nothing else in the search | 16 bits: 400 men alive, highest number in the table 399 |
+| Neighbours remembered per man | `MAX_NEIGHBOURS` | 15 | nothing (at most 255) | not tried |
+| Wide men (over 0.6 m) | `MAX_WIDE_CHARACTERS` | 60 | nothing up to 255; the count is a byte | 120, with 100 men on the list |
+| Character types in one level | `MAX_TYPES_IN_LEVEL` | 32 | nothing, but at most 85: tables filled by 80060cec to 80060d4c | 48, with 40 on the list (common types loaded several times) |
+| Entities updated in one frame | `MAX_UPDATED_ENTITIES` | 1,024 | nothing | 4,096, with 3,008 on the list (empty entries of a test) |
+| Free blocks of the memory manager | `MAX_FREE_BLOCKS` | 2,500 | nothing | 5,000, with 3,540 in use |
+| Effects of the lower layer at once | `MAX_EFFECT_HANDLES` | 500 | the pool of each kind, see `effects.md` section 6; several of them count with a byte | 1,000, with 662 running at once (fires and pickup glows from larger pools) |
+
+How the values were tried: Dolphin, 26 December 2026, level 1 and the Roman arena, no memory card, scripted controller, one or two minutes of play per run; numbers read from memory pictures. Nobody has
+played it for longer, and other levels were not tried.
+
+The original counter of the burning men was tried too: with the original limits and 169 men set on fire the counter stood at **-87** (a signed byte). By the code, further records then go in front of the table.
+
+**Limits that are not one number**
+
+- **Waiting triggers, 2,000** (80066ff4). The ring stands in the middle of the entity manager. A larger one moves everything from +0x3ec8 on, and about 45 sources name places behind it.
+- **85 types of characters.** The numbers above the last type have a meaning: 85 = DEFAULTS, 86 = Beowulf's parts 2 and 3 (`game_enums.h`), 87 = no type (8009f258). The size stands in about 40 sources,
+  and level files and `battle.txt` know types by number. **You rarely need more:** eight numbers are free, marked "NOT IN USE" in the folder table 80318280: 19, 54, 58, 59, 62, 64, 65, 66. See "A new type" below.
+- **A side's limit is a byte** (800ab4d8, 800ab4e8, 800ab500, 800ab524, 800ab460). 0 means no limit, so leave the LIMITER out for more than 255 men of one side.
+- **Dots of a radar group** (801f5f8c) and the **lights of characters** (800e1f7c) are counted with a byte. More than 255 drawn men can make light fade wrongly (read, not seen).
+
+### A new type of soldier
+
+`building_a_mod.md`, section 7, makes number 19 a second Roman grunt with values of its own, without raising any limit.
+*Tried in the game: 16 men of type 19 lived and walked in level 1.*
+
 ### The chain from level file to screen
 
 Each step is a possible wall. The lowest one decides.
@@ -171,15 +205,15 @@ Each step is a possible wall. The lowest one decides.
 | Side limit | one byte, 255 | 1000 becomes 232 | data; code for more than 255 (800ab4d8, 800ab4e8, 800ab500, 800ab524) |
 | Live limit | checkpoint | refill spawners wait, burst spawners do not | data |
 | Pool size | header word 7 | oldest corpse is reused, else no spawn | data |
-| **Neighbour table** | **170 bodies in the pool**, used or not (0x60 bytes each in a static 0x4000 buffer, 80361d40) | memory behind it is **overwritten** | one pointer, 80358f58+0x4CC, set in 8005dee0 |
-| **Neighbour numbers** | pool of **255** (8-bit, 8005d27c) | with 256 the loop never ends, however few men live: the game hangs | several functions: table entry, 8005d27c, 8005d87c, 8005d9f4 |
-| Neighbours per man | 15 within 5 m | the rest is not pushed apart; packed crowds overlap | table entry and 8003fa74 |
+| **Neighbour table** | **170 bodies in the pool**, used or not (0x60 bytes each in a static 0x4000 buffer, 80361d40) | memory behind it is **overwritten** | `MAX_CHARACTERS` |
+| **Neighbour numbers** | pool of **255** (8-bit, 8005d27c) | with 256 the loop never ends, however few men live: the game hangs | `CharacterIndex` |
+| Neighbours per man | 15 within 5 m | the rest is not pushed apart; packed crowds overlap | `MAX_NEIGHBOURS` |
 | Enemies per man | 5 within 5 m | the others are missing in his list; also anybody more than 3 m higher or lower (8005d87c) | 8003fa74 |
-| Character types per level | 32 pointers, no check (8005b5ac) | overwrites the pool object. The largest shipped level uses 28 (arena X) | struct change |
-| Wide men (over 0.6 m) | 60, no check (80161df4) | overwrites memory | static array 803c1b50 |
-| Burning or gassed men | 170 records, but the counter is a **signed byte**: 128 (801bda40) | the 129th gets a negative index | type of the counter, then the array 803c8678 |
-| Kill-zone links | 170 for all zones together (801d3c24) | write through a null pointer (a single zone with 170 of its own just refuses) | static array 803cac8c |
-| Men a radius query tries to put on its list, kept or not | 170 (8007252c) | read through a null pointer | arrays on the stack of three callers |
+| Character types per level | 32 pointers, no check (8005b5ac) | overwrites the pool object. The largest shipped level uses 28 (arena X) | `MAX_TYPES_IN_LEVEL` |
+| Wide men (over 0.6 m) | 60, no check (80161df4) | overwrites memory | `MAX_WIDE_CHARACTERS` |
+| Burning or gassed men | 170 records, but the counter is a **signed byte**: 128 (801bda40) | the 129th gets a negative index | `MAX_CHARACTERS`; above 170 the counter becomes a `short` |
+| Kill-zone links | 170 for all zones together (801d3c24) | write through a null pointer (a single zone with 170 of its own just refuses) | `MAX_CHARACTERS` |
+| Men a radius query tries to put on its list, kept or not | 170 (8007252c) | read through a null pointer | `MAX_CHARACTERS` |
 | Path searches at once | 10 (800e3000); each waypoint has room for the marks of ten searches only, so this number cannot simply grow | men wait | see `pathfinding_and_collision.md` |
 | Path tests per frame | budget | men react later | data |
 | World | 40 x 40 cells of 16 m; positions are kept within 320 m minus twice the man's radius (80041ecc) | | redesign |
@@ -189,7 +223,17 @@ Each step is a possible wall. The lowest one decides.
 
 ### Memory
 
-One more man needs 0xEA0 = 3,744 bytes for the body, about 180 bytes of lists, and 80 bytes per bone (8003c450). With 35 bones that is about 6.7 KB. 80 more men need roughly half a megabyte. Memory is not the first problem.
+One more man needs 0xEA0 = 3,744 bytes for the body, about 180 bytes of lists, and 80 bytes per bone (8003c450); while he lives, about 1.6 KB more.
+
+**On the console memory is the next wall.** Free after loading level 1, printed by the game itself (OSReport) in Dolphin with the console's 24 MB:
+
+| Bodies in the pool | Free after loading | What happened |
+|---|---|---|
+| 200 | 501 KB | 200 men alive, 187 KB left |
+| 255 | 199 KB | "Out of memory" when the 135th man appeared |
+| 300 | 146 KB before the last step of loading | "Out of memory" while loading |
+
+So level 1 holds roughly 220 men (computed: 5.5 KB for each body, 1.6 KB for each living man). A smaller level holds more. On a PC this wall does not exist.
 
 ### Speed
 
@@ -198,21 +242,20 @@ The sort by x and the neighbour search are cheap in open fields and slow when al
 
 ### Shortest way to a bigger battle
 
-1. In 8005af3c, once: allocate `255 * 0x60` bytes and store the address in the pool object at +0x4CC. On a PC simply give the pool its own array.
-2. Header word 7 to at most **255**.
+1. `MAX_CHARACTERS` in `limits.h` to 255. This also covers fire, kill zones and explosions.
+2. Header word 7 to at most that number.
 3. Checkpoint live limit and LIMITER of the sides, both at most 255.
 4. Raise the path budgets in the checkpoint, or new men stand around longer.
-5. Make the counter in 801bda40 and its readers an int before setting a crowd on fire.
-6. A radius query (explosion) that catches more than 170 men reads through a null pointer: enlarge the list of 800724c8 in its three users.
-7. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
+5. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
+
+A mod that does it in code, without touching the level file, is section 6 of `building_a_mod.md`.
 
 The PC version's own "Army size" option goes past 170 and 255 already: it keeps its own neighbour table with wider numbers (reported by the port project; an early test noted 428 men alive in level 1, not repeated yet).
 
-For a PC version without these walls: replace the 8-bit neighbour numbers by ints, build the neighbour list from the grid cells, and replace the fixed tables (burning, kill zones, radius queries) by lists that grow.
+For a PC version without these walls: make `CharacterIndex` an int, build the neighbour list from the grid cells, and replace the fixed tables (burning, kill zones, radius queries) by lists that grow.
 
 ## 7. Open questions
 
-- A pool above 170 has not been tested here; the steps come from reading.
 - What the scripts of a level do when more men live than planned. Many of them count kills.
 - Which sounds are dropped first in a very large crowd was not followed through the sound code.
 - Word 17 of the spawn point sets a flag of the soldier (Character +0x234, bit 0x04, 80044474); who reads it was not found. Word 23 is handed to the squad when he joins and ignored there (80146550).

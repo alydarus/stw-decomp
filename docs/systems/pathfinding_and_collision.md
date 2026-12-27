@@ -152,7 +152,7 @@ Example: with a fight budget of 5, one search of five steps uses up the frame fo
 | Waypoints in a finished path | 23 between start and goal (80085488) | see the note |
 | Path cache | 341 paths, 1364 points per table | the older table is thrown away, the search runs again |
 | Cells in one radius query | 25, no check (80071c04) | a radius above about 32 m overwrites the stack |
-| Soldiers in one radius query | 170 (8007252c) | read through a null pointer |
+| Soldiers in one radius query | 170 (8007252c), `MAX_CHARACTERS` in `shared/limits.h` | read through a null pointer |
 | Waypoint numbers | signed 16 bit | 32,767 |
 
 Note on long paths: the list is built from the goal back to the start and cut at 23.

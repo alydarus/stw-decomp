@@ -106,12 +106,179 @@ your disc image with the new program in it; open it in Dolphin.
 of the table held the new list, and one fire used it, with 5 to 8 flames alive and at another place each time. Without a memory card and with the
 controller scripted; nobody has played it for longer.
 
+## 6. Raising a limit: 255 soldiers instead of 170
+
+The fixed limits stand in `include/include/shared/limits.h`, each as one number. The table in [`spawning_and_limits.md`](spawning_and_limits.md), section 6, says what
+each one covers, what else has to change and how far it was tried. As an example, the soldiers:
+
+```c
+#define MAX_CHARACTERS 255
+```
+
+That makes room. The level file still asks for its own number of bodies (160 in level 1), and its spawners still fill only their places. So this mod asks for more bodies and calls men
+to the hero until all are in use. Save it as `work/my/many_soldiers.cpp`:
+
+```cpp
+/* more soldiers than the tables of the original had room for */
+#include "include/shared/character.h"
+#include "include/shared/limits.h"
+
+struct SpawnInfo { char p0[0x1c]; int type; };    /* 8005bf10 */
+struct SpawnPoint {    /* Ent_CHARACTER, 80172160 */
+    const void *vtbl;
+    char p4[0x3c - 4];
+    int fixed_body;    /* -1 = any */
+    char p40[0x80 - 0x40];
+    SpawnInfo *info;
+    Character *actor;
+};
+struct Entities { char p0[0xc]; SpawnPoint **list; u32 count; };                                /* the entity manager */
+struct Pool {
+    char p0[8];
+    Character *characters;
+    char pc[POOL_AT(0xa8) - 0xc];
+    void *kinds[85];
+    char p1fc[0x4a8 - 0x1fc];
+    u16 size, live_limit, kept_free, living;
+};
+extern "C" {
+extern const char __vt__13Ent_CHARACTER[];
+extern Entities D_8035b330;
+extern Pool D_80358f58;
+void Ent_CHARACTER_RespawnAt(SpawnPoint *, const V4 *, f32 angle);
+}
+
+/* 80067ad0 asks this for the number of bodies that the level file wants */
+extern "C" int Mod_PoolSize(int wanted) { return MAX_CHARACTERS; }
+
+/* called with the hero once a frame: every other frame one more man around him, until all bodies are in use */
+extern "C" void Mod_CallSoldiers(Character *hero) {
+    static u32 frames, next;
+    Pool *pool = &D_80358f58;
+    pool->live_limit = pool->size;
+    pool->kept_free = 0;
+    hero->health.mode = 2;    /* invulnerable */
+    if (++frames < 300 || frames % 2 || pool->living >= pool->size) return;
+    for (u32 tried = 0; tried < D_8035b330.count; tried++) {
+        SpawnPoint *point = D_8035b330.list[next++ % D_8035b330.count];
+        if (!point || point->vtbl != __vt__13Ent_CHARACTER || point->actor || !point->info || point->fixed_body != -1) continue;
+        if (!pool->kinds[point->info->type]) continue;
+        V4 at = hero->pos;
+        at.x += (int)(next % 13) - 6.0f;
+        at.z += (int)(next % 11) - 5.0f;
+        Ent_CHARACTER_RespawnAt(point, &at, 0.0f);
+        return;
+    }
+}
+```
+
+Two calls. In `src/game/80000000-800fffff/80067ad0_EntityManager_LoadPassOne.cpp`:
+
+```cpp
+extern "C" int Mod_PoolSize(int);
+...
+        x = Mod_PoolSize(s->hdr->body_pool_size);
+```
+
+and in `CameraFollow_GetTargetPoint` (section 4) `Mod_CallSoldiers(sda13_m7708);` behind `n = t->tgt;`. Then
+
+```
+python tools/build_dol.py --add work/my/many_soldiers.cpp
+python tools/put_dol.py original.iso my_game.iso
+```
+
+*Tried in the game (Dolphin with the console's 24 MB, 26 December 2026), numbers read from memory:* with `MAX_CHARACTERS` 200, level 1 ran with **200 men alive** (88 before the mod called them). With 255
+the same level stopped with "Out of memory" at the 135th man: the console has no room for more there. The Roman arena is smaller and ran with **255 men alive**, all of them in the neighbour table.
+For the arena the test replaced the first level in `Frontend_Close` (800ef210). Each run lasted about four minutes with a scripted controller; nobody has played it for longer.
+
+### More than 255
+
+The neighbour table numbers the men with one byte. With 256 the search would never end, so `limits.h` refuses to compile. Widen the number:
+
+```c
+#define MAX_CHARACTERS 400
+typedef unsigned short CharacterIndex;
+#define CHARACTER_INDEX_MAX 0xffff
+```
+
+The table entry grows from 0x60 to 0x70 bytes, the search and its three readers follow (8005d0b8, 8005d27c, 8005d87c, 8005d9f4). The limit of one side stays a byte.
+
+*Tried in the game (Roman arena, 26 December 2026):* **400 men alive**, the highest number in the neighbour table was 399, about 370 of them had all 15 neighbours. The game ran on for the rest of the test.
+
+## 7. A new type of soldier
+
+The game has 85 numbers for types, and eight of them are free: 19, 54, 58, 59, 62, 64, 65, 66 ("NOT IN USE" in the folder table 80318280). So a new type needs no larger tables.
+This source gives number 19 the model, animations and values of the Roman grunt and turns 20 spawn points near the hero into the new type. Change the values after the copy to make him your own.
+
+```cpp
+/* a new type of character under a number that the game does not use: 19, a copy of the Roman grunt (3) */
+#include "include/shared/character.h"
+struct Clips { void *row; const void *lists[3]; };
+struct Row { char bytes[0x1a0]; };
+struct Stats { char bytes[0x84]; };
+struct AttackTable { char bytes[0x98]; };
+struct Pool { char p0[8]; Character *characters; char pc[0xa8 - 0xc]; void *kinds[85]; char p1fc[0x4a8 - 0x1fc]; u16 size, live_limit, kept_free, living; };
+struct SpawnInfo { char p0[0x1c]; int type; };
+struct SpawnPoint { const void *vtbl; char p4[0x3c - 4]; int fixed_body; char p40[0x80 - 0x40]; SpawnInfo *info; Character *actor; };
+struct Entities { char p0[0xc]; SpawnPoint **list; u32 count; };
+extern "C" {
+extern char D_80318280[85][64];    /* folder of the models */
+extern char D_803197c0[85][64];    /* first letters of the files */
+extern Clips D_80336fc8[85];       /* animations */
+extern Row D_803cce48[85];
+extern Stats D_803c2e54[87];       /* values of BATTLE.TXT */
+extern AttackTable D_803a314c[85];
+extern const char __vt__13Ent_CHARACTER[];
+extern Entities D_8035b330;
+extern Pool D_80358f58;
+u16 battle_damage_table_damage(int type, int attack);
+int battle_damage_table_impact(int type, int attack);
+int battle_damage_table_deny(int type, int attack);
+void fn_8005adbc(int type, int attack, u16 damage, int impact, int denied);
+void ActiveCharacters_AddKind(Pool *, u32 type, int count);
+void Ent_CHARACTER_RespawnAt(SpawnPoint *, const V4 *, f32);
+}
+enum { NEW_TYPE = 19, LIKE = 3 };
+/* 80067ad0 calls this when the types of the level are loaded: the files of the grunt are there only in a level that has him */
+extern "C" void Mod_NewType(void) {
+    int i;
+    if (!D_80358f58.kinds[LIKE]) return;
+    for (i = 0; i < 64; i++) { D_80318280[NEW_TYPE][i] = D_80318280[LIKE][i]; D_803197c0[NEW_TYPE][i] = D_803197c0[LIKE][i]; }
+    for (i = 0; i < 3; i++) D_80336fc8[NEW_TYPE].lists[i] = D_80336fc8[LIKE].lists[i];
+    D_803cce48[NEW_TYPE] = D_803cce48[LIKE];
+    D_803c2e54[NEW_TYPE] = D_803c2e54[LIKE];
+    D_803a314c[NEW_TYPE] = D_803a314c[LIKE];
+    for (i = 0x31; i < 0x31 + 57; i++)
+        fn_8005adbc(NEW_TYPE, i, battle_damage_table_damage(LIKE, i), battle_damage_table_impact(LIKE, i), battle_damage_table_deny(LIKE, i));
+    ActiveCharacters_AddKind(&D_80358f58, NEW_TYPE, 20);
+}
+extern "C" void Mod_CallNewType(Character *hero) {
+    static u32 frames, made, next;
+    hero->health.mode = 2;
+    if (++frames < 300 || frames % 10 || made >= 20) return;
+    for (u32 tried = 0; tried < D_8035b330.count; tried++) {
+        SpawnPoint *point = D_8035b330.list[next++ % D_8035b330.count];
+        if (!point || point->vtbl != __vt__13Ent_CHARACTER || point->actor || !point->info || point->fixed_body != -1 || point->info->type != LIKE) continue;
+        point->info->type = NEW_TYPE;
+        V4 at = hero->pos; at.x += (int)(made % 5) * 1.5f - 3.0f; at.z += 4.0f + made / 5 * 1.5f;
+        Ent_CHARACTER_RespawnAt(point, &at, 3.14f);
+        made++;
+        return;
+    }
+}
+```
+
+The calls: in `80067ad0_EntityManager_LoadPassOne.cpp`, `Mod_NewType();` behind the line `ActiveCharacters_AddKind(D_80358f58, 0x16, MAX_CHARACTERS);`; in `CameraFollow_GetTargetPoint`,
+`Mod_CallNewType(sda13_m7708);` as in section 4. In `800ab310_Alliance_GetGroupForType.c` add `case 0x13:` to the line of the Romans (`case 0x2: case 0x3: ...`), which gives the type its side.
+
+*Tried in the game (Dolphin, level 1, 26 December 2026):* 16 men of type 19 lived at once, stood and walked like the grunts, with 100 health and on the side of the Romans.
+Sounds, names in the health bar and falling weapons of the new type were not checked; more tables than these know types by number (search for `0x55`).
+
 ## Good to know
 
 - **What can grow:** functions, texts, and every table and variable that a source defines. All references follow. `python tools/build_dol.py --report` says how
   much still comes from your `main.dol`. A variable declared only `extern`, with no source that defines it, cannot grow.
-- **Limits that are plain numbers in the sources now:** 2,500 free memory blocks (80268ac0), 85 character types (80060cec to 80060d4c, 801f6cac), 1,024 updated
-  entities per frame (800670c0). Enlarging the array is one half; the code that counts to the old number is the other. *Not tried in the game.*
+- **Limits** are numbers in `include/include/shared/limits.h`, see section 6. A limit that is not there: enlarging the array is one half; the code that counts to the old number is the other.
 - **A class table** comes with the source of the function that its class declares first, usually the destructor. To give a class a function
   for a slot, declare it there and define it.
 - **After `git pull`** run `python tools/build_dol.py --fresh`. It takes the sources as they are for the original, so put your changes away first

@@ -147,7 +147,7 @@ World effects (801ab554):
 | Falling objects | 80455130, 8028527c | own small pool | things that fall during a power |
 | Area attack wave | 8038d6b8, 800dd888 | - | shield bash |
 | Bombs and volleys | 803d5988, 801f70a0 and 801f7104 | - | Sejanus, Ladon |
-| Burning and gassed list | 803c8678 | 170 entries, but the counter is a signed byte (note in `LIMITS.md` of the port) | damage over time |
+| Burning and gassed list | 803c8678 | 170 entries, but the counter is a signed byte (`MAX_CHARACTERS` and `BurnCount` in `shared/limits.h`) | damage over time |
 
 ### 2.6 Explosions
 
@@ -262,7 +262,7 @@ old SAMPLES.DAT is in the pack. Without the file the game computes the paths its
 
 | What | Limit | What happens above it |
 |---|---|---|
-| Handles of the lower layer | 500 | the effect does not start (-1) |
+| Handles of the lower layer | 500, `MAX_EFFECT_HANDLES` in `shared/limits.h` | the effect does not start (-1) |
 | Pool size | as in the files. One byte (255) for torch, impact, flash, bloodgush, flamethrower, deathfog, shrine, breath, snort, magic dust, hydrafire; more in dust and sparks (two bytes) | the number is cut to 8 bits: 260 becomes 4 |
 | Page of one kind | 16 sprites | - |
 | Particles of the level emitters | 16 per unit of `samples` in total. An emitter takes (n + 15) / 16 units, n = about rate x lifetime (801a584c) | the emitter does not start; one unit always stays unused, because the test is "used + needed < size" |

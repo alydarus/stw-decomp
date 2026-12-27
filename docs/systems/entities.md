@@ -417,7 +417,7 @@ A loader that makes nothing leaves the number empty. Do not trigger such a numbe
 | Entity numbers | up to 65,535 (16 bits), the 200 extra places included | not tested; number 65,536 becomes 0, which nobody can trigger |
 | Entities made while playing | 200 | `EntityManager_add_dynamic` returns 0 |
 | Waiting triggers | 1,999 | not tested; with the 2000th the ring looks empty and **all** waiting triggers are lost (80066ff4) |
-| Entities on the per-frame list at one time | copied to 8035f280; at most 1,050 fit, because the next known object is at 803602e8 (probably 1,000 were meant, inferred) | not tested, the memory behind it is overwritten |
+| Entities on the per-frame list at one time | copied to 8035f280; at most 1,050 fit, because the next known object is at 803602e8 (probably 1,000 were meant, inferred). `MAX_UPDATED_ENTITIES` in `shared/limits.h` makes it larger | not tested, the memory behind it is overwritten |
 | State in a checkpoint | 0x640 bytes, about 1 or 2 per writer | counted but not tested (8006a64c): overwrites the stack, at a scene change the memory behind the block |
 | Targets of a multi-manager / radar | 26 | fixed room in the record; the multi-manager's loader trusts the count (80269a2c) and would read on behind the record |
 | Entities of a key sequence | 10 | the same (8026ce94) |
