@@ -41,7 +41,7 @@ struct Ent_DESTRUCTABLE : HittableObject {
     virtual void TakeDamage();                        /* +148 8022ab4c */
     virtual u8 TakeHit(void *, u8, u8);               /* +14c 8022abb8 */
     virtual int IsPassable();                         /* +150 8022aa3c */
-    virtual int OnCharacterContact();                 /* +154 8022aa94 */
+    virtual int OnCharacterContact(const Character *, f32);/* +154 8022aa94 */
     virtual int IsAttackTarget();                     /* +158 8022b6d8 */
     virtual struct Ent_DESTRUCTABLE *AsDestructable();/* +160 8022b6e0 */
     char p3c[0x6c - 0x3c];

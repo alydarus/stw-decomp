@@ -8,7 +8,7 @@ extern "C" unsigned char Entity_is_enabled_with_parents(Ent_DESTRUCTABLE *);
 extern "C" void Entity_set_enabled(Ent_DESTRUCTABLE *, int);
 extern "C" void Ent_DESTRUCTABLE_EnableCollision(Ent_DESTRUCTABLE *);
 extern "C" void Ent_DESTRUCTABLE_DisableCollision(Ent_DESTRUCTABLE *);
-void Ent_DESTRUCTABLE_Start(Ent_DESTRUCTABLE *self) {
+extern "C" void Start__16Ent_DESTRUCTABLEFv(Ent_DESTRUCTABLE *self) {
     self->health = sda13_m64a0[self->setup.kind].health;
     const float *delay = &sda13_m64a0[self->setup.kind].break_delay;
     self->break_delay = *delay;
