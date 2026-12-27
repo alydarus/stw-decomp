@@ -96,7 +96,7 @@ It does **not** wait at the live limit of the checkpoint, it only needs a free b
 | Entities | header word 5 | up to 21,121 (level 12) |
 | Live limit, kept free | CHECKPOINT words 15, 16; 0 = whole pool | 100 to 170; 10, once 15, 20 and 59 |
 | Path budgets | CHECKPOINT words 17 to 19 | see `pathfinding_and_collision.md` |
-| Side limit | LIMITER word 14 side, word 15 number | 8 to 255; 1000 is read as **232**; 256 would be read as 0 = no limit |
+| Side limit | LIMITER word 14 side, word 15 number | 8 to 255; 1000 is read as **232**; 256 would be read as 0 = no limit. With `MAX_CHARACTERS` above 255 up to 65,535 (read, 8026b77c) |
 | Squads | type 37 record | |
 
 ### Spawner record (type 7, 80269904)
@@ -168,27 +168,28 @@ the tables follow. With the original numbers the program is byte for byte that o
 
 | Limit | Constant | Original | What else has to change | Highest value tried in the game |
 |---|---|---|---|---|
-| Soldiers (pool) in all tables made for them: neighbours, burning and gassed, kill zones, radius query | `MAX_CHARACTERS` | 170 | the pool itself: header word 7 of the level; live limit of the checkpoint; LIMITER. Above 255 also `CharacterIndex` (next row) | 400. 200 alive in level 1; 255 and 400 alive in the Roman arena; at 255 also 254 men on fire at once and a radius query that found 255. Kill zones: not tried |
-| Number of a soldier in the neighbour table | `CharacterIndex`, `CHARACTER_INDEX_MAX` | one byte, 255 | for more than 255: `unsigned short` and `0xffff`; nothing else in the search | 16 bits: 400 men alive, highest number in the table 399 |
+| Soldiers (pool) in all tables made for them: neighbours, burning and gassed, kill zones, radius query | `MAX_CHARACTERS` | 170 | the pool itself: header word 7 of the level; live limit of the checkpoint; LIMITER. Above 255 the next three rows follow by themselves | 600, with 421 alive in the Roman arena. 200 alive in level 1; 255 and 400 alive in the Roman arena; at 255 also 254 men on fire at once and a radius query that found 255. Kill zones: not tried |
+| Number of a soldier in the neighbour table | `CharacterIndex`, `CHARACTER_INDEX_MAX` | one byte, 255 | nothing: 16 bits as soon as `MAX_CHARACTERS` is above 255 | 16 bits: 421 men alive in a pool of 600, highest number in the table 599 |
+| Limit of one side (LIMITER, 800ab4d8 to 800ab524) | `SideLimit`, `SIDE_LIMIT_MAX` | one byte, 255 | nothing: 16 bits as soon as `MAX_CHARACTERS` is above 255. The number of the living was a short already | 16 bits: limit 300 stopped at 300 men of one side, then limit 420 at 420. The limit was set by the test's own code (800ab4d8), not by a LIMITER of a level file |
+| Lit characters looked at in one frame (800e1f7c, 800e21d8) | `LitCharacterCount` | one byte, 255 | nothing: 16 bits as soon as `MAX_CHARACTERS` is above 255 | 16 bits: counter seen at 273 with 421 men alive |
 | Neighbours remembered per man | `MAX_NEIGHBOURS` | 15 | nothing (at most 255) | not tried |
 | Wide men (over 0.6 m) | `MAX_WIDE_CHARACTERS` | 60 | nothing up to 255; the count is a byte | 120, with 100 men on the list |
 | Character types in one level | `MAX_TYPES_IN_LEVEL` | 32 | nothing, but at most 85: tables filled by 80060cec to 80060d4c | 48, with 40 on the list (common types loaded several times) |
 | Entities updated in one frame | `MAX_UPDATED_ENTITIES` | 1,024 | nothing | 4,096, with 3,008 on the list (empty entries of a test) |
 | Free blocks of the memory manager | `MAX_FREE_BLOCKS` | 2,500 | nothing | 5,000, with 3,540 in use |
+| Triggers waiting at once (80066ff4) | `MAX_WAITING_TRIGGERS` | 2,000 places, 1,999 can wait | nothing | 8,000, with 5,000 put in at once; all 5,000 arrived, each once |
 | Effects of the lower layer at once | `MAX_EFFECT_HANDLES` | 500 | the pool of each kind, see `effects.md` section 6; several of them count with a byte | 1,000, with 662 running at once (fires and pickup glows from larger pools) |
 
-How the values were tried: Dolphin, 26 December 2026, level 1 and the Roman arena, no memory card, scripted controller, one or two minutes of play per run; numbers read from memory pictures. Nobody has
+How the values were tried: Dolphin, 26 and 27 December 2026, level 1 and the Roman arena, no memory card, scripted controller, one or two minutes of play per run; numbers read from memory pictures. Nobody has
 played it for longer, and other levels were not tried.
 
 The original counter of the burning men was tried too: with the original limits and 169 men set on fire the counter stood at **-87** (a signed byte). By the code, further records then go in front of the table.
 
 **Limits that are not one number**
 
-- **Waiting triggers, 2,000** (80066ff4). The ring stands in the middle of the entity manager. A larger one moves everything from +0x3ec8 on, and about 45 sources name places behind it.
 - **85 types of characters.** The numbers above the last type have a meaning: 85 = DEFAULTS, 86 = Beowulf's parts 2 and 3 (`game_enums.h`), 87 = no type (8009f258). The size stands in about 40 sources,
   and level files and `battle.txt` know types by number. **You rarely need more:** eight numbers are free, marked "NOT IN USE" in the folder table 80318280: 19, 54, 58, 59, 62, 64, 65, 66. See "A new type" below.
-- **A side's limit is a byte** (800ab4d8, 800ab4e8, 800ab500, 800ab524, 800ab460). 0 means no limit, so leave the LIMITER out for more than 255 men of one side.
-- **Dots of a radar group** (801f5f8c) and the **lights of characters** (800e1f7c) are counted with a byte. More than 255 drawn men can make light fade wrongly (read, not seen).
+- **Dots of a radar group** (801f5f8c) are counted with a byte, but that is not the wall: a group has room for 26 (801f5d7c) and the radar for 26 dots (801f6194).
 
 ### A new type of soldier
 
@@ -202,11 +203,11 @@ Each step is a possible wall. The lowest one decides.
 | Step | Limit | What happens beyond it | Effort to raise |
 |---|---|---|---|
 | Spawner places | its word 14 | no spawn | data |
-| Side limit | one byte, 255 | 1000 becomes 232 | data; code for more than 255 (800ab4d8, 800ab4e8, 800ab500, 800ab524) |
+| Side limit | one byte, 255 | 1000 becomes 232 | data; for more than 255 `MAX_CHARACTERS` (`SideLimit` follows) |
 | Live limit | checkpoint | refill spawners wait, burst spawners do not | data |
 | Pool size | header word 7 | oldest corpse is reused, else no spawn | data |
 | **Neighbour table** | **170 bodies in the pool**, used or not (0x60 bytes each in a static 0x4000 buffer, 80361d40) | memory behind it is **overwritten** | `MAX_CHARACTERS` |
-| **Neighbour numbers** | pool of **255** (8-bit, 8005d27c) | with 256 the loop never ends, however few men live: the game hangs | `CharacterIndex` |
+| **Neighbour numbers** | pool of **255** (8-bit, 8005d27c) | with 256 the loop never ends, however few men live: the game hangs | `MAX_CHARACTERS` (`CharacterIndex` follows) |
 | Neighbours per man | 15 within 5 m | the rest is not pushed apart; packed crowds overlap | `MAX_NEIGHBOURS` |
 | Enemies per man | 5 within 5 m | the others are missing in his list; also anybody more than 3 m higher or lower (8005d87c) | 8003fa74 |
 | Character types per level | 32 pointers, no check (8005b5ac) | overwrites the pool object. The largest shipped level uses 28 (arena X) | `MAX_TYPES_IN_LEVEL` |
@@ -217,7 +218,7 @@ Each step is a possible wall. The lowest one decides.
 | Path searches at once | 10 (800e3000); each waypoint has room for the marks of ten searches only, so this number cannot simply grow | men wait | see `pathfinding_and_collision.md` |
 | Path tests per frame | budget | men react later | data |
 | World | 40 x 40 cells of 16 m; positions are kept within 320 m minus twice the man's radius (80041ecc) | | redesign |
-| Trigger queue | 1,999, no check | with the 2000th all waiting triggers are lost | static array |
+| Trigger queue | 1,999, no check | with the 2000th all waiting triggers are lost | `MAX_WAITING_TRIGGERS` |
 | Drawing | no limit, no list; five meshes by distance | only time | - |
 | Sound | 24 channels in 3D, 4 in 2D, 2 + 1 streams, 1 music (801580e0) | sounds compete by priority minus distance times a fall-off value of the sound (8015e46c); the weaker ones are not heard (inferred) | 801580e0 |
 
@@ -242,9 +243,9 @@ The sort by x and the neighbour search are cheap in open fields and slow when al
 
 ### Shortest way to a bigger battle
 
-1. `MAX_CHARACTERS` in `limits.h` to 255. This also covers fire, kill zones and explosions.
+1. `MAX_CHARACTERS` in `limits.h` to the number of bodies you want. This also covers fire, kill zones and explosions.
 2. Header word 7 to at most that number.
-3. Checkpoint live limit and LIMITER of the sides, both at most 255.
+3. Checkpoint live limit and LIMITER of the sides.
 4. Raise the path budgets in the checkpoint, or new men stand around longer.
 5. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
 

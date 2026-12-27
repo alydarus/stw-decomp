@@ -193,17 +193,17 @@ For the arena the test replaced the first level in `Frontend_Close` (800ef210). 
 
 ### More than 255
 
-The neighbour table numbers the men with one byte. With 256 the search would never end, so `limits.h` refuses to compile. Widen the number:
+The neighbour table numbers the men with one byte, and the limit of one side (LIMITER) is a byte too. Both become 16 bits by themselves (`CharacterIndex`, `SideLimit` in `limits.h`):
 
 ```c
-#define MAX_CHARACTERS 400
-typedef unsigned short CharacterIndex;
-#define CHARACTER_INDEX_MAX 0xffff
+#define MAX_CHARACTERS 600
 ```
 
-The table entry grows from 0x60 to 0x70 bytes, the search and its three readers follow (8005d0b8, 8005d27c, 8005d87c, 8005d9f4). The limit of one side stays a byte.
+The table entry grows from 0x60 to 0x70 bytes, the search and its three readers follow (8005d0b8, 8005d27c, 8005d87c, 8005d9f4).
 
 *Tried in the game (Roman arena, 26 December 2026):* **400 men alive**, the highest number in the neighbour table was 399, about 370 of them had all 15 neighbours. The game ran on for the rest of the test.
+*Tried on 27 December 2026 (same arena, the console's 24 MB):* a pool of 600 with **420 men of one side** and the hero alive at once. The limit of that side was set to 300 first: the count stopped at 300; set to 420, it stopped at 420.
+About 4.5 MB of memory were still free.
 
 ## 7. A new type of soldier
 
