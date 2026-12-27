@@ -4,7 +4,7 @@
 extern void *sda13_m6a54;
 void SpriteEffectsManager_RemoveEffect(void *, s32 *);
 void FxHandle_stop(void *);
-void Ent_SAMPLED_EFFECT_reset(Ent_SAMPLED_EFFECT *t) {
+void reset__18Ent_SAMPLED_EFFECTFi(Ent_SAMPLED_EFFECT *t) {
     if (t->handle != -1) {
         SpriteEffectsManager_RemoveEffect(sda13_m6a54, &t->handle);
         t->handle = -1;

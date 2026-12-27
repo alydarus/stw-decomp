@@ -63,7 +63,7 @@ struct T_80202dd4 {
     f32 x8[8];
 };
 
-extern "C" void PlasmaPattern3_PlaceBolts(T_80202dd4 *self, f32 *out, E_80202dd4 *arr, u8 n) {
+extern "C" void PlaceBolts__14PlasmaPattern3FPfP4BoltUc(T_80202dd4 *self, f32 *out, E_80202dd4 *arr, u8 n) {
     *out = 0.01f;
     for (int i = 0; i < n; i++) {
         if (arr[i].x4c >= 0) {

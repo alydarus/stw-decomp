@@ -35,16 +35,43 @@ enum { ARRAY_HEADER = 0x10 };    /* room new[] takes in front of an array with c
 struct ModelTint { char p[0x48]; ModelTint(); };
 struct PlasmaBolt { char p[0x54]; PlasmaBolt(); };
 struct Vec4 { char p[0x10]; Vec4(); };
-struct VB { virtual void f(); VB() {} };
-struct D1_8033774c : VB { char p[8]; virtual void f(); D1_8033774c() {} };
-struct D2_8033773c : VB { char p[12]; virtual void f(); D2_8033773c() {} };
-struct D3 : VB { char p[40]; virtual void f(); D3() {} };
-struct D4 : VB { char p[36]; virtual void f(); D4() {} };
-struct D5 : VB { virtual void f(); D5() {} };
-struct D6 : VB { char p[8]; virtual void f(); D6() {} };
-struct D7 : VB { virtual void f(); D7() {} };
-struct D8 : VB { char p[40]; virtual void f(); D8() {} };
-struct D9 : VB { char p[4]; virtual void f(); D9() {} };
+#include "include/shared/plasma_pattern.h"
+struct StabPowerPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[8]; StabPowerPattern() {} };
+struct ShieldBoltPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[12]; ShieldBoltPattern() {} };
+struct RadiusPowerPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[40]; RadiusPowerPattern() {} };
+struct PlasmaPattern3 : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[36]; PlasmaPattern3() {} };
+struct BeamPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    BeamPattern() {} };
+struct ElectrocutedPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[8]; ElectrocutedPattern() {} };
+struct SwarmLinkPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    SwarmLinkPattern() {} };
+struct PlasmaPattern7 : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[40]; PlasmaPattern7() {} };
+struct MedusaHairPattern : PlasmaPattern {
+    virtual int Update(Bolt *bolts, u8 count);
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);
+    char p[4]; MedusaHairPattern() {} };
 static inline ModelTint *newarr(u32 c) { return (ModelTint *)new (D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4) ModelTint[c]; }
 struct P {
     u32 n; u32 m; int x8; ModelTint *p;
@@ -60,7 +87,7 @@ struct Plasma {
     int x10;
     PlasmaBolt a[8];
     B1 x2b4;
-    D1_8033774c d1; D2_8033773c d2; D3 d3; D4 d4; D5 d5; D6 d6; D7 d7; D8 d8; D9 d9;
+    StabPowerPattern d1; ShieldBoltPattern d2; RadiusPowerPattern d3; PlasmaPattern3 d4; BeamPattern d5; ElectrocutedPattern d6; SwarmLinkPattern d7; PlasmaPattern7 d8; MedusaHairPattern d9;
     Vec4 b[8];
     Vec4 c[8];
     Vec4 d[8];

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" void Character_Freeze(Character *, bool);
 extern "C" void Character_Unfreeze(Character *);
 struct Entity;
-extern "C" void Character_Trigger(Character *c, Entity *) {
+extern "C" void Trigger__9CharacterFP15EntityInterface(Character *c, Entity *) {
     if (!c->flags234.b6) Character_Freeze(c, true);
     else Character_Unfreeze(c);
 }

@@ -57,6 +57,10 @@ struct Ob { virtual void d0(); virtual void d1(); virtual void d2(); virtual voi
 /* Names: Projectile and Emitter of 801bb320 */
 #include "include/sound.h"
 #include "include/shared/identity_matrix.h"
+/* the base of the emitters of arrows, knives and axes; class table 8032f998, all 0 */
+struct ProjectileEmitter {
+    virtual void Move() = 0;
+};
 struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; Ob *owner; Ob *unit; char p48[4]; FxHandle sound;
     char p5c[0x64 - 0x5c]; struct { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } flags; char p65[3]; int state; char p6c[4]; int effect; signed char light; };
 struct E { char p[8]; M m; };
@@ -117,17 +121,21 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-extern "C" void Arrows_Move(O *o) {
+class ArrowEmitter : public ProjectileEmitter {    /* its class table, 8032fa14, is written with this source */
+public:
+    virtual void Move();                                                                          /* 801af14c */
+};
+void ArrowEmitter::Move() {
     float dt = D_80360434.step;
-    float g = 0.5f * o->gravity;
+    float g = 0.5f * ((O *)this)->gravity;
     float dy, dv;
     P *p;
     dy = dt * (g * dt);
-    dv = o->gravity * dt;
+    dv = ((O *)this)->gravity * dt;
     M m = ((const M &)IdentityMatrix());
-    p = o->list;
-    o->used = 0;
-    o->second_pool->used = 0;
+    p = ((O *)this)->list;
+    ((O *)this)->used = 0;
+    ((O *)this)->second_pool->used = 0;
     for (; p; p = p->next) {
         if (p->state == 0) {
             p->prev_x = p->x;
@@ -167,7 +175,7 @@ extern "C" void Arrows_Move(O *o) {
                 q.x = qx;
                 q.z = qz;
                 q.y = qy;
-                ProjectileEmitter_AimAtPoint(o, &q, p, &r, k);
+                ProjectileEmitter_AimAtPoint((O *)this, &q, p, &r, k);
             }
             p->vx = r.x;
             p->vy = r.y;
@@ -213,17 +221,17 @@ extern "C" void Arrows_Move(O *o) {
             tb->light_w = p->w;
         }
         if (p->flags.b1) {
-            Q *q = o->second_pool;
+            Q *q = ((O *)this)->second_pool;
             if (q->used < q->count) {
                 q->sprites[q->used].m = m;
-                o->second_pool->used++;
+                ((O *)this)->second_pool->used++;
             }
         } else {
-            o->sprites[o->used].m = m;
-            o->used++;
+            ((O *)this)->sprites[((O *)this)->used].m = m;
+            ((O *)this)->used++;
         }
         if (p->sound.def) FxHandle_update(&p->sound, p);
     }
-    Arrows_UpdateTrails(o->trails, o->list, o->gravity);
-    ProjectileEmitter_UpdateCollisions(o, 1);
+    Arrows_UpdateTrails(((O *)this)->trails, ((O *)this)->list, ((O *)this)->gravity);
+    ProjectileEmitter_UpdateCollisions((O *)this, 1);
 }

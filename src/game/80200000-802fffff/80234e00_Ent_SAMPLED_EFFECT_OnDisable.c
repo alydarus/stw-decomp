@@ -5,7 +5,7 @@
 extern void *sda13_m6a54;
 void SpriteEffectsManager_StopEffect(char *a, s32 *b, s32 c);
 void FxHandle_stop(void *a);
-void Ent_SAMPLED_EFFECT_OnDisable(Ent_SAMPLED_EFFECT *p) {
+void OnDisable__18Ent_SAMPLED_EFFECTFi(Ent_SAMPLED_EFFECT *p) {
     if (p->handle != -1) {
         SpriteEffectsManager_StopEffect((char *)sda13_m6a54, &p->handle, 1);
         p->handle = -1;

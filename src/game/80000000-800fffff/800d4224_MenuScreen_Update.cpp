@@ -158,7 +158,7 @@ struct MenuScreen {
         }
     }
 };
-extern "C" void MenuScreen_Update(MenuScreen *screen) {
+extern "C" void Update__4MenuFv(MenuScreen *screen) {
     int pad = FirstPad();
     u8 up = UpPressed(pad);
     u8 down = DownPressed(pad);

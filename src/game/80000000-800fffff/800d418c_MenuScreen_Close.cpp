@@ -19,7 +19,7 @@ struct O {
     Obj **items;
     u8 count;
 };
-extern "C" void MenuScreen_Close(O *o) {
+extern "C" void Close__4MenuFv(O *o) {
     for (u8 i = 0; i < o->count; i++)
         o->items[i]->v1();
 

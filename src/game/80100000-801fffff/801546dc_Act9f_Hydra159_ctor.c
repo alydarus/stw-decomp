@@ -39,7 +39,7 @@ typedef struct {
     int x48;
 } O;
 typedef struct { struct Bits8 b; } OB;
-extern char D_80311958[], D_803239c0[], D_803af484[], D_80448bc0[];
+extern char D_80311958[], __vt__14Act9f_Hydra159[], D_803af484[], D_80448bc0[];
 extern struct { f32 x, y, z; } D_803a8a1c;
 extern f32 sda_m7e24;
 extern G *sda_m7708;
@@ -63,7 +63,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 4, 27, 27);
     o->base.owner = a;
     o->base.id = 0x9f;
-    o->base.vtbl = D_803239c0;
+    o->base.vtbl = __vt__14Act9f_Hydra159;
     a->state30c.b0 = one;
     a->flags308.b2 = z;
     ((OB *)o)->b.b2 = z;

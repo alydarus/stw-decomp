@@ -56,7 +56,7 @@ struct Act {
     char p3b[0x70 - 0x3b];
     f32 timer;
 };
-extern "C" char D_803316fc[];
+extern "C" char __vt__19Act2c_SSSweepAttack[];
 extern "C" Act *__ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(Act *, Fighter *, int, void *, void *);
 extern "C" void SlowMotion_begin(f32 *);
 extern "C" void PowerMeter_lock_and_clear(FighterState *);
@@ -70,7 +70,7 @@ extern "C" Act *__ct__19Act2c_SSSweepAttackFP9Characterf(Act *o, Fighter *e, f32
 {
     __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(o, e, 0x2c, 0, 0);
     SlowMotion_begin(&o->timer);
-    o->vtbl = D_803316fc;
+    o->vtbl = __vt__19Act2c_SSSweepAttack;
     e->state30c.b1 = 1;
     e->flags235.b5 = 0;
     PowerMeter_lock_and_clear(e->control);

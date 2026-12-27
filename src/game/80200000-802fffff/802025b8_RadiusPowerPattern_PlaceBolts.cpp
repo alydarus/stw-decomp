@@ -108,7 +108,7 @@ static inline void WeaponPoints(Character *c, V4 *out)
         WeaponVolume_world_points(&c->weapon_kind, kind, out, BoneMatrix(c, D_80351b98[kind]));
 }
 
-extern "C" void RadiusPowerPattern_PlaceBolts(O_802025b8 *o, f32 *out, Ent_802025b8 *arr, u8 n)
+extern "C" void PlaceBolts__18RadiusPowerPatternFPfP4BoltUc(O_802025b8 *o, f32 *out, Ent_802025b8 *arr, u8 n)
 {
     V4 pts[4];
     int i;

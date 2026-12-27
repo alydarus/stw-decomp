@@ -12,8 +12,8 @@ extern char __vt__13MenuScrollBox[];    /* a list box */
 extern char __vt__10MenuButton[];    /* a text */
 extern char __vt__10MenuChoice[];    /* a choice */
 extern char __vt__10MenuSlider[];    /* a volume */
-extern char D_8031c26c[];    /* Menu */
-extern char D_8031c258[];    /* the screen that moves the picture */
+extern char __vt__4Menu[];    /* Menu */
+extern char __vt__18ScreenPositionMenu[];    /* the screen that moves the picture */
 extern char D_8038b774[];
 extern void Memory_Free(void *);                      /* operator delete */
 extern void IntArray_Free(MenuLines *);
@@ -28,14 +28,14 @@ static inline void DeleteItem(MenuItem *item, char *vtable) {
 }
 static inline void DeleteMenu(Menu *screen) {
     if (screen != 0) {
-        screen->vtable = D_8031c26c;
+        screen->vtable = __vt__4Menu;
         Memory_Free(screen);
     }
 }
 static inline void DeletePositionMenu(Menu *screen) {
     if (screen != 0) {
-        screen->vtable = D_8031c258;
-        if (screen != 0) screen->vtable = D_8031c26c;
+        screen->vtable = __vt__18ScreenPositionMenu;
+        if (screen != 0) screen->vtable = __vt__4Menu;
         Memory_Free(screen);
     }
 }

@@ -19,6 +19,10 @@ struct M {
 /* Names: Projectile and Emitter of 801bb320 */
 #include "include/sound.h"
 #include "include/shared/identity_matrix.h"
+/* the base of the emitters of arrows, knives and axes; class table 8032f998, all 0 */
+struct ProjectileEmitter {
+    virtual void Move() = 0;
+};
 struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; char p40[0x4c - 0x40]; FxHandle sound; };
 struct E { char p[8]; M m; };
 struct O { char p[8]; int used; E *sprites; char p10[8]; P *list; char p1c[0xc]; float gravity; };
@@ -70,17 +74,21 @@ static inline int rndi(f32 q) {
 static inline f32 wrap(f32 v, f32 p) {
     return v - p * (f32)rndi(v / p);
 }
-extern "C" void Knives_Move(O *o) {
+class Knives : public ProjectileEmitter {    /* its class table, 8032f9fc, is written with this source */
+public:
+    virtual void Move();                                                                          /* 801afbb8 */
+};
+void Knives::Move() {
     float dt = D_80360434.step;
-    float g = 0.5f * o->gravity;
+    float g = 0.5f * ((O *)this)->gravity;
     float sp, dy, dv;
     P *p;
     dy = dt * (g * dt);
-    dv = o->gravity * dt;
+    dv = ((O *)this)->gravity * dt;
     M m = ((const M &)IdentityMatrix());
     sp = 25.132742f * dt;
-    p = o->list;
-    o->used = 0;
+    p = ((O *)this)->list;
+    ((O *)this)->used = 0;
     for (; p; p = p->next) {
         p->prev_x = p->x;
         p->prev_y = p->y;
@@ -120,9 +128,9 @@ extern "C" void Knives_Move(O *o) {
             m.m[1][3] = p->y;
             m.m[2][3] = p->z;
         }
-        o->sprites[o->used].m = m;
-        o->used++;
+        ((O *)this)->sprites[((O *)this)->used].m = m;
+        ((O *)this)->used++;
         if (p->sound.def) FxHandle_update(&p->sound, p);
     }
-    ProjectileEmitter_UpdateCollisions(o, 1);
+    ProjectileEmitter_UpdateCollisions((O *)this, 1);
 }

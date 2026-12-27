@@ -73,7 +73,7 @@ inline static void bone(Character *o, f32 *mm)
     ShieldVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351c88[k]));
 }
 
-void ShieldBoltPattern_PlaceBolts(G *g, f32 *out, E *arr, u8 n)
+void PlaceBolts__17ShieldBoltPatternFPfP4BoltUc(G *g, f32 *out, E *arr, u8 n)
 {
   f32 u[20];
   int i;

@@ -32,7 +32,7 @@ struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; u8 flag
 struct Pattern_32c { int x0; Character *owner; u8 delay; };
 extern "C" int D_8033768c[];
 extern "C" { f32 sda_m7cb8 = 0.3f; }
-extern "C" void ElectrocutedPattern_PlaceBolts(Pattern_32c *self, f32 *width, Bolt *bolts, u8 count) {
+extern "C" void PlaceBolts__19ElectrocutedPatternFPfP4BoltUc(Pattern_32c *self, f32 *width, Bolt *bolts, u8 count) {
     *width = 0.2f;
     for (int i = 0; i < count; i++) {
         if (bolts[i].frames >= 0) {

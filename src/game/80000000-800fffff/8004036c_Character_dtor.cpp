@@ -1,6 +1,8 @@
 /* 8004036c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9CharacterFv */
 //CPP
 #include "match/ctx.h"
+#define ENTITY_DTOR_IN_PLACE
+#include "include/shared/entity_chain.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
@@ -24,23 +26,6 @@ struct Targets { int x0; VecB x4; };
 struct TargetSet : Targets { char pc[0xd8]; ~TargetSet() {} };
 struct Score { char p0[0x38]; Combo x38; };
 struct Progress { char p0[0xd0]; Score xd0; };
-/* vtable 0x80316cf0 */
-struct EntityInterface {
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
-    virtual ~EntityInterface() {
-        x8 = 0;
-        xc = 0;
-    }
-    int x4;
-    void *x8, *xc;
-    int x10;
-};
 /* vtable 0x803164dc; constructor 8003fa74, size 0xea0 */
 struct Character : EntityInterface {
     char p14[0xa8];
@@ -59,12 +44,25 @@ struct Character : EntityInterface {
     VecD enemy_dist2;
     char p598[0x8a8];
     Highlights highlights;
-    virtual void f10();    /* 0x80049d14 */
-    virtual void f14();    /* 0x80049d18 */
-    virtual void Trigger(EntityInterface *who);    /* 0x80043c64 */
-    virtual void f1C();    /* 0x80049d20 */
-    virtual void f20();    /* 0x80049d24 */
-    virtual ~Character();
+    virtual ~Character();    /* first: the compiler writes the class table with this source */
+    virtual void Start();                             /* +10 80049d14 */
+    virtual void Stop();                              /* +14 80049d18 */
+    virtual void Trigger(EntityInterface *);          /* +18 80043c64 */
+    virtual void OnMasterEnable();                    /* +1c 80049d20 */
+    virtual void OnMasterDisable();                   /* +20 80049d24 */
+    virtual void ResetState();                        /* +94 800456ac */
+    virtual V *GetPosition();                         /* +98 8003b11c */
+    virtual V *GetPreviousPosition();                 /* +9c 80049d30 */
+    virtual f32 GetYaw();                             /* +a8 80049d38 */
+    virtual void *GetCharacter();                     /* +b0 80049d40 */
+    virtual u8 IsPlayer();                            /* +b8 8001bd58 */
+    virtual u8 IsFriendOfPlayer();                    /* +bc 80040bb0 */
+    virtual u8 IsEnemyOfPlayer();                     /* +c0 8003b0f0 */
+    virtual u8 IsCharacter();                         /* +dc 80049d28 */
+    virtual int GetMaxHealth();                       /* +f8 8004059c */
+    virtual int GetHealth();                          /* +fc 800405a8 */
+    virtual u8 IsAlive();                             /* +100 80049d44 */
+    virtual void vm72();                              /* +120 80049d1c */
 };
 Character::~Character() {
     ReleaseOrderQueue__9CharacterFv(this);

@@ -26,7 +26,7 @@ extern void SoundSystem_PlayAt(int, const void *, int);
 extern void FxHandle_play(Sound *, const Vec4 *);
 extern int SpriteEffectsManager_StartSampledEffect(void *, const Vec4 *, int, int, PointList *, int);
 
-void fn_80234b04(SampledEffect *effect)
+void Start__18Ent_SAMPLED_EFFECTFv(SampledEffect *effect)
 {
     if (Entity_is_enabled_with_parents(effect) && effect->handle == -1) {
         if (effect->sound) {

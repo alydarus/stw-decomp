@@ -9,23 +9,36 @@ extern "C" {
 extern TextTable D_80361bf8;
 const char *TextManager_GetText(TextTable *, int id, int);    /* the text with this number */
 }
-/* one entry of a list on the screen; its table of virtual functions is 0x8031c3d0 */
-class Item {
+/* one entry of a list on the screen; as include/shared/menu_item.h (class table 0x8031c3d0), with the place
+   in the base, as the copies of the entries show */
+struct V3;
+class MenuItem {
 public:
-    Item();
-    ~Item() {}
-    virtual void v08() = 0;
-    virtual void v0c() = 0;
+    MenuItem();
+    ~MenuItem() {}
+    virtual void Draw(V3 *pos) = 0;
+    virtual void Hide() = 0;
+    virtual void Left();
+    virtual void Right();
+    virtual int CanLeaveUp();
+    virtual int CanLeaveDown();
+    virtual void Select();
+    virtual int IsSelectable();
+    virtual unsigned int GetWidth();
+    virtual unsigned int GetHeight();
+    virtual unsigned int GetMarkerOffset();
+    virtual void Cancel();
 protected:
     float x, y, z, w;
 };
 /* an entry that is a line of text (constructor 0x800d2008, table 0x8031c328) */
-class TextItem : public Item {
+class MenuCaption : public MenuItem {
 public:
-    TextItem(const char *text, float height);
-    ~TextItem() {}
-    virtual void v08();
-    virtual void v0c();
+    MenuCaption(const char *text, float height);
+    ~MenuCaption() {}
+    virtual void Draw(V3 *pos);                   /* 800d2064 */
+    virtual void Hide();                          /* 800d2134 */
+    virtual unsigned int GetHeight();             /* 800d88b4 */
 private:
     float height;
     const char *text;
@@ -42,8 +55,8 @@ private:
 };
 struct Hints {
     char p0[0xf8];
-    FixedList<TextItem, 50> lines;
-    void AddText(int id) { lines.Add(TextItem(TextManager_GetText(&D_80361bf8, id, 0), 20.0f)); }
+    FixedList<MenuCaption, 50> lines;
+    void AddText(int id) { lines.Add(MenuCaption(TextManager_GetText(&D_80361bf8, id, 0), 20.0f)); }
 };
 extern "C" void Hints_FillCommandList(Hints *list, u32 n) {
     list->AddText(0x106);

@@ -2,11 +2,18 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/entity_base.h"
-
-struct EntityInterface : EntityBase { virtual int vm2(); short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
+struct EntityInterface : EntityBase {
+    virtual int vm2();
+    virtual ~EntityInterface() { c = 0; d = 0; }
+#include "include/shared/entity_interface_slots.h"
+    u16 a, b; int c, d; u16 e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
     EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; }
-    virtual ~EntityInterface() { c = 0; d = 0; } };
-struct Ent_CAMERA_MARKER : EntityInterface { float x, y, z, w; Ent_CAMERA_MARKER() {} virtual ~Ent_CAMERA_MARKER() {} };
+};
+struct Ent_CAMERA_MARKER : EntityInterface {
+    float x, y, z, w; Ent_CAMERA_MARKER() {} virtual ~Ent_CAMERA_MARKER() {} 
+    virtual void vm34();            /* +88 801711a8 */
+    virtual V *GetPosition();       /* +98 80171618 */
+};
 struct P;
 inline void set3(float *d, float x, float y, float z) { d[0] = x; d[1] = y; d[2] = z; }
 struct P {

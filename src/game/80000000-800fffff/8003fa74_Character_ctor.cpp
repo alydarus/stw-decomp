@@ -34,8 +34,11 @@ void PtrArray_Alloc_character(void *, int, const char *);
 
 struct F12 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; F12() : a0(1), a1(1) {} };
 struct V3 { f32 x, y, z; void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
-struct EntityBase { virtual void v0(); };
+#include "include/shared/entity_base.h"
 struct EntityInterface : EntityBase {
+    virtual int vm2();
+    virtual ~EntityInterface();
+#include "include/shared/entity_interface_slots.h"
     s16 x4, x6; int x8, xc; s16 x10; F12 f12; u8 p13; f32 x14, x18, x1c; f32 p20; f32 x24, x28, x2c; f32 p30; V3 x34; f32 p40; u8 x44; u8 p45[3];
     EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0), x14(0.0f), x18(0.0f), x1c(0.0f), x44(1) { x24 = 0.0f; x28 = 0.0f; x2c = 0.0f; x34.x = 0.0f; x34.y = -30.0f; x34.z = 0.0f; }
 };
@@ -64,6 +67,7 @@ struct M5f4 { char p[8]; };
 struct Own { void *o; int a, b, c; };
 struct Me40 { char p[0x2c]; };
 struct Character : EntityInterface {
+    virtual ~Character();
     Q48 sin_yaw;
     char p58[0x68 - 0x58];
     M44 xform;

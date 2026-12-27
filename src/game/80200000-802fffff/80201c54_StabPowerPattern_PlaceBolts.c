@@ -29,7 +29,7 @@ static inline void body(Character *e, M44 *m) {
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
     else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
-void StabPowerPattern_PlaceBolts(O *o, float *out, A *arr, u8 n) {
+void PlaceBolts__16StabPowerPatternFPfP4BoltUc(O *o, float *out, A *arr, u8 n) {
     M44 m;
     int i;
     *out = 0.5f;

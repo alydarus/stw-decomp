@@ -1,6 +1,11 @@
 /* 800d3d6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuScreen_Open */
 //CPP
 #include "match/sprite_block.h"
+struct Menu {    /* its class table, 8031c26c, is written with this source */
+    virtual void Open();
+    virtual void Update();
+    virtual void Close();
+};
 
 /* The texel-bounds table is read through a plain Col pointer: the DOL loads sprite 26 .g/.a for the colour copy and loads both again for the height
    after the stores (lbz 0x1a1 / 0x1a3 twice), the same view as the exact sibling 800d2194. */
@@ -54,8 +59,8 @@ static inline SpriteSlot *getBlk(S *s, u32 i) { return &s->x4[i]; }
 static inline void setuv(SpriteUv *d, int u0, int v0, int u1, int v1) { d->u0 = u0; d->v0 = v0; d->u1 = u1; d->v1 = v1; }
 static inline void uv(SpriteSlot *b, u32 i, const SpriteUv &c) { SpriteUv *d = &(SpriteUvs(b) + b->first)[i]; setuv(d, c.u0, c.v0, c.u1, c.v1); }
 static inline void tint(SpriteSlot *b, u32 i, int a) { SpriteSetColour(b, i, 0x80, 0x80, 0x80, a); }
-extern "C" void MenuScreen_Open(S *s)
-{
+void Menu::Open() {
+    S *s = (S *)this;
     SpriteSlot *b;
     V3 p;
     u8 i;

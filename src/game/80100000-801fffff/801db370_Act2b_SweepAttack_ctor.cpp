@@ -78,6 +78,8 @@ struct Activity {
     Character *owner;
     int id;
     virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
 };
 /* constructor 80025c0c */
 struct AttackBase : Activity {

@@ -6,7 +6,7 @@ typedef struct S80234c44 {
     void *sound;
 } S80234c44;
 s32 FxHandle_update(char *, void *);
-void Ent_SAMPLED_EFFECT_Think(S80234c44 *arg0) {
+void Think__18Ent_SAMPLED_EFFECTFv(S80234c44 *arg0) {
     char *temp_r3;
 
     temp_r3 = arg0->sound;

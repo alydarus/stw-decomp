@@ -14,6 +14,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "include/shared/plasma_pattern.h"
 struct Mtx44 {
     f32 m[4][4];
     V4 operator*(const V4 &v) const {
@@ -36,8 +37,14 @@ static inline Mtx44 *bone_mtx(struct Skeleton *sk, Character *c, int v) {
 }
 struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; char p50[4]; };
 /* the swarm of 80203d30: eight offsets, then where they are now (class table 803376cc) */
-struct MedusaHairPattern { int x0; Character *owner; V4 offset[8]; char p88[0x80]; V4 place[8]; };
-extern "C" int MedusaHairPattern_Update(MedusaHairPattern *self, Bolt *bolts, u8 count) {
+struct MedusaHairPatternData { int x0; Character *owner; V4 offset[8]; char p88[0x80]; V4 place[8]; };
+class MedusaHairPattern : public PlasmaPattern {    /* its class table, 803376cc, is written with this source */
+public:
+    virtual int Update(Bolt *bolts, u8 count);                                                    /* 80203af8 */
+    virtual void PlaceBolts(f32 *width, Bolt *bolts, u8 count);                                   /* 80203c44 */
+};
+int MedusaHairPattern::Update(Bolt *bolts, u8 count) {
+    MedusaHairPatternData *self = (MedusaHairPatternData *)this;
     Character *owner = self->owner;
     struct Skeleton *skeleton = owner->anim.skeleton;
     Mtx44 *bone = bone_mtx(skeleton, owner, 6);
