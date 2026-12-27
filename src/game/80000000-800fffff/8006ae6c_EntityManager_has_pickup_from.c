@@ -2,11 +2,12 @@
  * 8017ad70 returns 1 when a dynamic pickup with a part left has the first entity at +0x54 and, unless it is null, the second at +0x58. pickup_manager at +0x3ee4: the callee belongs to PickupManager (destructor 8017a17c; its tables are "dynamic pickups" and "queued pickups"). Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager.
  * The caller 801c740c passes the actor and a null second argument, then tests the returned byte. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct Entity Entity;
 typedef struct PickupManager PickupManager;
 typedef struct EntityManager {
-    char p0[0x3ee4];
+    char p0[ENTITY_MANAGER_AT(0x3ee4)];
     PickupManager *pickup_manager;
 } EntityManager;
 

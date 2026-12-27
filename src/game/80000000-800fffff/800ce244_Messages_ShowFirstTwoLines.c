@@ -1,6 +1,7 @@
 /* Messages_ShowFirstTwoLines @ 800ce244  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; names reset: Claude Sonnet 5.5; fixes: Claude Opus 5.5)
  * Rewritten from its structural twin 800cf0ec (src/game/80000000-800fffff/800cf0ec_Messages_ShowLastTwoLines.c), in the earlier public revision e42a817 (same body, different flags per entry). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { int width; u32 height; } Extent;
@@ -23,7 +24,7 @@ typedef struct { char p0[0x7620]; char (*x7620)[8]; char p7624[8]; int x762c; } 
 /* 800765fc reads +0x8 (count) and the pointer at +0xc + 4*i; 80076634 walks i = 0..3. */
 typedef struct { char p0[8]; u32 database_count; Font *font[4]; } TextManager;
 /* D_8035b330 is the EntityManager (w6_types.h; known accesses reach +0x3f4c, giving a minimum extent of 0x3f50); only +0x3ee0 is read here. */
-typedef struct EntityManager { char p0[0x3ee0]; int text_colour; char p3ee4[0x3f50 - 0x3ee4]; } EntityManager;
+typedef struct EntityManager { char p0[ENTITY_MANAGER_AT(0x3ee0)]; int text_colour; char p3ee4[0x3f50 - 0x3ee4]; } EntityManager;
 
 extern TextManager D_80361bf8;
 extern EntityManager D_8035b330;

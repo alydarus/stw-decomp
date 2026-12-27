@@ -1,5 +1,6 @@
 /* 800ce994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_ShowAllLines */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { float x, y, z, w; } V4;
@@ -9,7 +10,7 @@ typedef struct { MessageLine line[6]; u8 started, paused; } Messages;
 typedef struct Font Font;
 typedef struct { char p0[0xc]; Font *font; char p10[0x10]; } TextManager;
 typedef struct { char p0[0x65]; u8 toggle_ui; char p66[0x1a]; } DebugMenu;
-typedef struct { char p0[0x3ee0]; int text_colour; char p3ee4[0x1c]; } EntityManager;
+typedef struct { char p0[ENTITY_MANAGER_AT(0x3ee0)]; int text_colour; char p3ee4[0x1c]; } EntityManager;
 extern TextManager D_80361bf8;
 extern DebugMenu D_803a64dc;
 extern EntityManager D_8035b330;

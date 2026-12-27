@@ -2,9 +2,10 @@
  * 8017b23c calls this with the kind of a pickup (+0x18) when it goes away. pickup_health at +0x3ee8: 80046b34, 801517d8 and 8022abb8 add it to the player's health and compare the sum with the limit at 0x803c2e54 + 0x2d1c;
  * the kinds 1 to 3 count with their byte at +0x2cdc + kind, added in 8006a8f0 and taken off here. Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct EntityManager {
-    char p0[0x3ee8];
+    char p0[ENTITY_MANAGER_AT(0x3ee8)];
     u16 pickup_health;
 } EntityManager;
 typedef struct Data_803c2e54 {

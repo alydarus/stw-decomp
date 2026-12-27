@@ -2,6 +2,7 @@
 /* Text line: 80077eb8 draws text at the given size and returns the handle that 800765fc gives back; scroll moves it up inside the
  * clip range of 8007772c. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { int w; u32 h; } R;
 typedef struct {
@@ -35,7 +36,7 @@ static inline void show(Item *e, u8 v) {
         c.w = e->c.w;
         a = (e->size) / 2.0f;
         Font_SetVerticalClip(1.0f + (c.y - a), c.y + (f32)e->r.h - a - 2.0f);
-        col = D_8035b330[0x3ee0 / 4];
+        col = D_8035b330[ENTITY_MANAGER_AT(0x3ee0) / 4];
         r = e->r;
         c.y = c.y - e->scroll;
         r.h = 0x1e0;

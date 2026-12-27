@@ -1,7 +1,8 @@
 /* 8022b438 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_DESTRUCTABLE_OnAdded */
 #include "match/ent_destructable.h"
+#include "include/shared/limits.h"
 typedef struct World { char p[0x1f8]; char sparks[1]; } World;
-typedef struct EntityManager { char p[0x3ed4]; int count; } EntityManager;    /* count: as in OnRemoved 8022b500 */
+typedef struct EntityManager { char p[ENTITY_MANAGER_AT(0x3ed4)]; int count; } EntityManager;    /* count: as in OnRemoved 8022b500 */
 extern World *sda_m69c0;
 extern char D_8035b330[];
 extern u8 Ent_DESTRUCTABLE_IsPowderKeg(Ent_DESTRUCTABLE *);

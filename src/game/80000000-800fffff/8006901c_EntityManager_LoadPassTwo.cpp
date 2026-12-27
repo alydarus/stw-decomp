@@ -3,6 +3,7 @@
    (80067ad0 (texts "ladder handles", "pf linkers", "scripted masters", "masters")); pickup_manager (8026b46c makes it and stores it). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 
 typedef unsigned char u8;
@@ -40,7 +41,7 @@ struct EntityManager {
     u32 *ladder_handles;
     int x24;
     Ent **pf_linkers;
-    char p2c[0x3ee4 - 0x2c];
+    char p2c[ENTITY_MANAGER_AT(0x3ee4) - 0x2c];
     void *pickup_manager;
     char p3ee8[0x3f08 - 0x3ee8];
     Sub particle_parser;

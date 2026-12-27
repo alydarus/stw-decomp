@@ -1,6 +1,7 @@
 /* 802556d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Hints_Update */
 //CPP
 #include "match/hints.h"
+#include "include/shared/limits.h"
 /* the virtual functions of a tip */
 class TipCalls {
 public:
@@ -19,7 +20,7 @@ struct G8d { char p[0x20]; PadUser *user; };
 struct Pad { Bits8 f0; char p1[0xb]; };
 struct G7ed { char p[0x29]; u8 x29; };
 struct G3c8 { char p[0x7c]; int x7c; };
-struct G330 { char p[0x3ed4]; u32 x3ed4; };
+struct G330 { char p[ENTITY_MANAGER_AT(0x3ed4)]; u32 x3ed4; };
 struct G434 { f32 x0; f32 x4; f32 x8; };
 struct GamePause { u8 paused; u8 x1; };    /* 800e80c8; x1 stops the game as well: a tip sets it here */
 extern "C" {

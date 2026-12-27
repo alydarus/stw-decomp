@@ -11,11 +11,31 @@
  * file says (header word 7) and must not be larger than this. */
 #define MAX_CHARACTERS 170
 
-/* Number of a character in the neighbour table (8005d27c, 8005d87c, 8005d9f4). A byte: enough for a pool of 255. */
+/* Number of a character in the neighbour table (8005d27c, 8005d87c, 8005d9f4). A byte is enough for a pool of 255; it becomes wider by itself. */
+#if MAX_CHARACTERS > 255
+typedef unsigned short CharacterIndex;
+#define CHARACTER_INDEX_MAX 0xffff
+#else
 typedef unsigned char CharacterIndex;
 #define CHARACTER_INDEX_MAX 0xff
-#if MAX_CHARACTERS > CHARACTER_INDEX_MAX
-#error more than 255 characters: CharacterIndex must become unsigned short and CHARACTER_INDEX_MAX 0xffff, see docs/systems/spawning_and_limits.md
+#endif
+
+/* How many of one side may live at once (LIMITER, 80227948; table at +0x84 of 8038ca98, shared/alliance_groups.h). 0: no limit.
+ * The numbers of the living themselves are shorts already (800ab4c8). */
+#if MAX_CHARACTERS > 255
+typedef unsigned short SideLimit;
+#define SIDE_LIMIT_MAX 0xffff
+#else
+typedef unsigned char SideLimit;
+#define SIDE_LIMIT_MAX 0xff
+#endif
+
+/* Counter of the lit characters looked at in one frame, and the part of them whose sight is checked in that frame (800e1f7c, 800e21d8).
+ * With a byte and more than 255 of them the counter starts again at 0 and the later ones are never checked. */
+#if MAX_CHARACTERS > 255
+typedef unsigned short LitCharacterCount;
+#else
+typedef unsigned char LitCharacterCount;
 #endif
 
 /* Neighbours that are remembered for each character (8005d27c; the lists of the character itself: 8003fa74) */
@@ -52,6 +72,10 @@ typedef signed char BurnCount;
 /* ---- entities ---- */
 /* Entities updated in one frame (800670c0) */
 #define MAX_UPDATED_ENTITIES 1024
+/* The ring of waiting triggers in the entity manager 8035b330 (80066ff4). No test for a full ring: one place less can wait at once */
+#define MAX_WAITING_TRIGGERS 2000
+/* Places of the entity manager behind the ring: 0x3ee4 of the original becomes ENTITY_MANAGER_AT(0x3ee4) */
+#define ENTITY_MANAGER_AT(original) ((original) + (MAX_WAITING_TRIGGERS - 2000) * 8)
 
 /* ---- effects ---- */
 /* Effects of the lower layer that can run at once, all kinds together (80194014, 80194d78 ...). How many of one kind: level data, docs/systems/effects.md */

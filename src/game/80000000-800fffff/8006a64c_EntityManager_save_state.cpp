@@ -8,13 +8,14 @@
  * allocates, 8006a460 is the opposite. Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 /* 8006a6dc..ec passes the remaining count by address and uses the returned cursor; the base slot 80316cf0+0x90 points to 8002e46c (returns r4). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/entity_iface_803145bc.h"
 
 struct EntityManager {
     char p0[0xc];
     EntityInterface **ents;
     u32 count;
-    char p14[0x3f38 - 0x14];
+    char p14[ENTITY_MANAGER_AT(0x3f38) - 0x14];
     u8 *state;
 };
 extern "C" u8 D_803a7b14[];

@@ -11,6 +11,7 @@
  * - step(): the DOL stores the incremented index, then the index modulo 2000, without reloading it.
  * - receive() is the virtual at slot +0x18; the earlier slots are placeholders. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 template <class T, int N> struct Arr {
@@ -38,8 +39,8 @@ struct Dispatch {
     char pa[2];
     Receiver **receivers;
     char p10[0x48 - 0x10];
-    Arr<u32, 2000> ids;
-    Arr<u32, 2000> values;
+    Arr<u32, MAX_WAITING_TRIGGERS> ids;
+    Arr<u32, MAX_WAITING_TRIGGERS> values;
     u32 tail;
     u32 head;
     u8 deferring;
@@ -57,7 +58,7 @@ void Ent_CHECKPOINT_Restore(UpdateObject *);
 
 static inline void step(u32 &i) {
     u32 n = ++i;
-    i = n % 2000;
+    i = n % MAX_WAITING_TRIGGERS;
 }
 
 static inline void deliver(Dispatch *d, u32 id, u32 value) {

@@ -6,6 +6,7 @@
    effect index at +3c. 8021d654 removes it from the +1f8 pool.
    GC 8022b54c decrements the count without a lower bound. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 struct Sound;
 struct Ent_DESTRUCTABLE {
@@ -28,7 +29,7 @@ struct EffectManager {
 };
 
 struct EntityManager {
-    char base[0x3ed4];
+    char base[ENTITY_MANAGER_AT(0x3ed4)];
     int count;
 };
 

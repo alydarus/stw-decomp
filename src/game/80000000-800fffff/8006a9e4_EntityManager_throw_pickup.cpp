@@ -2,6 +2,7 @@
 /* Field names: pickup_health, pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #include "match/ctx.h"
 typedef float f32;
@@ -84,7 +85,7 @@ struct V4 {
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct Ev { int type; V4 pos; V4 dir; int x34; u8 x38; int x3c; void *x40; u8 x44; u8 x45; };
-struct Mgr { char p0[0x3ee4]; void *pickup_manager; u16 pickup_health; };
+struct Mgr { char p0[ENTITY_MANAGER_AT(0x3ee4)]; void *pickup_manager; u16 pickup_health; };
 extern "C" {
 extern V4 D_8035b314;
 extern u8 D_803c2e54[];

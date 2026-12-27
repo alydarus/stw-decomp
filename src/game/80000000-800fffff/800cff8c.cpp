@@ -1,6 +1,7 @@
 /* 800cff8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__7RollersFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* The vector is copied field by field as floats (0x800d016c to 0x800d0198), so Vector has its own copy constructor;
    the default one copies words. */
@@ -77,7 +78,7 @@ struct Roller {
                     Vector place = at;
                     float half = size / 2.0f;
                     Font_SetVerticalClip(1.0f + (place.y - half), place.y + (float)box.height - half - 2.0f);
-                    Colour colour = D_8035b330[0x3ee0 / 4];
+                    Colour colour = D_8035b330[ENTITY_MANAGER_AT(0x3ee0) / 4];
                     Extent all = box;
                     place.y -= rolled;
                     all.height = 480;

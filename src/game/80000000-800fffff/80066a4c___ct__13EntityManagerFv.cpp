@@ -2,6 +2,7 @@
  * Class name: 0x80316e10, passed to the allocations here, is "entity_manager.cpp"; the static initialiser at 8006bd68 runs this on D_8035b330, the object
  * 80069bd4 / 80069df0 / 8006a1b4 log as the "entity system". */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* 80066a4c PORT10 corrected draft of FP/game/80066a4c.cpp (Sub::Sub = fn_8009a8b0, bl at 80066b68 in main.dol). Was: EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFv */
 
@@ -31,7 +32,7 @@ struct Vec {
 struct Parser { char p[0x2c]; Parser(); };
 struct EntityManager {
     int x0; int x4; u8 x8; u8 x9; u8 xa; int xc; int x10; int x14; int x18; int x1c; int x20; int x24; int x28; int x2c; int x30; int x34; int x38; int x3c;
-    float x40; int x44; char big[0x3ec8 - 0x48]; int x3ec8; int x3ecc; u8 x3ed0; u8 x3ed1; u8 x3ed2; u8 x3ed3; int x3ed4; int unread_3ed8; int x3edc;
+    float x40; int x44; char big[ENTITY_MANAGER_AT(0x3ec8) - 0x48]; int x3ec8; int x3ecc; u8 x3ed0; u8 x3ed1; u8 x3ed2; u8 x3ed3; int x3ed4; int unread_3ed8; int x3edc;
     u8 x3ee0; u8 x3ee1; u8 x3ee2; u8 x3ee3; int x3ee4; short x3ee8; char p3eea[6]; Vec a; Vec b; Parser particle_parser; u8 x3f34; u8 x3f35; int x3f38; int x3f3c; int x3f40; int x3f44; int x3f48;
     EntityManager();
 };

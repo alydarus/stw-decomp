@@ -1,6 +1,7 @@
 /* 800db568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func GameState_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/text_ids.h"
 #include "match/player_progress.h"
 
@@ -47,7 +48,7 @@ typedef struct GameState {
 typedef struct { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; } SlowDown;    /* 800e18a4 */
 typedef struct { char p[0x112c]; SlowDown slow_down; } Mission;
 typedef struct { char p[0xc]; void *font; } Texts;
-typedef struct { char p[0x3ee0]; Colour text_colour; } EntityManager;
+typedef struct { char p[ENTITY_MANAGER_AT(0x3ee0)]; Colour text_colour; } EntityManager;
 typedef struct { char p[0x18]; u8 max_level; } GameOptions;
 typedef struct { char p[0x1c]; int checkpoint; } SaveGame;    /* 999: none (800d5fc0) */
 typedef struct { char p[0x109]; u8 x109; } DebugMenu;

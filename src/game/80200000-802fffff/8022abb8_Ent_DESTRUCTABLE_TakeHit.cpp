@@ -1,6 +1,7 @@
 /* 8022abb8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TakeHit__16Ent_DESTRUCTABLEFP3SrcUcUc */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 
 struct Src { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
@@ -12,7 +13,7 @@ struct Src { virtual void s0(); virtual void s1(); virtual void s2(); virtual vo
     virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual Character *get(); };
 struct Lis { virtual void l0(); virtual void l1(); virtual void l2(); virtual void notify(void *, int); };
 struct Tab { char p[0xa]; u8 xa; char pb[0x1c - 0xb]; };
-struct G1 { char p[0x3ee8]; u16 x3ee8; };
+struct G1 { char p[ENTITY_MANAGER_AT(0x3ee8)]; u16 x3ee8; };
 struct G2 { char p[0x2d1c]; u16 x2d1c; };
 extern "C" {
 extern Tab *sda_m64a0;

@@ -17,6 +17,7 @@
  * in_character_think: set by 800670c0 around its call of 8005c81c. pickup_health: 8006a8f0 adds the health of the kinds 1 to 3, 80046b34 reads it. */
 /* Field names: flags233 (character_generated.h). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/entity_iface_803145bc.h"
 #include "include/shared/character.h"
 
@@ -52,8 +53,8 @@ struct EntityManager {
     EntityBase **entities;
     u32 count;
     char p14[0x48 - 0x14];
-    Arr<u32, 2000> ids;
-    Arr<EntityInterface *, 2000> args;
+    Arr<u32, MAX_WAITING_TRIGGERS> ids;
+    Arr<EntityInterface *, MAX_WAITING_TRIGGERS> args;
     u32 head;
     u32 tail;
     u8 deferring;
@@ -76,7 +77,7 @@ struct EntityManager {
         ids[head] = id;
         args[head] = arg;
         u32 n = ++head;
-        head = n % 2000;
+        head = n % MAX_WAITING_TRIGGERS;
     }
     void send(u32 id, EntityInterface *arg) {
         if (id == 0) return;
@@ -95,7 +96,7 @@ struct EntityManager {
         while (tail != head) {
             send(ids[tail], args[tail]);
             u32 n = ++tail;
-            tail = n % 2000;
+            tail = n % MAX_WAITING_TRIGGERS;
         }
     }
 };

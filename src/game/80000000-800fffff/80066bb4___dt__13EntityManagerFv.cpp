@@ -2,6 +2,7 @@
  * Class name: destructor of the object the constructor 80066a4c builds; file name string "entity_manager.cpp" at 0x80316e10. particle_parser: 80066cd0
  * loads the "PARTICLES\\" files with it and its unit (8009a848..8009f058) is "particle_system_parser.cpp". */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 extern "C" void EntityManager_Free(void *);
 extern "C" void EntityPointerArray_Free(void *);
@@ -24,7 +25,7 @@ struct EntityManager : Base {
     M18 m18;
     M20 m20;
     M28 m28;
-    char pad[0x3ef0 - 0x30];
+    char pad[ENTITY_MANAGER_AT(0x3ef0) - 0x30];
     Arr a3ef0;
     Arr a3efc;
     Parser particle_parser;

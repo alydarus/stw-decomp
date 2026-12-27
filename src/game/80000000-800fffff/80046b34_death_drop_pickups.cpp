@@ -14,6 +14,7 @@
    - Player, Tuning and EntityManager globals follow 80252910, 8004f044 and 802052c0 respectively. */
 /* Field names: pickup_health (8006aeb4). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
@@ -28,7 +29,7 @@ struct HealthFns : Health {
 
 
 struct Tuning { char pad0[0x2d1c]; u16 x2d1c; };
-struct EntityManager { char pad0[0x3ee8]; u16 pickup_health; };
+struct EntityManager { char pad0[ENTITY_MANAGER_AT(0x3ee8)]; u16 pickup_health; };
 struct Rng { u32 seed; };
 
 extern "C" {

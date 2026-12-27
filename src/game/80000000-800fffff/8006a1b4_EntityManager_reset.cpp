@@ -1,6 +1,7 @@
 /* EntityManager_reset @ 8006a1b4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a1b4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: logs "Resetting entity system" (0x802ee53c). clock, frames: 800670c0 adds the frame time to +0x40 and counts +0x44 up. Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -123,8 +124,8 @@ struct EntityManager {
     char p0[0x40];
     f32 clock;
     int frames;
-    u32 type[2000];
-    u32 data[2000];
+    u32 type[MAX_WAITING_TRIGGERS];
+    u32 data[MAX_WAITING_TRIGGERS];
     u32 head, tail;
     u8 deferring;
     u8 in_character_think;

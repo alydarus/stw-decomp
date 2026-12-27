@@ -4,6 +4,7 @@
    language) that 800766cc, Texts::Add(TextDatabase *) in 800731bc, puts in the table 80361bf8. The result is a table index. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 #pragma exceptions off
 typedef unsigned char u8;
@@ -55,7 +56,7 @@ struct Vec {
 struct EntityManager {
     char p0[0x3c];
     char *names;
-    char p40[0x3eec - 0x40];
+    char p40[ENTITY_MANAGER_AT(0x3eec) - 0x40];
     u32 globals_name;
     Vec text_names;        /* 0x3ef0 */
     Vec text_database_indices;    /* 0x3efc, same order as text_names */

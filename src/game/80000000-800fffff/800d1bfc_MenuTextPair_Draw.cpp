@@ -2,6 +2,7 @@
 /* font: TextManager of 800731bc. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/menu_item.h"
 
 typedef unsigned int u32;
@@ -18,7 +19,7 @@ struct V4 {
 };
 struct S2 { int a; int b; };
 struct TextManager { char p[0xc]; void *font; };
-struct Particles { char p0[0x3ee0]; u32 colour; };
+struct Particles { char p0[ENTITY_MANAGER_AT(0x3ee0)]; u32 colour; };
 extern "C" {
 extern Particles D_8035b330;
 extern TextManager D_80361bf8;

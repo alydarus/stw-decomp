@@ -1,6 +1,7 @@
 /* __sinit_b_8006bc14_cpp @ 8006bc14  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8006bc14_cpp; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* Static initialiser of one C++ unit. GC .ctors entry 0x802ddf78 points here. Same start as 801f6d84 (clean): two
  * halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) and a table of five RGB5A1 colours, then the
@@ -42,7 +43,7 @@ struct V4 {
 };
 
 struct EntityManager {
-    u8 x0[0x3f4c];
+    u8 x0[ENTITY_MANAGER_AT(0x3f4c)];
     void *first_zone;    /* written by 80269868 */
     EntityManager();
     ~EntityManager();

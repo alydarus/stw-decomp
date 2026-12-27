@@ -27,6 +27,7 @@
 /* 80077eb8 draws a text and returns the handle that 800765fc gives back. */
 /* ORIGINAL READS UNSET VALUE: f31 at 800d0ffc: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 struct V4 {
     f32 x, y, z, w;
@@ -36,7 +37,7 @@ struct V4 {
 struct S2 { u32 a; int b; };
 struct C4 { u8 r, g, b, a; };
 struct O { char *text; u8 x4; f32 x8; int xc; int text_handle; };
-struct G_8035b330 { char p0[0x3ee0]; C4 x3ee0; };
+struct G_8035b330 { char p0[ENTITY_MANAGER_AT(0x3ee0)]; C4 x3ee0; };
 struct L_80361bf8 { char p0[0xc]; void *xc; };
 struct M_8038d3c8 { char p0[0x7c]; int x7c; };
 struct T_80360434 { f32 t, dt; char p8[0x10]; };

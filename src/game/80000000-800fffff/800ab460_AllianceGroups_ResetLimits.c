@@ -3,17 +3,14 @@
  * Structural twin 80056a10 (e42a817), the same counted byte loop copying 6 bytes to +0xc8. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x84];
-    u8 limits[22];
-} O800ab460;
+#include "include/shared/alliance_groups.h"
 
 extern u8 D_80477de2;
 
-void AllianceGroups_ResetLimits(O800ab460 *o) {
+void AllianceGroups_ResetLimits(AllianceGroups *groups) {
     int i;
 
     for (i = 0; i < 22; i++) {
-        o->limits[i] = D_80477de2;
+        groups->limit[i] = D_80477de2;
     }
 }

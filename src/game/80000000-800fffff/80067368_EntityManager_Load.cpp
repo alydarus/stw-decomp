@@ -3,6 +3,7 @@
    next_dynamic_search_index, loaded_count, record_type_count (80067368 (texts "entities", "entity types")); globals_name (8006af5c). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 
 // pf: DOL 0x800674dc keeps &f in r26 (addi r26,r1,0x1c) for the second header read; vopen/seek as in clean twin 8006199c
@@ -32,7 +33,7 @@ struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); char
 struct H { int x0; int end_offset; int records_offset; int data_offset; int names_offset; int entity_count; int x18, x1c; };    /* head of TEST.ENT, 0x20 bytes: where its three parts start */
 struct L { void *a; H *h; };
 struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 count; char p14[4]; int *types; u32 record_type_count; char p20[0x30 - 0x20]; int loaded_count; int next_dynamic_search_index; u32 *data; void *names;
-    char p40[0x3ec8 - 0x40]; int trigger_head; int trigger_tail; u8 deferring; u8 in_character_think; char p3ed2[0x3eec - 0x3ed2]; int globals_name; char p3ef0[0x3f38 - 0x3ef0]; void *state; char p3f3c[0x3f4c - 0x3f3c]; int first_zone; };
+    char p40[ENTITY_MANAGER_AT(0x3ec8) - 0x40]; int trigger_head; int trigger_tail; u8 deferring; u8 in_character_think; char p3ed2[0x3eec - 0x3ed2]; int globals_name; char p3ef0[0x3f38 - 0x3ef0]; void *state; char p3f3c[0x3f4c - 0x3f3c]; int first_zone; };
 extern "C" {
 extern char D_802edc2c[];
 extern char D_80316e10[];

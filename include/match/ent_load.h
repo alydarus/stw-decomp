@@ -4,6 +4,7 @@
 #define MATCH_ENT_LOAD_H
 
 #include "include/shared/types.h"
+#include "include/shared/limits.h"
 
 /* the entity manager 8035b330, as far as the loaders use it */
 typedef struct EntLoader {
@@ -12,7 +13,7 @@ typedef struct EntLoader {
     char p10[0x38 - 0x10];
     char *data;                     /* 0x38 block of words the records point into, by offset */
     char *names;                    /* 0x3c block of strings, by offset */
-    char p40[0x3ee4 - 0x40];
+    char p40[ENTITY_MANAGER_AT(0x3ee4) - 0x40];
     void *pickup_manager;           /* 0x3ee4 */
     char p3ee8[0x3f4c - 0x3ee8];
     void *first_zone;               /* 0x3f4c first character zone */

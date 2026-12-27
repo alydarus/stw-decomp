@@ -258,7 +258,7 @@ struct BF { u8 a : 1, b : 1, c : 6; };
 struct Ent { char p0[4]; u16 x4; u16 x6; char p8[4]; u32 xc; u16 set_control_id; BF f12; };
 struct Hdr { char p[0x14]; u32 n; char p18[4]; int body_pool_size; };
 struct Src { int *data; Hdr *hdr; };
-struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *types; char p1c[4]; char ladder_handles[8]; char pf_linkers[8]; char p30[0x3ee4 - 0x30]; void *pickup_manager; char p3ee8[0x3f3c - 0x3ee8]; char scripted_masters[8]; char masters[8]; };
+struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *types; char p1c[4]; char ladder_handles[8]; char pf_linkers[8]; char p30[ENTITY_MANAGER_AT(0x3ee4) - 0x30]; void *pickup_manager; char p3ee8[0x3f3c - 0x3ee8]; char scripted_masters[8]; char masters[8]; };
 struct Vec {
     int *data; u32 n;
     Vec() : data(0), n(0) {}

@@ -9,6 +9,7 @@
    Before: a machine-tuned draft.
    At 800d1474 f31 is copied into at.w without a preceding definition. Big-endian alpha is the final byte (800d1590). */
 /* ORIGINAL READS UNSET VALUE: f31 at 800d1474: nothing in the function sets it before the read (a fourth component left out). */
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
@@ -22,7 +23,7 @@ struct V4 {
 };
 struct Banner { void *text; f32 age; u8 shown; u8 pad9[3]; int handle; };
 struct Font { u8 pad0[0xc]; void *face; };
-struct Palette { u8 pad0[0x3ee0]; Rgba ink; };
+struct Palette { u8 pad0[ENTITY_MANAGER_AT(0x3ee0)]; Rgba ink; };
 struct Mode { u8 pad0[0x7c]; int state; };
 struct Pause { u8 menu, wait; };
 extern "C" {

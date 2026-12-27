@@ -4,6 +4,7 @@
  * have the same numbers (GC names: 8006901c). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -44,19 +45,18 @@ struct Ent_LIMITER : EntityInterface {
     int start_limit, limit;
     unsigned char active;
     virtual ~Ent_LIMITER();
-    void init(unsigned char, unsigned char);
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void init__11Ent_LIMITERFUcUc(void *, unsigned char, unsigned char);
+extern "C" void init__11Ent_LIMITERFUcUc(void *, unsigned char, SideLimit);
 struct S { char p[0x38]; int a, b; };
 extern "C" Ent_LIMITER *EntLoad_LIMITER(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(sizeof(Ent_LIMITER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_LIMITER *o = new (p) Ent_LIMITER;
-    o->init(s->a, s->b & 0xff);
+    init__11Ent_LIMITERFUcUc(o, s->a, s->b & SIDE_LIMIT_MAX);
     return o;
 }
 

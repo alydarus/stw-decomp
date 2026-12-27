@@ -5,6 +5,7 @@
    the new slots +0x120..+0x12c are read from that vtable (801bebd4, 80066a40, 80066a44, 801be9d4); +0x12c takes (Character, 0) from the two calls here.
    Evidence: the victim test calls slot +0xb8 = EntityInterface::IsPlayer (u8); +0x233 bit 0x40 = dead flag. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/entity_iface_803145bc.h"
 #include "include/shared/character.h"
 
@@ -24,7 +25,7 @@ struct Gush {
     u8 use_animation, duration_set;
 };
 struct Clip { char p0[6]; u16 id; char p8[0x38 - 8]; u8 playing; };
-struct Game { char p0[0x40]; f32 time; char p44[0x3edc - 0x44]; Clip *clip; };
+struct Game { char p0[0x40]; f32 time; char p44[ENTITY_MANAGER_AT(0x3edc) - 0x44]; Clip *clip; };
 struct BloodGush : EntityInterface {
     virtual void vf120();                           /* +120 801bebd4 (this function) */
     virtual void vf124();                           /* +124 80066a40 */

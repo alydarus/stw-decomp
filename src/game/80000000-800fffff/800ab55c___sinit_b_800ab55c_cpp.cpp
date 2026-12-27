@@ -17,6 +17,7 @@
  * GC 800ab868 calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 struct H16 {
@@ -47,7 +48,7 @@ struct M44 {
 struct R_9c {
     u32 x0[22];
     s16 x58[22];
-    u8 x84[22];
+    SideLimit x84[22];
     R_9c()
     {
         adj_matrix();

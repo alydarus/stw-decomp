@@ -2,6 +2,7 @@
    Evidence: 80067ad0 allocates the array at +0x3f3c as "scripted masters" and 8006901c fills it for ET_MASTER. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 
 typedef unsigned int u32;
@@ -9,7 +10,7 @@ typedef unsigned int u32;
 template <class T> struct Array { T *data; u32 count; };
 struct Item;
 struct EntityManager {
-    char p0[0x3f3c];
+    char p0[ENTITY_MANAGER_AT(0x3f3c)];
     Array<Item *> scripted_masters;
 };
 extern "C" Item *EntityManager_get_scripted_master(EntityManager *m, int i) { return m->scripted_masters.data[i]; }

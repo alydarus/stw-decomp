@@ -2,6 +2,7 @@
 //CPP
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/game_enums.h"
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
@@ -37,7 +38,7 @@ struct Act97_Hydra151 : Activity {
 };
 typedef struct { char p[0xc2]; u8 xc2; } D64;
 typedef struct { char p[0x2d1c]; u16 x2d1c; } D2E;
-typedef struct { char p[0x3ee8]; u16 x3ee8; } DB3;
+typedef struct { char p[ENTITY_MANAGER_AT(0x3ee8)]; u16 x3ee8; } DB3;
 typedef struct { char p[0x44]; char gibs[4]; } W;
 extern "C" {
 extern char D_803af484[], D_80448bc0[];

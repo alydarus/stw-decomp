@@ -1,5 +1,6 @@
 /* 80066cd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntityManager_LoadEffects */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "match/effects_managers.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -7,7 +8,7 @@ typedef unsigned int u32;
 typedef struct SC { void **list; u16 *arr; void *x; } SC;
 typedef struct S18 { u8 b[0x4c]; } S18;
 typedef struct E { char p[0x24]; char name[1]; } E;
-typedef struct T { char p[0x3f08]; char particle_parser[4]; } T;
+typedef struct T { char p[ENTITY_MANAGER_AT(0x3f08)]; char particle_parser[4]; } T;
 extern char D_80361984[];
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",

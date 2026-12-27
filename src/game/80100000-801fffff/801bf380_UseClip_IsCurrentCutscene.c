@@ -2,6 +2,7 @@
  * GC 801bf380..394 compares the first word of 804575a0 (cur in 80044474)
  * with the word at 8035b330 + 0x3edc, cleared by 80069f20. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct S_804575a0 {
     void *cur;
@@ -9,7 +10,7 @@ typedef struct S_804575a0 {
 } S_804575a0;
 
 typedef struct S_8035b330 {
-    char p0[0x3edc];
+    char p0[ENTITY_MANAGER_AT(0x3edc)];
     void *x3edc;
 } S_8035b330;
 

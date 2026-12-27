@@ -4,6 +4,7 @@
  * builds have the same numbers (GC names: 8006901c). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -61,7 +62,7 @@ struct Record {
 struct EntityManager {
     char p0[0x3c];
     char *names;
-    char p40[0x3e9c];
+    char p40[ENTITY_MANAGER_AT(0x3edc) - 0x40];
     Ent_CUTSCENE * default_cutscene;
 };
 extern "C" Ent_CUTSCENE *EntLoad_CUTSCENE(EntityManager *self, Record **argp) {

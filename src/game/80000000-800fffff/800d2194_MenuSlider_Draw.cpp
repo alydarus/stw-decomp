@@ -1,6 +1,7 @@
 /* 800d2194 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuSlider_Draw */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 /* Sprite corner colours = texel bounds, read from the const table D_802f60a8. The cap_width and bar_height reads go through a plain
    C4 pointer: the DOL loads sprite 29 .r/.b at 800d2298/800d229c and again at 800d22d8/800d22e0 across the cap_width store, and
@@ -29,7 +30,7 @@ struct Hd {
 };
 static inline void set(f32 *d, f32 x, f32 y, f32 z) { d[0] = x; d[1] = y; d[2] = z; }
 struct T { u32 a; int b; };
-struct G { char p[0x3ee0]; int text_colour; };
+struct G { char p[ENTITY_MANAGER_AT(0x3ee0)]; int text_colour; };
 struct H { char p[0xc]; void *font; };
 struct MenuSlider : MenuItem {    /* its class table, 8031c2f0, is written with this source */
     virtual void Draw(V3 *pos);                   /* 800d2194 */

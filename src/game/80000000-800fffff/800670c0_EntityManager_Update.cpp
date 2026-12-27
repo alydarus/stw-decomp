@@ -16,7 +16,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 struct TriggerRing {
-    u32 entries[2000];
+    u32 entries[MAX_WAITING_TRIGGERS];
     u32 &operator[](u32 index) { return entries[index]; }
 };
 struct StateBits { u8 x0 : 1, paused : 1, rest : 6; };
@@ -84,13 +84,13 @@ void EntityManager_Update(EntityManager *o)
                 o->trigger_ids[o->trigger_head] = c;
                 o->trigger_senders[o->trigger_head] = v;
                 u32 h = ++o->trigger_head;
-                o->trigger_head = h % 2000;
+                o->trigger_head = h % MAX_WAITING_TRIGGERS;
             } else {
                 o->entities[c]->Trigger(v);
             }
         }
         u32 t = ++o->trigger_tail;
-        o->trigger_tail = t % 2000;
+        o->trigger_tail = t % MAX_WAITING_TRIGGERS;
     }
     o->in_character_think = 1;
     think__16ActiveCharactersFv(D_80358f58);

@@ -16,6 +16,7 @@
  * - helper3 (800c6610 stores its second argument as a byte) takes a u8: the DOL zero-extends the bool with clrlwi
  *   (8026ccfc), where the published s8 would sign-extend. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 struct V3 {
     f32 x, y, z;
@@ -69,7 +70,7 @@ struct Ctx {
 };
 
 struct Self {
-    char x0[0x3ee0];
+    char x0[ENTITY_MANAGER_AT(0x3ee0)];
     Rgba text_colour;
 };
 

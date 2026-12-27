@@ -2,10 +2,11 @@
 /* Field names: pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 
 struct EntityManager {
-    char p0[0x3ee4];
+    char p0[ENTITY_MANAGER_AT(0x3ee4)];
     void *pickup_manager;
 };
 char sda13_m6ac8[8];    /* pointer and count */

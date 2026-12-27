@@ -1,6 +1,7 @@
 /* 800d2e10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuChoice_Draw */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/menu_item.h"
 
 /* Places one menu entry: title text, name text and its two arrow quads (left 0xc0, right 0x40, glyph 29).
@@ -33,7 +34,7 @@ struct Slot {
     void setSize(u32 j, u32 w, u32 h) { pos(j).size = w << 16 | h; }
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
-struct Globals { char p[0x3ee0]; int x3ee0; };
+struct Globals { char p[ENTITY_MANAGER_AT(0x3ee0)]; int x3ee0; };
 struct Text { char p[0xc]; void *xc; };
 struct MenuChoice : MenuItem {    /* its class table, 8031c2b8, is written with this source */
     virtual void Draw(V3 *pos);                   /* 800d2e10 */

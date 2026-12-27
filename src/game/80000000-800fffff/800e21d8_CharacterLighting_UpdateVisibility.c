@@ -1,6 +1,6 @@
 /* 800e21d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharacterLighting_UpdateVisibility */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/limits.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct Vec4 { float x, y, z, w; } Vec4;
@@ -13,8 +13,8 @@ typedef struct Fade {
     float alpha;
     u8 first;        /* no fade before the first check */
 } Fade;
-extern u8 sda_m7092;                          /* objects looked at so far this frame */
-extern const u8 sda_m7e70, sda_m7e6f;         /* how many are checked each frame, and the end of this frame's share */
+extern LitCharacterCount sda_m7092;            /* objects looked at so far this frame */
+extern const LitCharacterCount sda_m7e70, sda_m7e6f;         /* how many are checked each frame, and the end of this frame's share */
 extern const float sda_m7e6c;                 /* alpha of a hidden object */
 extern void *sda_m7538;                       /* the world */
 extern Camera D_8035a138;

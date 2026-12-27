@@ -2,13 +2,14 @@
 /* text and handle as in 800d2064; font: TextManager of 800731bc. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 #include "include/shared/menu_item.h"
 struct V3 { float x, y, z, w; };
 struct S8 { int a, b; };
 struct C4 { int f; };
 struct O { char p[4]; float x, y, z; char p10[4]; float scale; void *text; int handle; };
 struct TextManager { char p[0xc]; void *font; };
-struct Particles { char p0[0x3ee0]; C4 colour; };
+struct Particles { char p0[ENTITY_MANAGER_AT(0x3ee0)]; C4 colour; };
 extern "C" TextManager D_80361bf8;
 extern "C" Particles D_8035B330;
 extern "C" unsigned short sda_m7ff4;

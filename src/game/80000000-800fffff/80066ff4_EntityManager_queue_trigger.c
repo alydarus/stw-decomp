@@ -2,11 +2,12 @@
  * Name: EntityManager_trigger (80066f40) calls this instead of the entity while the manager holds triggers back; 80069bd4 and 800670c0 empty the ring
  * and trigger entities[ids[tail]] with args[tail]. Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 #include "match/ctx.h"
+#include "include/shared/limits.h"
 
 typedef struct EntityManager {
     char p0[0x48];
-    int trigger_id[2000];
-    void *trigger_arg[2000];
+    int trigger_id[MAX_WAITING_TRIGGERS];
+    void *trigger_arg[MAX_WAITING_TRIGGERS];
     u32 trigger_head;
 } EntityManager;
 
@@ -17,5 +18,5 @@ void EntityManager_queue_trigger(EntityManager *m, int id, void *arg) {
     m->trigger_arg[m->trigger_head] = arg;
     n = m->trigger_head + 1;
     m->trigger_head = n;
-    m->trigger_head = n % 2000;
+    m->trigger_head = n % MAX_WAITING_TRIGGERS;
 }
