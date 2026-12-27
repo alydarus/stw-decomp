@@ -11,7 +11,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { Character *character; int uid; u8 x08, count, users; } KillzoneTarget;
+typedef struct { Character *character; int uid; u8 unread_08, count, users; } KillzoneTarget;
 typedef struct { u32 mask[16]; } M;
 typedef struct { char p[4]; float frame_time; char p8[8]; } DT;
 typedef struct { char p[0x44]; u16 countdown; char p46[2]; float period; float time_left; char p50[4]; int alliance_group; char p58[0x308 - 0x58]; u32 link_count; char p30c[0xb04 - 0x30c]; KillzoneTarget *targets; u32 target_count; } Ent_KILLZONE;
@@ -22,7 +22,7 @@ extern void Ent_KILLZONE_assign_targets(Ent_KILLZONE *);
 static inline void copy(KillzoneTarget *d, const KillzoneTarget *s) {
     d->character = s->character;
     d->uid = s->uid;
-    d->x08 = s->x08;
+    d->unread_08 = s->unread_08;
     d->count = s->count;
     d->users = s->users;
 }

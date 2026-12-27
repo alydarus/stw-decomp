@@ -48,18 +48,18 @@ extern char D_8033E328[];
 extern "C" void Ent_SQUAD_FORMATION_init(void *, int *, int *);
 struct Record {
     char p0[0x38];
-    int x38, x3c, x40, x44, x48;
-    float x4c;
-    int x50;
-    float x54;
-    int x58;
+    int unread_38, unread_3c, unread_40, unread_44, unread_48;
+    float unread_4c;
+    int unread_50;
+    float unread_54;
+    int unread_58;
     int reaction_codes[6];      /* 0x5c given to the characters of the squad (8017053c) */
     int reaction_params[6];
 };
 extern "C" L3_8033ef34 *EntLoad_SQUAD_FORMATION(char *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(sizeof(L3_8033ef34), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_8033ef34 *o = new (p) L3_8033ef34(s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c, s->x50, s->x54, s->x58);
+    L3_8033ef34 *o = new (p) L3_8033ef34(s->unread_38, s->unread_3c, s->unread_40, s->unread_44, s->unread_48, s->unread_4c, s->unread_50, s->unread_54, s->unread_58);
     Ent_SQUAD_FORMATION_init(o, s->reaction_codes, s->reaction_params);
     return o;
 }

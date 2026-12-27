@@ -1,4 +1,4 @@
-/* Character_StartMoveByAct @ 800f4e54  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* MenuScreen_SetScoreText @ 800f4e54  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 char *strcpy(char *, const char *);

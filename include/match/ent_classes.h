@@ -184,7 +184,7 @@ typedef struct Ent_ACT_ANIMATE {
     int anim;                       /* 0x54 (80033cf0) */
     u8 counted;
     int limit;                      /* 0x5c times when counted, else seconds */
-    u8 x60, x61, stop_on_leave, turn_first;    /* 0x62 (80033ff4), 0x63 (80033cf0) */
+    u8 sets_move_goal, unread_61, stop_on_leave, turn_first;    /* 0x62 (80033ff4), 0x63 (80033cf0) */
     f32 yaw;                        /* 0x64 (80269c4c) */
     int state;                      /* 0x68 (80033cf0) */
     u32 count;

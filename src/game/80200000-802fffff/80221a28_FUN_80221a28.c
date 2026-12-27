@@ -1,4 +1,6 @@
 /* FUN_80221a28 @ 80221a28  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the two numbers of the shared header it marks the 0x140 bytes at 803e2500 as unused (-1). */
 #include "match/ctx.h"
 extern s16 sda13_m6558;
 extern s16 sda13_m6554;

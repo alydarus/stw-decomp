@@ -10,7 +10,7 @@ typedef struct PlaneSet {    /* 0x20 bytes, table at sda -0x70d8 */
     char p10[4];
     void **hulls;
     char p18[4];
-    int x1c;
+    int unread_1c;
 } PlaneSet;
 
 void CollisionGroup_AddPlane(PlaneSet *set, void *plane, void *hull, int count) {
@@ -22,5 +22,5 @@ void CollisionGroup_AddPlane(PlaneSet *set, void *plane, void *hull, int count) 
             break;
         }
     }
-    set->x1c = count - 2;
+    set->unread_1c = count - 2;
 }

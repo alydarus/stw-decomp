@@ -1,4 +1,6 @@
 /* fn_8005ade4 @ 8005ade4  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it builds the 240 points of the weapon volumes (80350a18) and 40 vectors (80351918). */
 struct Mat { float m[16]; };
 struct E { char b[0x10]; };
 #ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 800591c0 */

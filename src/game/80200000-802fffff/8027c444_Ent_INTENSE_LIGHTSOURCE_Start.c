@@ -8,8 +8,8 @@ typedef struct IntenseLightSetup {
     f32 width_scale;        /* 0x14 */
     u16 red_green;          /* 0x18 */
     u8 blue;
-    u8 no_x1c;              /* 0x1b x1c is not given to the light */
-    V4 x1c;
+    u8 without_1c;              /* 0x1b unread_1c is not given to the light */
+    V4 unread_1c;
     int kind;               /* 0x2c */
 } IntenseLightSetup;
 typedef struct Ent_INTENSE_LIGHTSOURCE {
@@ -22,6 +22,6 @@ extern u8 LightList_AddFixed(void *, const V4 *pos, float size, float width_scal
 extern u8 Entity_is_enabled_with_parents(Ent_INTENSE_LIGHTSOURCE *);
 extern void Ent_INTENSE_LIGHTSOURCE_TurnOn(Ent_INTENSE_LIGHTSOURCE *);
 void Start__23Ent_INTENSE_LIGHTSOURCEFv(Ent_INTENSE_LIGHTSOURCE *self) {
-    self->light = LightList_AddFixed(D_8038d9e0, &self->setup.pos, self->setup.size, self->setup.width_scale, &self->setup.red_green, self->setup.no_x1c ? 0 : &self->setup.x1c, self->setup.kind);
+    self->light = LightList_AddFixed(D_8038d9e0, &self->setup.pos, self->setup.size, self->setup.width_scale, &self->setup.red_green, self->setup.without_1c ? 0 : &self->setup.unread_1c, self->setup.kind);
     if (Entity_is_enabled_with_parents(self) & 0xff) Ent_INTENSE_LIGHTSOURCE_TurnOn(self);
 }

@@ -1,4 +1,6 @@
 /* 8026622c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8026622c_cpp */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   After the statics of the shared header it makes the list of sound samples 8044acac with room for 8. */
 //CPP
 #include "match/ctx.h"
 

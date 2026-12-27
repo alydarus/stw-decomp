@@ -1,4 +1,7 @@
 /* 800ee4bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_800ee4bc_cpp */
+/* Static initialiser of the unit (.ctors): runs once before main.
+   It sets only the statics of the shared header (two numbers 0x7fff and 0x4000, five colours), of which every unit has its own copy;
+   nothing of the unit itself. */
 //CPP
 #include "match/ctx.h"
 

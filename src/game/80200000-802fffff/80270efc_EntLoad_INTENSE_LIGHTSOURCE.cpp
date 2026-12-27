@@ -7,7 +7,7 @@
 
 /* Makes the object of a placement record: constructor 0x8027c30c, then its setup function 0x8027c3d0.
    The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x80270f70.
-   x1c is not filled here either, the setup function copies it as it is (0x8027c3d0). */
+   unread_1c is not filled here either, the setup function copies it as it is (0x8027c3d0). */
 typedef unsigned char u8;
 extern "C" char D_8033e328[];
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -38,8 +38,8 @@ struct Setup {
     Vector4 pos;
     float size, width_scale;
     Rgb x18;
-    bool no_x1c;
-    Vector4 x1c;
+    bool without_1c;
+    Vector4 unread_1c;
     int kind;
 };
 struct Record {
@@ -64,7 +64,7 @@ extern "C" Ent_INTENSE_LIGHTSOURCE *EntLoad_INTENSE_LIGHTSOURCE(void *, Record *
     s.size = r->size;
     s.width_scale = r->width_scale;
     s.x18.set(r->red, r->green, r->blue);
-    s.no_x1c = true;
+    s.without_1c = true;
     s.kind = r->kind;
     Ent_INTENSE_LIGHTSOURCE_init(o, &s);
     return o;

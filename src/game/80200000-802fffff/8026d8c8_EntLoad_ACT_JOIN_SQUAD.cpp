@@ -45,14 +45,14 @@ struct Record {
     char p0[0x38];
     int character_id;
     int squad_id;
-    int x40;
+    int unread_40;
 };
 extern "C" C_8033c464 *EntLoad_ACT_JOIN_SQUAD(char *self, Record **argp) {
     int c, b, a; Record *s;
     C_8033c464 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c464;
     s = *argp;
 
-    a = s->x40;
+    a = s->unread_40;
     b = s->squad_id;
     c = s->character_id;
     o->g = c;

@@ -16,13 +16,13 @@ typedef struct SquadAct {
     u8 x1d[3];
     s32 squad_id;
     s32 manager;
-    s8 x28;
+    s8 unread_28;
     u8 x29[0x5c - 0x29];
     s32 target_id;
     s32 attack_kind;
     s32 x64;
-    s32 x68;
-    s32 x6c;
+    s32 unread_68;
+    s32 unread_6c;
     s32 move_style;
 } SquadAct;
 extern char D_80314708[];
@@ -45,15 +45,15 @@ SquadAct *Ent_SQUAD_ACT_ATTACK_ctor(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3
     arg0->c0 = 1;
     arg0->c2 = 0;
     arg0->vtbl = D_8032B2B8;
-    arg0->x28 = 0;
+    arg0->unread_28 = 0;
     arg0->manager = 0;
     arg0->vtbl = __vt__20Ent_SQUAD_ACT_ATTACK;
     arg0->squad_id = arg1;
     arg0->target_id = arg3;
     arg0->attack_kind = arg2;
     arg0->move_style = arg4;
-    arg0->x68 = 0;
-    arg0->x6c = 0;
+    arg0->unread_68 = 0;
+    arg0->unread_6c = 0;
     return arg0;
 }
 

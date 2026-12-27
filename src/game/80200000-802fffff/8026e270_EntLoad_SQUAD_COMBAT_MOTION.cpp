@@ -44,10 +44,10 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 struct Record {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int unread_38;
+    int unread_3c;
 };
 extern "C" C_8033c584 *EntLoad_SQUAD_COMBAT_MOTION(char *self, Record **argp) {
     Record *s = *argp;
-    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c584(s->x38, s->x3c);
+    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c584(s->unread_38, s->unread_3c);
 }

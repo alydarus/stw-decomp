@@ -74,7 +74,7 @@ struct Act64_Levitate : Moving {
     virtual ~Act64_Levitate();
 };
 extern "C" void Act64_Levitate_try_idle_variant(Act64_Levitate *);
-extern "C" u8 is_special_id(Act64_Levitate *, int animation);
+extern "C" u8 Act64_Levitate_is_idle_clip(Act64_Levitate *, int animation);
 Act64_Levitate::Act64_Levitate(Character *a, Character *by, V3 *v, const V4 *from, u8 hit, u8 keepSpeed) : Moving(a, 0x64) {
     int animation;
     u8 restart;
@@ -126,7 +126,7 @@ Act64_Levitate::Act64_Levitate(Character *a, Character *by, V3 *v, const V4 *fro
     x3c = 0.0f;
     x40 = 0.0f;
     x4c = 0.0f;
-    f58.b0 = is_special_id(this, animation);
+    f58.b0 = Act64_Levitate_is_idle_clip(this, animation);
     if (!moving) {
         speedX = 0.0f;
         speedZ = 0.0f;

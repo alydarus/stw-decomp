@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef struct Y { char p[0x1c]; int char_type; } Y;
 typedef struct X { char p[0x80]; Y *group; } X;
 typedef struct M { char p[0xc]; X **entities; } M;
-typedef struct D { char p[0x18]; float yaw; char p1c[0x1c]; int spawn_point; int squad_filter; char reaction_codes[0x18]; char reaction_params[0x18]; u32 anim; int counted, limit, x7c, x80, turn_first, stop_on_leave, facing_entity_id; } D;
+typedef struct D { char p[0x18]; float yaw; char p1c[0x1c]; int spawn_point; int squad_filter; char reaction_codes[0x18]; char reaction_params[0x18]; u32 anim; int counted, limit, sets_move_goal, unread_80, turn_first, stop_on_leave, facing_entity_id; } D;
 typedef struct N { char p[0x50]; int squad_filter; } N;
 extern char D_8030daf8[];
 extern char D_8033e328[];
@@ -36,7 +36,7 @@ N *EntLoad_ACT_ANIMATE(M *m, D **pd) {
     if (k) t = BattleTable_AddAnimFile(y, k) - 0xdd;
     stop = d->stop_on_leave;
     n = (N *)Memory_Alloc(sizeof(Ent_ACT_ANIMATE), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->counted != 0), d->limit, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->turn_first != 0), d->yaw, d->facing_entity_id, stop);
+    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->counted != 0), d->limit, (u8)(d->sets_move_goal != 0), (u8)(d->unread_80 != 0), (u8)(d->turn_first != 0), d->yaw, d->facing_entity_id, stop);
     n->squad_filter = d->squad_filter;
     Ent_CHARACTER_add_order(x, n);
     Order_SetReactions(n, d->reaction_codes, d->reaction_params);
