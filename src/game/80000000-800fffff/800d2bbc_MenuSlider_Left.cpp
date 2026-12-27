@@ -21,8 +21,8 @@ struct O {
     Hd *blk(u32 b) { return &slots[b]; }
 };
 extern "C" void FxHandle2D_play(void *);
-extern "C" void MenuSlider_Left(O *o);
-void MenuSlider_Left(O *o)
+extern "C" void Left__10MenuSliderFv(O *o);
+void Left__10MenuSliderFv(O *o)
 {
     if (*o->value > o->step) {
         if (o->sound_def) FxHandle2D_play(o->sound);

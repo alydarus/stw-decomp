@@ -13,7 +13,7 @@ typedef struct Texts Texts;
 extern Texts D_80361BF8;
 void TextManager_RemoveText(Texts *texts, int handle, u32 font);
 
-void MenuCaption_Hide(O_800d2064 *o) {
+void Hide__11MenuCaptionFv(O_800d2064 *o) {
     if (o->text != NULL) {
         TextManager_RemoveText(&D_80361BF8, o->handle, 0);
         o->handle = -1;

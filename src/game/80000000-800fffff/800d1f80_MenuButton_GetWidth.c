@@ -9,7 +9,7 @@ extern float sda2_m68d0;
 extern float TextManager_GetTextWidth(void *, void *, int, float);
 extern unsigned __cvt_fp2unsigned(float);
 /* +0x28 of the class table 8031c360: 800d1b0c, 800d1bfc and 800d3bdc use the result as the width. */
-unsigned MenuButton_GetWidth(O *o) {
+unsigned GetWidth__10MenuButtonFv(O *o) {
     if (o->b14 != 0) {
         float r = TextManager_GetTextWidth(D_80361bf8, o->text, 0, sda2_m68d0);
         float c = (float)(sda_m7118 * 2);

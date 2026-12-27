@@ -2,7 +2,7 @@
 /* Constructor of a line of text (8025316c). scale, text and handle: 800d2064. */
 #include "match/ctx.h"
 
-extern char __vt__8TextItem[];
+extern char __vt__11MenuCaption[];
 extern char __vt__8MenuItem[];
 typedef struct TextEntry {
     char *vtable;
@@ -13,9 +13,9 @@ typedef struct TextEntry {
 } TextEntry;
 void MenuCaption_SetText(TextEntry *, char *);
 
-TextEntry *__ct__8TextItemFPCcf(TextEntry *entry, char *text, f32 scale) {
+TextEntry *__ct__11MenuCaptionFPCcf(TextEntry *entry, char *text, f32 scale) {
     entry->vtable = __vt__8MenuItem;
-    entry->vtable = __vt__8TextItem;
+    entry->vtable = __vt__11MenuCaption;
     entry->handle = -1;
     entry->scale = scale;
     MenuCaption_SetText(entry, text);

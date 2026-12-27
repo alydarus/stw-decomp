@@ -2,6 +2,7 @@
 /* text and handle as in 800d2064; font: TextManager of 800731bc. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/menu_item.h"
 struct V3 { float x, y, z, w; };
 struct S8 { int a, b; };
 struct C4 { int f; };
@@ -12,7 +13,15 @@ extern "C" TextManager D_80361bf8;
 extern "C" Particles D_8035B330;
 extern "C" unsigned short sda_m7ff4;
 extern "C" int Font_PrintText(void *, void *, V3 *, S8 *, C4 *, int, int, float, float);
-extern "C" void MenuButton_Draw(O *o, V3 *p) {
+struct MenuButton : MenuItem {    /* its class table, 8031c360, is written with this source */
+    virtual void Draw(V3 *pos);                   /* 800d1e4c */
+    virtual void Hide();                          /* 800d1f14 */
+    virtual void Select();                        /* 800d1f58 */
+    virtual int IsSelectable();                   /* 800d88d8 */
+    virtual unsigned int GetWidth();              /* 800d1f80 */
+};
+void MenuButton::Draw(V3 *p) {
+    O *o = (O *)this;
     float z = p->z, y = p->y, x = p->x;
     o->x = x;
     o->y = y;

@@ -13,7 +13,7 @@ struct MenuScrollBox {
     V4 pos;
 };
 
-extern "C" int MenuScrollBox_ScrollDown(MenuScrollBox *list)
+extern "C" int CanLeaveDown__13MenuScrollBoxFv(MenuScrollBox *list)
 {
     if (list->last == list->count)
         return 1;

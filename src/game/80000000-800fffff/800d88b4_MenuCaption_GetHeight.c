@@ -3,6 +3,6 @@
 
 typedef struct Value { char p0[0x14]; f32 height; } Value;
 
-u32 MenuCaption_GetHeight(Value *value) {
+u32 GetHeight__11MenuCaptionFv(Value *value) {
     return (u32)value->height;
 }

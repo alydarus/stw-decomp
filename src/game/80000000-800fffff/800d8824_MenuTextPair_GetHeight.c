@@ -7,6 +7,6 @@ typedef struct {
     int height;
 } Object_800d8824;
 
-int MenuTextPair_GetHeight(Object_800d8824 *p) {
+int GetHeight__12MenuTextPairFv(Object_800d8824 *p) {
     return p->height;
 }

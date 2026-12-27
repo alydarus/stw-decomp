@@ -6,6 +6,7 @@
  * The callee signature and colour layout are from context/80077eb8.md. */
 /* 80077eb8 takes text, position and scale and returns the handle released at 800d2134. The font pointer is Texts.font[0] in 800765fc. */
 #include "match/ctx.h"
+#include "include/shared/menu_item.h"
 
 struct V3 {
     f32 x, y, z;
@@ -32,7 +33,14 @@ extern u16 D_80477c8c;
 int Font_PrintText(O *, char *, V4 *, u32 *, C4 *, int, u32, float, float);
 }
 
-extern "C" void MenuCaption_Draw(O_800d2064 *o, V4 *p) {
+struct MenuCaption : MenuItem {    /* its class table, 8031c328, is written with this source */
+    virtual void Draw(V3 *pos);                   /* 800d2064 */
+    virtual void Hide();                          /* 800d2134 */
+    virtual unsigned int GetHeight();             /* 800d88b4 */
+};
+void MenuCaption::Draw(V3 *p_) {
+    O_800d2064 *o = (O_800d2064 *)this;
+    V4 *p = (V4 *)p_;
     if (o->text != NULL) {
         o->pos = V3(p->x, p->y, p->z);
         o->pos.y += o->scale / 2.0f;

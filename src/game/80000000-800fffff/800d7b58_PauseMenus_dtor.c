@@ -7,11 +7,11 @@ typedef struct Menu { void *vtable; } Menu;
 typedef struct MenuListBox { void *vtable; char p4[0x20]; MenuLines lines; } MenuListBox;
 extern char __vt__8MenuItem[];    /* class tables: MenuItem */
 extern char __vt__7MenuGap[];    /* the gap */
-extern char __vt__8TextItem[];    /* the text of the objective */
-extern char __vt__11MenuListBox[];    /* a list box */
-extern char __vt__8MenuText[];    /* a text */
+extern char __vt__11MenuCaption[];    /* the text of the objective */
+extern char __vt__13MenuScrollBox[];    /* a list box */
+extern char __vt__10MenuButton[];    /* a text */
 extern char __vt__10MenuChoice[];    /* a choice */
-extern char __vt__10MenuVolume[];    /* a volume */
+extern char __vt__10MenuSlider[];    /* a volume */
 extern char D_8031c26c[];    /* Menu */
 extern char D_8031c258[];    /* the screen that moves the picture */
 extern char D_8038b774[];
@@ -41,7 +41,7 @@ static inline void DeletePositionMenu(Menu *screen) {
 }
 static inline void DeleteListBox(MenuListBox *box) {
     if (box != 0) {
-        box->vtable = __vt__11MenuListBox;
+        box->vtable = __vt__13MenuScrollBox;
         if (&box->lines != 0) IntArray_Free(&box->lines);
         if (box != 0) box->vtable = __vt__8MenuItem;
         Memory_Free(box);
@@ -51,47 +51,47 @@ InGameMenu *PauseMenus_dtor(InGameMenu *menu, short free_it) {
     if (menu != 0) {
         unsigned i;
         DeleteItem(menu->gap, __vt__7MenuGap);
-        DeleteItem(menu->objective_text, __vt__8TextItem);
+        DeleteItem(menu->objective_text, __vt__11MenuCaption);
         DeleteListBox((MenuListBox *)menu->objectives);
         DeleteListBox((MenuListBox *)menu->commands);
-        DeleteItem(menu->pause_title, __vt__8MenuText);
-        DeleteItem(menu->show_commands, __vt__8MenuText);
-        DeleteItem(menu->show_options, __vt__8MenuText);
+        DeleteItem(menu->pause_title, __vt__10MenuButton);
+        DeleteItem(menu->show_commands, __vt__10MenuButton);
+        DeleteItem(menu->show_options, __vt__10MenuButton);
         if (menu->exit) {
-            DeleteItem(menu->exit, __vt__8MenuText);
+            DeleteItem(menu->exit, __vt__10MenuButton);
             menu->exit = 0;
         }
-        DeleteItem(menu->resume, __vt__8MenuText);
+        DeleteItem(menu->resume, __vt__10MenuButton);
         DeleteMenu(menu->pause_menu);
-        DeleteItem(menu->commands_title, __vt__8MenuText);
-        DeleteItem(menu->commands_back, __vt__8MenuText);
-        DeleteItem(menu->exit_question, __vt__8MenuText);
-        DeleteItem(menu->exit_no, __vt__8MenuText);
-        DeleteItem(menu->exit_yes, __vt__8MenuText);
+        DeleteItem(menu->commands_title, __vt__10MenuButton);
+        DeleteItem(menu->commands_back, __vt__10MenuButton);
+        DeleteItem(menu->exit_question, __vt__10MenuButton);
+        DeleteItem(menu->exit_no, __vt__10MenuButton);
+        DeleteItem(menu->exit_yes, __vt__10MenuButton);
         DeleteMenu(menu->exit_menu);
         if (menu->restart) {
-            DeleteItem(menu->restart, __vt__8MenuText);
+            DeleteItem(menu->restart, __vt__10MenuButton);
             menu->restart = 0;
         }
-        DeleteItem(menu->progress_lost, __vt__8MenuText);
-        DeleteItem(menu->restart_question, __vt__8MenuText);
-        DeleteItem(menu->restart_no, __vt__8MenuText);
-        DeleteItem(menu->restart_yes, __vt__8MenuText);
+        DeleteItem(menu->progress_lost, __vt__10MenuButton);
+        DeleteItem(menu->restart_question, __vt__10MenuButton);
+        DeleteItem(menu->restart_no, __vt__10MenuButton);
+        DeleteItem(menu->restart_yes, __vt__10MenuButton);
         DeleteMenu(menu->restart_menu);
         DeleteItem(menu->subtitles, __vt__10MenuChoice);
         if (menu->tutorial) {
             DeleteItem(menu->tutorial, __vt__10MenuChoice);
             menu->tutorial = 0;
         }
-        DeleteItem(menu->music_volume, __vt__10MenuVolume);
-        DeleteItem(menu->voice_volume, __vt__10MenuVolume);
-        DeleteItem(menu->effect_volume, __vt__10MenuVolume);
-        DeleteItem(menu->cutscene_volume, __vt__10MenuVolume);
+        DeleteItem(menu->music_volume, __vt__10MenuSlider);
+        DeleteItem(menu->voice_volume, __vt__10MenuSlider);
+        DeleteItem(menu->effect_volume, __vt__10MenuSlider);
+        DeleteItem(menu->cutscene_volume, __vt__10MenuSlider);
         DeleteItem(menu->camera, __vt__10MenuChoice);
         DeleteItem(menu->aim_camera, __vt__10MenuChoice);
         DeleteItem(menu->vibration, __vt__10MenuChoice);
-        DeleteItem(menu->options_back, __vt__8MenuText);
-        DeleteItem(menu->options_title, __vt__8MenuText);
+        DeleteItem(menu->options_back, __vt__10MenuButton);
+        DeleteItem(menu->options_title, __vt__10MenuButton);
         DeleteMenu(menu->options_menu);
         DeleteMenu(menu->commands_menu);
         DeletePositionMenu(menu->position_menu);

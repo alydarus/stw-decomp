@@ -17,8 +17,8 @@ extern "C" H D_80361bf8;
 extern "C" void SoundSystem_Play2D(int);
 extern "C" void TextManager_RemoveText(H *, int, int);
 extern "C" int Font_PrintText(void *, void *, V4 *, T *, int *, int, int, float, float);
-extern "C" void MenuChoice_Right(O *o);
-void MenuChoice_Right(O *o) {
+extern "C" void Right__10MenuChoiceFv(O *o);
+void Right__10MenuChoiceFv(O *o) {
     int u;
     (*o->selected)++;
     if (*o->selected == o->count) {
