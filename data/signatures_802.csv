@@ -328,7 +328,7 @@ addr,name,signature,cls
 80216b30,MedusaBeams_Init,"void MedusaBeams_Init(Pool *t, int n)",clean
 80216c6c,MedusaBeams_Update,"void MedusaBeams_Update(S80216c6c *p, int a, f32 f)",clean
 80216cf4,MedusaBeamEffect_StartRise,"float MedusaBeamEffect_StartRise(E *e, const V4 *v, float f)",clean
-80216e04,MedusaBeamEffect_StartBlast,"f32 MedusaBeamEffect_StartBlast(O *o, const V4 *p, void *c, f32 lo, f32 hi)",clean
+80216e04,MedusaBeamEffect_StartBlast,"f32 MedusaBeamEffect_StartBlast(O *o, const V4 *p, void *c, f32 unread, f32 seconds)",clean
 80216f70,MedusaBeamEffect_GetBlastDelay,f32 MedusaBeamEffect_GetBlastDelay(f32 farg0),clean
 80216f88,MedusaBeams_Alloc,"int MedusaBeams_Alloc(O *o, int a)",clean
 80217090,MedusaBeamEffect_Init,"void MedusaBeamEffect_Init(O *o, int a)",clean

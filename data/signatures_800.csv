@@ -1613,7 +1613,7 @@ addr,name,signature,cls
 80079538,Pad_MeterAttackTriggerHeld,int Pad_MeterAttackTriggerHeld(int i),clean
 8007964c,Pad_ShieldTriggerHeld,int Pad_ShieldTriggerHeld(int i),clean
 8007971c,Pad_BowButtonHeld,s32 Pad_BowButtonHeld(s32 pad),clean
-80079738,PadButton_ctor,void PadButton_ctor(Obj *o),clean
+80079738,PadButton_ctor,void PadButton_ctor(PadButton *o),clean
 80079758,PadButton_dtor,"void *PadButton_dtor(void *arg0, s16 arg1)",clean
 800797a8,PadInputs_Init,void PadInputs_Init(InputDevice *device),clean
 80079868,PadInputs_Update,"void PadInputs_Update(InputDevice *d, int unused)",clean

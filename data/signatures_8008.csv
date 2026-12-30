@@ -8,7 +8,7 @@ addr,name,signature,cls
 80080d58,MaterialDatabase_FreeLoadBuffer,void MaterialDatabase_FreeLoadBuffer(void *unused),clean
 80080d84,MaxIntRef,"s32 MaxIntRef(s32 *arg0, s32 *arg1)",clean
 8008102c,Vec3_ctorZero,void __ct__8Vec3ZeroFv(Object_8008102c *p),clean
-80081040,MaterialLayer_ctor,void __ct__13MaterialLayerFv(Object_80081040 *p),clean
+80081040,MaterialLayer_ctor,void __ct__13MaterialLayerFv(MaterialLayer *p),clean
 8008104c,Camera_SetDefaults,void Camera_SetDefaults(Camera *v),clean
 80081278,Renderer_BeginLights_stub,void Renderer_BeginLights_stub(void *unused),clean
 8008127c,Letterbox_Show,void Letterbox_Show(void),clean
@@ -568,7 +568,7 @@ addr,name,signature,cls
 800ab310,Alliance_GetGroupForType,"int Alliance_GetGroupForType(void *a, int b, int c)",clean
 800ab3ac,Alliance_RelationOrDefault,"s32 Alliance_RelationOrDefault(void *arg0, s32 arg1)",clean
 800ab3c0,Alliance_SetRelation,"void Alliance_SetRelation(u32 *t, u8 a, u8 b, u8 m)",clean
-800ab43c,AllianceGroups_ResetCounts,void AllianceGroups_ResetCounts(char *p),clean
+800ab43c,AllianceGroups_ResetCounts,void AllianceGroups_ResetCounts(AllianceGroups *groups),clean
 800ab460,AllianceGroups_ResetLimits,void AllianceGroups_ResetLimits(AllianceGroups *groups),clean
 800ab484,AllianceGroups_MoveMember,"void AllianceGroups_MoveMember(struct A *p, u8 a, u8 b)",clean
 800ab4c8,AllianceGroups_GetCount,"int AllianceGroups_GetCount(AllianceGroups *groups, unsigned char group)",clean
