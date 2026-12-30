@@ -1,5 +1,19 @@
 #include "refs/pikmin2/include/PowerPC_EABI_Support/MetroTRK/trk.h"
 #include "refs/pikmin2/include/Dolphin/print.h"
+
+/* what the debugger answers to a file request, the counterpart of CommandReply; the members are named after what the functions below take from them */
+typedef struct FileReply {
+	u32 _00;
+	u8 commandID;
+	u8 _05[3];
+	u32 fileHandle; // _08, open
+	u32 _0C;
+	u32 ioResult; // _10
+	u16 length;   // _14, read and write
+	u16 _16;
+	u32 position; // _18, position
+} FileReply;
+
 /**
  * @note Address: 0x800BDAE8
  * @note Size: 0x220
@@ -61,8 +75,8 @@ DSError TRKSuppAccessFile(u32 file_handle, u8* data, size_t* count, DSIOResult* 
 				if (error == DS_NoError) {
 					replyBuffer = (MessageBuffer*)TRKGetBuffer(replyBufferId);
 				}
-				replyIOResult = *(u32*)(replyBuffer->data + 0x10);
-				replyLength   = *(u16*)(replyBuffer->data + 0x14);
+				replyIOResult = ((FileReply*)replyBuffer->data)->ioResult;
+				replyLength   = ((FileReply*)replyBuffer->data)->length;
 				if (read && error == DS_NoError && replyLength <= length) {
 					TRKSetBufferPosition(replyBuffer, 0x40);
 					error = TRKReadBuffer_ui8(replyBuffer, data + i, replyLength);
@@ -206,8 +220,8 @@ DSError HandleOpenFileSupportRequest(const char* path, u8 replyError, u32* param
 			tempBuffer = TRKGetBuffer(bufferId2);
 		}
 
-		*ioResult = *(u32*)(tempBuffer->data + 0x10);
-		*param_3  = *(u32*)(tempBuffer->data + 0x8);
+		*ioResult = ((FileReply*)tempBuffer->data)->ioResult;
+		*param_3  = ((FileReply*)tempBuffer->data)->fileHandle;
 		TRKReleaseBuffer(bufferId2);
 	}
 	TRKReleaseBuffer(bufferId1);
@@ -246,7 +260,7 @@ DSError HandleCloseFileSupportRequest(int replyError, DSIOResult* ioResult)
 		}
 
 		if (error == DS_NoError) {
-			*ioResult = *(u32*)(buffer2->data + 0x10);
+			*ioResult = ((FileReply*)buffer2->data)->ioResult;
 		}
 
 		TRKReleaseBuffer(replyBufferId);
@@ -290,8 +304,8 @@ DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* param_2, u8
 			buffer2 = TRKGetBuffer(bufferId2);
 
 			if (buffer2 != nullptr) {
-				*ioResult = *(u32*)(buffer2->data + 0x10);
-				*param_2  = *(u32*)(buffer2->data + 0x18);
+				*ioResult = ((FileReply*)buffer2->data)->ioResult;
+				*param_2  = ((FileReply*)buffer2->data)->position;
 			}
 		}
 

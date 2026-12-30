@@ -31,7 +31,7 @@ Ent_HYDRA_BATTLEMENT *__ct__20Ent_HYDRA_BATTLEMENTFiPfi(Ent_HYDRA_BATTLEMENT *e,
     e->entity.vtbl = D_80316CF0;
     e->entity.target_id = 0;
     e->entity.uid = 0;
-    e->entity.x8 = 0;
+    e->entity.name = 0;
     e->entity.parent = 0;
     e->entity.set_control_id = 0;
     e->entity.ent_flags.b0 = 1;

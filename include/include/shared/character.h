@@ -92,7 +92,7 @@ typedef struct Character {
     int walk_state;                 /* 0x2dc */
     struct Character *walk_owner;   /* 0x2e0 */
     V4 steer;                       /* 0x2e4 steering target */
-    f32 x2f4;
+    f32 never_set;                  /* 0x2f4 read by 8003128c alone */
     u8 x2f8[4];
     f32 steer_yaw;                  /* 0x2fc heading to it (800434c0) */
     f32 steer_turn;                 /* 0x300 steer_yaw - yaw, wrapped */

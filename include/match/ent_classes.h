@@ -32,14 +32,15 @@ typedef struct AreaEntity {
 /* what a character is told to do (table 803145bc, constructor 8002ea68) */
 typedef struct OrderEntity {
     Entity entity;
-    int x14;
+    void *maker;                    /* 0x14 the thing it is for: the spawn point (80172114), lever, chest (80230a0c, 80228d5c) */
     int kind;                       /* 0x18 */
     Bits8 order_flags;              /* 0x1c */
     u8 x1d[3];
     struct Character *owner;        /* 0x20 */
-    int x24, x28;
+    int always_zero;                /* 0x24 only the constructors write it, 800344bc tests it */
+    int unread_28;                  /* only the constructors write it */
     int reaction_codes[6];          /* 0x2c (8002ecd4) */
-    s16 x44[6];
+    s16 reaction_params[6];
     u32 squad_filter;               /* 0x50 */
 } OrderEntity;                      /* 0x54 bytes */
 
@@ -814,10 +815,10 @@ typedef struct Ent_INFOTEXT_LABELLED {
 
 typedef struct Ent_VOICEOVER {
     ListedEntity base;
-    int x20, speaker_id;
+    int unread_20, speaker_id;      /* 0x20 copy of unread_34 (801d1640) */
     char *text, *sound_name;        /* 0x28 (801d1434) */
     u8 show_speaker;                /* 0x30 (801d1bf0) */
-    int x34, x38, priority;
+    int unread_34, unread_38, priority;
     f32 seconds, radius;            /* 0x40 (801d1640, 801d1834) */
     int sound, speaker;             /* 0x48 (801d1640) */
     u32 frame, frames;              /* 0x50 (801d1834, 801d1bf0) */
@@ -946,7 +947,7 @@ typedef struct Ent_REMOVE_ALL_CORPSES { Entity entity; } Ent_REMOVE_ALL_CORPSES;
 
 typedef struct LadonManager {
     ListedEntity base;
-    int x20, decay;                 /* 0x24 a LadonDecay (801e8e50) */
+    int never_set, decay;           /* 0x20 tested by 801e8408 like decay, but only -1 is ever stored; 0x24 a LadonDecay (801e8e50) */
     struct ActLadon *ladon;         /* 0x28 (801ea058) */
     struct ActRideLadon *ride_ladon;
     void *roof_gun;                 /* 0x30 (801e84cc) */

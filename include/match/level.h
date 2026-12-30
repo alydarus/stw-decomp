@@ -10,7 +10,7 @@ typedef struct Level {
     const void *vtable;
     char name[0x20];
     char path[0x80];
-    u32 xa4[99];
+    u32 unread_a4[99];      /* only the constructor writes them */
     u8 kept;                /* 0x230, 8007490c returns it */
     u8 spartan;             /* 0x231, the key SPARTAN of the file */
     char p232[0x244 - 0x232];

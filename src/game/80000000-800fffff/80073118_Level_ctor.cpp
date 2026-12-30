@@ -22,7 +22,7 @@ extern "C" Level *Level_ctor(Level *t)
     t->vtable = D_80317510;
     t->kept = 0;
     for (int i = 0; i < 99; i++) {
-        t->xa4[i] = 0;
+        t->unread_a4[i] = 0;
     }
     t->spartan = 0;
     return t;

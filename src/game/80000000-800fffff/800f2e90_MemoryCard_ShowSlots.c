@@ -1,8 +1,8 @@
 /* 800f2e90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MemoryCard_ShowSlots */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x10]; u8 used, x11, damaged, hour, min, day, month, year, level; char p19[3]; int checkpoint; } E;    /* 801ad4c0 */
-typedef struct { E e[5]; char pa0[0x10]; u8 config_used, xb1; } G;
+typedef struct { char p[0x10]; u8 used, always_zero, damaged, hour, min, day, month, year, level; char p19[3]; int checkpoint; } E;    /* 801ad4c0; always_zero: 801ad4c0 and 801ad608 write 0 into every file */
+typedef struct { E e[5]; E config; } G;
 typedef struct { char p[0xc6]; u8 answerReady; } S;    /* 800ee928 */
 typedef struct { char b[0x28]; } L;
 extern G D_803c7588;
@@ -47,7 +47,7 @@ static inline void _lz0(u8 i) {
         char buf[0x20];
         L l;
         SaveSlotInfo_Copy(&l, e);
-        if (e->used && !e->x11) {
+        if (e->used && !e->always_zero) {
             Frontend_SetFakeInt(sda_m74e0, i + 5, 0);
             Frontend_SetFakeInt(sda_m74e0, i + 0xa, e->level);
             Frontend_SetFakeBool(sda_m74e0, i, e->checkpoint != 999);
@@ -70,8 +70,8 @@ void MemoryCard_ShowSlots(u8 a) {
     u8 i;
     Frontend_SetFakeInt(sda_m74e0, 4, a);
     _lz0(0);
-    if (D_803c7588.config_used) {
-        if (D_803c7588.xb1) Frontend_SetFakeInt(sda_m74e0, 0xf, 2);
+    if (D_803c7588.config.used) {
+        if (D_803c7588.config.always_zero) Frontend_SetFakeInt(sda_m74e0, 0xf, 2);
         else Frontend_SetFakeInt(sda_m74e0, 0xf, 0);
     } else {
         Frontend_SetFakeInt(sda_m74e0, 0xf, 1);

@@ -1,5 +1,5 @@
 /* 801d1434 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__13Ent_VOICEOVERFP3OwnPC1S */
-/* text_database, text_name, sound_name: how they are looked up here and in 801d1640; speaker_id, seconds: 801d1640; show_speaker, priority, radius: 801d1bf0. */
+/* text_database, text_name, sound_name: how they are looked up here and in 801d1640; speaker_id, seconds: 801d1640; show_speaker, priority, radius: 801d1bf0; the members of the class: match/ent_classes.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -40,15 +40,15 @@ char *names;
 struct S {
 char p[0x3c];
 int text_database;
-int x40;
+char p40[4];
 int text_name;
-int x48;
+char p48[4];
 int sound_name;
 int speaker_id;
 int show_speaker;
-int x58;
+int unread_58;
 float seconds;
-int x60, priority;
+int unread_60, priority;
 float radius;
 };
 extern char D_80361bf8[];
@@ -56,38 +56,38 @@ extern "C" int EntityManager_find_text_database(Own *, int);
 extern "C" char *TextManager_FindText(char *, void *, int);
 extern void *sda_m6888;
 struct Ent_VOICEOVER : UpdateListEntity {
-    int o20, o24; char *o28; char *o2c;
-    bool o30;
-    int o34;
-    int o38, o3c;
-    float o40, o44;
-    int o48, o4c;
+    int unread_20, speaker_id; char *text; char *sound_name;
+    bool show_speaker;
+    int unread_34;
+    int unread_38, priority;
+    float seconds, radius;
+    int sound, speaker;
     char p50[9];
-    u8 o59;
+    u8 in_range;
     Ent_VOICEOVER(Own *a, const S *s);
     virtual ~Ent_VOICEOVER();
 };
 Ent_VOICEOVER::Ent_VOICEOVER(Own *a, const S *s) {
-    o4c = 0;
-    o48 = 0;
-    o59 = 0;
-    o24 = 0;
-    o28 = 0;
-    o2c = 0;
+    speaker = 0;
+    sound = 0;
+    in_range = 0;
+    speaker_id = 0;
+    text = 0;
+    sound_name = 0;
     int t = EntityManager_find_text_database(a, s->text_database);
-    o24 = s->speaker_id;
-    o28 = TextManager_FindText(D_80361bf8, a->names + s->text_name, t);
-    o30 = s->show_speaker != 0;
-    o2c = a->names + s->sound_name;
-    o34 = s->x58;
-    o40 = -1.0f;
-    o38 = 0;
-    o3c = 0;
-    o44 = -1.0f;
-    o40 = s->seconds;
-    o38 = s->x60;
-    o3c = s->priority;
-    o44 = s->radius;
+    speaker_id = s->speaker_id;
+    text = TextManager_FindText(D_80361bf8, a->names + s->text_name, t);
+    show_speaker = s->show_speaker != 0;
+    sound_name = a->names + s->sound_name;
+    unread_34 = s->unread_58;
+    seconds = -1.0f;
+    unread_38 = 0;
+    priority = 0;
+    radius = -1.0f;
+    seconds = s->seconds;
+    unread_38 = s->unread_60;
+    priority = s->priority;
+    radius = s->radius;
     sda_m6888 = 0;
 }
 

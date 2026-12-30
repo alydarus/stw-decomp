@@ -50,5 +50,5 @@ extern "C" EntityInterface *EntLoad_SQUAD_ORIENTATION(void *, Record **record) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, x4, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, x4, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, name) &&
     AT(EntityInterface, xc, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AFTER(EntityInterface, x10, Shared_Entity, ent_flags));

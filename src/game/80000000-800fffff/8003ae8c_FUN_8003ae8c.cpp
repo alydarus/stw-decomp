@@ -26,4 +26,4 @@ EntityInterface::~EntityInterface() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, x8, Shared_Entity, x8) && AT(EntityInterface, parent, Shared_Entity, parent));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, x8, Shared_Entity, name) && AT(EntityInterface, parent, Shared_Entity, parent));

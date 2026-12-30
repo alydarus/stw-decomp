@@ -1,7 +1,7 @@
 /* MedusaBeamEffect_StartBlast @ 80216e04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no opt_propagation pragma, no char * views; the
    catalogue symbol of this function is the shared name `fn`). Resets the object, then starts it: id c,
-   range lo/hi, state 3, position from p lifted by 1 before and after Grid_PutPointOnGround; returns 4/3 + hi.
+   the time until the blast (seconds), state 3, position from p lifted by 1 before and after Grid_PutPointOnGround; returns 4/3 + seconds.
    - The reset is the Xbox method 0x158610 written inline: clears +0x18/+0x1c/+0xc/+0x8/+0x14, the ten `a` slots, the four
      timers (CL_80217614, an out-of-line call here), the `on` byte of the ten `b` slots and +0x14c/+0x1a8/
      +0x3c/+0x34, in that order.
@@ -28,7 +28,9 @@ struct O {
     f32 level;    /* per cent of the beam that is lit (80215c90) */
     u8 split;
     char p1d[0x28 - 0x1d];
-    f32 x28, x2c, x30;
+    f32 unread_28;
+    f32 seconds;           /* how long the ground rings are sent out before the blast */
+    f32 seconds_left;      /* 802157e0 counts it down */
     int flags;
     char p38[4];
     int glows;
@@ -69,19 +71,19 @@ static inline void reset(O *o)
     o->flags = 0;
 }
 
-extern "C" f32 MedusaBeamEffect_StartBlast(O *o, const V4 *p, void *c, f32 lo, f32 hi)
+extern "C" f32 MedusaBeamEffect_StartBlast(O *o, const V4 *p, void *c, f32 unread, f32 seconds)
 {
     V4 t;
     reset(o);
     o->x4 = c;
-    o->x2c = hi;
-    o->x30 = hi;
-    o->x28 = lo;
+    o->seconds = seconds;
+    o->seconds_left = seconds;
+    o->unread_28 = unread;
     o->elapsed = 0.0f;
     o->state = 3;
     o->pos = *p;
     o->pos.y += 1.0f;
     Grid_PutPointOnGround(sda_m7538, &o->pos, &t);
     o->pos.y += 1.0f;
-    return 1.3333334f + o->x2c;
+    return 1.3333334f + o->seconds;
 }

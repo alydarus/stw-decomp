@@ -19,10 +19,6 @@ static inline int rnd(float f) {
     return r;
 }
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
-static inline void sw(void *b, u32 o, u32 i, u32 j, u32 k) {
-    int off = o * 0x3200 + i * 0xc8 + j * 0x28 + k * 8;
-    __stwbrx(*(u32 *)((char *)b + off), b, off);
-}
 static inline void sw2(float *f) { *(u32 *)f = Sw(*(u32 *)f); }
 int TerrainPatches_Init(Cell (*in)[64]) {
     u32 o, i, j, k;

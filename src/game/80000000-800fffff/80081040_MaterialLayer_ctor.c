@@ -2,11 +2,14 @@
    Its address is taken at 0x80080e58, in __sinit_b_80080d9c_cpp. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x25];
-    u8 x25;
-} Object_80081040;
+/* one of the 20 render layers at 0x80365f74; the members before it are filled by 8007f230 with the names of the GX calls */
+typedef struct MaterialLayer {
+    char p0[0x20];
+    u8 alphaRef0, alphaRef1, zCompLoc, zTest, zWrite;
+    u8 unread_25;           /* no other function touches it */
+    float zOffset;
+} MaterialLayer;
 
-void __ct__13MaterialLayerFv(Object_80081040 *p) {
-    p->x25 = 0;
+void __ct__13MaterialLayerFv(MaterialLayer *p) {
+    p->unread_25 = 0;
 }

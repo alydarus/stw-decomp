@@ -49,5 +49,5 @@ extern "C" void Stop__13Ent_VOICEOVERFv(VoiceOver *v) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, uid, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
+SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, uid, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, name) &&
     AT(Entity, parent, Shared_Entity, parent) && AT(Entity, set_control_id, Shared_Entity, set_control_id) && AT(Entity, flags12, Shared_Entity, ent_flags));

@@ -57,6 +57,19 @@ extern char _stack_addr[];
 extern u8 __ArenaHi[];
 
 static OSBootInfo* BootInfo;
+/* the disk header information (bi2.bin); names as in OSBootInfo.h of the pikmin2 headers */
+typedef struct BI2Debug {
+    int debugMonSize;
+    int simMemSize;
+    u32 argOffset;      /* 0x8 */
+    u32 debugFlag;      /* 0xc */
+    int trackLocation;
+    int trackSize;
+    u32 countryCode;
+    u8 p1c[8];
+    u32 padSpec;        /* 0x24 */
+} BI2Debug;
+
 static u32* BI2DebugFlag;
 static u32 BI2DebugFlagHolder;
 
@@ -233,7 +246,7 @@ static void InquiryCallback(s32, DVDCommandBlock* block) {
 
 void OSInit(void) {
     u32 consoleType;
-    void* bi2StartAddr;
+    BI2Debug* bi2;
 
     if (AreWeInitialized == FALSE) {
         AreWeInitialized = TRUE;
@@ -255,10 +268,10 @@ void OSInit(void) {
         BI2DebugFlag = 0;
         __DVDLongFileNameFlag = 0;
 
-        bi2StartAddr = (void*)(*(u32*)OSPhysicalToCached(0xF4));
-        if (bi2StartAddr) {
-            BI2DebugFlag = (void*)((char*)bi2StartAddr + 0xC);
-            __PADSpec = ((u32*)bi2StartAddr)[9];
+        bi2 = (BI2Debug*)(*(u32*)OSPhysicalToCached(0xF4));
+        if (bi2) {
+            BI2DebugFlag = &bi2->debugFlag;
+            __PADSpec = bi2->padSpec;
             *(u8*)OSPhysicalToCached(0x30E8) = *BI2DebugFlag;
             *(u8*)OSPhysicalToCached(0x30E9) = __PADSpec;
         } else if (BootInfo->arenaHi) {

@@ -12,6 +12,6 @@ void LadonManager_init(LadonManager *manager) {
     manager->flags34.b3 = 0;
     manager->flags34.b4 = 0;
     manager->decay = -1;
-    manager->x20 = -1;
+    manager->never_set = -1;
     Entity_add_to_update_list(manager);
 }

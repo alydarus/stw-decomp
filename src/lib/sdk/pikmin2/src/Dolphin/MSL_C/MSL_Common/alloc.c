@@ -109,6 +109,8 @@ static const u32 fix_pool_sizes[] = { 4, 12, 20, 36, 52, 68 };
 
 #define Word_at(s, n) (*(u32 *)((char *)(s) + (n)))
 #define Last_word(s, n) (*(u32 *)((char *)(s) + (n) - sizeof(u32)))
+/* the last two words of a block of n bytes: its size again, then Block_start */
+#define Block_size_copy(ths, n) (*(u32 *)((char *)(ths) + (n) - 2 * sizeof(u32)))
 #define SubBlock_is_free(s) (!((s)->size & THIS_USED))
 #define SubBlock_set_size(s, n)        \
     do {                               \
@@ -139,7 +141,7 @@ void Block_construct(Block *ths, u32 size) {
     SubBlock *sb;
 
     ths->size = size | 3;
-    *(u32 *)((char *)ths + size - 2 * sizeof(u32)) = ths->size;
+    Block_size_copy(ths, size) = ths->size;
 
     sb = (SubBlock *)((char *)ths + sizeof(Block));
     size -= sizeof(Block) + 2 * sizeof(u32);

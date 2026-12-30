@@ -83,7 +83,7 @@ extern "C" void Think__22Ent_ACT_CIVILIAN_PANICFv(Act *o)
     case 1:
         if (Walk_StepToWaypoint(&o->ent->walk_activity, o->flee_point->v98(), 0x14, 0.3f)) {
             Ent_ACT_CIVILIAN_PANIC_SetState0(o);
-        } else if (o->ent->x2f4 > 16.0f && o->timer <= sda2_m7c70) {
+        } else if (o->ent->never_set > 16.0f && o->timer <= sda2_m7c70) {
             Ent_ACT_CIVILIAN_PANIC_SetState6(o);
         }
         break;

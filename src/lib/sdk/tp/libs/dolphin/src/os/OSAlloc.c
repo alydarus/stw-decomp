@@ -161,7 +161,7 @@ void* OSAllocFromHeap(int heap, u32 size) {
     ASSERTMSGLINE(340, HeapArray[heap].size >= 0, "OSAllocFromHeap(): invalid heap handle.");
 
     hd = &HeapArray[heap];
-    size += 0x20;
+    size += HEADERSIZE;
     size = (size + 0x1F) & 0xFFFFFFE0;
 
     for(cell = hd->free; cell != NULL; cell = cell->next) {
@@ -206,11 +206,11 @@ void* OSAllocFromHeap(int heap, u32 size) {
 #ifdef ENABLE_HEAPDESC
     cell->hd = hd;
     cell->requested = requested;
-    hd->headerBytes += 0x20;
-    hd->paddingBytes += (cell->size - (requested + 0x20));
+    hd->headerBytes += HEADERSIZE;
+    hd->paddingBytes += (cell->size - (requested + HEADERSIZE));
     hd->payloadBytes += requested;
 #endif
-    return (u8*)cell + 0x20;
+    return (u8*)cell + HEADERSIZE;
 }
 
 void* OSAllocFixed(void* rstart, void* rend) {
@@ -329,14 +329,14 @@ void OSFreeToHeap(int heap, void* ptr) {
     ASSERTMSGLINE(579, ((u32)ArenaStart+0x20) <= (u32)ptr && (u32)ptr < (u32)ArenaEnd, "OSFreeToHeap(): invalid pointer.");
     ASSERTMSGLINE(580, OFFSET(ptr, ALIGNMENT) == 0, "OSFreeToHeap(): invalid pointer.");
     ASSERTMSGLINE(581, HeapArray[heap].size >= 0, "OSFreeToHeap(): invalid heap handle.");
-    cell = (void*)((u32)ptr-0x20);
+    cell = (void*)((u32)ptr - HEADERSIZE);
     hd = &HeapArray[heap];
     ASSERTMSGLINE(586, cell->hd == hd, "OSFreeToHeap(): invalid pointer.");
     ASSERTMSGLINE(587, DLLookup(hd->allocated, cell), "OSFreeToHeap(): invalid pointer.");
 #ifdef ENABLE_HEAPDESC
     cell->hd = 0;
-    hd->headerBytes -= 0x20;
-    hd->paddingBytes -= (cell->size - (cell->requested + 0x20));
+    hd->headerBytes -= HEADERSIZE;
+    hd->paddingBytes -= (cell->size - (cell->requested + HEADERSIZE));
     hd->payloadBytes -= cell->requested;
 #endif
     hd->allocated = DLExtract(hd->allocated, cell);

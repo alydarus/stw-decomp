@@ -9,7 +9,7 @@ typedef struct LeverSetup {
     int user_kind;          /* 0x28 1 the player, 2 a character of type 14, with the key if it is locked (80231288) */
     int trigger_id;
     int once;               /* 0x30 1: can be used only once */
-    int x34;
+    int unread_34;          /* the loader 8026a154 leaves it unset */
     u8 has_lock;            /* 0x38 */
     int lock_model;         /* 0x3c */
     const char *lock_clip;
@@ -33,7 +33,7 @@ void setup__9Ent_LEVERFRC5Setup(Ent_LEVER *self, const LeverSetup *setup) {
     self->setup.user_kind = setup->user_kind;
     self->setup.trigger_id = setup->trigger_id;
     self->setup.once = setup->once;
-    self->setup.x34 = setup->x34;
+    self->setup.unread_34 = setup->unread_34;
     self->setup.has_lock = setup->has_lock;
     self->setup.lock_model = setup->lock_model;
     self->setup.lock_clip = setup->lock_clip;

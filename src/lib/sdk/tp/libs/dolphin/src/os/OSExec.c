@@ -10,6 +10,19 @@ extern volatile u8 g_unk_800030E2 AT_ADDRESS(0x800030E2);
 
 static int Prepared;
 
+/* the disk header information (bi2.bin); names as in OSBootInfo.h of the pikmin2 headers */
+typedef struct BI2Debug {
+    int debugMonSize;
+    int simMemSize;
+    u32 argOffset;      /* 0x8 */
+    u32 debugFlag;      /* 0xc */
+    int trackLocation;
+    int trackSize;
+    u32 countryCode;
+    u8 p1c[8];
+    u32 padSpec;        /* 0x24 */
+} BI2Debug;
+
 static int PackArgs(void* addr, s32 argc, char** argv) {
     s32 numArgs;
     char* bootInfo2;
@@ -21,7 +34,7 @@ static int PackArgs(void* addr, s32 argc, char** argv) {
     memset(bootInfo2, 0, 0x2000);
 
     if (argc == 0) {
-        *(u32*)(bootInfo2 + 8) = 0;
+        ((BI2Debug*)bootInfo2)->argOffset = 0;
     } else {
         numArgs = argc;
         ptr = bootInfo2 + 0x2000;
@@ -44,7 +57,7 @@ static int PackArgs(void* addr, s32 argc, char** argv) {
 
         ASSERTMSGLINE(LINE(129, 138, 140), ptr - bootInfo2 >= 0x1000U, "OSExec: Argument list is too long");
 
-        *(u32*)(bootInfo2 + 8) = (ptr - bootInfo2);
+        ((BI2Debug*)bootInfo2)->argOffset = (ptr - bootInfo2);
     }
 
     return 1;

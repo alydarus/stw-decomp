@@ -1,4 +1,5 @@
 /* 800e8bf0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AttackTable_FillFromSkeleton */
+/* tmp[(int)j]: the DOL scales j anew at 800e8d00, although 800e8cc4 has just done so for flags and impact_time; without the cast one word is missing */
 #include "match/ctx.h"
 #include "include/shared/battle_stats.h"
 #include "include/shared/anim_player.h"
@@ -61,13 +62,13 @@ void AttackTable_FillFromSkeleton(S *s, AnimPlayer *t) {
                         case 0x38:
                             tmp[j] = 5.5f;
                         case 0x39:
-                            *(float *)((char *)tmp + j * sizeof(float)) = 9.0f;
+                            tmp[(int)j] = 9.0f;
                             p = t->skeleton->anim_data[0x54];
                         }
                         s->impact_time[j] += p->meta.impact.impact_time;
                     } else if (x->meta.impact.type == 1) {
-                        *(float *)((char *)tmp + j * sizeof(float)) = x->meta.impact.travel_to_impact + x->offset.z;
-                        *(float *)((char *)tmp + j * sizeof(float)) *= *pa;
+                        tmp[(int)j] = x->meta.impact.travel_to_impact + x->offset.z;
+                        tmp[(int)j] *= *pa;
                         s->impact_time[j] = x->meta.impact.impact_time / *pb;
                     }
                     cnt += 1.0f;

@@ -5,7 +5,9 @@ typedef struct SaveGame {
     int magic;                  /* 0x04 0x0d0e0a0d in a written file, as size, version and end_magic (801ad4c0) */
     int size;
     int version;
-    u8 used, x11, damaged;
+    u8 used;
+    u8 always_zero;             /* 0x11 801ad4c0 and 801ad608 write 0 too, 800f2e90 tests it */
+    u8 damaged;
     u8 hour, min, day, month, year;    /* 0x13 801ad710 */
     u8 current_level;
     int checkpoint;             /* 0x1c number of the last one reached, 999 none (8028eaf8) */
@@ -22,7 +24,7 @@ void SaveGame_InitDefaults(SaveGame *save) {
     save->size = 0;
     save->version = 0;
     save->used = 0;
-    save->x11 = 0;
+    save->always_zero = 0;
     save->damaged = 0;
     save->current_level = 0;
     save->checkpoint = 999;

@@ -7,7 +7,7 @@ typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 :
 typedef struct { float m[16]; } M;
 typedef struct Sub { int x0; char p4[4]; void **x8; u8 xc, xd, xe, xf; u8 use_colour; char p11[3]; M matrix; char p54[0xc]; } Sub;
 typedef struct T {
-    char p0[0x14]; void **vtbl; u16 target_id, uid; int x1c, parent; u16 set_control_id; F8 ent_flags; char p27[0x64 - 0x27];
+    char p0[0x14]; void **vtbl; u16 target_id, uid; int name, parent; u16 set_control_id; F8 ent_flags; char p27[0x64 - 0x27];
     Sub s1; Sub s2; char a1[0x98 * 4]; char a2[0x98 * 0x14]; char a3[0x98 * 0x14];
 } T;
 extern void *D_80314708[], *D_80316cf0[], *__vt__12DeathfogBomb[], *D_80316cc4[], *D_80316cd0[], *D_80339868[];
@@ -41,7 +41,7 @@ T *__ct__8DeathfogFv(T *t) {
     t->vtbl = D_80316cf0;
     t->target_id = 0;
     t->uid = 0;
-    t->x1c = 0;
+    t->name = 0;
     t->parent = 0;
     t->set_control_id = 0;
     t->ent_flags.a0 = 1;

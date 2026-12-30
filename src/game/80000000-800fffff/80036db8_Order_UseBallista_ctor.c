@@ -1,6 +1,7 @@
 /* 80036db8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_UseBallista_ctor */
 /* Field names: type, order_flags, squad_filter (8002eb34); reaction_codes, reaction_params (8002ecd4); ballista, killzone_id, killzone, target,
-   push counter and sounds as in 80037584, 80037ec8 and 80038f24; +0x98 is the S90 of 80167e4c */
+   push counter and sounds as in 80037584, 80037ec8 and 80038f24; +0x98 is the S90 of 80167e4c;
+   name: shared/entity.h; maker, always_zero, unread_28: OrderEntity in match/ent_classes.h */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -8,8 +9,8 @@ typedef short s16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { int sample; void *def; struct F8 flags; char p[3]; void *channel; } Sound;    /* 801806ac */
 typedef struct {
-    char *vt; s16 target_id; s16 uid; int x8; int parent; s16 set_control_id; struct F8 ent_flags; char p13; int x14; int type; struct F8 order_flags; char p1d[3];
-    int owner, x24, x28; int reaction_codes[6]; s16 reaction_params[6]; int squad_filter; char *listener_vt; char p58[4]; void *ballista; char p60[4]; int killzone_id; char p68[8]; int killzone, target;
+    char *vt; s16 target_id; s16 uid; int name; int parent; s16 set_control_id; struct F8 ent_flags; char p13; int maker; int type; struct F8 order_flags; char p1d[3];
+    int owner, always_zero, unread_28; int reaction_codes[6]; s16 reaction_params[6]; int squad_filter; char *listener_vt; char p58[4]; void *ballista; char p60[4]; int killzone_id; char p68[8]; int killzone, target;
     char p78[0x90 - 0x78]; float pitch_step_unread, yaw_step_unread; struct { u8 x0, x1; char p2[0x1a]; float x1c; int level; } shake; float push_len, push_step, push_limit;
     int push_count, push_max; Sound fire_sound, blocked_sound, turn_sound; float fire_sound_time;
 } O;
@@ -21,7 +22,7 @@ static inline void ct(O *o, void *a, int z) {
     o->vt = D_80316cf0;
     o->target_id = z;
     o->uid = z;
-    o->x8 = z;
+    o->name = z;
     o->parent = z;
     o->set_control_id = z;
     o->ent_flags.a0 = 1;
@@ -32,9 +33,9 @@ static inline void ct(O *o, void *a, int z) {
     o->order_flags.a2 = z;
     o->vt = __vt__14CharacterOrder;
     o->owner = z;
-    o->x24 = z;
-    o->x28 = z;
-    o->x14 = z;
+    o->always_zero = z;
+    o->unread_28 = z;
+    o->maker = z;
     o->squad_filter = z;
     for (i = z; i < 6; i++) {
         o->reaction_codes[i] = 1;

@@ -10,10 +10,19 @@
 struct MoveStick;
 struct Sticks;
 
+/* one kind of action (the number that rankof in 80058a28 gives it: 4 is the roll) and how often it was done in a row */
+typedef struct ActionRuns {
+    int action;
+    unsigned int runs, limit;   /* times in a row, each within window seconds of the last; too many when over limit (80057c50) */
+    f32 last, window;
+    u8 too_often;           /* 0x14 */
+    char p15[3];
+} ActionRuns;               /* 0x18 bytes, set by 80057168 */
+
 /* the combo and its grade (800574e4, 80057c50); level0 to level3: the points of the four grades, which 80058a28 lets run down */
 typedef struct StatCounters {
     int state;
-    char p4[0x16c - 4];
+    ActionRuns actions[15];     /* 0x4 */
     f32 level_sum;          /* 0x16c all that was added to level0 (800574e4) */
     char p170[4];
     f32 level0;             /* 0x174 */
