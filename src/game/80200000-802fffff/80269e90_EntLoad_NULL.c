@@ -16,7 +16,7 @@ Entity *EntLoad_NULL(void *manager, void *context) {
         entity->vtbl = D_80316CF0;
         entity->target_id = 0;
         entity->uid = 0;
-        entity->x8 = 0;
+        entity->name = 0;
         entity->parent = 0;
         entity->set_control_id = 0;
         entity->ent_flags.b0 = 1;
