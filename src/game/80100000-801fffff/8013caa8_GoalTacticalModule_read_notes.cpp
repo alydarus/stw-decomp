@@ -4,10 +4,11 @@
  * object at +0x28); in the Xbox build the Find step is out of line at 0x000ae180, which shows it is a helper.
  */
 /* GC 8013c8f0 subscribes to message 4. Message fields and indices follow MsgSlot
- * and CombatManager in w6_types.h. GC 8013cc20 calls GoalTacticalModule_set_state, which writes
+ * and CombatManager in shared/combat_manager.h. GC 8013cc20 calls GoalTacticalModule_set_state, which writes
  * the state at +0xa8, also switched on in 8013ce10. */
 #include "match/ctx.h"
 #include "match/message_ring.h"
+#include "match/message_types.h"
 
 extern "C" {
 
@@ -20,14 +21,14 @@ typedef struct {
 
 extern void GoalTacticalModule_set_state(GoalTacticalModule *, int);
 
-void GoalTacticalModule_read_notes(GoalTacticalModule *o) {
+void GoalTacticalModule_read_notes(GoalTacticalModule *module) {
     MsgSlot *message;
 
-    for (message = MsgRing_First(&o->manager->ring, 0); message != 0; message = MsgRing_Next(&o->manager->ring)) {
+    for (message = MsgRing_First(&module->manager->ring, 0); message != 0; message = MsgRing_Next(&module->manager->ring)) {
         switch (message->type) {
-        case 4:
-            if (o->state >= 5 && message->arg2.kind <= 2) {
-                GoalTacticalModule_set_state(o, 9);
+        case MSG_WAS_HIT:
+            if (module->state >= 5 && message->arg2.kind <= 2) {
+                GoalTacticalModule_set_state(module, 9);
             }
             break;
         }

@@ -26,6 +26,7 @@ typedef struct TacticalModule {
     s8 next_group;
     u8 ring_slot;
     s8 flank_type;
+    u8 ally_octant;             /* payload of message 0x80000 (80136abc, 80137a28) */
 } TacticalModule;
 
 #endif

@@ -1,4 +1,4 @@
-/* CrassusTacticalModule_read_notes @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6)
+/* CrassusTacticalModule_read_notes @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Takes the messages of all kinds: 0x1000000 a blast entity was armed or went off (801e2a90 and 80099ad0 post it),
  * 0x80000 on or off (801e2fa8), 8 with kind 5 (a block, 800e78bc) drops the goal, 4 a hit (800e6fec) brings the use of the
  * power nearer while no blast entity is armed. Xbox 0x000b5200 has the same switch.
@@ -9,38 +9,39 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 #include "match/message_ring.h"
+#include "match/message_types.h"
 
 extern "C" {
 
 extern void CrassusTacticalModule_on_blast(CrassusTacticalModule *, BlastEntity *);
 extern void CrassusTacticalModule_set_blast_goal(CrassusTacticalModule *, BlastEntity *);
 
-void CrassusTacticalModule_read_notes(CrassusTacticalModule *m) {
-    MsgSlot *msg;
+void CrassusTacticalModule_read_notes(CrassusTacticalModule *module) {
+    MsgSlot *message;
 
-    for (msg = MsgRing_First(&m->base.tactical.base.manager->ring, 0); msg != 0; msg = MsgRing_Next(&m->base.tactical.base.manager->ring)) {
-        switch (msg->type) {
-        case 0x1000000:
-            if (msg->arg2.on) {
-                CrassusTacticalModule_on_blast(m, msg->arg.blast);
+    for (message = MsgRing_First(&module->base.tactical.base.manager->ring, 0); message != 0; message = MsgRing_Next(&module->base.tactical.base.manager->ring)) {
+        switch (message->type) {
+        case MSG_MEDUSA_BLAST:
+            if (message->arg2.on) {
+                CrassusTacticalModule_on_blast(module, message->arg.blast);
             } else {
-                CrassusTacticalModule_set_blast_goal(m, msg->arg.blast);
+                CrassusTacticalModule_set_blast_goal(module, message->arg.blast);
             }
             break;
-        case 0x80000:
-            m->flags.b0 = msg->arg2.on;
+        case MSG_OCTANT:
+            module->flags.b0 = message->arg2.on;
             break;
-        case 8:
-            if (msg->arg2.kind == 5) {
-                m->base.goal = 0;
+        case MSG_ATTACK_AT_ME:
+            if (message->arg2.kind == 5) {
+                module->base.goal = 0;
             }
             break;
-        case 4:
-            if (m->blast == 0) {
-                m->power_wait += 1.0f;
+        case MSG_WAS_HIT:
+            if (module->blast == 0) {
+                module->power_wait += 1.0f;
             }
             break;
-        case 0x800:
+        case MSG_OWN_BLOW:
             break;
         }
     }

@@ -7,12 +7,14 @@
  * Structural twin 8013081c (same First/Next/Find queue inlines over the ring at +0x8 of the
  * object at +0x28); in the Xbox build the Find step is out of line at 0x000ae180, which shows it is a helper. */
 /* GC 8012d4b4 selects the message mask. Queue layout, activity ID, and owner
- * follow w6_types.h. GC 8012f3d0 tests wanted_octant at +0x76, 8012e6ac
+ * follow shared/combat_manager.h. GC 8012f3d0 tests wanted_octant at +0x76, 8012e6ac
  * checks next_time at +0x50. GC 8012d9f4 timestamps message 4 with argument 5.
  * The branch at 8012d958 targets BlockModule_start_bash_block. */
 /* GC 8005de00 gives the character stride; 80073078..88 and the distinct base in 8007496c bound the clock. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 #include "match/message_ring.h"
+#include "match/message_types.h"
+#include "include/activity_ids.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
@@ -55,52 +57,52 @@ static inline u8 can_bash_or_kick(BattleStats *s) { /* battle_stats_bits.h: BS_C
     return r;
 }
 
-extern "C" void BlockModule_read_notes(BlockModule *o) {
+extern "C" void BlockModule_read_notes(BlockModule *module) {
     MsgSlot *message;
 
-    for (message = MsgRing_First(&o->manager->ring, 1 << o->moduleId); message != 0; message = MsgRing_Next(&o->manager->ring)) {
+    for (message = MsgRing_First(&module->manager->ring, 1 << module->moduleId); message != 0; message = MsgRing_Next(&module->manager->ring)) {
         switch (message->type) {
-        case 0x1000:
-            end_block__11BlockModuleFv(o);
-            choose_state__11BlockModuleFv(o);
+        case MSG_DROP_BLOCK:
+            end_block__11BlockModuleFv(module);
+            choose_state__11BlockModuleFv(module);
             break;
-        case 8:
+        case MSG_ATTACK_AT_ME:
             switch (message->arg2.kind) {
-            case 0:
+            case NOTE_SWEEP_ATTACK:
             case 1:
-            case 2:
-            case 4:
-                BlockModule_on_attack(o, message->arg.sender, message->arg2.kind);
+            case NOTE_ATTACK:
+            case NOTE_SHIELD_BASH:
+                BlockModule_on_attack(module, message->arg.sender, message->arg2.kind);
                 break;
             case 6:
-                if (!o->flags.b3) {
+                if (!module->flags.b3) {
                     break;
                 }
                 /* fall through */
             case 5:
-                BlockModule_start_missile_block(o, message->arg.sender);
+                BlockModule_start_missile_block(module, message->arg.sender);
                 break;
             }
             break;
-        case 0x4000:
-            BlockModule_start_bash_block(o, message->arg.sender, message->arg2.kind);
+        case MSG_HOLD_BLOCK:
+            BlockModule_start_bash_block(module, message->arg.sender, message->arg2.kind);
             break;
-        case 0x80000:
-            if (can_bash_or_kick(o->owner->health.stats)) {
-                o->flags.b6 = message->arg2.on;
-                o->wanted_octant = message->arg.value;
+        case MSG_OCTANT:
+            if (can_bash_or_kick(module->owner->health.stats)) {
+                module->flags.b6 = message->arg2.on;
+                module->wanted_octant = message->arg.value;
             }
             break;
-        case 4:
-            if (message->arg.sender != 0 && message->arg2.kind <= 2 && activityId(message->arg.sender) == 0x24) {
-                end_block__11BlockModuleFv(o);
-                choose_state__11BlockModuleFv(o);
+        case MSG_WAS_HIT:
+            if (message->arg.sender != 0 && message->arg2.kind <= 2 && activityId(message->arg.sender) == ACTIVITY_JUMP_ATTACK) {
+                end_block__11BlockModuleFv(module);
+                choose_state__11BlockModuleFv(module);
             }
             if (message->arg2.kind == 5) {
-                o->lastType4Arg5Time = D_80360434.now;
+                module->lastType4Arg5Time = D_80360434.now;
             }
-            o->next_time = 0.0f;
-            choose_state__11BlockModuleFv(o);
+            module->next_time = 0.0f;
+            choose_state__11BlockModuleFv(module);
             break;
         }
     }
