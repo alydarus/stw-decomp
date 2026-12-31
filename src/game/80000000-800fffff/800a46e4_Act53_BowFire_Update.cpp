@@ -1,4 +1,4 @@
-/* 800a46e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act53_BowFire_Update__FP1O */
+/* 800a46e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act53_BowFire_Update__FP1O; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). pitch: 8000f84c. */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
@@ -9,12 +9,20 @@
 #include "include/shared/character.h"
 #include "match/player_progress.h"
 #include "match/anim_clip.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/game_enums.h"
+/* 0x57 and 0x58 are the shots paid from the strike meter (docs/systems/activities.md; built by 800a3e3c with the others) */
+enum { ACTIVITY_CHARGED_BOW_SHOT = 0x57, ACTIVITY_CHARGED_BOW_VOLLEY = 0x58 };
+enum { PHASE_AIM = 1, PHASE_RELEASE = 2 };
+enum { MISSILE_ARROW = 8 };             /* Character::loaded */
+enum { BONE_HAND = 9 };
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct IT;
+struct AimedEntity;
 typedef struct { float x, y, z, pad; } OwnV3;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; AnimClip *anim_data[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Skeleton;
@@ -22,7 +30,7 @@ typedef struct { u16 hi : 6, st : 4, lo : 6; } ST;
 typedef struct {
     ActivityData base;
     char pitch[4];
-    IT **targets;
+    AimedEntity **targets;
     u32 shots_done;
     u32 target_count;
     char p20[0x28 - 0x20];
@@ -55,7 +63,7 @@ extern "C" void Character_SetHeldMissile(Character *, int);
 extern "C" u8 PlayerProgress_HasArrowEffect(PlayerProgress *);
 extern "C" void PlayerProgress_StartArrowEffect(PlayerProgress *, Character *);
 extern "C" void PlayerProgress_StopArrowEffect(PlayerProgress *);
-struct IT {
+struct AimedEntity {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -92,87 +100,91 @@ struct IT {
     virtual void v33();
     virtual void v34();
     virtual void v35();
-    virtual float *pos();
+    virtual float *GetPosition();
     virtual void w0();
     virtual void w1();
     virtual void w2();
     virtual void w3();
     virtual void w4();
-    virtual void *talk();
+    virtual void *GetCharacter();
 };
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-static inline M *getm(Character *e) {
+static inline M *HandMatrix(Character *e) {
     int idx;
     if (e->anim.skeleton == 0) return &D_8038b718;
-    idx = e->anim.skeleton->bone_map[9];
+    idx = e->anim.skeleton->bone_map[BONE_HAND];
     if (idx >= e->anim.skeleton->bone_count) idx = e->anim.skeleton->bone_map[0];
     return &((M *)e->anim.bone_matrices)[(u8)idx];
 }
-static inline M * getm__w1(Character *e) { return getm(e); }
+static inline M * HandMatrix_(Character *e) { return HandMatrix(e); }
 
 static inline float yaw(V4 *d) { return (float)atan2(d->x, d->z); }
-static inline u8 moving(Character *e) {
+static inline u8 HasFireArrows(Character *e) {
     u8 r = 0;
     if (e->progress && e->progress->timers[TIMER_FLAMING_ARROWS] != sda2_m6b80) r = 1;
     return r;
 }
-static inline u8 run8(Character *e) {
+/* a fire arrow is on the bow */
+static inline u8 HoldsFireArrow(Character *e) {
     u8 m = 0;
-    if (e->loaded == 8) {
-        if (moving(e)) m = 1;
+    if (e->loaded == MISSILE_ARROW) {
+        if (HasFireArrows(e)) m = 1;
     }
     return m;
 }
-static inline u8 moving2(Character *e, float k) {
+static inline u8 HasFireArrows_(Character *e, float k) {
     u8 r = 0;
     if (e->progress && e->progress->timers[TIMER_FLAMING_ARROWS] != k) r = 1;
     return r;
 }
-static inline void tick(void) {
+/* the next of the five bones that arrows are aimed at */
+static inline void NextAimBone(void) {
     if (!sda_m72a9) {
         sda_m72aa = 0;
         sda_m72a9 = 1;
     }
     if (++sda_m72aa == 5) sda_m72aa = 0;
 }
-static inline void say(O *o, u32 i) {
+/* one arrow at target i: at a bone of a character, or at the thing. (ShootAt_w and ShootAhead_w are the same with w handed in or another order of locals) */
+static inline void ShootAt(O *o, u32 i) {
     void *r;
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
     V4 q;
-    tick();
-    r = o->targets[i]->talk();
+    NextAimBone();
+    r = o->targets[i]->GetCharacter();
     {
-        M *m = getm__w1(o->base.owner);
+        M *m = HandMatrix_(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (r) {
         float k = sda2_m6b80;
-        Arrows_LaunchAtBone(D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], moving2(o->base.owner, k), &o->f2d, k);
+        Arrows_LaunchAtBone(D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], HasFireArrows_(o->base.owner, k), &o->f2d, k);
     } else {
         float k = sda2_m6b80;
-        Arrows_LaunchAtEntity(D_803c76ec, &q, o->base.owner, o->targets[i], moving2(o->base.owner, k), &o->f2d, k);
+        Arrows_LaunchAtEntity(D_803c76ec, &q, o->base.owner, o->targets[i], HasFireArrows_(o->base.owner, k), &o->f2d, k);
     }
     o->shots_done++;
 }
-static inline void say_w(O *o, u32 i, float w) {
+static inline void ShootAt_w(O *o, u32 i, float w) {
     void *r;
     V4 q;
-    tick();
-    r = o->targets[i]->talk();
+    NextAimBone();
+    r = o->targets[i]->GetCharacter();
     {
-        M *m = getm__w1(o->base.owner);
+        M *m = HandMatrix_(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (r) {
         float k = sda2_m6b80;
-        Arrows_LaunchAtBone(D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], moving2(o->base.owner, k), &o->f2d, k);
+        Arrows_LaunchAtBone(D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], HasFireArrows_(o->base.owner, k), &o->f2d, k);
     } else {
         float k = sda2_m6b80;
-        Arrows_LaunchAtEntity(D_803c76ec, &q, o->base.owner, o->targets[i], moving2(o->base.owner, k), &o->f2d, k);
+        Arrows_LaunchAtEntity(D_803c76ec, &q, o->base.owner, o->targets[i], HasFireArrows_(o->base.owner, k), &o->f2d, k);
     }
     o->shots_done++;
 }
-static inline void fire(O *o) {
+/* one arrow without a target along shot_yaw, 20 m/s forward and about 4 up */
+static inline void ShootAhead(O *o) {
     float base;
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
     float k;
@@ -192,13 +204,13 @@ static inline void fire(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->base.owner);
+        M *m = HandMatrix(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, moving(o->base.owner), &o->f2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, HasFireArrows(o->base.owner), &o->f2d);
     o->shots_done++;
 }
-static inline void fire_w(O *o) {
+static inline void ShootAhead_w(O *o) {
     float ang;
     float base;
     float k;
@@ -219,10 +231,10 @@ static inline void fire_w(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->base.owner);
+        M *m = HandMatrix(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, moving(o->base.owner), &o->f2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, HasFireArrows(o->base.owner), &o->f2d);
     o->shots_done++;
 }
 
@@ -233,17 +245,17 @@ extern "C" void Update__13Act53_BowFireFv(O *o)
     switch (o->base.flags.half.f6) {
     case 0:
         break;
-    case 1:
+    case PHASE_AIM:                     /* turn to the next target, the bow up or down */
         if (o->f2d.b3) {
-            IT *it = 0;
+            AimedEntity *target = 0;
             float ang;
-            if (o->shots_done < o->target_count) it = o->targets[o->shots_done];
-            if (it) {
+            if (o->shots_done < o->target_count) target = o->targets[o->shots_done];
+            if (target) {
                 float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
                 V4 d;
                 float *p;
                 e = o->base.owner;
-                p = it->pos();
+                p = target->GetPosition();
                 set4(&d, p[0] - e->pos.x, p[1] - e->pos.y, p[2] - e->pos.z, w);
                 ang = yaw(&d);
                 Character_SetBowPitch(o->pitch, o->base.owner, &d);
@@ -255,17 +267,17 @@ extern "C" void Update__13Act53_BowFireFv(O *o)
             e->yaw = ang;
         }
         break;
-    case 2:
-        if (o->base.id == 0x57) {
-            if (o->target_count != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ say_w(o, 0, w); }
-            else fire_w(o);
-        } else if (o->base.id == 0x58) {
-            if (o->shots_done < o->target_count) say(o, o->shots_done);
-            else fire(o);
+    case PHASE_RELEASE:                 /* let go: the arrow, the clip, the arrow count */
+        if (o->base.id == ACTIVITY_CHARGED_BOW_SHOT) {
+            if (o->target_count != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ ShootAt_w(o, 0, w); }
+            else ShootAhead_w(o);
+        } else if (o->base.id == ACTIVITY_CHARGED_BOW_VOLLEY) {
+            if (o->shots_done < o->target_count) ShootAt(o, o->shots_done);
+            else ShootAhead(o);
         }
         e = o->base.owner;
         if (e->anim.flags.b0) ActorAnimView_CaptureBlendPose(&e->anim);
-        e->anim.clip_id = 0x6a;
+        e->anim.clip_id = ANIM_FIRE_BOW;
         e->anim.time = sda2_m6b80;
         e->anim.speed = 1.5f;
         e->anim.frame = (int)(e->anim.time / 0.05f);
@@ -279,30 +291,32 @@ extern "C" void Update__13Act53_BowFireFv(O *o)
         MatrixBlock_StartClip(&e->anim, &e->anim);
         o->base.owner->progress->x0.b1 = 0;
         {
-            PlayerProgress *b = o->base.owner->progress;
-            u32 n = 1;
-            if (b->arrows < n) n = b->arrows;
-            b->arrows -= n;
+            PlayerProgress *progress = o->base.owner->progress;
+            u32 spent = 1;
+            if (progress->arrows < spent) spent = progress->arrows;
+            progress->arrows -= spent;
         }
         o->base.flags.half.f6 = 0;
         break;
     case 3:
         break;
     }
+
+    /* he takes the next arrow; the bow glows only while a fire arrow is on it */
     e = o->base.owner;
-    if (e->anim.clip_id == 0x6d) {
-        AnimClip *a = e->anim.skeleton->anim_data[e->anim.clip_id];
-        if (e->anim.time > 0.02f) Character_SetHeldMissile(e, 8);
-        if (o->base.owner->anim.time > a->length - 0.15f) o->base.owner->progress->x0.b1 = 1;
+    if (e->anim.clip_id == ANIM_FIRE_BOW_GET_ARROW) {
+        AnimClip *clip = e->anim.skeleton->anim_data[e->anim.clip_id];
+        if (e->anim.time > 0.02f) Character_SetHeldMissile(e, MISSILE_ARROW);
+        if (o->base.owner->anim.time > clip->length - 0.15f) o->base.owner->progress->x0.b1 = 1;
     }
     D_803a871c.xa9 = 1;
-    if (o->base.owner && o->base.owner->char_type == 0) {
-        u8 f;
-        u8 r;
+    if (o->base.owner && o->base.owner->char_type == CT_THE_SPARTAN) {
+        u8 fire_arrow;
+        u8 glows;
         e = o->base.owner;
-        f = run8(e);
-        r = PlayerProgress_HasArrowEffect(e->progress);
-        if (f && !r) PlayerProgress_StartArrowEffect(o->base.owner->progress, o->base.owner);
-        else if (!f && r) PlayerProgress_StopArrowEffect(o->base.owner->progress);
+        fire_arrow = HoldsFireArrow(e);
+        glows = PlayerProgress_HasArrowEffect(e->progress);
+        if (fire_arrow && !glows) PlayerProgress_StartArrowEffect(o->base.owner->progress, o->base.owner);
+        else if (!fire_arrow && glows) PlayerProgress_StopArrowEffect(o->base.owner->progress);
     }
 }

@@ -1,7 +1,11 @@
-/* 8005331c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeFinishingHit */
+/* 8005331c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeFinishingHit; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Field names: flags_77, flags_79 (battlestats_generated.h); character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/game_enums.h"
 
 /* Evidence for the enum type of the activity id (Activity+8, read as Character+0x254): the constructors 8000ec30,
    8000f9c8 and 80026788 store it from a two-way choice (8000ec64..8000ecb4: li r0,0x1b / bne / li r0,0x1c / stw). 49 forms
@@ -12,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 /* as wide as the int field it is read from, and signed: the DOL tests it with cmpwi (0x8004c2ec, 0x80053408) */
-enum ActivityId { ACT_NONE = -1, ACT_RAGE_STRIKE = 0xce };
+enum ActivityId { NO_ACTIVITY = -1, RADIAL_TWIN_SWORDS = ACTIVITY_POWER_ATTACK_RADIAL_TWIN };
 struct Activity {
     Bits flags, flags_lo;
     char p2[6];
@@ -22,7 +26,7 @@ struct Activity {
 /* Same kind of helper as IsPlayer(CharType) in the matched 80026a18: a test that takes an enum by value. That unrelated
    function needs it too (97.9 % with the test in place or with an int parameter). Here the test in place swaps r0 and r3
    (DOL: bonus r0, id r3 at 0x80053404). */
-static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
+static inline bool IsRadialTwinSwords(ActivityId id) { return id == RADIAL_TWIN_SWORDS; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 power_active; };
 struct BattleStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
@@ -54,69 +58,72 @@ void SoundSystem_PlayMeleeHitSounds(Character *, Character *);
 int Character_TakeMeleeHit(Character *, Character *, void *);
 u8 Character_TakeFinishingHit(Character *victim, Character *attacker);
 }
-/* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test */
+/* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test.
+   Damage, impact and "deny remap" of the attacker's present clip. Row of the table: his weapon or type, column: the clip. */
 inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim) {
-    int anim = anim_id;
-    u32 dmg;
-    if (anim < 0x31 || anim > 0x6a) anim = 0x31;
-    if (victim && (anim == 0x4b || anim == 0x40)) {
-        dmg = victim->hp;
-        *impact = 10;
+    int clip = anim_id;
+    u32 damage;
+    if (clip < ANIM_ATTACK1 || clip > ANIM_FIRE_BOW) clip = ANIM_ATTACK1;
+    if (victim && (clip == ATTACK_FINISH_ZOMBIE_ON_GROUND || clip == ATTACK_FINISH_ON_GROUND)) {
+        damage = victim->hp;                    /* a finishing move takes what is left */
+        *impact = IMPACT_DEATH_ON_GROUND;
         *deny_remap = 1;
     } else {
-        dmg = battle_damage_table_damage(skeleton->damage_table, anim);
-        *impact = battle_damage_table_impact(skeleton->damage_table, anim);
-        *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
-        if (char_type == 0) {
-            PlayerProgress *pr = progress;
+        damage = battle_damage_table_damage(skeleton->damage_table, clip);
+        *impact = battle_damage_table_impact(skeleton->damage_table, clip);
+        *deny_remap = battle_damage_table_deny(skeleton->damage_table, clip);
+        if (char_type == CT_THE_SPARTAN) {      /* times the factor of his weapon at its present stage */
+            PlayerProgress *progress_now = progress;
             int weapon = weapon_kind;
             if (weapon >= 6) weapon = 0;
-            u8 tier = pr->weapon_tier[weapon];
+            u8 tier = progress_now->weapon_tier[weapon];
             if (tier >= 3) tier = 0;
-            float scale = pr->weapon_scale[weapon][tier];
+            float scale = progress_now->weapon_scale[weapon][tier];
             short bonus = 0;
-            if (power->power_active && IsRageStrike(activity.id)) {
+            if (power->power_active && IsRadialTwinSwords(activity.id)) {       /* always 100 */
                 *deny_remap = 1;
-                dmg = 0;
-                *impact = 4;
+                damage = 0;
+                *impact = IMPACT_IN_AIR;
                 bonus = 100;
             }
-            dmg = (int)(scale * (float)(int)(dmg + bonus));
-        } else if (victim && combat_mgr && combat_mgr->battle_mode == 8) {
-            dmg = victim->stats->max_health;
+            damage = (int)(scale * (float)(int)(damage + bonus));
+        } else if (victim && combat_mgr && combat_mgr->battle_mode == BM_VIP) {
+            damage = victim->stats->max_health;
         }
     }
-    return dmg;
+    return damage;
 }
-/* attacker hits victim: 1 when the blow kills */
+/* The charged attack at one man (activity 0x2e) lands. If the damage kills the victim, he plays the part of the victim in it
+   (activity 0x45) and 1 is returned. Who survives, is in the air, or is one of the big or special types takes it as an ordinary blow: 0. */
 u8 Character_TakeFinishingHit(Character *victim, Character *attacker) {
     u16 impact;
     u8 deny_remap;
-    u32 dmg = attacker->GetAttackDamage(&impact, &deny_remap, victim);
-    u8 kill = 0, can_die = 1;
-    if (dmg >= victim->hp) kill = 1;
+    u32 damage = attacker->GetAttackDamage(&impact, &deny_remap, victim);
+    u8 kills = 0, can_be_victim = 1;
+    if (damage >= victim->hp) kills = 1;
     switch (victim->char_type) {
-    case 9: case 0x2a: case 0x2e: case 0x2f: case 0x30: case 0x33: case 0x34: case 0x3f: case 0x48: case 0x4c:
-        can_die = 0;
+    case CT_MINOTAUR: case CT_PRAE_INFERNUS: case CT_GIGANTES_WARRIOR: case CT_GIGANTES_BOSS: case CT_GIGANTES_PET: case CT_UNDEAD_SEJANUS:
+    case CT_ARES: case CT_DUMMY_COLLISION: case CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE: case CT_TALOS:
+        can_be_victim = 0;
     }
-    if (victim->flags234.b0) can_die = 0;
-    if (kill && can_die) {
-        if ((victim->flags5d0.b1 || victim->flags235.b4) && victim->stats->flags_79.b4) {
+    if (victim->flags234.b0) can_be_victim = 0;         /* in the air */
+    if (kills && can_be_victim) {
+        if ((victim->flags5d0.b1 || victim->flags235.b4) && victim->stats->flags_79.b4) {       /* guards with a BREAKABLE_SHIELD */
             if (victim->stats->flags_79.b4) {
                 victim->shield_strength = victim->shield_strength - 4000;
                 if (victim->shield_strength <= 0) {
                     Health_break_shield(&victim->stats, 0);
-                    SoundSystem_PlayCharacterSound(victim->health_owner, 0x20, -1);
+                    SoundSystem_PlayCharacterSound(victim->health_owner, CHAR_SOUND_SHIELD_BREAK, -1);
                 }
             }
             Character_SpawnShieldDebris(victim, attacker);
         }
-        Character_ApplyDamage(victim, dmg, attacker, 0);
+        Character_ApplyDamage(victim, damage, attacker, 0);
         Activity *act = &victim->activity;
         act->End();
         Activities_StartSSCenteredVictim(act, attacker);
         Character_RumbleShort(attacker);
-        Character_SpawnHitEffects(victim, attacker, kill, dmg);
+        Character_SpawnHitEffects(victim, attacker, kills, damage);
         SoundSystem_PlayMeleeHitSounds(attacker, victim);
         return 1;
     }

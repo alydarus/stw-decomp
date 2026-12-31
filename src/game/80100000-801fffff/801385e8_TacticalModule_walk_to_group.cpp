@@ -1,9 +1,8 @@
 /* 801385e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TacticalModule_walk_to_group; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
-/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
-#include "match/ctx.h"
-
+/* Where to stand around the target. The circle around it has eight slices ("groups", 0 to 7), and in each slice places 1 to 15, one behind the
+ * other. The soldier walks one slice at a time towards the one he wants; ring_slot is his place on the way, next_group the slice he goes to now.
+ * If he stands alone against the target, or wants to be right at it, he closes in directly (801377d8) instead. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -12,25 +11,29 @@ struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 static inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
-typedef struct { char a[8]; float f; char b[8]; } E;
-typedef struct { char p[0x64]; union { E e[8]; float t[8][5]; }; char p104[0x118 - 0x104]; u8 b118; } S;
-typedef struct { char p[0x310]; S s; } T;
-typedef struct { char p[0x11c]; int melee_flag; } W;
-typedef struct { char p[0x54]; V3 target_pos; char p60[0xc5 - 0x60]; u8 directionOctant; } X;
-typedef struct { char p[0x60]; int direction; char p64[4]; float step_length; char p6c[4]; float radius; } D;
-typedef struct { u8 a : 1, st : 7; } F8;
+typedef struct { char a[8]; float distance; char b[8]; } Slice;
+typedef struct { char p[0x64]; union { Slice slice[8]; float row[8][5]; }; char p104[0x118 - 0x104]; u8 token_count; } Fight;     /* Health */
+typedef struct { char p[0x310]; Fight fight; } Target;
+typedef struct { char p[0x11c]; int melee_flag; } Manager;
+struct TargetModule { char p[0x54]; V3 target_pos; char p60[0xc5 - 0x60]; u8 directionOctant; };
+struct SteeringHelper { char p[0x60]; int direction; char p64[4]; float step_length; char p6c[4]; float radius; };
+typedef struct { u8 a : 1, kind : 7; } FlankType;
 typedef struct {
-    char p[0x28]; W *manager; Character *host; X *navigator; D *steering; char p38[4]; T *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
-    char p68[8]; float max_dist; char p74[0x7d - 0x74]; u8 wanted_group; u8 next_group; u8 ring_slot; F8 f80;
-} O;
+    char p[0x28]; Manager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; char p38[4]; Target *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
+    char p68[8]; float max_dist; char p74[0x7d - 0x74]; u8 wanted_group; u8 next_group; u8 ring_slot; FlankType flank_type;
+} TacticalModule;
+enum { NEXT_SLICE_UP = 1, NEXT_SLICE_DOWN = 2, SAME_SLICE = 3 };        /* SteeringHelper::direction */
+enum { MELEE_ATTACKER = 1 };                                            /* CombatManager::melee_flag */
+enum { NO_PLACE = 16 };
 extern "C" {
-float Tactics_GetPlaceDistance(S *, u8, u8, Character *);
-void TacticalModule_close_in(O *, float stepLength);
+float Tactics_GetPlaceDistance(Fight *, u8, u8, Character *);
+void TacticalModule_close_in(TacticalModule *, float stepLength);
 void V4_SetOctantOffset(V3 *, u8, float, float);
-void SteeringHelper_set_goals(D *, const V3 *, const V3 *, int);
+void SteeringHelper_set_goals(SteeringHelper *, const V3 *, const V3 *, int);
 }
-static inline float spd(u8 k) {
-    switch (k) {
+/* how far to the side of the middle of the slice each place lies, in slices; so they do not stand in one line */
+static inline float SidewaysShare(u8 place) {
+    switch (place) {
     case 1: return 0.0f;
     case 2: return 0.5f;
     case 3: return 0.1f;
@@ -49,93 +52,101 @@ static inline float spd(u8 k) {
     case 16: default: return 0.0f;
     }
 }
-extern "C" void TacticalModule_walk_to_group(O *o) {
-    S *s = &o->target->s;
-    if ((s->b118 == 1 && (o->wanted_group == o->navigator->directionOctant || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
-        TacticalModule_close_in(o, Tactics_GetPlaceDistance(s, o->wanted_group, o->host->health.slot, o->host));
+extern "C" void TacticalModule_walk_to_group(TacticalModule *module) {
+    Fight *fight = &module->target->fight;
+    if ((fight->token_count == 1 && (module->wanted_group == module->navigator->directionOctant || (int)module->flank_type.kind == 1)) || (int)module->flank_type.kind == 8) {
+        TacticalModule_close_in(module, Tactics_GetPlaceDistance(fight, module->wanted_group, module->host->health.slot, module->host));
     } else {
-        unsigned int nv;
-        u8 cur;
-        bool chg;
-        u8 d;
-        cur = o->navigator->directionOctant;
-        nv = o->wanted_group;
-        chg = o->surrounding_countdown <= 1;
-        d = (nv - cur) & 7;
-        u8 b;
-        u8 k;
-        bool lim;
-        float m, r, f, t;
-        int i0, i1;
-        if (d > 4) nv = (cur + 7) & 7;
-        else if (d != 0) nv = (cur + 1) & 7;
-        if ((u8)nv < cur || ((u8)nv == 7 && cur == 0)) o->steering->direction = 2;
-        else if ((u8)nv == cur) o->steering->direction = 3;
-        else o->steering->direction = 1;
-        if (!chg && o->next_group != (u8)nv && o->next_group != o->navigator->directionOctant) { chg = 1; nv = o->navigator->directionOctant; }
-        if (chg) o->next_group = nv;
-        b = o->host->health.slot;
-        if (o->next_group != o->wanted_group) {
-            if (o->manager->melee_flag == 1) o->ring_slot = b;
-            else if (b > 1) {
-                o->ring_slot = b + 3;
-                if ((int)o->ring_slot > 16) o->ring_slot = 16;
+        unsigned int next;
+        u8 present;
+        bool change;
+        u8 steps_up;
+        present = module->navigator->directionOctant;
+        next = module->wanted_group;
+        change = module->surrounding_countdown <= 1;
+        steps_up = (next - present) & 7;
+        u8 own_place;
+        u8 place;
+        bool no_room;
+        float free_distance, distance, sideways, side_distance;
+        int next_slice, present_slice;
+
+        /* the neighbour slice on the shorter way round */
+        if (steps_up > 4) next = (present + 7) & 7;
+        else if (steps_up != 0) next = (present + 1) & 7;
+        if ((u8)next < present || ((u8)next == 7 && present == 0)) module->steering->direction = NEXT_SLICE_DOWN;
+        else if ((u8)next == present) module->steering->direction = SAME_SLICE;
+        else module->steering->direction = NEXT_SLICE_UP;
+        if (!change && module->next_group != (u8)next && module->next_group != module->navigator->directionOctant) { change = 1; next = module->navigator->directionOctant; }
+        if (change) module->next_group = next;
+
+        /* on the way through other slices he walks three places farther out, unless it is his turn in the melee or he is a front man */
+        own_place = module->host->health.slot;
+        if (module->next_group != module->wanted_group) {
+            if (module->manager->melee_flag == MELEE_ATTACKER) module->ring_slot = own_place;
+            else if (own_place > 1) {
+                module->ring_slot = own_place + 3;
+                if ((int)module->ring_slot > NO_PLACE) module->ring_slot = NO_PLACE;
             } else {
-                o->ring_slot = b + 1;
-                if ((int)o->ring_slot > 16) o->ring_slot = 16;
-                o->ring_slot = b;
+                module->ring_slot = own_place + 1;
+                if ((int)module->ring_slot > NO_PLACE) module->ring_slot = NO_PLACE;
+                module->ring_slot = own_place;          /* the original writes over the two lines above */
             }
-        } else o->ring_slot = b;
-        i0 = o->next_group;
-        i1 = o->navigator->directionOctant;
-        s = &o->target->s;
-        float (*tt)[5] = s->t;
+        } else module->ring_slot = own_place;
+
+        /* how far out there is room, in the slice he stands in and in the next one */
+        next_slice = module->next_group;
+        present_slice = module->navigator->directionOctant;
+        fight = &module->target->fight;
+        float (*row)[5] = fight->row;
         {
-            int j = 2; /* column 2 of each 5-float row */
-            float c, a;
-            a = tt[i0][j];
-            c = tt[i1][j];
-            m = a;
-            if (a > c) m = c;
+            int j = 2; /* column 2 of each 5-float row: distance */
+            float here, there;
+            there = row[next_slice][j];
+            here = row[present_slice][j];
+            free_distance = there;
+            if (there > here) free_distance = here;
         }
-        if (o->ring_slot == 1) r = Tactics_GetPlaceDistance(s, o->wanted_group, o->ring_slot, o->host);
-        else r = Tactics_GetPlaceDistance(s, o->next_group, o->ring_slot, o->host);
-        k = o->ring_slot;
-        f = spd(k);
-        lim = 0;
-        if (f > 0.0f) t = o->target->s.e[(o->next_group + 1) & 7].f;
-        else if (f < 0.0f) t = o->target->s.e[(o->next_group - 1) & 7].f;
-        else t = m;
-        if (r > o->max_dist) r = o->max_dist;
-        if (m < r) r = m;
-        if (t < r) { f = 0.0f; lim = 1; }
-        if (b == 1) {
-            if (o->manager->melee_flag != 1) {
-                float k7 = 0.7f;
-                o->steering->radius = 2.0f;
-                r = r + k7;
+        if (module->ring_slot == 1) distance = Tactics_GetPlaceDistance(fight, module->wanted_group, module->ring_slot, module->host);
+        else distance = Tactics_GetPlaceDistance(fight, module->next_group, module->ring_slot, module->host);
+        place = module->ring_slot;
+        sideways = SidewaysShare(place);
+        no_room = 0;
+        if (sideways > 0.0f) side_distance = module->target->fight.slice[(module->next_group + 1) & 7].distance;
+        else if (sideways < 0.0f) side_distance = module->target->fight.slice[(module->next_group - 1) & 7].distance;
+        else side_distance = free_distance;
+        if (distance > module->max_dist) distance = module->max_dist;
+        if (free_distance < distance) distance = free_distance;
+        if (side_distance < distance) { sideways = 0.0f; no_room = 1; }
+
+        /* how near to the place is near enough: the farther out, the less exact */
+        if (own_place == 1) {
+            if (module->manager->melee_flag != MELEE_ATTACKER) {
+                float farther_out = 0.7f;
+                module->steering->radius = 2.0f;
+                distance = distance + farther_out;
             } else {
-                float v;
-                if (!lim) {
-                    s8 dd = (o->wanted_group - o->next_group) & 7;
-                    if (dd > 4) dd -= 8;
-                    f = 0.125f * dd + f;
+                float near_enough;
+                if (!no_room) {
+                    s8 slices_to_go = (module->wanted_group - module->next_group) & 7;
+                    if (slices_to_go > 4) slices_to_go -= 8;
+                    sideways = 0.125f * slices_to_go + sideways;
                 }
-                v = 0.25f * r;
-                if (v < 0.15f) v = 0.15f;
-                o->steering->radius = v;
+                near_enough = 0.25f * distance;
+                if (near_enough < 0.15f) near_enough = 0.15f;
+                module->steering->radius = near_enough;
             }
-        } else if (lim && (int)k < 16) o->steering->radius = 5.0f;
-        else if (o->host->health.stats->preferred_pos_ref > 10) o->steering->radius = 3.0f;
-        else if (k < 3) o->steering->radius = 2.0f;
-        else if (k < 6) o->steering->radius = 3.0f;
-        else if ((int)k < 16) o->steering->radius = 4.0f;
-        else o->steering->radius = 6.0f;
-        o->steering->step_length = r;
-        V4_SetOctantOffset(&o->goal_offset, o->next_group, r, f);
+        } else if (no_room && (int)place < NO_PLACE) module->steering->radius = 5.0f;
+        else if (module->host->health.stats->preferred_pos_ref > 10) module->steering->radius = 3.0f;
+        else if (place < 3) module->steering->radius = 2.0f;
+        else if (place < 6) module->steering->radius = 3.0f;
+        else if ((int)place < NO_PLACE) module->steering->radius = 4.0f;
+        else module->steering->radius = 6.0f;
+        module->steering->step_length = distance;
+        V4_SetOctantOffset(&module->goal_offset, module->next_group, distance, sideways);
         {
-            V3 p = o->goal_offset + o->navigator->target_pos;
-            SteeringHelper_set_goals(o->steering, &p, &o->navigator->target_pos, 0);
+            V3 goal = module->goal_offset + module->navigator->target_pos;
+            SteeringHelper_set_goals(module->steering, &goal, &module->navigator->target_pos, 0);
         }
     }
 }

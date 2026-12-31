@@ -1,4 +1,6 @@
-/* 801f172c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LeashEye_Update */
+/* 801f172c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LeashEye_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* The camera of normal play for one frame (docs/systems/camera.md, "leash"): measure the arm from the player to the eye, let the stick or a turn
+ * change it, push it out of walls, and hold the height and distance while the player moves. */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/eye_control.h"
@@ -65,14 +67,14 @@ struct S {
     FocusPoint last;
     u8 b184;
 };
-static inline u8 near3(const FocusPoint *a, const FocusPoint *b, f32 k) {
+static inline u8 IsWithin(const FocusPoint *a, const FocusPoint *b, f32 k) {
     if (b->x < a->x - k || b->x > a->x + k) return 0;
     if (b->y < a->y - k || b->y > a->y + k) return 0;
     if (b->z < a->z - k || b->z > a->z + k) return 0;
     return 1;
 }
-struct D { char p[0x69]; u8 b69; };
-extern "C" D D_803a64dc;
+struct DebugSwitches { char p[0x69]; u8 camera_edit; };
+extern "C" DebugSwitches D_803a64dc;
 extern "C" double sin(double);
 extern "C" double cos(double);
 extern "C" void LeashEye_follow_player_input(S *, FocusPoint *, Vec4 *);
@@ -120,53 +122,61 @@ public:
     virtual int TurnToHeading(float heading, const FocusPoint &focus);                            /* 801f3204 */
     virtual int RequestTurnBehind(unsigned char request);                                         /* 801f3228 */
 };
+/* the members of S; "this" itself, because a pointer of its own takes other registers */
+#define SELF ((S *)this)
 void LeashEye::Update(const FocusPoint &in, Vec4 *out) {
-    u8 same;
-    Vec4 d;   /* ORIGINAL READS UNSET VALUE: d.w is never set; the DOL stores the never-written f7 to s->dir.w (fix for PC port) */
-    same = near3(&((S *)this)->last, &in, sda2_m47cc);
-    ((S *)this)->last.x = in.x;
-    ((S *)this)->last.y = in.y;
-    ((S *)this)->last.z = in.z;
-    ((S *)this)->last.w = in.w;
-    ((S *)this)->last.a = in.a;
-    out->x = ((S *)this)->pos.x;
-    out->y = ((S *)this)->pos.y;
-    out->z = ((S *)this)->pos.z;
-    out->w = ((S *)this)->pos.w;
-    ((S *)this)->disturbed = same == 0;
+    u8 unmoved;
+    Vec4 arm;   /* ORIGINAL READS UNSET VALUE: arm.w is never set; the DOL stores the never-written f7 to s->dir.w (fix for PC port) */
+    /* has the point to follow moved more than 1 cm since the last frame? */
+    unmoved = IsWithin(&SELF->last, &in, sda2_m47cc);
+    SELF->last.x = in.x;
+    SELF->last.y = in.y;
+    SELF->last.z = in.z;
+    SELF->last.w = in.w;
+    SELF->last.a = in.a;
+
+    out->x = SELF->pos.x;
+    out->y = SELF->pos.y;
+    out->z = SELF->pos.z;
+    out->w = SELF->pos.w;
+    SELF->disturbed = unmoved == 0;
+
+    /* the arm from that point to the eye: direction on the ground, length and height */
     {
         /* [CP1a] the difference re-reads in->x/y/z through a NON-const pointer (the copies above read through the const one and
            stay available); results as locals, z computed before y (FPR colours) */
         f32 rx, ry, rz;
-        rx = ((S *)this)->pos.x - ((FocusPoint *)&in)->x;
-        rz = ((S *)this)->pos.z - ((FocusPoint *)&in)->z;
-        ry = ((S *)this)->pos.y - ((FocusPoint *)&in)->y;
-        d.x = rx; d.y = ry; d.z = rz;
+        rx = SELF->pos.x - ((FocusPoint *)&in)->x;
+        rz = SELF->pos.z - ((FocusPoint *)&in)->z;
+        ry = SELF->pos.y - ((FocusPoint *)&in)->y;
+        arm.x = rx; arm.y = ry; arm.z = rz;
     }
-    ((S *)this)->dir.x = d.x;
-    ((S *)this)->dir.y = d.y;
-    ((S *)this)->dir.z = d.z;
-    ((S *)this)->dir.w = d.w;
-    ((S *)this)->dir.y = sda2_m47d8;
-    ((S *)this)->arm_dist = My_sqrtf(((S *)this)->dir.x * ((S *)this)->dir.x + ((S *)this)->dir.z * ((S *)this)->dir.z);
-    if (sda2_m47d8 == ((S *)this)->arm_dist) {
-        ((S *)this)->dir.x = (f32)sin(in.a);
-        ((S *)this)->dir.z = (f32)cos(in.a);
-        ((S *)this)->arm_dist = sda2_m47a0;
-        ((S *)this)->arm_height = ((S *)this)->pos.y - in.y;
+    SELF->dir.x = arm.x;
+    SELF->dir.y = arm.y;
+    SELF->dir.z = arm.z;
+    SELF->dir.w = arm.w;
+    SELF->dir.y = sda2_m47d8;
+    SELF->arm_dist = My_sqrtf(SELF->dir.x * SELF->dir.x + SELF->dir.z * SELF->dir.z);
+    if (sda2_m47d8 == SELF->arm_dist) {         /* straight above: take the heading of the point */
+        SELF->dir.x = (f32)sin(in.a);
+        SELF->dir.z = (f32)cos(in.a);
+        SELF->arm_dist = sda2_m47a0;
+        SELF->arm_height = SELF->pos.y - in.y;
     } else {
-        f32 inv = sda2_m47a0 / ((S *)this)->arm_dist;
-        ((S *)this)->dir.x = ((S *)this)->dir.x * inv;
-        ((S *)this)->dir.z = ((S *)this)->dir.z * inv;
-        ((S *)this)->arm_height = ((S *)this)->pos.y - in.y;
+        f32 scale = sda2_m47a0 / SELF->arm_dist;
+        SELF->dir.x = SELF->dir.x * scale;
+        SELF->dir.z = SELF->dir.z * scale;
+        SELF->arm_height = SELF->pos.y - in.y;
     }
-    ((S *)this)->b8 = ((S *)this)->b9 = ((S *)this)->ba = ((S *)this)->bb = 0;
-    if (!((S *)this)->f34() && !((S *)this)->camera->ba8) LeashEye_follow_player_input((S *)this, (FocusPoint *)&in, out);
-    if (((S *)this)->camera->ba8) LeashEye_update_turn((S *)this, (FocusPoint *)&in, out);
-    if (((S *)this)->f34()) LeashEye_follow_input_and_turn((S *)this, (FocusPoint *)&in, out);
-    Probe_Update(((S *)this)->probe, (FocusPoint *)&in, out);
-    if (!((S *)this)->disturbed && ((S *)this)->camera->wall_probe->f14()) ((S *)this)->hold_offset = 0;
-    else if (((S *)this)->disturbed) ((S *)this)->hold_offset = 1;
-    LeashEye_hold_offset((S *)this, (FocusPoint *)&in, out);
-    if (D_803a64dc.b69 || ((S *)this)->b184) LeashEye_update_debug_edit((S *)this);
+
+    /* one of three ways to move it, then the walls */
+    SELF->b8 = SELF->b9 = SELF->ba = SELF->bb = 0;
+    if (!SELF->f34() && !SELF->camera->ba8) LeashEye_follow_player_input(SELF, (FocusPoint *)&in, out);
+    if (SELF->camera->ba8) LeashEye_update_turn(SELF, (FocusPoint *)&in, out);
+    if (SELF->f34()) LeashEye_follow_input_and_turn(SELF, (FocusPoint *)&in, out);
+    Probe_Update(SELF->probe, (FocusPoint *)&in, out);
+    if (!SELF->disturbed && SELF->camera->wall_probe->f14()) SELF->hold_offset = 0;
+    else if (SELF->disturbed) SELF->hold_offset = 1;
+    LeashEye_hold_offset(SELF, (FocusPoint *)&in, out);
+    if (D_803a64dc.camera_edit || SELF->b184) LeashEye_update_debug_edit(SELF);
 }

@@ -1,7 +1,11 @@
-/* 8004e4f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeChargeWallDamage */
+/* 8004e4f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeChargeWallDamage; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/game_enums.h"
 
 /* Evidence for the enum type of the activity id (Activity+8, read as Character+0x254): the constructors 8000ec30,
    8000f9c8 and 80026788 store it from a two-way choice (8000ec64..8000ecb4: li r0,0x1b / bne / li r0,0x1c / stw). 49 forms
@@ -12,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 /* as wide as the int field it is read from, and signed: the DOL tests it with cmpwi (0x8004c2ec, 0x8004e63c) */
-enum ActivityId { ACT_NONE = -1, ACT_RAGE_STRIKE = 0xce };
+enum ActivityId { NO_ACTIVITY = -1, RADIAL_TWIN_SWORDS = ACTIVITY_POWER_ATTACK_RADIAL_TWIN };
 struct Activity {
     Bits flags, flags_lo;
     char p2[6];
@@ -22,7 +26,7 @@ struct Activity {
 /* Same kind of helper as IsPlayer(CharType) in the matched 80026a18: a test that takes an enum by value. That unrelated
    function needs it too (97.9 % with the test in place or with an int parameter). Here the test in place swaps r0 and r3
    (DOL: bonus r0, id r3 at 0x8004e638). */
-static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
+static inline bool IsRadialTwinSwords(ActivityId id) { return id == RADIAL_TWIN_SWORDS; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 power_active; };
 struct BattleStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags77; char p78; Bits flags79; };
@@ -58,39 +62,40 @@ void SoundSystem_PlayCharacterSound(void *, int, int);
 int Character_ApplyDamage(Character *, int, Character *, int);
 void Character_TakeChargeWallDamage(Character *);
 }
-/* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test */
+/* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test.
+   Damage, impact and "deny remap" of the attacker's present clip. Row of the table: his weapon or type, column: the clip. */
 inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim) {
-    int anim = anim_id;
-    u32 dmg;
-    if (anim < 0x31 || anim > 0x6a) anim = 0x31;
-    if (victim && (anim == 0x4b || anim == 0x40)) {
-        dmg = victim->hp;
-        *impact = 10;
+    int clip = anim_id;
+    u32 damage;
+    if (clip < ANIM_ATTACK1 || clip > ANIM_FIRE_BOW) clip = ANIM_ATTACK1;
+    if (victim && (clip == ATTACK_FINISH_ZOMBIE_ON_GROUND || clip == ATTACK_FINISH_ON_GROUND)) {
+        damage = victim->hp;                    /* a finishing move takes what is left */
+        *impact = IMPACT_DEATH_ON_GROUND;
         *deny_remap = 1;
     } else {
-        dmg = battle_damage_table_damage(skeleton->damage_table, anim);
-        *impact = battle_damage_table_impact(skeleton->damage_table, anim);
-        *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
-        if (char_type == 0) {
-            PlayerProgress *pr = progress;
+        damage = battle_damage_table_damage(skeleton->damage_table, clip);
+        *impact = battle_damage_table_impact(skeleton->damage_table, clip);
+        *deny_remap = battle_damage_table_deny(skeleton->damage_table, clip);
+        if (char_type == CT_THE_SPARTAN) {      /* times the factor of his weapon at its present stage */
+            PlayerProgress *progress_now = progress;
             int weapon = weapon_kind;
             if (weapon >= 6) weapon = 0;
-            u8 tier = pr->weapon_tier[weapon];
+            u8 tier = progress_now->weapon_tier[weapon];
             if (tier >= 3) tier = 0;
-            float scale = pr->weapon_scale[weapon][tier];
+            float scale = progress_now->weapon_scale[weapon][tier];
             short bonus = 0;
-            if (power->power_active && IsRageStrike(activity.id)) {
+            if (power->power_active && IsRadialTwinSwords(activity.id)) {       /* always 100 */
                 *deny_remap = 1;
-                dmg = 0;
-                *impact = 4;
+                damage = 0;
+                *impact = IMPACT_IN_AIR;
                 bonus = 100;
             }
-            dmg = (int)(scale * (float)(int)(dmg + bonus));
-        } else if (victim && combat_mgr && combat_mgr->battle_mode == 8) {
-            dmg = victim->stats->max_health;
+            damage = (int)(scale * (float)(int)(damage + bonus));
+        } else if (victim && combat_mgr && combat_mgr->battle_mode == BM_VIP) {
+            damage = victim->stats->max_health;
         }
     }
-    return dmg;
+    return damage;
 }
 static inline int Round(float f) {
     if (f >= 0.0f) return (int)(0.5f + f);
@@ -98,32 +103,33 @@ static inline int Round(float f) {
 }
 static inline u8 CannotReact(const Character *c) {
     u8 is = 0;
-    if (c->flags5d0.b3 || c->health_mode == 2 || c->health_mode == 4 || c->flags233.b0) is = 1;
+    if (c->flags5d0.b3 || c->health_mode == BM_SUPERMAN || c->health_mode == BM_PCP_ADDICT || c->flags233.b0) is = 1;
     return is;
 }
 /* a player takes damage scaled by the difficulty; same block at 0x8004e0a0 in 8004dedc */
-static inline int onVictim(const Character *victim, int dmg) {
-    if (victim->char_type == 0) dmg = Round(sda_m7704 * (float)(int)((float)dmg * D_803c2e54.damageToPlayer + 0.5f));
-    return dmg;
+static inline int ScaleForPlayer(const Character *victim, int damage) {
+    if (victim->char_type == CT_THE_SPARTAN) damage = Round(sda_m7704 * (float)(int)((float)damage * D_803c2e54.damageToPlayer + 0.5f));
+    return damage;
 }
-/* the character is hurt by its own blow */
+/* A charging character has run into a wall and is hurt by his own blow. If it kills him he is thrown back as if hit from a point 4 m in
+   front of him; otherwise he stops and stands for a while. */
 void Character_TakeChargeWallDamage(Character *c) {
-    float w;  /* ORIGINAL READS UNSET VALUE: f31 is stored to at.w at 0x8004e7e8 and never written */
-    if (!c->flags233.b1 && !CannotReact(c)) {
+    float w;  /* ORIGINAL READS UNSET VALUE: f31 is stored to hit_from.w at 0x8004e7e8 and never written */
+    if (!c->flags233.b1 && !CannotReact(c)) {           /* b1: dead */
         u16 impact;
         u8 deny_remap;
-        int dmg = onVictim(c, c->GetAttackDamage(&impact, &deny_remap, c));
-        bool dead = Character_ApplyDamage(c, dmg, 0, 0) == 0;
+        int damage = ScaleForPlayer(c, c->GetAttackDamage(&impact, &deny_remap, c));
+        bool dead = Character_ApplyDamage(c, damage, 0, 0) == 0;
         if (dead) {
-            SoundSystem_PlayCharacterSound(c, 0x11, -1);
+            SoundSystem_PlayCharacterSound(c, CHAR_SOUND_DYING, -1);
             c->activity.End();
-            float angle = c->yaw;
-            float co = (float)cos(angle);
-            float si = (float)sin(angle);
-            float x = 0.0f, y = 0.0f, z = 4.0f;
-            Vec4 at;
-            at.Set(c->x + (x * co + z * si), c->y + y, c->z + (x * -si + z * co), w);
-            Activities_StartImpactInAirAt(&c->activity, &at);
+            float yaw = c->yaw;
+            float cos_yaw = (float)cos(yaw);
+            float sin_yaw = (float)sin(yaw);
+            float right = 0.0f, up = 0.0f, forward = 4.0f;      /* turned by his heading */
+            Vec4 hit_from;
+            hit_from.Set(c->x + (right * cos_yaw + forward * sin_yaw), c->y + up, c->z + (right * -sin_yaw + forward * cos_yaw), w);
+            Activities_StartImpactInAirAt(&c->activity, &hit_from);
         } else {
             Activity *act = &c->activity;
             act->End();

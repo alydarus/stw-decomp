@@ -1,439 +1,455 @@
-/* 8004c5d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMissileHit */
-/* Field names: battlestats_generated.h; character_generated.h; bone_map (skeleton_generated.h); activity_id (8003fa74
-   +0x24c..0x2cc); spawn_point (80044474 stores the class 8032c0f4 object that made the character). */
+/* 8004c5d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMissileHit; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* An arrow, axe, knife or fireball has touched a character: refuse, block, or damage and reaction. In order: 8004d394 refuses, guard,
+ * damage of the shooter and his power shots, health, the types that take it their own way, sounds, health bar, reaction, score.
+ * The result tells 801b1e84 what becomes of the missile: 0 it sticks in the body, 1 it does not stay, 2 it stops, 3 it flies on, 4 and 5
+ * (from 8004d394 only) it goes back to the shooter.
+ * Names: keywords and number names of the DOL (battle_stats_bits.h, game_enums.h, anim_ids.h, character_sounds.h, text_ids.h). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
+#include "match/player_progress.h"
 #include "match/anim_clip.h"
+#include "match/hints.h"
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/entity_iface_803145bc.h"
+#include "include/game_enums.h"
+#include "include/power_state.h"
+#include "include/score_events.h"
+#include "include/text_ids.h"
 
-/* Hit handling: block / parry, damage, hit points, scoring, reaction. Helpers follow the original's blocks:
-   Clamp(): the stat index is kept and tested although it is the constant 4 (li r4,4 ; cmpwi r4,6 at 0x8004c7ac).
-   Damage(): only a player attacker (cmpwi/bne at 0x8004c798/0x8004c7a8) scales the base by a stat; both ways meet at mr r18,r6, 0x8004c848.
-   Origin(): the bone translation is loaded m[11], m[7], m[3] (lfs at 0x8004c8ac, 0x8004c8b4, 0x8004c8bc) before the three stores.
-   HitPoints(): its damage parameter is 16 bits wide (clrlwi r19,r18,16 at 0x8004c974), separate from the 32-bit damage in r18. */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned int u32;
-typedef float f32;
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bits;
-typedef struct Bits2 { u8 hi : 2, m : 2, lo : 4; } Bits2;
-struct Hd { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37(); virtual void w38(); virtual void w39(); virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52(); virtual void w53(); virtual void w54(); virtual void w55(); virtual void w56(); virtual void w57(); virtual void w58(); virtual void w59(); virtual void w60(); virtual void w61(); virtual void w62(); virtual void w63(); virtual void w64(); virtual void w65(); virtual void w66(); virtual void w67(); virtual void w68(); virtual void w69(); virtual void w70(); virtual void w71(); virtual void w72(); virtual void w73(); virtual void w74(); virtual void w75(); virtual void f138(void *, int, int, int); };
-typedef struct Cfg {
-    char p0[4]; f32 mass; char p8[0x40 - 8]; u16 impact_level_remap[9]; s16 max_health; char p54[0x63 - 0x54]; s8 arrow_block_skill; char p64[4];
-    u8 missile_damage; u8 missile_defence; char p6a[0x76 - 0x6a]; u8 experience; Bits2 b77; Bits b78; char p79; Bits b7a; Bits b7b;
-} Cfg;
-typedef struct Sk { char p0[0x60]; f32 damage_scale[6][3]; char pa8[8]; int weapon_tier[6]; } Sk;
-struct Obj;
-typedef struct Tbl { char p0[4]; int x4; char p8[4]; AnimClip *anim_data[0x100]; char p[0x624 - 0x40c]; u8 bone_map[0x40]; } Tbl;
-typedef struct Mtx { f32 m[16]; } Mtx;
-typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *owner; char p24[0x80 - 0x24]; char swarm[4]; } Cnt;
-struct Obj {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
-    char p4[2]; u16 uid; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawn_point; char pcc[0x188 - 0xcc];
-    Tbl *skeleton; Mtx *bone_matrices; char p190[0x198 - 0x190]; f32 anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x233 - 0x1b0];
-    Bits b233; Bits b234; Bits b235; char p236[0x23a - 0x236]; Bits b23a; char p23b[0x24c - 0x23b]; Bits b24c[2];
-    char p24e[0x254 - 0x24e]; int activity_id; char p258[0x310 - 0x258]; Cfg *stats; char p314[0x31a - 0x314]; s16 health_hp;
-    char p31c[0x34c - 0x31c]; int health_mode; char p350[0x53c - 0x350]; Hd *order_cur; char p540[0x5d0 - 0x540]; Bits b5d0;
-    char p5d1[0x5fc - 0x5d1]; u8 missile_hits;
-};
-typedef struct Gst { char p0[0x74a]; u16 x74a; u16 x74c; char p74e[4]; Bits b752; } Gst;
+/* Helpers follow the original's blocks:
+   WeaponClass(): the weapon number is kept and tested although it is the constant 4 (li r4,4 ; cmpwi r4,6 at 0x8004c7ac).
+   ShotDamage(): only a player scales the base by his bow (cmpwi/bne at 0x8004c798/0x8004c7a8); both ways meet at mr r18,r6, 0x8004c848.
+   BonePosition(): the translation is loaded m[2][3], m[1][3], m[0][3] (lfs at 0x8004c8ac, 0x8004c8b4, 0x8004c8bc) before the three stores.
+   HealthToTake(): its damage parameter is 16 bits wide (clrlwi r19,r18,16 at 0x8004c974), separate from the 32-bit damage in r18. */
+
+enum { BONE_5 = 5, BONE_HEAD = 6, FIRST_REAL_BONE = 0x23 };     /* below 0x23 the skeleton's bone_map gives the bone; 6 is the head (8015e46c) */
+enum { PHYSICS = 0x10 };                                        /* IMPACT_..._PHYSICS: the caller gives the speed */
+/* the third argument of OnDamage for the dummy types */
+enum { MISSILE_PLAIN = 1, MISSILE_BURNING = 2, MISSILE_STRONG_SHOT = 3, MISSILE_SWARM_SHOT = 4 };
+enum { HIT_BY_MISSILE = 3 };                                    /* how, for 8004090c and the AI (8004dca4) */
+enum { POWER_SHOT_COST = 100, DAMAGE_WITHOUT_SHOOTER = 50 };
+
+/* what 801b1e84 says about the missile: b0 the power shot that starts a swarm, b1 the strong one. Both go through every guard */
+typedef struct Bits8 MissileFlags;
+struct Swarm;
+/* the part of the power state that this file needs (+0x80: the swarm of the power shot, 801ee590) */
+struct PowerStateWithSwarm { PowerState bar; char p3c[0x80 - 0x3c]; char swarm[4]; };
+struct Tuning { char p0[0x2d28]; f32 damage_to_player; };
+struct UserInterface { char p0[0xcd4]; char health_bars[1]; };
+
 extern "C" {
-extern Gst D_80448bc0;
-extern Mtx D_80350938;
-extern char D_8038d9e0[];
-typedef struct Tuning { char p0[0x2d28]; f32 x2d28; } Tuning;
+extern Hints D_80448bc0;                /* counts what the player does, for the hints */
+extern M44 D_80350938;
+extern char D_8038d9e0[];               /* the lights */
 extern Tuning D_803c2e54;
-extern char D_803c1e58[];
-extern char D_803c8678[];
-extern Obj *sda13_m7708;
-f32 sda_m7704;
-extern char *sda13_m7504;
-extern int sda13_m6630;
+extern char D_803c1e58[];               /* the character names */
+extern char D_803c8678[];               /* the burning characters */
+extern Character *sda13_m7708;          /* the player */
+f32 sda_m7704;                          /* one more factor on damage to him: 0.1 while the defence pickup runs (80055858) */
+extern UserInterface *sda13_m7504;
+extern int sda13_m6630;                 /* the random numbers */
 extern const float sda2_m796c = 150.0f;
 extern const float sda2_m7968 = 10.0f;
 extern const float sda2_m7964 = 40.0f;
-u8 hit_precheck_invulnerable(f32, Obj *, int *, Obj *, u8, u8);
-void Character_SpawnMissileBlockEffect(Obj *, f32, Obj *, int);
-u8 attack_comes_from_front(Obj *, void *);
-u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
-void ScoreCounters_AddEvent(char *, int);
-void PowerState_spend_power(Cnt *, int);
+u8 hit_precheck_invulnerable(f32, Character *, int *, Character *, u8, u8);
+void Character_SpawnMissileBlockEffect(Character *, f32, Character *, int);
+u8 attack_comes_from_front(Character *, void *);
+u32 character_missile_block_check(Character *, void *, Character *, u8, MissileFlags *);
+void ScoreCounters_AddEvent(StatCounters *, int);
+void PowerState_spend_power(PowerState *, int);
 void LightList_StartArrowFlash(char *, f32, V4 *);
-void Swarm_start_on_target(char *, Obj *, void *);
-void Character_AlertNeighboursOfHit(Obj *, Obj *, int);
-void Character_notify_ai_of_hit(Obj *, Obj *, int);
-int Character_ApplyDamage(Obj *, int, Obj *, int);
-void Character_TakeSimpleDamage(Obj *, int, Obj *);
-void CountHit__7TacticsFP9Character(Cfg **, Obj *);
-void Activities_StartZombieRiseFrom(Bits *, Obj *);
-void SoundSystem_PlayCharacterSound(Obj *, int, int);
-void Speech_react_to_hit(Obj *);
-void Speech_say_line5_if_near(Obj *);
-void Speech_say_line6_if_near(Obj *);
-void Character_AwardRescueXp(Obj *, bool);
-char *Ent_CHARACTER_NAME_OVERRIDE_find(Obj *);
+void Swarm_start_on_target(char *, Character *, void *);
+void Character_AlertNeighboursOfHit(Character *, Character *, int);
+void Character_notify_ai_of_hit(Character *, Character *, int);
+int Character_ApplyDamage(Character *, int, Character *, int);
+void Character_TakeSimpleDamage(Character *, int, Character *);
+void CountHit__7TacticsFP9Character(Health *, Character *);
+void Activities_StartZombieRiseFrom(ActivitySlot *, Character *);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
+void Speech_react_to_hit(Character *);
+void Speech_say_line5_if_near(Character *);
+void Speech_say_line6_if_near(Character *);
+void Character_AwardRescueXp(Character *, bool);
+char *Ent_CHARACTER_NAME_OVERRIDE_find(Character *);
 void CharacterNames_MakeName(char *, char *, int, int);
-int Character_GetHealthBarPicture(Obj *);
+int Character_GetHealthBarPicture(Character *);
 void HealthBars_QueueHit(char *, void *, char *, int, int, int, int);
-void Character_SpawnBloodSpurt(Obj *, void *, bool, int);
-void Activities_StartExplosiveDeath(Bits *, Obj *, int, int);
-void Light__5BurnsFP9CharactersfPv(char *, Obj *, int, f32, Obj *);
-void Speech_react_to_kill(Obj *);
-void Score_AddXp(char *, int, int, int, int, int, int);
-void Score_BowKill(char *, u8, s16);
+void Character_SpawnBloodSpurt(Character *, void *, bool, int);
+void Activities_StartExplosiveDeath(ActivitySlot *, Character *, int, int);
+void Light__5BurnsFP9CharactersfPv(char *, Character *, int, f32, Character *);
+void Speech_react_to_kill(Character *);
+void Score_AddXp(Score *, int, int, int, int, int, int);
+void Score_BowKill(Score *, u8, s16);
 int Rng_int(char *, int);
-void Character_RumbleShort(Obj *);
-void Character_StartImpactReaction(Obj *, u16, Obj *, V3 *, int);
-void Character_StartImpactReactionFrom(Obj *, u16, void *, V3 *, int);
+void Character_RumbleShort(Character *);
+void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
+void Character_StartImpactReactionFrom(Character *, u16, void *, V3 *, int);
 
 }
-// DOL keeps the stat index live (li r4,4; cmpwi r4,6 at 0x8004c7ac): the index is an enum-typed parameter.
-enum StatId { ST_NONE = -1, ST0, ST1, ST2, ST3, ST4, ST5, NSTAT };
-static inline StatId Clamp(StatId i) { if (i >= NSTAT) return ST0; return i; }
-static inline f32 Stat(Sk *s, StatId i) {
-    u8 j;
-    i = Clamp(i);
-    j = s->weapon_tier[i];
-    if (j >= 3) j = 0;
-    return s->damage_scale[i][j];
+#define AS_ENTITY(c) ((EntityInterface *)(c))
+
+// DOL keeps the weapon number live (li r4,4; cmpwi r4,6 at 0x8004c7ac): the number is an enum-typed parameter.
+enum WeaponKind { WEAPON_NONE = -1, WEAPON_SWORD, WEAPON_SPEAR, WEAPON_AXE, WEAPON_TWIN_SWORDS, WEAPON_BOW, WEAPON_5, WEAPON_KINDS };
+static inline WeaponKind WeaponClass(WeaponKind kind) { if (kind >= WEAPON_KINDS) return WEAPON_SWORD; return kind; }
+/* the damage factor of one weapon at its present stage (800567d0) */
+static inline f32 WeaponScale(PlayerProgress *progress, WeaponKind kind) {
+    u8 tier;
+    kind = WeaponClass(kind);
+    tier = progress->weapon_tier[kind];
+    if (tier >= 3) tier = 0;
+    return progress->weapon_scale[kind][tier];
 }
-static inline u32 Calc(Obj *a, u32 base, u8 b6, u8 b7) {
-    f32 m = Stat((Sk *)a->progress, ST4);
-    s16 s = 0;
-    if (b7) base = s;
-    else if (b6) s = 200;
-    return (int)(m * (f32)(int)(base + s));
+/* MISSILE_DAMAGE of the hero times his bow; the strong shot adds 200 before that, the swarm shot itself does no damage */
+static inline u32 BowDamage(Character *shooter, u32 base, u8 strong_shot, u8 swarm_shot) {
+    f32 scale = WeaponScale(shooter->progress, WEAPON_BOW);
+    s16 bonus = 0;
+    if (swarm_shot) base = bonus;
+    else if (strong_shot) bonus = 200;
+    return (int)(scale * (f32)(int)(base + bonus));
 }
-static inline Mtx *Bone(Obj *o, s8 id) {
-    Tbl *t = o->skeleton;
+static inline M44 *BoneMatrix(Character *c, s8 bone) {
+    Skeleton *skeleton = c->anim.skeleton;
     u8 k;
-    if (t == 0) return &D_80350938;
-    k = id;
-    if (id < 0x23) k = t->bone_map[id];
-    if (k >= t->x4) k = t->bone_map[0];
-    return &o->bone_matrices[k];
+    if (skeleton == 0) return &D_80350938;
+    k = bone;
+    if (bone < FIRST_REAL_BONE) k = skeleton->bone_map[bone];
+    if (k >= skeleton->bone_count) k = skeleton->bone_map[0];
+    return &c->anim.bone_matrices[k];
 }
-// DOL re-reads o->b5d0 for the bit-0 test (lbz r3,0x5d0(r31) at 0x8004cecc): bit read through a Bits reference.
-static inline u8 Bit0(const Bits &b) { return b.b0; }
-static inline u8 Busy(Obj *o) {
-    u8 q = 0;
-    if (o->b5d0.b4 || o->health_mode == 2 || o->health_mode == 4 || o->b233.b7) q = 1;
-    return q;
+// DOL re-reads flags5d0 for the test of b7 (lbz r3,0x5d0(r31) at 0x8004cecc): bit read through a reference.
+static inline u8 HoldsAgainstBehind(const Bits8 &flags5d0) { return flags5d0.b7; }
+/* shows no reaction */
+static inline u8 IgnoresHits(Character *c) {
+    u8 ignores = 0;
+    if (c->flags5d0.b3 || c->health.mode == BM_SUPERMAN || c->health.mode == BM_PCP_ADDICT || c->flags233.b0) ignores = 1;
+    return ignores;
 }
-static inline u16 Remap(Obj *o, u16 s) {
-    u16 r;
-    if (s >= 9) {
-        r = s;
+/* loses no health */
+static inline u8 IsInvulnerable(Character *c) {
+    u8 is = 0;
+    if (c->flags5d0.b3 || c->health.mode == BM_SUPERMAN || c->health.mode == BM_INVINCIBLE) is = 1;
+    return is;
+}
+/* IMPACT_LEVEL of battle.txt: the impact this type of character takes instead */
+static inline u16 RemapImpact(Character *c, u16 impact) {
+    u16 result;
+    if (impact >= IMPACT_LEVEL_CALCULATE) {
+        result = impact;
     } else {
-        u16 v = o->stats->impact_level_remap[s & 0xf];
-        if (v != (s & 0xf)) r = v; else r = s;
+        u16 other = c->health.stats->impact_level_remap[impact & 0xf];
+        if (other != (impact & 0xf)) result = other; else result = impact;
     }
-    return r;
+    return result;
 }
 static inline int Round(f32 x) {
     if (x >= 0.0f) return (int)(0.5f + x);
     return (int)(x - 0.5f);
 }
 
-static inline void Credit(Obj *o, Obj *by) {
-    if (by == sda13_m7708) Speech_react_to_hit(o);
+/* what is said about a hit */
+static inline void ReactAloud(Character *hit, Character *by) {
+    if (by == sda13_m7708) Speech_react_to_hit(hit);
     else Speech_say_line5_if_near(by);
 }
-static inline Bits *Mark(Obj *o) {
-    Bits *p = o->b24c;
-    p[0].b6 = 1;
-    p[0].b3 = 1;
-    p[1].b4 = 1;
-    return p;
+/* end the present activity by force, so that another one can start in the slot */
+static inline ActivitySlot *EndActivity(Character *c) {
+    Bits8 *flags = (Bits8 *)&c->activity;
+    flags[0].b1 = 1;
+    flags[0].b4 = 1;
+    flags[1].b3 = 1;
+    return &c->activity;
 }
-static inline u8 Down(Obj *o) {
-    u8 c = 0;
-    if (o->b5d0.b4 || o->health_mode == 2 || o->health_mode == 3) c = 1;
-    return c;
-}
-static inline u8 Elite(Obj *o) {
-    switch (o->char_type) {
-    case 0x17: case 0x18: case 0x21: case 0x22: case 0x4a: case 0x4b:
+static inline u8 IsCivilian(Character *c) {
+    switch (c->char_type) {
+    case CT_PRISONER_MAN: case CT_PRISONER_WOMAN: case CT_CIVILIAN_MAN: case CT_CIVILIAN_WOMAN: case CT_CIV_MAN_ATHENIAN: case CT_CIV_WOMAN_ATHENIAN:
         return 1;
     }
     return 0;
 }
-static inline u8 Heavy(Bits *f) {
-    u8 h = 0;
-    if (f->b7 || f->b6) h = 1;
-    return h;
+static inline u8 IsPowerShot(MissileFlags *flags) {
+    u8 is = 0;
+    if (flags->b0 || flags->b1) is = 1;
+    return is;
 }
-static inline void Push(Obj *o, Obj *by) {
-    Character_AlertNeighboursOfHit(o, by, 3);
-    Character_notify_ai_of_hit(o, by, 3);
+static inline void TellOthers(Character *victim, Character *shooter) {
+    Character_AlertNeighboursOfHit(victim, shooter, HIT_BY_MISSILE);
+    Character_notify_ai_of_hit(victim, shooter, HIT_BY_MISSILE);
 }
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
-static inline u8 IsPlayer(const Obj *o) { return o->char_type == 0; }
-static inline u32 Damage(Obj *a, u8 b6, u8 b7) {
-    u32 base = a->stats->missile_damage;
-    if (a->char_type == 0) return Calc(a, base, b6, b7);
+static inline u8 IsPlayer(const Character *c) { return c->char_type == CT_THE_SPARTAN; }
+static inline u32 ShotDamage(Character *shooter, u8 strong_shot, u8 swarm_shot) {
+    u32 base = shooter->health.stats->missile_damage;
+    if (shooter->char_type == CT_THE_SPARTAN) return BowDamage(shooter, base, strong_shot, swarm_shot);
     return base;
 }
-static inline void Origin(V4 *v, Mtx *m) {
-    f32 z = m->m[11];
-    f32 y = m->m[7];
-    f32 x = m->m[3];
+static inline void BonePosition(V4 *v, M44 *m) {
+    f32 z = m->m[2][3];
+    f32 y = m->m[1][3];
+    f32 x = m->m[0][3];
     v->x = x;
     v->y = y;
     v->z = z;
 }
-static inline void Penalty(Obj *o, Obj *by, int why) {
-    char *q = by->progress + 0xd0;
-    Score_AddXp(q, 0, -o->vf8(), why, 0, 0, -1);
-    ScoreCounters_AddEvent(by->progress + 0x108, 4);
+/* the player shot one of his own side: he loses the victim's whole health in points */
+static inline void LosePoints(Character *victim, Character *shooter, int text) {
+    Score *score = &shooter->progress->score;
+    Score_AddXp(score, 0, -AS_ENTITY(victim)->GetMaxHealth(), text, 0, 0, -1);
+    ScoreCounters_AddEvent(&shooter->progress->score.counters, SCORE_EVENT_HURT);
 }
-static inline void Kill(Obj *o, Obj *by, int hp, u8 hit, int part) {
-    if (hp != 0 && by) {
-        if (by->char_type == 0) {
-            Speech_react_to_kill(o);
-            if (hit) {
-                if (part == 6) {
-                    char *q = by->progress + 0xd0;
-                    Score_AddXp(q, 2, o->vf8(), 0x29, 0, 0, -1);
+/* points and words for the kill, only if he was alive before the shot */
+static inline void RewardKill(Character *victim, Character *shooter, int hp_before, u8 hostile, int bone) {
+    if (hp_before != 0 && shooter) {
+        if (shooter->char_type == CT_THE_SPARTAN) {
+            Speech_react_to_kill(victim);
+            if (hostile) {
+                if (bone == BONE_HEAD) {
+                    Score *score = &shooter->progress->score;
+                    Score_AddXp(score, 2, AS_ENTITY(victim)->GetMaxHealth(), XP_HEAD_SHOT, 0, 0, -1);
                 }
-                Score_BowKill(by->progress + 0xd0, o->stats->experience, o->stats->max_health);
+                Score_BowKill(&shooter->progress->score, victim->health.stats->experience, victim->health.stats->max_health);
             } else {
-                if (Elite(o)) Penalty(o, by, 0x16); else Penalty(o, by, 0x15);
+                if (IsCivilian(victim)) LosePoints(victim, shooter, XP_COLLATERAL_DAMAGE); else LosePoints(victim, shooter, XP_FRIENDY_FIRE);
             }
         } else {
-            Speech_say_line6_if_near(by);
+            Speech_say_line6_if_near(shooter);
         }
     }
 }
-static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret) {
-    int hp = dmg;
-    if (crit && o->stats->b78.b5) hp = 0;
-    if (part == 6 && o->stats->b78.b3) {
-        hp = o->health_hp;
+/* from the damage of the shot to the health it takes */
+static inline int HealthToTake(Character *victim, u16 damage, int bone, u8 burning, u8 ignores_defence, u32 &result) {
+    int amount = damage;
+    if (burning && victim->health.stats->flags78.b2) amount = 0;            /* FIRE_FATAL: the fire will kill him */
+    if (bone == BONE_HEAD && victim->health.stats->flags78.b4) {            /* HEAD_SHOT_FATAL */
+        amount = victim->health.hp;
     } else {
-        if (crit) hp <<= 1;
-        if (part == 6) ret = 1;
-        if (!raw) {
-            u8 k = o->stats->missile_defence;
-            if (k != 0) hp = (int)((f32)hp * ((100.0f - (f32)k) / 100.0f));
+        if (burning) amount <<= 1;
+        if (bone == BONE_HEAD) result = 1;
+        if (!ignores_defence) {
+            u8 defence = victim->health.stats->missile_defence;             /* per cent */
+            if (defence != 0) amount = (int)((f32)amount * ((100.0f - (f32)defence) / 100.0f));
         }
-        if (IsPlayer(o)) hp = Round(sda_m7704 * (f32)(int)((f32)hp * D_803c2e54.x2d28 + 0.5f));
+        if (IsPlayer(victim)) amount = Round(sda_m7704 * (f32)(int)((f32)amount * D_803c2e54.damage_to_player + 0.5f));
     }
-    return hp;
+    return amount;
 }
-static inline bool Held(Obj *o) { return o->b234.b7; }
-extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *source, int type, u8 p7, u8 p8, u8 p9, Bits *fl, f32 f)
+static inline bool IsAirborne(Character *c) { return c->flags234.b0; }
+extern "C" u32 Character_TakeMissileHit(Character *victim, void *from, Character *shooter, void *source, int bone, u8 hostile, u8 burning, u8 ignores_defence, MissileFlags *flags, f32 yaw)
 {
-    int res;
-    V4 mv;
-    V4 v;
-    char buf[260];
-    f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to mv.w below (fix for PC port) */
-    u8 hard;
+    int refused;
+    V4 bone_pos;
+    V4 push;
+    char made_name[260];
+    f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to bone_pos.w below (fix for PC port) */
+    u8 power_shot;
     u8 front;
-    u32 ret;
-    u32 dmg;
-    int sv;
-    int hp;
-    int r;
-    bool dead;
-    u8 ok;
-    u8 kd;
-    u16 st;
+    u32 result;
+    u32 damage;
+    int hp_before;
+    int amount;
+    int hp_after;
+    bool killed;
+    u8 can_react;
+    u8 no_remap;
+    u16 impact;
 
-    hard = Heavy(fl);
-    if (hit_precheck_invulnerable(f, o, &res, att, p7, hard)) {
-        if (res == 1) Character_SpawnMissileBlockEffect(o, f, att, type);
-        return res;
+    /* 1. rolling, invulnerable, ARROWS_PASS_THROUGH ... */
+    power_shot = IsPowerShot(flags);
+    if (hit_precheck_invulnerable(yaw, victim, &refused, shooter, hostile, power_shot)) {
+        if (refused == 1) Character_SpawnMissileBlockEffect(victim, yaw, shooter, bone);
+        return refused;
     }
-    if (IsPlayer(o)) {
-        D_80448bc0.b752.b1 = 1;
+    if (IsPlayer(victim)) {
+        D_80448bc0.flags752.b6 = 1;
         D_80448bc0.x74c++;
     }
-    front = attack_comes_from_front(o, dir);
-    if (o->b5d0.b6 && front && !hard) {
-        u32 b = character_missile_block_check(o, dir, att, p7, fl);
-        if (b) {
-            if (IsPlayer(o)) {
-                D_80448bc0.b752.b2 = 1;
+
+    /* 2. he guards and faces the missile */
+    front = attack_comes_from_front(victim, from);
+    if (victim->flags5d0.b1 && front && !power_shot) {
+        u32 blocked = character_missile_block_check(victim, from, shooter, hostile, flags);
+        if (blocked) {
+            if (IsPlayer(victim)) {
+                D_80448bc0.flags752.b5 = 1;
                 D_80448bc0.x74a++;
-                ScoreCounters_AddEvent(o->progress + 0x108, 5);
+                ScoreCounters_AddEvent(&victim->progress->score.counters, SCORE_EVENT_BLOCK);
             }
-            Character_SpawnMissileBlockEffect(o, f, att, type);
-            return b;
+            Character_SpawnMissileBlockEffect(victim, yaw, shooter, bone);
+            return blocked;
         }
     }
-    ret = 0;
-    if (o->char_type == 0x32) ret = 1;
-    if (p9) {
-        dmg = 0x32;
-    } else if (att) {
-        u8 b6 = fl->b6; dmg = Damage(att, b6, fl->b7); if (b6) {
-            Mtx *mt;
-            PowerState_spend_power(att->power, 100);
-            mt = Bone(o, type);
-            Origin(&mv, mt); mv.w = w;
-            LightList_StartArrowFlash(D_8038d9e0, 1.0f, &mv);
+
+    /* 3. damage of the shot; a power shot is paid for now that it hits */
+    result = 0;
+    if (victim->char_type == CT_ARCHIMEDES) result = 1;
+    if (ignores_defence) {
+        damage = DAMAGE_WITHOUT_SHOOTER;
+    } else if (shooter) {
+        u8 strong_shot = flags->b1; damage = ShotDamage(shooter, strong_shot, flags->b0); if (strong_shot) {
+            M44 *matrix;
+            PowerState_spend_power(shooter->power, POWER_SHOT_COST);
+            matrix = BoneMatrix(victim, bone);
+            BonePosition(&bone_pos, matrix); bone_pos.w = w;
+            LightList_StartArrowFlash(D_8038d9e0, 1.0f, &bone_pos);
         }
-        if (fl->b7) {
-            Cnt *c;
-            if (o->b233.b6 || o->b234.b7) return 3;
-            c = att->power;
-            if (c->power >= 100) {
-                Swarm_start_on_target(c->swarm, o, c->owner);
-                PowerState_spend_power(c, 100);
+        if (flags->b0) {                    /* the swarm does the rest */
+            PowerStateWithSwarm *power;
+            if (victim->flags233.b1 || victim->flags234.b0) return 3;
+            power = (PowerStateWithSwarm *)shooter->power;
+            if (power->bar.power >= POWER_SHOT_COST) {
+                Swarm_start_on_target(power->swarm, victim, power->bar.owner);
+                PowerState_spend_power(&power->bar, POWER_SHOT_COST);
             }
-            if (p7 && att) {
-                Push(o, att);
+            if (hostile && shooter) {
+                TellOthers(victim, shooter);
             }
             return 1;
         }
     } else {
-        dmg = 0x32;
+        damage = DAMAGE_WITHOUT_SHOOTER;
     }
-    hp = HitPoints(o, dmg, type, p8, p9, ret);
-    if (o->b234.b6 && !o->stats->b7b.b4) return 1;
-    sv = o->health_hp;
-    r = Character_ApplyDamage(o, hp, att, 0);
-    dead = r == 0;
-    if (o->b23a.b1) {
-        if (!dead || o->stats->b7a.b1) Character_TakeSimpleDamage(o, hp, att);
+
+    /* 4. take the health */
+    amount = HealthToTake(victim, damage, bone, burning, ignores_defence, result);
+    if (victim->flags234.b1 && !victim->health.stats->flags7b.b3) return 1;     /* lying, without CAN_BE_HIT_ON_GROUND */
+    hp_before = victim->health.hp;
+    hp_after = Character_ApplyDamage(victim, amount, shooter, 0);
+    killed = hp_after == 0;
+
+    /* 5. those that take it their own way: turned to stone (80099e80, 800b5460), a thing with an order of its own, a zombie before it rises */
+    if (victim->flags23a.b6) {
+        if (!killed || victim->health.stats->flags7a.b6) Character_TakeSimpleDamage(victim, amount, shooter);
         return 1;
     }
-    if (o->char_type == 0x3f || o->char_type == 0x48) {
-        int m = 1;
-        if (fl->b6) m = 3;
-        else if (fl->b7) m = 4;
-        else if (p8) m = 2;
-        o->order_cur->f138(source, hp, m, 0);
-        CountHit__7TacticsFP9Character(&o->stats, att);
+    if (victim->char_type == CT_DUMMY_COLLISION || victim->char_type == CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE) {
+        int kind = MISSILE_PLAIN;
+        if (flags->b1) kind = MISSILE_STRONG_SHOT;
+        else if (flags->b0) kind = MISSILE_SWARM_SHOT;
+        else if (burning) kind = MISSILE_BURNING;
+        ((CharacterOrder *)victim->order_cur)->OnDamage((EntityInterface *)source, amount, kind, 0);
+        CountHit__7TacticsFP9Character(&victim->health, shooter);
         return 0;
     }
-    if (o->char_type == 0x15 && o->anim_id == 0xc9 && o->anim_time < 0.05f * (f32)o->skeleton->anim_data[o->anim_id]->meta.impact.start_pain) {
-        Activities_StartZombieRiseFrom(Mark(o), att);
+    if (victim->char_type == CT_ROMAN_ZOMBIE_WARRIOR && victim->anim.clip_id == ANIM_CHARACTER_TYPE_SPECIFIC_1
+        && victim->anim.time < 0.05f * (f32)((AnimClip *)victim->anim.skeleton->anim_data[victim->anim.clip_id])->meta.impact.start_pain) {
+        Activities_StartZombieRiseFrom(EndActivity(victim), shooter);
         return 1;
     }
-    if (p7 && att) Character_AlertNeighboursOfHit(o, att, 3);
-    if (!o->b23a.b1) {
-        if (!dead) {
-            SoundSystem_PlayCharacterSound(o, 0xf, -1);
-            if (att) {
-                Credit(o, att);
+
+    /* 6. sounds, words, health bar, blood */
+    if (hostile && shooter) Character_AlertNeighboursOfHit(victim, shooter, HIT_BY_MISSILE);
+    if (!victim->flags23a.b6) {
+        if (!killed) {
+            SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_BEEN_HIT, -1);
+            if (shooter) {
+                ReactAloud(victim, shooter);
             }
         } else {
-            SoundSystem_PlayCharacterSound(o, 0x2b, -1);
-            if (att) {
-                Speech_say_line6_if_near(att);
-                if (att->anim_id == 0x66) SoundSystem_PlayCharacterSound(o, 0x2f, -1);
-                else SoundSystem_PlayCharacterSound(o, 0x11, -1);
+            SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_FATAL_HIT, -1);
+            if (shooter) {
+                Speech_say_line6_if_near(shooter);
+                if (shooter->anim.clip_id == ANIM_POWER_ATTACK_CENTERED_GENERIC) SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_BODY_EXPLODE, -1);
+                else SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_DYING, -1);
             } else {
-                SoundSystem_PlayCharacterSound(o, 0x11, -1);
+                SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_DYING, -1);
             }
         }
     }
-    if (att && IsPlayer(att)) {
-        char *s;
-        Character_AwardRescueXp(o, dead);
-        s = Ent_CHARACTER_NAME_OVERRIDE_find(o);
-        if (s == 0) {
-            CharacterNames_MakeName(D_803c1e58, buf, o->char_type, o->uid);
-            s = buf;
+    if (shooter && IsPlayer(shooter)) {
+        char *shown_name;
+        Character_AwardRescueXp(victim, killed);
+        shown_name = Ent_CHARACTER_NAME_OVERRIDE_find(victim);
+        if (shown_name == 0) {
+            CharacterNames_MakeName(D_803c1e58, made_name, victim->char_type, victim->uid);
+            shown_name = made_name;
         }
-        HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawn_point, s, Character_GetHealthBarPicture(o), o->stats->max_health, sv, r);
+        HealthBars_QueueHit(sda13_m7504->health_bars, victim->spawn_point, shown_name, Character_GetHealthBarPicture(victim), victim->health.stats->max_health, hp_before, hp_after);
     }
-    Character_SpawnBloodSpurt(o, dir, dead, type);
-    kd = hard;
-    st = 9;
-    if (o->stats->b77.m) {
-        if (!Down(o)) {
-            if ((dead || p8) && o->activity_id != 0xbf) {
-                Activities_StartExplosiveDeath(Mark(o), att, 0, 0);
+    Character_SpawnBloodSpurt(victim, from, killed, bone);
+
+    /* 7. EXPLOSIVE types blow up when they die or catch fire; no other reaction */
+    no_remap = power_shot;
+    impact = IMPACT_LEVEL_CALCULATE;        /* here: none */
+    if (WHOLE_BYTE(victim->health.stats->flags77) >> 4 & 3) {
+        if (!IsInvulnerable(victim)) {
+            if ((killed || burning) && victim->activity.data.id != ACTIVITY_EXPLOSIVE_DEATH) {
+                Activities_StartExplosiveDeath(EndActivity(victim), shooter, 0, 0);
             }
             return 0;
         }
     }
-    if (!dead && att) {
-        Credit(o, att);
+    if (!killed && shooter) {
+        ReactAloud(victim, shooter);
     }
-    if (p8) Light__5BurnsFP9CharactersfPv(D_803c8678, o, 0, 3.0f, att);
-    ok = 0;
-    if (!o->b5d0.b2 || (!front && !Bit0(o->b5d0))) ok = 1;
-    if (dead) {
-        Kill(o, att, sv, p7, type);
-        o->missile_hits++;
-        if (o->b234.b7 || hard) {
-            st = 0x17;
-            kd = 1;
-        } else if (o->b234.b6) {
-            st = 0xd;
-        } else if (o->stats->mass < sda2_m796c && type == 5) {
-            st = 0x17;
-            kd = Held(o);
-        } else {
-            st = 0xc;
-        }
-    } else {
-    if (!Busy(o) && ok) {
-        if (o->b234.b7) {
-            st = 0x14;
-            kd = 1;
-        } else if (o->b234.b6) {
-            st = 0xd;
-            kd = 1;
-        } else if (att && att->char_type == 0x11) {
-            st = 0;
-        } else if (o->stats->arrow_block_skill > 0) {
-            st = 0;
-        } else if (Rng_int((char *)&sda13_m6630, 2)) {
-            st = 2;
-        } else {
-            st = 1;
-        }
-        if (p7 && att) Character_notify_ai_of_hit(o, att, 3);
-    } else {
-    if (!Busy(o) && !ok) {
-        o->b235.b2 = 1;
-        if (o == sda13_m7708) Character_RumbleShort(o);
-        else if (att && IsPlayer(att)) Character_RumbleShort(att);
-        st = 9;
-    } else if (att && IsPlayer(att)) {
-        Character_RumbleShort(att);
-        st = 9;
-    }
-    }
-    }
-    CountHit__7TacticsFP9Character(&o->stats, att);
-    if (st != 9) {
-        Set(&v, 0.0f, 0.0f, 0.0f);
-        if (fl->b6 && dead) {
-            v.x = 0.0f;
-            v.y = sda2_m7968;
-            v.z = sda2_m7964;
-        }
-        if (!kd) st = Remap(o, st);
-        if (att) Character_StartImpactReaction(o, st, att, (V3 *)&v, type);
-        else Character_StartImpactReactionFrom(o, st, dir, (V3 *)&v, type);
-    }
-    if (IsPlayer(o)) {
-        if (o->b233.b6) ret = 0;
-        else ret = 1;
-    }
-    return ret;
-}
+    if (burning) Light__5BurnsFP9CharactersfPv(D_803c8678, victim, 0, 3.0f, shooter);
 
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Cfg, AT(Cfg, mass, Shared_BattleStats, mass) && AT(Cfg, impact_level_remap, Shared_BattleStats, impact_level_remap) && AT(Cfg, max_health, Shared_BattleStats, max_health) &&
-    AT(Cfg, arrow_block_skill, Shared_BattleStats, arrow_block_skill) && AT(Cfg, missile_damage, Shared_BattleStats, missile_damage) && AT(Cfg, missile_defence, Shared_BattleStats, missile_defence) &&
-    AT(Cfg, experience, Shared_BattleStats, experience) && AT(Cfg, b77, Shared_BattleStats, flags77) && AT(Cfg, b78, Shared_BattleStats, flags78) &&
-    AT(Cfg, p79, Shared_BattleStats, flags79) && AT(Cfg, b7a, Shared_BattleStats, flags7a) && AT(Cfg, b7b, Shared_BattleStats, flags7b));
-SAME_LAYOUT(Obj, AT(Obj, uid, Shared_Character, uid) && AT(Obj, progress, Shared_Character, progress) && AT(Obj, power, Shared_Character, power) &&
-    AT(Obj, char_type, Shared_Character, char_type) && AT(Obj, spawn_point, Shared_Character, spawn_point) && AT(Obj, skeleton, Shared_Character, anim.skeleton) &&
-    AT(Obj, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Obj, anim_time, Shared_Character, anim.time) && AT(Obj, anim_id, Shared_Character, anim.clip_id) &&
-    AT(Obj, b233, Shared_Character, flags233) && AT(Obj, b234, Shared_Character, flags234) && AT(Obj, b235, Shared_Character, flags235) &&
-    AT(Obj, b23a, Shared_Character, flags23a) && AT(Obj, b24c, Shared_Character, activity) && AT(Obj, activity_id, Shared_Character, activity.data.id) &&
-    AT(Obj, stats, Shared_Character, health.stats) && AT(Obj, health_hp, Shared_Character, health.hp) && AT(Obj, health_mode, Shared_Character, health.mode) &&
-    AT(Obj, order_cur, Shared_Character, order_cur) && AT(Obj, b5d0, Shared_Character, flags5d0) && AT(Obj, missile_hits, Shared_Character, missile_hits));
+    /* 8. the reaction. flags5d0.b5: hits from the front do not interrupt him, with b7 those from behind neither */
+    can_react = 0;
+    if (!victim->flags5d0.b5 || (!front && !HoldsAgainstBehind(victim->flags5d0))) can_react = 1;
+    if (killed) {
+        RewardKill(victim, shooter, hp_before, hostile, bone);
+        victim->missile_hits++;
+        if (victim->flags234.b0 || power_shot) {
+            impact = IMPACT_IN_AIR_DEATH | PHYSICS;
+            no_remap = 1;
+        } else if (victim->flags234.b1) {
+            impact = IMPACT_ARROW_ON_GROUND;
+        } else if (victim->health.stats->mass < sda2_m796c && bone == BONE_5) {
+            impact = IMPACT_IN_AIR_DEATH | PHYSICS;
+            no_remap = IsAirborne(victim);
+        } else {
+            impact = IMPACT_ARROW_DEATH;
+        }
+    } else {
+    if (!IgnoresHits(victim) && can_react) {
+        if (victim->flags234.b0) {
+            impact = IMPACT_IN_AIR_PHYSICS;
+            no_remap = 1;
+        } else if (victim->flags234.b1) {
+            impact = IMPACT_ARROW_ON_GROUND;
+            no_remap = 1;
+        } else if (shooter && shooter->char_type == CT_SEJANUS) {
+            impact = IMPACT_LEVEL_0_5;
+        } else if (victim->health.stats->arrow_block_skill > 0) {
+            impact = IMPACT_LEVEL_0_5;
+        } else if (Rng_int((char *)&sda13_m6630, 2)) {
+            impact = IMPACT_LEVEL_2;
+        } else {
+            impact = IMPACT_LEVEL_1;
+        }
+        if (hostile && shooter) Character_notify_ai_of_hit(victim, shooter, HIT_BY_MISSILE);
+    } else {
+    if (!IgnoresHits(victim) && !can_react) {
+        victim->flags235.b5 = 1;            /* 80024138 freezes his attack for a moment */
+        if (victim == sda13_m7708) Character_RumbleShort(victim);
+        else if (shooter && IsPlayer(shooter)) Character_RumbleShort(shooter);
+        impact = IMPACT_LEVEL_CALCULATE;
+    } else if (shooter && IsPlayer(shooter)) {
+        Character_RumbleShort(shooter);
+        impact = IMPACT_LEVEL_CALCULATE;
+    }
+    }
+    }
+    CountHit__7TacticsFP9Character(&victim->health, shooter);
+    if (impact != IMPACT_LEVEL_CALCULATE) {
+        Set(&push, 0.0f, 0.0f, 0.0f);
+        if (flags->b1 && killed) {          /* the strong shot carries the dead man away */
+            push.x = 0.0f;
+            push.y = sda2_m7968;
+            push.z = sda2_m7964;
+        }
+        if (!no_remap) impact = RemapImpact(victim, impact);
+        if (shooter) Character_StartImpactReaction(victim, impact, shooter, (V3 *)&push, bone);
+        else Character_StartImpactReactionFrom(victim, impact, from, (V3 *)&push, bone);
+    }
+    if (IsPlayer(victim)) {                 /* in the hero it does not stay, unless he is dead */
+        if (victim->flags233.b1) result = 0;
+        else result = 1;
+    }
+    return result;
+}

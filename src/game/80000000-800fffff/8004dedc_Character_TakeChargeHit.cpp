@@ -1,7 +1,11 @@
-/* 8004dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeChargeHit */
+/* 8004dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeChargeHit; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Field names: flags_77, flags_79 (battlestats_generated.h); character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/game_enums.h"
 
 /* Evidence for the enum type of the activity id (Activity+8, read as Character+0x254): the constructors 8000ec30,
    8000f9c8 and 80026788 store it from a two-way choice (8000ec64..8000ecb4: li r0,0x1b / bne / li r0,0x1c / stw). 49 forms
@@ -12,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 /* as wide as the int field it is read from, and signed: the DOL tests it with cmpwi (0x8004c2ec, 0x8004e008) */
-enum ActivityId { ACT_NONE = -1, ACT_RAGE_STRIKE = 0xce };
+enum ActivityId { NO_ACTIVITY = -1, RADIAL_TWIN_SWORDS = ACTIVITY_POWER_ATTACK_RADIAL_TWIN };
 struct Activity {
     Bits flags, flags_lo;
     char p2[6];
@@ -22,7 +26,7 @@ struct Activity {
 /* Same kind of helper as IsPlayer(CharType) in the matched 80026a18: a test that takes an enum by value. That unrelated
    function needs it too (97.9 % with the test in place or with an int parameter). Here the test in place swaps r0 and r3
    (DOL: bonus r0, id r3 at 0x8004e004). */
-static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
+static inline bool IsRadialTwinSwords(ActivityId id) { return id == RADIAL_TWIN_SWORDS; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 power_active; };
 struct BattleStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
@@ -60,39 +64,41 @@ void CountAttack__7TacticsFP9Character(BattleStats **, Character *);
 void Character_StartImpactReaction(Character *, u16, Character *, Vec4 *, int);
 void Character_TakeChargeHit(Character *, Character *, u16);
 }
-/* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test */
+enum { NO_BONE = 0x23 };                /* the reaction starts from no bone in particular */
+/* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test.
+   Damage, impact and "deny remap" of the attacker's present clip. Row of the table: his weapon or type, column: the clip. */
 inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim) {
-    int anim = anim_id;
-    u32 dmg;
-    if (anim < 0x31 || anim > 0x6a) anim = 0x31;
-    if (victim && (anim == 0x4b || anim == 0x40)) {
-        dmg = victim->hp;
-        *impact = 10;
+    int clip = anim_id;
+    u32 damage;
+    if (clip < ANIM_ATTACK1 || clip > ANIM_FIRE_BOW) clip = ANIM_ATTACK1;
+    if (victim && (clip == ATTACK_FINISH_ZOMBIE_ON_GROUND || clip == ATTACK_FINISH_ON_GROUND)) {
+        damage = victim->hp;                    /* a finishing move takes what is left */
+        *impact = IMPACT_DEATH_ON_GROUND;
         *deny_remap = 1;
     } else {
-        dmg = battle_damage_table_damage(skeleton->damage_table, anim);
-        *impact = battle_damage_table_impact(skeleton->damage_table, anim);
-        *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
-        if (char_type == 0) {
-            PlayerProgress *pr = progress;
+        damage = battle_damage_table_damage(skeleton->damage_table, clip);
+        *impact = battle_damage_table_impact(skeleton->damage_table, clip);
+        *deny_remap = battle_damage_table_deny(skeleton->damage_table, clip);
+        if (char_type == CT_THE_SPARTAN) {      /* times the factor of his weapon at its present stage */
+            PlayerProgress *progress_now = progress;
             int weapon = weapon_kind;
             if (weapon >= 6) weapon = 0;
-            u8 tier = pr->weapon_tier[weapon];
+            u8 tier = progress_now->weapon_tier[weapon];
             if (tier >= 3) tier = 0;
-            float scale = pr->weapon_scale[weapon][tier];
+            float scale = progress_now->weapon_scale[weapon][tier];
             short bonus = 0;
-            if (power->power_active && IsRageStrike(activity.id)) {
+            if (power->power_active && IsRadialTwinSwords(activity.id)) {       /* always 100 */
                 *deny_remap = 1;
-                dmg = 0;
-                *impact = 4;
+                damage = 0;
+                *impact = IMPACT_IN_AIR;
                 bonus = 100;
             }
-            dmg = (int)(scale * (float)(int)(dmg + bonus));
-        } else if (victim && combat_mgr && combat_mgr->battle_mode == 8) {
-            dmg = victim->stats->max_health;
+            damage = (int)(scale * (float)(int)(damage + bonus));
+        } else if (victim && combat_mgr && combat_mgr->battle_mode == BM_VIP) {
+            damage = victim->stats->max_health;
         }
     }
-    return dmg;
+    return damage;
 }
 static inline int Round(float f) {
     if (f >= 0.0f) return (int)(0.5f + f);
@@ -100,7 +106,7 @@ static inline int Round(float f) {
 }
 static inline u8 CannotReact(const Character *c) {
     u8 is = 0;
-    if (c->flags5d0.b3 || c->health_mode == 2 || c->health_mode == 4 || c->flags233.b0) is = 1;
+    if (c->flags5d0.b3 || c->health_mode == BM_SUPERMAN || c->health_mode == BM_PCP_ADDICT || c->flags233.b0) is = 1;
     return is;
 }
 /* damage after the difficulty setting */
@@ -112,60 +118,66 @@ static inline int scaleByDifficulty(const Character *victim, const Character *at
     }
     return dmg;
 }
-void Character_TakeChargeHit(Character *victim, Character *attacker, u16 flags) {
+/* Somebody who runs into others hits the victim. charge_impact: how it throws him (the rider of 8018e368 gives his charge_flags); it counts only if he can react.
+   In order: protection, damage (difficulty; a Minotaur kills everybody but the hero), the types that take it their own way, guard, health, reaction. */
+void Character_TakeChargeHit(Character *victim, Character *attacker, u16 charge_impact) {
     u16 impact;
     u8 deny_remap;
     Vec4 push;
     victim->last_hitter = attacker;
     victim->last_attacker = attacker;
     if (attacker) victim->last_attacker_uid = attacker->uid;
-    if (victim->flags233.b1) return;
-    if (victim->state30c.b2) return;
-    u16 raw = attacker->GetAttackDamage(&impact, &deny_remap, victim);
-    if (deny_remap && victim->stats->flags_79.b2) deny_remap = 0;
-    u16 dmg = scaleByDifficulty(victim, attacker, raw);
-    if (attacker->char_type == 9 && victim->char_type != 0) dmg = victim->hp;
-    if (victim->flags23a.b6) {
-        Character_TakeSimpleDamage(victim, dmg, attacker);
+    if (victim->flags233.b1) return;                    /* dead */
+    if (victim->state30c.b2) return;                    /* rolls or dodges */
+
+    u16 table_damage = attacker->GetAttackDamage(&impact, &deny_remap, victim);
+    if (deny_remap && victim->stats->flags_79.b2) deny_remap = 0;       /* FORCE_IMPACT_REMAP */
+    u16 damage = scaleByDifficulty(victim, attacker, table_damage);
+    if (attacker->char_type == CT_MINOTAUR && victim->char_type != CT_THE_SPARTAN) damage = victim->hp;
+
+    if (victim->flags23a.b6) {                          /* turned to stone (80099e80, 800b5460) */
+        Character_TakeSimpleDamage(victim, damage, attacker);
         return;
     }
-    if ((victim->stats->flags_77 >> 4) & 3 && victim->flags239.b6) {
+    if ((victim->stats->flags_77 >> 4) & 3 && victim->flags239.b6) {    /* EXPLOSIVE and on fire */
         Activity *act = &victim->activity;
         act->End();
         Activities_StartExplosiveDeath(act, attacker, 1, 1);
         return;
     }
-    if (victim->flags234.b0) {
-        u32 kind = flags & 0xf;
-        if (kind != 4 && kind != 5 && kind != 7) flags = 4;
+    if (victim->flags234.b0) {                          /* who is in the air stays there */
+        u32 level = charge_impact & 0xf;
+        if (level != IMPACT_IN_AIR && level != IMPACT_IN_AIR_BASH && level != IMPACT_IN_AIR_DEATH) charge_impact = IMPACT_IN_AIR;
     }
     push.x = 0.0f;
     push.y = 0.0f;
     push.z = 0.0f;
     if (victim->flags5d0.b1 && attacker_in_front_of(victim, attacker, 0.0f)) {
-        if (victim->health_mode != 6) {
-            if (!CannotReact(victim)) impact = flags;
-            else impact = 9;
+        /* he guards and faces the attacker: thrown, but no damage */
+        if (victim->health_mode != BM_DEADMAN) {
+            if (!CannotReact(victim)) impact = charge_impact;
+            else impact = IMPACT_LEVEL_CALCULATE;       /* here: none */
         }
     } else {
-        bool dead = Character_ApplyDamage(victim, dmg, attacker, 0) == 0;
+        bool dead = Character_ApplyDamage(victim, damage, attacker, 0) == 0;
         if (dead) {
-            SoundSystem_PlayCharacterSound(victim, 0x11, -1);
-            impact = 7;
-            if (flags & 0x30) impact = (flags & 0x30) | 7;
+            SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_DYING, -1);
+            impact = IMPACT_IN_AIR_DEATH;
+            if (charge_impact & 0x30) impact = (charge_impact & 0x30) | IMPACT_IN_AIR_DEATH;    /* keeps _PHYSICS, _EXTRA_PHYSICS */
         } else if (!CannotReact(victim) && !(victim->flags5d0.b5 && (attacker_in_front_of(victim, attacker, 0.0f) || victim->flags5d0.b7))) {
-            impact = flags;
+            impact = charge_impact;
             Character_notify_ai_of_hit(victim, attacker, 0);
         } else if (!CannotReact(victim) && victim->flags5d0.b5 && (attacker_in_front_of(victim, attacker, 0.0f) || victim->flags5d0.b7)) {
-            victim->flags235.b5 = 1;
+            victim->flags235.b5 = 1;                    /* not interrupted (b5 from the front, b7 from behind too): 80024138 freezes his attack */
         }
         if (victim->state30c.b0) CountAttack__7TacticsFP9Character(&victim->stats, attacker);
-        else SoundSystem_PlayCharacterSound(attacker, 0x2d, -1);
+        else SoundSystem_PlayCharacterSound(attacker, CHAR_SOUND_CHARGED_INTO_SOMEONE, -1);
     }
+    /* IMPACT_LEVEL of battle.txt: the impact this type of character takes instead */
     if (!deny_remap && !victim->flags234.b0)
-        impact = impact >= 9 ? impact
+        impact = impact >= IMPACT_LEVEL_CALCULATE ? impact
                : victim->stats->remap[impact & 0xf] != (impact & 0xf) ? victim->stats->remap[impact & 0xf] : impact;
-    if (impact != 9) Character_StartImpactReaction(victim, impact, attacker, &push, 0x23);
+    if (impact != IMPACT_LEVEL_CALCULATE) Character_StartImpactReaction(victim, impact, attacker, &push, NO_BONE);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

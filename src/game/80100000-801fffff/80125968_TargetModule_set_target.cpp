@@ -1,6 +1,13 @@
 /* 80125968 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TargetModule_set_target; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* This soldier takes a new target: he leaves the old one, joins the group around the new one and is counted among its attackers. If the two
+ * are each other's target and he is more than 12 m from where he last saw it, dice may give both an override: one attacks now, the other
+ * attacks or holds. may_replace: when the target has twice the attackers it should have, the farthest one has to leave the melee. dist_sq: to the target.
+ * The module: include/match/target_module.h. */
 //CPP
 #include "match/ctx.h"
+#include "match/message_types.h"
+#include "include/game_enums.h"
+#include "include/entity_iface_803145bc.h"
 extern "C" {
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
@@ -16,28 +23,26 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 typedef unsigned short u16;
-typedef struct Crowd { char p0[0x10]; u8 b10; char p11; u16 h12; } Crowd;
+typedef struct Crowd { char p0[0x10]; u8 lone_attackers; char p11; u16 crowd_attackers; } Crowd;
 struct Character;
-typedef struct TargetModule { char p0[0x2c]; struct Character *target; char p30[0x3c - 0x30]; Bits8 f3c; char p3d[0x98 - 0x3d]; u32 wantedId; } TargetModule;
+typedef struct TargetModule { char p0[0x2c]; struct Character *target; char p30[0x3c - 0x30]; Bits8 order_flags; char p3d[0x98 - 0x3d]; u32 wantedId; } TargetModule;
 /* the combat manager: message ring at +8, navigator at +0x104, script override at +0x12c (AI modules spec) */
 /* functions of this file on the shared Health */
 struct S : Health {
-    void Gain(s8 d) {
-        attacker_num_sum += d;
+    void AddAttacker(s8 effective_num) {
+        attacker_num_sum += effective_num;
         flags120.b0 = attacker_num_sum >= stats->ideal_min_attackers;
         flags120.b1 = attacker_num_sum >= stats->ideal_min_attackers * 2;
     }
 };
-/* only the virtual functions of Character; its members are in the shared header */
-struct CharacterCalls {
-    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43(); virtual void hit();
-};
 typedef struct O {
     char p0[0x24]; Character *owner; CombatManager *manager; Character *target; Character *prev_target; char p34[0x40 - 0x34]; int target_change; char p44[0x54 - 0x44];
-    V4 v54; V4 v64; Bits8 flags74; Bits8 flags75; char p76[0xb8 - 0x76]; int target_frames; float interest_timer; float acquire_time;
+    V4 target_pos; V4 goal_pos; Bits8 flags74; Bits8 flags75; char p76[0xb8 - 0x76]; int target_frames; float interest_timer; float acquire_time;
 } O;
-extern "C" f32 D_80360434[];
-extern "C" int sda_m6630;
+extern "C" f32 D_80360434[];            /* [0]: the time of the game */
+extern "C" int sda_m6630;               /* the random numbers */
+enum { OVERRIDE_NONE = 0, OVERRIDE_ATTACK_NOW = 1, OVERRIDE_HOLD = 2 };         /* CombatManager::script_override */
+enum { TARGET_TAKEN = 2 };              /* TargetModule::target_change */
 extern "C" void TargetModule_drop_target(O *);
 extern "C" f32 Rng_float(int *);
 extern "C" int Rng_int(int *, int);
@@ -68,116 +73,119 @@ static inline struct Slot *Post(struct Ring *r, int type) {
     Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); Debug_FlushPrint_stub();
     return 0;
 }
-static inline void SetMode(CombatManager *m, int v) {
-    if (m->script_override != v) {
-        struct Ring *r = &(*(struct Ring *)&m->ring);
+static inline void SetOverride(CombatManager *manager, int override) {
+    if (manager->script_override != override) {
+        struct Ring *r = &(*(struct Ring *)&manager->ring);
         struct Slot *s;
-        if (m->ring.posted_types & 0x20000) Cancel(r, 0x20000);
-        s = Post(r, 0x20000);
+        if (manager->ring.posted_types & MSG_SCRIPT_OVERRIDE) Cancel(r, MSG_SCRIPT_OVERRIDE);
+        s = Post(r, MSG_SCRIPT_OVERRIDE);
         s->flag = 1;
-        m->script_override = v;
+        manager->script_override = override;
     }
 }
-static inline int dir(float x, float z) {
-    int r;
+/* the eighth of the circle in which (x, z) lies: 0 is +z, 2 +x, 4 -z, 6 -x (tan 22.5 and 67.5 degrees) */
+static inline int EighthOf(float x, float z) {
+    int eighth;
     u8 sx, sz;
     sx = x >= 0.0f;
     sz = z >= 0.0f;
     switch (sx | sz << 1) {
     case 3:
-        if (x < 0.41421357f * z) r = 0;
-        else if (x < 2.4142134f * z) r = 1;
-        else r = 2;
+        if (x < 0.41421357f * z) eighth = 0;
+        else if (x < 2.4142134f * z) eighth = 1;
+        else eighth = 2;
         break;
     case 1:
-        if (x < 0.41421357f * -z) r = 4;
-        else if (x < 2.4142134f * -z) r = 3;
-        else r = 2;
+        if (x < 0.41421357f * -z) eighth = 4;
+        else if (x < 2.4142134f * -z) eighth = 3;
+        else eighth = 2;
         break;
     case 2:
-        if (-x < 0.41421357f * z) r = 0;
-        else if (-x < 2.4142134f * z) r = 7;
-        else r = 6;
+        if (-x < 0.41421357f * z) eighth = 0;
+        else if (-x < 2.4142134f * z) eighth = 7;
+        else eighth = 6;
         break;
     case 0:
-        if (-x < 0.41421357f * -z) r = 4;
-        else if (-x < 2.4142134f * -z) r = 5;
-        else r = 6;
+        if (-x < 0.41421357f * -z) eighth = 4;
+        else if (-x < 2.4142134f * -z) eighth = 5;
+        else eighth = 6;
         break;
     default:
-        r = 0;
+        eighth = 0;
         break;
     }
-    return r;
+    return eighth;
 }
-static inline bool owns(TargetModule *x, Character *a) {
-    if (x->f3c.b4) {
-        if (a) return a->uid == x->wantedId;
-        return x->wantedId == 0;
+/* is this his target, or the one he is about to change to (order_flags.b4)? */
+static inline bool HasTarget(TargetModule *module, Character *who) {
+    if (module->order_flags.b4) {
+        if (who) return who->uid == module->wantedId;
+        return module->wantedId == 0;
     }
-    if (x->target) return x->target == a;
+    if (module->target) return module->target == who;
     return 0;
 }
 
-static inline int pickMode() { s8 c = Rng_int(&sda_m6630, 100); int v = 2; if (c < 30) v = 1; return v; }
+/* 30 of 100: attack too, else hold */
+static inline int RollOverride() { s8 roll = Rng_int(&sda_m6630, 100); int override = OVERRIDE_HOLD; if (roll < 30) override = OVERRIDE_ATTACK_NOW; return override; }
 static inline void set3(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline f32 distSq(f32 x, f32 z) { f32 d = z * z; d += x * x; return d; }
-extern "C" void TargetModule_set_target(O *o, Character *t, u8 flag, f32 f) {
+extern "C" void TargetModule_set_target(O *module, Character *new_target, u8 may_replace, f32 dist_sq) {
     f32 dx, dz;
-    V4 p;
-    if (o->target == t) return;
-    if (o->target) TargetModule_drop_target(o);
-    if (t->char_type == 0) o->acquire_time = 2.0f + D_80360434[0];
-    else o->acquire_time = D_80360434[0];
-    o->interest_timer = 5.0f * Rng_float(&sda_m6630) + 5.0f;
+    V4 ground;
+    if (module->target == new_target) return;
+    if (module->target) TargetModule_drop_target(module);
+    if (new_target->char_type == CT_THE_SPARTAN) module->acquire_time = 2.0f + D_80360434[0];
+    else module->acquire_time = D_80360434[0];
+    module->interest_timer = 5.0f * Rng_float(&sda_m6630) + 5.0f;       /* 80127bf0 thinks it over then */
     {
-        o->target_frames = 0;
-        o->flags74.b0 = 1;
-        o->prev_target = o->target;
-        o->target_change = 2;
-        o->target = t;
-        o->flags75.b1 = 0;
-        SetMode(o->manager, 0);
+        module->target_frames = 0;
+        module->flags74.b0 = 1;
+        module->prev_target = module->target;
+        module->target_change = TARGET_TAKEN;
+        module->target = new_target;
+        module->flags75.b1 = 0;
+        SetOverride(module->manager, OVERRIDE_NONE);
     }
     {
-        Character *a = o->owner;
-        dz = a->pos.z - o->v54.z;
-        CombatManager *g = o->target->combat_mgr;
-        dx = a->pos.x - o->v54.x;
-        if (g && g->script_override == 0) {
-            TargetModule *x = g->navigator;
-            if (owns(x, a) && distSq(dx, dz) > 144.0f) {
-                int v = pickMode();
+        Character *self = module->owner;
+        dz = self->pos.z - module->target_pos.z;
+        CombatManager *target_manager = module->target->combat_mgr;
+        dx = self->pos.x - module->target_pos.x;
+        if (target_manager && target_manager->script_override == OVERRIDE_NONE) {
+            TargetModule *navigator = target_manager->navigator;
+            if (HasTarget(navigator, self) && distSq(dx, dz) > 144.0f) {
+                int other = RollOverride();
                 if (Rng_int(&sda_m6630, 100) > 50) {
-                    SetMode(o->manager, v);
-                    SetMode(o->target->combat_mgr, 1);
+                    SetOverride(module->manager, other);
+                    SetOverride(module->target->combat_mgr, OVERRIDE_ATTACK_NOW);
                 } else {
-                    SetMode(o->manager, 1);
-                    SetMode(o->target->combat_mgr, v);
+                    SetOverride(module->manager, OVERRIDE_ATTACK_NOW);
+                    SetOverride(module->target->combat_mgr, other);
                 }
             }
         }
-        Tactics_JoinGroup(&o->target->health, dir(dx, dz), o->owner);
+        Tactics_JoinGroup(&module->target->health, EighthOf(dx, dz), module->owner);
     }
-    if (o->target->crowd) {
-        if (o->owner->crowd) o->target->crowd->h12++;
-        else o->target->crowd->b10++;
+    if (module->target->crowd) {
+        if (module->owner->crowd) module->target->crowd->crowd_attackers++;
+        else module->target->crowd->lone_attackers++;
     }
-    ((CharacterCalls *)o->target)->hit();
+    ((EntityInterface *)module->target)->IsPlayer();        /* the original asks and does not use the answer */
     {
-        u8 b = 0;
-        f32 g;
-        if (flag && t->health.flags120.b1) b = 1;
-        g = Tactics_GetFarthestDistSq(&t->health);
-        if (b && t->health.farthest_attacker) CombatManager_LeaveMelee(t->health.farthest_attacker->combat_mgr, t, 1);
-        ((S &)o->target->health).Gain(o->owner->health.stats->effective_attacker_num);
-        if (b && o->owner->health.flags42.b4 && (!t->health.farthest_attacker || f > g)) o->target->health.farthest_attacker = o->owner;
+        u8 replaces = 0;
+        f32 farthest;
+        if (may_replace && new_target->health.flags120.b1) replaces = 1;
+        farthest = Tactics_GetFarthestDistSq(&new_target->health);
+        if (replaces && new_target->health.farthest_attacker) CombatManager_LeaveMelee(new_target->health.farthest_attacker->combat_mgr, new_target, 1);
+        ((S &)module->target->health).AddAttacker(module->owner->health.stats->effective_attacker_num);
+        if (replaces && module->owner->health.flags42.b4 && (!new_target->health.farthest_attacker || dist_sq > farthest)) module->target->health.farthest_attacker = module->owner;
     }
     {
-        Character *c = o->target;
-        set3(&p, c->pos.x, c->ground_y, c->pos.z);
-        o->v54 = p; /* ORIGINAL READS UNSET VALUE: p.w never written (DOL stfs f31, 0x60(r29), f31 never written); fix for PC port */
-        { f32 a1 = o->v54.y, a2 = o->v54.z, a3 = o->v54.w, a0 = o->v54.x;
-          o->v64.x = a0; o->v64.y = a1; o->v64.z = a2; o->v64.w = a3; }
+        Character *target = module->target;
+        set3(&ground, target->pos.x, target->ground_y, target->pos.z);
+        module->target_pos = ground; /* ORIGINAL READS UNSET VALUE: ground.w never written (DOL stores f31 to 0x60(r29), f31 never written); fix for PC port */
+        { f32 y = module->target_pos.y, z = module->target_pos.z, w = module->target_pos.w, x = module->target_pos.x;
+          module->goal_pos.x = x; module->goal_pos.y = y; module->goal_pos.z = z; module->goal_pos.w = w; }
     }
 }

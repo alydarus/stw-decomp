@@ -1,12 +1,13 @@
-/* 8013ad08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BeowulfTacticalModule_act */
+/* 8013ad08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BeowulfTacticalModule_act; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 
-// 8013ad08: fireball-thrower AI state machine (cases 0..0xd), posting 0x100000 ring messages to the manager at o->manager + 8.
+/* What Beowulf does in the fight, one step a frame. Every 10 to 20 s (limit, shorter the weaker he is) he makes his axe attack around him.
+ * Below half his health every second time he goes to a brazier instead: he picks the one that lies best for him, takes a ball of fire out
+ * of it and throws it, up to four times. Who hits him while he holds the ball makes him drop it (a ball that does not fly is started at his hand). */
 // maxhp(e) >> 1 is the "below half health" accessor idiom of the exact clean sibling 8014aa84 (most(owner) >> 1).
-// Case 6 writes its post out with the cancel counter set to 0 before the flag is cleared, the order of the exact siblings
+// STEP_NEXT_BALL writes its post out with the cancel counter set to 0 before the flag is cleared, the order of the exact siblings
 // 80125638, 801257d0, 8012a358 and 801271a0 (counter = 0; flag clears; cancel loop; post). The DOL shows that order by the
 // counter's register, r4 (8013b1e4, 8013b224): all four siblings also stop matching when the counter is set in the loop header.
 extern "C" {
@@ -15,6 +16,25 @@ extern "C" {
 #include "include/shared/battle_stats.h"
 }
 typedef unsigned char u8;
+#include "match/message_types.h"
+/* BeowulfTacticalModule::step; 3 becomes 4 in the update 8013a504, when the target is hit or more than 4 m away */
+enum {
+    STEP_FIGHT = 0,             /* an ordinary fighter until time reaches limit */
+    STEP_WANT_AXE_ATTACK = 1,
+    STEP_AXE_ATTACK = 2,
+    STEP_WANT_BRAZIER = 3,
+    STEP_CHOOSE_BRAZIER = 4,
+    STEP_WALK_TO_BRAZIER = 5,
+    STEP_NEXT_BALL = 6,
+    STEP_AT_BRAZIER = 7,
+    STEP_TAKE_FIRE = 8,
+    STEP_HOLD_FIRE = 9,
+    STEP_THROW = 0xb,
+    STEP_THROWN = 0xc,
+    STEP_DROPPED = 0xd
+};
+enum { BONE_HAND = 9 };         /* the text no_fire_ball says that the ball is in his hand */
+enum { POSITIONAL_AND_IDLE = 3 };       /* arg2 of MSG_ORDER */
 struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[16]; };
 struct PowerState { char p0[0x1a]; short power; };
 struct TargetModule { char p0[0x54]; V3 target_pos; };    /* match/target_module.h */
@@ -56,43 +76,44 @@ void Fireballs_LaunchStationary(void *, V4 *, Character *);
 void Activities_StartFireThrow(void *, Character *);
 }
 
-static inline void Tick(BeowulfTacticalModule *o) {
-    o->move_timer -= o->manager->frame_time;
-    if (o->target) TacticalModule_move(o);
+static inline void StepOrdinary(BeowulfTacticalModule *module) {
+    module->move_timer -= module->manager->frame_time;
+    if (module->target) TacticalModule_move(module);
 }
-static inline u8 Gone(Character *g) {
-    u8 b = 1;
-    if (!g->activity.data.flags.half.f2) {
-        if (!g->activity.data.flags.half.f1) b = 0;
+static inline u8 CanMoveAgain(Character *c) {
+    u8 can = 1;
+    if (!c->activity.data.flags.half.f2) {
+        if (!c->activity.data.flags.half.f1) can = 0;
     }
-    return b;
+    return can;
 }
-static inline void Score(float &d, Character *e, V4 *p, float dx, float dy, float dz) {
-    float qy = e->pos.y - p->y;
-    float qz = e->pos.z - p->z;
-    float qx = e->pos.x - p->x;
-    d = qx * qx + qz * qz;
-    d *= 1.0f + (dx * qx + dy * qy + dz * qz);
+/* the lower, the better: near to him, and on the side away from his target. dx, dy, dz: from the target to him */
+static inline void RateBrazier(float &rating, Character *self, V4 *place, float dx, float dy, float dz) {
+    float to_y = self->pos.y - place->y;
+    float to_z = self->pos.z - place->z;
+    float to_x = self->pos.x - place->x;
+    rating = to_x * to_x + to_z * to_z;
+    rating *= 1.0f + (dx * to_x + dy * to_y + dz * to_z);
 }
-static inline V4 *Cur(BeowulfTacticalModule *o) { return o->brazier_place[o->brazier_index]->Position(); }
-static inline void Steer(BeowulfTacticalModule *o) {
-    V4 *goal = Cur(o);
-    V4 *aim = Cur(o);
-    SteeringHelper_set_goals(o->steering, aim, goal, 0);
-    o->steering->radius = 0.15f;
+static inline V4 *BrazierPlace(BeowulfTacticalModule *module) { return module->brazier_place[module->brazier_index]->Position(); }
+static inline void WalkToBrazier(BeowulfTacticalModule *module) {
+    V4 *goal = BrazierPlace(module);
+    V4 *look_at = BrazierPlace(module);
+    SteeringHelper_set_goals(module->steering, look_at, goal, 0);
+    module->steering->radius = 0.15f;
 }
-static inline void Hold(BeowulfTacticalModule *o) {
-    stop_moving__14SteeringHelperFv(o->steering);
-    o->steering->flags65.b6 = 1;
+static inline void StandStill(BeowulfTacticalModule *module) {
+    stop_moving__14SteeringHelperFv(module->steering);
+    module->steering->flags65.b6 = 1;
 }
-static inline M44 *Bone(Character *e, int k) {
+static inline M44 *BoneMatrix(Character *e, int k) {
     u8 i;
     if (e->anim.skeleton == 0) return &D_803a8578;
     i = e->anim.skeleton->bone_map[k];
     if (i >= e->anim.skeleton->bone_count) i = e->anim.skeleton->bone_map[0];
     return &e->anim.bone_matrices[i];
 }
-static inline void Pos(V4 *v, M44 *m) {
+static inline void BonePosition(V4 *v, M44 *m) {
     float z = m->m[2][3];
     float y = m->m[1][3];
     float x = m->m[0][3];
@@ -127,233 +148,238 @@ static inline struct Slot *Send(struct Ring *r, int type) {
     if (r->pending & type) Cancel(r, type);
     return Post(r, type);
 }
-static inline void Tell(BeowulfTacticalModule *o, int v) {
-    struct Slot *s = Send((struct Ring *)&o->manager->ring, 0x100000);
-    *(int *)&s->arg = v;
-    s->sender = 3;
+static inline void SendOrder(BeowulfTacticalModule *module, int order) {
+    struct Slot *s = Send((struct Ring *)&module->manager->ring, MSG_ORDER);
+    *(int *)&s->arg = order;
+    s->sender = POSITIONAL_AND_IDLE;
     s->flag = 1;
 }
 static inline short maxhp(Character *e) { return e->health.stats->max_health; } /* as most() in 8014aa84 */
-extern "C" void BeowulfTacticalModule_act(BeowulfTacticalModule *o) {
-    /* ORIGINAL READS UNSET VALUE: w is never written; stored as q.w (DOL stores an unset float; fix for PC port) */
+extern "C" void BeowulfTacticalModule_act(BeowulfTacticalModule *module) {
+    /* ORIGINAL READS UNSET VALUE: w is never written; stored as hand.w (DOL stores an unset float; fix for PC port) */
     float w;
-    if (!o->target) {
-        if (o->step != 0) {
-            o->step = 0;
-            o->host->loaded = 0;
+
+    /* nobody to fight, or no brazier in the level: an ordinary fighter */
+    if (!module->target) {
+        if (module->step != STEP_FIGHT) {
+            module->step = STEP_FIGHT;
+            module->host->loaded = 0;
         }
-        Tick(o);
+        StepOrdinary(module);
         return;
     }
-    if (!o->brazier_count && o->step > 2) {
-        o->step = 0;
-        o->host->loaded = 0;
+    if (!module->brazier_count && module->step > STEP_AXE_ATTACK) {
+        module->step = STEP_FIGHT;
+        module->host->loaded = 0;
     }
-    if (o->flagsbf.b0) {
-        char buf[4];
-        float d = Fireballs_FarthestDistanceSq(D_803c76ec + 0x9c8, o->host, o->target, buf);
-        if (d < 0.0f) {
-            o->flagsbf.b0 = 0;
-        } else if (d < 100.0f) {
-            o->flagsbf.b0 = 0;
-            Tactics_NotifyNearbyLeaders(&o->target->health, o->host, 36.0f);
+
+    /* a ball is under way: when it is within 10 m of the target, warn the others who stand within 6 m of him */
+    if (module->flagsbf.b0) {
+        char unread[4];
+        float dist_sq = Fireballs_FarthestDistanceSq(D_803c76ec + 0x9c8, module->host, module->target, unread);
+        if (dist_sq < 0.0f) {
+            module->flagsbf.b0 = 0;
+        } else if (dist_sq < 100.0f) {
+            module->flagsbf.b0 = 0;
+            Tactics_NotifyNearbyLeaders(&module->target->health, module->host, 36.0f);
         }
     }
-    switch (o->step) {
-    case 0:
-        if (o->brazier_count && o->host->health.hp < (maxhp(o->host) >> 1)) {
-            if (o->time > o->limit) {
-                if (o->flagsbf.b1) {
-                    o->step = 3;
+
+    switch (module->step) {
+    case STEP_FIGHT:
+        if (module->brazier_count && module->host->health.hp < (maxhp(module->host) >> 1)) {
+            if (module->time > module->limit) {
+                if (module->flagsbf.b1) {
+                    module->step = STEP_WANT_BRAZIER;
                 } else {
-                    o->step = 1;
+                    module->step = STEP_WANT_AXE_ATTACK;
                 }
             }
-        } else if (o->time >= o->limit) {
-            o->step = 1;
+        } else if (module->time >= module->limit) {
+            module->step = STEP_WANT_AXE_ATTACK;
         }
-    case 3:
-        Tick(o);
+    case STEP_WANT_BRAZIER:
+        StepOrdinary(module);
         break;
-    case 1:
-        Tick(o);
-        if (Gone(o->manager->owner) && o->host->health.dist_sq < 64.0f) {
-            Activities_StartPowerAttackRadialAxe(&o->host->activity);
-            o->time = 0.0f;
-            o->step = 2;
-            o->flagsbf.b1 = 1;
-        }
-        break;
-    case 2:
-        o->time = 0.0f;
-        if (Gone(o->manager->owner) || o->host->state30c.b0) {
-            o->step = 0;
+    case STEP_WANT_AXE_ATTACK:
+        StepOrdinary(module);
+        if (CanMoveAgain(module->manager->owner) && module->host->health.dist_sq < 64.0f) {
+            Activities_StartPowerAttackRadialAxe(&module->host->activity);
+            module->time = 0.0f;
+            module->step = STEP_AXE_ATTACK;
+            module->flagsbf.b1 = 1;
         }
         break;
-    case 4:
+    case STEP_AXE_ATTACK:
+        module->time = 0.0f;
+        if (CanMoveAgain(module->manager->owner) || module->host->state30c.b0) {
+            module->step = STEP_FIGHT;
+        }
+        break;
+    case STEP_CHOOSE_BRAZIER:
         {
-            Character *e;
-            TargetModule *x;
-            V4 *p;
+            Character *self;
+            TargetModule *navigator;
+            V4 *place;
             u8 i;
             float dx, dy, dz;
             float best;
-            o->brazier_index = 0;
-            x = o->navigator;
-            e = o->host;
-            dz = e->pos.z - x->target_pos.z;
-            dy = e->pos.y - x->target_pos.y;
-            dx = e->pos.x - x->target_pos.x;
-            p = o->brazier_place[0]->Position();
-            Score(best, o->host, p, dx, dy, dz);
-            for (i = 1; i < o->brazier_count; i ++) {
-                float d;
-                p = o->brazier_place[i]->Position();
-                Score(d, o->host, p, dx, dy, dz);
-                if (d < best) {
-                    best = d;
-                    o->brazier_index = i;
+            module->brazier_index = 0;
+            navigator = module->navigator;
+            self = module->host;
+            dz = self->pos.z - navigator->target_pos.z;
+            dy = self->pos.y - navigator->target_pos.y;
+            dx = self->pos.x - navigator->target_pos.x;
+            place = module->brazier_place[0]->Position();
+            RateBrazier(best, module->host, place, dx, dy, dz);
+            for (i = 1; i < module->brazier_count; i ++) {
+                float rating;
+                place = module->brazier_place[i]->Position();
+                RateBrazier(rating, module->host, place, dx, dy, dz);
+                if (rating < best) {
+                    best = rating;
+                    module->brazier_index = i;
                 }
             }
-            o->step = 5;
-            o->time = 0.0f;
-            Steer(o);
-            o->throw_count = 0;
+            module->step = STEP_WALK_TO_BRAZIER;
+            module->time = 0.0f;
+            WalkToBrazier(module);
+            module->throw_count = 0;
             break;
         }
-    case 6:
-        Steer(o);
-        o->step_time = 0.0f;
-        o->step = 5;
+    case STEP_NEXT_BALL:
+        WalkToBrazier(module);
+        module->step_time = 0.0f;
+        module->step = STEP_WALK_TO_BRAZIER;
         {
             int k = 0;
             struct Ring *r;
             struct Slot *s;
-            o->manager->flags128.b5 = 0;
-            r = (struct Ring *)&o->manager->ring;
-            if (r->pending & 0x100000) {
+            module->manager->flags128.b5 = 0;
+            r = (struct Ring *)&module->manager->ring;
+            if (r->pending & MSG_ORDER) {
                 for (; k < 10; k++) {
                     struct Slot *t = &r->slot[k];
-                    if (t->isfree == 0 && t->type == 0x100000) { t->isfree = 1; t->type = 1; t->flag = 0; r->live -= 1; break; }
+                    if (t->isfree == 0 && t->type == MSG_ORDER) { t->isfree = 1; t->type = 1; t->flag = 0; r->live -= 1; break; }
                 }
             }
-            s = Post(r, 0x100000);
+            s = Post(r, MSG_ORDER);
             *(int *)&s->arg = 1;
-            s->sender = 3;
+            s->sender = POSITIONAL_AND_IDLE;
             s->flag = 1;
         }
-    case 5:
+    case STEP_WALK_TO_BRAZIER:
         {
-            V4 *p = Cur(o);
-            float dz = o->host->pos.z - p->z;
-            float dx = o->host->pos.x - p->x;
-            if (dx * dx + dz * dz <= 0.040000003f) {
-                Tell(o, 0);
-                o->step = 7;
-                o->time = 0.0f;
-                o->steering->near_dist = 5.5f;
+            V4 *place = BrazierPlace(module);
+            float dz = module->host->pos.z - place->z;
+            float dx = module->host->pos.x - place->x;
+            if (dx * dx + dz * dz <= 0.040000003f) {            /* within 0.2 m */
+                SendOrder(module, 0);
+                module->step = STEP_AT_BRAZIER;
+                module->time = 0.0f;
+                module->steering->near_dist = 5.5f;
             }
-            Steer(o);
+            WalkToBrazier(module);
             break;
         }
-    case 7:
-        Steer(o);
-        o->step_time += o->manager->frame_time;
-        if (o->throw_count >= 4) {
-            Tell(o, 0);
-            o->step = 0;
-            o->time = 0.0f;
-            o->steering->near_dist = o->steering->owner->health.stats->outer_melee_dist;
+    case STEP_AT_BRAZIER:
+        WalkToBrazier(module);
+        module->step_time += module->manager->frame_time;
+        if (module->throw_count >= 4)       {         /* enough */
+            SendOrder(module, 0);
+            module->step = STEP_FIGHT;
+            module->time = 0.0f;
+            module->steering->near_dist = module->steering->owner->health.stats->outer_melee_dist;     /* OUTER_MELEE_DIST */
         } else {
-            if (Gone(o->manager->owner)) {
-                Tell(o, 1);
-                o->step = 8;
-                o->flagsbf.b1 = 0;
-                Activities_StartFireThrowTwoPart(&o->host->activity, o->brazier[o->brazier_index]);
-                TargetModule_mark_attack_started(o->navigator, 1);
-                o->step_time = 0.0f;
-                o->manager->flags128.b5 = 1;
+            if (CanMoveAgain(module->manager->owner)) {
+                SendOrder(module, 1);
+                module->step = STEP_TAKE_FIRE;
+                module->flagsbf.b1 = 0;
+                Activities_StartFireThrowTwoPart(&module->host->activity, module->brazier[module->brazier_index]);
+                TargetModule_mark_attack_started(module->navigator, 1);
+                module->step_time = 0.0f;
+                module->manager->flags128.b5 = 1;
             }
         }
         break;
-    case 8:
-        Hold(o);
+    case STEP_TAKE_FIRE:
+        StandStill(module);
         Hints_SetBossSituation(D_80448bc0, 1);
-        if (o->host->loaded != 0) {
-            o->step = 9;
-            o->step_time = 0.0f;
+        if (module->host->loaded != 0) {
+            module->step = STEP_HOLD_FIRE;
+            module->step_time = 0.0f;
         }
-        if (o->manager->owner->activity.data.flags.half.f2) {
+        if (module->manager->owner->activity.data.flags.half.f2) {
             Debug_Printf(D_802fb6c8.no_fire_ball);
-            o->step = 6;
+            module->step = STEP_NEXT_BALL;
         }
         break;
-    case 9:
+    case STEP_HOLD_FIRE:
         {
-            PowerState *c;
-            Character *e;
-            Hold(o);
-            o->step_time += o->manager->frame_time;
-            c = o->host->power;
-            if (c) {
-                PowerState_spend_power(c, c->power);
+            PowerState *power;
+            Character *self;
+            StandStill(module);
+            module->step_time += module->manager->frame_time;
+            power = module->host->power;
+            if (power) {
+                PowerState_spend_power(power, power->power);
             }
-            e = o->host;
-            if (e->state30c.b0) {
-                V4 q;
-                Pos(&q, Bone(o->host, 9));
-                q.w = w;
-                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->host);
-                o->step = 0xd;
-                o->host->loaded = 0;
+            self = module->host;
+            if (self->state30c.b0) {            /* he is hit */
+                V4 hand;
+                BonePosition(&hand, BoneMatrix(module->host, BONE_HAND));
+                hand.w = w;
+                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &hand, module->host);
+                module->step = STEP_DROPPED;
+                module->host->loaded = 0;
             }
-            if (o->manager->owner->activity.data.flags.half.f2) {
-                Activities_StartFireThrow(&o->host->activity, o->target);
-                o->step = 0xb;
+            if (module->manager->owner->activity.data.flags.half.f2) {
+                Activities_StartFireThrow(&module->host->activity, module->target);
+                module->step = STEP_THROW;
             }
             break;
         }
-    case 0xb:
+    case STEP_THROW:
         {
-            Character *e;
-            Hold(o);
-            e = o->host;
-            if (e->loaded == 0) {
-                o->flagsbf.b0 = 1;
-                o->step = 0xc;
+            Character *self;
+            StandStill(module);
+            self = module->host;
+            if (self->loaded == 0) {            /* the ball has left his hand */
+                module->flagsbf.b0 = 1;
+                module->step = STEP_THROWN;
                 Hints_SetBossSituation(D_80448bc0, 0);
-            } else if (e->state30c.b0) {
-                V4 q;
-                Pos(&q, Bone(o->host, 9));
-                q.w = w;
-                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->host);
-                o->step = 0xd;
-                o->host->loaded = 0;
+            } else if (self->state30c.b0) {     /* he is hit before it does */
+                V4 hand;
+                BonePosition(&hand, BoneMatrix(module->host, BONE_HAND));
+                hand.w = w;
+                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &hand, module->host);
+                module->step = STEP_DROPPED;
+                module->host->loaded = 0;
             }
-            if (o->manager->owner->activity.data.flags.half.f2) {
-                o->step = 6;
+            if (module->manager->owner->activity.data.flags.half.f2) {
+                module->step = STEP_NEXT_BALL;
             }
             break;
         }
-    case 0xc:
-        Hold(o);
-        if (o->manager->owner->activity.data.flags.half.f2) {
-            o->throw_count++;
-            o->step = 6;
+    case STEP_THROWN:
+        StandStill(module);
+        if (module->manager->owner->activity.data.flags.half.f2) {
+            module->throw_count++;
+            module->step = STEP_NEXT_BALL;
         }
         break;
-    case 0xd:
+    case STEP_DROPPED:
         {
-            CombatManager *m;
-            Hold(o);
+            CombatManager *manager;
+            StandStill(module);
             Hints_SetBossSituation(D_80448bc0, 0);
-            m = o->manager;
-            if (m->owner->activity.data.flags.half.f2) {
-                m->flags128.b5 = 0;
-                Tell(o, 0);
-            o->step = 0;
-                o->time = 0.0f;
-                o->steering->near_dist = o->steering->owner->health.stats->outer_melee_dist;
+            manager = module->manager;
+            if (manager->owner->activity.data.flags.half.f2) {
+                manager->flags128.b5 = 0;
+                SendOrder(module, 0);
+                module->step = STEP_FIGHT;
+                module->time = 0.0f;
+                module->steering->near_dist = module->steering->owner->health.stats->outer_melee_dist;     /* OUTER_MELEE_DIST */
             }
             break;
         }

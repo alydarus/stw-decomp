@@ -1,387 +1,264 @@
-/* 80143060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_read_notes */
+/* 80143060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_read_notes; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* The melee module reads its messages: what has happened to this fighter or his target decides whether he strikes now, waits again or
+ * plans anew. Messages: match/message_types.h; fields: match/melee_module.h (attack_timer is the wait before the next attack).
+ * "Mullered" (the game's own word, battle.txt) means hit several times in a row. */
 //CPP
-/* battle stats fields named from include/include/battlestats_generated.h (record reached through health +0x310) */
-/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
-/* health fields (character +0x310) named from include/include/health_generated.h */
-/* battle stats field names from include/include/battlestats_generated.h */
 #include "match/ctx.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/gc_types.h"
+#include "include/game_enums.h"
+#include "include/skeleton_generated.h"
+#include "match/melee_module.h"
+#include "match/message_ring.h"
+#include "match/message_types.h"
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned int u32;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-/* one message: who or what it is about, a value, its kind and who has read it */
-struct Message {
-    union { struct Character *who; u32 number; u8 on; } about;
-    int value;
-    u8 isFree;
-    u8 flag;
-    int type;
-    int readers;
+/* MeleeModule::state, by what 80142804 runs for it */
+enum {
+    MELEE_RING = 3,             /* waits for his next attack */
+    MELEE_SELECT = 7,           /* looks for an attack */
+    MELEE_ATTACK = 8,
+    MELEE_RECOVER = 10,         /* he has been hit; 80142ae0 */
+    MELEE_ATTACK_AT_ONCE = 16,  /* 80141f68 starts it */
+    MELEE_STATE_18 = 18         /* goes on to MELEE_SELECT */
 };
-/* ten messages in a ring; a message that every reader has seen is thrown away */
-struct MessageRing {
-    Message message[10];
-    int pending;
-    int wanted;
-    int reader;
-    s8 at;
-    u8 live;
-    s8 start;
-    int Wants(int type) {
-        type = wanted & type;
-        return type;
-    }
-    int WantsThis() { return Wants(message[at].type); }
-    Message *Find() {
-        u8 again;
-        do {
-            again = 0;
-            while (message[at].isFree) {
-                if (++at == 10) at = 0;
-                if (at == start) return 0;
-            }
-            {
-                Message *m = &message[at];
-                if (m->readers & reader) {
-                    again = 1;
-                    m->isFree = 1;
-                    m->type = 1;
-                    m->flag = 0;
-                    live--;
-                } else {
-                    m->readers |= reader;
-                    if (!WantsThis()) {
-                        again = 1;
-                        if (++at == 10) at = 0;
-                        if (at == start) return 0;
-                    }
-                }
-            }
-        } while (again);
-        return &message[at];
-    }
-    Message *First(int who) {
-        at = start;
-        reader = who;
-        return Find();
-    }
-    Message *Next() {
-        if (++at == 10) at = 0;
-        if (at == start) return 0;
-        return Find();
-    }
-};
-struct Stats {
-    char p0[0x5c];
-    s8 mullered_block_count;
-    char p5d[3];
-    s8 block_skill;
-    s8 totally_mullered_block_count;
-    char p62[4];
-    s8 dodge_skill;
-    char p67[0x77 - 0x67];
-    u8 : 4, uninterruptible_attacks : 2, : 2;
-    char p78;
-    Bits flags_79;
-    Bits flags_7a;
-};
-struct Skeleton { char p0[0x61c]; int battleTable; };
-struct Character {
-    char p0[0xc0];
-    void *power;
-    int type;
-    char pc8[0x188 - 0xc8];
-    Skeleton *skeleton;
-    char p18c[0x24c - 0x18c];
-    Bits activity;
-    Bits activity2;
-    char p24e[0x254 - 0x24e];
-    int activityId;
-    char p258[0x310 - 0x258];
-    Stats *stats;
-    char p314[0x334 - 0x314];
-    float time_since_clash;    /* counts while neither side of state30c.b0 / b1 is set (8009fc08) */
-    char p338[0x340 - 0x338];
-    s8 muller_count_a;
-    s8 muller_count_b;
-    s8 muller_count_c;
-    char p343[0x34c - 0x343];
-    int mode;
-    u8 retaliate_level;
-};
-struct CombatManager {
-    u8 active;
-    char p1[7];
-    MessageRing ring;
-    char pe0[0xfc - 0xe0];
-    Character *owner;
-    int char_class;
-    void *navigator;
-    void *steering;
-    char p10c[0x11c - 0x10c];
-    int melee_flag;
-    char p120[0x134 - 0x120];
-    int battle_mode_a;
-};
-struct TargetModule { char p0[0xac]; int attack; };
-struct ComboTable { char p0[0x48]; float range[10]; float impact_time[10]; };
-/* decides when a computer fighter strikes */
-struct MeleeModule {
-    char p0[0x1c];
-    int reader;
-    char p20[0x28 - 0x20];
-    CombatManager *manager;
-    Character *host;
-    TargetModule *navigator;
-    char p34[0x3c - 0x34];
-    Character *target;
-    char p40[4];
-    int state;
-    char p48[4];
-    float wait;
-    float replan_timer;
-    float aggression_timer;
-    char p58[0x60 - 0x58];
-    int unread_60;    /* set to 0 here and in 80142f44, never read (searched 80141be4 .. 80146000) */
-    Bits flags64;
-    Bits flags65;
-    char p66[0x6c - 0x66];
-    u8 bash_octant;
-    u8 blocked;
-    u8 blockLimit;
-    char p6f[0x78 - 0x6f];
-    u8 select_state;
-    Bits flags79;
-    u8 walk_pos;
-    u8 chosen_attack;
-    int walk_dir;
-    float best_score;
-    float attack_range;
-    float attack_impact_time;
-    char p8c[4];
-    int launched_attack;
-};
+enum { SELECT_LAUNCH = 3 };     /* MeleeModule::select_state: the attack is chosen */
+enum { MELEE_ATTACKER = 1 };    /* CombatManager::melee_flag */
+
 struct GamePause { u8 paused; u8 x1; };    /* 800e80c8 */
 extern "C" {
 extern GamePause sda_m7068;
 s8 sda_m6f19;
 u8 sda_m6f1a;
-extern char sda_m6630;
+extern char sda_m6630;                  /* the random numbers */
 float Rng_float(char *);
 void MeleeModule_set_state(MeleeModule *, int);
 void MeleeModule_choose_state(MeleeModule *);
 u8 attacker_in_front_of(Character *, Character *, float);
-ComboTable *AttackTable_get(Character *);
+AIAttackTable *AttackTable_get(Character *);
 void SteeringHelper_look_at(void *, Character *, float);
 void TargetModule_suspend(void *);
-void MeleeModule_read_notes(MeleeModule *a);
+void MeleeModule_read_notes(MeleeModule *module);
 }
 static inline u8 IsPaused() {
     u8 on = 0;
     if (sda_m7068.x1 != 0 || sda_m7068.paused != 0) on = 1;
     return on;
 }
-static inline void StopCombo(MeleeModule *a) {
-    if (a->select_state) {
-        a->walk_pos = 0;
-        a->chosen_attack = 0;
-        a->flags79.b4 = 0;
-        a->best_score = 1e30f;
-        a->select_state = 0;
-        a->walk_dir = 0;
+/* forget the attack that was being chosen */
+static inline void StopSelecting(MeleeModule *module) {
+    if (module->select_state) {
+        module->walk_pos = 0;
+        module->chosen_attack = 0;
+        module->flags79.b4 = 0;
+        module->best_score = 1e30f;
+        module->select_state = 0;
+        module->walk_dir = 0;
     }
 }
-static inline u8 IsWornDown(Character *f) {
-    u8 worn;
-    if (f->muller_count_a >= f->stats->mullered_block_count || f->muller_count_b >= f->stats->totally_mullered_block_count) worn = 1;
-    else worn = 0;
-    return worn;
+static inline u8 IsMullered(Character *c) {
+    u8 is;
+    if (c->health.muller_count_a >= c->health.stats->mullered_block_count || c->health.muller_count_b >= c->health.stats->totally_mullered_block_count) is = 1;
+    else is = 0;
+    return is;
 }
-/* a chance part of the wait */
-static inline void SetWait(MeleeModule *a) {
+/* the wait before the next attack: ATTACK_INTERVAL_TIME times 0 to 0.5. A target that nobody fights with counts as an interval of 1 s */
+static inline void SetShortWait(MeleeModule *module) {
     float least = 0.0f;
-    float span;
-    span = 0.1f * (float)a->host->retaliate_level;
-    if (a->target && a->target->time_since_clash > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
-    a->wait = 0.5f * (span * Rng_float(&sda_m6630)) + least;
+    float interval;
+    interval = 0.1f * (float)module->base.host->health.retaliate_level;
+    if (module->base.target && module->base.target->health.time_since_clash > 0.1f * (float)module->base.target->health.retaliate_level) interval = 1.0f;
+    module->attack_timer = 0.5f * (interval * Rng_float(&sda_m6630)) + least;
 }
-/* the same, and a fixed part on top */
-static inline void SetLongWait(MeleeModule *a) {
+/* the same, times 0.5 to 1 */
+static inline void SetLongWait(MeleeModule *module) {
     float least = 0.0f;
-    float span;
-    span = 0.1f * (float)a->host->retaliate_level;
-    if (a->target && a->target->time_since_clash > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
-    a->wait = 0.5f * (span * Rng_float(&sda_m6630)) + least;
-    a->wait = 0.5f * span + a->wait;
+    float interval;
+    interval = 0.1f * (float)module->base.host->health.retaliate_level;
+    if (module->base.target && module->base.target->health.time_since_clash > 0.1f * (float)module->base.target->health.retaliate_level) interval = 1.0f;
+    module->attack_timer = 0.5f * (interval * Rng_float(&sda_m6630)) + least;
+    module->attack_timer = 0.5f * interval + module->attack_timer;
 }
-static inline int IdOf(const CombatManager *s) { return s->char_class; }
-static inline int Mode(const Character *f) { return f->mode; }
-static inline s8 HitsToBlock(Character *f) {
-    s8 n;
-    if (f->mode == 5) n = 5;
-    else n = f->stats->block_skill;
-    return n;
+static inline int TypeOf(const CombatManager *manager) { return manager->char_class; }
+static inline int BattleModeOf(const Character *c) { return c->health.mode; }
+/* a DAMAGE_MAGNET is worse at both */
+static inline s8 BlockSkill(Character *c) {
+    s8 skill;
+    if (c->health.mode == BM_DAMAGE_MAGNET) skill = 5;
+    else skill = c->health.stats->block_skill;
+    return skill;
 }
-static inline s8 HitsToDodge(Character *f) {
-    s8 n;
-    if (Mode(f) == 5) n = 5;
-    else n = f->stats->dodge_skill;
-    return n;
+static inline s8 DodgeSkill(Character *c) {
+    s8 skill;
+    if (BattleModeOf(c) == BM_DAMAGE_MAGNET) skill = 5;
+    else skill = *(s8 *)&c->health.stats->dodge_skill;      /* read with a sign here, extsb */
+    return skill;
 }
-/* reads the messages for this fighter and acts on them */
-void MeleeModule_read_notes(MeleeModule *a) {
-    Message *m;
-    for (m = a->manager->ring.First(1 << a->reader); m != 0; m = a->manager->ring.Next()) {
-        switch (m->type) {
-        case 3:
+void MeleeModule_read_notes(MeleeModule *module) {
+    MsgSlot *message;
+    for (message = MsgRing_First(&module->base.manager->ring, 1 << module->base.module_index); message != 0; message = MsgRing_Next(&module->base.manager->ring)) {
+        switch (message->type) {
+        case 3:                 /* the DOL has this empty case; no message has two bits */
             break;
-        case 2:
-            if (a->target != m->about.who) {
-                a->target = m->about.who;
-                StopCombo(a);
-                a->launched_attack = 0;
-                a->flags64.b3 = 0;
-                a->wait = 0.0f;
-                a->replan_timer = 0.0f;
-                MeleeModule_choose_state(a);
+
+        case MSG_NEW_TARGET:
+            if (module->base.target != message->arg.sender) {
+                module->base.target = message->arg.sender;
+                StopSelecting(module);
+                module->launched_attack = 0;
+                module->flags64.b3 = 0;
+                module->attack_timer = 0.0f;
+                module->replan_timer = 0.0f;
+                MeleeModule_choose_state(module);
             }
             break;
-        case 4:
-            if (a->target && a->target == m->about.who && m->value <= 2) {
-                Character *f = a->host;
-                if (IsWornDown(f)) {
-                    if (a->flags64.b0 && !attacker_in_front_of(f, a->target, 0.0f)) {
-                        if (a->blocked >= a->blockLimit) MeleeModule_set_state(a, 0x10);
+
+        case MSG_WAS_HIT:       /* by a blow of his own target */
+            if (module->base.target && module->base.target == message->arg.sender && message->arg2.kind <= 2) {
+                Character *self = module->base.host;
+                if (IsMullered(self)) {
+                    /* flags64.b0: a Gigantes warrior, Ares or Beowulf answers a blow from behind; b1: the Gigantes warrior alone (80141be4) */
+                    if (module->flags64.b0 && !attacker_in_front_of(self, module->base.target, 0.0f)) {
+                        if (module->blocked >= module->block_limit) MeleeModule_set_state(module, MELEE_ATTACK_AT_ONCE);
                         else {
-                            a->blocked++;
-                            MeleeModule_set_state(a, 10);
+                            module->blocked++;
+                            MeleeModule_set_state(module, MELEE_RECOVER);
                         }
-                    } else if (a->flags64.b1 && (a->host->muller_count_b >= a->host->stats->totally_mullered_block_count || Rng_float(&sda_m6630) < 0.333f)) {
-                        MeleeModule_set_state(a, 0x12);
+                    } else if (module->flags64.b1 && (module->base.host->health.muller_count_b >= module->base.host->health.stats->totally_mullered_block_count || Rng_float(&sda_m6630) < 0.333f)) {
+                        MeleeModule_set_state(module, MELEE_STATE_18);
                     } else {
-                        MeleeModule_set_state(a, 10);
+                        MeleeModule_set_state(module, MELEE_RECOVER);
                     }
                 } else {
-                    MeleeModule_set_state(a, 10);
+                    MeleeModule_set_state(module, MELEE_RECOVER);
                 }
             }
             break;
-        case 0x100:
-            if (a->target && m->value == IdOf(a->manager) && a->manager->melee_flag == 1) {
-                int n = m->about.number;
-                if (n != 0) {
-                    ComboTable *t;
-                    StopCombo(a);
-                    a->launched_attack = 0;
-                    a->best_score = 0.0f;
-                    a->chosen_attack = n - 0x31;
-                    a->flags79.b3 = 1;
-                    a->flags79.b4 = 1;
-                    t = AttackTable_get(a->host);
-                    a->attack_range = t->range[a->chosen_attack];
-                    a->attack_impact_time = t->impact_time[a->chosen_attack];
-                    a->select_state = 3;
-                    MeleeModule_set_state(a, 7);
+
+        case MSG_DODGED:        /* he has dodged; answer with the attack that is named, if any */
+            if (module->base.target && message->arg2.kind == TypeOf(module->base.manager) && module->base.manager->melee_flag == MELEE_ATTACKER) {
+                int clip = message->arg.value;
+                if (clip != 0) {
+                    AIAttackTable *attacks;
+                    StopSelecting(module);
+                    module->launched_attack = 0;
+                    module->best_score = 0.0f;
+                    module->chosen_attack = clip - ANIM_ATTACK1;
+                    module->flags79.b3 = 1;
+                    module->flags79.b4 = 1;
+                    attacks = AttackTable_get(module->base.host);
+                    module->attack_range = attacks->range[module->chosen_attack];
+                    module->attack_impact_time = attacks->impact_time[module->chosen_attack];
+                    module->select_state = SELECT_LAUNCH;
+                    MeleeModule_set_state(module, MELEE_SELECT);
                 } else {
-                    StopCombo(a);
-                    a->launched_attack = 0;
-                    MeleeModule_set_state(a, 3);
+                    StopSelecting(module);
+                    module->launched_attack = 0;
+                    MeleeModule_set_state(module, MELEE_RING);
                 }
             }
             break;
-        case 0x800:
-            if (a->target && m->about.number != 5 && !*(u8 *)&m->value) {
-                SetLongWait(a);
-                if (m->about.number == 0x13) a->wait += 2.5f;
+
+        case MSG_OWN_BLOW:      /* another module has started an attack: wait again */
+            if (module->base.target && (u32)message->arg.value != STARTED_BY_MELEE && !message->arg2.on) {
+                SetLongWait(module);
+                if ((u32)message->arg.value == STARTED_BY_POWER_SPECIAL) module->attack_timer += 2.5f;
             }
             break;
-        case 0x2000:
-            a->unread_60 = 0;
-            if (a->manager->melee_flag == 1) {
-                int k = a->manager->battle_mode_a;
-                if (k == 1 || k == 2) {
-                    a->wait = 0.0f;
-                } else if (m->about.on || !a->host->stats->flags_7a.b3) {
-                    SetWait(a);
+
+        case MSG_ROLE:          /* he got or lost his turn in the melee */
+            module->unread_60 = 0;
+            if (module->base.manager->melee_flag == MELEE_ATTACKER) {
+                int mode = module->base.manager->battle_mode_a;
+                if (mode == 1 || mode == 2) {
+                    module->attack_timer = 0.0f;
+                } else if (message->arg.on || !module->base.host->health.stats->flags7a.b3) {       /* not ATTACK_IMMEDIATELY */
+                    SetShortWait(module);
                 } else {
-                    a->wait = 0.0f;
+                    module->attack_timer = 0.0f;
                 }
             } else {
-                a->navigator->attack = 0x184;
-                StopCombo(a);
-                a->launched_attack = 0;
-                a->wait = 0.0f;
+                module->base.navigator->attack = 0x184;         /* number of clips: none */
+                StopSelecting(module);
+                module->launched_attack = 0;
+                module->attack_timer = 0.0f;
             }
-            MeleeModule_choose_state(a);
+            MeleeModule_choose_state(module);
             break;
-        case 0x20000:
-            MeleeModule_choose_state(a);
+
+        case MSG_SCRIPT_OVERRIDE:
+            MeleeModule_choose_state(module);
             break;
-        case 0x80000: {
-            u8 b = 0;
-            Stats *s = a->host->stats;
-            if (s->flags_79.b7 || s->flags_7a.b0) b = 1;
-            if (b) {
-                a->flags64.b6 = *(u8 *)&m->value;
-                a->bash_octant = m->about.number;
+
+        case MSG_OCTANT: {      /* only for those who can bash or kick */
+            u8 can = 0;
+            BattleStats *stats = module->base.host->health.stats;
+            if (stats->flags79.b7 || stats->flags7a.b0) can = 1;
+            if (can) {
+                module->flags64.b6 = message->arg2.on;
+                module->bash_octant = message->arg.value;
             }
             break;
         }
-        case 0x40000:
-            if (a->manager->melee_flag == 1) a->aggression_timer = 1.0f;
-            if (*(u8 *)&m->value || (a->target && a->target->time_since_clash > 2.0f * (0.1f * (float)a->target->retaliate_level))) a->wait = 0.0f;
+
+        case MSG_ATTACK_ALLOWED:        /* everybody may step in; at once, or if the target has had no fight for two of its intervals */
+            if (module->base.manager->melee_flag == MELEE_ATTACKER) module->aggression_timer = 1.0f;
+            if (message->arg2.on || (module->base.target && module->base.target->health.time_since_clash > 2.0f * (0.1f * (float)module->base.target->health.retaliate_level))) module->attack_timer = 0.0f;
             break;
-        case 8:
-            switch (m->value) {
-            case 3:
+
+        case MSG_ATTACK_AT_ME:
+            switch (message->arg2.kind) {
+            case NOTE_NEARBY_SHIELD_BASH:
                 if (!sda_m6f19) {
                     sda_m6f1a = 1;
                     sda_m6f19 = 1;
                 }
-                if (sda_m6f1a) {
-                    Character *t = a->target;
-                    if (t == m->about.who && t->activityId == 0x21 && a->manager->melee_flag == 1) {
-                        SetLongWait(a);
-                        if (a->state == 7 || a->state == 8) MeleeModule_set_state(a, 3);
+                if (sda_m6f1a) {                    /* always 1: keep away while the target bashes */
+                    Character *target = module->base.target;
+                    if (target == message->arg.sender && target->activity.data.id == ACTIVITY_SHIELD_BASH && module->base.manager->melee_flag == MELEE_ATTACKER) {
+                        SetLongWait(module);
+                        if (module->state == MELEE_SELECT || module->state == MELEE_ATTACK) MeleeModule_set_state(module, MELEE_RING);
                     }
                 }
-            case 0:
+            case NOTE_SWEEP_ATTACK:
             case 1:
-            case 2: {
-                Character *f = a->host;
-                if ((HitsToBlock(f) == 0 && HitsToDodge(f) == 0) || f->stats->uninterruptible_attacks) {
-                    Stats *s = f->stats;
-                    if ((IsWornDown(f) || f->muller_count_c > s->totally_mullered_block_count) && a->manager->melee_flag == 1) {
-                        if (f->activityId == 0x3d) {
-                            f->activity.b1 = 1;
-                            f->activity.b4 = 1;
-                            f->activity2.b3 = 1;
+            case NOTE_ATTACK: {
+                Character *self = module->base.host;
+                /* who neither blocks nor dodges, or cannot be interrupted, strikes back after enough hits, even out of his stagger */
+                if ((BlockSkill(self) == 0 && DodgeSkill(self) == 0) || (WHOLE_BYTE(self->health.stats->flags77) >> 2 & 3)) {      /* UNINTERRUPTIBLE_ATTACKS */
+                    BattleStats *stats = self->health.stats;
+                    if ((IsMullered(self) || self->health.muller_count_c > stats->totally_mullered_block_count) && module->base.manager->melee_flag == MELEE_ATTACKER) {
+                        if (self->activity.data.id == ACTIVITY_IMPACT_ANIM) {
+                            self->activity.data.flags.byte.hi.b1 = 1;
+                            self->activity.data.flags.byte.hi.b4 = 1;
+                            self->activity.data.flags.byte.lo.b3 = 1;
                         }
-                        a->wait = 0.0f;
-                        a->aggression_timer = 1.0f;
-                        a->flags65.b2 = 1;
-                        MeleeModule_set_state(a, 0x10);
+                        module->attack_timer = 0.0f;
+                        module->aggression_timer = 1.0f;
+                        module->flags65.b2 = 1;
+                        MeleeModule_set_state(module, MELEE_ATTACK_AT_ONCE);
                     }
                 }
-                if (a->flags64.b2 && (m->about.who)->type == 0 && (m->value == 2 || m->value == 0) && (m->about.who)->skeleton->battleTable == 0x53) {
-                    if (!a->flags65.b2) {
-                        a->wait -= 0.25f * (0.1f * (float)a->host->retaliate_level);
-                        if (a->wait <= 0.0f) {
-                            MeleeModule_set_state(a, 0x10);
-                            a->flags65.b2 = IsWornDown(a->host);
+                /* HAMMER_SAVVY (flags64.b2, 80141be4): he attacks into the slow swings of the hero's axe; each one shortens his wait by a quarter of the interval */
+                if (module->flags64.b2 && message->arg.sender->char_type == CT_THE_SPARTAN && (message->arg2.kind == NOTE_ATTACK || message->arg2.kind == NOTE_SWEEP_ATTACK) && message->arg.sender->anim.skeleton->battle_table == CT_THE_SPARTAN_USING_AXE) {
+                    if (!module->flags65.b2) {
+                        module->attack_timer -= 0.25f * (0.1f * (float)module->base.host->health.retaliate_level);
+                        if (module->attack_timer <= 0.0f) {
+                            MeleeModule_set_state(module, MELEE_ATTACK_AT_ONCE);
+                            module->flags65.b2 = IsMullered(module->base.host);
                         }
                     } else {
-                        a->wait = 0.0f;
+                        module->attack_timer = 0.0f;
                     }
                 }
-                if (m->value == 0 && a->host->type == 0x24) {
-                    CombatManager *w = a->manager;
-                    Character *id = m->about.who;
-                    if (w->active && w->owner->power == 0) {
+                /* a berserker turns to the one who sweeps */
+                if (message->arg2.kind == NOTE_SWEEP_ATTACK && module->base.host->char_type == CT_BARBARIAN_BERSERKER) {
+                    CombatManager *manager = module->base.manager;
+                    Character *attacker = message->arg.sender;
+                    if (manager->active && manager->owner->power == 0) {
                         if (!IsPaused()) {
-                            SteeringHelper_look_at(w->steering, id, 1.0f);
-                            TargetModule_suspend(w->navigator);
+                            SteeringHelper_look_at(manager->steering, attacker, 1.0f);
+                            TargetModule_suspend(manager->navigator);
                         }
                     }
                 }
@@ -389,22 +266,10 @@ void MeleeModule_read_notes(MeleeModule *a) {
             }
             }
             break;
-        case 0x2000000:
-            MeleeModule_choose_state(a);
+
+        case MSG_TOTALLY_MULLERED:
+            MeleeModule_choose_state(module);
             break;
         }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Stats, AT(Stats, mullered_block_count, Shared_BattleStats, mullered_block_count) && AT(Stats, block_skill, Shared_BattleStats, block_skill) && AT(Stats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) &&
-    AT(Stats, dodge_skill, Shared_BattleStats, dodge_skill) && AFTER(Stats, p67, Shared_BattleStats, flags77) && AT(Stats, p78, Shared_BattleStats, flags78) &&
-    AT(Stats, flags_79, Shared_BattleStats, flags79) && AT(Stats, flags_7a, Shared_BattleStats, flags7a));
-SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Character, type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, activity, Shared_Character, activity) &&
-    AT(Character, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Character, activityId, Shared_Character, activity.data.id) && AT(Character, stats, Shared_Character, health.stats) &&
-    AT(Character, time_since_clash, Shared_Character, health.time_since_clash) && AT(Character, muller_count_a, Shared_Character, health.muller_count_a) && AT(Character, muller_count_b, Shared_Character, health.muller_count_b) &&
-    AT(Character, muller_count_c, Shared_Character, health.muller_count_c) && AT(Character, mode, Shared_Character, health.mode) && AT(Character, retaliate_level, Shared_Character, health.retaliate_level));
-SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner) &&
-    AT(CombatManager, char_class, Shared_CombatManager, char_class) && AT(CombatManager, navigator, Shared_CombatManager, navigator) && AT(CombatManager, steering, Shared_CombatManager, steering) &&
-    AT(CombatManager, melee_flag, Shared_CombatManager, melee_flag) && AT(CombatManager, battle_mode_a, Shared_CombatManager, battle_mode_a));

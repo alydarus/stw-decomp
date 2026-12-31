@@ -1,9 +1,14 @@
-/* 80025334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act20_Attack_StartLinkedAnim */
+/* 80025334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act20_Attack_StartLinkedAnim; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* The blow has just touched something: four types go on at once with the next part of the same attack, without waiting for the end of the
+ * clip (80025e28 does it at the end, for others). */
 /* Field names: attack_speed (battlestats_generated.h); character_generated.h; kills, hit_count, blocked (80026250). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "include/anim_ids.h"
+#include "include/game_enums.h"
+enum { NO_NEXT_CLIP = 0x184, PHASE_WIND_UP = 2 };       /* phases: docs/systems/activities.md, 3.2 */
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -26,43 +31,44 @@ static inline void Play(Character *u, int anim, f32 speed, bool loop) {
     }
     MatrixBlock_StartClip(&u->anim, &u->anim);
 }
-extern "C" void Act20_Attack_StartLinkedAnim(O *o) {
-    if (o->target && o->target->flags233.b1) return;
-    Character *u = o->base.owner;
-    int character = u->char_type;
-    int anim = u->anim.clip_id;
-    /* the animation that follows this one for characters with linked attacks, 388 = none */
-    int next = 388;
-    if (character == 7) {
-        if (anim == 76) next = 56;
-        if (anim == 50) next = 57;
+extern "C" void Act20_Attack_StartLinkedAnim(O *attack) {
+    if (attack->target && attack->target->flags233.b1) return;        /* the target is dead */
+    Character *self = attack->base.owner;
+    int type = self->char_type;
+    int clip = self->anim.clip_id;
+    int next = NO_NEXT_CLIP;
+    if (type == CT_PRAE_ASSASSIN) {
+        if (clip == ANIM_ATTACK1_PART_B) next = ANIM_ATTACK8;
+        if (clip == ANIM_ATTACK2) next = ANIM_ATTACK9;
     }
-    if (character == 56) {
-        if (anim == 49) next = 76;
-        if (anim == 76) next = 85;
-        if (anim == 85) next = 94;
+    if (type == CT_NEMESIS) {
+        if (clip == ANIM_ATTACK1) next = ANIM_ATTACK1_PART_B;
+        if (clip == ANIM_ATTACK1_PART_B) next = ANIM_ATTACK1_PART_C;
+        if (clip == ANIM_ATTACK1_PART_C) next = ANIM_ATTACK1_PART_D;
     }
-    if (character == 16) {
-        if (anim == 51) next = 78;
+    if (type == CT_CRASSUS) {
+        if (clip == ANIM_ATTACK3) next = ANIM_ATTACK3_PART_B;
     }
-    if (character == 36) {
-        if (anim == 49) next = 76;
-        if (anim == 76) next = 85;
-        if (anim == 85) next = 94;
-        if (anim == 52) next = 79;
-        if (anim == 79) next = 88;
-        if (anim == 88) next = 95;
-        if (anim == 55) next = 82;
-        if (anim == 82) next = 91;
-        if (anim == 91) next = 96;
+    if (type == CT_BARBARIAN_BERSERKER) {
+        if (clip == ANIM_ATTACK1) next = ANIM_ATTACK1_PART_B;
+        if (clip == ANIM_ATTACK1_PART_B) next = ANIM_ATTACK1_PART_C;
+        if (clip == ANIM_ATTACK1_PART_C) next = ANIM_ATTACK1_PART_D;
+        if (clip == ANIM_ATTACK4) next = ANIM_ATTACK4_PART_B;
+        if (clip == ANIM_ATTACK4_PART_B) next = ANIM_ATTACK4_PART_C;
+        if (clip == ANIM_ATTACK4_PART_C) next = ANIM_ATTACK4_PART_D;
+        if (clip == ANIM_ATTACK7) next = ANIM_ATTACK7_PART_B;
+        if (clip == ANIM_ATTACK7_PART_B) next = ANIM_ATTACK7_PART_C;
+        if (clip == ANIM_ATTACK7_PART_C) next = ANIM_ATTACK7_PART_D;
     }
-    if (next != 388) {
-        Play(u, next, u->health.stats->attack_speed, false);
-        o->base.flags.half.f6 = 2;
-        o->flags70.b0 = 0;
-        o->unread_6c = 0;
-        o->hit_count = 0;
-        o->blocked = 0;
-        o->kills = 0;
+
+    /* the next blow begins, with an empty list of hits */
+    if (next != NO_NEXT_CLIP) {
+        Play(self, next, self->health.stats->attack_speed, false);
+        attack->base.flags.half.f6 = PHASE_WIND_UP;
+        attack->flags70.b0 = 0;
+        attack->unread_6c = 0;
+        attack->hit_count = 0;
+        attack->blocked = 0;
+        attack->kills = 0;
     }
 }
