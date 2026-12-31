@@ -2,7 +2,9 @@
 //CPP
 #include "match/ctx.h"
 
-
+/* The tactical module of the bosses that can have a goal, an entity to walk to (Crassus, the power users): what it does in one frame.
+ * Without a goal it fights like the assassin (80139788) with a dodge or a roll between. With one it holds the other modules back and walks there. */
+#include "match/message_types.h"
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb6c8
@@ -15,7 +17,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 #define MSG "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"
-struct Body { char p[0xfc]; struct Character *owner; char p100[0x118 - 0x100]; float frame_time; };
+struct Manager { char p[0xfc]; struct Character *owner; char p100[0x118 - 0x100]; float frame_time; };
 struct Place { char p0[0x54]; float target_pos_x, target_pos_y, target_pos_z; };
 extern "C" u8 Path_Update(void *, V4 *, float);
 struct Mover {
@@ -25,7 +27,7 @@ struct Mover {
 struct Order { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
 struct GoalTacticalModule {
     virtual void s0(); virtual void s1(); virtual u8 ready(); virtual void *pick(); virtual u8 alive();
-    char p4[0x28 - 4]; Body *manager; Character *host; Place *navigator; Mover *steering; char p38[4]; Character *target; char p40[0x74 - 0x40]; float move_timer; char p78[4];
+    char p4[0x28 - 4]; Manager *manager; Character *host; Place *navigator; Mover *steering; char p38[4]; Character *target; char p40[0x74 - 0x40]; float move_timer; char p78[4];
     u8 r7c : 2; u8 b20 : 1; u8 r7cb : 5; char p7d[0x8c - 0x7d]; float delay; float max_delay; u8 r94 : 7; u8 b01 : 1; char p95[3];
     V4 goal_pos; int state; float timer; Order *goal; float roll_timer; float goal_radius; char pbc[2]; u8 c80 : 1; u8 c40 : 1;
     void Update();
@@ -48,7 +50,8 @@ typedef struct { int a, b; } RandomState;
 extern RandomState sda_m6630;
 static inline int RoundToInt(float q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline float WrapAngle(float v, float p) { return v - p * (float)RoundToInt(v / p); }
-static inline u8 IsBusy(Body *p) {
+/* his activity lets another one start */
+static inline u8 IsFree(Manager *p) {
     u8 r = 1;
     if (!p->owner->activity.data.flags.half.f2) { if (!p->owner->activity.data.flags.half.f1) r = 0; }
     return r;
@@ -87,123 +90,130 @@ static inline void SetGoal(Mover *x, V4 *p) {
         }
     }
 }
-/* one step of a soldier that follows an order: picks, walks, turns and reports through the message ring */
-extern "C" void GoalTacticalModule_act(GoalTacticalModule *o) {
-    char *c;
-    if (o->target == 0) return;
-    TacticalModule_probe_path(o);
-    if (o->state >= 5 && o->goal && !o->alive()) {
-        o->goal = 0;
-        GoalTacticalModule_set_state(o, 0);
-        o->timer = 0.5f;
+/* state; the same names as in 8013da44 */
+enum AiState {
+    GOAL_BEGIN_FIGHT, GOAL_FIGHT, GOAL_DODGE, GOAL_ROLL_AROUND, GOAL_ROLLED, GOAL_WALK, GOAL_BEGIN_WALK, GOAL_FIND_PATH,
+    GOAL_FIGHTING_ON_WAY, GOAL_FIGHT_ON_WAY
+};
+enum { POSITIONAL_ONLY = 1, POSITIONAL_AND_IDLE = 3 };      /* arg2 of MSG_ORDER */
+extern "C" void GoalTacticalModule_act(GoalTacticalModule *module) {
+    char *manager;
+    if (module->target == 0) return;
+    TacticalModule_probe_path(module);
+    /* the goal is gone: fight again */
+    if (module->state >= GOAL_WALK && module->goal && !module->alive()) {
+        module->goal = 0;
+        GoalTacticalModule_set_state(module, GOAL_BEGIN_FIGHT);
+        module->timer = 0.5f;
     }
-    switch (o->state) {
-    case 0:
-        c = (char *)o->manager;
+    switch (module->state) {
+    case GOAL_BEGIN_FIGHT:
+        manager = (char *)module->manager;
         { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-        POST(c, 0x100000, s1)
+        POST(manager, MSG_ORDER, s1)
         *(int *)&s->arg = 0;
-        s->sender = 3;
+        s->sender = POSITIONAL_AND_IDLE;
         s->flag = 1;
         }
-        o->steering->near_dist = *(float *)((int *)o->steering->owner->health.stats);
-        GoalTacticalModule_set_state(o, 1);
-    case 1:
-        AssassinTacticalModule_act(o);
+        module->steering->near_dist = *(float *)((int *)module->steering->owner->health.stats);     /* OUTER_MELEE_DIST */
+        GoalTacticalModule_set_state(module, GOAL_FIGHT);
+    case GOAL_FIGHT:
+        AssassinTacticalModule_act(module);
         break;
-    case 2:
-        if (IsBusy(o->manager)) {
-            if (o->host->health.dist_sq < 36.0f) AssassinTacticalModule_dodge(o, 3, o->b01);
-            GoalTacticalModule_set_state(o, 1);
+    case GOAL_DODGE:
+        if (IsFree(module->manager)) {
+            if (module->host->health.dist_sq < 36.0f) AssassinTacticalModule_dodge(module, 3, module->b01);
+            GoalTacticalModule_set_state(module, GOAL_FIGHT);
         }
         break;
-    case 3:
-        if (IsBusy(o->manager)) {
-            Character *a = o->host;
-            if (a->health.dist_sq <= 16.0f) {
-                float d = WrapAngle((float)atan2(a->pos.x - o->navigator->target_pos_x, a->pos.z - o->navigator->target_pos_z) - o->target->yaw, 6.2831855f);
-                if (d < 0.0f) AssassinTacticalModule_roll_around_any_side(o, 0, 3.1415927f + d);
-                else AssassinTacticalModule_roll_around_any_side(o, 1, 3.1415927f - d);
-                o->roll_timer = 1.5f;
-                o->delay = o->max_delay * Rng_float(&sda_m6630);
-                GoalTacticalModule_set_state(o, 4);
+    case GOAL_ROLL_AROUND:
+        if (IsFree(module->manager)) {
+            Character *self = module->host;
+            if (self->health.dist_sq <= 16.0f) {
+                /* within 4 m: roll to the back of the target, on the shorter side */
+                float side = WrapAngle((float)atan2(self->pos.x - module->navigator->target_pos_x, self->pos.z - module->navigator->target_pos_z) - module->target->yaw, 6.2831855f);
+                if (side < 0.0f) AssassinTacticalModule_roll_around_any_side(module, 0, 3.1415927f + side);
+                else AssassinTacticalModule_roll_around_any_side(module, 1, 3.1415927f - side);
+                module->roll_timer = 1.5f;
+                module->delay = module->max_delay * Rng_float(&sda_m6630);
+                GoalTacticalModule_set_state(module, GOAL_ROLLED);
             } else {
-                SteeringHelper_set_goals(o->steering, &o->navigator->target_pos_x, &o->navigator->target_pos_x, 0);
-                o->steering->radius = 0.75f * o->goal_radius;
-                o->steering->step_length = 2.0f;
-                o->move_timer = 0.0f;
-                o->b20 = 1;
+                SteeringHelper_set_goals(module->steering, &module->navigator->target_pos_x, &module->navigator->target_pos_x, 0);
+                module->steering->radius = 0.75f * module->goal_radius;
+                module->steering->step_length = 2.0f;
+                module->move_timer = 0.0f;
+                module->b20 = 1;
             }
         }
         break;
-    case 4:
-        c = (char *)o->manager;
-        if (IsBusy(o->manager)) {
+    case GOAL_ROLLED:
+        manager = (char *)module->manager;
+        if (IsFree(module->manager)) {
             { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-            r_ = (struct Ring *)(c + 8);
-            RING_POSTL(((char *)r_ - 8), 0x40000, MSG, s, s2)
+            r_ = (struct Ring *)(manager + 8);
+            RING_POSTL(((char *)r_ - 8), MSG_ATTACK_ALLOWED, MSG, s, s2)
             *(u8 *)s = 0;
-            *(u8 *)&s->sender = 1;
+            *(u8 *)&s->sender = 1;          /* at once */
             s->flag = 1;
             }
-            o->timer = 0.0f;
-            GoalTacticalModule_set_state(o, 1);
+            module->timer = 0.0f;
+            GoalTacticalModule_set_state(module, GOAL_FIGHT);
         }
         break;
-    case 6:
-        o->steering->near_dist = 2.0f;
-        c = (char *)o->manager;
+    case GOAL_BEGIN_WALK:
+        module->steering->near_dist = 2.0f;
+        manager = (char *)module->manager;
         { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-        POST(c, 0x100000, s3)
+        POST(manager, MSG_ORDER, s3)
         *(int *)&s->arg = 1;
-        s->sender = 3;
+        s->sender = POSITIONAL_AND_IDLE;
         s->flag = 1;
         }
-        GoalTacticalModule_set_state(o, 7);
-    case 7: {
-        if (!o->c80) {
-            o->goal_pos = *o->goal->get();
-            SetGoal(o->steering, &o->goal_pos);
-            o->c80 = 1;
-            o->c40 = 0;
+        GoalTacticalModule_set_state(module, GOAL_FIND_PATH);
+    case GOAL_FIND_PATH: {
+        if (!module->c80) {
+            module->goal_pos = *module->goal->get();
+            SetGoal(module->steering, &module->goal_pos);
+            module->c80 = 1;
+            module->c40 = 0;
         }
-        if (o->steering->Stopped()) {
-            if (o->steering->Near(&o->goal_pos, 0.1f)) GoalTacticalModule_set_state(o, 5);
-            else if (!o->steering->b10) o->steering->b02 = 1;
+        if (module->steering->Stopped()) {
+            if (module->steering->Near(&module->goal_pos, 0.1f)) GoalTacticalModule_set_state(module, GOAL_WALK);
+            else if (!module->steering->b10) module->steering->b02 = 1;
         } else {
-            o->goal_pos = *o->goal->get();
-            GoalTacticalModule_set_state(o, 5);
+            module->goal_pos = *module->goal->get();
+            GoalTacticalModule_set_state(module, GOAL_WALK);
         }
         break;
     }
-    case 5:
-        if (o->goal) GoalTacticalModule_walk_to_goal(o);
-        else GoalTacticalModule_set_state(o, 0);
+    case GOAL_WALK:
+        if (module->goal) GoalTacticalModule_walk_to_goal(module);
+        else GoalTacticalModule_set_state(module, GOAL_BEGIN_FIGHT);
         break;
-    case 9:
-        c = (char *)o->manager;
+    case GOAL_FIGHT_ON_WAY:
+        manager = (char *)module->manager;
         { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-        POST(c, 0x100000, s4)
+        POST(manager, MSG_ORDER, s4)
         *(int *)&s->arg = 0;
-        s->sender = 1;
+        s->sender = POSITIONAL_ONLY;
         s->flag = 1;
         }
-        o->timer = 1.0f;
-        GoalTacticalModule_set_state(o, 8);
-    case 8:
-        if (o->timer > 0.0f) {
-            o->timer = o->timer - o->manager->frame_time;
-            if (o->timer < 0.0f) {
-                o->timer = 0.0f;
-                GoalTacticalModule_set_state(o, 6);
+        module->timer = 1.0f;
+        GoalTacticalModule_set_state(module, GOAL_FIGHTING_ON_WAY);
+    case GOAL_FIGHTING_ON_WAY:
+        if (module->timer > 0.0f) {
+            module->timer = module->timer - module->manager->frame_time;
+            if (module->timer < 0.0f) {
+                module->timer = 0.0f;
+                GoalTacticalModule_set_state(module, GOAL_BEGIN_WALK);
             }
         }
-        if (o->target->state30c.b0) {
-            o->timer = 0.0f;
-            GoalTacticalModule_set_state(o, 6);
+        if (module->target->state30c.b0) {
+            module->timer = 0.0f;
+            GoalTacticalModule_set_state(module, GOAL_BEGIN_WALK);
         }
-        if (o->goal) GoalTacticalModule_walk_to_goal(o);
-        else GoalTacticalModule_set_state(o, 0);
+        if (module->goal) GoalTacticalModule_walk_to_goal(module);
+        else GoalTacticalModule_set_state(module, GOAL_BEGIN_FIGHT);
         break;
     }
 }

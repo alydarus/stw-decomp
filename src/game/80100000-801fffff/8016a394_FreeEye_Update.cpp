@@ -1,4 +1,6 @@
-/* 8016a394 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FreeEye_Update */
+/* 8016a394 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FreeEye_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* The debug camera (mode 3) flown with the pad: the stick moves it forward and sideways over the ground, the cross raises and lowers it,
+ * R and L make it ten times faster or slower in the frame in which they are pressed. The point it looks at moves along. */
 /* ORIGINAL READS UNSET VALUE: f24 at 8016a768: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef float f32;
@@ -40,31 +42,24 @@ static inline f32 My_sqrtf(f32 x) {
 #undef EyeControl
 #include "include/shared/eye_control.h"
 extern "C" {
-typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct Pad { u8 x0; BF buttons; char p2[10]; } Pad;
-extern Pad D_80385970[4];
-extern Pad D_80385940[4];
+typedef struct ButtonBits { u8 start : 1, l : 1, r : 1, z : 1, up : 1, down : 1, right : 1, left : 1; } ButtonBits;     /* low byte of PADStatus.button, dolphin/pad.h */
+typedef struct Pad { u8 x0; ButtonBits buttons; char p2[10]; } Pad;
+extern Pad D_80385970[4];       /* now */
+extern Pad D_80385940[4];       /* one frame ago */
 typedef struct G { char p[0xa4]; int **first_pad; } G;
 extern G D_80365d8c;
-typedef struct P { char p[0xc]; f32 forward, sideways; } P;
+typedef struct PlayerStick { char p[0xc]; f32 forward, sideways; } PlayerStick;
 extern char D_80358f58[];
-extern P *ActiveCharacters_GetPlayerStick(void *);
+extern PlayerStick *ActiveCharacters_GetPlayerStick(void *);
 extern f32 CameraStick_CubicCurve(f32, f32);
-static inline u8 held4(int i) { u8 r = 0; if (D_80385970[i].buttons.b4 && D_80385940[i].buttons.b4) r = 1; return r; }
-static inline u8 held5(int i) { u8 r = 0; if (D_80385970[i].buttons.b5 && D_80385940[i].buttons.b5) r = 1; return r; }
-static inline u8 pr2(int i) { u8 r = 0; if (D_80385970[i].buttons.b2 && !D_80385940[i].buttons.b2) r = 1; return r; }
-static inline u8 pr1(int i) { u8 r = 0; if (D_80385970[i].buttons.b1 && !D_80385940[i].buttons.b1) r = 1; return r; }
+static inline u8 UpIsHeld(int i) { u8 r = 0; if (D_80385970[i].buttons.up && D_80385940[i].buttons.up) r = 1; return r; }
+static inline u8 DownIsHeld(int i) { u8 r = 0; if (D_80385970[i].buttons.down && D_80385940[i].buttons.down) r = 1; return r; }
+static inline u8 FastIsPressed(int i) { u8 r = 0; if (D_80385970[i].buttons.r && !D_80385940[i].buttons.r) r = 1; return r; }
+static inline u8 SlowIsPressed(int i) { u8 r = 0; if (D_80385970[i].buttons.l && !D_80385940[i].buttons.l) r = 1; return r; }
 static inline void add3(V4 *o, f32 x, f32 y, f32 z) {
     o->x += x;
     o->y += y;
     o->z += z;
-}
-static inline V3 mk(f32 x, f32 y, f32 z) {
-    V3 r;
-    r.x = x;
-    r.y = y;
-    r.z = z;
-    return r;
 }
 static inline void set4(V4 *q, f32 a, f32 b, f32 c, f32 d) {
     q->x = a;
@@ -72,61 +67,61 @@ static inline void set4(V4 *q, f32 a, f32 b, f32 c, f32 d) {
     q->z = c;
     q->w = d;
 }
-static inline f32 dz_(f32 v) {
-    if (v > 0.1f || v < -0.1f) v = CameraStick_CubicCurve(v, 2.0f);
-    return v;
-}
 }
 class FreeEye : public EyeControl {    /* its class table, 80325548, is written with this source */
 public:
     virtual void Update(const FocusPoint &from, Vec4 *out);                                       /* 8016a394 */
 };
-void FreeEye::Update(const FocusPoint &t_, Vec4 *out_) {
-    EyeControlData *o = (EyeControlData *)this;
-    const V3 &t = (const V3 &)t_;
-    V4 *out = (V4 *)out_;
-    f32 mx, dx, dy, dz, nx, ny, nz, w, fw, sd, up, len, inv;
-    P *p;
-    int i;
-    out->x = o->pos.x;
-    out->y = o->pos.y;
-    out->z = o->pos.z;
-    out->w = o->pos.w;
-    dz = t.z - o->pos.z;
-    dy = t.y - o->pos.y;
-    dx = t.x - o->pos.x;
-    ny = 0.0f;
-    len = My_sqrtf(dx * dx + ny * ny + dz * dz);
-    inv = 1.0f / len;
-    nx = dx * inv;
-    ny = ny * inv;
-    nz = dz * inv;
-    mx = -nx;
-    p = ActiveCharacters_GetPlayerStick(D_80358f58);
-    fw = p->forward;
-    sd = p->sideways;
+void FreeEye::Update(const FocusPoint &from, Vec4 *out) {
+    EyeControlData *eye = (EyeControlData *)this;
+    const V3 &look_at = (const V3 &)from;
+    V4 *new_pos = (V4 *)out;
+    f32 side_z, dx, dy, dz, ahead_x, ahead_y, ahead_z, w, forward, sideways, up, length, scale;
+    PlayerStick *stick;
+    int pad;
+    new_pos->x = eye->pos.x;
+    new_pos->y = eye->pos.y;
+    new_pos->z = eye->pos.z;
+    new_pos->w = eye->pos.w;
+
+    /* the direction it looks in, flat on the ground */
+    dz = look_at.z - eye->pos.z;
+    dy = look_at.y - eye->pos.y;
+    dx = look_at.x - eye->pos.x;
+    ahead_y = 0.0f;
+    length = My_sqrtf(dx * dx + ahead_y * ahead_y + dz * dz);
+    scale = 1.0f / length;
+    ahead_x = dx * scale;
+    ahead_y = ahead_y * scale;
+    ahead_z = dz * scale;
+    side_z = -ahead_x;
+
+    /* metres in this frame */
+    stick = ActiveCharacters_GetPlayerStick(D_80358f58);
+    forward = stick->forward;
+    sideways = stick->sideways;
     up = 0.0f;
-    if (p->forward > 0.005f || p->forward < -0.005f) fw = CameraStick_CubicCurve(p->forward, 8.0f);
-    if (sd > 0.005f || sd < -0.005f) sd = CameraStick_CubicCurve(sd, 8.0f);
-    i = **D_80365d8c.first_pad;
-    if (held4(i)) up = 0.08f;
-    else if (held5(i)) up = -0.08f;
-    if (pr2(i)) {
+    if (stick->forward > 0.005f || stick->forward < -0.005f) forward = CameraStick_CubicCurve(stick->forward, 8.0f);
+    if (sideways > 0.005f || sideways < -0.005f) sideways = CameraStick_CubicCurve(sideways, 8.0f);
+    pad = **D_80365d8c.first_pad;
+    if (UpIsHeld(pad)) up = 0.08f;
+    else if (DownIsHeld(pad)) up = -0.08f;
+    if (FastIsPressed(pad)) {
         up *= 10.0f;
-        fw *= 10.0f;
-        sd *= 10.0f;
-    } else if (pr1(i)) {
+        forward *= 10.0f;
+        sideways *= 10.0f;
+    } else if (SlowIsPressed(pad)) {
         up *= 0.1f;
-        fw *= 0.1f;
-        sd *= 0.1f;
+        forward *= 0.1f;
+        sideways *= 0.1f;
     }
     {
-        f32 a, b, c, d, e, f, zy = 0.0f;
-        a = nx * fw; b = ny * fw; c = nz * fw;
-        d = nz * sd; e = zy * sd; f = mx * sd;
-        add3(out, a, b, c);
-        add3(out, d, e, f);
+        f32 a, b, c, d, e, f, zero = 0.0f;
+        a = ahead_x * forward; b = ahead_y * forward; c = ahead_z * forward;
+        d = ahead_z * sideways; e = zero * sideways; f = side_z * sideways;
+        add3(new_pos, a, b, c);
+        add3(new_pos, d, e, f);
     }
-    out->y += up;
-    set4(&o->state->focus->point, out->x + dx, out->y + dy, out->z + dz, w);
+    new_pos->y += up;
+    set4(&eye->state->focus->point, new_pos->x + dx, new_pos->y + dy, new_pos->z + dz, w);
 }

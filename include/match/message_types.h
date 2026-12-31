@@ -13,6 +13,7 @@ enum MessageType {
     MSG_ATTACK_RANGE = 0x40,            /* arg: range of the attack that begins (80144a10, 801450b4) */
     MSG_ATTACK_DISTANCE = 0x80,         /* arg: distance to walk to for the attack that was rolled, -1 none (80143e74, 80142994) */
     MSG_DODGED = 0x100,                 /* arg: attack clip to answer with, 0 none, arg2: his character type (801313e8 sends 0) */
+    MSG_PATH = 0x200,                   /* he begins or ends to follow a path; arg: flags65.b1 of the steering (80135100) */
     MSG_OWN_BLOW = 0x800,               /* he starts a blow (8012a564) or his blow landed (800a0288); arg: StartedBy, arg2: 1 for a landed blow */
     MSG_DROP_BLOCK = 0x1000,            /* his shield broke (800a0954), a hold or a charged attack on him ended (8028396c, 801dded4) */
     MSG_ROLE = 0x2000,                  /* melee_flag of the manager changed (80163f34, 80140e48, 801409d8, 800e7694) */
