@@ -22,7 +22,7 @@ enum MessageType {
     MSG_SCRIPT_OVERRIDE = 0x20000,      /* script_override of the manager changed (80125968, 8012a358, 800e6fec) */
     MSG_ATTACK_ALLOWED = 0x40000,       /* step in now; arg2: without waiting (800a0798, 800a040c, 801305b8) */
     MSG_OCTANT = 0x80000,               /* arg: direction, arg2: on; for those who bash or kick (801e2fa8) */
-    MSG_ORDER = 0x100000,               /* arg: what goes into the field order of the positional (arg2 bit 1) and the idle module (bit 2); 0 none (80053ea4, 8013ad08, 8025e158) */
+    MSG_ORDER = 0x100000,               /* arg: what goes into the field order of the positional (arg2 bit 1) and the idle module (bit 2); 1 keep back, 0 none (80053ea4, 8013ad08, 8025e158) */
     MSG_RECOIL = 0x400000,              /* his blow bounced off a guard (80023ccc) */
     MSG_LET_GO = 0x800000,              /* arg: the target, arg2: 1 let go of this one, 2 only if he is no good any more (801d90c4, 800344bc) */
     MSG_MEDUSA_BLAST = 0x1000000,       /* 801e2a90 */
