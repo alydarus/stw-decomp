@@ -1,11 +1,14 @@
-/* 800525c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_StartImpactReaction */
-/* Field names: activity, char_type, flags5d0 (character_generated.h); aim_target (801d9f38). */
+/* 800525c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_StartImpactReaction; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Start the reaction to a hit by somebody: stagger, push, flight, dodge or one of the deaths. impact is an ImpactId; the numbers 0x11 to 0x25
+ * are the levels with PHYSICS (0x10) or EXTRA_PHYSICS (0x20) added, whose speeds are below. push: speed for the flight in the body's own
+ * axes (z: away from the attacker); z below 0.1 means none given. The table in words: docs/systems/activities.md, 3.5. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-/* Hit reaction of one fighter class; same switch as the exact sibling 800529e0. */
+#include "include/anim_ids.h"
+#include "include/game_enums.h"
+/* the sibling 800529e0 does the same for a hit from a point, without an attacker */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct F8 { u8 a0 : 1, a1 : 7; } F8;
 extern u16 Impact_ToDeathImpact(u16);
 extern void Activities_StartImpactAnimFrom(ActivityData *, Character *, int, int, int);
 extern void Activities_StartImpactPhysics(ActivityData *, Character *, int, int, int, float);
@@ -20,104 +23,115 @@ extern float Character_GetKnockbackSpeed(Character *, Character *, u16 *);
 extern void Character_RumbleShort(void *);
 extern float Rng_float(int *);
 extern int sda_m6630;
-extern void *sda_m7708;
+extern void *sda_m7708;         /* the player */
+/* of the impact number */
+enum { LEVEL_AND_PHYSICS = 0x3f, PHYSICS_BITS = 0x30, DAZED_LOOPS = 0xc0 /* how often ANIM_IMPACT_3_LOOP follows the push, 80052c30 and 800ad180 */ };
 static inline void set3(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline void rel(Character *o, Character *a) {
-    if (a && a->aim_target == o) {
-        a->flags5d0.b0 = 0;
-        a->aim_target = 0;
+/* the attacker lets go of a dead man he aims at */
+static inline void StopAimingAt(Character *victim, Character *attacker) {
+    if (attacker && attacker->aim_target == victim) {
+        attacker->flags5d0.b0 = 0;
+        attacker->aim_target = 0;
     }
 }
-void Character_StartImpactReaction(Character *o, u16 id, Character *a, V3 *v, int b) {
-    ActivityData *s;
-    if (o->flags233.b1) {
-        id = Impact_ToDeathImpact(id);
-        if (o->char_type == 0x19) {
-            int t = 0xb0;
-            s = &o->activity.data;
-            s->flags.half.f1 = 1;
-            s->flags.half.f4 = 1;
-            s->flags.half.f11 = 1;
-            Activities_StartDeathStandingFrom(s, a, &t);
+void Character_StartImpactReaction(Character *victim, u16 impact, Character *attacker, V3 *push, int bone) {
+    ActivityData *activity;
+
+    if (victim->flags233.b1) {                      /* dead: every reaction becomes a death */
+        impact = Impact_ToDeathImpact(impact);
+        if (victim->char_type == CT_MEDUSA) {
+            int clip = ANIM_DEATH_FRONT;                /* for the others the activity picks one */
+            activity = &victim->activity.data;
+            activity->flags.half.f1 = 1;
+            activity->flags.half.f4 = 1;
+            activity->flags.half.f11 = 1;
+            Activities_StartDeathStandingFrom(activity, attacker, &clip);
             return;
         }
     }
-    if (id == 0xf) return;
-    if (o->char_type == 0) {
-        if (v->z < 0.1f) id = id & ~0x30;
-        id = id & ~0xc0;
+    if (impact == IMPACT_NONE) return;
+    if (victim->char_type == CT_THE_SPARTAN) {      /* the hero is pushed only with a speed that is given */
+        if (push->z < 0.1f) impact = impact & ~PHYSICS_BITS;
+        impact = impact & ~DAZED_LOOPS;
     }
-    if (id == 0xe && (o->state30c.b4 || o->state30c.b1)) {
-        o->flags235.b5 = 1;
-        if (o == sda_m7708) Character_RumbleShort(o);
-        else if (a == sda_m7708) Character_RumbleShort(a);
+    if (impact == IMPACT_LEVEL_1_IF_NOT_MOVING && (victim->state30c.b4 || victim->state30c.b1)) {
+        victim->flags235.b5 = 1;                    /* he moves or attacks: he goes on */
+        if (victim == sda_m7708) Character_RumbleShort(victim);
+        else if (attacker == sda_m7708) Character_RumbleShort(attacker);
         return;
     }
-    s = &o->activity.data;
-    s->flags.half.f1 = 1;
-    s->flags.half.f4 = 1;
-    s->flags.half.f11 = 1;
-    switch (id & 0x3f) {
-    case 0xe:
-        id = 1;
-    case 0: case 1: case 2: case 6:
-        Activities_StartImpactAnimFrom(&o->activity.data, a, id, 0xf, 0);
+
+    /* end what he does by force */
+    activity = &victim->activity.data;
+    activity->flags.half.f1 = 1;
+    activity->flags.half.f4 = 1;
+    activity->flags.half.f11 = 1;
+
+    switch (impact & LEVEL_AND_PHYSICS) {
+    /* stagger, moved by the clip */
+    case IMPACT_LEVEL_1_IF_NOT_MOVING:
+        impact = IMPACT_LEVEL_1;
+    case IMPACT_LEVEL_0_5: case IMPACT_LEVEL_1: case IMPACT_LEVEL_2: case IMPACT_STAB:
+        Activities_StartImpactAnimFrom(&victim->activity.data, attacker, impact, IMPACT_NONE, 0);
         break;
-    case 0x11:
-        Activities_StartImpactPhysics(s, a, id, 0xf, 0, 3.0f);
+    /* stagger, pushed: the last number is the speed in m/s */
+    case IMPACT_LEVEL_1_PHYSICS:
+        Activities_StartImpactPhysics(activity, attacker, impact, IMPACT_NONE, 0, 3.0f);
         break;
-    case 0x21:
-        Activities_StartImpactPhysics(s, a, id, 0xf, 0, 5.0f);
+    case IMPACT_LEVEL_1_EXTRA_PHYSICS:
+        Activities_StartImpactPhysics(activity, attacker, impact, IMPACT_NONE, 0, 5.0f);
         break;
-    case 0x12:
-        Activities_StartImpactPhysics(s, a, id, 0xf, 0, 5.0f);
+    case IMPACT_LEVEL_2_PHYSICS:
+        Activities_StartImpactPhysics(activity, attacker, impact, IMPACT_NONE, 0, 5.0f);
         break;
-    case 0x22:
-        Activities_StartImpactPhysics(s, a, id, 0xf, 0, 7.5f);
+    case IMPACT_LEVEL_2_EXTRA_PHYSICS:
+        Activities_StartImpactPhysics(activity, attacker, impact, IMPACT_NONE, 0, 7.5f);
         break;
-    case 3: case 0x13: case 0x23: {
-        float r = Character_GetKnockbackSpeed(o, a, &id);
-        if (r < 0.1f) Activities_StartImpactAnimFrom(&o->activity.data, a, id, 0xf, 0);
-        else Activities_StartImpactPhysics(&o->activity.data, a, id, 0xf, 0, r);
+    case IMPACT_LEVEL_3: case IMPACT_LEVEL_3_PHYSICS: case IMPACT_LEVEL_3_EXTRA_PHYSICS: {
+        float speed = Character_GetKnockbackSpeed(victim, attacker, &impact);
+        if (speed < 0.1f) Activities_StartImpactAnimFrom(&victim->activity.data, attacker, impact, IMPACT_NONE, 0);
+        else Activities_StartImpactPhysics(&victim->activity.data, attacker, impact, IMPACT_NONE, 0, speed);
         break;
     }
-    case 4: case 5:
-        Activities_StartImpactInAirFrom(&o->activity.data, a, 0xf, 0);
+    /* off his feet */
+    case IMPACT_IN_AIR: case IMPACT_IN_AIR_BASH:
+        Activities_StartImpactInAirFrom(&victim->activity.data, attacker, IMPACT_NONE, 0);
         break;
-    case 0x14: case 0x15: case 0x17:
-        if (v->z < 0.1f) {
-            float r = Rng_float(&sda_m6630);
-            set3(v, 0.0f, 8.0f + r, 10.0f + r);
+    case IMPACT_IN_AIR_PHYSICS: case IMPACT_IN_AIR_BASH_PHYSICS: case IMPACT_IN_AIR_DEATH | 0x10:
+        if (push->z < 0.1f) {
+            float more = Rng_float(&sda_m6630);
+            set3(push, 0.0f, 8.0f + more, 10.0f + more);
         }
-        Activities_StartImpactInAirFromWithVelocity(&o->activity.data, a, v, 1);
+        Activities_StartImpactInAirFromWithVelocity(&victim->activity.data, attacker, push, 1);
         break;
-    case 0x24: case 0x25: case 0x27: {
-        float r = 4.0f * Rng_float(&sda_m6630);
-        set3(v, 0.0f, 10.0f + r, 12.0f + r);
-        Activities_StartImpactInAirFromWithVelocity(&o->activity.data, a, v, 1);
+    case IMPACT_IN_AIR_EXTRA_PHYSICS: case IMPACT_IN_AIR_BASH_EXTRA_PHYSICS: case IMPACT_IN_AIR_DEATH | 0x20: {
+        float more = 4.0f * Rng_float(&sda_m6630);
+        set3(push, 0.0f, 10.0f + more, 12.0f + more);
+        Activities_StartImpactInAirFromWithVelocity(&victim->activity.data, attacker, push, 1);
         break;
     }
-    case 0xb:
-        Activities_StartDodge(s, 3, a, 1, 1);
+    case IMPACT_DODGE:
+        Activities_StartDodge(activity, 3, attacker, 1, 1);
         break;
-    case 0xc:
-        rel(o, a);
-        Activities_StartArrowDeathFrom(&o->activity.data, a, b);
+    /* deaths */
+    case IMPACT_ARROW_DEATH:
+        StopAimingAt(victim, attacker);
+        Activities_StartArrowDeathFrom(&victim->activity.data, attacker, bone);
         break;
-    case 7:
-        rel(o, a);
-        if (v->z > 1.0f) Activities_StartImpactInAirFromWithVelocity(&o->activity.data, a, v, 1);
-        else Activities_StartImpactInAirFrom(&o->activity.data, a, 0xf, 0);
+    case IMPACT_IN_AIR_DEATH:
+        StopAimingAt(victim, attacker);
+        if (push->z > 1.0f) Activities_StartImpactInAirFromWithVelocity(&victim->activity.data, attacker, push, 1);
+        else Activities_StartImpactInAirFrom(&victim->activity.data, attacker, IMPACT_NONE, 0);
         break;
-    case 8:
-        rel(o, a);
-        Activities_StartDeathStandingFrom(&o->activity.data, a, 0);
+    case IMPACT_DEATH_STANDING:
+        StopAimingAt(victim, attacker);
+        Activities_StartDeathStandingFrom(&victim->activity.data, attacker, 0);
         break;
-    case 0xd:
-        Activities_StartArrowOnGroundFrom(s, a);
+    case IMPACT_ARROW_ON_GROUND:
+        Activities_StartArrowOnGroundFrom(activity, attacker);
         break;
-    case 0xa:
-        Activities_StartDeathOnGround(s, a, 0);
+    case IMPACT_DEATH_ON_GROUND:
+        Activities_StartDeathOnGround(activity, attacker, 0);
         break;
     }
 }
