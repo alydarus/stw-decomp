@@ -32,7 +32,7 @@ void __DSPHandler(__OSInterrupt intr, OSContext* context) {
         ;
 
     mail = DSPReadMailFromDSP();
-    if ((__DSP_curr_task->flags & (1<<(31-0x1E))) && (mail + 0x232F0000) == 2)
+    if ((__DSP_curr_task->flags & (1<<(31-0x1E))) && mail == 0xDCD10002)
         mail = 0xDCD10003;
 
     switch (mail) {

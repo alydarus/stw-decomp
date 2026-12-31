@@ -407,6 +407,16 @@ void GXInitXfRasMetric(void)
  * @note Address: 0x800EA1DC
  * @note Size: 0xC4
  * TODO: use enums for the read regs
+ *
+ * The scheduling pragma, what is known:
+ * - In all four loops the DOL reads the low half before the high half, as written (802bc294/802bc298, 802bc2c4/802bc2c8,
+ *   802bc2f4/802bc2f8, 802bc324/802bc328). With scheduling on, GC/1.2.5n swaps each pair (8 of 49 words), although both
+ *   reads are of hardware registers through a volatile pointer.
+ * - It is not a setting of the whole file: GXSetGPMetric (802bba28) and GXClearGPMetric (802bc270) match only with
+ *   scheduling on (off: 162 of 530 and 2 of 4 words differ).
+ * - The Twilight Princess and Pikmin 2 sources of this library have the same pragma around this function; Twilight
+ *   Princess also has it around the four other groups that read these counters.
+ * - Tried without it: 31 forms of the read and of the register declaration, and 19 other compiler versions. None match.
  */
 #pragma scheduling off
 void GXReadXfRasMetric(u32* xfWaitIn, u32* xfWaitOut, u32* rasBusy, u32* clocks)
