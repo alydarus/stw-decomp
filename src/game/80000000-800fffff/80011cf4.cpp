@@ -1,5 +1,4 @@
-/* 80011cf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5Leap2FP9CharacterP9Characterf */
-/* Field names: character_generated.h. */
+/* 80011cf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5Leap2FP9CharacterP9Characterf; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -15,7 +14,9 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-/* constructor of a "leap at target" move state (base ctor inlined: vtable 80311958, derived vtable 80311668) */
+/* The roll of the hero (activity 0x1e). Without a target he rolls along his yaw, as far as the clip moves him and with its speed on top. With
+   one he rolls around a point halfway to the far side of it, on the side of his stick, and comes out behind it: half a circle, or less when
+   the way would get longer than 7 m. (base ctor inlined: vtable 80311958, derived vtable 80311668) */
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)
@@ -62,6 +63,10 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
 #include "include/shared/character.h"
 #include "match/player_progress.h"
 #include "match/anim_clip.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/game_enums.h"
 static inline V4 operator*(const V4 &a, f32 k) { return V4(a.x * k, a.y * k, a.z * k); }
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
@@ -103,90 +108,92 @@ static inline void setanim(Character *c, int id, int loop) {
 }
 extern "C" double atan2(double, double);
 static inline void cp3(V4 *p, const V4 &v) { p->x = v.x; p->y = v.y; p->z = v.z; }
-static inline f32 Lead(Character *t) { f32 k = 1.5f; if (t->char_type == 0x1f) k = 2.0f; return k; }
+/* how far behind the target he wants to come out */
+static inline f32 DistanceBehind(Character *t) { f32 k = 1.5f; if (t->char_type == CT_ROMAN_PRIEST) k = 2.0f; return k; }
 static inline void Mul(V4 *o, const V4 *a, f32 k) { o->set(a->x * k, a->y * k, a->z * k); }
 
-extern "C" { f32 sda_m7fd4 = 0.5f; }
-extern "C" { f32 sda_m7fd0 = 2.0f; }
+extern "C" { f32 sda_m7fd4 = 0.5f; }        /* halfway */
+extern "C" { f32 sda_m7fd0 = 2.0f; }        /* he moves by the clip and by the same speed again */
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline bool Has(PlayerProgress *h) { bool b = h->x0.b0; return b; }
 static inline f32 Heading(Character *e) { bool b = Has(e->progress); if (b) return e->progress->heading; return e->yaw; }
 struct Act1e_Roll : Activity {
-    V4 tgt;
-    V4 dst;
-    u8 has;
-    u8 dir;
+    V4 centre;                  /* he rolls around it */
+    V4 goal;                    /* where he comes out */
+    u8 has_centre;
+    u8 left;
     u8 x32;
     u8 x33;
-    f32 x34;
-    Act1e_Roll(Character *c, Character *t, f32);    /* 8001ef88 restores f1 for this call (8001efc8); the constructor does not read it */
+    f32 speed;
+    Act1e_Roll(Character *self, Character *target, f32);    /* 8001ef88 restores f1 for this call (8001efc8); the constructor does not read it */
     virtual void v0();
 };
-Act1e_Roll::Act1e_Roll(Character *c, Character *t, f32) : Activity(c, 30) {
-    f32 ang = 3.1415927f;
-    has = 0;
-    c->state30c.b2 = 1;
+Act1e_Roll::Act1e_Roll(Character *self, Character *target, f32) : Activity(self, ACTIVITY_ROLL) {
+    f32 turn = 3.1415927f;          /* around the centre */
+    has_centre = 0;
+    self->state30c.b2 = 1;
     f2 = 0;
     f1 = 0;
-    if (t) has = 1;
-    dir = 1;
-    c->flags233.b7 = 1;
-    c->gravity_enabled = 0;
-    if (c->flags239.b6) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
-    SoundSystem_PlayCharacterSound(c, 0x2c, -1);
-    if (wrap(Heading(c) - c->yaw, 6.2831855f) > 0.0f) dir = 0;
-    if (dir) setanim(c, 0x26, 1);
-    else setanim(c, 0x27, 1);
-    if (has) {
-        V4 d = t->pos - c->pos;
+    if (target) has_centre = 1;
+    left = 1;
+    self->flags233.b7 = 1;
+    self->gravity_enabled = 0;
+    if (self->flags239.b6) Burns_ExtinguishSoon(D_803c8678, self, 0.5f);
+    SoundSystem_PlayCharacterSound(self, CHAR_SOUND_ROLL_ON_GROUND, -1);
+    /* the side the stick points to */
+    if (wrap(Heading(self) - self->yaw, 6.2831855f) > 0.0f) left = 0;
+    if (left) setanim(self, ANIM_ROLL_LEFT, 1);
+    else setanim(self, ANIM_ROLL_RIGHT, 1);
+    if (has_centre) {
+        V4 d = target->pos - self->pos;
         atan2(d.x, d.z);
-        f32 k = Lead(t);
-        has = 1;
-        V4 n = d.Normalise();
-        V4 e = t->pos + n * k;
+        f32 behind = DistanceBehind(target);
+        has_centre = 1;
+        V4 way = d.Normalise();
+        V4 far_side = target->pos + way * behind;
         V4 g;
         V4 *pg = &g;
-        cp3(pg, e - c->pos);
-        V4 r;
-        Mul(&r, pg, sda_m7fd4);
-        tgt = c->pos + r;
+        cp3(pg, far_side - self->pos);
+        V4 half;
+        Mul(&half, pg, sda_m7fd4);
+        centre = self->pos + half;
     }
-    if (has) {
-        V4 d = c->pos - tgt;
-        f32 dur = anim(c)->length;
-        f32 r = 3.1415927f * My_sqrtf(d.x * d.x + d.z * d.z);
-        f32 s = r - 2.5f;
-        f32 rx, rz;
-        if (s > 4.5f) {
-            ang *= 7.0f / r;
-            s = 4.5f;
+    if (has_centre) {
+        V4 d = self->pos - centre;
+        f32 duration = anim(self)->length;
+        f32 way = 3.1415927f * My_sqrtf(d.x * d.x + d.z * d.z);
+        f32 rest = way - 2.5f;          /* the clip itself moves him the 2.5 m */
+        f32 goal_x, goal_z;
+        if (rest > 4.5f) {
+            turn *= 7.0f / way;
+            rest = 4.5f;
         }
-        x34 = s / dur;
-        c->vel = V4(0.0f, 0.0f, 0.0f);
-        ang *= 0.95f;
-        if (dir) {
-            f32 sn = cos(ang);
-            f32 cs = sin(ang);
-            rot(&rx, &rz, d.x, d.z, sn, cs);
+        speed = rest / duration;
+        self->vel = V4(0.0f, 0.0f, 0.0f);
+        turn *= 0.95f;
+        if (left) {
+            f32 cos_turn = cos(turn);
+            f32 sin_turn = sin(turn);
+            rot(&goal_x, &goal_z, d.x, d.z, cos_turn, sin_turn);
         } else {
-            ang = -ang;
-            f32 sn = cos(ang);
-            f32 cs = sin(ang);
-            rot(&rx, &rz, d.x, d.z, sn, cs);
+            turn = -turn;
+            f32 cos_turn = cos(turn);
+            f32 sin_turn = sin(turn);
+            rot(&goal_x, &goal_z, d.x, d.z, cos_turn, sin_turn);
         }
-        dst = tgt + V4(rx, d.y, rz);
+        goal = centre + V4(goal_x, d.y, goal_z);
     } else {
-        f32 a = c->yaw;
-        AnimClip *an = anim(c);
-        V4 o;
-        o.x = an->travel.x;
-        o.y = an->travel.y;
-        o.z = an->travel.z;
-        rot(&o.x, &o.z, a);
-        dst = c->pos + o * sda_m7fd0;
-        f32 inv = 1.0f / anim(c)->length;
-        c->vel = o * inv;
+        f32 yaw = self->yaw;
+        AnimClip *clip = anim(self);
+        V4 step;
+        step.x = clip->travel.x;
+        step.y = clip->travel.y;
+        step.z = clip->travel.z;
+        rot(&step.x, &step.z, yaw);
+        goal = self->pos + step * sda_m7fd0;
+        f32 per_second = 1.0f / anim(self)->length;
+        self->vel = step * per_second;
     }
     x32 = 0;
     x33 = 0;

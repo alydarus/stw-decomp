@@ -1,5 +1,4 @@
-/* 80011410 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__16Act1e_RollAroundFP9CharacterP9CharacterUcf */
-/* Field names: character_generated.h. */
+/* 80011410 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__16Act1e_RollAroundFP9CharacterP9CharacterUcf; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -9,7 +8,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-/* constructor of a "leap at target" move state (base ctor inlined: vtable 80311958, derived vtable 80311668) */
+/* A roll around the target (activity 0x1e), started by the AI (Activities_StartRollAround): left or right by turn radians. Without a target he
+   rolls along his yaw. (base ctor inlined: vtable 80311958, derived vtable 80311668) */
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)
@@ -57,17 +57,21 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/game_enums.h"
 typedef struct Skeleton {
     char p0[0xc];
     AnimClip *anim_data[1];
 } Skeleton;
 struct Act1e_RollAround : Activity {
-    V4 tgt;
-    V4 dst;
-    u8 has;
-    u8 dir;
-    f32 x34;
-    Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang);
+    V4 centre;                  /* he rolls around it */
+    V4 goal;                    /* where he comes out */
+    u8 has_centre;
+    u8 left;
+    f32 speed;
+    Act1e_RollAround(Character *self, Character *target, u8 to_left, f32 turn);
     virtual void v0();
 };
 extern "C" char D_803c8678[];
@@ -102,60 +106,60 @@ static inline void setanim(Character *c, int id, int loop) {
     }
     MatrixBlock_StartClip(&c->anim, &c->anim);
 }
-Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang) : Activity(c, 30) {
-    has = 0;
-    c->state30c.b2 = 1;
+Act1e_RollAround::Act1e_RollAround(Character *self, Character *target, u8 to_left, f32 turn) : Activity(self, ACTIVITY_ROLL) {
+    has_centre = 0;
+    self->state30c.b2 = 1;
     f2 = 0;
     f1 = 0;
-    if (t) {
-        tgt.x = t->pos.x;
-        tgt.y = t->pos.y;
-        tgt.z = t->pos.z;
-        tgt.w = t->pos.w;
-        has = 1;
+    if (target) {
+        centre.x = target->pos.x;
+        centre.y = target->pos.y;
+        centre.z = target->pos.z;
+        centre.w = target->pos.w;
+        has_centre = 1;
     }
-    dir = dir_;
-    Tactics_NotifyAttackAllowed(&c->health, 1, 1);
-    if (c->flags239.b6) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
-    SoundSystem_PlayCharacterSound(c, 0x2c, -1);
-    if (dir_) setanim(c, 0x26, 1);
-    else setanim(c, 0x27, 1);
-    c->flags233.b7 = 1;
-    c->gravity_enabled = 0;
-    if (has) {
-        /* aim: distance to the target, leap speed over the animation length */
-        f32 dx, dy, dz, ww, d2, dur;
-        f32 sn, cs, rx, rz;
-        dx = c->pos.x - tgt.x;
-        dz = c->pos.z - tgt.z;
-        dur = anim(c)->length - sda_m7528;
-        dy = c->pos.y - tgt.y;
-        d2 = My_sqrtf(dx * dx + dz * dz);
-        x34 = ((f32)(ang * d2) - 2.5f) / dur;
-        c->vel = V4(0.0f, 0.0f, 0.0f, ww);
-        if (dir) {
-            sn = cos(ang);
-            cs = sin(ang);
-            rot(&rx, &rz, dx, dz, sn, cs);
+    left = to_left;
+    Tactics_NotifyAttackAllowed(&self->health, 1, 1);
+    if (self->flags239.b6) Burns_ExtinguishSoon(D_803c8678, self, 0.5f);
+    SoundSystem_PlayCharacterSound(self, CHAR_SOUND_ROLL_ON_GROUND, -1);
+    if (to_left) setanim(self, ANIM_ROLL_LEFT, 1);
+    else setanim(self, ANIM_ROLL_RIGHT, 1);
+    self->flags233.b7 = 1;
+    self->gravity_enabled = 0;
+    if (has_centre) {
+        /* the speed that takes him around in the time of the clip, less the 2.5 m that the clip moves him by itself */
+        f32 dx, dy, dz, w, radius, duration;
+        f32 cos_turn, sin_turn, goal_x, goal_z;
+        dx = self->pos.x - centre.x;
+        dz = self->pos.z - centre.z;
+        duration = anim(self)->length - sda_m7528;
+        dy = self->pos.y - centre.y;
+        radius = My_sqrtf(dx * dx + dz * dz);
+        speed = ((f32)(turn * radius) - 2.5f) / duration;
+        self->vel = V4(0.0f, 0.0f, 0.0f, w);
+        if (left) {
+            cos_turn = cos(turn);
+            sin_turn = sin(turn);
+            rot(&goal_x, &goal_z, dx, dz, cos_turn, sin_turn);
         } else {
-            ang = -ang;
-            sn = cos(ang);
-            cs = sin(ang);
-            rot(&rx, &rz, dx, dz, sn, cs);
+            turn = -turn;
+            cos_turn = cos(turn);
+            sin_turn = sin(turn);
+            rot(&goal_x, &goal_z, dx, dz, cos_turn, sin_turn);
         }
-        dst = tgt + V4(rx, dy, rz, ww);
+        goal = centre + V4(goal_x, dy, goal_z, w);
     } else {
-        f32 a = c->yaw;
-        AnimClip *an = anim(c);
+        f32 yaw = self->yaw;
+        AnimClip *clip = anim(self);
         f32 x, y, z, w;
-        x = an->travel.x;
-        y = an->travel.y;
-        z = an->travel.z;
-        rot(&x, &z, a);
-        V4 o(x, y, z, w);
-        dst = c->pos + o * sda_m7fd8;
-        f32 inv = 1.0f / anim(c)->length;
-        c->vel = o * inv;
+        x = clip->travel.x;
+        y = clip->travel.y;
+        z = clip->travel.z;
+        rot(&x, &z, yaw);
+        V4 step(x, y, z, w);
+        goal = self->pos + step * sda_m7fd8;
+        f32 per_second = 1.0f / anim(self)->length;
+        self->vel = step * per_second;
     }
-    Tactics_NotifyRoll(&c->health, &dst);
+    Tactics_NotifyRoll(&self->health, &goal);
 }
