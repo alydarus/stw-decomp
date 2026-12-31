@@ -22,19 +22,19 @@ struct V4 {
     V4 &scaled(const V4 &a, const f32 &s) { set(a.x * s, a.y * s, a.z * s); return *this; }
     f32 len2() const { return x * x + y * y + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct C4 { u8 r, g, b, a; };
 struct C3 { u8 r, g, b; };
-struct Matrix { f32 m[4][4]; };
 struct SweepHit { V4 point; void *normal; char p14[0xc]; };
 struct SpriteBlock { V4 place[16]; C4 picture[16]; C4 colour[16]; u8 angle[16]; u8 *Angles() { return angle; } };
 struct Sprite { SpriteBlock *b; u16 page; u16 i; void SetAngle(u8 angle) { b->Angles()[i] = angle; } };
 struct Drop { f32 vx, vy, vz; void SetSpeed(f32 a, f32 b, f32 c) { vx = a; vy = b; vz = c; } s16 life; char pe[2]; f32 fade, fadeRest, growth, growthRest; };
-struct Entity { char p[6]; u16 uid; char p8[0x14 - 8]; V4 position; char p24[0x18c - 0x24]; Matrix *boneMatrices; };
 struct SpriteSheet;
 enum { DROPS = 0x40 };
 const u32 NO_SPRITE = 0xffffffff;     /* in place of the size (w of the place: two halves, both the same) where no sprite is shown */
 struct Bloodgush {
-    Matrix matrix; V4 position; int index; int lastParticle; Entity *entity; u32 uid; int bone; u16 startSize; u16 endSize; int life; f32 drag; int paramBurstLength;
+    M44 matrix; V4 position; int index; int lastParticle; Character *character; u32 uid; int bone; u16 startSize; u16 endSize; int life; f32 drag; int paramBurstLength;
     f32 vel_x, vel_y, vel_z; char p80[4]; C3 colour; u8 collides; u8 alongMotion; char p89[0x94 - 0x89]; int minDelay; int maxDelay; u8 emissionStopped; char p9d[0xa8 - 0x9d];
     Sprite *particles[DROPS]; Drop drop[DROPS]; void *sprites; int liveCount; u32 nextParticle; int repeatsLeft; int repeats; int delay; int burstLeft; int burstLength; u8 emitted; char p9c9[3]; SpriteSheet *config;
 };
@@ -45,7 +45,7 @@ extern f32 D_804782E0[16];
 extern char sda_m6630;
 extern char *sda_m7538;
 extern char *sda_m69c0;
-extern void BloodgushParams_copy(Entity **);
+extern void BloodgushParams_copy(Character **);
 extern "C" int Rng_range(char *, int, int);
 extern "C" char *Grid_GetHeightAndNormal(char *, V4 *, V4 *, float *);
 extern "C" u8 HullSet_Sweep(char *, V4 *, V4 *, SweepHit *, int, float);
@@ -92,9 +92,9 @@ static inline void Normalise(V4 *pn, const V4 *pd) {
     pn->y *= inv;
     pn->z *= inv;
 }
-static inline u8 EntityIsThere(Bloodgush *o) {
-    if (o->entity == 0) return 0;
-    if (o->uid != o->entity->uid) { o->entity = 0; return 0; }
+static inline u8 CharacterIsThere(Bloodgush *o) {
+    if (o->character == 0) return 0;
+    if (o->uid != o->character->uid) { o->character = 0; return 0; }
     return 1;
 }
 static inline Drop *DropAt(Drop *a, int i) { return &a[i]; }
@@ -195,16 +195,16 @@ extern "C" int Bloodgush_update(Bloodgush *gush, u8 full_step, float dt) {
     if (gush->delay <= 0) {
         if (full_step) {
             V4 motion;
-            if (EntityIsThere(gush)) {
-                Entity *entity;
-                gush->matrix = gush->entity->boneMatrices[gush->bone];
-                entity = gush->entity;
-                gush->position.x = entity->position.x;
-                gush->position.y = entity->position.y;
-                gush->position.z = entity->position.z;
-                gush->position.w = entity->position.w;
+            if (CharacterIsThere(gush)) {
+                Character *character;
+                gush->matrix = gush->character->anim.bone_matrices[gush->bone];
+                character = gush->character;
+                gush->position.x = character->pos.x;
+                gush->position.y = character->pos.y;
+                gush->position.z = character->pos.z;
+                gush->position.w = character->pos.w;
             }
-            /* the way the bone is off the middle of the entity */
+            /* the way the bone is off the middle of the character */
             motion.x = 1.0f;
             motion.y = 1.0f;
             motion.z = 1.0f;
