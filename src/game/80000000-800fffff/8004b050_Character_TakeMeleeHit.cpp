@@ -1,26 +1,34 @@
-/* 8004b050 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMeleeHit__FP9CharacterP9CharacterPv */
-/* Field names: battlestats_generated.h. */
+/* 8004b050 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMeleeHit__FP9CharacterP9CharacterPv; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* One melee blow has touched a character: decide whether it counts, how much it hurts and how the victim reacts. In order: protection
+ * and rolling, lightning, damage (table, from behind, difficulty), block, sounds, health bar and score, choice of the reaction, health.
+ * Returns 0 nothing happened or blocked, 1 hit, 2 killed. The rules in words: docs/systems/characters.md, "A melee hit, step by step".
+ * Names: keywords and number names of the DOL (battle_stats_bits.h, game_enums.h, anim_ids.h, character_sounds.h, text_ids.h). */
 //CPP
 #include "match/ctx.h"
 
 #include "match/N1/critical/ctx_crit.h"
 #include "match/player_progress.h"
 #include "match/anim_clip.h"
-// ---- local views (offsets verified against the DOL) ----
-struct F8 { unsigned char b80:1, b40:1, b20:1, b10:1, b08:1, b04:1, b02:1, b01:1; };
-#define FB(x) ((F8 *)&(x))
-struct PowerState { unsigned char pad[0x1c]; unsigned char power_active; unsigned char byte1d; };
-struct StatsX { unsigned char pad[0x14]; float rump; unsigned char pad2[0x40 - 0x18]; unsigned short impact_remap[9]; unsigned char pad3[0x76 - 0x52]; unsigned char experience; unsigned char flags_77; unsigned char flags_78; unsigned char flags_79; unsigned char flags_7a; unsigned char flags_7b; };
-struct Order { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75();  virtual void TakeHit(Character *a, int dmg, int p, int q); };
-struct SkelX { unsigned char pad[0x61c]; int battle_table; };
-/* +0xc8: the object that made the character (80044474) */
-struct SpawnedBy { char p0[0xc8]; void *spawn_point; };
-struct HudX { unsigned char pad[0xcd4]; unsigned char data[1]; };
+#include "match/hints.h"
+#include "include/activity_ids.h"
+#include "include/anim_ids.h"
+#include "include/character_sounds.h"
+#include "include/entity_iface_803145bc.h"
+#include "include/power_state.h"
+#include "include/score_events.h"
+#include "include/text_ids.h"
+
+/* attack_state of the health record while its owner strikes (8002488c) */
+enum { ATTACK_STATE_WIND_UP = 2 };
+enum { WEAPON_AXE = 2 };                /* Character::weapon_kind */
+enum { HIT_NOTHING = 0, HIT_HURT = 1, HIT_KILLED = 2 };     /* what this function returns */
+enum { NO_BONE = 0x23 };                /* the reaction starts from no bone in particular */
+
+struct HudX { unsigned char pad[0xcd4]; unsigned char health_bars[1]; };
 
 extern Character *g_player;
-extern HudX *g_hud;                 // r13-0x7504
-struct StatG { unsigned char pad[0x740]; unsigned short hits_landed, blocked_enemy, blocked_player; unsigned char padA[2]; unsigned short hits_taken; unsigned char padB[0x752 - 0x74a]; unsigned char flags; };
-extern StatG g_sg;     // 0x80448bc0: player statistics (+0x740 hits landed, +0x742 blocked by enemy, +0x744 blocked by player, +0x748 hits taken, +0x752 flags)
+extern HudX *g_hud;
+extern Hints g_sg;                      /* 80448bc0: the hints count what the player does */
 extern "C" bool PowerState_is_lightning_active(void *power);
 extern "C" void Character_RumbleLong(Character *c);
 extern "C" void Character_RumbleShort(Character *c);
@@ -58,251 +66,285 @@ extern "C" void Character_SpawnHitEffects(Character *v, Character *a, bool kille
 extern "C" void Character_StartImpactReaction(Character *v, int impact, Character *a, float *p, int x);
 extern unsigned char D_803c1e58[];
 
-static inline bool IsImmune(Character *c) { return FB(c->flags5d0)->b10 || c->health.mode == 2 || c->health.mode == 4 || FB(c->flags233)->b80; }
-static inline bool GuardsAllRound(const Character *c) { return ((const F8 *)&c->flags5d0)->b01; }
-/* the skill bonus that a power gives while its mode runs */
-static inline bool PowerModeRuns(Character *c) { return c->power && FB(c->flags5d0)->b40 && ((PowerState *)c->power)->byte1d; }
+
+/* loses no health, shows no reaction, or is not in use */
+static inline bool IgnoresHits(Character *c) { return c->flags5d0.b3 || c->health.mode == BM_SUPERMAN || c->health.mode == BM_PCP_ADDICT || c->flags233.b0; }
+static inline bool GuardsAllRound(const Character *c) { return c->flags5d0.b7; }
+/* he guards while his own power is charged */
+static inline bool GuardsWithPower(Character *c) { return c->power && c->flags5d0.b1 && c->power->guard; }
+/* end the present activity by force (f1, f4 and f11 of shared/activity.h), so that another one can start */
 static inline void EndActivity(Character *c) {
     unsigned char *flags = (unsigned char *)&c->activity;
     int one = 1;
-    ((F8 *)flags)->b40 = one;
-    ((F8 *)flags)->b08 = one;
-    ((F8 *)(flags + 1))->b10 = one;
+    ((Bits8 *)flags)->b1 = one;
+    ((Bits8 *)flags)->b4 = one;
+    ((Bits8 *)(flags + 1))->b3 = one;
 }
-/* the voice of the one that was hit, and the mark on the screen */
-static inline void ShowHit(Character *hit, Character *by) {
-    if (!FB(hit->flags23a)->b02) {
-        SoundSystem_PlayCharacterSound(hit, 0xf, -1);
+/* the sound of the one that was hit, and what is said about it */
+static inline void ReactAloud(Character *hit, Character *by) {
+    if (!hit->flags23a.b6) {
+        SoundSystem_PlayCharacterSound(hit, CHAR_SOUND_BEEN_HIT, -1);
         if (by) {
             if (by == g_player) Speech_react_to_hit(hit);
             else Speech_say_line5_if_near(by);
         }
     }
 }
-/* a raging fighter cannot be hurt; the hit falls back on the other one */
-static inline bool LightningTurnsHit(Character *self, Character *a) {
-    if (self->power && PowerState_is_lightning_active(self->power)) {
-        bool shielded = FB(a->flags5d0)->b20 || PowerModeRuns(a);
+/* While the lightning of the spear runs (PowerState::left), a blow at its owner does nothing but burn the attacker: true. A blow by its
+ * owner burns the victim and counts as usual. Nobody burns who is protected by his own charge (flags5d0.b2) or guards with power. */
+static inline bool LightningTurnsHit(Character *victim, Character *attacker) {
+    if (victim->power && PowerState_is_lightning_active(victim->power)) {
+        bool shielded = attacker->flags5d0.b2 || GuardsWithPower(attacker);
         if (!shielded) {
-            if (self->char_type == 0) Character_RumbleLong(self);
-            ShowHit(a, self);
-            PowerState_record_hit(self->power, a);
-            SoundSystem_PlayMeleeHitSounds(a, self);
+            if (victim->char_type == CT_THE_SPARTAN) Character_RumbleLong(victim);
+            ReactAloud(attacker, victim);
+            PowerState_record_hit(victim->power, attacker);
+            SoundSystem_PlayMeleeHitSounds(attacker, victim);
             return true;
         }
     }
-    if (a->power && PowerState_is_lightning_active(a->power)) {
-        bool shielded = FB(self->flags5d0)->b20 || PowerModeRuns(self);
+    if (attacker->power && PowerState_is_lightning_active(attacker->power)) {
+        bool shielded = victim->flags5d0.b2 || GuardsWithPower(victim);
         if (!shielded) {
-            PowerState_record_hit(a->power, self);
-            ShowHit(self, a);
-            SoundSystem_PlayMeleeHitSounds(a, self);
+            PowerState_record_hit(attacker->power, victim);
+            ReactAloud(victim, attacker);
+            SoundSystem_PlayMeleeHitSounds(attacker, victim);
         }
     }
     return false;
 }
-static inline void DamageShield(Character *v, unsigned br, int amt)
+static inline void DamageShield(Character *c, unsigned breakable, int amount)
 {
-    if (br) {
-        v->health.shield_strength -= (short)amt;
-        if (v->health.shield_strength <= 0) {
-            Health_break_shield(&v->health, 0);
-            SoundSystem_PlayCharacterSound(v->health.owner, 0x20, -1);
+    if (breakable) {
+        c->health.shield_strength -= (short)amount;
+        if (c->health.shield_strength <= 0) {
+            Health_break_shield(&c->health, 0);
+            SoundSystem_PlayCharacterSound(c->health.owner, CHAR_SOUND_SHIELD_BREAK, -1);
         }
     }
 }
-/* the impact this kind of fighter takes instead */
-static inline unsigned short ImpactFor(StatsX *stats, unsigned short impact) {
-    if (impact >= 9) return impact;
-    int other = stats->impact_remap[impact & 0xf];
+/* IMPACT_LEVEL of battle.txt: the impact this type of character takes instead */
+static inline unsigned short RemapImpact(BattleStats *stats, unsigned short impact) {
+    if (impact >= IMPACT_LEVEL_CALCULATE) return impact;
+    int other = stats->impact_level_remap[impact & 0xf];
     if (other != (impact & 0xf)) return other;
     return impact;
 }
-// 8004b050  Character::TakeMeleeHit(attacker, pt): 0 nothing/blocked, 1 hit, 2 killed
-extern "C" int Character_TakeMeleeHit(Character *self, Character *a, void *pt)
+extern "C" int Character_TakeMeleeHit(Character *victim, Character *attacker, void *hit_point)
 {
-    self->health.last_hitter = a;
-    self->last_attacker = a;
-    if (a) self->last_attacker_uid = a->uid;
-    if (FB(self->flags233)->b40) return 0;
-    bool imm = FB(self->flags5d0)->b10 || self->health.mode == 2 || self->health.mode == 3;
-    if (imm) {
-        imm = IsImmune(self);
-        if (imm) goto ret0;
+    victim->health.last_hitter = attacker;
+    victim->last_attacker = attacker;
+    if (attacker) victim->last_attacker_uid = attacker->uid;
+
+    /* who cannot be hit: the dead, the protected, and who rolls or dodges */
+    if (victim->flags233.b1) return HIT_NOTHING;
+    bool protected_now = victim->flags5d0.b3 || victim->health.mode == BM_SUPERMAN || victim->health.mode == BM_INVINCIBLE;
+    if (protected_now) {
+        protected_now = IgnoresHits(victim);        /* BM_INVINCIBLE alone goes on: he reacts, but loses no health */
+        if (protected_now) goto nothing;
     }
-    if (FB(self->state30c)->b20) {
-ret0:
-        return 0;
+    if (victim->state30c.b2) {
+nothing:
+        return HIT_NOTHING;
     }
-    if (LightningTurnsHit(self, a)) {
-        FB(a->flags239)->b08 = 1;
-        return 1;
+    if (LightningTurnsHit(victim, attacker)) {
+        attacker->flags239.b4 = 1;          /* his blow bounces off, as from a block */
+        return HIT_HURT;
     }
-    bool forced;
-    bool raging = a->power && ((PowerState *)a->power)->power_active;
-    if (raging && self->char_type == 0x34 && PowerState_is_lightning_active(a->power)) raging = false;
-    forced = raging;
-    bool front = attack_comes_from_front(self, &a->pos);
-    unsigned short impact = 9;
-    unsigned char deny;
-    int dmg = Character_GetAttackDamage(a, &impact, &deny, self);
-    if (deny && FB(self->health.stats->flags79)->b20) deny = 0;
-    StatsX *vst = (StatsX *)self->health.stats;
-    float rump = vst->rump;
-    if (rump > 1.0f && !front) {
-        dmg = (int)((float)dmg * rump);
-        if (a == g_player && self->char_type != 0x3f && self->char_type != 0x48)
-            Score_AddXp(&a->progress->score, 0, dmg, 0x2e, 0, 0, -1);
+
+    /* a power attack breaks the guard; not that of Ares while the lightning runs */
+    bool breaks_guard;
+    bool power_attack = attacker->power && attacker->power->power_active;
+    if (power_attack && victim->char_type == CT_ARES && PowerState_is_lightning_active(attacker->power)) power_attack = false;
+    breaks_guard = power_attack;
+
+    /* damage and impact from the table of the attacker's weapon and clip */
+    bool front = attack_comes_from_front(victim, &attacker->pos);
+    unsigned short impact = IMPACT_LEVEL_CALCULATE;
+    unsigned char deny_remap;
+    int damage = Character_GetAttackDamage(attacker, &impact, &deny_remap, victim);
+    if (deny_remap && victim->health.stats->flags79.b2) deny_remap = 0;     /* FORCE_IMPACT_REMAP */
+
+    /* from behind it hurts more; the player scores for that, and for a blow into somebody else's wind-up */
+    BattleStats *victim_stats = victim->health.stats;
+    float rump_vulnerability = victim_stats->rump_vulnerability;
+    if (rump_vulnerability > 1.0f && !front) {
+        damage = (int)((float)damage * rump_vulnerability);
+        if (attacker == g_player && victim->char_type != CT_DUMMY_COLLISION && victim->char_type != CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE)
+            Score_AddXp(&attacker->progress->score, 0, damage, XP_WEAK_SPOT, 0, 0, -1);
     }
-    if (self->activity.data.id == 0x20 && front && self->health.attack_state == 2 && a == g_player
-        && self->char_type != 0x3f && self->char_type != 0x48)
-        Score_AddXp(&a->progress->score, 0, dmg, 0x2d, 0, 0, -1);
-    if (a->char_type == 0) {
-        if (a->anim.clip_id == 0x45 && ((PowerState *)a->power)->power_active) forced = true;
-        if (a->weapon_kind == 2 && self->char_type != 0x34) forced = true;
-        if (a->progress->timers[TIMER_RAGE] > 0.0f) forced = true;
+    if (victim->activity.data.id == ACTIVITY_ATTACK && front && victim->health.attack_state == ATTACK_STATE_WIND_UP && attacker == g_player
+        && victim->char_type != CT_DUMMY_COLLISION && victim->char_type != CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE)
+        Score_AddXp(&attacker->progress->score, 0, damage, XP_COUNTER_ATTACK, 0, 0, -1);
+
+    /* more blows of the player that break a guard: one attack during power, the axe (not against Ares), the rage pickup */
+    if (attacker->char_type == CT_THE_SPARTAN) {
+        if (attacker->anim.clip_id == ATTACK_SWEEP_TYPE2_STRIKE && attacker->power->power_active) breaks_guard = true;
+        if (attacker->weapon_kind == WEAPON_AXE && victim->char_type != CT_ARES) breaks_guard = true;
+        if (attacker->progress->timers[TIMER_RAGE] > 0.0f) breaks_guard = true;
     }
-    dmg = ScaleDamageForDifficulty(self, a, dmg);
-    if (!FB(self->flags23a)->b02) SoundSystem_PlayMeleeHitSounds(a, self);
-    if ((FB(self->flags5d0)->b40 || FB(self->flags235)->b08) && front) {
-        if (hit_resolve_block(self, a, pt, &dmg, forced) == 0) {
-            if (self->char_type == 0) {
-                FB(g_sg.flags)->b20 = 1; g_sg.blocked_player++;
-                ScoreCounters_AddEvent(&self->progress->score.counters, 5);
-            } else if (a->char_type == 0) {
-                FB(g_sg.flags)->b40 = 1; g_sg.blocked_enemy++;
-                ScoreCounters_AddEvent(&a->progress->score.counters, 2);
+    damage = ScaleDamageForDifficulty(victim, attacker, damage);
+    if (!victim->flags23a.b6) SoundSystem_PlayMeleeHitSounds(attacker, victim);
+
+    /* he guards and faces the blow */
+    if ((victim->flags5d0.b1 || victim->flags235.b4) && front) {
+        if (hit_resolve_block(victim, attacker, hit_point, &damage, breaks_guard) == 0) {
+            if (victim->char_type == CT_THE_SPARTAN) {
+                g_sg.flags752.b2 = 1; g_sg.hits_blocked++;
+                ScoreCounters_AddEvent(&victim->progress->score.counters, SCORE_EVENT_BLOCK);
+            } else if (attacker->char_type == CT_THE_SPARTAN) {
+                g_sg.flags752.b1 = 1; g_sg.hits_blocked_by_enemy++;
+                ScoreCounters_AddEvent(&attacker->progress->score.counters, SCORE_EVENT_BLOCKED_BY_ENEMY);
             }
-            return 0;
+            return HIT_NOTHING;
         }
-        if (dmg == 0) impact = 3;
+        if (damage == 0) impact = IMPACT_LEVEL_3;       /* UNBLOCKABLE_ATTACKS WITH_NO_DAMAGE: only pushed */
     }
-    Tactics_ResetMullerCounts(&a->health);
-    int hp_before = self->health.hp;
-    if (a->char_type == 0) {
-        FB(g_sg.flags)->b80 = 1; g_sg.hits_landed++;
-        if (dmg > hp_before) PowerState_add_hit_to_meter(g_player->power, hp_before);
-        else PowerState_add_hit_to_meter(g_player->power, dmg);
+
+    Tactics_ResetMullerCounts(&attacker->health);
+    int hp_before = victim->health.hp;
+    if (attacker->char_type == CT_THE_SPARTAN) {
+        g_sg.flags752.b0 = 1; g_sg.hits_landed++;
+        /* only health that was really there fills the strike meter */
+        if (damage > hp_before) PowerState_add_hit_to_meter(g_player->power, hp_before);
+        else PowerState_add_hit_to_meter(g_player->power, damage);
     }
-    if (self->char_type == 0x3f || self->char_type == 0x48) {
-        ((Order *)self->order_cur)->TakeHit(a, dmg, 0, 0);
-        return 1;
+    /* two types are only things that can be hit: their order deals with the blow */
+    if (victim->char_type == CT_DUMMY_COLLISION || victim->char_type == CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE) {
+        ((CharacterOrder *)victim->order_cur)->OnDamage((EntityInterface *)attacker, damage, 0, 0);
+        return HIT_HURT;
     }
-    int hp_after = character_peek_damage_result(self, dmg, a);
+
+    /* what will be left of him? The health itself is taken further down */
+    int hp_after = character_peek_damage_result(victim, damage, attacker);
     bool killed = (hp_after == 0);
-    if (!FB(self->flags23a)->b02) {
+    if (!victim->flags23a.b6) {
         if (!killed) {
-            SoundSystem_PlayCharacterSound(self, 0xf, -1);
-            if (a) { if (a == g_player) Speech_react_to_hit(self); else Speech_say_line5_if_near(a); }
+            SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_BEEN_HIT, -1);
+            if (attacker) { if (attacker == g_player) Speech_react_to_hit(victim); else Speech_say_line5_if_near(attacker); }
         } else {
-            SoundSystem_PlayCharacterSound(self, 0x2b, -1);
-            if (a) {
-                Speech_say_line6_if_near(a);
-                if (a->anim.clip_id == 0x66) SoundSystem_PlayCharacterSound(self, 0x2f, -1);
-                else SoundSystem_PlayCharacterSound(self, 0x11, -1);
-            } else SoundSystem_PlayCharacterSound(self, 0x11, -1);
+            SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_FATAL_HIT, -1);
+            if (attacker) {
+                Speech_say_line6_if_near(attacker);
+                if (attacker->anim.clip_id == ANIM_POWER_ATTACK_CENTERED_GENERIC) SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_BODY_EXPLODE, -1);
+                else SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_DYING, -1);
+            } else SoundSystem_PlayCharacterSound(victim, CHAR_SOUND_DYING, -1);
         }
     }
-    if (a->char_type == 0) {
-        ((Order *)self)->s46();
-        Character_AwardRescueXp(self, killed);
-        void *shownName = Ent_CHARACTER_NAME_OVERRIDE_find(self);
-        unsigned char buf[0x100];
-        if (!shownName) { CharacterNames_MakeName(D_803c1e58, buf, self->char_type, self->uid); shownName = buf; }
-        HealthBars_QueueHit((char *)g_hud->data, ((SpawnedBy *)self)->spawn_point, shownName, Character_GetHealthBarPicture(self), *(short *)&self->health.stats->max_health, hp_before, hp_after);
+    if (attacker->char_type == CT_THE_SPARTAN) {
+        ((EntityInterface *)victim)->IsEnemyOfPlayer();     /* the original asks and does not use the answer */
+        Character_AwardRescueXp(victim, killed);
+        void *shown_name = Ent_CHARACTER_NAME_OVERRIDE_find(victim);
+        unsigned char made_name[0x100];
+        if (!shown_name) { CharacterNames_MakeName(D_803c1e58, made_name, victim->char_type, victim->uid); shown_name = made_name; }
+        HealthBars_QueueHit((char *)g_hud->health_bars, victim->spawn_point, shown_name, Character_GetHealthBarPicture(victim), victim->health.stats->max_health, hp_before, hp_after);
     }
+
+    /* May the blow interrupt what he does? flags5d0.b5: not from the front, with b7 not from behind either (UNINTERRUPTIBLE_ATTACKS).
+     * The axe always interrupts. */
     bool can_react;
-    bool immune;
-    if (((SkelX *)a->anim.skeleton)->battle_table == 0x53) can_react = true;
-    else can_react = !FB(self->flags5d0)->b04 || (!front && !GuardsAllRound(self));
+    bool ignores_hits;
+    if (attacker->anim.skeleton->battle_table == CT_THE_SPARTAN_USING_AXE) can_react = true;
+    else can_react = !victim->flags5d0.b5 || (!front && !GuardsAllRound(victim));
     if (!killed) {
-        bool shielded_state = IsImmune(self);
-        if (shielded_state || !can_react) goto react;
+        bool stays_calm = IgnoresHits(victim);
+        if (stays_calm || !can_react) goto no_reaction;
     }
+
+    /* the dead man's shield breaks too, if it is of the kind that one blow breaks */
     if (killed) {
-        short ms = *(short *)&self->health.stats->max_shield_strength;
-        if (ms == 1) {
-            unsigned br = FB(((StatsX *)self->health.stats)->flags_79)->b08;
-            if (br && !FB(self->health.flags42)->b80) {
-                DamageShield(self, br, ms);
-                Character_SpawnShieldDebris(self, a);
+        short shield_strength = victim->health.stats->max_shield_strength;
+        if (shield_strength == 1) {
+            unsigned breakable = victim->health.stats->flags79.b4;
+            if (breakable && !victim->health.flags42.b0) {
+                DamageShield(victim, breakable, shield_strength);
+                Character_SpawnShieldDebris(victim, attacker);
             }
         }
     }
-    if (FB(self->flags234)->b80) { impact = 4; deny = 1; }
-    else if (impact == 9) impact = 2;
-    if (!killed) goto not_killed;
+
+    /* choose the impact */
+    if (victim->flags234.b0) { impact = IMPACT_IN_AIR; deny_remap = 1; }
+    else if (impact == IMPACT_LEVEL_CALCULATE) impact = IMPACT_LEVEL_2;
+    if (!killed) goto survived;
     if (killed) {
-        StatsX *as = (StatsX *)a->health.stats;
-        if ((FB(as->flags_7a)->b08 || a->activity.data.id == 0x2b || a->activity.data.id == 0x27 || a->activity.data.id == 0x2c) && !deny) {
-            deny = 1; impact = 8;
+        BattleStats *attacker_stats = attacker->health.stats;
+        /* FATAL_HITS_BEHEAD_VICTIM, and the big swings of the hero, let him die on his feet */
+        if ((attacker_stats->flags7a.b4 || attacker->activity.data.id == ACTIVITY_SWEEP_ATTACK || attacker->activity.data.id == ACTIVITY_POWER_ATTACK_CENTERED || attacker->activity.data.id == ACTIVITY_SUPERCHARGED_SWEEP_ATTACK) && !deny_remap) {
+            deny_remap = 1; impact = IMPACT_DEATH_STANDING;
         }
     }
-    if (impact == 10) {
-        if (!FB(((StatsX *)self->health.stats)->flags_7b)->b10) return 0;
-        if (a->char_type == 0) {
-            Speech_react_to_kill(self);
-            Score_fatality(&a->progress->score, ((StatsX *)self->health.stats)->experience, *(short *)&self->health.stats->max_health);
+    if (impact == IMPACT_DEATH_ON_GROUND) {             /* a finishing move */
+        if (!victim->health.stats->flags7b.b3) return HIT_NOTHING;      /* CAN_BE_HIT_ON_GROUND */
+        if (attacker->char_type == CT_THE_SPARTAN) {
+            Speech_react_to_kill(victim);
+            Score_fatality(&attacker->progress->score, victim->health.stats->experience, victim->health.stats->max_health);
         }
     }
-    goto after_react;
-not_killed:
-    CountAttack__7TacticsFP9Character(&self->health, a);
-    Character_notify_ai_of_hit(self, a, 0);
-    goto after_react;
-react:
-        impact = 9;
-    immune = IsImmune(self);
-    if (!immune && !can_react) {
-        FB(self->flags235)->b04 = 1;
-        if (self->char_type == 0) Character_RumbleShort(self);
-        else if (a->char_type == 0) Character_RumbleShort(a);
-        CountAttack__7TacticsFP9Character(&self->health, a);
+    goto impact_chosen;
+survived:
+    CountAttack__7TacticsFP9Character(&victim->health, attacker);
+    Character_notify_ai_of_hit(victim, attacker, 0);
+    goto impact_chosen;
+no_reaction:
+    impact = IMPACT_LEVEL_CALCULATE;                    /* here: none */
+    ignores_hits = IgnoresHits(victim);
+    if (!ignores_hits && !can_react) {
+        victim->flags235.b5 = 1;                        /* 80024138 freezes his attack for a moment */
+        if (victim->char_type == CT_THE_SPARTAN) Character_RumbleShort(victim);
+        else if (attacker->char_type == CT_THE_SPARTAN) Character_RumbleShort(attacker);
+        CountAttack__7TacticsFP9Character(&victim->health, attacker);
     }
-    if (a->char_type == 0) Character_RumbleShort(a);
-    else if (self->char_type == 0) Character_RumbleLong(self);
-after_react:
-    if (FB(self->flags23a)->b02 && (!killed || FB(((StatsX *)self->health.stats)->flags_7a)->b02)) {
-        if (Character_TakeSimpleDamage(self, dmg, a)) return 2;
-        return 1;
+    if (attacker->char_type == CT_THE_SPARTAN) Character_RumbleShort(attacker);
+    else if (victim->char_type == CT_THE_SPARTAN) Character_RumbleLong(victim);
+impact_chosen:
+
+    /* those who only lose health; when such a one dies, only CAN_BE_GIBBED sends him this way */
+    if (victim->flags23a.b6 && (!killed || victim->health.stats->flags7a.b6)) {
+        if (Character_TakeSimpleDamage(victim, damage, attacker)) return HIT_KILLED;
+        return HIT_HURT;
     }
-    if (self->char_type == 0x15 && self->anim.clip_id == 0xc9
-        && self->anim.time < 0.05f * (float)((AnimClip *)self->anim.skeleton->anim_data[self->anim.clip_id])->meta.impact.start_pain) {
-        Character_ApplyDamage(self, dmg, a, 0);
-        EndActivity(self);
-        Activities_StartZombieRiseFrom(&self->activity, a);
-        { int r = 1; if (killed) r = 2; return r; }
+    /* a zombie that is hit before a certain frame of this clip starts to rise */
+    if (victim->char_type == CT_ROMAN_ZOMBIE_WARRIOR && victim->anim.clip_id == ANIM_CHARACTER_TYPE_SPECIFIC_1
+        && victim->anim.time < 0.05f * (float)((AnimClip *)victim->anim.skeleton->anim_data[victim->anim.clip_id])->meta.impact.start_pain) {
+        Character_ApplyDamage(victim, damage, attacker, 0);
+        EndActivity(victim);
+        Activities_StartZombieRiseFrom(&victim->activity, attacker);
+        { int result = HIT_HURT; if (killed) result = HIT_KILLED; return result; }
     }
-    StatsX *vs = (StatsX *)self->health.stats;
-    if (((vs->flags_77 >> 4) & 3) && killed) {
-        Character_ApplyDamage(self, dmg, a, 0);
-        if (!FB(self->flags234)->b40 && !FB(self->flags234)->b80 && self->activity.data.id != 0xbf) {
-            EndActivity(self);
-            Activities_StartExplosiveDeath(&self->activity, a, 0, 0);
+    /* EXPLOSIVE: he blows up when he dies on his feet */
+    BattleStats *stats = victim->health.stats;
+    if (((WHOLE_BYTE(stats->flags77) >> 4) & 3) && killed) {
+        Character_ApplyDamage(victim, damage, attacker, 0);
+        if (!victim->flags234.b1 && !victim->flags234.b0 && victim->activity.data.id != ACTIVITY_EXPLOSIVE_DEATH) {
+            EndActivity(victim);
+            Activities_StartExplosiveDeath(&victim->activity, attacker, 0, 0);
         }
-        return 2;
+        return HIT_KILLED;
     }
-    unsigned short imp = impact;
-    if (!deny && (!raging || FB(vs->flags_78)->b01)) {
-        impact = ImpactFor(vs, imp);
+
+    /* the type's own IMPACT_LEVEL table, for a power attack only with REMAP_POWER_IMPACTS */
+    unsigned short table_impact = impact;
+    if (!deny_remap && (!power_attack || stats->flags78.b7)) {
+        impact = RemapImpact(stats, table_impact);
     }
-    if (impact == 0xe) impact = 1;
-    if (dmg != 0 && impact != 0xb) {
-        Character_ApplyDamage(self, dmg, a, 0);
-        Character_SpawnHitEffects(self, a, killed, (float)dmg);
+    if (impact == IMPACT_LEVEL_1_IF_NOT_MOVING) impact = IMPACT_LEVEL_1;
+    if (damage != 0 && impact != IMPACT_DODGE) {
+        Character_ApplyDamage(victim, damage, attacker, 0);
+        Character_SpawnHitEffects(victim, attacker, killed, (float)damage);
     }
-    if (impact != 9) {
-        float p[4];
-        p[0] = 0.0f; p[1] = 0.0f; p[2] = 0.0f;
-        Character_StartImpactReaction(self, impact, a, p, 0x23);
+    if (impact != IMPACT_LEVEL_CALCULATE) {
+        float push[4];                                  /* none of its own */
+        push[0] = 0.0f; push[1] = 0.0f; push[2] = 0.0f;
+        Character_StartImpactReaction(victim, impact, attacker, push, NO_BONE);
     }
-    if (self->char_type == 0) {
+    if (victim->char_type == CT_THE_SPARTAN) {
         if (!killed) {
-            FB(g_sg.flags)->b08 = 1;
+            g_sg.flags752.b4 = 1;
             g_sg.hits_taken++;
-            return 1;
+            return HIT_HURT;
         }
-        return 2;
+        return HIT_KILLED;
     }
-    { int r2 = 1; if (killed) r2 = 2; return r2; }
+    { int result = HIT_HURT; if (killed) result = HIT_KILLED; return result; }
 }
