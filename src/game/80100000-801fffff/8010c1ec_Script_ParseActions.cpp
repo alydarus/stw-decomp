@@ -192,9 +192,15 @@ static inline Widget **FindWidget(Script *script, const StringList *words, unsig
     return WidgetTable_Find(&script->widgets, StringList_At(words, pos));
 }
 
+/* a number of the script as 16.16 fixed point */
+static inline void ReadFixed(const StringList *words, unsigned int pos, int *number) {
+    WString_ToSignedInt(StringList_At(words, pos), number);
+    *number = *number << 16;
+}
 unsigned char Script_ParseActions(Script *script, Action **link, const StringList *words, unsigned int pos)
 {
     if (WString_EqualsChars(StringList_At(words, pos), "IF")) {
+        /* IF flag | IF number sign number: runs the rest of the line only if it is true */
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeBool **flag;
             IfAction *action = (IfAction *)((IfActionList *)&script->pools->ifs)->NewItem();
@@ -234,6 +240,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "SET")) {
+        /* SET flag flag | SET number number [+ - * / number]; the number that is set has a name in small letters */
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeBool **flag = FakeBoolTable_Find(&script->bools, StringList_At(words, pos + 1));
             if (flag) {
@@ -303,6 +310,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "INC")) {
+        /* INC number */
         if (StringList_HasAtLeast(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
@@ -319,6 +327,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "DEC")) {
+        /* DEC number */
         if (StringList_HasAtLeast(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
@@ -353,6 +362,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "LOAD")) {
+        /* LOAD number: the number of the save */
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
             IntAction *action = (IntAction *)((LoadActionList *)&script->pools->load)->NewItem();
@@ -368,6 +378,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "SAVE")) {
+        /* SAVE number */
         if (StringList_HasAtLeast(words, pos + 3)) {
             FakeInt **value;
             IntAction *action = (IntAction *)((SaveActionList *)&script->pools->save)->NewItem();
@@ -494,6 +505,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "HIDE")) {
+        /* HIDE items | widget | $ */
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
@@ -538,6 +550,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "LOCK")) {
+        /* LOCK widget | $ */
         if (StringList_HasAtLeast(words, pos + 2)) {
             Action *action;
             Widget **widget;
@@ -570,6 +583,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "FOCUS")) {
+        /* FOCUS items | widget | $ */
         if (StringList_HasAtLeast(words, pos + 2)) {
             FocusAction *action;
             Widget **widget;
@@ -594,6 +608,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "ANIMATE_FROM")) {
+        /* ANIMATE_FROM target steps x y width height angle: starts moved by these amounts and comes back to where it is (80101df8); target: items, a widget, or $ for the one that runs this */
         if (StringList_HasAtLeast(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
@@ -611,22 +626,18 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->x);
-            action->x = action->x << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->y);
-            action->y = action->y << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 5), &action->width);
-            action->width = action->width << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 6), &action->height);
-            action->height = action->height << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 7), &action->angle);
+            ReadFixed(words, pos + 3, &action->x);
+            ReadFixed(words, pos + 4, &action->y);
+            ReadFixed(words, pos + 5, &action->width);
+            ReadFixed(words, pos + 6, &action->height);
+            ReadFixed(words, pos + 7, &action->angle);
             link = &action->base.next;
             pos = pos + 8;
-            action->angle = action->angle << 16;
         } else {
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "ANIMATE")) {
+        /* ANIMATE target steps x y width height angle */
         if (StringList_HasAtLeast(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
@@ -644,22 +655,18 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->x);
-            action->x = action->x << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->y);
-            action->y = action->y << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 5), &action->width);
-            action->width = action->width << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 6), &action->height);
-            action->height = action->height << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 7), &action->angle);
+            ReadFixed(words, pos + 3, &action->x);
+            ReadFixed(words, pos + 4, &action->y);
+            ReadFixed(words, pos + 5, &action->width);
+            ReadFixed(words, pos + 6, &action->height);
+            ReadFixed(words, pos + 7, &action->angle);
             link = &action->base.next;
             pos = pos + 8;
-            action->angle = action->angle << 16;
         } else {
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "TRANSLATE")) {
+        /* TRANSLATE target steps x y */
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
@@ -677,12 +684,10 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->x);
-            action->x = action->x << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->y);
+            ReadFixed(words, pos + 3, &action->x);
+            ReadFixed(words, pos + 4, &action->y);
             link = &action->base.next;
             pos = pos + 5;
-            action->y = action->y << 16;
         } else {
             return 0;
         }
@@ -704,16 +709,15 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->x);
-            action->x = action->x << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->y);
+            ReadFixed(words, pos + 3, &action->x);
+            ReadFixed(words, pos + 4, &action->y);
             link = &action->base.next;
             pos = pos + 5;
-            action->y = action->y << 16;
         } else {
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "RESIZE")) {
+        /* RESIZE target steps width height */
         if (StringList_HasAtLeast(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
@@ -731,12 +735,10 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->width);
-            action->width = action->width << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->height);
+            ReadFixed(words, pos + 3, &action->width);
+            ReadFixed(words, pos + 4, &action->height);
             link = &action->base.next;
             pos = pos + 5;
-            action->height = action->height << 16;
         } else {
             return 0;
         }
@@ -758,16 +760,15 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->width);
-            action->width = action->width << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->height);
+            ReadFixed(words, pos + 3, &action->width);
+            ReadFixed(words, pos + 4, &action->height);
             link = &action->base.next;
             pos = pos + 5;
-            action->height = action->height << 16;
         } else {
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "ROTATE")) {
+        /* ROTATE target steps angle */
         if (StringList_HasAtLeast(words, pos + 4)) {
             WidgetList **items;
             Widget **widget;
@@ -785,14 +786,14 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->angle);
+            ReadFixed(words, pos + 3, &action->angle);
             link = &action->base.next;
             pos = pos + 4;
-            action->angle = action->angle << 16;
         } else {
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "COLOUR")) {
+        /* COLOUR target steps red green blue alpha */
         if (StringList_HasAtLeast(words, pos + 7)) {
             WidgetList **items;
             Widget **widget;
@@ -810,20 +811,17 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
                 }
             }
             WString_ToSignedInt(StringList_At(words, pos + 2), &action->steps);
-            WString_ToSignedInt(StringList_At(words, pos + 3), &action->colour[0]);
-            action->colour[0] = action->colour[0] << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 4), &action->colour[1]);
-            action->colour[1] = action->colour[1] << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 5), &action->colour[2]);
-            action->colour[2] = action->colour[2] << 16;
-            WString_ToSignedInt(StringList_At(words, pos + 6), &action->colour[3]);
+            ReadFixed(words, pos + 3, &action->colour[0]);
+            ReadFixed(words, pos + 4, &action->colour[1]);
+            ReadFixed(words, pos + 5, &action->colour[2]);
+            ReadFixed(words, pos + 6, &action->colour[3]);
             link = &action->base.next;
             pos = pos + 7;
-            action->colour[3] = action->colour[3] << 16;
         } else {
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "SLEEP")) {
+        /* SLEEP widget | $ steps */
         if (StringList_HasAtLeast(words, pos + 3)) {
             SleepAction *action;
             Widget **widget;
@@ -841,6 +839,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "RESET_POS")) {
+        /* RESET_POS target */
         if (StringList_HasAtLeast(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
@@ -863,6 +862,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "PLAY")) {
+        /* PLAY sound, and so SPEAK and STREAM */
         if (StringList_HasAtLeast(words, pos + 2)) {
             SoundAction *action = (SoundAction *)((PlayActionList *)&script->pools->play)->NewItem();
             *link = &action->base;
@@ -896,6 +896,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "PLAY_MPEG")) {
+        /* PLAY_MPEG film; LOOPED: it stays, FULLSCREEN: the next action waits until it is over */
         if (StringList_HasAtLeast(words, pos + 2)) {
             MovieAction *action = (MovieAction *)((MovieActionList *)&script->pools->movie)->NewItem();
             *link = &action->base;
@@ -953,6 +954,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         pos = pos + 1;
         action->widget = 0;
     } else if (WString_EqualsChars(StringList_At(words, pos), "TRANSITION")) {
+        /* TRANSITION menu */
         if (StringList_HasAtLeast(words, pos + 2)) {
             TransitionAction *action;
             MenuPage **menu = MenuPageTable_Find(&script->menus, StringList_At(words, pos + 1));
@@ -968,6 +970,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     } else if (WString_EqualsChars(StringList_At(words, pos), "LEVEL")) {
+        /* LEVEL name */
         if (StringList_HasAtLeast(words, pos + 2)) {
             LevelAction *action = (LevelAction *)((LevelActionList *)&script->pools->level)->NewItem();
             *link = &action->base;
@@ -988,6 +991,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
         pos = pos + 1;
         link = &action->next;
     } else {
+        /* no keyword: the name of an ACTIONS block of the script, and what it is to work on */
         ActionList **actions = MenuActionsTable_Find(&script->actions, StringList_At(words, pos));
         if (actions) {
             WidgetList **items;
@@ -1016,6 +1020,7 @@ unsigned char Script_ParseActions(Script *script, Action **link, const StringLis
             return 0;
         }
     }
+    /* the next action of the line */
     if (pos < cnt__10StringListCFv(words)) {
         return Script_ParseActions(script, link, words, pos);
     }
