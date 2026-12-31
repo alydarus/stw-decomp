@@ -117,7 +117,7 @@ static inline void StopHoldingBack(AresSpecialModule *module) {
         module->holds = 0;
     }
 }
-/* the entries of the list of his fighters; CountAlive leaves out those without health or with flags23a.b1 */
+/* the entries of the list of his fighters; CountAlive leaves out the dead (hp 0, or flags23a.b1 from 8004669c) */
 static inline int CountFighters() {
     int n = 0;
     int i;
@@ -157,7 +157,7 @@ static inline void KeepBack(AresSpecialModule *module) {
     AresSpecialModule_post_hold(module);
 }
 void AresSpecialModule_update(AresSpecialModule *module) {
-    /* set to take simple damage only: 1 s later the leader bursts and goes on to spawn clones, a clone dies */
+    /* turned to stone (800b5460): 1 s later the leader bursts and goes on to spawn clones, a clone dies */
     if (module->host->flags23a.b6) {
         if (module->flags.b6) {
             if (module->until < D_80360434[0]) {

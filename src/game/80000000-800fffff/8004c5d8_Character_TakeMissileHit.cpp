@@ -321,7 +321,7 @@ extern "C" u32 Character_TakeMissileHit(Character *victim, void *from, Character
     hp_after = Character_ApplyDamage(victim, amount, shooter, 0);
     killed = hp_after == 0;
 
-    /* 5. those that take it their own way: only health, a thing with an order of its own, a zombie before it rises */
+    /* 5. those that take it their own way: turned to stone (80099e80, 800b5460), a thing with an order of its own, a zombie before it rises */
     if (victim->flags23a.b6) {
         if (!killed || victim->health.stats->flags7a.b6) Character_TakeSimpleDamage(victim, amount, shooter);
         return 1;

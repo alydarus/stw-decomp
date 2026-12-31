@@ -100,7 +100,7 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
     }
 
     /* those that take it their own way or not at all */
-    if (c->flags23a.b6) {
+    if (c->flags23a.b6) {                       /* turned to stone (80099e80, 800b5460) */
         Character_TakeSimpleDamage(c, (u32)hurt, by);
         return;
     }

@@ -299,7 +299,7 @@ no_reaction:
     else if (victim->char_type == CT_THE_SPARTAN) Character_RumbleLong(victim);
 impact_chosen:
 
-    /* those who only lose health; when such a one dies, only CAN_BE_GIBBED sends him this way */
+    /* turned to stone (80099e80, 800b5460): no reaction; one who dies of it goes this way only with CAN_BE_GIBBED */
     if (victim->flags23a.b6 && (!killed || victim->health.stats->flags7a.b6)) {
         if (Character_TakeSimpleDamage(victim, damage, attacker)) return HIT_KILLED;
         return HIT_HURT;

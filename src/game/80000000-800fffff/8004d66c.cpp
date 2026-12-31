@@ -118,7 +118,7 @@ extern "C" void Character_TakeHit2(Character *victim, Character *attacker, unsig
         victim->flags235.b5 = 1;
         return;
     }
-    if (victim->flags23a.b6) {
+    if (victim->flags23a.b6) {                          /* turned to stone (80099e80, 800b5460) */
         Character_TakeSimpleDamage(victim, 0, attacker);
         return;
     }

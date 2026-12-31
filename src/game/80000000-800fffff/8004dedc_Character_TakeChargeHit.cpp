@@ -135,7 +135,7 @@ void Character_TakeChargeHit(Character *victim, Character *attacker, u16 charge_
     u16 damage = scaleByDifficulty(victim, attacker, table_damage);
     if (attacker->char_type == CT_MINOTAUR && victim->char_type != CT_THE_SPARTAN) damage = victim->hp;
 
-    if (victim->flags23a.b6) {
+    if (victim->flags23a.b6) {                          /* turned to stone (80099e80, 800b5460) */
         Character_TakeSimpleDamage(victim, damage, attacker);
         return;
     }
