@@ -69,7 +69,7 @@ New matches must be clean. None of these, anywhere in game code (`src/game/`):
 - dummy locals, empty blocks / empty statements, and no-op masks or casts added to move registers;
 - reading uninitialised variables on purpose, unless the original provably did so (say so in the header).
 
-The 5 existing matches that use tricks stay as behaviour references and are counted separately ("concessions"). Replacing
+The 2 existing matches that use tricks stay as behaviour references and are counted separately ("concessions"). Replacing
 them with clean versions is welcome (`TASKS.md`, task 2); adding new ones is not. A polish edit must never turn a clean
 function into a tricked one.
 
