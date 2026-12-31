@@ -124,11 +124,11 @@ extern "C" void PriestessAttack_Update(PriestessAttack *effect, u8 full_step, fl
         SetV4(&way, effect->charm[j].target.x - effect->charm[j].offset.x, effect->charm[j].target.y - effect->charm[j].offset.y, effect->charm[j].target.z - effect->charm[j].offset.z, unset_w);
         if (Vec3_Length(&way) <= most) {
             CopyV4(&effect->charm[j].offset, &effect->charm[j].target);
-            f32 x, y, no_offset;
-            no_offset = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+            f32 x, y, z;
+            z = 0.2f * Rng_float(&sda_m6630) + -0.1f;
             y = 0.2f * Rng_float(&sda_m6630) + -0.1f;
             x = 0.2f * Rng_float(&sda_m6630) + -0.1f;
-            SetV4(&effect->charm[j].target, x, y, no_offset, unset_w);
+            SetV4(&effect->charm[j].target, x, y, z, unset_w);
         } else {
             V3 *direction = Vec3_NormaliseInPlace(&way);
             float step_x = direction->x * most;
