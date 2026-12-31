@@ -34,9 +34,11 @@ Claim a range or a task before you start (`CONTRIBUTING.md`).
 
 ## 1. Names
 
-About **470** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`; 338 of them are static initialisers, which keep it.
-About **50** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
-About **240** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`; what is left mostly has no reader or no evidence.
+**339** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`. 338 of them are static
+initialisers (they stand in the DOL's start-up table at 0x802ddf00) and keep their name; the other is 801610a4, the destructor of a list whose element type has no name yet.
+**4** are flagged for pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`. Only 8004a1ac really has it: the DOL itself
+computes that byte offset, and about 80 forms without it do not match. 800ca670, 8023e3e8 and 80297a3c add plain numbers (a colour, a size, a glyph number), which the census cannot tell apart.
+**0** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
 
 - Give a real name only with evidence: a string or assert text in the DOL, an existing header (including the notes
   from the Xbox build), what the callers and callees do, `include/include/game_enums.h`. Cite it in the header comment or
@@ -52,16 +54,18 @@ About **240** use struct fields that only have a position as their name (`->x1c`
 | address | problem |
 |---|---|
 | 8014d7ec | an `s32` type with no evidence outside the match; the best plain `int` forms are 5-6 words off |
-| 802bc280 | uses an optimisation `#pragma` (scheduling off) |
+| 802bc280 | uses an optimisation `#pragma` (scheduling off), as do two other public sources of this library around the same function; no form without it matches |
+
+The headers of both files list what was already tried.
 
 A clean rewrite, or real evidence for the `s32` (a caller, a sibling, the Xbox build), moves a function to clean.
 (The 21 Activity constructors that used inline asm are solved: ordinary bit-fields set in the constructor's initialiser list, see
 `include/match/FP/bitf1t/act1a.h`.)
 
-## 3. Stored values that cannot be decided (9 functions)
+## 3. Stored values that cannot be decided (none left)
 
-`python tools/verify_all.py --notes` lists them. Most are local class tables whose class has a placeholder name, so
-the tool cannot tell whether the table is the right one. Find the real class (or show that the table is the one the
+`python tools/verify_all.py --notes` lists them; at the moment there are none. A new note usually means a class table whose
+function has a name that `data/functions.csv` does not know. Find the real class (or show that the table is the one the
 DOL uses) and declare it so the note goes away. Data you do not know stays `extern`.
 
 ## 4. Hard-to-read functions

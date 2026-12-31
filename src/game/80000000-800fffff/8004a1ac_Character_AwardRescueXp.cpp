@@ -45,7 +45,8 @@ static inline u8 isX(int k) {
 static inline bool ok(AttackGroup *s, Character *self) { return s->leader && s->leader != self && s->flags.b0; }
 static inline u32 hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 /* p[i].leader in the return would be the plain form: MWCC then keeps the leader of the test (275 words); with the index widened to int the
-   second load of the DOL (8004a328 lwzx) is there, but 7 words have other registers (45 forms tried) */
+   second load of the DOL (8004a328 lwzx) is there, but 7 words have other registers: r3 and r5 change places at 8004a2f4..8004a334
+   (about 80 forms tried, also an accessor with an int index) */
 static inline Character *slot(Character *e, Character *self) {
     AttackGroup *p = e->health.groups;
     int off;

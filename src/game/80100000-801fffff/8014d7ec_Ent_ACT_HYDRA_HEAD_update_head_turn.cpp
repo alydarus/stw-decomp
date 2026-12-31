@@ -16,6 +16,8 @@
    Grey area, `s32 state`: the SDK s32 (signed long), as in the published 801dc768. MWCC keeps an s32 local that is compared
    with a literal, which is what the DOL has (8014d8ec lwz r3,0x348; the 0x4330 word in r0). An int local is folded into
    the test. It is one ordinary load and one ordinary compare.
+   No outside evidence for s32: the 14 other compares of Character +0x348 in the DOL (80047cb0 to 801e4354) fit int, and no
+   switch reads it. With int, 18 more forms (owner, Health or result in a local, order, ternary, switch) leave 6 words or more.
    Grey area, body_yaw: read into a local after the atan2 call, as the DOL does (8014d88c..98).
    ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose): without a skeleton the bone number is 0 (8014d9a4) and the three joints
    before it are written at index -1, -2 and -3 (8014d9dc..8014da0c, stores 8014da3c..80). Xbox does the same (0xe8b32,
