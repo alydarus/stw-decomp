@@ -32,13 +32,13 @@ enum {
     STEP_WANT_CLONES = 3,
     STEP_WANT_FIRE_TRAIL = 4,
     STEP_WANT_DEAD = 5,
-    STEP_IN_TROUBLE = 6,            /* throws the target, or leaps away */
+    STEP_IN_TROUBLE = 6,            /* throws the target, or leaps (8025d640) */
     STEP_JUMP_AT_ROLL = 7,
     STEP_CLONES = 8,
     STEP_DEAD = 9,
-    STEP_CLONES_FIGHT = 10,         /* he keeps back while the clones are there */
+    STEP_CLONES_FIGHT = 10,         /* meant to keep back while others fight, as 12; but 8 ends the keeping back, so it goes on to WAIT at once */
     STEP_DEAD_RISE = 11,
-    STEP_DEAD_FIGHT = 12,           /* and the same with the dead */
+    STEP_DEAD_FIGHT = 12,           /* he keeps back while the dead fight */
     STEP_POWER_JUMP = 13,
     STEP_THROW = 14,
     STEP_THROWN = 15,

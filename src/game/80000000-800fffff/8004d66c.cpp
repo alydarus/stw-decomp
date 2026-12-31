@@ -43,7 +43,8 @@ extern "C" void Tactics_ResetMullerCounts(Health *h);
 extern "C" unsigned short Impact_ToDeathImpact(unsigned short imp);
 extern "C" void Character_StartImpactReaction(Character *v, unsigned short impact, Character *a, float *p, int x);
 extern "C" void Character_notify_ai_of_hit(Character *v, Character *a, int x);
-static inline bool GuardsAllRound(const Character *c) { return c->flags5d0.b7; }
+/* what he does is not interrupted by a hit from behind either; asked only when flags5d0.b5 or b6 holds against those from the front */
+static inline bool HoldsAgainstBehind(const Character *c) { return c->flags5d0.b7; }
 /* he guards while his own power is charged */
 static inline bool GuardsWithPower(Character *c) { return c->power && c->flags5d0.b1 && c->power->guard; }
 /* end the present activity by force (f1, f4 and f11 of shared/activity.h), so that another one can start */
@@ -112,7 +113,7 @@ extern "C" void Character_TakeHit2(Character *victim, Character *attacker, unsig
     else if (attacker->char_type == CT_THE_SPARTAN) ScoreCounters_AddEvent(StatsOf(attacker), SCORE_EVENT_BLOCKED_BY_ENEMY);
 
     /* flags5d0.b6: his attack is not interrupted by a bash from the front, with b7 not from behind either */
-    if (victim->flags5d0.b6 && (front || GuardsAllRound(victim))) {
+    if (victim->flags5d0.b6 && (front || HoldsAgainstBehind(victim))) {
         if (victim->char_type == CT_THE_SPARTAN) Character_RumbleShort(victim);
         else if (attacker->char_type == CT_THE_SPARTAN) Character_RumbleShort(attacker);
         victim->flags235.b5 = 1;

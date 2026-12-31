@@ -123,7 +123,7 @@ static inline M44 *BoneMatrix(Character *c, s8 bone) {
     return &c->anim.bone_matrices[k];
 }
 // DOL re-reads flags5d0 for the test of b7 (lbz r3,0x5d0(r31) at 0x8004cecc): bit read through a reference.
-static inline u8 GuardsAllRound(const Bits8 &flags5d0) { return flags5d0.b7; }
+static inline u8 HoldsAgainstBehind(const Bits8 &flags5d0) { return flags5d0.b7; }
 /* shows no reaction */
 static inline u8 IgnoresHits(Character *c) {
     u8 ignores = 0;
@@ -390,7 +390,7 @@ extern "C" u32 Character_TakeMissileHit(Character *victim, void *from, Character
 
     /* 8. the reaction. flags5d0.b5: hits from the front do not interrupt him, with b7 those from behind neither */
     can_react = 0;
-    if (!victim->flags5d0.b5 || (!front && !GuardsAllRound(victim->flags5d0))) can_react = 1;
+    if (!victim->flags5d0.b5 || (!front && !HoldsAgainstBehind(victim->flags5d0))) can_react = 1;
     if (killed) {
         RewardKill(victim, shooter, hp_before, hostile, bone);
         victim->missile_hits++;

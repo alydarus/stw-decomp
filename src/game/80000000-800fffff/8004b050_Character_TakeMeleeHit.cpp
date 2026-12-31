@@ -69,7 +69,8 @@ extern unsigned char D_803c1e58[];
 
 /* loses no health, shows no reaction, or is not in use */
 static inline bool IgnoresHits(Character *c) { return c->flags5d0.b3 || c->health.mode == BM_SUPERMAN || c->health.mode == BM_PCP_ADDICT || c->flags233.b0; }
-static inline bool GuardsAllRound(const Character *c) { return c->flags5d0.b7; }
+/* what he does is not interrupted by a hit from behind either; asked only when flags5d0.b5 or b6 holds against those from the front */
+static inline bool HoldsAgainstBehind(const Character *c) { return c->flags5d0.b7; }
 /* he guards while his own power is charged */
 static inline bool GuardsWithPower(Character *c) { return c->power && c->flags5d0.b1 && c->power->guard; }
 /* end the present activity by force (f1, f4 and f11 of shared/activity.h), so that another one can start */
@@ -245,7 +246,7 @@ nothing:
     bool can_react;
     bool ignores_hits;
     if (attacker->anim.skeleton->battle_table == CT_THE_SPARTAN_USING_AXE) can_react = true;
-    else can_react = !victim->flags5d0.b5 || (!front && !GuardsAllRound(victim));
+    else can_react = !victim->flags5d0.b5 || (!front && !HoldsAgainstBehind(victim));
     if (!killed) {
         bool stays_calm = IgnoresHits(victim);
         if (stays_calm || !can_react) goto no_reaction;
