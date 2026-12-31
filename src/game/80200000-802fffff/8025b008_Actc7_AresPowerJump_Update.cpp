@@ -1,4 +1,4 @@
-/* 8025b008 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc7_AresPowerJump_Update */
+/* 8025b008 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc7_AresPowerJump_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 extern "C" double __frsqrte(double);
@@ -45,7 +45,7 @@ struct V3 {
     V3(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = Z; }
     f32 LenSq() const { return x * x + y * y + z * z; }
     f32 Len() const { return My_sqrtf(LenSq()); }
-    V3 &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
+    V3 &operator*=(f32 flight_time) { x *= flight_time; y *= flight_time; z *= flight_time; return *this; }
     void Norm() { f32 inv = 1.0f / Len(); x *= inv; y *= inv; z *= inv; }
 };
 struct V4 {
@@ -62,78 +62,87 @@ extern f32 sda13_m8000;
 extern "C" double atan2(double, double);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Actc7_AresPowerJump *, f32 *);
 
-/* leap/charge controller: moves the owner towards goal at jump_speed, timed by the frame bytes of the current anim, and turns it that way */
-extern "C" void Update__19Actc7_AresPowerJumpFv(Actc7_AresPowerJump *s) {
-    Character *o;
-    AnimClip *q;
-    o = s->base.owner;
-    V3 d(s->goal.x - o->pos.x, 0.0f, s->goal.z - o->pos.z);
-    q = PLAYING_CLIP(o);
-    static f32 lim = 30.0f;
-    switch (s->state) {
-    case 0:
-        if (s->base.owner->anim.time >= 0.05f * q->meta.impact.start_pain) {
-            s->state = 1;
-            s->moving = 1;
-            f32 k = 0.05f * q->meta.impact.end_pain - s->base.owner->anim.time;
-            s->jump_speed = lim;
-            f32 m = k * lim;
-            if (m < d.Len()) s->jump_speed = d.Len() / k;
+/* Ares jumps at his target. The clip gives the times (frames in twentieths of a second): he leaves the ground at start_pain and lands at end_pain. In
+ * between he moves towards goal at 30 m/s, or faster if he would not get there in time. LAST_PART: at that speed he will arrive in time.
+ * goal does not change here; before the flight and during it he turns towards it. */
+/* Actc7_AresPowerJump::state */
+enum { CROUCH = 0, RISE = 1, FLIGHT = 3, LAST_PART = 4, LANDED = 5 };
+#define FRAME_TIME(frame) (0.05f * (frame))
+extern "C" void Update__19Actc7_AresPowerJumpFv(Actc7_AresPowerJump *jump) {
+    Character *ares;
+    AnimClip *clip;
+    ares = jump->base.owner;
+    V3 way(jump->goal.x - ares->pos.x, 0.0f, jump->goal.z - ares->pos.z);
+    clip = PLAYING_CLIP(ares);
+    static f32 usual_speed = 30.0f;
+    switch (jump->state) {
+    case CROUCH:
+        if (jump->base.owner->anim.time >= FRAME_TIME(clip->meta.impact.start_pain)) {
+            jump->state = RISE;
+            jump->moving = 1;
+            f32 flight_time = FRAME_TIME(clip->meta.impact.end_pain) - jump->base.owner->anim.time;
+            jump->jump_speed = usual_speed;
+            f32 reach = flight_time * usual_speed;
+            if (reach < way.Len()) jump->jump_speed = way.Len() / flight_time;
         }
         break;
-    case 1: {
-        f32 h = s->base.owner->anim.time;
-        if (h >= 0.05f * q->meta.impact.frames_to_impact) {
-            f32 k = 0.05f * q->meta.impact.end_pain - h;
-            f32 m = k * s->jump_speed;
-            if (m >= d.Len()) s->state = 4;
-            else s->state = 3;
+    case RISE: {
+        f32 now = jump->base.owner->anim.time;
+        if (now >= FRAME_TIME(clip->meta.impact.frames_to_impact)) {
+            f32 time_left = FRAME_TIME(clip->meta.impact.end_pain) - now;
+            f32 reach = time_left * jump->jump_speed;
+            if (reach >= way.Len()) jump->state = LAST_PART;
+            else jump->state = FLIGHT;
         }
         break;
     }
-    case 3: {
-        f32 k = 0.05f * q->meta.impact.end_pain - s->base.owner->anim.time;
-        f32 m = k * s->jump_speed;
-        if (m >= d.Len()) s->state = 4;
+    case FLIGHT: {
+        f32 time_left = FRAME_TIME(clip->meta.impact.end_pain) - jump->base.owner->anim.time;
+        f32 reach = time_left * jump->jump_speed;
+        if (reach >= way.Len()) jump->state = LAST_PART;
         break;
     }
-    case 4:
-        if (s->base.owner->anim.time > 0.05f * q->meta.impact.end_pain) {
-            s->state = 5;
-            s->moving = 0;
+    case LAST_PART:
+        if (jump->base.owner->anim.time > FRAME_TIME(clip->meta.impact.end_pain)) {
+            jump->state = LANDED;
+            jump->moving = 0;
         }
         break;
-    case 5:
+    case LANDED:
         break;
     }
-    if (s->moving) {
-        f32 t = q->length - s->base.owner->anim.time - 0.5f;
-        if (t * sda13_m8000 >= 1.0f) {
-            f32 step = s->jump_speed * D_80360434[1];
-            if (d.LenSq() < 1.21f * (step * step)) {
-                s->moving = 0;
+
+    /* the step of this frame, but not in the last half second of the clip, and not when the goal is within 1.1 steps */
+    if (jump->moving) {
+        f32 time_left = clip->length - jump->base.owner->anim.time - 0.5f;
+        if (time_left * sda13_m8000 >= 1.0f) {
+            f32 step = jump->jump_speed * D_80360434[1];
+            if (way.LenSq() < 1.21f * (step * step)) {
+                jump->moving = 0;
             } else {
-                Character *p;
-                d.Norm();
-                p = s->base.owner;
-                d *= step;
-                V4 pos(p->pos.x + d.x, p->pos.y + d.y, p->pos.z + d.z);
-                SetMoveGoal__8ActivityFRC4Vec4(s, &pos.x);
+                Character *ares_now;
+                way.Norm();
+                ares_now = jump->base.owner;
+                way *= step;
+                V4 pos(ares_now->pos.x + way.x, ares_now->pos.y + way.y, ares_now->pos.z + way.z);
+                SetMoveGoal__8ActivityFRC4Vec4(jump, &pos.x);
             }
         }
     }
-    if (s->state == 0 || s->moving) {
-        f32 a = (f32)atan2(d.x, d.z);
-        Character *p = s->base.owner;
-        f32 turn, step, cur;
-        cur = p->yaw;
-        turn = a - cur;
+
+    /* turn towards the goal, no faster than his kind can */
+    if (jump->state == CROUCH || jump->moving) {
+        f32 wanted = (f32)atan2(way.x, way.z);
+        Character *ares_now = jump->base.owner;
+        f32 turn, most, yaw;
+        yaw = ares_now->yaw;
+        turn = wanted - yaw;
         turn -= 6.2831855f * (f32)rndi(turn / 6.2831855f);
-        step = p->health.stats->target_angular_velocity * D_80360434[1];
-        if (turn < -step) turn = -step;
-        else if (turn > step) turn = step;
-        cur = wrap(turn + cur, 6.2831855f);
-        if (s->base.owner->yaw != cur) p->yaw_changed = 1;
-        p->yaw = cur;
+        most = ares_now->health.stats->target_angular_velocity * D_80360434[1];
+        if (turn < -most) turn = -most;
+        else if (turn > most) turn = most;
+        yaw = wrap(turn + yaw, 6.2831855f);
+        if (jump->base.owner->yaw != yaw) ares_now->yaw_changed = 1;
+        ares_now->yaw = yaw;
     }
 }

@@ -1,50 +1,18 @@
-/* 801af14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Arrows_Move */
+/* 801af14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Arrows_Move; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-#include "match/ctx.h"
-
-#include "match/ctx.h"
-
+/* The flight of the arrows, once a frame: gravity, or a new aim for those that have been sent at somebody (state 1, burning in state 2), then the
+ * matrix of the model, the light that goes along and the sound. */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef float f32;
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
-static inline f32 My_sqrtf(f32 x) {
-    const double _half = .5;
-    const double _three = 3.0;
-    if (x > 0.0f) {
-        double guess = __frsqrte((double)x);
-        guess = _half * guess * (_three - guess * guess * x);
-        guess = _half * guess * (_three - guess * guess * x);
-        guess = _half * guess * (_three - guess * guess * x);
-        return (f32)(x * guess);
-    } else if (x < 0.0) {
-        return D_804782E0[0];
-    } else {
-        f32 tmp = x;
-        int bits = *(int *)&tmp;
-        int cls;
-        switch (bits & 0x7f800000) {
-        case 0x7f800000:
-            if (bits & 0x7fffff) cls = 1; else cls = 2;
-            break;
-        case 0:
-            if (bits & 0x7fffff) cls = 5; else cls = 3;
-            break;
-        default:
-            cls = 4;
-            break;
-        }
-        if (cls == 1) return D_804782E0[0];
-        return x;
-    }
-}
 typedef unsigned short u16;
-struct M {
+struct Matrix {
     float m[4][4];
-    M() {}
-    M(float d) {
+    Matrix() {}
+    Matrix(float d) {
         m[0][0] = d; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
         m[1][0] = 0.0f; m[1][1] = d; m[1][2] = 0.0f; m[1][3] = 0.0f;
         m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = d; m[2][3] = 0.0f;
@@ -53,36 +21,60 @@ struct M {
 };
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
-struct Ob { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V3 *pos(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual struct Character *vb0(); };
+#define V(n) virtual void d##n();
+struct Unit {       /* an entity with the calls 36 and 42 of its class table named */
+    V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35)
+    virtual V3 *GetPosition();
+    V(37) V(38) V(39) V(40) V(41)
+    virtual struct Character *GetCharacter();
+};
 /* Names: Projectile and Emitter of 801bb320 */
 #include "include/sound.h"
 #include "include/shared/identity_matrix.h"
-/* the base of the emitters of arrows, knives and axes; class table 8032f998, all 0 */
+struct Projectile {
+    float x, y, z, w, vx, vy, vz, vw;
+    float prev_x, prev_y, prev_z, prev_w;
+    Projectile *next;
+    char p34[4];
+    float yaw, pitch;
+    Unit *owner;                /* who shot it */
+    Unit *unit;                 /* whom it is meant for */
+    char p48[4];
+    FxHandle sound;
+    char p5c[0x64 - 0x5c];
+    struct { unsigned char burning : 1, other_model : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } flags;
+    char p65[3];
+    int state;
+    char p6c[4];
+    int effect;                 /* of the fire, -1 none */
+    signed char light;          /* -1 none */
+};
+/* Projectile::state */
+enum { FLYING = 0, AIM_AT_UNIT = 1, AIM_AT_UNIT_BURNING = 2 };
+struct Sprite { char p[8]; Matrix m; };
+struct SpritePool { unsigned int count; int kind; unsigned int used; Sprite *sprites; };
+/* the base of the emitters of arrows, knives and axes, as in include/projectile_emitter.h; class table 8032f998, all 0 */
 struct ProjectileEmitter {
+    unsigned int count; int kind; int used; Sprite *sprites;
+    Projectile *items, *free, *list;
+    int live, size;
+    float speed, gravity;
     virtual void Move() = 0;
 };
-struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; Ob *owner; Ob *unit; char p48[4]; FxHandle sound;
-    char p5c[0x64 - 0x5c]; struct { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } flags; char p65[3]; int state; char p6c[4]; int effect; signed char light; };
-struct E { char p[8]; M m; };
-static inline float dot(P *a, P *b) { return a->vx * b->vx + a->vy * b->vy + a->vz * b->vz; }
-struct Q { unsigned int count; char p4[4]; unsigned int used; E *sprites; };
-struct TB { char p[0xbc]; float light_x, light_y, light_z, light_w; char pcc[0x100 - 0xcc]; };
-extern "C" TB D_8038d9e0[];
-struct O { char p[8]; int used; E *sprites; char p10[8]; P *list; char p1c[0xc]; float gravity; char p2c[4]; void *trails; Q *second_pool; };
-extern "C" void Arrows_UpdateTrails(void *, P *, float);
+struct Light { char p[0xbc]; float light_x, light_y, light_z, light_w; char pcc[0x100 - 0xcc]; };
+extern "C" Light D_8038d9e0[];
+extern "C" void Arrows_UpdateTrails(void *, Projectile *, float);
 extern "C" double asin(double);
-struct DT { float now, step; char p8[8]; };
-extern DT D_80360434;
-extern "C" const float sda2_m504c;
-extern "C" const float sda2_m5048;
-extern "C" char *sda_m69c0;
+struct FrameClock { float now, step; char p8[8]; };
+extern FrameClock D_80360434;
+extern "C" const float sda2_m504c;      /* 1.0 */
 extern "C" void *sda_m6a54;
-extern "C" void FxHandle_update(FxHandle *, P *);
-extern "C" void ProjectileEmitter_UpdateCollisions(O *, int);
-extern "C" int MagicDusts_Start(char *, P *, int, float, float);
-extern "C" void ProjectileEmitter_AimAtPoint(O *, V4 *, P *, V4 *, float);
-extern "C" void Character_NotifyIncomingMissile(Ob *, struct Character *, float);
-extern "C" int SpriteEffectsManager_StartFireball(void *, P *, int);
+extern "C" void FxHandle_update(FxHandle *, Projectile *);
+extern "C" void ProjectileEmitter_UpdateCollisions(ProjectileEmitter *, int);
+extern "C" void ProjectileEmitter_AimAtPoint(ProjectileEmitter *, V4 *, Projectile *, V4 *, float);
+extern "C" void Character_NotifyIncomingMissile(Unit *, struct Character *, float);
+extern "C" int SpriteEffectsManager_StartFireball(void *, Projectile *, int);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -116,122 +108,121 @@ static inline void SqrtIn(f32 &x)
         if (cls == 1) x = D_804782E0[0];
     }
 }
-static inline int rndi(float q) {
-    if (q >= 0.0f) return (int)(0.5f + q);
-    return (int)(q - 0.5f);
-}
-static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 class ArrowEmitter : public ProjectileEmitter {    /* its class table, 8032fa14, is written with this source */
 public:
-    virtual void Move();                                                                          /* 801af14c */
+    void *trails;
+    SpritePool *second_pool;    /* two sprites of model kind 3 (801bc860) */
+    virtual void Move();        /* 801af14c */
 };
 void ArrowEmitter::Move() {
     float dt = D_80360434.step;
-    float g = 0.5f * ((O *)this)->gravity;
-    float dy, dv;
-    P *p;
-    dy = dt * (g * dt);
-    dv = ((O *)this)->gravity * dt;
-    M m = ((const M &)IdentityMatrix());
-    p = ((O *)this)->list;
-    ((O *)this)->used = 0;
-    ((O *)this)->second_pool->used = 0;
-    for (; p; p = p->next) {
-        if (p->state == 0) {
-            p->prev_x = p->x;
-            p->prev_y = p->y;
-            p->prev_z = p->z;
-            p->prev_w = p->w;
+    float half_gravity = 0.5f * gravity;
+    float fall, speed_gained;
+    Projectile *arrow;
+    fall = dt * (half_gravity * dt);
+    speed_gained = gravity * dt;
+    Matrix model = ((const Matrix &)IdentityMatrix());
+    arrow = list;
+    used = 0;
+    second_pool->used = 0;
+    for (; arrow; arrow = arrow->next) {
+        if (arrow->state == FLYING) {
+            arrow->prev_x = arrow->x;
+            arrow->prev_y = arrow->y;
+            arrow->prev_z = arrow->z;
+            arrow->prev_w = arrow->w;
             {
-                float dx = p->vx * dt;
-                float dz = p->vz * dt;
-                float dyy = p->vy * dt;
-                p->x += dx;
-                p->y += dyy;
-                p->z += dz;
+                float step_x = arrow->vx * dt;
+                float step_z = arrow->vz * dt;
+                float step_y = arrow->vy * dt;
+                arrow->x += step_x;
+                arrow->y += step_y;
+                arrow->z += step_z;
             }
-            p->y += dy;
-            p->vy += dv;
+            arrow->y += fall;
+            arrow->vy += speed_gained;
+            /* the point follows the way of flight */
             {
-                float vx = p->vx, vy = p->vy, vz = p->vz;
+                float vx = arrow->vx, vy = arrow->vy, vz = arrow->vz;
                 float len = vx * vx + vy * vy + vz * vz;
                 SqrtIn(len);
                 {
                     float inv = 1.0f / len;
                     vy = vy * inv;
                 }
-                p->pitch = -(f32)asin(vy);
+                arrow->pitch = -(f32)asin(vy);
             }
-        } else if (p->state == 1 || p->state == 2) {
-            V4 q;
-            V4 r;
+        } else if (arrow->state == AIM_AT_UNIT || arrow->state == AIM_AT_UNIT_BURNING) {
+            V4 goal;
+            V4 velocity;
             {
-                V3 *ps = p->unit->pos();
-                float k = 0.0f;
-                float qx, qz, qy;
-                qx = ps->x + k;
-                qy = ps->y + sda2_m504c;
-                qz = ps->z + k;
-                q.x = qx;
-                q.z = qz;
-                q.y = qy;
-                ProjectileEmitter_AimAtPoint((O *)this, &q, p, &r, k);
+                /* at a point 1 m (sda2_m504c) above the place of the unit, without any spread */
+                V3 *place = arrow->unit->GetPosition();
+                float spread = 0.0f;
+                float goal_x, goal_z, goal_y;
+                goal_x = place->x + spread;
+                goal_y = place->y + sda2_m504c;
+                goal_z = place->z + spread;
+                goal.x = goal_x;
+                goal.z = goal_z;
+                goal.y = goal_y;
+                ProjectileEmitter_AimAtPoint(this, &goal, arrow, &velocity, spread);
             }
-            p->vx = r.x;
-            p->vy = r.y;
-            p->vz = r.z;
-            p->vw = r.w;
-            p->yaw = (float)atan2(p->vx, p->vz);
-            Character_NotifyIncomingMissile(p->unit, p->owner->vb0(), p->yaw);
-            if (p->state == 2) {
-                p->flags.b0 = 1;
-                if (p->effect == -1) {
-                    p->effect = SpriteEffectsManager_StartFireball(sda_m6a54, p, 2);
+            arrow->vx = velocity.x;
+            arrow->vy = velocity.y;
+            arrow->vz = velocity.z;
+            arrow->vw = velocity.w;
+            arrow->yaw = (float)atan2(arrow->vx, arrow->vz);
+            Character_NotifyIncomingMissile(arrow->unit, arrow->owner->GetCharacter(), arrow->yaw);
+            if (arrow->state == AIM_AT_UNIT_BURNING) {
+                arrow->flags.burning = 1;
+                if (arrow->effect == -1) {
+                    arrow->effect = SpriteEffectsManager_StartFireball(sda_m6a54, arrow, 2);
                 }
             }
-            p->state = 0;
+            arrow->state = FLYING;
         }
         {
-            float pa = p->pitch;
-            float ya = p->yaw;
-            float sp = (f32)cos(pa);
-            float cp = (f32)sin(pa);
-            float sy = (f32)cos(ya);
-            float cy = (f32)sin(ya);
-            m.m[0][0] = sy;
-            m.m[0][1] = cy * cp;
-            m.m[0][2] = cy * sp;
-            m.m[0][3] = 0.0f;
-            m.m[1][0] = 0.0f;
-            m.m[1][1] = sp;
-            m.m[1][2] = -cp;
-            m.m[1][3] = 0.0f;
-            m.m[2][0] = -cy;
-            m.m[2][1] = sy * cp;
-            m.m[2][2] = sy * sp;
-            m.m[0][3] = p->x;
-            m.m[1][3] = p->y;
-            m.m[2][3] = p->z;
+            float pitch = arrow->pitch;
+            float yaw = arrow->yaw;
+            float cos_pitch = (f32)cos(pitch);
+            float sin_pitch = (f32)sin(pitch);
+            float cos_yaw = (f32)cos(yaw);
+            float sin_yaw = (f32)sin(yaw);
+            model.m[0][0] = cos_yaw;
+            model.m[0][1] = sin_yaw * sin_pitch;
+            model.m[0][2] = sin_yaw * cos_pitch;
+            model.m[0][3] = 0.0f;
+            model.m[1][0] = 0.0f;
+            model.m[1][1] = cos_pitch;
+            model.m[1][2] = -sin_pitch;
+            model.m[1][3] = 0.0f;
+            model.m[2][0] = -sin_yaw;
+            model.m[2][1] = cos_yaw * sin_pitch;
+            model.m[2][2] = cos_yaw * cos_pitch;
+            model.m[0][3] = arrow->x;
+            model.m[1][3] = arrow->y;
+            model.m[2][3] = arrow->z;
         }
-        if (p->light != -1) {
-            TB *tb = &D_8038d9e0[p->light];
-            tb->light_x = p->x;
-            tb->light_y = p->y;
-            tb->light_z = p->z;
-            tb->light_w = p->w;
+        if (arrow->light != -1) {
+            Light *light = &D_8038d9e0[arrow->light];
+            light->light_x = arrow->x;
+            light->light_y = arrow->y;
+            light->light_z = arrow->z;
+            light->light_w = arrow->w;
         }
-        if (p->flags.b1) {
-            Q *q = ((O *)this)->second_pool;
-            if (q->used < q->count) {
-                q->sprites[q->used].m = m;
-                ((O *)this)->second_pool->used++;
+        if (arrow->flags.other_model) {
+            SpritePool *pool = second_pool;
+            if (pool->used < pool->count) {
+                pool->sprites[pool->used].m = model;
+                second_pool->used++;
             }
         } else {
-            ((O *)this)->sprites[((O *)this)->used].m = m;
-            ((O *)this)->used++;
+            sprites[used].m = model;
+            used++;
         }
-        if (p->sound.def) FxHandle_update(&p->sound, p);
+        if (arrow->sound.def) FxHandle_update(&arrow->sound, arrow);
     }
-    Arrows_UpdateTrails(((O *)this)->trails, ((O *)this)->list, ((O *)this)->gravity);
-    ProjectileEmitter_UpdateCollisions((O *)this, 1);
+    Arrows_UpdateTrails(trails, list, gravity);
+    ProjectileEmitter_UpdateCollisions(this, 1);
 }
