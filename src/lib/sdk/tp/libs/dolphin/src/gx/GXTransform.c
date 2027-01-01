@@ -545,12 +545,8 @@ void GXSetZScaleOffset(f32 scale, f32 offset)
     sz = zmax - zmin;
     oz += zmax;
 
-    GX_WRITE_U8(0x10);
-    GX_WRITE_U32(0x1000 + 0x1C);
-    GX_WRITE_F32(sz);
-    GX_WRITE_U8(0x10);
-    GX_WRITE_U32(0x1000 + 0x1F);
-    GX_WRITE_F32(oz);
+    GX_WRITE_XF_REG_F_(0x1C, sz);
+    GX_WRITE_XF_REG_F_(0x1F, oz);
     __GXData->bpSentNot = 1;
 }
 

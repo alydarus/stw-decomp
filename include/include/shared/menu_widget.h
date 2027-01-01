@@ -11,7 +11,9 @@ extern "C" void Memory_Free(void *);
 struct Widget {
     int x0[0x20];
     UNI_STRING name;
-    int x84[0x1a];
+    int x84;
+    struct Action *handlers[10];            /* +88 one for each button event; 80101548 clears them, 800f5c40 runs them */
+    int xb0[0xf];
 #ifdef WIDGET_DTOR_IN_PLACE
     virtual ~Widget() {}
     void operator delete(void *p) { Memory_Free(p); }
