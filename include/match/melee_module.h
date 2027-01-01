@@ -17,7 +17,7 @@ typedef struct MeleeModule {
     f32 replan_timer;
     f32 aggression_timer;
     u8 x58[0x60 - 0x58];
-    s32 x60;                    /* set to 0 in 80142f44 and 80143060, never read */
+    s32 unread_60;              /* set to 0 in 80142f44 and 80143060, never read */
     AIBits flags64;
     AIBits flags65;             /* 0x65 b0: do what script_override says (80143d3c) */
     u8 x66[2];

@@ -1,8 +1,11 @@
-/* 800c7c9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__5RadarFv */
+/* 800c7c9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__5RadarFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
-// Radar panel: four corner sprites, the north marker and 26 tracked icons.
+// The radar in one frame: the four quarters of its ring turn with the camera, the arrow shows where the hero looks, and up to 26 things are
+// followed. Each has a sprite on the panel (a dot; outside the range a mark on the rim), a second one that pulses (800c8edc), and a model that
+// 800c8e48 draws over it in the world: over the head of a character who speaks, bobbing over a marker.
+// Sprites lie in blocks of 16; k and h are the present one, NEXT goes on to the next.
 // The icon half uses its own entry index n: the DOL computes &e[n] again at 800c87b0 after &e[i] at 800c8180.
 // The zero chain in M44::rot names m[1][3] twice and leaves out m[2][3], as the DOL stores it (800c854c and 800c8584).
 #include "match/ctx.h"
@@ -12,15 +15,15 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef short s16;
 struct C4 { u8 r, g, b, a; void alpha(u8 v) { a = v; } };
-struct Ent { f32 x, y, z; u32 size; };
-struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
-struct Hd {
-    Blk *block; u16 pad; u16 first;
-    Ent *at(u32 i) { return &(&block->e[first])[i]; }
+struct SpritePlace { f32 x, y, z; u32 size; };
+struct SpriteBlock { SpritePlace e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
+struct SpriteBlockRef {
+    SpriteBlock *block; u16 pad; u16 first;
+    SpritePlace *at(u32 i) { return &(&block->e[first])[i]; }
     C4 *uvs() { return block->uv; }
     C4 *colours() { return block->colour; }
     u8 *angles() { return block->angle; }
-    void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
+    void pos(u32 i, f32 x, f32 y) { SpritePlace *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
     void size(u32 i, u32 w, u32 h) { at(i)->size = (w << 16) | h; }
     void mtx(u32 i, u8 m) { (angles() + first)[i] = m; }
     C4 &col(u32 i) { return (colours() + first)[i]; }
@@ -53,19 +56,23 @@ struct M44 { f32 m[4][4];
 };
 #define V(n) virtual void v##n();
 #define V8(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7)
-struct Key { V8(0) V8(1) V8(2) V8(3) V(40) V(41) V(42) V(43) virtual V3 *v98(); V8(5) V8(6) V(70) V(71) virtual u8 ve4(); u16 p4; u16 x6; };
+struct EntityCalls { V8(0) V8(1) V8(2) V8(3) V(40) V(41) V(42) V(43) virtual V3 *GetPosition(); V8(5) V8(6) V(70) V(71) virtual u8 IsMarker(); u16 p4; u16 uid; };
 struct Anim { int x0; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
-struct Obj { char p0[6]; u16 uid; char p8[0x188 - 8]; Anim *skeleton; M44 *bone_matrices; char p190[0x31a - 0x190]; s16 hp; };
-struct E { f32 t; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; Key *key; Obj *obj; char p10[0x28 - 0x10]; M44 m; };
-struct Cam { f32 ang; char p4[0x18]; Vec pos; };
-struct PL { char p0[0x14]; V3 pos; char p20[0x30]; f32 yaw; };
-extern "C" Cam D_803849c8;
+struct Speaker { char p0[6]; u16 uid; char p8[0x188 - 8]; Anim *skeleton; M44 *bone_matrices; char p190[0x31a - 0x190]; s16 hp; };
+/* one thing that the radar follows. pulse: 10 down to 0 it fades once, -10 up to 0 again and again (800c8edc) */
+struct Entry { f32 pulse; u8 speaker : 1; u8 interaction : 1; u8 dot : 1; u8 rest : 5; EntityCalls *entity; Speaker *character; char p10[0x28 - 0x10]; M44 m; };
+struct Camera { f32 yaw; char p4[0x18]; Vec pos; };
+struct Player { char p0[0x14]; V3 pos; char p20[0x30]; f32 yaw; };
+extern "C" Camera D_803849c8;
 extern "C" M44 D_8038d168;
 extern "C" f32 D_80360434[];
-extern "C" const C4 D_802f60a8[];
-extern "C" PL *sda13_m7708;
+extern "C" const C4 D_802f60a8[];       /* the places of the pictures on the sprite sheet */
+enum { PICTURE_CHARACTER = 26, PICTURE_THING = 27, PICTURE_ON_RIM = 28 };
+enum { ENTRIES = 26 };
+enum { SPRITE_RING = 0x1a, SPRITE_ENTRIES = 0x1f };      /* the first of the ring, the first of the entries (two each) */
+extern "C" Player *sda13_m7708;
 extern "C" f32 D_804782E0[16];
-extern "C" u8 Entity_is_enabled_with_parents(Key *);
+extern "C" u8 Entity_is_enabled_with_parents(EntityCalls *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
@@ -102,121 +109,132 @@ else cls = 3;
 }
 static inline int rnd(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (int)(x - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
-static inline M44 *mat(const Obj *o) {
+enum { BONE_HEAD = 6 };
+static inline M44 *HeadMatrix(const Speaker *o) {
     if (o->skeleton == 0) return &D_8038d168;
-    u8 i = o->skeleton->bone_map[6];
+    u8 i = o->skeleton->bone_map[BONE_HEAD];
     if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map[0];
     return &o->bone_matrices[i];
 }
 #define NEXT if (++k == 16) { k = 0; h++; }
 struct Radar {
-    Hd *x0; u32 x4; E e[26]; int xa98; s16 xa9c, xa9e; u8 xaa0; f32 xaa4;
-    void clear(int n) {
-        e[n].key = 0; e[n].obj = 0; e[n].b7 = 0; e[n].b6 = 0; e[n].b5 = 0;
-        u32 k = n * 2 + 0x1f;
-        Hd *h = slot(k);
+    SpriteBlockRef *blocks; u32 first_sprite; Entry e[ENTRIES]; int radius; s16 centre_x, centre_y; u8 shown; f32 bob;
+    void Remove(int n) {
+        e[n].entity = 0; e[n].character = 0; e[n].speaker = 0; e[n].interaction = 0; e[n].dot = 0;
+        u32 k = n * 2 + SPRITE_ENTRIES;
+        SpriteBlockRef *h = slot(k);
         h->hide(k);
         NEXT
         h->hide(k);
     }
-    Hd *slot(u32 &k) { k += x4; u32 q = k >> 4; k -= q * 16; return &x0[q]; }
+    SpriteBlockRef *slot(u32 &k) { k += first_sprite; u32 q = k >> 4; k -= q * 16; return &blocks[q]; }
     void Update();
 };
 /* the sprite matrices turn in 256 steps to the full circle */
 enum { QUARTER_TURN = 0x40 };
 void Radar::Update()
 {
-    f32 s, c, px, pz;
-    f32 ms;
-    f32 a;
-    s = sin(a = D_803849c8.ang);
-    c = cos(a);
-    int p = rnd((f32)xa98 * s);
-    int r = rnd((f32)xa98 * c);
-    u8 m = (int)(256.0f * -a / 6.2831855f);
-    Hd *h; u32 k = x4 + 0x1a; u32 q = k >> 4; k -= q * 16;
-    h = &x0[q];
-    h->pos(k, (f32)(xa9c - p), (f32)(xa9e - r)); h->mtx(k, m); h->alpha(k, 0x80);
+    f32 sin_yaw, cos_yaw, player_x, player_z;
+    f32 minus_sin;
+    f32 camera_yaw;
+
+    /* the ring: four quarters around the centre, turned against the camera */
+    sin_yaw = sin(camera_yaw = D_803849c8.yaw);
+    cos_yaw = cos(camera_yaw);
+    int side = rnd((f32)radius * sin_yaw);
+    int up = rnd((f32)radius * cos_yaw);
+    u8 turn = (int)(256.0f * -camera_yaw / 6.2831855f);
+    SpriteBlockRef *h; u32 k = first_sprite + SPRITE_RING; u32 q = k >> 4; k -= q * 16;
+    h = &blocks[q];
+    h->pos(k, (f32)(centre_x - side), (f32)(centre_y - up)); h->mtx(k, turn); h->alpha(k, 0x80);
     NEXT
-    h->pos(k, (f32)(xa9c + r), (f32)(xa9e - p)); h->mtx(k, m + QUARTER_TURN); h->alpha(k, 0x80);
+    h->pos(k, (f32)(centre_x + up), (f32)(centre_y - side)); h->mtx(k, turn + QUARTER_TURN); h->alpha(k, 0x80);
     NEXT
-    h->pos(k, (f32)(xa9c + p), (f32)(xa9e + r)); h->mtx(k, m + 2 * QUARTER_TURN); h->alpha(k, 0x80);
+    h->pos(k, (f32)(centre_x + side), (f32)(centre_y + up)); h->mtx(k, turn + 2 * QUARTER_TURN); h->alpha(k, 0x80);
     NEXT
-    h->pos(k, (f32)(xa9c - r), (f32)(xa9e + p)); h->mtx(k, m + 3 * QUARTER_TURN); h->alpha(k, 0x80);
-    f32 d = sda13_m7708->yaw - a;
-    while (d < 0.0f) d += 6.2831855f;
-    while (d >= 6.2831855f) d -= 6.2831855f;
+    h->pos(k, (f32)(centre_x - up), (f32)(centre_y + side)); h->mtx(k, turn + 3 * QUARTER_TURN); h->alpha(k, 0x80);
+
+    /* the arrow in the middle: where the hero looks, seen from the camera */
+    f32 player_yaw = sda13_m7708->yaw - camera_yaw;
+    while (player_yaw < 0.0f) player_yaw += 6.2831855f;
+    while (player_yaw >= 6.2831855f) player_yaw -= 6.2831855f;
     NEXT
-    h->mtx(k, 256.0f * d / 6.2831855f); h->alpha(k, 0x40);
-    px = sda13_m7708->pos.x; pz = sda13_m7708->pos.z;
-    ms = -s;
-    for (u32 i = 0; i < 26; i++) {
-        if (!e[i].key) continue;
-        if (!Entity_is_enabled_with_parents(e[i].key)) { clear(i); continue; }
-        if (e[i].obj) {
-            if (e[i].obj->hp == 0) { clear(i); continue; }
-            if (e[i].obj->uid != e[i].key->x6) { clear(i); continue; }
-            M44 *b = mat(e[i].obj);
-            f32 k = My_sqrtf((b->getPos() - D_803849c8.pos).len2()) / 10.0f;
-            if (k > 1.0f) k = 1.0f;
-            M44 mm;
-            mm.rot(c, s, ms, k);
-            b = mat(e[i].obj);
-            mm.setPos(b->getPos());
-            mm.move(0.0f, 0.4f * k + 0.6f, 0.0f);
-            e[i].m = mm;
-        } else if (e[i].key->ve4()) {
-            M44 mm;
-            mm.rot(c, s, ms);
-            V3 *v = e[i].key->v98();
-            mm.m[0][3] = v->x; mm.m[1][3] = v->y; mm.m[2][3] = v->z;
-            xaa4 += 3.0f * D_80360434[4];
-            while (xaa4 >= 6.2831855f) xaa4 -= 6.2831855f;
-            mm.move(0.0f, (f32)sin(wrap(xaa4)), 0.0f);
-            e[i].m = mm;
+    h->mtx(k, 256.0f * player_yaw / 6.2831855f); h->alpha(k, 0x40);
+    player_x = sda13_m7708->pos.x; player_z = sda13_m7708->pos.z;
+    minus_sin = -sin_yaw;
+
+    for (u32 i = 0; i < ENTRIES; i++) {
+        if (!e[i].entity) continue;
+        if (!Entity_is_enabled_with_parents(e[i].entity)) { Remove(i); continue; }
+        if (e[i].character) {
+            if (e[i].character->hp == 0) { Remove(i); continue; }
+            if (e[i].character->uid != e[i].entity->uid) { Remove(i); continue; }
+            /* the model over the head of a character, smaller within 10 m of the camera */
+            M44 *head = HeadMatrix(e[i].character);
+            f32 size = My_sqrtf((head->getPos() - D_803849c8.pos).len2()) / 10.0f;
+            if (size > 1.0f) size = 1.0f;
+            M44 model;
+            model.rot(cos_yaw, sin_yaw, minus_sin, size);
+            head = HeadMatrix(e[i].character);
+            model.setPos(head->getPos());
+            model.move(0.0f, 0.4f * size + 0.6f, 0.0f);
+            e[i].m = model;
+        } else if (e[i].entity->IsMarker()) {
+            /* the model over a marker goes up and down by 1 m */
+            M44 model;
+            model.rot(cos_yaw, sin_yaw, minus_sin);
+            V3 *place = e[i].entity->GetPosition();
+            model.m[0][3] = place->x; model.m[1][3] = place->y; model.m[2][3] = place->z;
+            bob += 3.0f * D_80360434[4];
+            while (bob >= 6.2831855f) bob -= 6.2831855f;
+            model.move(0.0f, (f32)sin(wrap(bob)), 0.0f);
+            e[i].m = model;
         }
         {
     int n = i;
-    k = n * 2 + 0x1f;
+    k = n * 2 + SPRITE_ENTRIES;
     h = slot(k);
-    if (!e[n].b5 || !xaa0) {
+    if (!e[n].dot || !shown) {
         h->hide(k);
         NEXT
         h->hide(k);
         continue;
     }
-    V3 *v = e[i].key->v98();
-    f32 dx = v->x, dz = v->z; dx -= px; dz -= pz;
+    /* the dot, one unit for a metre; what is farther away than the ring is drawn on it */
+    V3 *place = e[i].entity->GetPosition();
+    f32 dx = place->x, dz = place->z; dx -= player_x; dz -= player_z;
     f32 d = dx * dx + dz * dz;
-    u32 w, ht;
-    if (d > (f32)(xa98 * xa98 - 4)) {
-        d = (f32)xa98 / My_sqrtf(dx * dx + dz * dz);
-        h->icon(k, D_802f60a8[28], w, ht);
+    u32 width, height;
+    if (d > (f32)(radius * radius - 4)) {
+        d = (f32)radius / My_sqrtf(dx * dx + dz * dz);
+        h->icon(k, D_802f60a8[PICTURE_ON_RIM], width, height);
         dx *= d; dz *= d;
-    } else if (e[i].obj) {
-        h->icon(k, D_802f60a8[26], w, ht);
+    } else if (e[i].character) {
+        h->icon(k, D_802f60a8[PICTURE_CHARACTER], width, height);
     } else {
-        h->icon(k, D_802f60a8[27], w, ht);
+        h->icon(k, D_802f60a8[PICTURE_THING], width, height);
     }
-    f32 t;
-    f32 x = (f32)xa9c + (dx * c - dz * s), y = (f32)xa9e - (dx * s + dz * c);
-    h->size(k, w, ht);
+    f32 pulse;
+    f32 x = (f32)centre_x + (dx * cos_yaw - dz * sin_yaw), y = (f32)centre_y - (dx * sin_yaw + dz * cos_yaw);
+    h->size(k, width, height);
     h->pos(k, x, y);
+
+    /* the pulse: a second sprite that grows and fades within 100 frames */
     NEXT
-    t = e[n].t;
-    if (t > 0.0f) {
-        e[n].t = t - 0.1f;
-        if (e[n].t <= 0.0f) { h->hide(k); e[n].t = 0.0f; }
+    pulse = e[n].pulse;
+    if (pulse > 0.0f) {
+        e[n].pulse = pulse - 0.1f;
+        if (e[n].pulse <= 0.0f) { h->hide(k); e[n].pulse = 0.0f; }
         else {
-            f32 f = 8.0f * (0.9f + (10.0f - t));
-            int sw = rnd(f), sh = rnd(f); h->pos(k, x, y); h->size(k, sw, sh); h->alpha(k, 128.0f * t / 10.0f);
+            f32 size = 8.0f * (0.9f + (10.0f - pulse));
+            int w = rnd(size), hh = rnd(size); h->pos(k, x, y); h->size(k, w, hh); h->alpha(k, 128.0f * pulse / 10.0f);
         }
-    } else if (t < 0.0f) {
-        e[n].t = 0.1f + t;
-        if (e[n].t >= 0.0f) { h->hide(k); e[n].t = -10.0f; }
+    } else if (pulse < 0.0f) {
+        e[n].pulse = 0.1f + pulse;
+        if (e[n].pulse >= 0.0f) { h->hide(k); e[n].pulse = -10.0f; }
         else {
-            f32 f = 8.0f * (0.9f + (10.0f + t));
-            int sw = rnd(f), sh = rnd(f); h->pos(k, x, y); h->size(k, sw, sh); h->alpha(k, -128.0f * t / 10.0f);
+            f32 size = 8.0f * (0.9f + (10.0f + pulse));
+            int w = rnd(size), hh = rnd(size); h->pos(k, x, y); h->size(k, w, hh); h->alpha(k, -128.0f * pulse / 10.0f);
         }
     }
         }
@@ -225,6 +243,6 @@ void Radar::Update()
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Obj, AT(Obj, uid, Shared_Character, uid) && AT(Obj, skeleton, Shared_Character, anim.skeleton) && AT(Obj, bone_matrices, Shared_Character, anim.bone_matrices) &&
-    AT(Obj, hp, Shared_Character, health.hp));
-SAME_LAYOUT(PL, AT(PL, pos, Shared_Character, pos) && AT(PL, yaw, Shared_Character, yaw));
+SAME_LAYOUT(Speaker, AT(Speaker, uid, Shared_Character, uid) && AT(Speaker, skeleton, Shared_Character, anim.skeleton) && AT(Speaker, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(Speaker, hp, Shared_Character, health.hp));
+SAME_LAYOUT(Player, AT(Player, pos, Shared_Character, pos) && AT(Player, yaw, Shared_Character, yaw));

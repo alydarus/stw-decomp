@@ -1,4 +1,7 @@
-/* 8016b3f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RailEye_SetShot */
+/* 8016b3f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RailEye_SetShot; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* A camera on a rail (mode 0) begins its shot: the entities of the shot give the two ends of the rail and what is looked at. The whole rail is
+ * then drawn back along itself by setback metres. If the shot names a plane entity, the plane through the start of the rail is kept whose normal
+ * points from the middle of the rail to that entity. */
 //CPP
 #include "match/ctx.h"
 
@@ -40,13 +43,13 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct V4 { float x, y, z, w; };
 struct N { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *pos(); };
-typedef struct O { char p[0x24]; V4 rail_start; V4 rail_end; N *plane_entity; N *target; float setback;
-    V4 offset; V4 plane; } O;    /* names: 8016b270 */
-typedef struct D { char p[0x74]; int target; int rail_start; int rail_end; unsigned int plane_entity; float setback; } D;    /* the shot of an Ent_CAMERA: numbers of entities */
+typedef struct RailEye { char p[0x24]; V4 rail_start; V4 rail_end; N *plane_entity; N *target; float setback;
+    V4 offset; V4 plane; } RailEye;    /* names: 8016b270 */
+typedef struct CameraShot { char p[0x74]; int target; int rail_start; int rail_end; unsigned int plane_entity; float setback; } CameraShot;    /* the shot of an Ent_CAMERA: numbers of entities */
 extern "C" {
-extern char D_8035b330[];
+extern char D_8035b330[];       /* the entity manager */
 extern N *EntityManager_get_entity_mapped(char *, int);
-float sda_m7dfc = 0.5f;
+float sda_m7dfc = 0.5f;         /* both for the middle of the rail */
 float sda_m7e00 = 0.5f;
 }
 static inline void set4(float *d, float x, float y, float z, float w) { d[0] = x; d[1] = y; d[2] = z; d[3] = w; }
@@ -62,40 +65,40 @@ static inline V3 mul(const V3 &a, float k) { V3 r; r.x = a.x * k; r.y = a.y * k;
 static inline V3 add(const V3 &a, const V3 &b) { V3 r; r.x = a.x + b.x; r.y = a.y + b.y; r.z = a.z + b.z; return r; }
 static inline void mulp(V3 *r, V4 *a, float k) { r->x = a->x * k; r->y = a->y * k; r->z = a->z * k; }
 static inline void cp(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-extern "C" void SetShot__7RailEyeFPC10CameraShot(O *o, const D *d) {
+extern "C" void SetShot__7RailEyeFPC10CameraShot(RailEye *eye, const CameraShot *shot) {
     float w;
-    cp(&o->rail_start, EntityManager_get_entity_mapped(D_8035b330, d->rail_start)->pos());
-    cp(&o->rail_end, EntityManager_get_entity_mapped(D_8035b330, d->rail_end)->pos());
-    o->target = EntityManager_get_entity_mapped(D_8035b330, d->target);
-    o->setback = d->setback;
-    if (d->plane_entity == 0) o->plane_entity = 0;
-    else o->plane_entity = EntityManager_get_entity_mapped(D_8035b330, d->plane_entity);
-    set4(&o->offset.x, o->rail_end.x - o->rail_start.x, o->rail_end.y - o->rail_start.y, o->rail_end.z - o->rail_start.z, w);
-    setlen(&o->offset.x, o->setback);
-    o->rail_start.x -= o->offset.x;
-    o->rail_start.y -= o->offset.y;
-    o->rail_start.z -= o->offset.z;
-    o->rail_end.x -= o->offset.x;
-    o->rail_end.y -= o->offset.y;
-    o->rail_end.z -= o->offset.z;
-    if (o->plane_entity) {
-        float tt[4];
-        V3 &t = *(V3 *)tt;
-        D3 sc0(o->rail_end.x * sda_m7dfc, o->rail_end.y * sda_m7dfc, o->rail_end.z * sda_m7dfc);
-        D3 ta(o->rail_start.x * sda_m7e00, o->rail_start.y * sda_m7e00, o->rail_start.z * sda_m7e00);
-        t.x = ta.x; t.y = ta.y; t.z = ta.z;
-        D3 m(t.x + sc0.x, t.y + sc0.y, t.z + sc0.z);
-        float mx = m.x, my = m.y, mz = m.z;
-        float *v = (float *)o->plane_entity->pos();
-        D3 dd(v[0] - mx, v[1] - my, v[2] - mz);
-        float dx = dd.x, dy = dd.y, dz = dd.z;
-        float r = 1.0f / My_sqrtf(dx * dx + dy * dy + dz * dz);
-        float nx = dx * r, ny = dy * r, nz = dz * r;
-        dx = nx; dy = ny; dz = nz;
-        float dot = dx * o->rail_start.x + dy * o->rail_start.y + dz * o->rail_start.z;
-        o->plane.x = dx;
-        o->plane.y = dy;
-        o->plane.z = dz;
-        o->plane.w = dot;
+    cp(&eye->rail_start, EntityManager_get_entity_mapped(D_8035b330, shot->rail_start)->pos());
+    cp(&eye->rail_end, EntityManager_get_entity_mapped(D_8035b330, shot->rail_end)->pos());
+    eye->target = EntityManager_get_entity_mapped(D_8035b330, shot->target);
+    eye->setback = shot->setback;
+    if (shot->plane_entity == 0) eye->plane_entity = 0;
+    else eye->plane_entity = EntityManager_get_entity_mapped(D_8035b330, shot->plane_entity);
+    set4(&eye->offset.x, eye->rail_end.x - eye->rail_start.x, eye->rail_end.y - eye->rail_start.y, eye->rail_end.z - eye->rail_start.z, w);
+    setlen(&eye->offset.x, eye->setback);
+    eye->rail_start.x -= eye->offset.x;
+    eye->rail_start.y -= eye->offset.y;
+    eye->rail_start.z -= eye->offset.z;
+    eye->rail_end.x -= eye->offset.x;
+    eye->rail_end.y -= eye->offset.y;
+    eye->rail_end.z -= eye->offset.z;
+    if (eye->plane_entity) {
+        float half_start_[4];
+        V3 &half_start = *(V3 *)half_start_;
+        D3 half_end(eye->rail_end.x * sda_m7dfc, eye->rail_end.y * sda_m7dfc, eye->rail_end.z * sda_m7dfc);
+        D3 half(eye->rail_start.x * sda_m7e00, eye->rail_start.y * sda_m7e00, eye->rail_start.z * sda_m7e00);
+        half_start.x = half.x; half_start.y = half.y; half_start.z = half.z;
+        D3 middle(half_start.x + half_end.x, half_start.y + half_end.y, half_start.z + half_end.z);
+        float middle_x = middle.x, middle_y = middle.y, middle_z = middle.z;
+        float *entity_pos = (float *)eye->plane_entity->pos();
+        D3 way(entity_pos[0] - middle_x, entity_pos[1] - middle_y, entity_pos[2] - middle_z);
+        float dx = way.x, dy = way.y, dz = way.z;
+        float scale = 1.0f / My_sqrtf(dx * dx + dy * dy + dz * dz);
+        float normal_x = dx * scale, normal_y = dy * scale, normal_z = dz * scale;
+        dx = normal_x; dy = normal_y; dz = normal_z;
+        float distance = dx * eye->rail_start.x + dy * eye->rail_start.y + dz * eye->rail_start.z;
+        eye->plane.x = dx;
+        eye->plane.y = dy;
+        eye->plane.z = dz;
+        eye->plane.w = distance;
     }
 }
