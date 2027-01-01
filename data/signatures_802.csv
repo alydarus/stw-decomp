@@ -1585,7 +1585,7 @@ addr,name,signature,cls
 8025dd8c,AresSpecialModule_start_awaken_dead,void AresSpecialModule_start_awaken_dead(AresSpecialModule *control),clean
 8025de68,AresSpecialModule_start_clones,void AresSpecialModule_start_clones(AresSpecialModule *control),clean
 8025dee4,AresSpecialModule_post_hold,void AresSpecialModule_post_hold(AresSpecialModule *control),clean
-8025e158,AresSpecialModule_update,void AresSpecialModule_update(AresSpecialModule *h),clean
+8025e158,AresSpecialModule_update,void AresSpecialModule_update(AresSpecialModule *module),clean
 8025f37c,AresSpecialModule_get_wait_time,f32 AresSpecialModule_get_wait_time(AresSpecialModule *module),clean
 8025f3dc,AresSpecialModule_get_phase_time,f32 AresSpecialModule_get_phase_time(AresSpecialModule *module),clean
 8025f43c,AresSpecialModule_check_interrupts,int AresSpecialModule_check_interrupts(AresSpecialModule *s),clean

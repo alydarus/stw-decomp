@@ -7,7 +7,6 @@ file,struct,class,reason
 80040bec,Phys,Character,listed
 80044474,0xea0,Character,size
 8004ac08,E,Character,listed
-8004b050,StatsX,BattleStats,listed
 80054e20,Cell,Character,listed
 8005686c,Character,Character,name
 8005b1c8,0xea0,Character,size
@@ -39,8 +38,6 @@ file,struct,class,reason
 801377d8,Body,Character,listed
 80137a28,Body,Character,listed
 80137a28,Crowd,Health,listed
-801385e8,S,Health,listed
-801385e8,T,Character,listed
 80138b04,A,Character,listed
 80138b04,G,Character,listed
 80141f68,Squad,Character,listed

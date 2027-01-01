@@ -1384,7 +1384,7 @@ addr,name,signature,cls
 800f5a84,Widget_SetLocked,"void SetLocked__6WidgetFUc(Widget *widget, u8 second)",clean
 800f5a8c,UnlockAction_Run,"void Run__12UnlockActionFPvPv(O *o, Ent *a, Holder *b)",clean
 800f5bf8,Run__16TransitionActionFPvPv,"void TransitionAction::Run(void *a, void *b)",clean
-800f5c40,Widget_HandleButton,"void Widget_HandleButton(Widget *widget, int event)",clean
+800f5c40,Widget_HandleButton,void Widget::HandleButton(int event),clean
 800f5c8c,Widget_OnLeavePage,void OnLeavePage__6WidgetFv(void),clean
 800f5c90,Widget_Draw,void Draw__6WidgetFv(void),clean
 800f5c94,Widget_vm12,void vm12__6WidgetFv(void),clean

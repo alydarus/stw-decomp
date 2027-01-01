@@ -309,13 +309,13 @@ addr,name,signature,cls
 801254f4,TargetModule_init,void TargetModule_init(TargetModule *m),clean
 80125638,TargetModule_reset,void TargetModule_reset(O *o),clean
 801257d0,TargetModule_stop,void TargetModule_stop(O *o),clean
-80125968,TargetModule_set_target,"void TargetModule_set_target(O *o, Character *t, u8 flag, f32 f)",clean
+80125968,TargetModule_set_target,"void TargetModule_set_target(O *module, Character *new_target, u8 may_replace, f32 dist_sq)",clean
 80126404,TargetModule_drop_target,void TargetModule_drop_target(TargetModule *o),clean
 80126584,CombatManagers_UpdateTargets,void CombatManagers::UpdateTargets(),clean
 801265e4,TargetModule_update,void TargetModule_update(TargetModule *o),clean
 80127128,TargetModule_suspend,void TargetModule_suspend(TargetModule *m),clean
 80127174,TargetModule_request_no_target,void TargetModule_request_no_target(void *arg0),clean
-801271a0,TargetModule_read_notes,void TargetModule_read_notes(TargetModule *o),clean
+801271a0,TargetModule_read_notes,void TargetModule_read_notes(TargetModule *module),clean
 80127bf0,TargetModule_reconsider_target,"void TargetModule_reconsider_target(O *o, u8 flag)",clean
 80127f40,Tactics_FindFlaggedLeader,"Character *Tactics_FindFlaggedLeader(Health *o, u8 s)",clean
 80128000,TargetModule_update_named_target,void TargetModule_update_named_target(O *o),clean
@@ -464,7 +464,7 @@ addr,name,signature,cls
 80134b18,SteeringHelper_read_notes,void SteeringHelper_read_notes(O80134b18 *o),clean
 80134e9c,SteeringHelper_look_at,"void SteeringHelper_look_at(SteeringHelper *s, void *v, f32 f)",clean
 80134ec8,SteeringHelper_attack_obstacle,u8 SteeringHelper_attack_obstacle(O *o),clean
-80135100,SteeringHelper_move,void SteeringHelper_move(O *o),clean
+80135100,SteeringHelper_move,void SteeringHelper_move(SteeringHelper *steering),clean
 80135cc4,SteeringHelper_turn_to_rolling_enemy,"void SteeringHelper_turn_to_rolling_enemy(Steering *o, V3 *p)",clean
 80135e3c,SteeringHelper_arrive,"void SteeringHelper_arrive(O_80135e3c *o, Character *other)",clean
 80135ffc,SteeringHelper_walk_to_goal,"bool SteeringHelper_walk_to_goal(SteeringHelper *o, u8 quiet)",clean
@@ -496,7 +496,7 @@ addr,name,signature,cls
 80138334,TacticalModule_set_group_distance,"void TacticalModule_set_group_distance(TacticalModule *brain, u8 slot, f32 weight)",clean
 80138374,TacticalModule_update_nearness,void TacticalModule_update_nearness(O *o),clean
 801384cc,TacticalModule_join_wanted_group,void TacticalModule_join_wanted_group(Obj *o),clean
-801385e8,TacticalModule_walk_to_group,void TacticalModule_walk_to_group(O *o),clean
+801385e8,TacticalModule_walk_to_group,void TacticalModule_walk_to_group(TacticalModule *module),clean
 80138b04,TacticalModule_probe_path,void TacticalModule_probe_path(O *o),clean
 801391b4,__ct__22AssassinTacticalModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper,"AssassinTacticalModule::AssassinTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d)",clean
 801393e8,AssassinTacticalModule_base_ctor,"AssassinTacticalModule::AssassinTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d, int nn, FP p18, FP p10, FP p8, FP pc, FP p14)",clean
@@ -514,7 +514,7 @@ addr,name,signature,cls
 8013a940,BeowulfTacticalModule_read_notes,void BeowulfTacticalModule_read_notes(O *o),clean
 8013ac98,BeowulfTacticalModule_late_update,void BeowulfTacticalModule_late_update(void),clean
 8013ac9c,BeowulfTacticalModule_reset,void BeowulfTacticalModule_reset(TacticalModule *m),clean
-8013ad08,BeowulfTacticalModule_act,void BeowulfTacticalModule_act(BeowulfTacticalModule *o),clean
+8013ad08,BeowulfTacticalModule_act,void BeowulfTacticalModule_act(BeowulfTacticalModule *module),clean
 8013bd5c,ZombieTacticalModule_frame_task,void ZombieTacticalModule_frame_task(T *t),clean
 8013be08,ZombieTacticalModule_ctor,"ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d)",clean
 8013c01c,ZombieFrameTask_dtor,ZombieFrameTask::~ZombieFrameTask(),clean
@@ -531,10 +531,10 @@ addr,name,signature,cls
 8013caa8,GoalTacticalModule_read_notes,void GoalTacticalModule_read_notes(GoalTacticalModule *o),clean
 8013cda0,GoalTacticalModule_late_update,void GoalTacticalModule_late_update(void),clean
 8013cda4,GoalTacticalModule_reset,void GoalTacticalModule_reset(TacticalModule *m),clean
-8013ce10,GoalTacticalModule_act,void GoalTacticalModule_act(GoalTacticalModule *o),clean
+8013ce10,GoalTacticalModule_act,void GoalTacticalModule_act(GoalTacticalModule *module),clean
 8013d894,GoalTacticalModule_set_state,"void GoalTacticalModule_set_state(GoalTacticalModule *p, int s)",clean
 8013d990,GoalTacticalModule_walk_to_goal,void GoalTacticalModule_walk_to_goal(T *t),clean
-8013da44,GoalTacticalModule_try_pass_target,u8 GoalTacticalModule_try_pass_target(O *o),clean
+8013da44,GoalTacticalModule_try_pass_target,u8 GoalTacticalModule_try_pass_target(GoalTacticalModule *module),clean
 8013e23c,GoalTacticalModule_dodge_to,"u8 GoalTacticalModule_dodge_to(GoalTacticalModule *o, f32 angle)",clean
 8013e3b4,AssassinTacticalModule_roll_around_any_side,"u8 AssassinTacticalModule_roll_around_any_side(char *p, int b, f32 f)",clean
 8013e40c,V4_SetOctantOffset,"void V4_SetOctantOffset(V4 *o, u8 k, f32 length, f32 t)",clean
@@ -598,7 +598,7 @@ addr,name,signature,cls
 80142e18,MeleeModule_check_bash,u8 MeleeModule_check_bash(O *o),clean
 80142f44,MeleeModule_state_attack,void MeleeModule_state_attack(O *o),clean
 80143050,MeleeModule_is_facing_target,s32 MeleeModule_is_facing_target(MeleeModule *m),clean
-80143060,MeleeModule_read_notes,void MeleeModule_read_notes(MeleeModule *a),clean
+80143060,MeleeModule_read_notes,void MeleeModule_read_notes(MeleeModule *module),clean
 80143d3c,MeleeModule_choose_state,void MeleeModule_choose_state(Melee80143d3c *m),clean
 80143e74,MeleeModule_roll_attack,"void MeleeModule_roll_attack(O *o, u8 flag)",clean
 8014411c,MeleeModule_select_attack,int MeleeModule_select_attack(MeleeModule *o),clean
@@ -1168,14 +1168,14 @@ addr,name,signature,cls
 80169cb4,OrbitFocus_StartOrbit,"void OrbitFocus::StartOrbit(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir)",clean
 80169f04,OrbitFocus_Update,void OrbitFocus::Update(),clean
 8016a390,OrbitFocus_Start,void Start__10OrbitFocusFP6EntityRC4Vec4f(void),clean
-8016a394,FreeEye_Update,"void FreeEye::Update(const FocusPoint &t_, Vec4 *out_)",clean
+8016a394,FreeEye_Update,"void FreeEye::Update(const FocusPoint &from, Vec4 *out)",clean
 8016a910,FreeFocus_Update,void FreeFocus::Update(),clean
 8016ac94,FreeFocus_Start,"void Start__9FreeFocusFP6EntityRC4Vec4f(X *p, float t)",clean
 8016ae84,RailEye_ClosestPointOnRail,"void RailEye_ClosestPointOnRail(const V4 *a, const V4 *b, const V4 *p, V4 *out)",clean
 8016b15c,RailEye_Update,"void RailEye::Update(const FocusPoint &a_, Vec4 *out_)",clean
 8016b1d0,RailEye_CalcPoint,"void RailEye_CalcPoint(O *o, void *b, void *c)",clean
 8016b270,RailEye_CalcPointOnPlane,"void RailEye_CalcPointOnPlane(O *o, void *b, V4 *out)",clean
-8016b3f0,RailEye_SetShot,"void SetShot__7RailEyeFPC10CameraShot(O *o, const D *d)",clean
+8016b3f0,RailEye_SetShot,"void SetShot__7RailEyeFPC10CameraShot(RailEye *eye, const CameraShot *shot)",clean
 8016b878,RailEye_SetEye,"void RailEye::SetEye(const Vec4 &, const FocusPoint &focus, float)",clean
 8016b914,RailEye_Smooth,"void Smooth__7RailEyeFP4Vec4(char *p, f32 *out)",clean
 8016b978,RailEye_StartSpring,"void StartSpring__7RailEyeFRC4Vec4(Obj70 *p, const f32 *s)",clean

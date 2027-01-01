@@ -127,11 +127,11 @@ addr,name,signature,cls
 800108c0,Act1f_Dodge_Update,void Update__11Act1f_DodgeFv(O_800108c0 *activity),clean
 800110f4,AnimEnded__11Act1f_DodgeFv,void Act1f_Dodge::AnimEnded(),clean
 80011350,__dt__11Act1f_DodgeFv,Act1f_Dodge::~Act1f_Dodge(),clean
-80011410,Act1e_RollAround_ctor,"Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)",clean
+80011410,Act1e_RollAround_ctor,"Act1e_RollAround::Act1e_RollAround(Character *self, Character *target, u8 to_left, f32 turn)",clean
 800119d8,Act1e_RollAround_Update,void Update__16Act1e_RollAroundFv(O *o),clean
 80011bcc,Act1e_RollAround_AnimEnded,void Act1e_RollAround::AnimEnded(),clean
 80011c90,Act1e_RollAround_dtor,Act1e_RollAround::~Act1e_RollAround(),clean
-80011cf4,__ct__5Leap2FP2ChP2Chf,"Act1e_Roll::Act1e_Roll(Character *c, Character *t, f32)",clean
+80011cf4,__ct__5Leap2FP2ChP2Chf,"Act1e_Roll::Act1e_Roll(Character *self, Character *target, f32)",clean
 8001254c,Act1e_Roll_Update,void Update__10Act1e_RollFv(S *s),clean
 800127b0,AnimEnded__10Act1e_RollFv,void Act1e_Roll::AnimEnded(),clean
 80012874,__dt__10Act1e_RollFv,Act1e_Roll::~Act1e_Roll(),clean
@@ -460,7 +460,7 @@ addr,name,signature,cls
 80025130,CombatActivity_DropTargetKeepGoal,void CombatActivity_DropTargetKeepGoal(Reaction *r),clean
 800251a0,Act20_Attack_HitGroundSlamArea,void Act20_Attack_HitGroundSlamArea(O *o),clean
 80025330,Act20_Attack_OnChainStage_stub,"void Act20_Attack_OnChainStage_stub(void *attack, void *anim)",clean
-80025334,Act20_Attack_StartLinkedAnim,void Act20_Attack_StartLinkedAnim(O *o),clean
+80025334,Act20_Attack_StartLinkedAnim,void Act20_Attack_StartLinkedAnim(O *attack),clean
 80025504,CombatActivity_StartWeaponTrail,void CombatActivity_StartWeaponTrail(ActivityData *r),clean
 80025588,Act20_Attack_UpdateChainWindow,"void Act20_Attack_UpdateChainWindow(Attack *a, const AnimClip *m)",clean
 80025674,Act20_Attack_AnimEnded,void Act20_Attack::AnimEnded(),clean
@@ -952,7 +952,7 @@ addr,name,signature,cls
 800478b8,Character_TestVisibleWide,u8 Character_TestVisibleWide(O *o),clean
 800479a0,Character_GetShadowMatrix,"int Character_GetShadowMatrix(T *t, void *a, u8 *out)",clean
 80047c3c,Character_IsWeaponClash,"u8 Character_IsWeaponClash(Character *a, Character *b)",clean
-80047eac,Character_HitTestWeapon,"u8 Character_HitTestWeapon(Character *o, M44 *mt, int *out, Character *o2)",clean
+80047eac,Character_HitTestWeapon,"u8 Character_HitTestWeapon(Character *victim, V4 *points, int *hit_bone, Character *attacker)",clean
 80048334,Character_HitTestShield,"u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit)",clean
 800487dc,Character_IsPointInSphere,"u8 Character_IsPointInSphere(const Q_800487dc *q, const V3 *p)",clean
 80048858,Character_HitTestPoints,"int Character_HitTestPoints(Q *o, V4 *pts, u32 n, int *out, u8 flag, float r)",clean
@@ -1013,20 +1013,20 @@ addr,name,signature,cls
 8004ad9c,attack_comes_from_front,"int attack_comes_from_front(Character *c, const V3 *from)",clean
 8004adf0,Character_TakeSimpleDamage,"u8 Character_TakeSimpleDamage(Character *c, int dmg, Character *by)",clean
 8004b000,Character_Gib,"void Character_Gib(Character *c, Character *)",clean
-8004b050,Character_TakeMeleeHit,"int Character_TakeMeleeHit(Character *self, Character *a, void *pt)",clean
+8004b050,Character_TakeMeleeHit,"int Character_TakeMeleeHit(Character *victim, Character *attacker, void *hit_point)",clean
 8004bd64,Character_TakeImpact,"void Character_TakeImpact(Character *c, u16 type, Character *src, u32 dmg, u8 fx)",clean
 8004c0d0,ScaleDamageForDifficulty,"unsigned ScaleDamageForDifficulty(const Character *victim, const Character *attacker, int dmg)",clean
 8004c1e0,Character_GetAttackDamage,"unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, unsigned char *deny_remap_out, Character *victim)",clean
 8004c384,character_missile_block_check,"int character_missile_block_check(Character *c, f32 *at, Character *shooter, bool hostile, const Bits8 *proj)",clean
-8004c5d8,Character_TakeMissileHit,"u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *source, int type, u8 p7, u8 p8, u8 p9, Bits *fl, f32 f)",clean
+8004c5d8,Character_TakeMissileHit,"u32 Character_TakeMissileHit(Character *victim, void *from, Character *shooter, void *source, int bone, u8 hostile, u8 burning, u8 ignores_defence, MissileFlags *flags, f32 yaw)",clean
 8004d394,hit_precheck_invulnerable,"bool hit_precheck_invulnerable(float, Character *v, int *out_result, Character *shooter, bool hostile, bool fixed)",clean
 8004d500,Character_TakeMissileHitFrom,"u32 Character_TakeMissileHitFrom(Character *a, Character *b, int c, int d, int e, float g, void *f)",clean
 8004d584,Character_TakeMissileHitObject,"u32 Character_TakeMissileHitObject(Character *o, float f, X *x, int a, int b, int c)",clean
-8004d66c,Character_TakeHit2,"void Character_TakeHit2(Character *self, Character *a, unsigned short p3, void *p4, int p5, unsigned char p6)",clean
-8004dedc,Character_TakeChargeHit,"void Character_TakeChargeHit(Character *victim, Character *attacker, u16 flags)",clean
+8004d66c,Character_TakeHit2,"void Character_TakeHit2(Character *victim, Character *attacker, unsigned short force, void *from, int unread, unsigned char knocks_down)",clean
+8004dedc,Character_TakeChargeHit,"void Character_TakeChargeHit(Character *victim, Character *attacker, u16 charge_impact)",clean
 8004e4f4,Character_TakeChargeWallDamage,void Character_TakeChargeWallDamage(Character *c),clean
 8004e868,Character_TakeThrowDamage,"void Character_TakeThrowDamage(Character *o, Character *src)",clean
-8004e974,Character_TakeBlast,"void Character_TakeBlast(float range, float distance, float damage, Character *c, void *from, const V4 *way, u8 loud, Character *by, u8 fades)",clean
+8004e974,Character_TakeBlast,"void Character_TakeBlast(float range, float distance, float damage, Character *c, void *from, const V4 *way, u8 sets_fire, Character *by, u8 fades)",clean
 8004f044,Character_TakeFireDamage,"void Character_TakeFireDamage(Character *f, Character *t)",clean
 8004f294,Character_TakeBurnDamage,"void Character_TakeBurnDamage(Character *c, s16 dmg, Character *by, u8 fire)",clean
 8004f4b8,Character_TakeFallDamage,"int Character_TakeFallDamage(O *o, f32 h)",clean
@@ -1044,15 +1044,15 @@ addr,name,signature,cls
 80051ea0,Character_SpawnWeaponClashFlash,"void Character_SpawnWeaponClashFlash(Character *a, Character *e)",clean
 80051ffc,Character_SpawnMissileBlockEffect,"void Character_SpawnMissileBlockEffect(Character *o, f32 ang, Character *p, s8 j)",clean
 800523a8,Character_SpawnBloodSpurt,"void Character_SpawnBloodSpurt(Character *o, const V4 *p, u8 dead, int type)",clean
-800525c0,Character_StartImpactReaction,"void Character_StartImpactReaction(Character *o, u16 id, Character *a, V3 *v, int b)",clean
+800525c0,Character_StartImpactReaction,"void Character_StartImpactReaction(Character *victim, u16 impact, Character *attacker, V3 *push, int bone)",clean
 800529e0,Character_StartImpactReactionFrom,"void Character_StartImpactReactionFrom(Character *o, u16 id, void *a, V3 *v, int b)",clean
-80052c30,Character_GetKnockbackSpeed,"f32 Character_GetKnockbackSpeed(Character *victim, Character *from, u16 *flags)",clean
+80052c30,Character_GetKnockbackSpeed,"f32 Character_GetKnockbackSpeed(Character *victim, Character *attacker, u16 *impact)",clean
 80052e80,Impact_ToDeathImpact,u16 Impact_ToDeathImpact(u16 x),clean
 80052efc,Character_TakePowerAttackHit,"void Character_TakePowerAttackHit(Character *a, Character *b)",clean
 800531f4,Character_TakeBeamHit,"void Character_TakeBeamHit(Character *o, B *b)",clean
 8005331c,Character_TakeFinishingHit,"u8 Character_TakeFinishingHit(Character *victim, Character *attacker)",clean
 8005363c,Character_DieFromFinisher,"void Character_DieFromFinisher(Character *o, Character *q)",clean
-8005390c,Character_TakeLadderHit,"void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7)",clean
+8005390c,Character_TakeLadderHit,"void Character_TakeLadderHit(Character *victim, Character *attacker, Ladder *ladder, u8 from_below, u8 knocks_off)",clean
 80053b04,Character_TakeSwarmHit,"int Character_TakeSwarmHit(Ch *victim, Ch *from)",clean
 80053c74,Character_SpawnGibs,int Character_SpawnGibs(Character *o),clean
 80053cf0,Character_SpawnGibsVariant,int Character_SpawnGibsVariant(Character *o),clean
@@ -1063,7 +1063,7 @@ addr,name,signature,cls
 800547f4,Character_FindAttackTarget,"Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, void *xa, float r)",clean
 80054a08,Character_FindDownedEnemy,"Character *Character_FindDownedEnemy(Character *o, V3 *dir, float)",clean
 80054bc0,Character_FindLockTarget,"Character *Character_FindLockTarget(Character *o, V3 *dir, f32 r)",clean
-80054e20,Character_FindAimTarget,"Entity *Character_FindAimTarget(Character *ent, Entity *self, int mode, f32 ang)",clean
+80054e20,Character_FindAimTarget,"Entity *Character_FindAimTarget(Character *archer, Entity *present, int mode, f32 yaw)",clean
 800555f0,Character_AddAirControl,"void Character_AddAirControl(Character *o, const V4 &v)",clean
 80055648,Character_UpdatePlayer,void Character_UpdatePlayer(Character *o),clean
 80055720,Character_RestorePowerupTimers,"void Character_RestorePowerupTimers(Character *o, const float *v)",clean
@@ -1121,7 +1121,7 @@ addr,name,signature,cls
 8005718c,ScoreCounters_ctor,void *ScoreCounters_ctor(char *arg0),clean
 80057200,ScoreCounters_dtor,"void *__dt__5ComboFv(char *arg0, s16 arg1)",clean
 80057284,ScoreCounters_SetDefaults,void ScoreCounters_SetDefaults(Table *t),clean
-800574e4,ScoreCounters_AddEvent,"void ScoreCounters_AddEvent(StatCounters *o, unsigned int e)",clean
+800574e4,ScoreCounters_AddEvent,"void ScoreCounters_AddEvent(StatCounters *counters, unsigned int event)",clean
 80057c50,ScoreCounters_SetAction,"void ScoreCounters_SetAction(Track *t, int next)",clean
 80057fbc,Score_Reset,void Score_Reset(Score *s),clean
 80058058,Score_AddXp,"void Score_AddXp(O *o, int a, int b, u32 c, int d, int e, int f)",clean
