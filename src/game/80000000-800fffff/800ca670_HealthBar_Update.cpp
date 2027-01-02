@@ -1,4 +1,4 @@
-/* HealthBar_Update @ 800ca670  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): Claude Opus 5.5; shape of the Xbox function 0x18a120) */
+/* HealthBar_Update @ 800ca670  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): Claude Opus 5.5; shape of the Xbox function 0x18a120); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Field names: alpha: the fade of the whole display, as in 800c62b4 */
 /* Energy gauge of the screen: 800ca01c sets it up (full, shown and target length, step so that shown reaches target in 60 frames),
  * 800ca670 moves shown and dims flash, 800ca440 takes a new value. Sizes: 800c98a4 from the texel rectangles. */
@@ -43,61 +43,64 @@ extern Gm *D_8047877c;
 int Font_PrintText(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 void HealthBar_Update(O *o);
 }
-void HealthBar_Update(O *o) {
-    if (o->flash != 0) {
-        o->flash -= 2;
-        u32 k = o->index + 3;
-        u32 q = k >> 4;
-        k -= q * 16;
-        Hd *h = o->blk(q);
-        switch (o->colour) {
-        case 1: h->setc(k, o->flash << 1, o->flash + 0x80, o->flash << 1); break;
-        case 2: h->setc(k, o->flash + 0x80, o->flash << 1, o->flash << 1); break;
-        case 3: h->setc(k, o->flash + 0x80, o->flash + 0x80, o->flash << 1); break;
-        case 4: h->setc(k, o->flash + 0x80, o->flash + 0x80, o->flash << 1); break;
-        case 5: h->setc(k, o->flash + 0x80, o->flash + 0x80, o->flash << 1); break;
-        case 6: h->setc(k, o->flash << 1, o->flash << 1, o->flash + 0x80); break;
-        default: h->setc(k, o->flash + 0x80, o->flash << 1, o->flash << 1); break;
+void HealthBar_Update(O *bar) {
+    /* the flash after a change, in the colour of its kind: 1 green, 2 and the rest red, 3 to 5 yellow, 6 blue */
+    if (bar->flash != 0) {
+        bar->flash -= 2;
+        u32 sprite = bar->index + 3;
+        u32 block = sprite >> 4;
+        sprite -= block * 16;
+        Hd *slot = bar->blk(block);
+        switch (bar->colour) {
+        case 1: slot->setc(sprite, bar->flash << 1, bar->flash + 0x80, bar->flash << 1); break;
+        case 2: slot->setc(sprite, bar->flash + 0x80, bar->flash << 1, bar->flash << 1); break;
+        case 3: slot->setc(sprite, bar->flash + 0x80, bar->flash + 0x80, bar->flash << 1); break;
+        case 4: slot->setc(sprite, bar->flash + 0x80, bar->flash + 0x80, bar->flash << 1); break;
+        case 5: slot->setc(sprite, bar->flash + 0x80, bar->flash + 0x80, bar->flash << 1); break;
+        case 6: slot->setc(sprite, bar->flash << 1, bar->flash << 1, bar->flash + 0x80); break;
+        default: slot->setc(sprite, bar->flash + 0x80, bar->flash << 1, bar->flash << 1); break;
         }
     }
-    u32 lo, hi;
-    f32 b = o->target;
-    f32 a = o->shown;
-    if (b > a) {
-        lo = rndi(a);
-        hi = rndi(b);
-        if (b - a > o->step) o->shown += o->step; else o->shown = b;
-    } else if (b < a) {
-        lo = rndi(b);
-        hi = rndi(a);
-        if (b - a < o->step) o->shown += o->step; else o->shown = b;
+    /* Two bars lie on each other: the longer one is drawn first, so that the part between the old and the new value shows. When shown has arrived, only
+       the shorter one is left. */
+    u32 shorter, longer;
+    f32 goal = bar->target;
+    f32 now = bar->shown;
+    if (goal > now) {
+        shorter = rndi(now);
+        longer = rndi(goal);
+        if (goal - now > bar->step) bar->shown += bar->step; else bar->shown = goal;
+    } else if (goal < now) {
+        shorter = rndi(goal);
+        longer = rndi(now);
+        if (goal - now < bar->step) bar->shown += bar->step; else bar->shown = goal;
     } else {
-        lo = rndi(b);
-        hi = 0;
+        shorter = rndi(goal);
+        longer = 0;
     }
-    V4 t;
-    t.z = 0.0f;
-    t.y = o->y;
-    t.x = o->x - (hi >> 1);
-    u32 i = o->index + 2;
-    u32 q = i >> 4;
-    i -= q * 16;
-    Hd *h = o->blk(q);
-    Ent *e = h->at(i);
-    e->x = t.x; e->y = t.y; e->z = t.z;
-    h->at(i)->size = hi << 16 | o->fill_height;
-    t.x = o->x - (lo >> 1);
-    if (++i == 16) { i = 0; h++; }
-    e = h->at(i);
-    e->x = t.x; e->y = t.y; e->z = t.z;
-    h->at(i)->size = lo << 16 | o->fill_height;
-    if (o->text_handle == -1) {
-        t.x = D_8038d1b4.x4 - o->text_size.w - 3;
-        t.y = o->y + (o->text_size.h >> 1) + 3;
-        S2 sz = { 0, 0 };
-        sz = o->text_size;
-        C4 col = { 0x80, 0x80, 0x80, 0 };
-        col.a = 128.0f * D_8047877c->alpha;
-        o->text_handle = Font_PrintText(D_80361bf8.xc, o->text, &t, &sz, &col, 2, 2, 14.0f, 0.0f);
+    V4 place;
+    place.z = 0.0f;
+    place.y = bar->y;
+    place.x = bar->x - (longer >> 1);
+    u32 sprite2 = bar->index + 2;
+    u32 block = sprite2 >> 4;
+    sprite2 -= block * 16;
+    Hd *slot = bar->blk(block);
+    Ent *vertex = slot->at(sprite2);
+    vertex->x = place.x; vertex->y = place.y; vertex->z = place.z;
+    slot->at(sprite2)->size = longer << 16 | bar->fill_height;
+    place.x = bar->x - (shorter >> 1);
+    if (++sprite2 == 16) { sprite2 = 0; slot++; }
+    vertex = slot->at(sprite2);
+    vertex->x = place.x; vertex->y = place.y; vertex->z = place.z;
+    slot->at(sprite2)->size = shorter << 16 | bar->fill_height;
+    if (bar->text_handle == -1) {
+        place.x = D_8038d1b4.x4 - bar->text_size.w - 3;
+        place.y = bar->y + (bar->text_size.h >> 1) + 3;
+        S2 size = { 0, 0 };
+        size = bar->text_size;
+        C4 textColour = { 0x80, 0x80, 0x80, 0 };
+        textColour.a = 128.0f * D_8047877c->alpha;
+        bar->text_handle = Font_PrintText(D_80361bf8.xc, bar->text, &place, &size, &textColour, 2, 2, 14.0f, 0.0f);
     }
 }

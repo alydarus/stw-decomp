@@ -1,4 +1,4 @@
-/* Act1f_Dodge_Update @ 800108c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* Act1f_Dodge_Update @ 800108c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Name: class table 0x8031167c of the Act1f_Dodge destructor (80011350), id 0x1f; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slots 0x26..0x2f are the Dodge_Left / Dodge_Right / impact_dodge animations.
  * The object at +4 supplies the angle at +0x50. Both setters compare that field again
  * (80010ed0 and 800110a0). The corresponding Xbox paths reload the object and angle
@@ -20,6 +20,7 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 #include "match/anim_clip.h"
+#include "include/anim_ids.h"
 
 struct V {
     f32 x, y, z, w;
@@ -68,31 +69,31 @@ static inline f32 limit(f32 v, f32 lo, f32 hi)
     return v;
 }
 
-static inline f32 read_x50(const Character *w) { return w->yaw; }
+static inline f32 Yaw(const Character *character) { return character->yaw; }
 
-static inline void set_x50(Character *w, f32 v)
+static inline void SetYaw(Character *character, f32 value)
 {
-    if (w->yaw != v)
-        w->yaw_changed = 1;
-    w->yaw = v;
+    if (character->yaw != value)
+        character->yaw_changed = 1;
+    character->yaw = value;
 }
 
-static inline void update_xe0(Character *w, int id, f32 rate)
+static inline void StartClip(Character *character, int number, f32 rate)
 {
-    if (w->anim.flags.b0)
-        ActorAnimView_CaptureBlendPose(&w->anim);
-    w->anim.clip_id = id;
-    w->anim.time = 0.0f;
-    w->anim.speed = rate;
-    w->anim.frame = (int)(w->anim.time / 0.05f);
-    w->anim.flags.b0 = 1;
-    w->anim.loop_start = w->anim.time;
-    w->anim.loop_end_frame = w->anim.frame + 2;
+    if (character->anim.flags.b0)
+        ActorAnimView_CaptureBlendPose(&character->anim);
+    character->anim.clip_id = number;
+    character->anim.time = 0.0f;
+    character->anim.speed = rate;
+    character->anim.frame = (int)(character->anim.time / 0.05f);
+    character->anim.flags.b0 = 1;
+    character->anim.loop_start = character->anim.time;
+    character->anim.loop_end_frame = character->anim.frame + 2;
     {
-        f32 end = 0.05f * (f32)w->anim.loop_end_frame;
-        w->anim.loop_length = end - w->anim.loop_start;
+        f32 end = 0.05f * (f32)character->anim.loop_end_frame;
+        character->anim.loop_length = end - character->anim.loop_start;
     }
-    MatrixBlock_StartClip(&w->anim, &w->anim);
+    MatrixBlock_StartClip(&character->anim, &character->anim);
 }
 
 struct O_800108c0 {
@@ -107,69 +108,74 @@ struct O_800108c0 {
     f32 heading;
 };
 
+/* One frame of a dodge. State 0 looks whether the way is free and else takes another side, 1 starts the clip, 2 and 3 only turn the character.
+   clip is looked up once, before the loop: when a dodge is tried again in the same frame (the target is the Spartan), the way tested is still that of the
+   first clip. So all three tries give the same answer and a roll or leap is played although it is blocked; an impact dodge is given up at the second try
+   (read from 800108c0, not tested). With any other target the next try comes in the next frame, with its own clip. */
 extern "C" void Update__11Act1f_DodgeFv(O_800108c0 *activity)
 {
-    AnimClip *cur = activity->base.owner->anim.skeleton->anim_data[activity->anim];
+    AnimClip *clip = activity->base.owner->anim.skeleton->anim_data[activity->anim];
     u8 repeat;
     int next;
-    Character *w;
+    Character *character;
 
     do {
         repeat = 0;
         switch (activity->state) {
         case 0: {
-            V d;
-            d.x = cur->travel.x;
-            d.y = cur->travel.y;
-            d.z = cur->travel.z;
+            V way;
+            way.x = clip->travel.x;
+            way.y = clip->travel.y;
+            way.z = clip->travel.z;
             V probe;
-            int res;
-            d.y = 0.5f + activity->base.owner->radius;
+            int blocked;
+            /* the way of the clip, turned to where the character looks, and raised by the radius and half a unit */
+            way.y = 0.5f + activity->base.owner->radius;
             {
-                f32 ang, sn, cs, ox;
-                ox = d.x;
-                ang = activity->base.owner->yaw;
-                cs = cos(ang);
-                sn = sin(ang);
-                d.x = d.x * cs + d.z * sn;
-                d.z = ox * -sn + d.z * cs;
+                f32 angle, sine, cosine, oldX;
+                oldX = way.x;
+                angle = activity->base.owner->yaw;
+                cosine = cos(angle);
+                sine = sin(angle);
+                way.x = way.x * cosine + way.z * sine;
+                way.z = oldX * -sine + way.z * cosine;
             }
-            probe = (*(V *)&activity->base.owner->pos) + d;
+            probe = (*(V *)&activity->base.owner->pos) + way;
             if (activity->target != 0 && activity->target->GetCharacter() != 0 && ((Character *)activity->target->GetCharacter())->char_type == 0) {
                 if (Path_IsWalkBlocked(&activity->base.owner->path, 0, &probe, -2, 1, activity->base.owner->radius)) {
-                    res = 1;
+                    blocked = 1;
                     repeat = 1;
                 } else {
-                    res = 0;
+                    blocked = 0;
                 }
-            } else if (d.x * d.x + d.z * d.z < 25.0f) {
-                res = Character_PathCheck(activity->base.owner, 0, &probe, activity->base.owner->radius);
+            } else if (way.x * way.x + way.z * way.z < 25.0f) {
+                blocked = Character_PathCheck(activity->base.owner, 0, &probe, activity->base.owner->radius);
             } else {
-                if (Grid_SegmentIsBlocked(sda_m7538, &(*(V *)&activity->base.owner->pos), &d, 2, 0, 0.0f))
-                    res = 1;
+                if (Grid_SegmentIsBlocked(sda_m7538, &(*(V *)&activity->base.owner->pos), &way, 2, 0, 0.0f))
+                    blocked = 1;
                 else
-                    res = 0;
+                    blocked = 0;
             }
 
-            if (res == 0) {
+            if (blocked == 0) {
                 repeat = 1;
                 activity->state = 1;
-            } else if (res == 1) {
+            } else if (blocked == 1) {
                 if (activity->first_anim == 0) {
                     switch (activity->anim) {
-                    case 0x27: next = 0x26; break;
-                    case 0x2b: next = 0x2a; break;
-                    case 0x2f: next = 0x2e; break;
-                    case 0x26: next = 0x27; break;
-                    case 0x2a: next = 0x2b; break;
-                    case 0x2c:
-                        activity->anim = 0x2b;
+                    case ANIM_ROLL_RIGHT: next = ANIM_ROLL_LEFT; break;
+                    case ANIM_LEAP_RIGHT: next = ANIM_LEAP_LEFT; break;
+                    case ANIM_IMPACT_DODGE_RIGHT: next = ANIM_IMPACT_DODGE_LEFT; break;
+                    case ANIM_ROLL_LEFT: next = ANIM_ROLL_RIGHT; break;
+                    case ANIM_LEAP_LEFT: next = ANIM_LEAP_RIGHT; break;
+                    case ANIM_LEAP_BACK:
+                        activity->anim = ANIM_LEAP_RIGHT;
                         /* fall through */
-                    case 0x28: next = 0x27; break;
-                    case 0x2e: next = 0x2f; break;
-                    case 0x29: next = 0x27; break;
-                    case 0x2d: next = 0x2b; break;
-                    case 0xc9:
+                    case ANIM_ROLL_BACK: next = ANIM_ROLL_RIGHT; break;
+                    case ANIM_IMPACT_DODGE_LEFT: next = ANIM_IMPACT_DODGE_RIGHT; break;
+                    case ANIM_ROLL_FORWARD: next = ANIM_ROLL_RIGHT; break;
+                    case ANIM_LEAP_FORWARD: next = ANIM_LEAP_RIGHT; break;
+                    case ANIM_CHARACTER_TYPE_SPECIFIC_1:
                         activity->state = 3;
                         repeat = 0;
                         activity->base.flags.byte.hi.b2 = 1;
@@ -179,29 +185,31 @@ extern "C" void Update__11Act1f_DodgeFv(O_800108c0 *activity)
                     activity->first_anim = activity->anim;
                     activity->anim = next;
                 } else if (activity->second_anim == 0) {
+                    /* blocked again: a third one, by what the first was */
                     switch (activity->first_anim) {
-                    case 0x27: next = 0x28; break;
-                    case 0x2b: next = 0x2c; break;
-                    case 0x2e:
-                    case 0x2f:
+                    case ANIM_ROLL_RIGHT: next = ANIM_ROLL_BACK; break;
+                    case ANIM_LEAP_RIGHT: next = ANIM_LEAP_BACK; break;
+                    case ANIM_IMPACT_DODGE_LEFT:
+                    case ANIM_IMPACT_DODGE_RIGHT:
                         activity->state = 3;
                         repeat = 0;
                         activity->base.flags.byte.hi.b2 = 1;
                         activity->base.flags.byte.hi.b1 = 1;
                         break;
-                    case 0x26: next = 0x28; break;
-                    case 0x2a: next = 0x2c; break;
-                    case 0x2c:
-                        activity->anim = 0x2a;
+                    case ANIM_ROLL_LEFT: next = ANIM_ROLL_BACK; break;
+                    case ANIM_LEAP_LEFT: next = ANIM_LEAP_BACK; break;
+                    case ANIM_LEAP_BACK:
+                        activity->anim = ANIM_LEAP_LEFT;
                         /* fall through */
-                    case 0x28: next = 0x26; break;
-                    case 0x29: next = 0x26; break;
-                    case 0x2d: next = 0x2a; break;
-                    case 0xc9: break;
+                    case ANIM_ROLL_BACK: next = ANIM_ROLL_LEFT; break;
+                    case ANIM_ROLL_FORWARD: next = ANIM_ROLL_LEFT; break;
+                    case ANIM_LEAP_FORWARD: next = ANIM_LEAP_LEFT; break;
+                    case ANIM_CHARACTER_TYPE_SPECIFIC_1: break;
                     }
                     activity->second_anim = activity->anim;
                     activity->anim = next;
                 } else {
+                    /* all three blocked: the first one all the same */
                     repeat = 1;
                     activity->state = 1;
                     activity->anim = activity->first_anim;
@@ -210,47 +218,49 @@ extern "C" void Update__11Act1f_DodgeFv(O_800108c0 *activity)
             break;
         }
         case 1: {
-            Character *me;
+            Character *owner;
             f32 rate;
-            f32 spd;
+            f32 speed;
             activity->state = 2;
             rate = 1.0f;
-            me = activity->base.owner;
-            spd = me->health.stats->z_target_speed;
-            if (spd > 0.0f) {
-                rate = spd / (cur->distance / cur->length);
+            owner = activity->base.owner;
+            /* fast enough for the character's own dodging speed, at most twice as fast as made */
+            speed = owner->health.stats->z_target_speed;
+            if (speed > 0.0f) {
+                rate = speed / (clip->distance / clip->length);
                 if (rate > 2.0f)
                     rate = 2.0f;
                 else if (rate < 1.0f)
                     rate = 1.0f;
             }
-            update_xe0(me, activity->anim, rate);
+            StartClip(owner, activity->anim, rate);
         }
             /* fall through */
         case 2:
         case 3:
             if (activity->flags14.b1) {
-                Character *me = activity->base.owner;
-                f32 turn = norm_angle(activity->heading - read_x50(me), 6.2831855f);
+                Character *owner = activity->base.owner;
+                f32 turn = norm_angle(activity->heading - Yaw(owner), 6.2831855f);
                 turn = limit(turn, -sda_m751c, sda_m751c);
-                turn = norm_angle(turn + read_x50(me), 6.2831855f);
-                set_x50(me, turn);
+                turn = norm_angle(turn + Yaw(owner), 6.2831855f);
+                SetYaw(owner, turn);
             } else if (activity->target != 0) {
-                w = activity->base.owner;
-                V *at = activity->target->GetPosition();
-                f32 ez = at->z - w->pos.z;
-                f32 ex = at->x - w->pos.x;
-                f32 d2 = ex * ex + ez * ez;
-                if (d2 > 9.0f) {
-                    f32 face = norm_angle((f32)atan2(ex, ez), 6.2831855f);
-                    Character *me = activity->base.owner;
-                    if (me->char_type != 0 && d2 < 25.0f) {
-                        f32 now = me->yaw;
+                character = activity->base.owner;
+                V *targetPlace = activity->target->GetPosition();
+                f32 toTargetZ = targetPlace->z - character->pos.z;
+                f32 toTargetX = targetPlace->x - character->pos.x;
+                f32 squared = toTargetX * toTargetX + toTargetZ * toTargetZ;
+                /* turns to the target when it is more than 3 units away; all but the Spartan only half way when it is nearer than 5 */
+                if (squared > 9.0f) {
+                    f32 face = norm_angle((f32)atan2(toTargetX, toTargetZ), 6.2831855f);
+                    Character *owner = activity->base.owner;
+                    if (owner->char_type != 0 && squared < 25.0f) {
+                        f32 now = owner->yaw;
                         f32 half = norm_angle(face - now, 6.2831855f);
                         half *= 0.5f;
                         face = norm_angle(half + now, 6.2831855f);
                     }
-                    set_x50(me, face);
+                    SetYaw(owner, face);
                 }
             }
             break;

@@ -1,4 +1,4 @@
-/* 8021a9b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PriestessShield_UpdateBuildUp */
+/* 8021a9b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PriestessShield_UpdateBuildUp; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/identity_matrix.h"
@@ -115,12 +115,13 @@ static inline void SetColour(Ring *r, Colour c) {
 }
 /* one step of the column; gives 1 when the last ring has gone */
 int PriestessShield_UpdateBuildUp(PriestessShield *column) {
-    Matrix m;
-    Colour c = { 0x80, 0x00, 0x80, 0x00 };
-    Ring *r;
+    Matrix matrix;
+    Colour colour = { 0x80, 0x00, 0x80, 0x00 };
+    Ring *current;
     int done;
     int i;
     done = 0;
+    /* the next ring, each sooner than the one before */
     if (column->rings < 9) {
         column->untilNext -= D_80360434.step;
         if (column->untilNext <= 0.0f) {
@@ -134,72 +135,75 @@ int PriestessShield_UpdateBuildUp(PriestessShield *column) {
     }
     for (i = 0; i < 9; i++) {
         if (i < column->rings) {
-            r = &column->ring[i];
-            if (r->state != RING_RISES) {
+            current = &column->ring[i];
+            if (current->state != RING_RISES) {
                 Colour grey = { 0x80, 0x80, 0x80, 0x00 };
                 f32 width;
                 grey.a = D_803dff94.alpha;
                 width = D_803dff94.width;
-                if (r->state == RING_SHRINKS) {
-                    f32 k = (f32)D_803dff94.brightAlpha / (f32)D_803dff94.shrinkFrames;
-                    grey.a = D_803dff94.brightAlpha - (u8)(int)(k * (f32)r->left);
+                if (current->state == RING_SHRINKS) {
+                    /* gets wider and brighter */
+                    f32 alphaStep = (f32)D_803dff94.brightAlpha / (f32)D_803dff94.shrinkFrames;
+                    grey.a = D_803dff94.brightAlpha - (u8)(int)(alphaStep * (f32)current->left);
                     grey.r = 0x80;
                     grey.g = 0x80;
                     grey.b = 0x80;
                     f32 from = Width(D_803dff94);
-                    width = from + ((D_803dff94.bigWidth - from) / (f32)D_803dff94.shrinkFrames) * (f32)(D_803dff94.shrinkFrames - r->left);
-                    if (--r->left < 0) {
-                        r->left = D_803dff94.fadeFrames;
-                        r->state = RING_FADES;
+                    width = from + ((D_803dff94.bigWidth - from) / (f32)D_803dff94.shrinkFrames) * (f32)(D_803dff94.shrinkFrames - current->left);
+                    if (--current->left < 0) {
+                        current->left = D_803dff94.fadeFrames;
+                        current->state = RING_FADES;
                     }
-                } else if (r->state == RING_FADES) {
+                } else if (current->state == RING_FADES) {
+                    /* and back to the normal width and brightness */
                     u8 low = Alpha(D_803dff94);
-                    f32 k = (f32)(D_803dff94.brightAlpha - low) / (f32)D_803dff94.fadeFrames;
-                    grey.a = low + (u8)(int)(k * (f32)r->left);
+                    f32 alphaStep = (f32)(D_803dff94.brightAlpha - low) / (f32)D_803dff94.fadeFrames;
+                    grey.a = low + (u8)(int)(alphaStep * (f32)current->left);
                     grey.r = 0x80;
                     grey.g = 0x80;
                     grey.b = 0x80;
                     f32 from = D_803dff94.bigWidth;
                     f32 step = (Width(D_803dff94) - from) / (f32)D_803dff94.fadeFrames;
-                    width = from + step * (f32)(D_803dff94.fadeFrames - r->left);
-                    if (--r->left < 0) {
-                        r->state = RING_GONE;
+                    width = from + step * (f32)(D_803dff94.fadeFrames - current->left);
+                    if (--current->left < 0) {
+                        current->state = RING_GONE;
                         if (i == 8) done = 1;
                     }
                 }
                 PriestessShield_PlaceRing(column, i, grey, width);
             } else {
+                /* rising: the width and height swing with the phase, neighbours in opposite turn, and the size goes over from wholeSize to that of a ring */
                 f32 up = D_803dff94.spacing * (f32)i + column->phase;
                 f32 wave = (f32)sin(3.1415927f * (up / D_803dff94.waveLength));
-                f32 w = D_803dff94.width;
-                w = w * wave - w;
+                f32 narrower = D_803dff94.width;
+                narrower = narrower * wave - narrower;
                 f32 beat = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (column->phase / D_803dff94.spacing));
                 f32 height = D_803dff94.height;
                 height = beat * (D_803dff94.bigHeight - height) + height;
-                f32 base = MulAdd(w, 0.0f, D_803dff94.width);
+                f32 base = MulAdd(narrower, 0.0f, D_803dff94.width);
                 f32 width = base * (1.0f - D_803dff94.squeeze * beat);
-                f32 whole = r->whole;
+                f32 whole = current->whole;
                 Vec3 size = Between(Vec3(width, height, width), D_803dff94.wholeSize, whole);
-                r->whole = whole + r->wholeStep;
-                if (r->whole <= 0.0f) {
-                    r->whole = 0.0f;
-                    r->left = D_803dff94.shrinkFrames;
-                    r->state = RING_SHRINKS;
+                current->whole = whole + current->wholeStep;
+                if (current->whole <= 0.0f) {
+                    current->whole = 0.0f;
+                    current->left = D_803dff94.shrinkFrames;
+                    current->state = RING_SHRINKS;
                 }
-                r->wholeStep *= D_803dff94.wholeSlow;
-                c.a = D_803dff94.alpha - (u8)(int)((f32)D_803dff94.alpha * r->whole);
+                current->wholeStep *= D_803dff94.wholeSlow;
+                colour.a = D_803dff94.alpha - (u8)(int)((f32)D_803dff94.alpha * current->whole);
                 if (up < D_803dff94.fadeTo) {
-                    c.a = (int)((f32)c.a * (up / D_803dff94.spacing));
+                    colour.a = (int)((f32)colour.a * (up / D_803dff94.spacing));
                 } else if (up > D_803dff94.fadeFrom) {
-                    c.a = c.a - (u8)(int)((f32)c.a * ((up - D_803dff94.fadeFrom) / D_803dff94.spacing));
+                    colour.a = colour.a - (u8)(int)((f32)colour.a * ((up - D_803dff94.fadeFrom) / D_803dff94.spacing));
                 }
                 {
-                    m = ((const UnitMatrix &)IdentityMatrix());
+                    matrix = ((const UnitMatrix &)IdentityMatrix());
                 }
-                m.Scale(size);
-                m.Move(column->pos + Vec3(0.0f, up, 0.0f));
-                SetColour(r, c);
-                r->place = m;
+                matrix.Scale(size);
+                matrix.Move(column->pos + Vec3(0.0f, up, 0.0f));
+                SetColour(current, colour);
+                current->place = matrix;
             }
         } else {
             SetColour(&column->ring[i], sda2_m20c8);

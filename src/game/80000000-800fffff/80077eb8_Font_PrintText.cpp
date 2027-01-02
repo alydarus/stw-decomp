@@ -1,4 +1,4 @@
-/* Font_PrintText @ 80077eb8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review edits by GPT-6.3 Astra) */
+/* Font_PrintText @ 80077eb8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review edits by GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Field names: pages (80076bf0); base_colour, colour, next_record, page, text_count (80077eb8). */
 /* Xbox partner 0x186d60. The GC inlines four Xbox functions, written here as O methods named by their Xbox
    addresses: 0x1875e0 (text width: 0xa6 + 'A'..'N' adds scale, '|' is skipped, other glyphs add x32[c] scaled by
@@ -62,30 +62,33 @@ struct P { int x0; int x4; };
 struct O {
     char p0[0x24]; char x24; char p25[3]; C4 colour; C4 base_colour; u16 flags; G x32[256]; char p232[0x238 - 0x232];
     u32 next_record; int text_count; Arr<P, 0x48> ids; Arr<R, 0x48> records; Q *pages; char p7624[0x762c - 0x7624]; u32 page;
-    bool m24(u8 c) const { return x24 != 0 && c == x24; }
-    f32 x1875e0(const char *s, f32 scale) {
-        f32 w = 0.0f;
-        const char *p = s;
-        const char *end = s + strlen(s);
-        for (; p < end; p++) {
-            if (*p == '\246') {
-                p++;
-                if (*p >= 'A' && *p <= 'N') w += scale;
-            } else if (*p != '|') {
-                f32 cw = x32[(u8)*p].x0 * (scale / x32[0].x0);
-                w += cw;
+    bool IsSpace(u8 c) const { return x24 != 0 && c == x24; }
+    /* width of a line in the picture: letters by the table, icons (0xa6 and A to N) as wide as a letter is high, '|' and colour signs nothing */
+    f32 TextWidth(const char *text, f32 scale) {
+        f32 width = 0.0f;
+        const char *start = text;
+        const char *last = text + strlen(text);
+        for (; start < last; start++) {
+            if (*start == '\246') {
+                start++;
+                if (*start >= 'A' && *start <= 'N') width += scale;
+            } else if (*start != '|') {
+                f32 letterWidth = x32[(u8)*start].x0 * (scale / x32[0].x0);
+                width += letterWidth;
             }
         }
-        return w;
+        return width;
     }
-    void x187700(const char *buf, V4 *at, const S2 *box, f32 scale, int mode) {
-        f32 off;
+    /* moves the start of the line: 0 to the middle of the box, 2 to its right edge, anything else stays left */
+    void Align(const char *line, V4 *place, const S2 *box, f32 scale, int mode) {
+        f32 space;
         switch (mode) {
-        case 0: off = (box->x0 - x1875e0(buf, scale)) / 2; at->x += off; break;
-        case 2: off = box->x0 - x1875e0(buf, scale); at->x += off; break;
+        case 0: space = (box->x0 - TextWidth(line, scale)) / 2; place->x += space; break;
+        case 2: space = box->x0 - TextWidth(line, scale); place->x += space; break;
         }
     }
-    u32 x1876a0() {
+    /* the next free of the 72 text records, looking on from the last one given out; -1 if there is none */
+    u32 FreeRecord() {
         u32 i = next_record;
         for (int k = 0; k < 0x48; k++) {
             if (i >= 0x48) i = 0;
@@ -97,7 +100,8 @@ struct O {
         }
         return -1;
     }
-    P *x187670() {
+    /* the first free of the 72 handles; with none free it gives the place behind the last (see above) */
+    P *FreeHandle() {
         u32 i;
         for (i = 0; i < 0x48; i++) {
             if (ids[i].x4 == -1) {
@@ -112,51 +116,53 @@ struct W { char p0[0xcbc]; char overlay_sprites[4]; };
 extern "C" {
 extern W *sda_m7504;
 void *memcpy(void *dst, const void *src, unsigned long n);
-char *Font_FindLineEnd(O *o, char *s, u32 maxw, u32 *len, f32 scale);
-u8 Font_WriteLine(O *o, char *buf, V4 *at, FontTableEntry *res, f32 scale, f32 f2);
-void OverlaySprites_AssignKey(void *p, int id);
+char *Font_FindLineEnd(O *font, char *text, u32 maxw, u32 *len, f32 scale);
+u8 Font_WriteLine(O *font, char *line, V4 *place, FontTableEntry *written, f32 scale, f32 depth);
+void OverlaySprites_AssignKey(void *sprites, int id);
 }
 
-extern "C" int Font_PrintText(O *o, char *s, const V4 *pos, const S2 *box, const C4 *col, int mode, u32 gap, f32 scale, f32 f2)
+/* Writes a text into a box, line by line until the text or the height of the box ends, and gives back the handle to remove it by. -1 if the text is empty
+   or there is no room left for a line. */
+extern "C" int Font_PrintText(O *font, char *text, const V4 *pos, const S2 *box, const C4 *col, int mode, u32 gap, f32 scale, f32 depth)
 {
-    if (strlen(s) == 0) return -1;
-    R r(&o->pages[o->page]);
-    char buf[256];
+    if (strlen(text) == 0) return -1;
+    R record(&font->pages[font->page]);
+    char line[256];
     f32 y = pos->y;
     f32 bottom = pos->y + box->x4;
     f32 step = scale + gap;
-    o->colour = *col;
-    o->base_colour = o->colour;
-    o->flags = 0;
-    for (char *cur = s; *cur != 0 && y + scale <= bottom; y += step) {
-        while (o->m24(*cur)) cur++;
+    font->colour = *col;
+    font->base_colour = font->colour;
+    font->flags = 0;
+    for (char *cur = text; *cur != 0 && y + scale <= bottom; y += step) {
+        while (font->IsSpace(*cur)) cur++;
         if (*cur == 0) return -1;
         u32 len;
-        char *p = cur;
-        cur = Font_FindLineEnd(o, p, box->x0, &len, scale);
-        memcpy(buf, p, len);
-        buf[len] = 0;
+        char *start = cur;
+        cur = Font_FindLineEnd(font, start, box->x0, &len, scale);
+        memcpy(line, start, len);
+        line[len] = 0;
         if (len != 0) {
-            V4 at = *pos;
-            at.y = y;
-            o->x187700(buf, &at, box, scale, mode);
-            FontTableEntry res;
-            if (Font_WriteLine(o, buf, &at, &res, scale, f2)) {
-                r.xc += res.x8;
-                FontTableEntry &e = r.x14[r.x8++];
-                e.x0 = res.x0;
-                e.x4 = res.x4;
-                e.x8 = res.x8;
+            V4 place = *pos;
+            place.y = y;
+            font->Align(line, &place, box, scale, mode);
+            FontTableEntry written;
+            if (Font_WriteLine(font, line, &place, &written, scale, depth)) {
+                record.xc += written.x8;
+                FontTableEntry &entry = record.x14[record.x8++];
+                entry.x0 = written.x0;
+                entry.x4 = written.x4;
+                entry.x8 = written.x8;
             } else {
                 return -1;
             }
         }
     }
-    r.x4 = o->x1876a0();
-    if (r.x4 != -1) o->records[r.x4] = r;
-    P *q = o->x187670();
-    q->x4 = r.x4;
-    int id = q->x0;
+    record.x4 = font->FreeRecord();
+    if (record.x4 != -1) font->records[record.x4] = record;
+    P *handle = font->FreeHandle();
+    handle->x4 = record.x4;
+    int id = handle->x0;
     if (sda_m7504) OverlaySprites_AssignKey(sda_m7504->overlay_sprites, id);
     return id;
 }

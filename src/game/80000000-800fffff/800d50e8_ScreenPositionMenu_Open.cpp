@@ -1,4 +1,4 @@
-/* 800d50e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScreenPositionMenu_Open; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800d50e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScreenPositionMenu_Open; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 800d2e10, 800d3568 and 800d50e8 index 16 vertices, UV rectangles, colours and angles at +0, +0x100, +0x140 and +0x180. Array accessors follow Hd in hud_marker_block.h (800d17bc). */
 //CPP
 #include "match/ctx.h"
@@ -64,51 +64,51 @@ extern const Rc D_802f60a8[];
 }
 #define GLYPHS ((Rc *)D_802f60a8)
 void ScreenPositionMenu::Open() {
-    Slot *s;
-    u32 cw, ch;
-    u32 j, row;
-    V3 v;
-    s = locate(idx, j);
-    const Rc *q = &D_802f60a8[105];
-    cw = q->x1 - q->x0 + 1;
-    ch = q->y1 - q->y0 + 1;
-    s->setUv(j, q->x0, q->y0, q->x1, q->y1);
-    v.set((f32)D_8038d1b4[5].x, (f32)(D_8038d1b4[5].y + ch), 0.0f);
-    s->setSize(j, cw, ch);
-    s->pos(j).copy(v);
-    s->angle(j).a = 0;
-    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    j = idx + 1;
-    row = j / 16;
-    j -= row * 16;
-    s = block(row);
-    Rc *p = GLYPHS + 105;
-    s->setUv(j, p->x0, p->y0, p->x1, p->y1);
-    v.set((f32)D_8038d1b4[6].x, (f32)(D_8038d1b4[6].y - ch), 0.0f);
-    s->setSize(j, cw, ch);
-    s->pos(j).copy(v);
-    s->angle(j).a = 0x80;
-    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    j = idx + 2;
-    row = j / 16;
-    j -= row * 16;
-    s = block(row);
-    s->setUv(j, p->x0, p->y0, p->x1, p->y1);
-    v.set((f32)(D_8038d1b4[8].x + ch), (f32)D_8038d1b4[8].y, 0.0f);
-    s->setSize(j, cw, ch);
-    s->pos(j).copy(v);
-    s->angle(j).a = 0xc0;
-    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    j = idx + 3;
-    row = j / 16;
-    j -= row * 16;
-    s = block(row);
-    s->setUv(j, p->x0, p->y0, p->x1, p->y1);
-    v.set((f32)(D_8038d1b4[7].x - ch), (f32)D_8038d1b4[7].y, 0.0f);
-    s->setSize(j, cw, ch);
-    s->pos(j).copy(v);
-    s->angle(j).a = 0x40;
-    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
+    Slot *arrow;
+    u32 width, height;
+    u32 sprite, row;
+    V3 place;
+    arrow = locate(idx, sprite);
+    const Rc *glyph = &D_802f60a8[105];
+    width = glyph->x1 - glyph->x0 + 1;
+    height = glyph->y1 - glyph->y0 + 1;
+    arrow->setUv(sprite, glyph->x0, glyph->y0, glyph->x1, glyph->y1);
+    place.set((f32)D_8038d1b4[5].x, (f32)(D_8038d1b4[5].y + height), 0.0f);
+    arrow->setSize(sprite, width, height);
+    arrow->pos(sprite).copy(place);
+    arrow->angle(sprite).a = 0;
+    arrow->setColor(sprite, 0x80, 0x80, 0x80, 0x80);
+    sprite = idx + 1;
+    row = sprite / 16;
+    sprite -= row * 16;
+    arrow = block(row);
+    Rc *sameGlyph = GLYPHS + 105;
+    arrow->setUv(sprite, sameGlyph->x0, sameGlyph->y0, sameGlyph->x1, sameGlyph->y1);
+    place.set((f32)D_8038d1b4[6].x, (f32)(D_8038d1b4[6].y - height), 0.0f);
+    arrow->setSize(sprite, width, height);
+    arrow->pos(sprite).copy(place);
+    arrow->angle(sprite).a = 0x80;
+    arrow->setColor(sprite, 0x80, 0x80, 0x80, 0x80);
+    sprite = idx + 2;
+    row = sprite / 16;
+    sprite -= row * 16;
+    arrow = block(row);
+    arrow->setUv(sprite, sameGlyph->x0, sameGlyph->y0, sameGlyph->x1, sameGlyph->y1);
+    place.set((f32)(D_8038d1b4[8].x + height), (f32)D_8038d1b4[8].y, 0.0f);
+    arrow->setSize(sprite, width, height);
+    arrow->pos(sprite).copy(place);
+    arrow->angle(sprite).a = 0xc0;
+    arrow->setColor(sprite, 0x80, 0x80, 0x80, 0x80);
+    sprite = idx + 3;
+    row = sprite / 16;
+    sprite -= row * 16;
+    arrow = block(row);
+    arrow->setUv(sprite, sameGlyph->x0, sameGlyph->y0, sameGlyph->x1, sameGlyph->y1);
+    place.set((f32)(D_8038d1b4[7].x - height), (f32)D_8038d1b4[7].y, 0.0f);
+    arrow->setSize(sprite, width, height);
+    arrow->pos(sprite).copy(place);
+    arrow->angle(sprite).a = 0x40;
+    arrow->setColor(sprite, 0x80, 0x80, 0x80, 0x80);
     x = D_803a7ed0[9].x;
     y = D_803a7ed0[9].y;
 }

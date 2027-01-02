@@ -1,4 +1,4 @@
-/* 800afd10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_ImpactInAir_AnimEnded */
+/* 800afd10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_ImpactInAir_AnimEnded; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Character fields from character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -6,6 +6,7 @@
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
+#include "include/anim_ids.h"
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802f5d40
    (the table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -138,77 +139,77 @@ OwnEntity *EntityManager_get_entity_mapped(char *, u32 id);
 void AnimEnded__20Activity_ImpactInAirFv(Knockdown *k);
 }
 /* the motion has played to its end: go on to the next one */
-void AnimEnded__20Activity_ImpactInAirFv(Knockdown *k) {
-    Character *a = k->base.owner;
-    switch (a->anim.clip_id) {
-    case 0x9d:
-    case 0xa4:
-        ((CharacterFns *)a)->Play(k->firstMotion + 1, 0.0f, 1.0f, 1);
-        k->stage = 1;
+void AnimEnded__20Activity_ImpactInAirFv(Knockdown *activity) {
+    Character *character = activity->base.owner;
+    switch (character->anim.clip_id) {
+    case ANIM_IMPACT_IN_AIR_FRONT_START:
+    case ANIM_IMPACT_IN_AIR_BACK_START:
+        ((CharacterFns *)character)->Play(activity->firstMotion + 1, 0.0f, 1.0f, 1);
+        activity->stage = 1;
         break;
-    case 0x9e:
-    case 0xa5:
-        ((CharacterFns *)a)->Rewind();
+    case ANIM_IMPACT_IN_AIR_FRONT_FALL_LOOP:    /* still falling */
+    case ANIM_IMPACT_IN_AIR_BACK_FALL_LOOP:
+        ((CharacterFns *)character)->Rewind();
         break;
-    case 0x9f:
-    case 0xa6:
-        a->flags236.b2 = 0;
-        k->sound.Stop();
-        a = k->base.owner;
-        if (((const CharacterFns *)a)->LiesStill()) {
-            float end = CurrentMotion(a)->length - 0.001f;
-            ((CharacterFns *)a)->Play(a->anim.clip_id, end, 0.0f, 0);
-            Character_FinishDeath(k->base.owner);
+    case ANIM_IMPACT_IN_AIR_FRONT_GROUND_IMPACT:    /* the dead stay in the last frame, the others go on lying */
+    case ANIM_IMPACT_IN_AIR_BACK_GROUND_IMPACT:
+        character->flags236.b2 = 0;
+        activity->sound.Stop();
+        character = activity->base.owner;
+        if (((const CharacterFns *)character)->LiesStill()) {
+            float end = CurrentMotion(character)->length - 0.001f;
+            ((CharacterFns *)character)->Play(character->anim.clip_id, end, 0.0f, 0);
+            Character_FinishDeath(activity->base.owner);
         } else {
-            ((CharacterFns *)a)->Play(k->firstMotion + 3, 0.0f, 1.0f, 1);
+            ((CharacterFns *)character)->Play(activity->firstMotion + 3, 0.0f, 1.0f, 1);
         }
         break;
-    case 0xa0:
-    case 0xa7:
-        k->sound.Stop();
-        if (Activity_ImpactInAir_KeepAttackersBack(k)) ((CharacterFns *)k->base.owner)->Rewind();
-        else Activity_ImpactInAir_GetUp(k, 0);
+    case ANIM_IMPACT_IN_AIR_FRONT_ON_GROUND_ALIVE:
+    case ANIM_IMPACT_IN_AIR_BACK_ON_GROUND_ALIVE:
+        activity->sound.Stop();
+        if (Activity_ImpactInAir_KeepAttackersBack(activity)) ((CharacterFns *)activity->base.owner)->Rewind();
+        else Activity_ImpactInAir_GetUp(activity, 0);
         break;
-    case 0xa1:
-    case 0xa3:
-    case 0xa8:
-    case 0xaa:
-        k->sound.Stop();
-        k->base.owner->last_attacker = 0;
-        k->base.flags.byte.hi.b2 = 1;
-        k->base.flags.byte.hi.b1 = 1;
-        Tactics_ClearNegativeMullerCount((char *)&k->base.owner->health);
+    case ANIM_IMPACT_IN_AIR_FRONT_GETUP:    /* on his feet again: the activity is over, and the AI gets message 0x4000 */
+    case ANIM_IMPACT_IN_AIR_FRONT_ROLL_TO_UP:
+    case ANIM_IMPACT_IN_AIR_BACK_GETUP:
+    case ANIM_IMPACT_IN_AIR_BACK_ROLL_TO_UP:
+        activity->sound.Stop();
+        activity->base.owner->last_attacker = 0;
+        activity->base.flags.byte.hi.b2 = 1;
+        activity->base.flags.byte.hi.b1 = 1;
+        Tactics_ClearNegativeMullerCount((char *)&activity->base.owner->health);
         {
-            CombatManager *brain = k->base.owner->combat_mgr;
-            if (brain && brain->active) {
-                TargetModule *prop = brain->navigator;
-                if (prop->order_flags.b4 && prop->entityId) {
-                    OwnEntity *e = EntityManager_get_entity_mapped(entities_8035b330, prop->entityId);
+            CombatManager *combat = activity->base.owner->combat_mgr;
+            if (combat && combat->active) {
+                TargetModule *navigator = combat->navigator;
+                if (navigator->order_flags.b4 && navigator->entityId) {
+                    OwnEntity *e = EntityManager_get_entity_mapped(entities_8035b330, navigator->entityId);
                     e->v42();
                 }
                 {
-                    char *m = (char *)brain;
+                    char *manager = (char *)combat;
                     struct Ring *r_;
-                    struct Slot *s;
+                    struct Slot *message;
                     s8 i_;
                     s8 st_;
                     s32 k_;
-                    r_ = (struct Ring *)(m + 8);
-                    RING_POST(m, 0x4000, NO_MESSAGE, s)
-                    *(u32 *)&s->arg = 0;
-                    s->sender = 1;
-                    s->flag = 1;
+                    r_ = (struct Ring *)(manager + 8);
+                    RING_POST(manager, 0x4000, NO_MESSAGE, message)
+                    *(u32 *)&message->arg = 0;
+                    message->sender = 1;
+                    message->flag = 1;
                 }
             }
         }
-        ((CharacterFns *)k->base.owner)->Play(0x1a, 0.0f, 1.0f, 1);
+        ((CharacterFns *)activity->base.owner)->Play(ANIM_FIGHT_READY, 0.0f, 1.0f, 1);
         break;
-    case 0xa2:
-    case 0xa9:
-        ((CharacterFns *)a)->Rewind();
+    case ANIM_IMPACT_IN_AIR_FRONT_MERCY:
+    case ANIM_IMPACT_IN_AIR_BACK_MERCY:
+        ((CharacterFns *)character)->Rewind();
         break;
     default:
-        ((CharacterFns *)a)->Rewind();
+        ((CharacterFns *)character)->Rewind();
         break;
     }
 }

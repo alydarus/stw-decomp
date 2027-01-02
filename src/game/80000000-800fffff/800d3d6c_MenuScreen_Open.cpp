@@ -1,4 +1,4 @@
-/* 800d3d6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuScreen_Open */
+/* 800d3d6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuScreen_Open; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/sprite_block.h"
 struct Menu {    /* its class table, 8031c26c, is written with this source */
@@ -55,50 +55,53 @@ extern float sda2_m6750;
 extern float sda2_m674c;
 
 static inline void set3(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline SpriteSlot *getBlk(S *s, u32 i) { return &s->x4[i]; }
-static inline void setuv(SpriteUv *d, int u0, int v0, int u1, int v1) { d->u0 = u0; d->v0 = v0; d->u1 = u1; d->v1 = v1; }
-static inline void uv(SpriteSlot *b, u32 i, const SpriteUv &c) { SpriteUv *d = &(SpriteUvs(b) + b->first)[i]; setuv(d, c.u0, c.v0, c.u1, c.v1); }
-static inline void tint(SpriteSlot *b, u32 i, int a) { SpriteSetColour(b, i, 0x80, 0x80, 0x80, a); }
+static inline SpriteSlot *SlotAt(S *menu, u32 i) { return &menu->x4[i]; }
+static inline void SetUv(SpriteUv *d, int u0, int v0, int u1, int v1) { d->u0 = u0; d->v0 = v0; d->u1 = u1; d->v1 = v1; }
+static inline void UseGlyph(SpriteSlot *slot, u32 i, const SpriteUv &glyph) { SpriteUv *d = &(SpriteUvs(slot) + slot->first)[i]; SetUv(d, glyph.u0, glyph.v0, glyph.u1, glyph.v1); }
+static inline void SetAlpha(SpriteSlot *slot, u32 i, int alpha) { SpriteSetColour(slot, i, 0x80, 0x80, 0x80, alpha); }
+/* Opens a menu: places its items one under the other (each tells its own height), selects the first one that can be selected and puts the marker beside
+   it. An item can also ask for no marker. The stick of the first pad is read at once, so that one held since before is not taken for a new push
+   (probably; 800d4224 uses stick_x and stick_y). */
 void Menu::Open() {
-    S *s = (S *)this;
-    SpriteSlot *b;
-    V3 p;
+    S *menu = (S *)this;
+    SpriteSlot *slot;
+    V3 place;
     u8 i;
-    set3(&p, (float)s->xc + 16.0f, 16.0f + (float)s->xe, 0.0f);
-    s->direction = 0;
-    s->selected = s->item_count;
-    for (i = 0; i < s->item_count; i++) {
-        if (s->items[i]->f24()) {
-            if (s->selected == s->item_count) s->selected = i;
+    set3(&place, (float)menu->xc + 16.0f, 16.0f + (float)menu->xe, 0.0f);
+    menu->direction = 0;
+    menu->selected = menu->item_count;
+    for (i = 0; i < menu->item_count; i++) {
+        if (menu->items[i]->f24()) {
+            if (menu->selected == menu->item_count) menu->selected = i;
         }
-        s->items[i]->f8(&p);
-        p.y = (float)s->items[i]->f2c() + p.y;
+        menu->items[i]->f8(&place);
+        place.y = (float)menu->items[i]->f2c() + place.y;
     }
-    if (s->selected != s->item_count) {
-        u32 k = s->x8 / 16;
-        u32 r = s->x8 - k * 16;
-        SpriteUv *c;
-        int w;
+    if (menu->selected != menu->item_count) {
+        u32 block = menu->x8 / 16;
+        u32 sprite = menu->x8 - block * 16;
+        SpriteUv *glyph;
+        int height;
         u8 j;
-        u32 v;
-        b = getBlk(s, k);
-        c = (SpriteUv *)&D_802f60a8[0x68];
-        uv(b, r, *c);
-        w = 1 + (c->v1 - c->v0);
-        set3(&p, (float)s->xc + (float)s->marker_x, 16.0f + (float)s->xe, 0.0f);
-        for (j = 0; j < s->selected; j++) {
-            p.y = p.y + (float)s->items[j]->f2c();
+        u32 mark;
+        slot = SlotAt(menu, block);
+        glyph = (SpriteUv *)&D_802f60a8[0x68];
+        UseGlyph(slot, sprite, *glyph);
+        height = 1 + (glyph->v1 - glyph->v0);
+        set3(&place, (float)menu->xc + (float)menu->marker_x, 16.0f + (float)menu->xe, 0.0f);
+        for (j = 0; j < menu->selected; j++) {
+            place.y = place.y + (float)menu->items[j]->f2c();
         }
-        v = s->items[s->selected]->f30();
-        if (v == 0xffffffff) {
-            tint(b, r, 0);
+        mark = menu->items[menu->selected]->f30();
+        if (mark == 0xffffffff) {
+            SetAlpha(slot, sprite, 0);
         } else {
-            p.y += (float)v;
-            tint(b, r, 0x80);
+            place.y += (float)mark;
+            SetAlpha(slot, sprite, 0x80);
         }
-        *(V3 *)SpriteVertexAt(b, r) = p;
-        SpriteVertexAt(b, r)->size = (sda_m7118 << 16) | w;
-        *SpriteAngleAt(b, r) = 0;
+        *(V3 *)SpriteVertexAt(slot, sprite) = place;
+        SpriteVertexAt(slot, sprite)->size = (sda_m7118 << 16) | height;
+        *SpriteAngleAt(slot, sprite) = 0;
     }
     sda_m7500->stick_x = (float)D_80385970[**D_80365d8c.first].b2 / 56.0f;
     sda_m7500->stick_y = (float)D_80385970[**D_80365d8c.first].b3 / -56.0f;
