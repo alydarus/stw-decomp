@@ -134,6 +134,11 @@ struct TextManager {
     void *fonts[4];
     int LoadFont(const char *name, unsigned int idx, bool localised);
 };
+/* Widget::align: where a text stands at its place, laid out like a number pad (Draw in 800f124c) */
+enum { ALIGN_FIRST = 1, ALIGN_CENTRE = 5, ALIGN_TOP_LEFT = 7, ALIGN_LAST = 9 };
+enum { FIXED_SHIFT = 16 };      /* a whole number of the script to 16.16 fixed point */
+enum { LAST_FONT = 3 };         /* TextManager::fonts has four places */
+enum { PLAIN_NUMBER_SIZE = 0x200000 };    /* 32.0, for a NUM without a size */
 extern TextManager D_80361bf8;
 extern char D_80365d8c[];
 
@@ -231,7 +236,7 @@ extern "C" int Script_FillObjects(Script *script)
     char fontName[256];
     char pageFile[256];
     char textName[256];
-    LineIterator it;
+    LineIterator lineIt;
     WidgetIterator member;
     LineIterator begin;
     WidgetIterator firstMember;
@@ -269,11 +274,12 @@ extern "C" int Script_FillObjects(Script *script)
     script->lineBefore = 0;
     script->line = 0;
     ScriptLineList_Begin(&begin, &script->lines);
-    ScriptLineIterator_Copy(&it, &begin);
-    while (ScriptLineList_End(&end, &script->lines), it.line != end.line) {
+    ScriptLineIterator_Copy(&lineIt, &begin);
+    while (ScriptLineList_End(&end, &script->lines), lineIt.line != end.line) {
         script->lineBefore = script->line;
-        script->line = it.line->number;
-        words = &it.line->words;
+        script->line = lineIt.line->number;
+        words = &lineIt.line->words;
+        /* the line put together again; nothing here reads it */
         __ct__10UNI_STRINGFPCc(&text, "\r\n");
         for (word = 0; count = cnt__10StringListCFv(words), (unsigned short)word < count; word = word + 1) {
             __ct__10UNI_STRINGFPCc(&space, " ");
@@ -286,6 +292,7 @@ extern "C" int Script_FillObjects(Script *script)
             if (WString_EqualsChars(StringList_At(words, 0), "/" "/") == 0) {
                 if (WString_EqualsChars(StringList_At(words, 0), "ITEMS") == 0) {
                     if (WString_EqualsChars(StringList_At(words, 0), "BOOL")) {
+                        /* BOOL name true|false [key] */
                         FakeBoolLookup_ctor(&boolKey, &script->bools, StringList_At(words, 1));
                         flag = FakeBoolLookup_Get(&boolKey);
                         FakeBoolLookup_dtor(&boolKey, -1);
@@ -302,6 +309,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "INT")) {
+                        /* INT name value [key] */
                         FakeIntLookup_ctor(&intKey, &script->ints, StringList_At(words, 1));
                         number = FakeIntLookup_Get(&intKey);
                         FakeIntLookup_dtor(&intKey, -1);
@@ -320,6 +328,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "MENU")) {
+                        /* MENU name widget|items ...: the lines after it give its actions and buttons */
                         MenuPageLookup_ctor(&menuKey, &script->menus, StringList_At(words, 1));
                         menu = MenuPageLookup_Get(&menuKey);
                         MenuPageLookup_dtor(&menuKey, -1);
@@ -329,8 +338,8 @@ extern "C" int Script_FillObjects(Script *script)
                         if (StringList_HasAtLeast(words, 2)) {
                             __as__10UNI_STRINGFRC10UNI_STRING(&menu->name, StringList_At(words, 1));
                             for (word = 2; count = cnt__10StringListCFv(words), (word & 0xffff) < count; word = word + 1) {
-                                unsigned short k = word;
-                                Items **items = MenuItemsTable_Find(&script->items, StringList_At(words, k));
+                                unsigned short index = word;
+                                Items **items = MenuItemsTable_Find(&script->items, StringList_At(words, index));
                                 if (items) {
                                     Begin__10WidgetListCFv(&firstMember, &(*items)->widgets);
                                     __ct__14WidgetIteratorFRC14WidgetIterator(&member, &firstMember);
@@ -339,7 +348,7 @@ extern "C" int Script_FillObjects(Script *script)
                                         __pp__14WidgetIteratorFv(&member);
                                     }
                                 } else {
-                                    Widget **widget = WidgetTable_Find(&script->widgets, StringList_At(words, k));
+                                    Widget **widget = WidgetTable_Find(&script->widgets, StringList_At(words, index));
                                     if (widget) {
                                         MenuPage_AddWidget(menu, *widget);
                                     } else {
@@ -353,11 +362,13 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "FONT")) {
+                        /* FONT file: fonts are numbered in the order of their lines */
                         WideText_ToChars(fontName, c_str__10UNI_STRINGFv(StringList_At(words, 1)));
                         int font = script->fonts;
                         script->fonts = font + 1;
                         D_80361bf8.LoadFont(fontName, font, true);
                     } else if (WString_EqualsChars(StringList_At(words, 0), "TPAGE")) {
+                        /* TPAGE name file */
                         TexturePageLookup_ctor(&tpageKey, &script->pages, StringList_At(words, 1));
                         page = TexturePageLookup_Get(&tpageKey);
                         TexturePageLookup_dtor(&tpageKey, -1);
@@ -371,6 +382,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "TEXTURE")) {
+                        /* TEXTURE name tpage x y width height */
                         TextureLookup_ctor(&textureKey, &script->textures, StringList_At(words, 1));
                         texture = TextureLookup_Get(&textureKey);
                         TextureLookup_dtor(&textureKey, -1);
@@ -399,6 +411,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "SPRITE")) {
+                        /* SPRITE name texture x y width height [angle] [z] */
                         WidgetLookup_ctor(&spriteKey, &script->widgets, StringList_At(words, 1));
                         script->widget = WidgetLookup_Get(&spriteKey);
                         WidgetLookup_dtor(&spriteKey, -1);
@@ -416,18 +429,18 @@ extern "C" int Script_FillObjects(Script *script)
                             script->widget->textures[1] = texture;
                             script->widget->textures[0] = texture;
                             WString_ToSignedInt(StringList_At(words, 3), &script->widget->x);
-                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->x = script->widget->x << FIXED_SHIFT;
                             script->widget->homeX = script->widget->x;
                             WString_ToSignedInt(StringList_At(words, 4), &script->widget->y);
-                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->y = script->widget->y << FIXED_SHIFT;
                             script->widget->homeY = script->widget->y;
                             WString_ToSignedInt(StringList_At(words, 5), &script->widget->width);
-                            script->widget->width = script->widget->width << 0x10;
+                            script->widget->width = script->widget->width << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 6), &script->widget->height);
-                            script->widget->height = script->widget->height << 0x10;
+                            script->widget->height = script->widget->height << FIXED_SHIFT;
                             if (cnt__10StringListCFv(words) > 7 && StringList_IsInt16At(words, 7)) {
                                 WString_ToSignedInt(StringList_At(words, 7), &script->widget->angle);
-                                script->widget->angle = script->widget->angle << 0x10;
+                                script->widget->angle = script->widget->angle << FIXED_SHIFT;
                             } else {
                                 script->widget->angle = 0;
                             }
@@ -448,6 +461,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "FLIPBOOK")) {
+                        /* FLIPBOOK name x y width height [angle] [z] texture ticks [texture ticks ...] */
                         WidgetLookup_ctor(&flipbookKey, &script->widgets, StringList_At(words, 1));
                         script->widget = WidgetLookup_Get(&flipbookKey);
                         WidgetLookup_dtor(&flipbookKey, -1);
@@ -456,20 +470,20 @@ extern "C" int Script_FillObjects(Script *script)
                             Flipbook *flipbook = (Flipbook *)script->widget;
                             __as__10UNI_STRINGFRC10UNI_STRING(&script->widget->name, StringList_At(words, 1));
                             WString_ToSignedInt(StringList_At(words, 2), &script->widget->x);
-                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->x = script->widget->x << FIXED_SHIFT;
                             script->widget->homeX = script->widget->x;
                             WString_ToSignedInt(StringList_At(words, 3), &script->widget->y);
-                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->y = script->widget->y << FIXED_SHIFT;
                             script->widget->homeY = script->widget->y;
                             WString_ToSignedInt(StringList_At(words, 4), &script->widget->width);
-                            script->widget->width = script->widget->width << 0x10;
+                            script->widget->width = script->widget->width << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 5), &script->widget->height);
                             unsigned int next = 6;
-                            script->widget->height = script->widget->height << 0x10;
+                            script->widget->height = script->widget->height << FIXED_SHIFT;
                             if (cnt__10StringListCFv(words) > 6 && StringList_IsInt16At(words, 6)) {
                                 WString_ToSignedInt(StringList_At(words, 6), &script->widget->angle);
                                 next = 7;
-                                script->widget->angle = script->widget->angle << 0x10;
+                                script->widget->angle = script->widget->angle << FIXED_SHIFT;
                             } else {
                                 script->widget->angle = 0;
                             }
@@ -503,6 +517,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "BUTTON")) {
+                        /* BUTTON name texture texture texture texture x y width height [angle] [z] */
                         WidgetLookup_ctor(&buttonKey, &script->widgets, StringList_At(words, 1));
                         script->widget = WidgetLookup_Get(&buttonKey);
                         WidgetLookup_dtor(&buttonKey, -1);
@@ -534,18 +549,18 @@ extern "C" int Script_FillObjects(Script *script)
                             }
                             script->widget->textures[3] = *texture;
                             WString_ToSignedInt(StringList_At(words, 6), &script->widget->x);
-                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->x = script->widget->x << FIXED_SHIFT;
                             script->widget->homeX = script->widget->x;
                             WString_ToSignedInt(StringList_At(words, 7), &script->widget->y);
-                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->y = script->widget->y << FIXED_SHIFT;
                             script->widget->homeY = script->widget->y;
                             WString_ToSignedInt(StringList_At(words, 8), &script->widget->width);
-                            script->widget->width = script->widget->width << 0x10;
+                            script->widget->width = script->widget->width << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 9), &script->widget->height);
-                            script->widget->height = script->widget->height << 0x10;
+                            script->widget->height = script->widget->height << FIXED_SHIFT;
                             if (cnt__10StringListCFv(words) > 10 && StringList_IsInt16At(words, 10)) {
                                 WString_ToSignedInt(StringList_At(words, 10), &script->widget->angle);
-                                script->widget->angle = script->widget->angle << 0x10;
+                                script->widget->angle = script->widget->angle << FIXED_SHIFT;
                             } else {
                                 script->widget->angle = 0;
                             }
@@ -554,6 +569,7 @@ extern "C" int Script_FillObjects(Script *script)
                             } else {
                                 script->widget->z = 0;
                             }
+                            /* each texture of the four takes a slot of its own sheet */
                             script->widget->slots[0] = script->widget->textures[0]->page->slots;
                             Page *sheet = script->widget->textures[0]->page;
                             sheet->slots = sheet->slots + 1;
@@ -571,6 +587,9 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "SLIDER")) {
+                        /* SLIDER name texture texture texture texture x y width height int step_x step_y [z]
+                           The angle is read from word 12 as well, which is step_y: probably a slip for word 13, with z after it. */
+                        /* (word 10 has to be the name of an INT and not a number) */
                         WidgetLookup_ctor(&sliderKey, &script->widgets, StringList_At(words, 1));
                         slider = (Slider *)WidgetLookup_Get(&sliderKey);
                         script->widget = slider;
@@ -606,15 +625,15 @@ extern "C" int Script_FillObjects(Script *script)
                             }
                             script->widget->textures[3] = *texture;
                             WString_ToSignedInt(StringList_At(words, 6), &script->widget->x);
-                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->x = script->widget->x << FIXED_SHIFT;
                             script->widget->homeX = script->widget->x;
                             WString_ToSignedInt(StringList_At(words, 7), &script->widget->y);
-                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->y = script->widget->y << FIXED_SHIFT;
                             script->widget->homeY = script->widget->y;
                             WString_ToSignedInt(StringList_At(words, 8), &script->widget->width);
-                            script->widget->width = script->widget->width << 0x10;
+                            script->widget->width = script->widget->width << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 9), &script->widget->height);
-                            script->widget->height = script->widget->height << 0x10;
+                            script->widget->height = script->widget->height << FIXED_SHIFT;
                             FakeIntLookup_ctor(&sliderValueKey, &script->ints, StringList_At(words, 10));
                             slider->value = FakeIntLookup_Get(&sliderValueKey);
                             FakeIntLookup_dtor(&sliderValueKey, -1);
@@ -622,7 +641,7 @@ extern "C" int Script_FillObjects(Script *script)
                             WString_ToSignedInt(StringList_At(words, 12), &slider->stepY);
                             if (cnt__10StringListCFv(words) > 12 && StringList_IsInt16At(words, 12)) {
                                 WString_ToSignedInt(StringList_At(words, 12), &script->widget->angle);
-                                script->widget->angle = script->widget->angle << 0x10;
+                                script->widget->angle = script->widget->angle << FIXED_SHIFT;
                             } else {
                                 script->widget->angle = 0;
                             }
@@ -631,6 +650,7 @@ extern "C" int Script_FillObjects(Script *script)
                             } else {
                                 script->widget->z = 0;
                             }
+                            /* each texture of the four takes a slot of its own sheet */
                             script->widget->slots[0] = script->widget->textures[0]->page->slots;
                             Page *sheet = script->widget->textures[0]->page;
                             sheet->slots = sheet->slots + 1;
@@ -648,6 +668,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "LABEL")) {
+                        /* LABEL name text_name */
                         LabelLookup_ctor(&labelKey, &script->labels, StringList_At(words, 1));
                         label = LabelLookup_Get(&labelKey);
                         LabelLookup_dtor(&labelKey, -1);
@@ -660,6 +681,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "NUM")) {
+                        /* NUM name int x y font, or NUM name int x y width height font align */
                         WidgetLookup_ctor(&numKey, &script->widgets, StringList_At(words, 1));
                         num = (Number *)WidgetLookup_Get(&numKey);
                         script->widget = num;
@@ -673,30 +695,30 @@ extern "C" int Script_FillObjects(Script *script)
                             }
                             num->counter = *counter;
                             WString_ToSignedInt(StringList_At(words, 3), &num->x);
-                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->x = script->widget->x << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 4), &num->y);
-                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->y = script->widget->y << FIXED_SHIFT;
                             if (cnt__10StringListCFv(words) > 8) {
                                 WString_ToSignedInt(StringList_At(words, 5), &num->width);
-                                script->widget->width = script->widget->width << 0x10;
+                                script->widget->width = script->widget->width << FIXED_SHIFT;
                                 WString_ToSignedInt(StringList_At(words, 6), &num->height);
-                                script->widget->height = script->widget->height << 0x10;
+                                script->widget->height = script->widget->height << FIXED_SHIFT;
                                 WString_ToSignedInt(StringList_At(words, 7), &num->font);
                                 if (StringList_IsInt16At(words, 8)) {
                                     WString_ToSignedInt(StringList_At(words, 8), &num->align);
                                 } else {
-                                    num->align = 5;
+                                    num->align = ALIGN_CENTRE;
                                 }
-                                if ((num->align < 1) || (9 < num->align)) {
-                                    num->align = 5;
+                                if ((num->align < ALIGN_FIRST) || (ALIGN_LAST < num->align)) {
+                                    num->align = ALIGN_CENTRE;
                                 }
                             } else {
-                                num->width = 0x200000;
-                                num->height = 0x200000;
+                                num->width = PLAIN_NUMBER_SIZE;
+                                num->height = PLAIN_NUMBER_SIZE;
                                 WString_ToSignedInt(StringList_At(words, 5), &num->font);
-                                num->align = 7;
+                                num->align = ALIGN_TOP_LEFT;
                             }
-                            if (3 < num->font) {
+                            if (LAST_FONT < num->font) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
@@ -705,6 +727,8 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "TEXT")) {
+                        /* TEXT name label|int x y width height font [align], or with four texts
+                           TEXT name label|int label|int label|int label|int x y width height font [align] */
                         WidgetLookup_ctor(&textKey, &script->widgets, StringList_At(words, 1));
                         textWidget = (TextWidget *)WidgetLookup_Get(&textKey);
                         script->widget = textWidget;
@@ -734,43 +758,43 @@ extern "C" int Script_FillObjects(Script *script)
                                 textWidget->labels[3] = label ? *label : 0;
                                 textWidget->counters[3] = counter ? *counter : 0;
                                 WString_ToSignedInt(StringList_At(words, 6), &textWidget->x);
-                                script->widget->x = script->widget->x << 0x10;
+                                script->widget->x = script->widget->x << FIXED_SHIFT;
                                 script->widget->homeX = script->widget->x;
                                 WString_ToSignedInt(StringList_At(words, 7), &textWidget->y);
-                                script->widget->y = script->widget->y << 0x10;
+                                script->widget->y = script->widget->y << FIXED_SHIFT;
                                 script->widget->homeY = script->widget->y;
                                 WString_ToSignedInt(StringList_At(words, 8), &textWidget->width);
-                                script->widget->width = script->widget->width << 0x10;
+                                script->widget->width = script->widget->width << FIXED_SHIFT;
                                 WString_ToSignedInt(StringList_At(words, 9), &textWidget->height);
-                                script->widget->height = script->widget->height << 0x10;
+                                script->widget->height = script->widget->height << FIXED_SHIFT;
                                 WString_ToSignedInt(StringList_At(words, 10), &textWidget->font);
                                 if (cnt__10StringListCFv(words) > 11 && StringList_IsInt16At(words, 11)) {
                                     WString_ToSignedInt(StringList_At(words, 11), &textWidget->align);
                                 } else {
-                                    textWidget->align = 5;
+                                    textWidget->align = ALIGN_CENTRE;
                                 }
                             } else {
                                 WString_ToSignedInt(StringList_At(words, 3), &textWidget->x);
-                                script->widget->x = script->widget->x << 0x10;
+                                script->widget->x = script->widget->x << FIXED_SHIFT;
                                 script->widget->homeX = script->widget->x;
                                 WString_ToSignedInt(StringList_At(words, 4), &textWidget->y);
-                                script->widget->y = script->widget->y << 0x10;
+                                script->widget->y = script->widget->y << FIXED_SHIFT;
                                 script->widget->homeY = script->widget->y;
                                 WString_ToSignedInt(StringList_At(words, 5), &textWidget->width);
-                                script->widget->width = script->widget->width << 0x10;
+                                script->widget->width = script->widget->width << FIXED_SHIFT;
                                 WString_ToSignedInt(StringList_At(words, 6), &textWidget->height);
-                                script->widget->height = script->widget->height << 0x10;
+                                script->widget->height = script->widget->height << FIXED_SHIFT;
                                 WString_ToSignedInt(StringList_At(words, 7), &textWidget->font);
                                 if (cnt__10StringListCFv(words) > 8 && StringList_IsInt16At(words, 8)) {
                                     WString_ToSignedInt(StringList_At(words, 8), &textWidget->align);
                                 } else {
-                                    textWidget->align = 5;
+                                    textWidget->align = ALIGN_CENTRE;
                                 }
                             }
-                            if ((textWidget->align < 1) || (9 < textWidget->align)) {
-                                textWidget->align = 5;
+                            if ((textWidget->align < ALIGN_FIRST) || (ALIGN_LAST < textWidget->align)) {
+                                textWidget->align = ALIGN_CENTRE;
                             }
-                            if (3 < textWidget->font) {
+                            if (LAST_FONT < textWidget->font) {
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
@@ -779,6 +803,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "LINE")) {
+                        /* LINE name texture x y width height */
                         WidgetLookup_ctor(&lineKey, &script->widgets, StringList_At(words, 1));
                         lineWidget = WidgetLookup_Get(&lineKey);
                         script->widget = lineWidget;
@@ -795,26 +820,28 @@ extern "C" int Script_FillObjects(Script *script)
                             Page *sheet = script->widget->textures[0]->page;
                             sheet->slots = sheet->slots + 1;
                             WString_ToSignedInt(StringList_At(words, 3), &lineWidget->x);
-                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->x = script->widget->x << FIXED_SHIFT;
                             script->widget->homeX = script->widget->x;
                             WString_ToSignedInt(StringList_At(words, 4), &lineWidget->y);
-                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->y = script->widget->y << FIXED_SHIFT;
                             script->widget->homeY = script->widget->y;
                             WString_ToSignedInt(StringList_At(words, 5), &lineWidget->width);
-                            script->widget->width = script->widget->width << 0x10;
+                            script->widget->width = script->widget->width << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 6), &lineWidget->height);
-                            script->widget->height = script->widget->height << 0x10;
+                            script->widget->height = script->widget->height << FIXED_SHIFT;
                         } else {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "EMITTER")) {
+                        /* EMITTER name texture x y width height angle angle_spread speed speed_spread accel_x accel_y spin spin_spread
+                           life_time fade_time time_spread count burst */
                         WidgetLookup_ctor(&emitterKey, &script->widgets, StringList_At(words, 1));
                         emitter = (Emitter *)WidgetLookup_Get(&emitterKey);
                         script->widget = emitter;
                         WidgetLookup_dtor(&emitterKey, -1);
                         script->buttons = &script->widget->actions;
-                        if (StringList_HasAtLeast(words, 0x14)) {
+                        if (StringList_HasAtLeast(words, 20)) {
                             Texture **texture = TextureTable_Find(&script->textures, StringList_At(words, 2));
                             if (texture == 0) {
                                 __dt__10UNI_STRINGFv(&text, -1);
@@ -822,17 +849,17 @@ extern "C" int Script_FillObjects(Script *script)
                             }
                             emitter->textures[0] = *texture;
                             WString_ToSignedInt(StringList_At(words, 3), &emitter->x);
-                            emitter->x = emitter->x << 0x10;
+                            emitter->x = emitter->x << FIXED_SHIFT;
                             script->widget->homeX = script->widget->x;
                             WString_ToSignedInt(StringList_At(words, 4), &emitter->y);
-                            emitter->y = emitter->y << 0x10;
+                            emitter->y = emitter->y << FIXED_SHIFT;
                             script->widget->homeY = script->widget->y;
                             WString_ToSignedInt(StringList_At(words, 5), &emitter->width);
-                            emitter->width = emitter->width << 0x10;
+                            emitter->width = emitter->width << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 6), &emitter->height);
-                            emitter->height = emitter->height << 0x10;
+                            emitter->height = emitter->height << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 7), &emitter->angle);
-                            emitter->angle = emitter->angle << 0x10;
+                            emitter->angle = emitter->angle << FIXED_SHIFT;
                             WString_ToSignedInt(StringList_At(words, 8), &emitter->angleSpread);
                             if (emitter->angleSpread < 0) {
                                 emitter->angleSpread = -emitter->angleSpread;
@@ -852,8 +879,8 @@ extern "C" int Script_FillObjects(Script *script)
                                 emitter->spinSpread = -emitter->spinSpread;
                             }
                             toInt__10UNI_STRINGCFPi(StringList_At(words, 15), &emitter->lifeTime);
-                            toInt__10UNI_STRINGCFPi(StringList_At(words, 0x10), &emitter->fadeTime);
-                            WString_ToSignedInt(StringList_At(words, 0x11), &emitter->timeSpread);
+                            toInt__10UNI_STRINGCFPi(StringList_At(words, 16), &emitter->fadeTime);
+                            WString_ToSignedInt(StringList_At(words, 17), &emitter->timeSpread);
                             if (emitter->timeSpread < 0) {
                                 emitter->timeSpread = -emitter->timeSpread;
                             }
@@ -861,17 +888,18 @@ extern "C" int Script_FillObjects(Script *script)
                                 __dt__10UNI_STRINGFv(&text, -1);
                                 return 0;
                             }
-                            toInt__10UNI_STRINGCFPi(StringList_At(words, 0x12), &emitter->count);
+                            toInt__10UNI_STRINGCFPi(StringList_At(words, 18), &emitter->count);
                             if (emitter->count == 0) {
                                 emitter->count = 1;
                             }
-                            toInt__10UNI_STRINGCFPi(StringList_At(words, 0x13), &emitter->burst);
+                            toInt__10UNI_STRINGCFPi(StringList_At(words, 19), &emitter->burst);
                             if (emitter->burst == 0) {
                                 emitter->burst = 1;
                             }
                             emitter->slots[0] = emitter->textures[0]->page->slots;
                             Page *sheet = emitter->textures[0]->page;
                             sheet->slots = sheet->slots + emitter->count;
+                            /* one entry for each sprite of the fountain */
                             emitter->life = (unsigned short *)Memory_Alloc(emitter->count << 1, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
                             emitter->fade = (unsigned short *)Memory_Alloc(emitter->count << 1, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
                             emitter->spriteX = (int *)Memory_Alloc(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
@@ -883,6 +911,7 @@ extern "C" int Script_FillObjects(Script *script)
                             emitter->spriteSpin = (int *)Memory_Alloc(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
                             emitter->alphaStep = (int *)Memory_Alloc(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
                             {
+                            /* spread the sprites over one life, `burst` of them at a time */
                             float step = (float)(unsigned int)(emitter->lifeTime + emitter->fadeTime) / (float)emitter->count;
                             for (i = 0; i < emitter->count; i++) {
                                 emitter->life[i] = 0;
@@ -902,6 +931,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "UP")) {
+                        /* UP .. START: the actions of a pad button */
                         if (Script_ParseActions(script, &script->buttons->up, words, 1)  == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
@@ -947,6 +977,7 @@ extern "C" int Script_FillObjects(Script *script)
                             return 0;
                         }
                     } else if (WString_EqualsChars(StringList_At(words, 0), "ACTIONS")) {
+                        /* ACTIONS name action ...: a list other actions can name */
                         MenuActionsLookup_ctor(&actionsKey, &script->actions, StringList_At(words, 1));
                         actions = MenuActionsLookup_Get(&actionsKey);
                         MenuActionsLookup_dtor(&actionsKey, -1);
@@ -965,6 +996,7 @@ extern "C" int Script_FillObjects(Script *script)
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
+                    /* any other word: an action for the list opened last */
                     } else if (Script_ParseActions(script, NewItem__10ActionListFv(script->actionList), words, 0) == 0) {
                         __dt__10UNI_STRINGFv(&text, -1);
                         return 0;
@@ -973,7 +1005,7 @@ extern "C" int Script_FillObjects(Script *script)
             }
         }
         __dt__10UNI_STRINGFv(&text, -1);
-        ScriptLineIterator_Next(&it);
+        ScriptLineIterator_Next(&lineIt);
     }
     return 1;
 }

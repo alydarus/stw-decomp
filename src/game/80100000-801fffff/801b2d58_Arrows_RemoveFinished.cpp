@@ -1,6 +1,8 @@
 /* 801b2d58 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Arrows_RemoveFinished; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* incoming (+0x5fd) is raised by 80040aac for the target of a new projectile; failed_count (+0x5fe) as in 801d3c24. */
-/* Projectile (O), emitter (M), unit (P44) and sound (FxHandle, SoundVoice) named as in the constructor 801bb320 of the same file. */
+/* Once a frame: takes the arrows that have ended their flight out of the list of the flying ones. What becomes of an arrow depends on its state: it
+   stays stuck in the world, is carried along by the character it hit, or is only given back to the free list.
+   Names: incoming (+0x5fd) is raised by 80040aac for the target of a new projectile; failed_count (+0x5fe) as in 801d3c24; projectile, emitter and
+   sound as in the constructor 801bb320 of the same file. States: 801b1948, 801b1e84 and Projectile_CheckWorld (in 801bb320). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -10,189 +12,151 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "include/sound.h"
-struct O;
-struct P40 {
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual void d8();
-    virtual void d9();
-    virtual void d10();
-    virtual void d11();
-    virtual void d12();
-    virtual void d13();
-    virtual void d14();
-    virtual void d15();
-    virtual void d16();
-    virtual void d17();
-    virtual void d18();
-    virtual void d19();
-    virtual void d20();
-    virtual void d21();
-    virtual void d22();
-    virtual void d23();
-    virtual void d24();
-    virtual void d25();
-    virtual void d26();
-    virtual void d27();
-    virtual void d28();
-    virtual void d29();
-    virtual void d30();
-    virtual void d31();
-    virtual void d32();
-    virtual void d33();
-    virtual void d34();
-    virtual void d35();
-    virtual void d36();
-    virtual void d37();
-    virtual void d38();
-    virtual void d39();
-    virtual void d40();
-    virtual void d41();
-    virtual Character *g();
-    virtual void d43();
-    virtual void d44();
-    virtual void d45();
-    virtual void d46();
-    virtual void d47();
-    virtual void d48();
-    virtual void d49();
-    virtual void d50();
-    virtual void d51();
-    virtual void d52();
-    virtual void d53();
-    virtual void d54();
-    virtual void d55();
-    virtual void d56();
-    virtual void d57();
-    virtual void d58();
-    virtual void d59();
-    virtual void d60();
-    virtual void d61();
-    virtual void d62();
-    virtual void d63();
-    virtual void d64();
-    virtual void d65();
-    virtual void d66();
-    virtual void d67();
-    virtual void d68();
-    virtual void f(O *);
+struct Projectile;
+#define V(n) virtual void d##n();
+struct Unit {       /* an entity with call 42 of its class table named */
+    V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20)
+    V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41)
+    virtual Character *GetCharacter();
 };
-typedef struct O O;
-struct O {
-    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; Character *unit; char p48[0x4c - 0x48];
-    FxHandle sound; FxHandle *sound2; char p60[0x64 - 0x60];
-    u8 alt : 1; u8 r64 : 4; u8 landed : 1; u8 r64b : 2;
-    char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
+#undef V
+struct Projectile {
+    float x, y, z;
+    char p0[0x30 - 0xc];
+    Projectile *next, *previous;
+    char p38[0x40 - 0x38];
+    Unit *owner;                /* who shot or threw it */
+    Character *unit;            /* whom it is meant for */
+    char p48[0x4c - 0x48];
+    FxHandle sound;
+    FxHandle *sound2;
+    char p60[0x64 - 0x60];
+    u8 alt : 1, r64 : 4, landed : 1, r64b : 2;
+    char p65[0x68 - 0x65];
+    int state;
+    char p6c[0x70 - 0x6c];
+    int effect;
+    s8 light;                   /* -1 none */
 };
-typedef struct { char p0[0x34]; O *free; O *list; int live; char p40[0x58 - 0x40]; char pool3[0x14]; char trail[4]; } M;
-extern char D_8038d9e0[];
+/* Projectile::state once the flight is over */
+enum {
+    HIT_GROUND = 3, HIT_WALL = 4,
+    HIT_CHARACTER = 5, HIT_MOVING_CHARACTER = 6,
+    GONE = 7,                   /* broken or turned away: nothing stays behind */
+    LEFT_LEVEL = 8              /* more than 320 units from the middle */
+};
+struct ProjectileEmitter {
+    char p0[0x34];
+    Projectile *free, *list;
+    int live;
+    char p40[0x58 - 0x40];
+    char stuckPool[0x14];       /* those that stay in the world */
+    char attached[4];           /* those that stay in a character (801b75b4) */
+};
+extern char D_8038d9e0[];          /* the light of the scene */
 extern void *sda13_m6a54;
-int sda_m6948;
+int sda_m6948;         /* projectiles in flight */
 extern int sda13_m7538;
 extern char *sda13_m69c0;
-void WorldEffects_StartSejanusFireballExplosion(void *, O *, int);
+void WorldEffects_StartSejanusFireballExplosion(void *, Projectile *, int);
 extern "C" {
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 SoundVoice_IsPlaying(SoundVoice *);
 void FxHandle_stop(FxHandle *);
-void SoundSystem_PlayAt(int, O *, int);
-void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
+void SoundSystem_PlayAt(int, Projectile *, int);
+void Grid_Blast(void *, Projectile *, float, int, V3 *, int, void *, int);
 }
-static inline u8 Valid(FxHandle *h) {
-    u8 ok;
-    if (!h->active) {
-        ok = 0;
-    } else if (h->channel) {
-        SoundVoice *r = h->channel->voice;
-        void *id = h->sample;
-        ok = 0;
-        if (h == r->owner && id == r->sample) {
-            if (r->delay != 0 || (r->ax != 0 && SoundVoice_IsPlaying(r))) ok = 1;
+static inline u8 IsPlaying(FxHandle *sound) {
+    u8 playing;
+    if (!sound->active) {
+        playing = 0;
+    } else if (sound->channel) {
+        SoundVoice *voice = sound->channel->voice;
+        void *sample = sound->sample;
+        playing = 0;
+        if (sound == voice->owner && sample == voice->sample) {
+            if (voice->delay != 0 || (voice->ax != 0 && SoundVoice_IsPlaying(voice))) playing = 1;
         }
     } else {
-        ok = 0;
+        playing = 0;
     }
-    return ok;
+    return playing;
 }
-static inline u8 Is34(int s) {
-    u8 r = 0;
-    if (s == 3 || s == 4) r = 1;
-    return r;
+static inline u8 IsStuckInWorld(int state) {
+    u8 stuck = 0;
+    if (state == HIT_GROUND || state == HIT_WALL) stuck = 1;
+    return stuck;
 }
-static inline void Rel(M *m, O *o) {
-    void *pp = D_8038d9e0 + 0x14;
-    Character *q;
-    if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
-    if (o->slot != -1) {
-        Lights_TurnOff(pp, o->slot);
-        o->slot = -1;
+/* ends the fire, the light and the sounds, and moves the projectile from the flying ones to the free ones */
+static inline void Release(ProjectileEmitter *emitter, Projectile *shot) {
+    void *lights = D_8038d9e0 + 0x14;
+    Character *target;
+    if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, shot->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &shot->effect, 1);
+    if (shot->light != -1) {
+        Lights_TurnOff(lights, shot->light);
+        shot->light = -1;
     }
-    q = o->unit;
-    if (q && q->incoming) q->incoming--;
-    if (o->previous == 0) {
-        if (o->next) {
-            m->list = o->next;
-            m->list->previous = 0;
+    target = shot->unit;
+    if (target && target->incoming) target->incoming--;
+    if (shot->previous == 0) {
+        if (shot->next) {
+            emitter->list = shot->next;
+            emitter->list->previous = 0;
         } else {
-            m->list = 0;
+            emitter->list = 0;
         }
     } else {
-        o->previous->next = o->next;
-        if (o->next) o->next->previous = o->previous;
+        shot->previous->next = shot->next;
+        if (shot->next) shot->next->previous = shot->previous;
     }
-    if (o->sound.def && Valid(&o->sound)) FxHandle_stop(&o->sound);
-    if (o->sound2 && o->sound2->def && Valid(o->sound2)) FxHandle_stop(o->sound2);
-    o->landed = 0;
+    if (shot->sound.def && IsPlaying(&shot->sound)) FxHandle_stop(&shot->sound);
+    if (shot->sound2 && shot->sound2->def && IsPlaying(shot->sound2)) FxHandle_stop(shot->sound2);
+    shot->landed = 0;
     sda_m6948--;
-    o->next = m->free;
-    m->free = o;
-    m->live--;
+    shot->next = emitter->free;
+    emitter->free = shot;
+    emitter->live--;
 }
 extern "C" {
-void SpritePool_AddStuckProjectile(void *, O *);
-void AttachedProjectiles_Add(void *, O *, int);
+void SpritePool_AddStuckProjectile(void *, Projectile *);
+void AttachedProjectiles_Add(void *, Projectile *, int);
 }
-extern "C" void Arrows_RemoveFinished(M *m) {
-    O *next;
-    O *o;
+extern "C" void Arrows_RemoveFinished(ProjectileEmitter *emitter) {
+    Projectile *next;
+    Projectile *shot;
 
-    next = m->list;
+    next = emitter->list;
     while (next) {
-        int st;
-        o = next;
-        next = o->next;
-        st = o->state;
-        if (Is34(st)) {
-            Rel(m, o);
-            SpritePool_AddStuckProjectile(m->pool3, o);
-        } else if (st == 5) {
-            Rel(m, o);
-            AttachedProjectiles_Add(m->trail, o, 0);
-        } else if (st == 6) {
-            Rel(m, o);
-            AttachedProjectiles_Add(m->trail, o, 1);
-        } else if (st == 7) {
-            Rel(m, o);
-        } else if (st == 8) {
-            if (o->unit && o->owner->g()) {
-                Character *q = o->unit;
-                Character *r = o->owner->g();
-                float dx, dz, dx2, dz2;
-                dz = r->pos.x - q->pos.x;
-                dz2 = r->pos.x - o->x;
-                dx = r->pos.z - q->pos.z;
-                dx2 = r->pos.z - o->z;
-                if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
+        int state;
+        shot = next;
+        next = shot->next;
+        state = shot->state;
+        if (IsStuckInWorld(state)) {
+            Release(emitter, shot);
+            SpritePool_AddStuckProjectile(emitter->stuckPool, shot);
+        } else if (state == HIT_CHARACTER) {
+            Release(emitter, shot);
+            AttachedProjectiles_Add(emitter->attached, shot, 0);      /* where it went in */
+        } else if (state == HIT_MOVING_CHARACTER) {
+            Release(emitter, shot);
+            AttachedProjectiles_Add(emitter->attached, shot, 1);      /* at the bone itself */
+        } else if (state == GONE) {
+            Release(emitter, shot);
+        } else if (state == LEFT_LEVEL) {
+            if (shot->unit && shot->owner->GetCharacter()) {
+                /* counted against the shooter when the shot is no further from him than the target */
+                Character *target = shot->unit;
+                Character *shooter = shot->owner->GetCharacter();
+                float targetZ, targetX, shotZ, shotX;
+                targetX = shooter->pos.x - target->pos.x;
+                shotX = shooter->pos.x - shot->x;
+                targetZ = shooter->pos.z - target->pos.z;
+                shotZ = shooter->pos.z - shot->z;
+                if (targetX * targetX + targetZ * targetZ >= shotX * shotX + shotZ * shotZ) shooter->failed_count++;
             }
-            Rel(m, o);
+            Release(emitter, shot);
         }
     }
 }

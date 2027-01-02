@@ -1,4 +1,6 @@
 /* 8010a758 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Script_CheckKeywords; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Checks a menu script before its actions are read: every line has to start with two slashes, one of the keywords or the name of an ACTIONS block
+   (801081d4 has filled that table). Returns 0 at the first other word; script->line is then the number of the bad line. */
 //CPP
 #include "match/ctx.h"
 
@@ -33,274 +35,145 @@ static const char *earlierText[108] = {
 };
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef struct { int p; } Str;
-typedef struct { int number; int words[5]; } El;    /* struct Line of 801081d4 */
-typedef struct Ch { El *data; struct Ch *next; int prev; int room; unsigned int cnt; } Ch;    /* blocklist.h */
-typedef struct { El *p; El *lo; El *hi; int prev; Ch *next; } It;
-typedef struct { int k; int v; } Ent;
-typedef struct { unsigned int size; Ent *ents; int pad; Str empty; int pad2; } HT;
-typedef struct { char p0[0xc]; int lineBefore; int line; HT t[10]; Ch ch; } O;    /* struct Script of 801081d4 */
-extern unsigned short sda_m78b8;
-extern "C" void __ct__10UNI_STRINGFPCc(Str *, const char *);
-extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
-extern "C" void __dt__10UNI_STRINGFv(Str *, int);
-extern "C" void WString_Append(Str *, Str *);
-extern "C" void WString_Concat(Str *, void *, Str *);
-extern "C" u16 *c_str__10UNI_STRINGFv(Str *);
-extern "C" u8 WString_Equals(Str *, void *);
-extern "C" u16 len__10UNI_STRINGCFv(Str *);
+typedef struct { int p; } String;
+typedef struct { int number; int words[5]; } Line;    /* struct Line of 801081d4 */
+typedef struct LineBlock { Line *data; struct LineBlock *next; int prev; int room; unsigned int count; } LineBlock;    /* blocklist.h */
+typedef struct { Line *line; Line *beforeFirst; Line *end; int prev; LineBlock *next; } LineIterator;
+typedef struct { int name; int value; } TableEntry;
+typedef struct { unsigned int size; TableEntry *entries; int pad; String freeKey; int removedKey; } NameTable;
+/* struct Script of 801081d4; the tables in its order: widgets, items, actions, bools, ints, menus, pages, textures, labels, names */
+typedef struct { char p0[0xc]; int lineBefore; int line; NameTable tables[10]; LineBlock lines; } Script;
+enum { TABLE_ACTIONS = 2 };
+extern unsigned short sda_m78b8;        /* the character that ends a wide string */
+extern "C" void __ct__10UNI_STRINGFPCc(String *, const char *);
+extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(String *, void *);
+extern "C" void __dt__10UNI_STRINGFv(String *, int);
+extern "C" void WString_Append(String *, String *);
+extern "C" void WString_Concat(String *, void *, String *);
+extern "C" u16 *c_str__10UNI_STRINGFv(String *);
+extern "C" u8 WString_Equals(String *, void *);
+extern "C" u16 len__10UNI_STRINGCFv(String *);
 extern "C" unsigned int cnt__10StringListCFv(void *);
 extern "C" void *StringList_At(void *, u16);
-static inline int eq(Str *o, const signed char *s) {
-    unsigned short *p = (unsigned short *)c_str__10UNI_STRINGFv(o);
-    unsigned short end = sda_m78b8;
-    while (end != *p && (unsigned short)*s == *p) {
-        p++;
-        s++;
-    }
-    return *s == *p;
-}
-static inline unsigned int hash(Str *key) {
-    unsigned int h = 0;
-    const u16 *c = c_str__10UNI_STRINGFv(key);
-    int n = len__10UNI_STRINGCFv(key);
-    u16 *p = (u16 *)&h;
+static inline unsigned int hash(String *key) {
+    unsigned int sum = 0;
+    const u16 *text = c_str__10UNI_STRINGFv(key);
+    int length = len__10UNI_STRINGCFv(key);
+    u16 *halves = (u16 *)&sum;
     int i;
-    for (i = n - 1; i >= 0; i--) p[i & 1] += c[i];
-    return h;
+    for (i = length - 1; i >= 0; i--) halves[i & 1] += text[i];
+    return sum;
 }
-static inline int *find(HT *t, Str *key) {
-    unsigned int start = hash(key) % t->size;
+/* the value filed under a name, or 0. From the place the hash gives to the end of the table, then from its start; a free entry ends the search */
+static inline int *find(NameTable *table, String *key) {
+    unsigned int start = hash(key) % table->size;
     unsigned int i;
     unsigned int j;
-    for (i = start; i < t->size; i++) {
-        if (WString_Equals(key, &t->ents[i])) return &t->ents[i].v;
-        if (WString_Equals(&t->empty, &t->ents[i])) return 0;
+    for (i = start; i < table->size; i++) {
+        if (WString_Equals(key, &table->entries[i])) return &table->entries[i].value;
+        if (WString_Equals(&table->freeKey, &table->entries[i])) return 0;
     }
     for (j = 0; j < start; j++) {
-        if (WString_Equals(key, &t->ents[j])) return &t->ents[j].v;
-        if (WString_Equals(&t->empty, &t->ents[j])) return 0;
+        if (WString_Equals(key, &table->entries[j])) return &table->entries[j].value;
+        if (WString_Equals(&table->freeKey, &table->entries[j])) return 0;
     }
     return 0;
 }
-static inline El *endp(It *e, O *o) {
-    e->p = 0;
-    e->lo = o->ch.data - 1;
-    e->hi = o->ch.data + o->ch.cnt;
-    e->prev = o->ch.prev;
-    e->next = o->ch.next;
-    return e->p;
+static inline Line *End(LineIterator *end, Script *script) {
+    end->line = 0;
+    end->beforeFirst = script->lines.data - 1;
+    end->end = script->lines.data + script->lines.count;
+    end->prev = script->lines.prev;
+    end->next = script->lines.next;
+    return end->line;
 }
-static inline void begin(It *it, O *o) {
-    it->p = o->ch.cnt ? o->ch.data : 0;
-    it->lo = o->ch.data - 1;
-    it->hi = o->ch.data + o->ch.cnt;
-    it->prev = o->ch.prev;
-    it->next = o->ch.next;
+static inline void Begin(LineIterator *it, Script *script) {
+    it->line = script->lines.count ? script->lines.data : 0;
+    it->beforeFirst = script->lines.data - 1;
+    it->end = script->lines.data + script->lines.count;
+    it->prev = script->lines.prev;
+    it->next = script->lines.next;
 }
-static inline void begin3(It *it, O *o) {
-    it->lo = o->ch.data - 1;
-    it->prev = o->ch.prev;
-    {
-    El *f = o->ch.cnt ? o->ch.data : 0;
-    it->hi = o->ch.data + o->ch.cnt;
-    it->next = o->ch.next;
-    it->p = f;
+static inline void Next(LineIterator *it) {
+    it->line++;
+    if (it->line == it->end) {
+        LineBlock *block = it->next;
+        if (block != 0 && block->count != 0) {
+            it->next = block->next;
+            it->line = block->data;
+            it->beforeFirst = block->data - 1;
+            it->end = it->line + block->count;
+            it->prev = block->prev;
+        } else it->line = 0;
     }
 }
-static inline void inc(It *it) {
-    it->p++;
-    if (it->p == it->hi) {
-        Ch *nx = it->next;
-        if (nx != 0 && nx->cnt != 0) {
-            it->next = nx->next;
-            it->p = nx->data;
-            it->lo = nx->data - 1;
-            it->hi = it->p + nx->cnt;
-            it->prev = nx->prev;
-        } else it->p = 0;
-    }
-}
-extern "C" int Script_CheckKeywords(O *o) {
-    It e;
-    It *pe = &e;
-    It it;
-    Str line;
-    Str kw;
-    Str sp;
-    Str t;
-    void *tk;
+/* compares the first word of the line with a keyword and opens a block for the case that they differ */
+#define UNLESS_WORD_IS(word)                                                     \
+    keyword = (const signed char *)word;                                         \
+    text = (unsigned short *)c_str__10UNI_STRINGFv(&firstWord);                  \
+    while (sda_m78b8 != *text && (unsigned short)*keyword == *text) {            \
+        text++;                                                                  \
+        keyword++;                                                               \
+    }                                                                            \
+    if (*keyword != *text) {
+extern "C" int Script_CheckKeywords(Script *script) {
+    LineIterator end;
+    LineIterator *endPointer = &end;
+    LineIterator it;
+    String wholeLine;
+    String firstWord;
+    String space;
+    String wordAndSpace;
+    void *words;
     unsigned int i;
-    const signed char *s;
-    unsigned short *p;
-    o->lineBefore = 0;
-    o->line = 0;
-    begin(&it, o);
-    while (it.p != endp(pe, o)) {
-        tk = &it.p->words;
-        o->lineBefore = o->line;
-        o->line = it.p->number;
-        __ct__10UNI_STRINGFPCc(&line, "\r\n");
-        for (i = 0; (u16)i < cnt__10StringListCFv(tk); i++) {
-            __ct__10UNI_STRINGFPCc(&sp, " ");
-            WString_Concat(&t, StringList_At(tk, i), &sp);
-            WString_Append(&line, &t);
-            __dt__10UNI_STRINGFv(&t, -1);
-            __dt__10UNI_STRINGFv(&sp, -1);
+    const signed char *keyword;
+    unsigned short *text;
+    script->lineBefore = 0;
+    script->line = 0;
+    Begin(&it, script);
+    while (it.line != End(endPointer, script)) {
+        words = &it.line->words;
+        script->lineBefore = script->line;
+        script->line = it.line->number;
+        /* the line put together again; nothing here reads it */
+        __ct__10UNI_STRINGFPCc(&wholeLine, "\r\n");
+        for (i = 0; (u16)i < cnt__10StringListCFv(words); i++) {
+            __ct__10UNI_STRINGFPCc(&space, " ");
+            WString_Concat(&wordAndSpace, StringList_At(words, i), &space);
+            WString_Append(&wholeLine, &wordAndSpace);
+            __dt__10UNI_STRINGFv(&wordAndSpace, -1);
+            __dt__10UNI_STRINGFv(&space, -1);
         }
-        __ct__10UNI_STRINGFRC10UNI_STRING(&kw, StringList_At(tk, 0));
-        s = (const signed char *)"/" "/"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-            s = (const signed char *)"ITEMS"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                s = (const signed char *)"ACTIONS"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                    s = (const signed char *)"ANIMATE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                        s = (const signed char *)"RESIZE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                            s = (const signed char *)"RESIZE_SIMPLE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                s = (const signed char *)"ROTATE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                    s = (const signed char *)"COLOUR"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                        s = (const signed char *)"SLEEP"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                            s = (const signed char *)"TRANSLATE_SIMPLE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                s = (const signed char *)"TRANSLATE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                    s = (const signed char *)"LEVEL"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                        s = (const signed char *)"BOOL"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                            s = (const signed char *)"RESET_POS"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                s = (const signed char *)"INT"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                    s = (const signed char *)"MENU"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                        s = (const signed char *)"TPAGE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                            s = (const signed char *)"TEXTURE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                s = (const signed char *)"SPRITE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                    s = (const signed char *)"FLIPBOOK"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                        s = (const signed char *)"BUTTON"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                            s = (const signed char *)"SLIDER"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                s = (const signed char *)"IF"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                    s = (const signed char *)"SET"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                        s = (const signed char *)"INC"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                            s = (const signed char *)"DEC"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                s = (const signed char *)"TEXT"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                    s = (const signed char *)"NUM"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                        s = (const signed char *)"LABEL"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                            s = (const signed char *)"FONT"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                s = (const signed char *)"UP"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                    s = (const signed char *)"DOWN"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                        s = (const signed char *)"LEFT"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                            s = (const signed char *)"RIGHT"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                s = (const signed char *)"TRIANGLE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                    s = (const signed char *)"CROSS"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                        s = (const signed char *)"SQUARE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                            s = (const signed char *)"CIRCLE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                s = (const signed char *)"START"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                    s = (const signed char *)"ANIMATE_FROM"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                        s = (const signed char *)"EMITTER"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                            s = (const signed char *)"LINE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                s = (const signed char *)"TRANSITION"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                    s = (const signed char *)"HIDE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                        s = (const signed char *)"SHOW"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                            s = (const signed char *)"LOCK"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                s = (const signed char *)"UNLOCK"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                    s = (const signed char *)"FOCUS"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                        s = (const signed char *)"RESET_SPARTAN"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                            s = (const signed char *)"REBOOT_TO_OS"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                s = (const signed char *)"READ_MEMORY_CARD_Q"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                    s = (const signed char *)"FORMAT_CARD_Q"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                        s = (const signed char *)"LOAD_Q"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                            s = (const signed char *)"SAVE_Q"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                s = (const signed char *)"LOAD_CONFIG_Q"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                    s = (const signed char *)"SAVE_CONFIG_Q"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                        s = (const signed char *)"READ_MEMORY_CARD"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                            s = (const signed char *)"FORMAT_CARD"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                s = (const signed char *)"LOAD"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                    s = (const signed char *)"SAVE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                        s = (const signed char *)"LOAD_CONFIG"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                            s = (const signed char *)"SAVE_CONFIG"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                s = (const signed char *)"DELETE_SAVE"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                    s = (const signed char *)"PLAY_MPEG"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                        s = (const signed char *)"PLAY_LOOPED_MPEG"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                            s = (const signed char *)"PLAY_FULLSCREEN_MPEG"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                s = (const signed char *)"STOP_MPEG"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                    s = (const signed char *)"STOP_SPEECH"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                        s = (const signed char *)"PLAY"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                            s = (const signed char *)"STREAM"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                                s = (const signed char *)"CHECK_REMOVAL"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                                    s = (const signed char *)"END_CHECK"; p = (unsigned short *)c_str__10UNI_STRINGFv(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
-                                                                                                                                                                                                                                                                                                        if (find(&o->t[2], &kw) == 0) {
-                                                                                                                                                                                                                                                                                                            __dt__10UNI_STRINGFv(&kw, -1);
-                                                                                                                                                                                                                                                                                                            __dt__10UNI_STRINGFv(&line, -1);
-                                                                                                                                                                                                                                                                                                            return 0;
-                                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                }
-                                                                                                                                                                                                            }
-                                                                                                                                                                                                        }
-                                                                                                                                                                                                    }
-                                                                                                                                                                                                }
-                                                                                                                                                                                            }
-                                                                                                                                                                                        }
-                                                                                                                                                                                    }
-                                                                                                                                                                                }
-                                                                                                                                                                            }
-                                                                                                                                                                        }
-                                                                                                                                                                    }
-                                                                                                                                                                }
-                                                                                                                                                            }
-                                                                                                                                                        }
-                                                                                                                                                    }
-                                                                                                                                                }
-                                                                                                                                            }
-                                                                                                                                        }
-                                                                                                                                    }
-                                                                                                                                }
-                                                                                                                            }
-                                                                                                                        }
-                                                                                                                    }
-                                                                                                                }
-                                                                                                            }
-                                                                                                        }
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+        __ct__10UNI_STRINGFRC10UNI_STRING(&firstWord, StringList_At(words, 0));
+        /* a comment, a keyword, or else the name of an ACTIONS block of this script */
+        UNLESS_WORD_IS("/" "/") UNLESS_WORD_IS("ITEMS") UNLESS_WORD_IS("ACTIONS") UNLESS_WORD_IS("ANIMATE") UNLESS_WORD_IS("RESIZE")
+        UNLESS_WORD_IS("RESIZE_SIMPLE") UNLESS_WORD_IS("ROTATE") UNLESS_WORD_IS("COLOUR") UNLESS_WORD_IS("SLEEP")
+        UNLESS_WORD_IS("TRANSLATE_SIMPLE") UNLESS_WORD_IS("TRANSLATE") UNLESS_WORD_IS("LEVEL") UNLESS_WORD_IS("BOOL")
+        UNLESS_WORD_IS("RESET_POS") UNLESS_WORD_IS("INT") UNLESS_WORD_IS("MENU") UNLESS_WORD_IS("TPAGE") UNLESS_WORD_IS("TEXTURE")
+        UNLESS_WORD_IS("SPRITE") UNLESS_WORD_IS("FLIPBOOK") UNLESS_WORD_IS("BUTTON") UNLESS_WORD_IS("SLIDER") UNLESS_WORD_IS("IF")
+        UNLESS_WORD_IS("SET") UNLESS_WORD_IS("INC") UNLESS_WORD_IS("DEC") UNLESS_WORD_IS("TEXT") UNLESS_WORD_IS("NUM")
+        UNLESS_WORD_IS("LABEL") UNLESS_WORD_IS("FONT") UNLESS_WORD_IS("UP") UNLESS_WORD_IS("DOWN") UNLESS_WORD_IS("LEFT")
+        UNLESS_WORD_IS("RIGHT") UNLESS_WORD_IS("TRIANGLE") UNLESS_WORD_IS("CROSS") UNLESS_WORD_IS("SQUARE") UNLESS_WORD_IS("CIRCLE")
+        UNLESS_WORD_IS("START") UNLESS_WORD_IS("ANIMATE_FROM") UNLESS_WORD_IS("EMITTER") UNLESS_WORD_IS("LINE")
+        UNLESS_WORD_IS("TRANSITION") UNLESS_WORD_IS("HIDE") UNLESS_WORD_IS("SHOW") UNLESS_WORD_IS("LOCK") UNLESS_WORD_IS("UNLOCK")
+        UNLESS_WORD_IS("FOCUS") UNLESS_WORD_IS("RESET_SPARTAN") UNLESS_WORD_IS("REBOOT_TO_OS") UNLESS_WORD_IS("READ_MEMORY_CARD_Q")
+        UNLESS_WORD_IS("FORMAT_CARD_Q") UNLESS_WORD_IS("LOAD_Q") UNLESS_WORD_IS("SAVE_Q") UNLESS_WORD_IS("LOAD_CONFIG_Q")
+        UNLESS_WORD_IS("SAVE_CONFIG_Q") UNLESS_WORD_IS("READ_MEMORY_CARD") UNLESS_WORD_IS("FORMAT_CARD") UNLESS_WORD_IS("LOAD")
+        UNLESS_WORD_IS("SAVE") UNLESS_WORD_IS("LOAD_CONFIG") UNLESS_WORD_IS("SAVE_CONFIG") UNLESS_WORD_IS("DELETE_SAVE")
+        UNLESS_WORD_IS("PLAY_MPEG") UNLESS_WORD_IS("PLAY_LOOPED_MPEG") UNLESS_WORD_IS("PLAY_FULLSCREEN_MPEG") UNLESS_WORD_IS("STOP_MPEG")
+        UNLESS_WORD_IS("STOP_SPEECH") UNLESS_WORD_IS("PLAY") UNLESS_WORD_IS("STREAM") UNLESS_WORD_IS("CHECK_REMOVAL")
+        UNLESS_WORD_IS("END_CHECK")
+        if (find(&script->tables[TABLE_ACTIONS], &firstWord) == 0) {
+            __dt__10UNI_STRINGFv(&firstWord, -1);
+            __dt__10UNI_STRINGFv(&wholeLine, -1);
+            return 0;
         }
-        __dt__10UNI_STRINGFv(&kw, -1);
-        __dt__10UNI_STRINGFv(&line, -1);
-        inc(&it);
+        }}}}}}}}}}}}}}}}}}}}}}}}}
+        }}}}}}}}}}}}}}}}}}}}}}}}}
+        }}}}}}}}}}}}}}}}}}}}}}
+        __dt__10UNI_STRINGFv(&firstWord, -1);
+        __dt__10UNI_STRINGFv(&wholeLine, -1);
+        Next(&it);
     }
     return 1;
 }

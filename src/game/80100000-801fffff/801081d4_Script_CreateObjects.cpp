@@ -165,13 +165,13 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     void *known;
     unsigned int count;
     Items *items;
-    unsigned char valid;
+    unsigned char accepted;
     Widget **widget;
     unsigned int i;
     unsigned int j;
     StringList *words;
-    LineIterator it;
-    LineIterator it2;
+    LineIterator lineIt;
+    LineIterator lineIt2;
     WidgetIterator member;
     LineIterator first;
     LineIterator end;
@@ -275,12 +275,14 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     String spaced2;
     script->lineBefore = 0;
     script->line = 0;
+    /* First round: make the objects the lines name and file them under that name. */
     ScriptLineList_Begin(&first, &script->lines);
-    ScriptLineIterator_Copy(&it, &first);
-    while (ScriptLineList_End(&end, &script->lines), it.line != end.line) {
+    ScriptLineIterator_Copy(&lineIt, &first);
+    while (ScriptLineList_End(&end, &script->lines), lineIt.line != end.line) {
         script->lineBefore = script->line;
-        script->line = it.line->number;
-        words = &it.line->words;
+        script->line = lineIt.line->number;
+        words = &lineIt.line->words;
+        /* every plain number of a line becomes an int of that name and value, so that actions can use numbers like ints */
         for (count = 0; value = cnt__10StringListCFv(words), count < value; count = count + 1) {
             __ct__10UNI_STRINGFRC10UNI_STRING(&number, StringList_At(words, count));
             value = ScriptWord_GetByte(&number);
@@ -296,6 +298,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
         }
         count = cnt__10StringListCFv(words);
         if (count >= 2) {
+            /* the line put together again; nothing here reads it */
             __ct__10UNI_STRINGFPCc(&text, "\r\n");
             for (i = 0; count = cnt__10StringListCFv(words), (unsigned short) i < count; i = i + 1) {
                 __ct__10UNI_STRINGFPCc(&space, " ");
@@ -306,9 +309,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
             }
             if (eq(StringList_At(words, 0), (const signed char *)"ITEMS")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&itemsName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &itemsName);
+                accepted = Script_CheckNewName(script, &itemsName);
                 __dt__10UNI_STRINGFv(&itemsName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -317,9 +320,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__14MenuItemsTableFRC10UNI_STRINGRCi(&script->items, StringList_At(words, 1), &newItems);
             } else if (eq(StringList_At(words, 0), (const signed char *)"ACTIONS")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&actionsName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &actionsName);
+                accepted = Script_CheckNewName(script, &actionsName);
                 __dt__10UNI_STRINGFv(&actionsName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -328,9 +331,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__16MenuActionsTableFRC10UNI_STRINGRCi(&script->actions, StringList_At(words, 1), &newActions);
             } else if (eq(StringList_At(words, 0), (const signed char *)"BOOL")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&boolName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &boolName);
+                accepted = Script_CheckNewName(script, &boolName);
                 __dt__10UNI_STRINGFv(&boolName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -339,9 +342,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__13FakeBoolTableFRC10UNI_STRINGRCi(&script->bools, StringList_At(words, 1), &newBool);
             } else if (eq(StringList_At(words, 0), (const signed char *)"TPAGE")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&tpageName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &tpageName);
+                accepted = Script_CheckNewName(script, &tpageName);
                 __dt__10UNI_STRINGFv(&tpageName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -350,9 +353,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__16TexturePageTableFRC10UNI_STRINGRCi(&script->pages, StringList_At(words, 1), &newTpage);
             } else if (eq(StringList_At(words, 0), (const signed char *)"TEXTURE")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&textureName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &textureName);
+                accepted = Script_CheckNewName(script, &textureName);
                 __dt__10UNI_STRINGFv(&textureName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -361,9 +364,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__12TextureTableFRC10UNI_STRINGRCi(&script->textures, StringList_At(words, 1), &newTexture);
             } else if (eq(StringList_At(words, 0), (const signed char *)"SPRITE")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&spriteName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &spriteName);
+                accepted = Script_CheckNewName(script, &spriteName);
                 __dt__10UNI_STRINGFv(&spriteName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -372,9 +375,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newSprite);
             } else if (eq(StringList_At(words, 0), (const signed char *)"FLIPBOOK")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&flipbookName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &flipbookName);
+                accepted = Script_CheckNewName(script, &flipbookName);
                 __dt__10UNI_STRINGFv(&flipbookName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -383,9 +386,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newFlipbook);
             } else if (eq(StringList_At(words, 0), (const signed char *)"BUTTON")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&buttonName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &buttonName);
+                accepted = Script_CheckNewName(script, &buttonName);
                 __dt__10UNI_STRINGFv(&buttonName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -394,9 +397,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newButton);
             } else if (eq(StringList_At(words, 0), (const signed char *)"SLIDER")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&sliderName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &sliderName);
+                accepted = Script_CheckNewName(script, &sliderName);
                 __dt__10UNI_STRINGFv(&sliderName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -405,15 +408,16 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newSlider);
             } else if (eq(StringList_At(words, 0), (const signed char *)"MENU")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&menuName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &menuName);
+                accepted = Script_CheckNewName(script, &menuName);
                 __dt__10UNI_STRINGFv(&menuName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newMenu = (Menu *)((MenuPageList *)&script->pools->menus)->NewItem();
                 __as__10UNI_STRINGFRC10UNI_STRING(&newMenu->name, StringList_At(words, 1));
                 insert__13MenuPageTableFRC10UNI_STRINGRCi(&script->menus, StringList_At(words, 1), &newMenu);
+                /* the two menus the game looks for; without main_menu the script fails at the end */
                 if (eq(StringList_At(words, 1), (const signed char *)"main_menu")) {
                     script->mainMenu = newMenu;
                 } else if (eq(StringList_At(words, 1), (const signed char *)"titles")) {
@@ -425,13 +429,13 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 __dt__10UNI_STRINGFv(&labelName, -1);
                 if (wordNumber == -1) {
                     __ct__10UNI_STRINGFRC10UNI_STRING(&labelName2, StringList_At(words, 1));
-                    valid = Script_CheckNewName(script, &labelName2);
+                    accepted = Script_CheckNewName(script, &labelName2);
                     __dt__10UNI_STRINGFv(&labelName2, -1);
-                    if (valid == 0) {
+                    if (accepted == 0) {
                         __dt__10UNI_STRINGFv(&text, -1);
                         return 0;
                     }
-                } else if (LabelTable_Find(&script->labels, StringList_At(words, 1)) != 0) {
+                } else if (LabelTable_Find(&script->labels, StringList_At(words, 1)) != 0) {    /* a label may also be a number */
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -440,9 +444,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__10LabelTableFRC10UNI_STRINGRCi(&script->labels, StringList_At(words, 1), &newLabel);
             } else if (eq(StringList_At(words, 0), (const signed char *)"NUM")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&numName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &numName);
+                accepted = Script_CheckNewName(script, &numName);
                 __dt__10UNI_STRINGFv(&numName, -1);
-                if ((valid == 0) || (count = cnt__10StringListCFv(words), count < 6)) {
+                if ((accepted == 0) || (count = cnt__10StringListCFv(words), count < 6)) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -451,9 +455,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newNum);
             } else if (eq(StringList_At(words, 0), (const signed char *)"TEXT")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&textName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &textName);
+                accepted = Script_CheckNewName(script, &textName);
                 __dt__10UNI_STRINGFv(&textName, -1);
-                if ((valid == 0) || (count = cnt__10StringListCFv(words), count < 8)) {
+                if ((accepted == 0) || (count = cnt__10StringListCFv(words), count < 8)) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
@@ -462,12 +466,13 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newText);
             } else if (eq(StringList_At(words, 0), (const signed char *)"INT")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&intName, StringList_At(words, 1));
-                valid = Script_CheckNewName(script, &intName);
+                accepted = Script_CheckNewName(script, &intName);
                 __dt__10UNI_STRINGFv(&intName, -1);
-                if (valid == 0) {
+                if (accepted == 0) {
                     __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
+                /* nine ints live in Pools itself, where the game reads and sets them */
                 newInt = 0;
                 if (eq(StringList_At(words, 1), (const signed char *)"int_sfx_volume")) {
                     newInt = &script->pools->sfxVolume;
@@ -493,9 +498,10 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                 __as__10UNI_STRINGFRC10UNI_STRING(&newInt->name, StringList_At(words, 1));
                 insert__12FakeIntTableFRC10UNI_STRINGRCi(&script->ints, StringList_At(words, 1), &newInt);
             } else {
+                /* IF and SET make nothing; the operator of a SET is looked at, but no error comes of it */
                 if (!(eq(StringList_At(words, 0), (const signed char *)"IF") && (count = cnt__10StringListCFv(words), count >= 4) &&
-                      (__ct__10UNI_STRINGFRC10UNI_STRING(&ifWord2, StringList_At(words, 2)), valid = ScriptWord_IsComparison(&ifWord2),
-                       __dt__10UNI_STRINGFv(&ifWord2, -1), valid != 0))) {
+                      (__ct__10UNI_STRINGFRC10UNI_STRING(&ifWord2, StringList_At(words, 2)), accepted = ScriptWord_IsComparison(&ifWord2),
+                       __dt__10UNI_STRINGFv(&ifWord2, -1), accepted != 0))) {
                     if (eq(StringList_At(words, 0), (const signed char *)"SET") && (count = cnt__10StringListCFv(words), count >= 3)) {
                         if (cnt__10StringListCFv(words) >= 5) {
                             if (!eq(StringList_At(words, 3), (const signed char *)D_8032327c[0]) &&
@@ -506,9 +512,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                         }
                     } else if (eq(StringList_At(words, 0), (const signed char *)"EMITTER")) {
                         __ct__10UNI_STRINGFRC10UNI_STRING(&emitterName, StringList_At(words, 1));
-                        valid = Script_CheckNewName(script, &emitterName);
+                        accepted = Script_CheckNewName(script, &emitterName);
                         __dt__10UNI_STRINGFv(&emitterName, -1);
-                        if (valid == 0) {
+                        if (accepted == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
@@ -517,9 +523,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
                         insert__11WidgetTableFRC10UNI_STRINGRCi(&script->widgets, StringList_At(words, 1), &newEmitter);
                     } else if (eq(StringList_At(words, 0), (const signed char *)"LINE")) {
                         __ct__10UNI_STRINGFRC10UNI_STRING(&lineName, StringList_At(words, 1));
-                        valid = Script_CheckNewName(script, &lineName);
+                        accepted = Script_CheckNewName(script, &lineName);
                         __dt__10UNI_STRINGFv(&lineName, -1);
-                        if (valid == 0) {
+                        if (accepted == 0) {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
@@ -531,8 +537,9 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
             }
             __dt__10UNI_STRINGFv(&text, -1);
         }
-        ScriptLineIterator_Next(&it);
+        ScriptLineIterator_Next(&lineIt);
     }
+    /* What every script has without naming it: the bools true and false and the texts of the save slots and scores. */
     __ct__10UNI_STRINGFPCc(&trueKey, "true");
     known = FakeBoolTable_Find(&script->bools, &trueKey);
     __dt__10UNI_STRINGFv(&trueKey, -1);
@@ -705,12 +712,13 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
     }
     script->lineBefore = 0;
     script->line = 0;
+    /* Second round: the ITEMS lines, now that all widgets are known. A list named in another list is copied into it. */
     ScriptLineList_Begin(&first2, &script->lines);
-    ScriptLineIterator_Copy(&it2, &first2);
-    while (ScriptLineList_End(&end2, &script->lines), it2.line != end2.line) {
+    ScriptLineIterator_Copy(&lineIt2, &first2);
+    while (ScriptLineList_End(&end2, &script->lines), lineIt2.line != end2.line) {
         script->lineBefore = script->line;
-        script->line = it2.line->number;
-        words = &it2.line->words;
+        script->line = lineIt2.line->number;
+        words = &lineIt2.line->words;
         __ct__10UNI_STRINGFPCc(&text2, "\r\n");
         for (i = 0; count = cnt__10StringListCFv(words), (unsigned short) i < count; i = i + 1) {
             __ct__10UNI_STRINGFPCc(&space2, " ");
@@ -757,7 +765,7 @@ extern "C" unsigned char Script_CreateObjects(Script *script)
             }
         }
         __dt__10UNI_STRINGFv(&text2, -1);
-        ScriptLineIterator_Next(&it2);
+        ScriptLineIterator_Next(&lineIt2);
     }
     return script->mainMenu != 0;
 }
