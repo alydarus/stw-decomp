@@ -1,4 +1,4 @@
-/* 800ce994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_ShowAllLines */
+/* 800ce994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_ShowAllLines; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "include/shared/limits.h"
 typedef unsigned char u8;
@@ -18,29 +18,30 @@ void TextManager_RemoveText(TextManager *, int, int);
 void Font_SetVerticalClip(float, float);
 int Font_PrintText(Font *, char *, V4 *, Extent *, int *, int, int, float, float);
 void Font_ResetVerticalClip(void);
-static inline void show(MessageLine *e) {
-    V4 v;
-    Extent p;
-    int w;
-    e->shown = 1;
-    if (e->handle != -1) {
-        TextManager_RemoveText(&D_80361bf8, e->handle, 0);
-        e->handle = -1;
+/* Draws one line again: cut to its box, moved up by its scroll. */
+static inline void show(MessageLine *line) {
+    V4 place;
+    Extent box;
+    int colour;
+    line->shown = 1;
+    if (line->handle != -1) {
+        TextManager_RemoveText(&D_80361bf8, line->handle, 0);
+        line->handle = -1;
     }
-    if (e->text && e->shown && !D_803a64dc.toggle_ui) {
-        float h;
-        float hk = 0.5f;
-        v.x = e->pos.x;
-        v.y = e->pos.y;
-        v.z = e->pos.z;
-        v.w = e->pos.w;
-        h = e->size * hk;
-        Font_SetVerticalClip(1.0f + (v.y - h), v.y + (float)e->box.height - h - 2.0f);
-        w = D_8035b330.text_colour;
-        p = e->box;
-        v.y -= e->scroll;
-        p.height = 0x1e0;
-        e->handle = Font_PrintText(D_80361bf8.font, e->text, &v, &p, &w, 0, 2, e->size, 0.0f);
+    if (line->text && line->shown && !D_803a64dc.toggle_ui) {
+        float half;
+        float oneHalf = 0.5f;
+        place.x = line->pos.x;
+        place.y = line->pos.y;
+        place.z = line->pos.z;
+        place.w = line->pos.w;
+        half = line->size * oneHalf;
+        Font_SetVerticalClip(1.0f + (place.y - half), place.y + (float)line->box.height - half - 2.0f);
+        colour = D_8035b330.text_colour;
+        box = line->box;
+        place.y -= line->scroll;
+        box.height = 0x1e0;
+        line->handle = Font_PrintText(D_80361bf8.font, line->text, &place, &box, &colour, 0, 2, line->size, 0.0f);
         Font_ResetVerticalClip();
     }
 }

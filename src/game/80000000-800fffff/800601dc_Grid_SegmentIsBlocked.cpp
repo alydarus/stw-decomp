@@ -1,4 +1,4 @@
-/* 800601dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Grid_SegmentIsBlocked */
+/* 800601dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Grid_SegmentIsBlocked; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -36,77 +36,77 @@ u8 GridWalk_Next(Walk *w, u32 *ix, u32 *iz);
 void ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(Walk *w, const V4 *p, const V4 *d, V4 *from, V4 *delta);
 u8 HullSet_SweepTestSkip2000(const Cell *c, const V4 *p, const V4 *d, int list, float r);
 }
-static inline void Clamp(float &v) {
-    if (v < 0.0f) v = 0.0f;
-    else if (v >= 640.0f) v = 639.999f;
+static inline void Clamp(float &value) {
+    if (value < 0.0f) value = 0.0f;
+    else if (value >= 640.0f) value = 639.999f;
 }
 /* world to grid coordinates */
-static inline void ToGrid(V4 &to, float px, float pz) {
+static inline void ToGrid(V4 &corner, float px, float pz) {
     float x = 320.0f + px;
     float z = 320.0f + pz;
-    to.x = x;
-    to.z = z;
-    Clamp(to.x);
-    Clamp(to.z);
+    corner.x = x;
+    corner.z = z;
+    Clamp(corner.x);
+    Clamp(corner.z);
 }
-static inline void SetRay(Walk &w, const V4 *p, const V4 *d) {
-    float z = p->z + d->z, x = p->x + d->x;
-    ToGrid(w.from, p->x, p->z);
-    ToGrid(w.to, x, z);
+static inline void SetRay(Walk &walk, const V4 *from, const V4 *way) {
+    float z = from->z + way->z, x = from->x + way->x;
+    ToGrid(walk.from, from->x, from->z);
+    ToGrid(walk.to, x, z);
 }
-static inline u8 SegmentMayHit(const Cell *c, const V4 *p, const V4 *d) {
-    const V4 *max = &c->max;
-    const V4 *min = &c->min;
-    if (p->y > max->y && p->y + d->y > max->y) return 0;
-    if (p->z > max->z && p->z + d->z > max->z) return 0;
-    if (p->x > max->x && p->x + d->x > max->x) return 0;
-    if (p->z < min->z && p->z + d->z < min->z) return 0;
-    if (p->x < min->x && p->x + d->x < min->x) return 0;
-    if (p->y < min->y && p->y + d->y < min->y) return 0;
+static inline u8 SegmentMayHit(const Cell *cell, const V4 *from, const V4 *way) {
+    const V4 *max = &cell->max;
+    const V4 *min = &cell->min;
+    if (from->y > max->y && from->y + way->y > max->y) return 0;
+    if (from->z > max->z && from->z + way->z > max->z) return 0;
+    if (from->x > max->x && from->x + way->x > max->x) return 0;
+    if (from->z < min->z && from->z + way->z < min->z) return 0;
+    if (from->x < min->x && from->x + way->x < min->x) return 0;
+    if (from->y < min->y && from->y + way->y < min->y) return 0;
     return 1;
 }
 struct Grid {
     Cell cells[40][40];
-    u8 Search(const V4 *p, const V4 *d, int list, int *steps, float r, Walk &w, V4 &from, V4 &delta, u32 &ix, u32 &iz,
-              int &n, u8 &ok, u8 &done, u8 steep) {
-        if (ok && HullSet_SweepTestSkip2000(&cells[ix][iz], p, d, list, r)) {
+    u8 Search(const V4 *from, const V4 *way, int list, int *steps, float r, Walk &walk, V4 &partFrom, V4 &partWay, u32 &cellX, u32 &cellZ,
+              int &looked, u8 &mayHit, u8 &done, u8 steep) {
+        if (mayHit && HullSet_SweepTestSkip2000(&cells[cellX][cellZ], from, way, list, r)) {
             if (steps) *steps = 1;
             return 1;
         }
         while (!done) {
-            n++;
-            done = GridWalk_Next(&w, &ix, &iz);
+            looked++;
+            done = GridWalk_Next(&walk, &cellX, &cellZ);
             if (steep) {
-                ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
-                ok = SegmentMayHit(&cells[ix][iz], &from, &delta);
+                ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(&walk, from, way, &partFrom, &partWay);
+                mayHit = SegmentMayHit(&cells[cellX][cellZ], &partFrom, &partWay);
             }
-            if (ok && HullSet_SweepTestSkip2000(&cells[ix][iz], p, d, list, r)) {
-                if (steps) *steps = n;
+            if (mayHit && HullSet_SweepTestSkip2000(&cells[cellX][cellZ], from, way, list, r)) {
+                if (steps) *steps = looked;
                 return 1;
             }
         }
-        if (steps) *steps = n;
+        if (steps) *steps = looked;
         return 0;
     }
 };
-extern "C" u8 Grid_SegmentIsBlocked(Grid *__restrict g, const V4 *p, const V4 *d, int list, int *steps, float r) {
-    Walk w;
-    V4 from;
-    V4 delta;
-    u32 ix, iz;
-    SetRay(w, p, d);
-    int n = 1;
-    u8 ok = 1;
+extern "C" u8 Grid_SegmentIsBlocked(Grid *__restrict grid, const V4 *from, const V4 *way, int list, int *steps, float r) {
+    Walk walk;
+    V4 partFrom;
+    V4 partWay;
+    u32 cellX, cellZ;
+    SetRay(walk, from, way);
+    int looked = 1;
+    u8 mayHit = 1;
     u8 steep = 0;
-    from = *p;
-    delta = *d;
-    float xz = d->x * d->x + d->z * d->z;
-    float yy = d->y * d->y;
-    if (xz < yy && yy + xz > 255.0f) steep = 1;
-    u8 done = GridWalk_Start(&w, &ix, &iz);
+    partFrom = *from;
+    partWay = *way;
+    float flatSquared = way->x * way->x + way->z * way->z;
+    float heightSquared = way->y * way->y;
+    if (flatSquared < heightSquared && heightSquared + flatSquared > 255.0f) steep = 1;
+    u8 done = GridWalk_Start(&walk, &cellX, &cellZ);
     if (steep) {
-        ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
-        ok = SegmentMayHit(&g->cells[ix][iz], &from, &delta);
+        ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(&walk, from, way, &partFrom, &partWay);
+        mayHit = SegmentMayHit(&grid->cells[cellX][cellZ], &partFrom, &partWay);
     }
-    return g->Search(p, d, list, steps, r, w, from, delta, ix, iz, n, ok, done, steep);
+    return grid->Search(from, way, list, steps, r, walk, partFrom, partWay, cellX, cellZ, looked, mayHit, done, steep);
 }

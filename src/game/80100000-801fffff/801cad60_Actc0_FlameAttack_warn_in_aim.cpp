@@ -77,82 +77,82 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-static inline N *curn(Character *e) {
-    Skeleton *y = e->anim.skeleton;
-    N *b = ((N *)e->anim.bone_matrices);
-    u8 i;
-    if (!y) i = 0;
+static inline N *curn(Character *unit) {
+    Skeleton *skeleton = unit->anim.skeleton;
+    N *bones = ((N *)unit->anim.bone_matrices);
+    u8 index;
+    if (!skeleton) index = 0;
     else {
-        i = y->bone_map9;
-        if (i >= y->bone_count) i = y->bone_map;
+        index = skeleton->bone_map9;
+        if (index >= skeleton->bone_count) index = skeleton->bone_map;
     }
-    return &b[(signed char)i];
+    return &bones[(signed char)index];
 }
-static inline f32 Sinf(f32 a) { return (f32)cos(a); }
-static inline f32 Cosf(f32 a) { return (f32)sin(a); }
-static inline V4 RotV(const V4 &v, f32 a) { f32 s = Sinf(a); f32 c = Cosf(a); return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s); }
-static inline void Muzzle(Character *me, V4 &p) {
-    N *n = curn(me);
-    p.x = n->x;
-    p.y = n->y;
-    p.z = n->z;
+static inline f32 Sinf(f32 angle) { return (f32)cos(angle); }
+static inline f32 Cosf(f32 angle) { return (f32)sin(angle); }
+static inline V4 RotV(const V4 &toUnit, f32 angle) { f32 cosine = Sinf(angle); f32 sine = Cosf(angle); return V4(toUnit.x * cosine + toUnit.z * sine, toUnit.y, toUnit.x * -sine + toUnit.z * cosine); }
+static inline void Muzzle(Character *owner, V4 &muzzle) {
+    N *bone = curn(owner);
+    muzzle.x = bone->x;
+    muzzle.y = bone->y;
+    muzzle.z = bone->z;
     static f32 off = -0.25f;
-    V4 o1(0.0f, 0.0f, off);
-    V4 o2 = RotV(o1, me->yaw);
-    p.x += o2.x;
-    p.y += o2.y;
-    p.z += o2.z;
+    V4 offset(0.0f, 0.0f, off);
+    V4 turned = RotV(offset, owner->yaw);
+    muzzle.x += turned.x;
+    muzzle.y += turned.y;
+    muzzle.z += turned.z;
 }
 typedef unsigned int u32;
 
 static inline u32 hostile(int team, int other) { return (1 << team) & D_8038ca98[(u8)other]; }
-static inline void Nrm(V4 &v, f32 l) { f32 s = 1.0f / l; v.x *= s; v.y *= s; v.z *= s; }
-void Actc0_FlameAttack_warn_in_aim(O *o) {
-    Character *t = o->target;
-    if (t) {
-        V4 d(t->pos.x - o->base.owner->pos.x, t->pos.y - o->base.owner->pos.y, t->pos.z - o->base.owner->pos.z);
-        f32 len = My_sqrtf(d.len2());
-        Nrm(d, len);
-        V4 q;
-        Cell *list[9];
-        CombatManager *cc;
-        u8 i, cnt;
-        V4 p;
-        Muzzle(o->base.owner, p);
+static inline void Nrm(V4 &toUnit, f32 length) { f32 cosine = 1.0f / length; toUnit.x *= cosine; toUnit.y *= cosine; toUnit.z *= cosine; }
+void Actc0_FlameAttack_warn_in_aim(O *attack) {
+    Character *target = attack->target;
+    if (target) {
+        V4 aim(target->pos.x - attack->base.owner->pos.x, target->pos.y - attack->base.owner->pos.y, target->pos.z - attack->base.owner->pos.z);
+        f32 distance = My_sqrtf(aim.len2());
+        Nrm(aim, distance);
+        V4 middle;
+        Cell *cells[9];
+        CombatManager *manager;
+        u8 index, cellCount;
+        V4 muzzle;
+        Muzzle(attack->base.owner, muzzle);
         {
-            f32 dist = 4.5f;
-            f32 mx = d.x * dist;
-            f32 my = d.y * dist;
-            f32 mz = d.z * dist;
-            q.x = p.x + mx;
-            q.y = p.y + my;
-            q.z = p.z + mz;
+            f32 ahead = 4.5f;
+            f32 aheadX = aim.x * ahead;
+            f32 aheadY = aim.y * ahead;
+            f32 aheadZ = aim.z * ahead;
+            middle.x = muzzle.x + aheadX;
+            middle.y = muzzle.y + aheadY;
+            middle.z = muzzle.z + aheadZ;
         }
-        Grid_GetCellsInRadius(sda_m7538, &q, 5.5f, list, 9, &cnt);
-        for (i = 0; i < cnt; i++) {
-            Character *e;
-            for (e = list[i]->first; e != 0; e = e->link.next) {
-                if (e != o->base.owner && !e->flags233.b1) {
-                    V4 v(e->pos.x - p.x, e->pos.y - p.y, e->pos.z - p.z);
-                    f32 r = o->reach;
-                    f32 d2 = v.len2();
-                    if ((!(r > 0.0f) || !(d2 > r * r)) && d2 < 81.0f) {
-                        f32 l = My_sqrtf(d2);
-                        cc = e->combat_mgr;
-                        Nrm(v, l);
-                        f32 dot = v.x * d.x + v.z * d.z;
-                        if (cc && !hostile(e->alliance_group, ((const E *)o->base.owner)->Team())) {
-                            if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
-                                if (cc->active && ((void *)cc->owner->power) == 0) {
-                                    u8 b = 0;
-                                    if (sda_m7068[1] || sda_m7068[0]) b = 1;
-                                    if (!b) {
-                                        SteeringHelper_look_at(cc->steering, o->base.owner, 0.2f);
-                                        TargetModule_suspend(((void *)cc->navigator));
+        Grid_GetCellsInRadius(sda_m7538, &middle, 5.5f, cells, 9, &cellCount);
+        for (index = 0; index < cellCount; index++) {
+            Character *unit;
+            for (unit = cells[index]->first; unit != 0; unit = unit->link.next) {
+                if (unit != attack->base.owner && !unit->flags233.b1) {
+                    V4 toUnit(unit->pos.x - muzzle.x, unit->pos.y - muzzle.y, unit->pos.z - muzzle.z);
+                    f32 reach = attack->reach;
+                    f32 squared = toUnit.len2();
+                    if ((!(reach > 0.0f) || !(squared > reach * reach)) && squared < 81.0f) {
+                        f32 length = My_sqrtf(squared);
+                        manager = unit->combat_mgr;
+                        Nrm(toUnit, length);
+                        f32 dot = toUnit.x * aim.x + toUnit.z * aim.z;
+                        if (manager && !hostile(unit->alliance_group, ((const E *)attack->base.owner)->Team())) {
+                            if (dot > 0.8f || (squared < 4.0f && dot > 0.0f)) {
+                                if (manager->active && ((void *)manager->owner->power) == 0) {
+                                    u8 bones = 0;
+                                    if (sda_m7068[1] || sda_m7068[0]) bones = 1;
+                                    if (!bones) {
+                                        SteeringHelper_look_at(manager->steering, attack->base.owner, 0.2f);
+                                        TargetModule_suspend(((void *)manager->navigator));
                                     }
                                 }
-                            } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                                cc->steering->flags65.f = 1;
+                            } else if (dot > 0.65f || (squared < 16.0f && dot > 0.0f)) {
+                                manager->steering->flags65.f = 1;
                             }
                         }
                     }

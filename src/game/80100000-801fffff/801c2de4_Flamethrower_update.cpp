@@ -222,165 +222,167 @@ static inline void setPos(Mesh *m, f32 x, f32 y, f32 z) {
 static inline void setUV(Mesh *m, const u32 *uv) { *(f32 *) &m->b->v[m->idx].c = *(const f32 *) uv; }
 static inline void setFlag(Mesh *m, u8 f) { m->b->flags()[m->idx] = f; }
 static inline u32 *uvs(Mesh *m) { return &((u32 *)m->b->frame)[m->idx]; }
-static inline Vtx *at(Buf *b, int i) { Vtx *v = b->v; v += i; return v; }
-static inline void age(Mesh *m, P *p, u32 i, u32 *uv) {
-  f32 t = (f32) p->left / (f32) p->life;    /* life left, 1 -> 0 */
-  FlamethrowerParticle_apply_lift(p);
-  Fade(m, p, t);
-  *uv = FlamethrowerParticle_size(p, i, t);
+static inline Vtx *at(Buf *page, int index) { Vtx *place = page->v; place += index; return place; }
+static inline void age(Mesh *sprite, P *particle, u32 index, u32 *size) {
+  f32 lifeLeft = (f32) particle->left / (f32) particle->life;    /* life left, 1 -> 0 */
+  FlamethrowerParticle_apply_lift(particle);
+  Fade(sprite, particle, lifeLeft);
+  *size = FlamethrowerParticle_size(particle, index, lifeLeft);
 }
 /* one tick of a living particle: fade, then kill it once its packed size is past the limit */
-static inline void live(Obj *o, Mesh *m, P *p, u32 i, u32 *uv) {
-  age(m, p, i, uv);
-  if ((i & 1) && (*uv & 0xffff) > p->end_size) {
-    m->b->v[m->idx].c = -1;
-    o->alive--;
-  } else if ((i & 2) && (*uv & 0xffff) > p->size + ((p->end_size - p->size) >> 1)) {
-    m->b->v[m->idx].c = -1;
-    o->alive--;
+static inline void live(Obj *thrower, Mesh *sprite, P *particle, u32 index, u32 *size) {
+  age(sprite, particle, index, size);
+  if ((index & 1) && (*size & 0xffff) > particle->end_size) {
+    sprite->b->v[sprite->idx].c = -1;
+    thrower->alive--;
+  } else if ((index & 2) && (*size & 0xffff) > particle->size + ((particle->end_size - particle->size) >> 1)) {
+    sprite->b->v[sprite->idx].c = -1;
+    thrower->alive--;
   } else {
-    *(f32 *) &m->b->v[m->idx].c = *(f32 *) uv;
+    *(f32 *) &sprite->b->v[sprite->idx].c = *(f32 *) size;
   }
 }
-/* spark trail emitter update (same shape as 8027b080): moves the 80 live particles, ages them
-   (colour fades 80 80 80 -> 40 1c 58 over the life), then spawns new ones along the path the owner
-   bone moved since the last spawn. Returns true while any particle is alive. */
-u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
+/* One step of a flamethrower (same shape as 8027b080): moves its up to 80 particles and, with countFrame, ages them (the colour goes from 80 80 80 to
+   40 1c 58 over the life). Then, unless it is stopped, it makes new ones along the way the weapon has moved since the last one. Returns true while
+   any particle is alive. */
+u8 Flamethrower_update(Obj *thrower, u8 countFrame, f32 dt)
 {
-  V4 pos[4];    /* fn_8005ab0c / fn_8005ab3c output (0x40 bytes) */
-  V4 n;
-  V4 d;
-  Mesh *m;
-  Vtx *v;
-  P *p;
-  int left = o->alive;
-  u32 i;
-  Character *own;
-  for (i = 0; i < 0x50 && left != 0; i++)
+  V4 points[4];    /* of the weapon, in the world; only the first is used */
+  V4 unitWay;
+  V4 way;
+  Mesh *sprite;
+  Vtx *place;
+  P *particle;
+  int left = thrower->alive;
+  u32 index;
+  Character *owner;
+  for (index = 0; index < 0x50 && left != 0; index++)
   {
-    m = o->particles[i];
-    v = &m->b->v[m->idx];
-    if (v->c != -1)
+    sprite = thrower->particles[index];
+    place = &sprite->b->v[sprite->idx];
+    if (place->c != -1)
     {
-      u32 res1;
+      u32 size;
       left--;
-      p = parts(o) + i;
-      moveBy(v, p->vx * dt, p->vy * dt, p->vz * dt);
-      if (flag)
+      particle = parts(thrower) + index;
+      moveBy(place, particle->vx * dt, particle->vy * dt, particle->vz * dt);
+      if (countFrame)
       {
-        if (--p->left <= 0)
+        if (--particle->left <= 0)
         {
-          m->b->v[m->idx].c = -1;
-          o->alive--;
+          sprite->b->v[sprite->idx].c = -1;
+          thrower->alive--;
         }
         else
         {
-          live(o, m, p, i, &res1);
+          live(thrower, sprite, particle, index, &size);
         }
       }
     }
   }
-  if (o->stopped == 0)
+  if (thrower->stopped == 0)
   {
-    own = o->owner;
-    AnimClip *e = own->anim.skeleton->anim_data[own->anim.clip_id];
+    owner = thrower->owner;
+    AnimClip *clip = owner->anim.skeleton->anim_data[owner->anim.clip_id];
     int bone;
     V3 cur;
     V3 step;
-    int cnt;
-    Mesh *m;
+    int count;
+    Mesh *sprite;
     int j;
-    if (!(e->meta.impact.type == 1))
+    if (!(clip->meta.impact.type == 1))
       bone = 0x3c;
     else
-      bone = e->meta.impact.weapon;
+      bone = clip->meta.impact.weapon;
     if (bone == 0x3c)
-      WeaponVolume_world_points_single(&own->weapon_kind, &pos[0], GetBone(own, own->weapon_kind));
+      WeaponVolume_world_points_single(&owner->weapon_kind, &points[0], GetBone(owner, owner->weapon_kind));
     else
-      WeaponVolume_world_points(&own->weapon_kind, bone, &pos[0], GetBone(own, bone));
-    cnt = 1;
+      WeaponVolume_world_points(&owner->weapon_kind, bone, &points[0], GetBone(owner, bone));
+    count = 1;
     V3 start;
-    start.x = pos[0].x;
-    start.y = pos[0].y;
-    start.z = pos[0].z;
+    start.x = points[0].x;
+    start.y = points[0].y;
+    start.z = points[0].z;
     cur = start;
-    if (o->last != -1)
+    if (thrower->last != -1)
     {
-      /* fill the gap since the last spawn with particles every k units */
-      Mesh *m = o->particles[o->last];
-      Vtx *v = at(m->b, m->idx);
-      V4 *dp = &d, *np = &n;
-      V4 dl(cur.x - v->x, cur.y - v->y, cur.z - v->z);
-      f32 k = 0.0075f * (f32) o->size;
-      *dp = dl;    /* ORIGINAL READS UNSET VALUE: dl.w (stfs f22 at 0x801c3348, f22 never written) (fix for PC port) */
-      unit(dp);
-      *np = *dp;
-      step = *np * k;
-      cnt = 1 + Round(My_sqrtf(dl.x * dl.x + dl.y * dl.y + dl.z * dl.z) / k);
-      cur.x = v->x - step.x;
-      cur.y = v->y - step.y;
-      cur.z = v->z - step.z;
+      /* fill the gap since the last one: a particle every 0.0075 times its size */
+      Mesh *sprite = thrower->particles[thrower->last];
+      Vtx *place = at(sprite->b, sprite->idx);
+      V4 *wayStore = &way, *unitStore = &unitWay;
+      V4 sinceLast(cur.x - place->x, cur.y - place->y, cur.z - place->z);
+      f32 spacing = 0.0075f * (f32) thrower->size;
+      *wayStore = sinceLast;    /* ORIGINAL READS UNSET VALUE: dl.w (stfs f22 at 0x801c3348, f22 never written) (fix for PC port) */
+      unit(wayStore);
+      *unitStore = *wayStore;
+      step = *unitStore * spacing;
+      count = 1 + Round(My_sqrtf(sinceLast.x * sinceLast.x + sinceLast.y * sinceLast.y + sinceLast.z * sinceLast.z) / spacing);
+      cur.x = place->x - step.x;
+      cur.y = place->y - step.y;
+      cur.z = place->z - step.z;
     }
-    for (j = 0; j < cnt; j++)
+    for (j = 0; j < count; j++)
     {
-      u32 r = Rng_range(&sda13_m6630, 0, 0xff);    /* bit 1: larger flash */
-      m = o->particles[o->next];
-      u32 flg;
+      u32 random = Rng_range(&sda13_m6630, 0, 0xff);    /* bit 1 picks the picture: 0 or 2 */
+      sprite = thrower->particles[thrower->next];
+      u32 frame;
       f32 fade;
-      f32 ang;
-      f32 base;
-      P *q0;
+      f32 angle;
+      f32 heading;
+      P *made;
       s16 life;
-      P *q;
-      if (m->b->v[m->idx].c == -1)
-        o->alive++;
-      flg = r & 2;
-      u8 c[4] = {0x80, 0x64, 0x64, 0x64};
-      u32 res2;
-      if (o->next & 1)
+      P *sized;
+      if (sprite->b->v[sprite->idx].c == -1)
+        thrower->alive++;
+      frame = random & 2;
+      u8 colour[4] = {0x80, 0x64, 0x64, 0x64};
+      u32 startSize;
+      /* three of four are weaker: every odd one is half as bright, every second even one half as blue and opaque */
+      if (thrower->next & 1)
       {
-        c[0] >>= 1;
-        c[1] >>= 1;
-        c[2] >>= 1;
-        c[3] >>= 1;
+        colour[0] >>= 1;
+        colour[1] >>= 1;
+        colour[2] >>= 1;
+        colour[3] >>= 1;
       }
-      else if (o->next & 2)
+      else if (thrower->next & 2)
       {
-        c[3] >>= 1;
-        c[2] >>= 1;
+        colour[3] >>= 1;
+        colour[2] >>= 1;
       }
-      life = (int)(Scaled(o->life, 1.0f) * Range(0.75f, 0.25f));
-      if (o->next & 3)
+      life = (int)(Scaled(thrower->life, 1.0f) * Range(0.75f, 0.25f));
+      if (thrower->next & 3)
         life >>= 1;
-      fade = -(f32) c[3] / (f32) (life >> 1);
-      q0 = parts(o) + o->next;
-      V4 dir(0.0f, Rng_float(&sda13_m6630), o->speed);
-      base = own->yaw;
-      ang = Wrap(base + (0.18849556f * Rng_float(&sda13_m6630) + -0.09424778f));
-      V3 vel = rotY(dir, ang);
-      q = parts(o) + o->next;
-      q0->vx = vel.x;
-      q0->vy = vel.y;
-      q0->vz = vel.z;
-      q0->life = life;
-      q0->left = life;
-      q0->fade = fade;
-      q0->remainder = 0.0f;
-      q0->drag = o->drag;
-      { u16 ds = o->end_size; q0->size = o->size; q0->end_size = ds; }
-      res2 = FlamethrowerParticle_size(q, o->next, 1.0f);
-      setCol(m, c);
-      setPos(m, cur.x, cur.y, cur.z);
-      setUV(m, &res2);
-      setFlag(m, 0);
-      SpriteSheet_GetFrameRect(o->sheet, flg, uvs(m));
-      o->last = o->next;
-      if (++o->next >= 0x50)
-        o->next = 0;
+      fade = -(f32) colour[3] / (f32) (life >> 1);
+      made = parts(thrower) + thrower->next;
+      /* forward at the speed of the thrower, up to 1 upward, and up to 5.4 degrees to either side of where the owner looks */
+      V4 dir(0.0f, Rng_float(&sda13_m6630), thrower->speed);
+      heading = owner->yaw;
+      angle = Wrap(heading + (0.18849556f * Rng_float(&sda13_m6630) + -0.09424778f));
+      V3 vel = rotY(dir, angle);
+      sized = parts(thrower) + thrower->next;
+      made->vx = vel.x;
+      made->vy = vel.y;
+      made->vz = vel.z;
+      made->life = life;
+      made->left = life;
+      made->fade = fade;
+      made->remainder = 0.0f;
+      made->drag = thrower->drag;
+      { u16 endSize = thrower->end_size; made->size = thrower->size; made->end_size = endSize; }
+      startSize = FlamethrowerParticle_size(sized, thrower->next, 1.0f);
+      setCol(sprite, colour);
+      setPos(sprite, cur.x, cur.y, cur.z);
+      setUV(sprite, &startSize);
+      setFlag(sprite, 0);
+      SpriteSheet_GetFrameRect(thrower->sheet, frame, uvs(sprite));
+      thrower->last = thrower->next;
+      if (++thrower->next >= 0x50)
+        thrower->next = 0;
       cur.x += step.x;
       cur.y = cur.y + step.y;
       cur.z += step.z;
     }
   }
-  return o->alive != 0;
+  return thrower->alive != 0;
 }

@@ -1,4 +1,4 @@
-/* 801797d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Pickup_update_parts */
+/* 801797d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Pickup_update_parts; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
@@ -85,108 +85,114 @@ extern void SpriteEffectsManager_RemoveEffect(void *, int *);
 extern void SpriteEffectsManager_StartPickupTrail(void *, int);
 extern void SpriteEffectsManager_StopPickupTrail(void *, int);
 }
-static inline M44 *getm(Character *q) {
-    if (!q->anim.skeleton) return &D_803c5e9c;
-    return &q->anim.bone_matrices[q->anim.skeleton->Map()];
+static inline M44 *getm(Character *character) {
+    if (!character->anim.skeleton) return &D_803c5e9c;
+    return &character->anim.bone_matrices[character->anim.skeleton->Map()];
 }
-static inline f32 Abs(f32 &a) { return fabsf_ptr(&a); }
-static inline u32 Bit(int n) { return 1 << n; }
-static inline void mark(O *o, int i, u32 b) {
-    Character *t = o->taker;
-    if (t) t->flags23b.b6 = 1;
-    if (!(o->attracted & b))
-        SpriteEffectsManager_StartPickupTrail(sda_m6a54, o->effect[i]);
-    o->attracted |= b;
+static inline f32 Abs(f32 &value) { return fabsf_ptr(&value); }
+static inline u32 Bit(int outward) { return 1 << outward; }
+/* piece i is drawn to the character from now on, with a trail */
+static inline void mark(O *pickup, int i, u32 bit) {
+    Character *taker = pickup->taker;
+    if (taker) taker->flags23b.b6 = 1;
+    if (!(pickup->attracted & bit))
+        SpriteEffectsManager_StartPickupTrail(sda_m6a54, pickup->effect[i]);
+    pickup->attracted |= bit;
 }
-static inline void Stop(O *o, u32 i) { int *w = o->effect; SpriteEffectsManager_RemoveEffect(sda_m6a54, w + i); o->parts &= ~(1 << i); }
-static inline bool StopAll(O *o, bool keep) {
+static inline void Stop(O *pickup, u32 i) { int *effects = pickup->effect; SpriteEffectsManager_RemoveEffect(sda_m6a54, effects + i); pickup->parts &= ~(1 << i); }
+/* takes away all pieces, or with keep only those that are not on their way to the character. True if none is left. */
+static inline bool StopAll(O *pickup, bool keep) {
     for (u32 i = 0; i < 3; i++) {
-        u32 b = 1 << i;
-        if ((o->parts & b) && (!keep || !(o->attracted & b))) Stop(o, i);
+        u32 bit = 1 << i;
+        if ((pickup->parts & bit) && (!keep || !(pickup->attracted & bit))) Stop(pickup, i);
     }
-    if (!o->parts) Entity_set_enabled(o, 0);
-    return o->parts == 0;
+    if (!pickup->parts) Entity_set_enabled(pickup, 0);
+    return pickup->parts == 0;
 }
-extern "C" void Pickup_update_parts(O *o) {
+/* One frame of the up to three pieces of a pickup. They swing round their origin until the character is within 3 units in all three directions (or its
+   busy() says no); from then on they fly to it, faster the longer it takes, and count as taken within 1 unit. Pieces that were thrown out (launched) only
+   slow down; once all are slow, the place of the first becomes the origin. */
+extern "C" void Pickup_update_parts(O *pickup) {
     u32 i;
-    V4 d, tgt, c, dir, n;
-    if (!o->parts) Pickup_start_effects(o);
-    if (o->life_time && (float)o->age > (float)o->life_time * sda_m8000) {
-        if (StopAll(o, true)) return;
+    V4 apart, wanted, velocity, directionStore, outward;
+    if (!pickup->parts) Pickup_start_effects(pickup);
+    if (pickup->life_time && (float)pickup->age > (float)pickup->life_time * sda_m8000) {
+        if (StopAll(pickup, true)) return;
     }
     for (i = 0; i < 3; i++) {
-        if (o->parts & (1 << i)) {
-            M44 *m = getm(o->taker);
-            V4 diff(m->m[0][3] - o->Pos(i).x, m->m[1][3] - o->Pos(i).y, m->m[2][3] - o->Pos(i).z);
-            d = diff;
-            d.x = Abs(d.x);
-            d.y = Abs(d.y);
-            d.z = Abs(d.z);
-            u32 b = Bit(i);
-            if (o->attracted & b) {
-                o->attract_time[i] += D_80360434[1];
-                f32 spd = o->attract_time[i];
-                n = diff;
-                V4 *pdir = &dir;
-                *pdir = n.Normalise();
-                tgt = *pdir * spd;
-                c = o->vel[i];
-                f32 t, a, step;
-                step = sda_m8000 * (0.0002f * o->attract_time[i]);
-                int k;
-                for (k = 0; k < 3; k++) {
-                    f32 *pc = &c[k];
-                    f32 *pt = &tgt[k];
-                    a = *pc;
-                    t = *pt;
-                    if (a > t) {
-                        if (step <= a - t) *pc = a - step;
-                        else *pc = t;
+        if (pickup->parts & (1 << i)) {
+            M44 *bone = getm(pickup->taker);
+            V4 diff(bone->m[0][3] - pickup->Pos(i).x, bone->m[1][3] - pickup->Pos(i).y, bone->m[2][3] - pickup->Pos(i).z);
+            apart = diff;
+            apart.x = Abs(apart.x);
+            apart.y = Abs(apart.y);
+            apart.z = Abs(apart.z);
+            u32 bit = Bit(i);
+            if (pickup->attracted & bit) {
+                pickup->attract_time[i] += D_80360434[1];
+                /* the speed grows with the time; each part of the velocity moves toward the wanted one by at most one step */
+                f32 speed = pickup->attract_time[i];
+                outward = diff;
+                V4 *direction = &directionStore;
+                *direction = outward.Normalise();
+                wanted = *direction * speed;
+                velocity = pickup->vel[i];
+                f32 goal, value, step;
+                step = sda_m8000 * (0.0002f * pickup->attract_time[i]);
+                int axis;
+                for (axis = 0; axis < 3; axis++) {
+                    f32 *current = &velocity[axis];
+                    f32 *aim = &wanted[axis];
+                    value = *current;
+                    goal = *aim;
+                    if (value > goal) {
+                        if (step <= value - goal) *current = value - step;
+                        else *current = goal;
                     } else {
-                        if (step <= t - a) *pc = a + step;
-                        else *pc = t;
+                        if (step <= goal - value) *current = value + step;
+                        else *current = goal;
                     }
                 }
-                o->vel[i] = c;
-                if (!o->launched && d.x < 1.0f && d.y < 1.0f && d.z < 1.0f) {
-                    o->hit(o->taker);
-                    Stop(o, i);
-                    if (!o->parts) {
-                        Entity_set_enabled(o, 0);
+                pickup->vel[i] = velocity;
+                if (!pickup->launched && apart.x < 1.0f && apart.y < 1.0f && apart.z < 1.0f) {
+                    pickup->hit(pickup->taker);
+                    Stop(pickup, i);
+                    if (!pickup->parts) {
+                        Entity_set_enabled(pickup, 0);
                         break;
                     }
                 }
-            } else if (!o->launched) {
-                if (d.x < 3.0f && d.y < 3.0f && d.z < 3.0f) mark(o, i, b);
-                else if (!((CharacterCalls *)o->taker)->busy()) mark(o, i, b);
-                V4 at = o->origin;
-                V4 me = o->Pos(i);
+            } else if (!pickup->launched) {
+                if (apart.x < 3.0f && apart.y < 3.0f && apart.z < 3.0f) mark(pickup, i, bit);
+                else if (!((CharacterCalls *)pickup->taker)->busy()) mark(pickup, i, bit);
+                V4 origin = pickup->origin;
+                V4 place = pickup->Pos(i);
                 V4 kick;
-                if (me.x > at.x) kick.x = -0.0002f;
+                if (place.x > origin.x) kick.x = -0.0002f;
                 else kick.x = 0.0002f;
-                if (me.y > at.y) kick.y = -0.0002f;
+                if (place.y > origin.y) kick.y = -0.0002f;
                 else kick.y = 0.0002f;
-                if (me.z > at.z) kick.z = -0.0002f;
+                if (place.z > origin.z) kick.z = -0.0002f;
                 else kick.z = 0.0002f;
-                o->vel[i] += kick;
+                pickup->vel[i] += kick;
             }
         }
-        o->pos[i] += o->vel[i];
+        pickup->pos[i] += pickup->vel[i];
     }
-    if (o->launched) {
-        u8 any = 0;
+    if (pickup->launched) {
+        u8 moving = 0;
         int j;
         for (j = 0; j < 3; j++) {
-            o->vel[j] *= sda_m7dec;
-            f32 k = 2.0f * sda_m7528;
-            if (o->vel[j].Len() >= k) any = 1;
+            pickup->vel[j] *= sda_m7dec;
+            f32 slow = 2.0f * sda_m7528;    /* 2 units a second */
+            if (pickup->vel[j].Len() >= slow) moving = 1;
         }
-        if (!any) {
-            o->launched = 0;
-            o->origin = o->pos[0];
-            u32 n;
-            for (n = 0; n < 3; n++) {
-                if (o->effect[n] != -1) SpriteEffectsManager_StopPickupTrail(sda_m6a54, o->effect[n]);
+        if (!moving) {
+            pickup->launched = 0;
+            pickup->origin = pickup->pos[0];
+            u32 outward;
+            for (outward = 0; outward < 3; outward++) {
+                if (pickup->effect[outward] != -1) SpriteEffectsManager_StopPickupTrail(sda_m6a54, pickup->effect[outward]);
             }
         }
     }

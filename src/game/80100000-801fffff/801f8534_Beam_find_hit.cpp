@@ -1,4 +1,4 @@
-/* 801f8534 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Beam_find_hit */
+/* 801f8534 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Beam_find_hit; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -49,44 +49,44 @@ extern Grid *sda_m7538;
 u8 Beam_hits_unit(void *, Character *, const V4 *, const V4 *);
 void Beam_find_hit(V4 *out, void *a, V4 *p, V4 *q, Character **hit);
 }
-static inline void Clamp(f32 &v, f32 lo, f32 hi) {
-    if (v < lo) v = lo;
-    else if (v > hi) v = hi;
+static inline void Clamp(f32 &value, f32 least, f32 most) {
+    if (value < least) value = least;
+    else if (value > most) value = most;
 }
-void Beam_find_hit(V4 *out, void *a, V4 *p, V4 *q, Character **hit) {
+void Beam_find_hit(V4 *out, void *beam, V4 *from, V4 *to, Character **hit) {
     *hit = 0;
-    V4 d(q->x - p->x, q->y - p->y, q->z - p->z);
-    d.Normalize();
-    V4 at = *p;
-    V4 end = *q;
-    f32 hi = 318.0f;
-    f32 lo = -hi;
-    Clamp(end.x, lo, hi);
-    Clamp(end.z, lo, hi);
-    u32 px = -1;
-    u32 pz = -1;
-    u32 ex = (u32)(int)(320.0f + end.x) >> 4;
-    u32 ez = (u32)(int)(320.0f + end.z) >> 4;
-    u32 cx, cz;
+    V4 direction(to->x - from->x, to->y - from->y, to->z - from->z);
+    direction.Normalize();
+    V4 at = *from;
+    V4 end = *to;
+    f32 most = 318.0f;
+    f32 least = -most;
+    Clamp(end.x, least, most);
+    Clamp(end.z, least, most);
+    u32 lastX = -1;
+    u32 lastZ = -1;
+    u32 endX = (u32)(int)(320.0f + end.x) >> 4;
+    u32 endZ = (u32)(int)(320.0f + end.z) >> 4;
+    u32 cellX, cellZ;
     do {
-        at += d;
-        f32 fx = 320.0f + at.x;
-        f32 fz = 320.0f + at.z;
-        cx = (u32)(int)fx >> 4;
-        cz = (u32)(int)fz >> 4;
-        if (cx != px || cz != pz) {
-            for (Character *o = sda_m7538->c[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4].head; o; o = o->link.next) {
-                if (Beam_hits_unit(a, o, p, q)) {
-                    *hit = o;
-                    const M44 &m = ((const CharacterFns *)o)->BoneMatrix(0);
-                    out->Set(m.m[0][3], m.m[1][3], m.m[2][3]);
+        at += direction;
+        f32 gridX = 320.0f + at.x;
+        f32 gridZ = 320.0f + at.z;
+        cellX = (u32)(int)gridX >> 4;
+        cellZ = (u32)(int)gridZ >> 4;
+        if (cellX != lastX || cellZ != lastZ) {
+            for (Character *unit = sda_m7538->c[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4].head; unit; unit = unit->link.next) {
+                if (Beam_hits_unit(beam, unit, from, to)) {
+                    *hit = unit;
+                    const M44 &bone = ((const CharacterFns *)unit)->BoneMatrix(0);
+                    out->Set(bone.m[0][3], bone.m[1][3], bone.m[2][3]);
                     return;
                 }
             }
-            px = cx;
-            pz = cz;
+            lastX = cellX;
+            lastZ = cellZ;
         }
-    } while (cx != ex && cz != ez);
+    } while (cellX != endX && cellZ != endZ);
     *out = end;
 }
 

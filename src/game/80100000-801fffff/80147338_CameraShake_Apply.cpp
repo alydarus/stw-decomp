@@ -1,4 +1,4 @@
-/* CameraShake_Apply @ 80147338  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; starting draft: upstream context best clean draft)
+/* CameraShake_Apply @ 80147338  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; starting draft: upstream context best clean draft); polished by alydarus (AI-generated: Claude Opus 5.6)
    The Xbox counterpart 0x29ba0 calls the interpolator four times. Its vector difference, normalization,
    scale and addition operate on xyz. The position parameter of CameraShake_Step is a three-float prefix.
    The signed table remainder assumes a nonnegative phase. CameraShake_StartPreset initializes remaining time
@@ -26,30 +26,34 @@ extern "C" {
 extern u8 sda_m7068[2];
 extern T0 D_80360434;
 extern f32 D_803d6824[];
-f32 CameraShake_Step(T *t, f32 dt, V3 *pos);
+f32 CameraShake_Step(T *phase, f32 dt, V3 *pos);
 }
 
 static inline bool sda_m7068_any() { return sda_m7068[1] || sda_m7068[0]; }
 
-static inline f32 x29000(f32 x)
+/* value of the 256-entry table at a place between two entries */
+static inline f32 TableAt(f32 position)
 {
-    int a = (int)x % 256;
-    f32 f = x - (int)x;
-    int b = (a + 1) % 256;
-    return f * (D_803d6824[b] - D_803d6824[a]) + D_803d6824[a];
+    int eye = (int)position % 256;
+    f32 part = position - (int)position;
+    int focus = (eye + 1) % 256;
+    return part * (D_803d6824[focus] - D_803d6824[eye]) + D_803d6824[eye];
 }
 
-extern "C" void CameraShake_Apply(S *s, V4_80147338 *a, V4_80147338 *b)
+/* Shakes the camera: moves both the eye and the point it looks at by the same offset, taken from four places a quarter of the table apart. Up and down
+   it is ten times as strong as along x and z. The eye alone also moves toward the focus or away from it. x10 is the time left, x14 the duration and
+   x30 the entries passed each second (the names in CameraShake_Step). */
+extern "C" void CameraShake_Apply(S *camera, V4_80147338 *eye, V4_80147338 *focus)
 {
     if (sda_m7068_any()) return;
-    f32 r = CameraShake_Step(&s->t, D_80360434.x4, a);
-    f32 t = s->t.x30 * (s->t.x14 - s->t.x10);
-    V4_80147338 o;
-    o.y = r * x29000(64.0f + t);
-    o.x = 0.1f * (r * x29000(128.0f + t));
-    o.z = 0.1f * (r * x29000(192.0f + t));
-    f32 n = r * x29000(t);
-    *a += n * (*b - *a).normalize();
-    *a += o;
-    *b += o;
+    f32 strength = CameraShake_Step(&camera->t, D_80360434.x4, eye);
+    f32 phase = camera->t.x30 * (camera->t.x14 - camera->t.x10);
+    V4_80147338 offset;
+    offset.y = strength * TableAt(64.0f + phase);
+    offset.x = 0.1f * (strength * TableAt(128.0f + phase));
+    offset.z = 0.1f * (strength * TableAt(192.0f + phase));
+    f32 push = strength * TableAt(phase);
+    *eye += push * (*focus - *eye).normalize();
+    *eye += offset;
+    *focus += offset;
 }

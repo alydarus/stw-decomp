@@ -1,4 +1,4 @@
-/* 80242efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__19MinataurSnortEffectFfUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 80242efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__19MinataurSnortEffectFfUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -59,100 +59,100 @@ int Rng_range(int *, int, int);
 double cos(double);
 double sin(double);
 }
-static inline int bone(Own *a) {
-    Sk *k = a->sk;
-    u8 b;
-    if (!k) {
-        b = 0;
+static inline int bone(Own *character) {
+    Sk *skeleton = character->sk;
+    u8 index;
+    if (!skeleton) {
+        index = 0;
     } else {
-        b = k->cur;
-        if (b >= k->n) b = k->def;
+        index = skeleton->cur;
+        if (index >= skeleton->n) index = skeleton->def;
     }
-    return (s8)b;
+    return (s8)index;
 }
-static inline M44 *boneMtx(Own *a) { M44 *m = a->mtx; return &m[bone(a)]; }
+static inline M44 *boneMtx(Own *character) { M44 *matrix = character->mtx; return &matrix[bone(character)]; }
 u8 MinataurSnortEffect::Update(f32 dt, u8 spawn)
 {
-    Part *pp;
-    u32 hi;
-    Spr *s;
-    Part *q;
-    int n;
+    Part *moving;
+    u32 side;
+    Spr *sprite;
+    Part *made;
+    int left;
     u32 i;
     int j;
-    V4 *pv;
-    V4 out;
-    V4 g;
-    f32 py;
-    f32 pz;
-    f32 gy;
+    V4 *place;
+    V4 normal;
+    V4 ground;
+    f32 newY;
+    f32 newZ;
+    f32 groundY;
     f32 half;
-    f32 vx;
-    f32 vy;
-    f32 vz;
-    u8 *c;
-    UF u;
-    Own *a;
-    M44 *m;
-    C4 col;
-    V4 v;
-    f32 ang;
-    u32 lf;
-    f32 px;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x0;
-    f32 y0;
+    f32 moveX;
+    f32 moveY;
+    f32 moveZ;
+    u8 *bytes;
+    UF size;
+    Own *character;
+    M44 *matrix;
+    C4 colour;
+    V4 velocity;
+    f32 angle;
+    u32 lifetime;
+    f32 newX;
+    f32 boneX;
+    f32 boneY;
+    f32 boneZ;
+    f32 forwardX;
+    f32 forwardY;
     f32 y;
-    f32 z0;
+    f32 forwardZ;
     f32 x;
     f32 z;
-    f32 rx;
-    f32 rz;
-    f32 inv;
-    f32 da;
-    f32 ds;
-    n = count;
-    for (i = 0; i < 0x80 && n != 0; i++) {
-        s = spr[i];
-        pv = &s->b->pos[s->idx];
-        if (*(u32 *)&pv->w != 0xffffffffu) {
-            pp = Parts() + i;
-            vx = pp->vel.x * dt;
-            vz = pp->vel.z * dt;
-            vy = pp->vel.y * dt;
-            pv->x += vx;
-            pv->y += vy;
-            pv->z += vz;
-            px = pv->x;
-            py = pv->y;
-            pz = pv->z;
-            g.x = px;
-            g.y = py;
-            g.z = pz;
-            g.w = pv->w;
-            Grid_PutPointOnGround(sda_m7538, &g, &out);
-            gy = g.y;
-            half = 0.0025f * (f32)(*(u32 *)&pv->w >> 16);
-            if (py - gy < half) {
-                pv->x = px;
-                pv->y = gy + half;
-                pv->z = pz;
+    f32 turnedX;
+    f32 turnedZ;
+    f32 perFrame;
+    f32 alphaStep;
+    f32 sizeStep;
+    left = count;
+    for (i = 0; i < 0x80 && left != 0; i++) {
+        sprite = spr[i];
+        place = &sprite->b->pos[sprite->idx];
+        if (*(u32 *)&place->w != 0xffffffffu) {
+            moving = Parts() + i;
+            moveX = moving->vel.x * dt;
+            moveZ = moving->vel.z * dt;
+            moveY = moving->vel.y * dt;
+            place->x += moveX;
+            place->y += moveY;
+            place->z += moveZ;
+            newX = place->x;
+            newY = place->y;
+            newZ = place->z;
+            ground.x = newX;
+            ground.y = newY;
+            ground.z = newZ;
+            ground.w = place->w;
+            Grid_PutPointOnGround(sda_m7538, &ground, &normal);
+            groundY = ground.y;
+            half = 0.0025f * (f32)(*(u32 *)&place->w >> 16);
+            if (newY - groundY < half) {
+                place->x = newX;
+                place->y = groundY + half;
+                place->z = newZ;
             }
-            n--;
+            left--;
             if (spawn) {
-                if (--pp->left <= 0) {
-                    *(u32 *)&s->b->pos[s->idx].w = 0xffffffffu;
+                if (--moving->left <= 0) {
+                    *(u32 *)&sprite->b->pos[sprite->idx].w = 0xffffffffu;
                     count--;
                 } else {
-                    MinataurSnortParticle_ApplyDrag(pp);
-                    c = (u8 *)s->b + (s->idx << 2);
-                    c[0x143] = c[0x143] + MinataurSnortParticle_StepAlpha(pp);
-                    hi = *(u32 *)&s->b->pos[s->idx].w >> 16;
-                    u.i = hi + MinataurSnortParticle_StepSize(pp);
-                    u.i = u.i | (u.i << 16);
-                    s->b->pos[s->idx].w = u.f;
+                    MinataurSnortParticle_ApplyDrag(moving);
+                    bytes = (u8 *)sprite->b + (sprite->idx << 2);
+                    bytes[0x143] = bytes[0x143] + MinataurSnortParticle_StepAlpha(moving);
+                    side = *(u32 *)&sprite->b->pos[sprite->idx].w >> 16;
+                    size.i = side + MinataurSnortParticle_StepSize(moving);
+                    size.i = size.i | (size.i << 16);
+                    sprite->b->pos[sprite->idx].w = size.f;
                 }
             }
         }
@@ -161,76 +161,77 @@ u8 MinataurSnortEffect::Update(f32 dt, u8 spawn)
         if (--timer <= 0) {
             for (j = 0; j < 2; j++) {
                 timer = 1;
-                a = own;
-                m = boneMtx(a);
-                bz = m->m[2][3];
-                by = m->m[1][3];
-                bx = m->m[0][3];
-                s = spr[next];
-                if (*(u32 *)&s->b->pos[s->idx].w == 0xffffffffu) count++;
-                *(u32 *)&col = sda2_m3648;
-                lf = (int)((f32)life * (0.25f * Rng_float(&sda_m6630) + 0.75f)) + 1;
-                q = Parts() + next;
-                inv = 1.0f / (f32)lf;
-                da = -(f32)col.a * inv;
-                ds = inv * (f32)(int)(size1 - size0);
-                m = boneMtx(a);
-                z0 = m->m[2][2];
-                y0 = m->m[1][2];
-                x0 = m->m[0][2];
+                character = own;
+                matrix = boneMtx(character);
+                boneZ = matrix->m[2][3];
+                boneY = matrix->m[1][3];
+                boneX = matrix->m[0][3];
+                sprite = spr[next];
+                if (*(u32 *)&sprite->b->pos[sprite->idx].w == 0xffffffffu) count++;
+                *(u32 *)&colour = sda2_m3648;
+                lifetime = (int)((f32)life * (0.25f * Rng_float(&sda_m6630) + 0.75f)) + 1;
+                made = Parts() + next;
+                perFrame = 1.0f / (f32)lifetime;
+                alphaStep = -(f32)colour.a * perFrame;
+                sizeStep = perFrame * (f32)(int)(size1 - size0);
+                matrix = boneMtx(character);
+                forwardZ = matrix->m[2][2];
+                forwardY = matrix->m[1][2];
+                forwardX = matrix->m[0][2];
+                /* one puff to each side: forward of the bone turned by 10.8 degrees, then up to 5.4 degrees more or less */
                 if (j & 1) {
-                    f32 c = (f32)cos(-0.18849556f);
-                    f32 s = (f32)sin(-0.18849556f);
-                    rx = x0 * c + z0 * s;
-                    rz = x0 * -s + z0 * c;
+                    f32 cosine = (f32)cos(-0.18849556f);
+                    f32 sine = (f32)sin(-0.18849556f);
+                    turnedX = forwardX * cosine + forwardZ * sine;
+                    turnedZ = forwardX * -sine + forwardZ * cosine;
                 }
                 else {
-                    f32 c = (f32)cos(0.18849556f);
-                    f32 s = (f32)sin(0.18849556f);
-                    rx = x0 * c + z0 * s;
-                    rz = x0 * -s + z0 * c;
+                    f32 cosine = (f32)cos(0.18849556f);
+                    f32 sine = (f32)sin(0.18849556f);
+                    turnedX = forwardX * cosine + forwardZ * sine;
+                    turnedZ = forwardX * -sine + forwardZ * cosine;
                 }
                 {
-                    f32 k = speed;
-                    z = rz * k;
-                    x = rx * k;
-                    y = y0 * k;
+                    f32 ahead = speed;
+                    z = turnedZ * ahead;
+                    x = turnedX * ahead;
+                    y = forwardY * ahead;
                 }
-                ang = 0.18849556f * Rng_float(&sda_m6630) + -0.09424778f;
+                angle = 0.18849556f * Rng_float(&sda_m6630) + -0.09424778f;
                 {
-                    f32 c = (f32)cos(ang);
-                    f32 s = (f32)sin(ang);
-                    rx = x * c + z * s;
-                    rz = x * -s + z * c;
+                    f32 cosine = (f32)cos(angle);
+                    f32 sine = (f32)sin(angle);
+                    turnedX = x * cosine + z * sine;
+                    turnedZ = x * -sine + z * cosine;
                 }
-                v.x = rx;
+                velocity.x = turnedX;
                 y += -0.35f;
-                v.y = y;
-                v.z = rz;
-                q->vel.x = v.x;
-                q->vel.y = v.y;
-                q->vel.z = v.z;
-                q->vel.w = v.w; /* ORIGINAL READS UNSET VALUE: v.w never written (DOL lfs f0, 0x60(r1)); fix for PC port */
-                q->life = lf;
-                q->left = lf;
-                q->alpha_step = da;
-                q->alpha_rest = 0.0f;
-                q->size_step = ds;
-                q->size_rest = 0.0f;
-                q->drag = q->start_drag = drag;
-                u.i = size0;
-                u.i = u.i | (u.i << 16);
-                c = (u8 *)s->b + (s->idx << 2);
-                c[0x140] = col.r;
-                c[0x141] = col.g;
-                c[0x142] = col.b;
-                c[0x143] = col.a;
-                pv = &s->b->pos[s->idx];
-                pv->x = bx;
-                pv->y = by;
-                pv->z = bz;
-                s->b->pos[s->idx].w = u.f;
-                { int rb = Rng_range(&sda_m6630, 0, 0xff); c = (u8 *)s->b; c += s->idx; c[0x180] = rb; }
+                velocity.y = y;
+                velocity.z = turnedZ;
+                made->vel.x = velocity.x;
+                made->vel.y = velocity.y;
+                made->vel.z = velocity.z;
+                made->vel.w = velocity.w; /* ORIGINAL READS UNSET VALUE: v.w never written (DOL lfs f0, 0x60(r1)); fix for PC port */
+                made->life = lifetime;
+                made->left = lifetime;
+                made->alpha_step = alphaStep;
+                made->alpha_rest = 0.0f;
+                made->size_step = sizeStep;
+                made->size_rest = 0.0f;
+                made->drag = made->start_drag = drag;
+                size.i = size0;
+                size.i = size.i | (size.i << 16);
+                bytes = (u8 *)sprite->b + (sprite->idx << 2);
+                bytes[0x140] = colour.r;
+                bytes[0x141] = colour.g;
+                bytes[0x142] = colour.b;
+                bytes[0x143] = colour.a;
+                place = &sprite->b->pos[sprite->idx];
+                place->x = boneX;
+                place->y = boneY;
+                place->z = boneZ;
+                sprite->b->pos[sprite->idx].w = size.f;
+                { int turn = Rng_range(&sda_m6630, 0, 0xff); bytes = (u8 *)sprite->b; bytes += sprite->idx; bytes[0x180] = turn; }
                 if (++next >= 0x80) next = 0;
             }
         }

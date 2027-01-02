@@ -1,4 +1,4 @@
-/* 801a27cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PickupTrail_Update */
+/* 801a27cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PickupTrail_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -89,84 +89,84 @@ inline float V4::Len() const { return sqrt(LenSq()); }
 inline void V4::Normalize() { float k = 1.0f / Len(); Scale(k); }
 inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline float Per(float a, int n) { float r = a / (float)n; return r; }
-extern "C" void PickupTrail_Update(O *o, u8 flag) {
-    V4 *tp = o->followed->pos;
-    u32 raw;
-    int n;
-    V4 d = *tp - o->pos;
-    float len = d.Len();
-    raw = (int)(len / 0.05f);
-    n = raw;
-    if (raw > 64) n = 64;
-    if (n != 0) {
-        float step = Per(len, n);
-        V4 t;
-        V4 dir = d; /* ORIGINAL READS UNSET VALUE: d.w is never set (V4(x,y,z) ctor); the DOL stores the never-written f2 to dir.w (stfs f2 0x24(r1) at 0x801a29a4) and copies it to t.w (0x801a2ab8) (fix for PC port) */
-        V4 *pt = &t;
-        V4 *pd = &dir;
-        float sx, sy, sz;
-        float px, py, pz, pw;
+extern "C" void PickupTrail_Update(O *trail, u8 countFrame) {
+    V4 *target = trail->followed->pos;
+    u32 wanted;
+    int count;
+    V4 way = *target - trail->pos;
+    float len = way.Len();
+    wanted = (int)(len / 0.05f);
+    count = wanted;
+    if (wanted > 64) count = 64;
+    if (count != 0) {
+        float step = Per(len, count);
+        V4 unusedCopy;
+        V4 directionStore = way; /* ORIGINAL READS UNSET VALUE: d.w is never set (V4(x,y,z) ctor); the DOL stores the never-written f2 to dir.w (stfs f2 0x24(r1) at 0x801a29a4) and copies it to t.w (0x801a2ab8) (fix for PC port) */
+        V4 *copy = &unusedCopy;
+        V4 *direction = &directionStore;
+        float stepX, stepY, stepZ;
+        float x, y, z, w;
         u32 slot;
-        int k;
-        float wv;
-        pd->Normalize();
-        pt->x = pd->x;
-        pt->y = pd->y;
-        pt->z = pd->z;
-        pt->w = pd->w;
-        sx = (float)(double)pd->x * step;
-        sy = (float)(double)pd->y * step;
-        sz = (float)(double)pd->z * step;
-        C4 c = sda2_m519c;
-        wv = sda2_m5198;
-        px = o->pos.x;
-        py = o->pos.y;
-        pz = o->pos.z;
-        pw = o->pos.w;
+        int made;
+        float startSize;
+        direction->Normalize();
+        copy->x = direction->x;
+        copy->y = direction->y;
+        copy->z = direction->z;
+        copy->w = direction->w;
+        stepX = (float)(double)direction->x * step;
+        stepY = (float)(double)direction->y * step;
+        stepZ = (float)(double)direction->z * step;
+        C4 colour = sda2_m519c;
+        startSize = sda2_m5198;
+        x = trail->pos.x;
+        y = trail->pos.y;
+        z = trail->pos.z;
+        w = trail->pos.w;
         slot = 0;
-        for (k = 0; k < (int)n; k++) {
+        for (made = 0; made < (int)count; made++) {
             for (; slot < 64; slot++) {
-                E *e = o->Get(slot);
-                if (e->Free()) {
-                    PageTable_AddUse(o->sprites->pages, e);
-                    px += sx;
-                    py += sy;
-                    pz += sz;
-                    o->alive++;
-                    e->SetPos(px, py, pz);
-                    e->SetW(wv);
-                    e->SetKind(0);
-                    e->SetColor(c.r, c.g, c.b, c.a);
-                    *(s8 *)((char *)o->life + slot * (int)sizeof(s8)) = 6;
+                E *sprite = trail->Get(slot);
+                if (sprite->Free()) {
+                    PageTable_AddUse(trail->sprites->pages, sprite);
+                    x += stepX;
+                    y += stepY;
+                    z += stepZ;
+                    trail->alive++;
+                    sprite->SetPos(x, y, z);
+                    sprite->SetW(startSize);
+                    sprite->SetKind(0);
+                    sprite->SetColor(colour.r, colour.g, colour.b, colour.a);
+                    *(s8 *)((char *)trail->life + slot * (int)sizeof(s8)) = 6;
                     break;
                 }
             }
             if (slot == 64) break;
         }
-        o->pos.x = px;
-        o->pos.y = py;
-        o->pos.z = pz;
-        o->pos.w = pw;
+        trail->pos.x = x;
+        trail->pos.y = y;
+        trail->pos.z = z;
+        trail->pos.w = w;
     }
-    if (flag) {
-        int left = o->alive;
+    if (countFrame) {
+        int left = trail->alive;
         u32 slot;
         for (slot = 0; slot < 64 && left != 0; slot++) {
-            E *e = o->Get(slot);
-            Vx *v = e->V();
-            if (v->w.i != 0xffffffff) {
+            E *sprite = trail->Get(slot);
+            Vx *place = sprite->V();
+            if (place->w.i != 0xffffffff) {
                 left--;
-                if (--*(s8 *)((char *)o->life + slot * (int)sizeof(s8)) <= 0) {
-                    v->w.i = 0xffffffff;
-                    PageTable_RemoveUse(o->sprites->pages, e);
-                    o->alive--;
+                if (--*(s8 *)((char *)trail->life + slot * (int)sizeof(s8)) <= 0) {
+                    place->w.i = 0xffffffff;
+                    PageTable_RemoveUse(trail->sprites->pages, sprite);
+                    trail->alive--;
                 } else {
                     union { int i; float f; } packed;
-                    int *n = &packed.i;
-                    *n = (e->V()->w.i >> 16) - 6;
-                    if (*n < 0) *n = 0;
-                    *n = *n | (*n << 16);
-                    e->V()->w.f = packed.f;
+                    int *count = &packed.i;
+                    *count = (sprite->V()->w.i >> 16) - 6;
+                    if (*count < 0) *count = 0;
+                    *count = *count | (*count << 16);
+                    sprite->V()->w.f = packed.f;
                 }
             }
         }

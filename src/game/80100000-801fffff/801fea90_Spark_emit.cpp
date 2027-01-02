@@ -1,9 +1,11 @@
-/* 801fea90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Spark_emit */
+/* 801fea90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Spark_emit; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
 
-/* 801fea90: emitter spawns one particle. RotX and RotY take the wrapped angle, as the Xbox methods 0x1ad9b0 / 0x1ada20 do; wrap,
+/* 801fea90: starts spark `index` of an emitter: a colour half way to white, a random velocity (around the direction of the emitter if the description
+   is aimed, else anywhere round the vertical axis), a random life, and a place somewhere on the way it makes in its first frame (1/50 second).
+   RotX and RotY take the wrapped angle, as the Xbox methods 0x1ad9b0 / 0x1ada20 do; wrap,
    cosf_ and sinf_ return a named result, the same helpers as in 800385e0. With them one local order serves both turns.
    ORIGINAL READS UNSET VALUE: V4::w of v and pos is stored from a never-written f29 (DOL words 210, 324, 409). */
 typedef unsigned char u8;
@@ -96,67 +98,70 @@ inline void RotX(V4 &v, f32 a) {
 }
 inline u8 Brighten(u8 c) { return c + (u8)Round(0.5f * (255.0f - c)); }
 inline f32 Yaw(const V4 &d) { return (f32)atan2(d.x, d.z); }
-inline f32 Length(const V4 *v) { return My_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y)); }
-inline f32 Pitch(V4 *flat, const Emitter *o) {
-    f32 x = o->dir->x, z = o->dir->z;
+inline f32 Length(const V4 *velocity) { return My_sqrtf(velocity->z * velocity->z + (velocity->x * velocity->x + velocity->y * velocity->y)); }
+inline f32 Pitch(V4 *flat, const Emitter *emitter) {
+    f32 x = emitter->dir->x, z = emitter->dir->z;
     flat->x = x;
     flat->y = 0.0f;
     flat->z = z;
-    return (f32)atan2(Length(flat), o->dir->y) - 1.5707964f;
+    return (f32)atan2(Length(flat), emitter->dir->y) - 1.5707964f;
 }
 
-void Spark_emit(Emitter *o, int k) {
-    Desc *desc = o->desc;
-    Colour *col = &desc->col;
-    u8 r = Brighten(col->r);
-    u8 g = Brighten(col->g);
-    u8 b = Brighten(col->b);
-    V4 v;
+void Spark_emit(Emitter *emitter, int index) {
+    Desc *desc = emitter->desc;
+    Colour *colour = &desc->col;
+    u8 red = Brighten(colour->r);
+    u8 green = Brighten(colour->g);
+    u8 blue = Brighten(colour->b);
+    V4 velocity;
     V4 pos;
     V4 flat;
-    f32 min;
+    f32 least;
     if (desc->aimed) {
-        min = desc->speed.min;
-        f32 speed = (desc->speed.max - min) * Rng_float(&sda_m6630) + min;
-        f32 yaw = Yaw(*o->dir);
-        f32 angle = Pitch(&flat, o);
+        /* along the direction of the emitter, turned by up to spread.min up or down and spread.max to the side */
+        least = desc->speed.min;
+        f32 speed = (desc->speed.max - least) * Rng_float(&sda_m6630) + least;
+        f32 yaw = Yaw(*emitter->dir);
+        f32 angle = Pitch(&flat, emitter);
         f32 pitch = wrap(angle);
-        v = V4(0.0f, 0.0f, speed);
-        f32 up = o->desc->spread.min;
-        f32 side = o->desc->spread.max;
-        f32 down = -up;
-        f32 back = -side;
-        f32 dx = (up - down) * Rng_float(&sda_m6630) + down;
-        f32 dy = (side - back) * Rng_float(&sda_m6630) + back;
-        RotX(v, wrap(pitch + dx));
-        RotY(v, wrap(yaw + dy));
+        velocity = V4(0.0f, 0.0f, speed);
+        f32 mostPitch = emitter->desc->spread.min;
+        f32 mostYaw = emitter->desc->spread.max;
+        f32 leastPitch = -mostPitch;
+        f32 leastYaw = -mostYaw;
+        f32 pitchOff = (mostPitch - leastPitch) * Rng_float(&sda_m6630) + leastPitch;
+        f32 yawOff = (mostYaw - leastYaw) * Rng_float(&sda_m6630) + leastYaw;
+        RotX(velocity, wrap(pitch + pitchOff));
+        RotY(velocity, wrap(yaw + yawOff));
     } else {
-        min = desc->spread.min;
-        v = V4(0.0f, 0.0f, (desc->spread.max - min) * Rng_float(&sda_m6630) + min);
-        RotY(v, wrap(6.2831855f * Rng_float(&sda_m6630)));
-        desc = o->desc;
-        min = desc->speed.min;
-        v.y = (desc->speed.max - min) * Rng_float(&sda_m6630) + min;
+        /* any direction on the ground at a speed out of spread, and up at one out of speed */
+        least = desc->spread.min;
+        velocity = V4(0.0f, 0.0f, (desc->spread.max - least) * Rng_float(&sda_m6630) + least);
+        RotY(velocity, wrap(6.2831855f * Rng_float(&sda_m6630)));
+        desc = emitter->desc;
+        least = desc->speed.min;
+        velocity.y = (desc->speed.max - least) * Rng_float(&sda_m6630) + least;
     }
-    u32 life = Rng_range(&sda_m6630, o->desc->x0, o->desc->x2);
+    u32 life = Rng_range(&sda_m6630, emitter->desc->x0, emitter->desc->x2);
     life |= life << 16;
     f32 along = Rng_float(&sda_m6630);
-    pos = *o->pos + v * along * sda_m7528;
-    SparkParticle_start(&o->slots[k], &pos, &v, col, life, o->x0);
+    pos = *emitter->pos + velocity * along * sda_m7528;
+    SparkParticle_start(&emitter->slots[index], &pos, &velocity, colour, life, emitter->x0);
+    /* size: 4, 8 or 16 times the life, as width and height */
     u32 bits = life << (Rng_range(&sda_m6630, 0, 2) + 2);
     bits |= bits << 16;
-    PageTable_AddUse(o->x0 + 0xc, o->bufs[k]);
-    Buf *buf = o->bufs[k];
-    V4 *q = &buf->data->pos[buf->n];
-    q->x = pos.x;
-    q->y = pos.y;
-    q->z = pos.z;
-    *(u32 *)&o->bufs[k]->data->pos[o->bufs[k]->n].w = bits;
-    Buf *cb = o->bufs[k];
-    Verts *data = cb->data;
-    u32 n = cb->n;
-    data->col[n][0] = r;
-    data->col[n][1] = g;
-    data->col[n][2] = b;
-    data->col[n][3] = 4;
+    PageTable_AddUse(emitter->x0 + 0xc, emitter->bufs[index]);
+    Buf *buf = emitter->bufs[index];
+    V4 *place = &buf->data->pos[buf->n];
+    place->x = pos.x;
+    place->y = pos.y;
+    place->z = pos.z;
+    *(u32 *)&emitter->bufs[index]->data->pos[emitter->bufs[index]->n].w = bits;
+    Buf *colourPage = emitter->bufs[index];
+    Verts *data = colourPage->data;
+    u32 slot = colourPage->n;
+    data->col[slot][0] = red;
+    data->col[slot][1] = green;
+    data->col[slot][2] = blue;
+    data->col[slot][3] = 4;
 }

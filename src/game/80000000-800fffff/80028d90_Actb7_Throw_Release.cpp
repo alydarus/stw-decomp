@@ -1,4 +1,4 @@
-/* Actb7_Throw_Release @ 80028d90  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): Claude Opus 5.5; starting draft: upstream context clean draft)
+/* Actb7_Throw_Release @ 80028d90  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): Claude Opus 5.5; starting draft: upstream context clean draft); polished by alydarus (AI-generated: Claude Opus 5.6)
    Xbox partner 0x71a90: v built in place with the 3-float ctor (0x1ad190, w never set), d = t - pos (0x1ad760),
    dn = d, e = pos - v, e.normalize(); dn.normalize() (0x1ad8b0 x2), e.dot(dn) > 0.70711 (0x1ad4d0), v = pos - d,
    then dy = d.y; d.y = 0; d.len() (0x1ad980) / b->x8. v at its first use and t in the obj block give the DOL frame.
@@ -33,6 +33,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "include/activity_ids.h"
 #define SHARED_OWN_V4
 #include "include/entity_iface_803145bc.h"
 struct A {
@@ -45,47 +46,50 @@ struct A {
     int x58;
     int saved_health_mode;
 };
-struct B { char p0[4]; f32 x4, x8; };
+struct B { char p0[4]; f32 x4, x8; };    /* velocity: x4 upward, x8 forward */
 extern "C" void Actb7_Throw_PredictTarget(A *a, V4 *t, B *b);
 extern "C" void Activities_StartImpactInAirAtWithVelocity(ActivityData *s, V4 *v, B *b, int z);
-static inline u8 valid(A *a) {
-    if (a->p == 0) return 0;
-    if (a->victim_uid != a->p->uid) {
-        a->p = 0;
+static inline u8 valid(A *throwing) {
+    if (throwing->p == 0) return 0;
+    if (throwing->victim_uid != throwing->p->uid) {
+        throwing->p = 0;
         return 0;
     }
     return 1;
 }
-extern "C" void Release__11Actb7_ThrowFP2V4(A *a, B *b) {
-    if (!valid(a)) return;
-    a->p->health.mode = a->saved_health_mode;
-    if (a->p->activity.data.id != 0xb8) return;
+/* Lets the victim go. The throw starts at the place kept in start_x, start_z. With a target that lies roughly in the direction of the throw (within
+   45 degrees), the start is moved so that the way leads to the target, and the upward speed is worked out from the height to overcome and the time of
+   flight: 15 is half of a gravity of 30. A speed of 3/4 of the forward speed or more is not taken; then launch keeps its own. */
+extern "C" void Release__11Actb7_ThrowFP2V4(A *throwing, B *launch) {
+    if (!valid(throwing)) return;
+    throwing->p->health.mode = throwing->saved_health_mode;
+    if (throwing->p->activity.data.id != ACTIVITY_THROWN) return;
     {
-        Character *q = a->p;
-        q->activity.data.flags.half.f1 = 1;
-        q->activity.data.flags.half.f4 = 1;
-        q->activity.data.flags.half.f11 = 1;
+        Character *victim = throwing->p;
+        victim->activity.data.flags.half.f1 = 1;
+        victim->activity.data.flags.half.f4 = 1;
+        victim->activity.data.flags.half.f11 = 1;
     }
-    V4 v(a->start_x, a->p->prev_pos.y, a->start_z);
-    if (a->obj != 0 && a->obj->IsCharacter()) {
-        if (a->obj->GetCharacter() == 0) a->obj = 0;
+    V4 start(throwing->start_x, throwing->p->prev_pos.y, throwing->start_z);
+    if (throwing->obj != 0 && throwing->obj->IsCharacter()) {
+        if (throwing->obj->GetCharacter() == 0) throwing->obj = 0;
     }
-    if (a->obj != 0) {
-        V4 t;
-        Actb7_Throw_PredictTarget(a, &t, b);
-        V4 d = t - a->p->pos;
-        V4 dn = d;
-        V4 e = a->p->pos - v;
-        e.normalize();
-        dn.normalize();
-        if (e.dot(dn) > 0.70711f) {
-            v = a->p->pos - d;
-            f32 dy = d.y;
-            d.y = 0.0f;
-            f32 l = d.len() / b->x8;
-            f32 k = dy / l - l * -15.0f;
-            if (k < 0.75f * b->x8) b->x4 = k;
+    if (throwing->obj != 0) {
+        V4 target;
+        Actb7_Throw_PredictTarget(throwing, &target, launch);
+        V4 toTarget = target - throwing->p->pos;
+        V4 directionToTarget = toTarget;
+        V4 direction = throwing->p->pos - start;
+        direction.normalize();
+        directionToTarget.normalize();
+        if (direction.dot(directionToTarget) > 0.70711f) {
+            start = throwing->p->pos - toTarget;
+            f32 rise = toTarget.y;
+            toTarget.y = 0.0f;
+            f32 time = toTarget.len() / launch->x8;
+            f32 upSpeed = rise / time - time * -15.0f;
+            if (upSpeed < 0.75f * launch->x8) launch->x4 = upSpeed;
         }
     }
-    Activities_StartImpactInAirAtWithVelocity(&a->p->activity.data, &v, b, 0);
+    Activities_StartImpactInAirAtWithVelocity(&throwing->p->activity.data, &start, launch, 0);
 }

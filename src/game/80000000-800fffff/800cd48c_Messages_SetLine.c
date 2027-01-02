@@ -1,4 +1,4 @@
-/* 800cd48c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_SetLine */
+/* 800cd48c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_SetLine; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Text line: 80077eb8 draws text at the given size and returns the handle that 800765fc gives back; scroll moves it up inside the
  * clip range of 8007772c. */
 #include "match/ctx.h"
@@ -29,41 +29,103 @@ extern void Font_SetVerticalClip(f32, f32);
 extern int Font_PrintText(Font *, char *, V4 *, R *, int *, int, int, f32, f32);
 extern void Font_ResetVerticalClip(void);
 extern char *Font_FindLineEnd(Font *, char *, u32, u32 *, f32);
-#define REFRESH(E) { Item *e = (E); if (e->handle != -1) { TextManager_RemoveText(&D_80361bf8, e->handle, 0); e->handle = -1; } if (e->text && e->shown && !D_803a64dc.toggle_ui) { V4 c; R r; int col; f32 a; c.x = e->c.x; c.y = e->c.y; c.z = e->c.z; c.w = e->c.w; a = (e->size) / 2.0f; Font_SetVerticalClip(1.0f + (c.y - a), c.y + (f32)e->r.h - a - 2.0f); col = D_8035b330[ENTITY_MANAGER_AT(0x3ee0) / 4]; r = e->r; c.y = c.y - e->scroll; r.h = 0x1e0; e->handle = Font_PrintText(D_80361bf8.font, e->text, &c, &r, &col, 0, 2, e->size, 0.0f); Font_ResetVerticalClip(); } }
-#define SETUP(E, Y, H, FS) {     Item *e = (E);     char *q = s;     u32 len;     f32 v;     e->text = q;     e->c.x = 32.0f;     e->c.y = (Y);     e->c.z = 0.0f;     e->c.w = z;     r.h = (H); h = r.h;     e->r = r;     e->size = (FS);     e->seconds = sc;     e->scroll = 0.0f;     e->start = D_80360434[0];     e->lines = 0;     while (*q) {         q = Font_FindLineEnd(D_80361bf8.font, q, sda_m7ff4 - 0x40, &len, e->size);         e->lines++;     }     e->visible_lines = 0;     for (v = (f32)h; v > 0.0f; v -= 2.0f) {         v -= (FS);         if (v >= 0.0f) e->visible_lines++;     }     if (e->lines > e->visible_lines) e->lines -= e->visible_lines;     else e->lines = 0;     if (e->handle != -1) {         TextManager_RemoveText(&D_80361bf8, e->handle, 0);         e->handle = -1;     } }
-int Show__8MessagesFPCciUif(Menu *m, char *s, int k, u32 t, f32 sc) {
-    u32 h;
-    f32 y0 = 408.0f;
-    R r = {0, 0x2d};
-    f32 z; /* ORIGINAL READS UNSET VALUE: never written, the fourth component of the vector */
-    r.w = sda_m7ff4 - 0x40;
-    if (0.0f == sc) sc = 3.5f;
-    switch (k) {
+/* draws a line at once, cut to its box (the same as in 800ce994) */
+#define REFRESH(E) { \
+    Item *line = (E); \
+    if (line->handle != -1) { \
+        TextManager_RemoveText(&D_80361bf8, line->handle, 0); \
+        line->handle = -1; \
+    } \
+    if (line->text && line->shown && !D_803a64dc.toggle_ui) { \
+        V4 place; \
+        R tall; \
+        int colour; \
+        f32 half; \
+        place.x = line->c.x; \
+        place.y = line->c.y; \
+        place.z = line->c.z; \
+        place.w = line->c.w; \
+        half = (line->size) / 2.0f; \
+        Font_SetVerticalClip(1.0f + (place.y - half), place.y + (f32)line->r.h - half - 2.0f); \
+        colour = D_8035b330[ENTITY_MANAGER_AT(0x3ee0) / 4]; \
+        tall = line->r; \
+        place.y = place.y - line->scroll; \
+        tall.h = 0x1e0; \
+        line->handle = Font_PrintText(D_80361bf8.font, line->text, &place, &tall, &colour, 0, 2, line->size, 0.0f); \
+        Font_ResetVerticalClip(); \
+    } \
+}
+/* puts the message in a line of the screen: its place, its box and letter size, and how many lines of text do not fit the box and have to scroll */
+#define SETUP(E, Y, H, FS) { \
+    Item *line = (E); \
+    char *rest = message; \
+    u32 length; \
+    f32 room; \
+    line->text = rest; \
+    line->c.x = 32.0f; \
+    line->c.y = (Y); \
+    line->c.z = 0.0f; \
+    line->c.w = unset; \
+    box.h = (H); \
+    height = box.h; \
+    line->r = box; \
+    line->size = (FS); \
+    line->seconds = duration; \
+    line->scroll = 0.0f; \
+    line->start = D_80360434[0]; \
+    line->lines = 0; \
+    while (*rest) { \
+        rest = Font_FindLineEnd(D_80361bf8.font, rest, sda_m7ff4 - 0x40, &length, line->size); \
+        line->lines++; \
+    } \
+    line->visible_lines = 0; \
+    for (room = (f32)height; room > 0.0f; room -= 2.0f) { \
+        room -= (FS); \
+        if (room >= 0.0f) line->visible_lines++; \
+    } \
+    if (line->lines > line->visible_lines) line->lines -= line->visible_lines; \
+    else line->lines = 0; \
+    if (line->handle != -1) { \
+        TextManager_RemoveText(&D_80361bf8, line->handle, 0); \
+        line->handle = -1; \
+    } \
+}
+/* Shows a message, for 3.5 seconds unless told otherwise. Each kind has its own place: 0 info texts, 1 what is said in a voice-over, 2 the use prompt,
+   3 objectives (their callers 801d134c, 801d1834, 80049998, 8028c45c), 4 at the top, 5 at the bottom. Returns whether it was taken. */
+int Show__8MessagesFPCciUif(Menu *messages, char *message, int kind, u32 priority, f32 duration) {
+    u32 height;
+    f32 y = 408.0f;
+    R box = {0, 0x2d};
+    f32 unset; /* ORIGINAL READS UNSET VALUE: never written, the fourth component of the vector */
+    box.w = sda_m7ff4 - 0x40;
+    if (0.0f == duration) duration = 3.5f;
+    switch (kind) {
     case 0:
-        SETUP(&m->it[0], 408.0f, 0x24, 16.0f)
+        SETUP(&messages->it[0], 408.0f, 0x24, 16.0f)
         break;
     case 1:
-        if (D_803a7ed0.x28 && t >= m->speech_priority) {
-            SETUP(&m->it[1], 408.0f, 0x24, 16.0f)
-            m->speech_priority = t;
+        /* not over something more important; x28 is probably the option for subtitles */
+        if (D_803a7ed0.x28 && priority >= messages->speech_priority) {
+            SETUP(&messages->it[1], 408.0f, 0x24, 16.0f)
+            messages->speech_priority = priority;
         } else {
             return 0;
         }
         break;
     case 2:
-        y0 -= 16.0f;
-        SETUP(&m->it[2], y0, 0x2c, 20.0f)
+        y -= 16.0f;
+        SETUP(&messages->it[2], y, 0x2c, 20.0f)
         break;
     case 3:
-        SETUP(&m->it[3], 220.0f, 0x2c, 20.0f)
+        SETUP(&messages->it[3], 220.0f, 0x2c, 20.0f)
         break;
     case 4:
-        SETUP(&m->it[4], 16.0f, 0x2c, 20.0f)
-        REFRESH(&m->it[4])
+        SETUP(&messages->it[4], 16.0f, 0x2c, 20.0f)
+        REFRESH(&messages->it[4])
         break;
     case 5:
-        SETUP(&m->it[5], 408.0f, 0x2c, 20.0f)
-        REFRESH(&m->it[5])
+        SETUP(&messages->it[5], 408.0f, 0x2c, 20.0f)
+        REFRESH(&messages->it[5])
         break;
     }
     return 1;

@@ -1,4 +1,4 @@
-/* Actb7_Throw_TryGrab @ 80027f74  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Actb7_Throw_TryGrab @ 80027f74  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
  * PowerState_is_lightning_active: all 24 direct GC calls to 0x801ee234 test bits 0..7 of the result; Xbox 0x724c7 tests AL.
  * fn_80206120: GC 0x8020612c forwards the seed and bound to 0x8007c1dc, which updates *r3 and returns the signed quotient in r3.
  * fn_8005ab3c: GC 0x80028060 passes owner+0x5f4; 0x8005ab20 loads the word from the same receiver before forwarding it at 0x8005ab28.
@@ -27,6 +27,8 @@
 #define INL_NO_SQRT
 #include "include/game/inl_shared.h"
 #include "match/anim_clip.h"
+#include "include/game_enums.h"
+#include "include/anim_ids.h"
 
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 static inline f32 magXZ2(const V3 &v) { return v.x * v.x + v.z * v.z; }
@@ -74,145 +76,151 @@ void Activities_StartThrown(S24c *t, O *p1, int p2, int p3);
 void Actb7_Throw_HurtVictim(A *p);
 }
 
-static inline M44 *fn_x22cf0(O *o, int id) {
-    K *sk = o->anim.skeleton;
-    if (!sk) return &D_8034de30;
-    s8 c = id;
-    u8 b = c;
-    if (c < 0x23) b = sk->bone_map[c];
-    if (b >= sk->x4) b = sk->bone_map[0];
-    return &o->anim.bone_matrices[b];
+static inline M44 *BoneMatrix(O *character, int bone) {
+    K *skeleton = character->anim.skeleton;
+    if (!skeleton) return &D_8034de30;
+    s8 slot = bone;
+    u8 index = slot;
+    if (slot < 0x23) index = skeleton->bone_map[slot];
+    if (index >= skeleton->x4) index = skeleton->bone_map[0];
+    return &character->anim.bone_matrices[index];
 }
-static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
-    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
-    o->anim.clip_id = st;
-    o->anim.time = t;
-    o->anim.speed = speed;
-    o->anim.frame = (int)(o->anim.time / 0.05f);
-    if (k) {
-        o->anim.flags.b0 = 1;
-        o->anim.loop_start = o->anim.time;
-        o->anim.loop_end_frame = o->anim.frame + k;
-        f32 end = 0.05f * o->anim.loop_end_frame;
-        o->anim.loop_duration = end - o->anim.loop_start;
+static inline void StartClip(O *character, int clip, f32 time, f32 speed, int blendFrames) {
+    if (character->anim.flags.b0) ActorAnimView_CaptureBlendPose(&character->anim);
+    character->anim.clip_id = clip;
+    character->anim.time = time;
+    character->anim.speed = speed;
+    character->anim.frame = (int)(character->anim.time / 0.05f);
+    if (blendFrames) {
+        character->anim.flags.b0 = 1;
+        character->anim.loop_start = character->anim.time;
+        character->anim.loop_end_frame = character->anim.frame + blendFrames;
+        f32 end = 0.05f * character->anim.loop_end_frame;
+        character->anim.loop_duration = end - character->anim.loop_start;
     }
-    MatrixBlock_StartClip(&o->anim, &o->anim);
+    MatrixBlock_StartClip(&character->anim, &character->anim);
 }
 
-extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
+/* Tries to take hold of the victim. x0_6 tells what came of it: 2 grabbed, 4 nobody caught, 5 thrown back by a victim with its lightning on.
+   Only the step 1 tries at all. */
+extern "C" void TryGrab__11Actb7_ThrowFv(A *throwing)
 {
-    AnimClip *e = s->owner->anim.skeleton->anim_data[s->owner->anim.clip_id];
-    V3 v[4];
-    if (fabsf_ptr(&e->offset.x) > 0.1f) {
-        Actb7_Throw_TurnSideways(s, e->offset.x < 0.0f);
+    AnimClip *attack = throwing->owner->anim.skeleton->anim_data[throwing->owner->anim.clip_id];
+    V3 points[4];
+    if (fabsf_ptr(&attack->offset.x) > 0.1f) {
+        Actb7_Throw_TurnSideways(throwing, attack->offset.x < 0.0f);
     } else {
-        CombatActivity_AimAndStepToTarget(s);
+        CombatActivity_AimAndStepToTarget(throwing);
     }
-    if (s->x0_6 != 1) {
+    if (throwing->x0_6 != 1) {
         return;
     }
     {
-        int k = e->meta.impact.weapon;
-        WeaponVolume_world_points(&s->owner->weapon_kind, k, v, fn_x22cf0(s->owner, D_80351b98[k])->m);
+        int weapon = attack->meta.impact.weapon;
+        WeaponVolume_world_points(&throwing->owner->weapon_kind, weapon, points, BoneMatrix(throwing->owner, D_80351b98[weapon])->m);
     }
-    if (s->victim->power && PowerState_is_lightning_active(s->victim->power)) {
-        f32 a;
-        s->owner->state30c.b0 = 1;
-        s->owner->state30c.b1 = 0;
+    /* a victim with its lightning on: the thrower is hit instead, and turned to face the victim or its back to it, whichever is nearer */
+    if (throwing->victim->power && PowerState_is_lightning_active(throwing->victim->power)) {
+        f32 angle;
+        throwing->owner->state30c.b0 = 1;
+        throwing->owner->state30c.b1 = 0;
         {
-            V3 d = s->victim->pos - s->owner->pos;
-            a = atan2(d.x, d.z);
+            V3 toVictim = throwing->victim->pos - throwing->owner->pos;
+            angle = atan2(toVictim.x, toVictim.z);
         }
         {
-            f32 d = wrap(s->owner->yaw - a, 6.2831855f);
-            if (fabsf_ptr(&d) > 1.5707964f) {
-                a = wrap(3.1415927f + a, 6.2831855f);
-                fn_x64980(s->owner, Rng_int(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
+            f32 off = wrap(throwing->owner->yaw - angle, 6.2831855f);
+            if (fabsf_ptr(&off) > 1.5707964f) {
+                angle = wrap(3.1415927f + angle, 6.2831855f);
+                StartClip(throwing->owner, Rng_int(&D_80479650, 2) + ANIM_IMPACT_2_BACK, 0.0f, 1.0f, 2);
             } else {
-                fn_x64980(s->owner, Rng_int(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
+                StartClip(throwing->owner, Rng_int(&D_80479650, 2) + ANIM_IMPACT_2_FRONT, 0.0f, 1.0f, 2);
             }
         }
         {
-            O *q = s->owner;
-            if (q->yaw != a) {
-                q->yawChanged = 1;
+            O *turned = throwing->owner;
+            if (turned->yaw != angle) {
+                turned->yawChanged = 1;
             }
-            q->yaw = a;
+            turned->yaw = angle;
         }
-        s->x0_6 = 5;
+        throwing->x0_6 = 5;
         {
-            O *o = s->owner;
-            o->flags5d0.b7 = o->flags5d0.b5 = o->flags5d0.b6 = 0;
+            O *character = throwing->owner;
+            character->flags5d0.b7 = character->flags5d0.b5 = character->flags5d0.b6 = 0;
         }
         return;
     }
     {
-        if (!s->victim->state30c.b2) {
-            u8 f = 0;
-            if (s->victim->flags5d0.b3 || s->victim->health_mode == 2 || s->victim->health_mode == 4 || s->victim->flags233.b0) {
-                f = 1;
+        if (!throwing->victim->state30c.b2) {
+            u8 spared = 0;
+            if (throwing->victim->flags5d0.b3 || throwing->victim->health_mode == 2 || throwing->victim->health_mode == 4 || throwing->victim->flags233.b0) {
+                spared = 1;
             }
-            if (!f) {
-                V3 a = s->victim->pos - v[0];
-                V3 b = s->victim->pos - s->owner->pos;
-                V3 c = v[0] - s->owner->pos;
-                if (magXZ2(a) < 0.64000005f || magXZ2(b) <= 1.21f * magXZ2(c)) {
-                    int u;
-                    SoundSystem_PlayCharacterSound(s->owner, 0x2e, -1);
-                    s->x0_6 = 2;
+            if (!spared) {
+                /* near enough: within 0.8 of the first point of the hand, or hardly farther from the thrower than the hand is (1.1 times) */
+                V3 handToVictim = throwing->victim->pos - points[0];
+                V3 toVictim = throwing->victim->pos - throwing->owner->pos;
+                V3 toHand = points[0] - throwing->owner->pos;
+                if (magXZ2(handToVictim) < 0.64000005f || magXZ2(toVictim) <= 1.21f * magXZ2(toHand)) {
+                    int thrownClip;
+                    SoundSystem_PlayCharacterSound(throwing->owner, 0x2e, -1);
+                    throwing->x0_6 = 2;
                     {
-                        O *q = s->victim;
-                        q->activity.x0.b1 = 1;
-                        q->activity.x0.b4 = 1;
-                        q->activity.lo.b3 = 1;
+                        O *victim = throwing->victim;
+                        victim->activity.x0.b1 = 1;
+                        victim->activity.x0.b4 = 1;
+                        victim->activity.lo.b3 = 1;
                     }
-                    switch (s->owner->char_type) {
-                    case 0x2f:
-                        u = 0xe0;
+                    /* what the victim plays; the minotaur has one for each of its three ways to grab */
+                    switch (throwing->owner->char_type) {
+                    case CT_GIGANTES_BOSS:
+                        thrownClip = ANIM_GRABBED_AND_THROWN_BY_GOG;
                         break;
-                    case 0x2e:
-                    case 0x30:
-                        u = 0xdf;
+                    case CT_GIGANTES_WARRIOR:
+                    case CT_GIGANTES_PET:
+                        thrownClip = ANIM_GRABBED_AND_THROWN_BY_GIGANTES;
                         break;
-                    case 9:
-                        if (s->owner->anim.clip_id == 0x45 || s->owner->anim.clip_id == 0x44) {
-                            u = 0xe2;
-                        } else if (s->owner->anim.clip_id == 0x47 || s->owner->anim.clip_id == 0x46) {
-                            u = 0xe3;
+                    case CT_MINOTAUR:
+                        if (throwing->owner->anim.clip_id == ANIM_ATTACK21 || throwing->owner->anim.clip_id == ANIM_ATTACK20) {
+                            thrownClip = ANIM_GRABBED_AND_THROWN_BY_MINOTAUR_B;
+                        } else if (throwing->owner->anim.clip_id == ANIM_ATTACK23 || throwing->owner->anim.clip_id == ANIM_ATTACK22) {
+                            thrownClip = ANIM_GRABBED_AND_THROWN_BY_MINOTAUR_BEHIND;
                         } else {
-                            u = 0xe1;
+                            thrownClip = ANIM_GRABBED_AND_THROWN_BY_MINOTAUR_A;
                         }
                         break;
-                    case 0x34:
-                        u = 0xe4;
+                    case CT_ARES:
+                        thrownClip = ANIM_GRABBED_AND_THROWN_BY_ARES;
                         break;
                     default:
-                        u = 0;
+                        thrownClip = 0;
                         break;
                     }
-                    Activities_StartThrown(&s->victim->activity, s->owner, 1, u);
-                    s->saved_health_mode = s->victim->health_mode;
+                    Activities_StartThrown(&throwing->victim->activity, throwing->owner, 1, thrownClip);
+                    throwing->saved_health_mode = throwing->victim->health_mode;
                     {
-                        if (s->owner->anim.clip_id == 0x44) {
-                            fn_x64980(s->owner, 0x45, 0.0f, 1.0f, 2);
-                            s->clip = 0x45;
-                        } else if (s->owner->anim.clip_id == 0x46) {
-                            fn_x64980(s->owner, 0x47, 0.0f, 1.0f, 2);
-                            s->clip = 0x47;
+                        /* each way to grab goes on with its own hold */
+                        if (throwing->owner->anim.clip_id == ANIM_ATTACK20) {
+                            StartClip(throwing->owner, ANIM_ATTACK21, 0.0f, 1.0f, 2);
+                            throwing->clip = ANIM_ATTACK21;
+                        } else if (throwing->owner->anim.clip_id == ANIM_ATTACK22) {
+                            StartClip(throwing->owner, ANIM_ATTACK23, 0.0f, 1.0f, 2);
+                            throwing->clip = ANIM_ATTACK23;
                         } else {
-                            fn_x64980(s->owner, 0x43, 0.0f, 1.0f, 2);
-                            s->clip = 0x43;
+                            StartClip(throwing->owner, ANIM_ATTACK19, 0.0f, 1.0f, 2);
+                            throwing->clip = ANIM_ATTACK19;
                         }
                     }
-                    if (s->owner->char_type == 9) {
-                        Actb7_Throw_HurtVictim(s);
+                    if (throwing->owner->char_type == CT_MINOTAUR) {
+                        Actb7_Throw_HurtVictim(throwing);
                     }
                 }
                 return;
             }
         }
     }
-    s->x0_6 = 4;
+    throwing->x0_6 = 4;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
