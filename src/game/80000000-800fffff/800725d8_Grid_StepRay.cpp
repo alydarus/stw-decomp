@@ -1,8 +1,9 @@
-/* Grid_StepRay @ 800725d8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; reviewed by Codex GPT-6.2 Astra against Xbox 0xd8090 and the clean callee) */
+/* Grid_StepRay @ 800725d8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; reviewed by Codex GPT-6.2 Astra against Xbox 0xd8090 and the clean callee); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Where does a ray end? Walks from `start` in steps of one unit until it leaves the level, goes under the ground or hits something. */
 /* Steps a point along a direction through the 40 x 40 grid of 0x110-byte cells (Xbox partner 0xd8090):
-   d = *dir normalised in place (0x1ad8b0), p = *start, then p += d (0x1ad260) until p leaves
+   step = *dir normalised in place (0x1ad8b0), place = *start, then place += step (0x1ad260) until place leaves
    y in [-1000, 1000] or x, z in (-320, 320) (returns 4), drops under the height of its cell (returns 3) or the cell's
-   collision test HullSet_Sweep hits (returns 2); *out gets p or the hit point (0x1ad6f0). The cell kept in px/pz
+   collision test HullSet_Sweep hits (returns 2); *out gets place or the hit point (0x1ad6f0). The cell kept in lastX/lastZ
    starts at 40 and is compared and updated but never read, in the DOL (r30/r29) and on the Xbox (edi and [ebp-0x24]:
    set at 0xd80e1-0xd80ed, compared and updated at 0xd81ea-0xd81f5, no other use), so both compilers kept the same
    block of the original. The Xbox calls a helper (0xd8970) for the cell, sub-cell and fraction;
@@ -21,63 +22,67 @@ struct V4 {
     f32 len() const { return My_sqrtf(mag2()); }
     V4 &normalize() { f32 inv = 1.0f / len(); x *= inv; y *= inv; z *= inv; return *this; }
 };
-struct Hit { V4 x0; void *x10; f32 x14; u16 x18; s16 x1a; u32 x1c; };
-typedef struct { f32 f[5]; } Row;
-struct Cell { char p0[0x98]; Row x98[5]; char pfc[0x110 - 0xfc]; };
+struct Hit { V4 place; void *plane; f32 x14; u16 x18; s16 x1a; u32 x1c; };
+typedef struct { f32 f[5]; } HeightRow;
+struct Cell { char p0[0x98]; HeightRow heights[5]; char pfc[0x110 - 0xfc]; };
 struct Grid { Cell c[40][40]; };
-static inline void grid_coords(const V4 *p, u32 *cx, u32 *cz, u32 *sx, u32 *sz, f32 *tx, f32 *tz) {
-    f32 gx = 320.0f + p->x;
-    f32 gz = 320.0f + p->z;
-    u32 ux = (s32)gx;
-    u32 uz = (s32)gz;
-    *cx = ux >> 4;
-    *cz = uz >> 4;
-    *sx = ux >> 2;
-    *sz = uz >> 2;
-    *tx = 0.25f * (gx - (f32)(*sx << 2));
-    *tz = 0.25f * (gz - (f32)(*sz << 2));
-    *sx -= *cx << 2;
-    *sz -= *cz << 2;
+/* the cell (16 units wide) a place is in, the square of the cell (4 units wide, with a height at each corner) and how far into the square it is, 0 to 1 */
+static inline void grid_coords(const V4 *place, u32 *cellX, u32 *cellZ, u32 *squareX, u32 *squareZ, f32 *partX, f32 *partZ) {
+    f32 fromEdgeX = 320.0f + place->x;
+    f32 fromEdgeZ = 320.0f + place->z;
+    u32 wholeX = (s32)fromEdgeX;
+    u32 wholeZ = (s32)fromEdgeZ;
+    *cellX = wholeX >> 4;
+    *cellZ = wholeZ >> 4;
+    *squareX = wholeX >> 2;
+    *squareZ = wholeZ >> 2;
+    *partX = 0.25f * (fromEdgeX - (f32)(*squareX << 2));
+    *partZ = 0.25f * (fromEdgeZ - (f32)(*squareZ << 2));
+    *squareX -= *cellX << 2;
+    *squareZ -= *cellZ << 2;
 }
 extern "C" {
 extern Grid *D_80478748;
-f32 HeightMap_Sample(Row *, int, int, f32, f32);
+f32 HeightMap_Sample(HeightRow *, int, int, f32, f32);
 u8 HullSet_Sweep(void *, const V4 *, const V4 *, Hit *, int, f32);
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out);
 }
-int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out) {
-    V4 d = *dir;
-    d.normalize();
-    V4 p = *start;
-    u32 px = 40;
-    u32 pz = 40;
+/* what the ray met (the result) */
+enum { HIT_SOMETHING = 2, HIT_GROUND = 3, LEFT_LEVEL = 4 };
+int Grid_StepRay(void *unused, const V4 *start, const V4 *dir, V4 *out) {
+    V4 step = *dir;
+    step.normalize();
+    V4 place = *start;
+    u32 lastX = 40;     /* no cell yet */
+    u32 lastZ = 40;
     Hit hit;
     for (;;) {
-        p += d;
-        if (p.y < -1000.0f || p.y > 1000.0f || p.x <= -320.0f || p.x >= 320.0f || p.z <= -320.0f || p.z >= 320.0f) {
-            *out = p;
-            return 4;
+        place += step;
+        if (place.y < -1000.0f || place.y > 1000.0f || place.x <= -320.0f || place.x >= 320.0f || place.z <= -320.0f || place.z >= 320.0f) {
+            *out = place;
+            return LEFT_LEVEL;
         }
-        u32 ix = (int)(320.0f + p.x);
-        u32 iz = (int)(320.0f + p.z);
-        u32 nx = ix >> 4;
-        u32 nz = iz >> 4;
-        if (nx != px || nz != pz) {
-            px = nx;
-            pz = nz;
+        /* the cell it is in; nothing reads lastX and lastZ afterwards */
+        u32 wholeX = (int)(320.0f + place.x);
+        u32 wholeZ = (int)(320.0f + place.z);
+        u32 newX = wholeX >> 4;
+        u32 newZ = wholeZ >> 4;
+        if (newX != lastX || newZ != lastZ) {
+            lastX = newX;
+            lastZ = newZ;
         }
-        u32 cx, cz, sx, sz;
-        f32 fx, fz;
-        grid_coords(&p, &cx, &cz, &sx, &sz, &fx, &fz);
-        if (p.y < HeightMap_Sample(D_80478748->c[cx][cz].x98, sx, sz, fx, fz)) {
-            *out = p;
-            return 3;
+        u32 cellX, cellZ, squareX, squareZ;
+        f32 partX, partZ;
+        grid_coords(&place, &cellX, &cellZ, &squareX, &squareZ, &partX, &partZ);
+        if (place.y < HeightMap_Sample(D_80478748->c[cellX][cellZ].heights, squareX, squareZ, partX, partZ)) {
+            *out = place;
+            return HIT_GROUND;
         }
-        u32 hx = (int)(320.0f + p.x);
-        u32 hz = (int)(320.0f + p.z);
-        if (HullSet_Sweep(&D_80478748->c[hx >> 4][hz >> 4], &p, &d, &hit, 1, 0.0f)) {
-            *out = hit.x0;
-            return 2;
+        u32 hitX = (int)(320.0f + place.x);
+        u32 hitZ = (int)(320.0f + place.z);
+        if (HullSet_Sweep(&D_80478748->c[hitX >> 4][hitZ >> 4], &place, &step, &hit, 1, 0.0f)) {
+            *out = hit.place;
+            return HIT_SOMETHING;
         }
     }
 }

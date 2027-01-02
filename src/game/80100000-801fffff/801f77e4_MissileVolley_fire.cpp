@@ -1,6 +1,9 @@
-/* 801f77e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MissileVolley_fire; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801f77e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MissileVolley_fire; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 801f78c8..801f78dc checks only the upper bound of the signed bone index.
    A negative index reads before bone_map. GC 801f797c, 801f7d14 and 801f7d2c store unset fourth components. */
+/* One arrow of a volley at one bone of one target; 801f7700 calls this every tenth of a second, 15 times. The arrow leaves the hand of the source
+   with a speed of 40. A target that walks almost along the line of fire is led by a random part of its way until the arrow is there; one that
+   crosses the line is not led. */
 /* GC 801f7644 initializes both characters and the target bone. 801f7700 checks active,
    subtracts the time step and caps the count. 801f77e4 reads the source and target matrices,
    saves the aim point and increments the count after the call to 801b7c90.
@@ -74,20 +77,20 @@ struct OwnM44 {
     V4 Pos() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
 struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
-struct Attach { Character *unit; int bone; };
+struct TargetPoint { Character *unit; int bone; };
 struct MissileVolley {
     u8 x0[4];
     u8 active;
-    u8 x5;
+    u8 starts_low;
     char p6[2];
     int count;
     f32 timer;
     V4 aim;
     Character *source;
-    Attach target;
+    TargetPoint target;
 };
-struct Tf { f32 v; Tf(f32 x) : v(x) {} };
-struct Tu { u32 v; Tu(u32 x) : v(x) {} };
+struct FloatConstant { f32 v; FloatConstant(f32 x) : v(x) {} };
+struct UIntConstant { u32 v; UIntConstant(u32 x) : v(x) {} };
 extern "C" {
 extern OwnM44 D_803d593c;
 struct Projectiles {
@@ -103,60 +106,63 @@ void ProjectileEmitter_LaunchWithVelocity(void *, const V4 &pos, void *obj, cons
 void MissileVolley_fire(MissileVolley *o);
 }
 /* bone lookup in two steps, as in exact 801f7644 */
-static inline u8 MapBone(const Skeleton *s, s8 bone) {
-    u8 idx = bone;
-    if (bone < 0x23) idx = s->bone_map[bone];
-    if (idx >= s->bone_count) idx = s->bone_map[0];
-    return idx;
+enum { HAND = 9, MAPPED_BONES = 0x23 };     /* places of a body, Skeleton::bone_map */
+static inline u8 MapBone(const Skeleton *skeleton, s8 bone) {
+    u8 index = bone;
+    if (bone < MAPPED_BONES) index = skeleton->bone_map[bone];
+    if (index >= skeleton->bone_count) index = skeleton->bone_map[0];
+    return index;
 }
-static inline OwnM44 *BoneMatrix(Character *u, int bone) {
-    if (!u->anim.skeleton) return &D_803d593c;
-    return (OwnM44 *)&u->anim.bone_matrices[MapBone(u->anim.skeleton, bone)];
+static inline OwnM44 *BoneMatrix(Character *character, int bone) {
+    if (!character->anim.skeleton) return &D_803d593c;
+    return (OwnM44 *)&character->anim.bone_matrices[MapBone(character->anim.skeleton, bone)];
 }
 /* the target and its bone are stored together (0x24, 0x28) and passed whole; 801f7644, which fills them, is exact with this too */
-static inline OwnM44 *BoneMatrix(const Attach &a) { return BoneMatrix(a.unit, a.bone); }
+static inline OwnM44 *BoneMatrix(const TargetPoint &target) { return BoneMatrix(target.unit, target.bone); }
 
 
-void MissileVolley_fire(MissileVolley *o) {
-    static Tf first(0.1f);
-    f32 lo = 0.5f * sda_m7528;
-    f32 hi = 15.0f * sda_m7528;
-    f32 loSq = lo * lo;
-    f32 hiSq = hi * hi;
-    o->timer = first.v;
-    OwnM44 *m = BoneMatrix(o->target);
-    V4 to(m->m[0][3], m->m[1][3], m->m[2][3]);
-    m = BoneMatrix(o->source, 9);
-    V4 from = m->Pos(); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten f4 to from.w at 801f797c (fix for PC port) */
-    V4 d(to.x - from.x, to.y - from.y, to.z - from.z);
-    f32 dist = My_sqrtf(d.FlatLenSq());
-    dist *= 0.5f + Rng_float(&sda_m6630);
-    Character *u = o->target.unit;
-    V4 v(u->pos.x - u->prev_pos.x, u->pos.y - u->prev_pos.y, u->pos.z - u->prev_pos.z);
-    f32 vsq = v.x * v.x + v.z * v.z;
-    if (vsq < hiSq && vsq > loSq) {
-        static Tf limit(0.1f);
-        f32 len = My_sqrtf(d.LenSq());
-        f32 speed = My_sqrtf(vsq);
-        f32 up = d.Cross(v).y;
-        f32 sine = fabsf_ptr(up) / (len * speed);
-        f32 t = dist / 40.0f;
-        if (sine > limit.v) t = 0.0f;
-        to.x += sda_m8000 * (v.x * t);
-        to.z += sda_m8000 * (v.z * t);
-        f32 j = 0.05f * (0.5f - Rng_float(&sda_m6630));
-        to.x += d.z * j;
-        to.z -= d.x * j;
+void MissileVolley_fire(MissileVolley *volley) {
+    static FloatConstant interval(0.1f);
+    /* between 0.5 and 15 units a second counts as walking; sda_m7528 is the time of a step, sda_m8000 the steps in a second */
+    f32 slowest = 0.5f * sda_m7528;
+    f32 fastest = 15.0f * sda_m7528;
+    f32 slowestSquared = slowest * slowest;
+    f32 fastestSquared = fastest * fastest;
+    volley->timer = interval.v;
+    OwnM44 *bone = BoneMatrix(volley->target);
+    V4 goal(bone->m[0][3], bone->m[1][3], bone->m[2][3]);
+    bone = BoneMatrix(volley->source, HAND);
+    V4 from = bone->Pos(); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten f4 to from.w at 801f797c (fix for PC port) */
+    V4 way(goal.x - from.x, goal.y - from.y, goal.z - from.z);
+    f32 distance = My_sqrtf(way.FlatLenSq());
+    distance *= 0.5f + Rng_float(&sda_m6630);
+    Character *target = volley->target.unit;
+    V4 moved(target->pos.x - target->prev_pos.x, target->pos.y - target->prev_pos.y, target->pos.z - target->prev_pos.z);
+    f32 movedSquared = moved.x * moved.x + moved.z * moved.z;
+    if (movedSquared < fastestSquared && movedSquared > slowestSquared) {
+        static FloatConstant steepest(0.1f);
+        f32 length = My_sqrtf(way.LenSq());
+        f32 speed = My_sqrtf(movedSquared);
+        f32 cross = way.Cross(moved).y;
+        f32 sine = fabsf_ptr(cross) / (length * speed);
+        f32 lead = distance / 40.0f;      /* time of flight; the distance has been made 0.5 to 1.5 times as long */
+        if (sine > steepest.v) lead = 0.0f;
+        goal.x += sda_m8000 * (moved.x * lead);
+        goal.z += sda_m8000 * (moved.z * lead);
+        f32 sideways = 0.05f * (0.5f - Rng_float(&sda_m6630));
+        goal.x += way.z * sideways;
+        goal.z -= way.x * sideways;
     }
-    o->aim = to; /* ORIGINAL READS UNSET VALUE: to.w is never set; the DOL stores the unwritten f29 at 801f7d14 (fix for PC port) */
-    V4 dir = to - from; /* dir.w is unset too: the DOL stores the same unwritten f29 at 801f7d2c */
-    if (o->x5) {
-        static Tf drop(-10.0f);
-        static Tu n(5);
-        if (o->count < n.v) dir.y += drop.v * (1.0f - (f32)o->count / (f32)n.v);
+    volley->aim = goal; /* ORIGINAL READS UNSET VALUE: goal.w is never set; the DOL stores the unwritten f29 at 801f7d14 (fix for PC port) */
+    V4 velocity = goal - from; /* velocity.w is unset too: the DOL stores the same unwritten f29 at 801f7d2c */
+    /* the first five shots go low, each a little less */
+    if (volley->starts_low) {
+        static FloatConstant lowest(-10.0f);
+        static UIntConstant lowShots(5);
+        if (volley->count < lowShots.v) velocity.y += lowest.v * (1.0f - (f32)volley->count / (f32)lowShots.v);
     }
-    dir.Normalize();
-    dir *= sda_m7cc8;
-    ProjectileEmitter_LaunchWithVelocity(D_803c76ec.part_801bbbdc, from, o->source, dir, 1, 0);
-    o->count++;
+    velocity.Normalize();
+    velocity *= sda_m7cc8;
+    ProjectileEmitter_LaunchWithVelocity(D_803c76ec.part_801bbbdc, from, volley->source, velocity, 1, 0);
+    volley->count++;
 }

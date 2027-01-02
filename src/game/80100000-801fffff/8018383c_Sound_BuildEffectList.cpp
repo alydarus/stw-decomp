@@ -1,10 +1,12 @@
-/* 8018383c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Sound_BuildEffectList */
+/* 8018383c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Sound_BuildEffectList; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 #include "include/sound.h"
 
 /* Builds the list of sound effects that a named sound has: one effect for every script entry with its number.
-   The effect class names are not known; they are named after the script lists they come from.
+   The lists are those of the scripts, as 80185384 and 80186b84 fill them; "number" stands for the name. The names of the effect classes are
+   not known: A reverb, B turns a SOUND_INSTANCE on or off, C unloads a sound bank and D loads one, E6 plays a sample and E7 a sample at a
+   place, F1 is music, F2 a stream and F3 a stream at a place (groups of SoundRecord in include/sound.h).
    Append keeps its result in its own variable: the DOL copies the new effect out of the list end before
    filling it (mr r3, r23 at 0x80183928); returning the list end directly fills it through r23. */
 typedef unsigned char u8;
@@ -67,18 +69,18 @@ static const char *earlierText[35] = {
     "GC_HW2_Release_Prefix.h",
 };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-/* script entries, one list per kind */
-struct ListA { u16 sound; char p2[0xc - 2]; ListA *next; };
-struct ListB { u16 sound; int value; u8 flag; char p9[0x10 - 9]; ListB *next; };
-struct ListC { u16 sound; u8 value; char p3[8 - 3]; ListC *next; };
-struct ListE { u16 sound; int kind; int value; char pc[0x10 - 0xc]; ListE *next; };
-struct ListG { u16 sound; u8 on : 1; char p3[8 - 3]; ListG *next; };
+/* script entries, one list per kind (80185384) */
+struct ReverbEntry { u16 sound; char p2[0xc - 2]; ReverbEntry *next; };
+struct InstanceEntry { u16 sound; int value; u8 flag; char p9[0x10 - 9]; InstanceEntry *next; };
+struct BankEntry { u16 sound; u8 value; char p3[8 - 3]; BankEntry *next; };
+struct SampleEntry { u16 sound; int kind; int value; char pc[0x10 - 0xc]; SampleEntry *next; };
+struct EnableEntry { u16 sound; u8 on : 1; char p3[8 - 3]; EnableEntry *next; };
 struct Effect {
     virtual void f0();
     Effect *next;
     Effect() { next = 0; }
 };
-struct EffectA : Effect { ListA *entry; EffectA() { entry = 0; } virtual void f0(); };
+struct EffectA : Effect { ReverbEntry *entry; EffectA() { entry = 0; } virtual void f0(); };
 struct EffectB : Effect { int value; u8 flag : 1; EffectB() { value = -1; flag = 0; } virtual void f0(); };
 struct EffectC : Effect { u8 value; EffectC() { value = 0xff; } virtual void f0(); };
 struct EffectD : Effect { u8 value; EffectD() { value = 0xff; } virtual void f0(); };
@@ -101,13 +103,13 @@ struct EffectF2 : Effect { SoundRecord *entry; EffectF2() { entry = 0; } virtual
 struct EffectF3 : Effect { SoundRecord *entry; u8 xc; EffectF3() { entry = 0; xc = 0; } virtual void f0(); };
 extern "C" {
 extern u8 sda_m6cbd;    /* sound is on */
-extern ListA *sda_m6d54;
-extern ListB *sda_m6d2c;
-extern ListE *sda_m6d64;
-extern ListC *sda_m6d4c;
-extern ListC *sda_m6d3c;
+extern ReverbEntry *sda_m6d54;
+extern InstanceEntry *sda_m6d2c;
+extern SampleEntry *sda_m6d64;
+extern BankEntry *sda_m6d4c;       /* banks to load */
+extern BankEntry *sda_m6d3c;       /* banks to unload */
 extern SoundRecord *sda_m6d5c;
-extern ListG *sda_m6d44;
+extern EnableEntry *sda_m6d44;
 extern char sda_m6d6c;    /* the sound names */
 }
 /* adds a new effect at the end of the list */
@@ -124,67 +126,72 @@ template <class T> static inline T *Append(Effect **head, Effect *&last) {
     }
     return made;
 }
-extern "C" void Sound_BuildEffectList(char *name, Effect **head, u32 *on) {
+/* SampleEntry::kind and SoundRecord::group */
+enum { SAMPLE_2D = 6, SAMPLE_3D = 7 };
+enum { MUSIC_0 = 0, MUSIC_1 = 1, STREAM = 2, STREAM_3D_A = 3, STREAM_3D_B = 4 };
+enum { NO_SOUND = 0xffff };
+/* *head: the list that is made; *enabled: whether the scripts switch the sound on, left alone when they do not say */
+extern "C" void Sound_BuildEffectList(char *name, Effect **head, u32 *enabled) {
     if (sda_m6cbd && name && strlen(name)) {
-        ListA *a = sda_m6d54;
-        ListB *b = sda_m6d2c;
-        ListE *e = sda_m6d64;
-        ListC *d = sda_m6d4c;
-        ListC *c = sda_m6d3c;
-        SoundRecord *f = sda_m6d5c;
-        ListG *g = sda_m6d44;
-        int r = SoundNameList_Find(&sda_m6d6c, name);
-        if ((u16)r != 0xffff) {
+        ReverbEntry *reverb = sda_m6d54;
+        InstanceEntry *instance = sda_m6d2c;
+        SampleEntry *sample = sda_m6d64;
+        BankEntry *bankToLoad = sda_m6d4c;
+        BankEntry *bankToUnload = sda_m6d3c;
+        SoundRecord *stream = sda_m6d5c;
+        EnableEntry *enable = sda_m6d44;
+        int number = SoundNameList_Find(&sda_m6d6c, name);
+        if ((u16)number != NO_SOUND) {
             Effect *last = 0;
-            for (; a; a = a->next) {
-                if ((u16)r == a->sound) Append<EffectA>(head, last)->entry = a;
+            for (; reverb; reverb = reverb->next) {
+                if ((u16)number == reverb->sound) Append<EffectA>(head, last)->entry = reverb;
             }
-            for (; b; b = b->next) {
-                if ((u16)r == b->sound) {
-                    EffectB *n = Append<EffectB>(head, last);
-                    n->value = b->value;
-                    n->flag = b->flag;
+            for (; instance; instance = instance->next) {
+                if ((u16)number == instance->sound) {
+                    EffectB *effect = Append<EffectB>(head, last);
+                    effect->value = instance->value;
+                    effect->flag = instance->flag;
                 }
             }
-            for (; c; c = c->next) {
-                if ((u16)r == c->sound) Append<EffectC>(head, last)->value = c->value;
+            for (; bankToUnload; bankToUnload = bankToUnload->next) {
+                if ((u16)number == bankToUnload->sound) Append<EffectC>(head, last)->value = bankToUnload->value;
             }
-            for (; d; d = d->next) {
-                if ((u16)r == d->sound) Append<EffectD>(head, last)->value = d->value;
+            for (; bankToLoad; bankToLoad = bankToLoad->next) {
+                if ((u16)number == bankToLoad->sound) Append<EffectD>(head, last)->value = bankToLoad->value;
             }
-            for (; e; e = e->next) {
-                if ((u16)r == e->sound) {
-                    switch (e->kind) {
-                    case 6:
-                        Append<EffectE6>(head, last)->value = e->value;
+            for (; sample; sample = sample->next) {
+                if ((u16)number == sample->sound) {
+                    switch (sample->kind) {
+                    case SAMPLE_2D:
+                        Append<EffectE6>(head, last)->value = sample->value;
                         break;
-                    case 7:
-                        Append<EffectE7>(head, last)->value = e->value;
+                    case SAMPLE_3D:
+                        Append<EffectE7>(head, last)->value = sample->value;
                         break;
                     }
                 }
             }
-            for (; f; f = f->next) {
-                if ((u16)r == f->name) {
-                    switch (f->group) {
-                    case 0:
+            for (; stream; stream = stream->next) {
+                if ((u16)number == stream->name) {
+                    switch (stream->group) {
+                    case MUSIC_0:
+                        break;      /* makes no effect */
+                    case MUSIC_1:
+                        Append<EffectF1>(head, last)->entry = stream;
                         break;
-                    case 1:
-                        Append<EffectF1>(head, last)->entry = f;
+                    case STREAM:
+                        Append<EffectF2>(head, last)->entry = stream;
                         break;
-                    case 2:
-                        Append<EffectF2>(head, last)->entry = f;
-                        break;
-                    case 3:
-                    case 4:
-                        Append<EffectF3>(head, last)->entry = f;
+                    case STREAM_3D_A:
+                    case STREAM_3D_B:
+                        Append<EffectF3>(head, last)->entry = stream;
                         break;
                     }
                 }
             }
-            if (on) {
-                for (; g; g = g->next) {
-                    if ((u16)r == g->sound) *on = g->on ? 1 : 0;
+            if (enabled) {
+                for (; enable; enable = enable->next) {
+                    if ((u16)number == enable->sound) *enabled = enable->on ? 1 : 0;
                 }
             }
         }

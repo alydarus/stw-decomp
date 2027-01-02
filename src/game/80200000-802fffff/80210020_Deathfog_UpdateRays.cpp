@@ -1,8 +1,11 @@
-/* 80210020 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Deathfog_UpdateRays */
+/* 80210020 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Deathfog_UpdateRays; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
-/* Deathfog_UpdateRays: draws the 20 pairs of fading beams, written with the Xbox twin 0x14f290 (no map entry; found by its
+/* The beams of the death fog, once a frame: each of the 20 pairs grows brighter for the first half of its time and fades in the second; then the pair
+ * rests (duration 0). Every beam is a unit shape made 0.3 wide and `length` long, turned by its three angles and put at the fog. The first of a
+ * pair is black, the second has its own colour and is brightLength times as long.
+ * Written with the Xbox twin 0x14f290 (no map entry; found by its
  * RotX 0x1ac5f0 / RotY 0x1ac700 calls). Same steps there: frame count = (1/60) / frame time turned into an int through
  * memory (inline conversion at 0x14f2bf..0x14f2df), matrix identity 0x38180, V4 ctor 0x1ad190 + Scale 0x1aace0, three
  * angles wrapped to 2*pi and RotX / RotY / RotZ (0x1ac810), Translate 0x1ab000, fade value, SetMatrix 0x235c0,
@@ -16,17 +19,17 @@ double cos(double);
 double sin(double);
 }
 static inline void FloatToInt(int &out, f32 f) { int n = (int)f; out = n; }
-static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
-static inline u8 Alpha(u8 v, f32 alpha) { return rndi((f32)v * alpha); }
+static inline int RoundToInt(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
+static inline u8 Alpha(u8 v, f32 alpha) { return RoundToInt((f32)v * alpha); }
 struct V4 { f32 x, y, z, w; V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
-struct Col { u8 r, g, b, a; };
-struct Mat;
-extern Mat D_8034c0fc;
-struct Mat {
+struct Colour { u8 r, g, b, a; };
+struct Matrix;
+extern Matrix D_8034c0fc;
+struct Matrix {
     f32 r[4][4];
     void Identity() {
         if (sda_m7939 == 0) {
-            Mat *m = &D_8034c0fc;
+            Matrix *m = &D_8034c0fc;
             m->r[0][0] = 1.0f; m->r[0][1] = 0.0f; m->r[0][2] = 0.0f; m->r[0][3] = 0.0f;
             m->r[1][0] = 0.0f; m->r[1][1] = 1.0f; m->r[1][2] = 0.0f; m->r[1][3] = 0.0f;
             m->r[2][0] = 0.0f; m->r[2][1] = 0.0f; m->r[2][2] = 1.0f; m->r[2][3] = 0.0f;
@@ -84,76 +87,81 @@ struct Mat {
         }
     }
 };
-struct E98 {
-    int x0; int x4; void *vt; Col c; u8 flag; char p11[3]; Mat m;
-    char p54[0x74 - 0x54]; f32 sy; char p78[4]; Col col; f32 ax, ay, az; char p8c[4]; int t; int dur;
-    void SetMatrix(const Mat &s) { m = s; }
-    void SetColour(Col s) { c.r = s.r; c.g = s.g; c.b = s.b; c.a = s.a; }
+struct Beam {
+    int x0; int x4; void *vt; Colour drawn; u8 flag; char p11[3]; Matrix matrix;
+    char p54[0x74 - 0x54]; f32 length; char p78[4]; Colour colour; f32 angleX, angleY, angleZ; char p8c[4]; int time; int duration;
+    void SetMatrix(const Matrix &from) { matrix = from; }
+    void SetColour(Colour from) { drawn.r = from.r; drawn.g = from.g; drawn.b = from.b; drawn.a = from.a; }
 };
-struct O {
-    char p0[0x384]; E98 a[20]; E98 b[20]; char p1b44[4]; V4 pos;
+enum { BEAMS = 20 };
+/* two sets of beams: beam i of one goes with beam i of the other, which takes its time from it */
+struct Deathfog {
+    char p0[0x384]; Beam dark[BEAMS]; Beam bright[BEAMS]; char p1b44[4]; V4 position;
 };
-extern "C" void Deathfog_UpdateRays(f32 k, f32 alpha, O *o) {
-    int step;
+extern "C" void Deathfog_UpdateRays(f32 brightLength, f32 alpha, Deathfog *fog) {
+    int step;       /* steps of the game in this frame */
     FloatToInt(step, D_80360434[1] / sda_m7528);
-    for (int i = 0; i < 20; i++) {
-        E98 *e = &o->a[i];
-        if (e->dur != 0) {
-            if ((e->t += step) >= e->dur) {
-                e->dur = 0;
+    for (int i = 0; i < BEAMS; i++) {
+        Beam *beam = &fog->dark[i];
+        if (beam->duration != 0) {
+            if ((beam->time += step) >= beam->duration) {
+                beam->duration = 0;
             } else {
-                Mat m;
-                f32 ax, ay, az, bx, by, bz;
-                f32 c, s;
-                m.Identity();
-                m.Scale(V4(0.3f, e->sy, 0.3f));
-                ax = e->ax;
-                ax -= 6.2831855f * (f32)rndi(ax / 6.2831855f);
-                c = cos(ax);
-                s = sin(ax);
-                m.RotX(c, s);
-                ay = e->ay;
-                ay -= 6.2831855f * (f32)rndi(ay / 6.2831855f);
-                c = cos(ay);
-                s = sin(ay);
-                m.RotY(c, s);
-                az = e->az;
-                az -= 6.2831855f * (f32)rndi(az / 6.2831855f);
-                c = cos(az);
-                s = sin(az);
-                m.RotZ(c, s);
-                m.Translate(o->pos);
-                int h = e->dur >> 1;
-                int vi;
-                if (e->t < h) vi = (int)(128.0f * ((f32)(e->t * 2) / (f32)e->dur));
-                else vi = (int)(128.0f * (1.0f - (f32)(e->t - h) / (f32)h));
-                u8 v = vi;
-                u8 al = Alpha(v, alpha);
-                Col col = {0, 0, 0, al};
-                e->SetMatrix(m);
-                e->SetColour(col);
-                m.Identity();
-                m.Scale(V4(0.3f, k * o->b[i].sy, 0.3f));
-                bx = o->b[i].ax;
-                bx -= 6.2831855f * (f32)rndi(bx / 6.2831855f);
-                c = cos(bx);
-                s = sin(bx);
-                m.RotX(c, s);
-                by = o->b[i].ay;
-                by -= 6.2831855f * (f32)rndi(by / 6.2831855f);
-                c = cos(by);
-                s = sin(by);
-                m.RotY(c, s);
-                bz = o->b[i].az;
-                bz -= 6.2831855f * (f32)rndi(bz / 6.2831855f);
-                c = cos(bz);
-                s = sin(bz);
-                m.RotZ(c, s);
-                m.Translate(o->pos);
-                o->b[i].col.a = al;
-                E98 *bb = o->b;
-                bb[i].SetMatrix(m);
-                bb[i].SetColour(o->b[i].col);
+                Matrix matrix;
+                f32 angleX, angleY, angleZ, angleX2, angleY2, angleZ2;
+                f32 cosine, sine;
+                /* the black one */
+                matrix.Identity();
+                matrix.Scale(V4(0.3f, beam->length, 0.3f));
+                angleX = beam->angleX;
+                angleX -= 6.2831855f * (f32)RoundToInt(angleX / 6.2831855f);
+                cosine = cos(angleX);
+                sine = sin(angleX);
+                matrix.RotX(cosine, sine);
+                angleY = beam->angleY;
+                angleY -= 6.2831855f * (f32)RoundToInt(angleY / 6.2831855f);
+                cosine = cos(angleY);
+                sine = sin(angleY);
+                matrix.RotY(cosine, sine);
+                angleZ = beam->angleZ;
+                angleZ -= 6.2831855f * (f32)RoundToInt(angleZ / 6.2831855f);
+                cosine = cos(angleZ);
+                sine = sin(angleZ);
+                matrix.RotZ(cosine, sine);
+                matrix.Translate(fog->position);
+                /* 0 to 128 and back to 0 */
+                int half = beam->duration >> 1;
+                int strength;
+                if (beam->time < half) strength = (int)(128.0f * ((f32)(beam->time * 2) / (f32)beam->duration));
+                else strength = (int)(128.0f * (1.0f - (f32)(beam->time - half) / (f32)half));
+                u8 strengthByte = strength;
+                u8 alphaByte = Alpha(strengthByte, alpha);
+                Colour colour = {0, 0, 0, alphaByte};
+                beam->SetMatrix(matrix);
+                beam->SetColour(colour);
+                /* the coloured one, as strong as the black one */
+                matrix.Identity();
+                matrix.Scale(V4(0.3f, brightLength * fog->bright[i].length, 0.3f));
+                angleX2 = fog->bright[i].angleX;
+                angleX2 -= 6.2831855f * (f32)RoundToInt(angleX2 / 6.2831855f);
+                cosine = cos(angleX2);
+                sine = sin(angleX2);
+                matrix.RotX(cosine, sine);
+                angleY2 = fog->bright[i].angleY;
+                angleY2 -= 6.2831855f * (f32)RoundToInt(angleY2 / 6.2831855f);
+                cosine = cos(angleY2);
+                sine = sin(angleY2);
+                matrix.RotY(cosine, sine);
+                angleZ2 = fog->bright[i].angleZ;
+                angleZ2 -= 6.2831855f * (f32)RoundToInt(angleZ2 / 6.2831855f);
+                cosine = cos(angleZ2);
+                sine = sin(angleZ2);
+                matrix.RotZ(cosine, sine);
+                matrix.Translate(fog->position);
+                fog->bright[i].colour.a = alphaByte;
+                Beam *second = fog->bright;
+                second[i].SetMatrix(matrix);
+                second[i].SetColour(fog->bright[i].colour);
             }
         }
     }
