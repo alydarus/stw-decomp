@@ -1,11 +1,14 @@
-/* 80133f44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ArchiIdleModule_read_notes; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80133f44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ArchiIdleModule_read_notes; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 801340a8 saves the type 2 payload at +0x3c (checked by 80133144).
  * GC 801265e4 validates the uid at Navigator +0x84 against +0x80. GC
  * 8012b608 restores its state at +0xa4. Message layout follows MsgSlot
- * and CombatManager in w6_types.h. GC 801341dc..801341fc reports a full
+ * and CombatManager in shared/combat_manager.h. GC 801341dc..801341fc reports a full
  * ring (802fb328 + 0x172) then writes through a null slot, as in 80133d48. */
 #include "match/ctx.h"
-#include "include/shared/character.h"
+#include "match/combat_module.h"
+#include "match/target_module.h"
+#include "match/message_ring.h"
+#include "match/message_types.h"
 
 
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb328
@@ -17,97 +20,32 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern void Debug_Printf(const char *, ...);
-extern s32 Debug_FlushPrint_stub(void);
 
 
-typedef struct {
-    char pad[0x24];
-    Character *owner;
-    CombatManager *manager;
-    Character *target;
-    char pad30[0x80 - 0x30];
-    Character *handle_ptr;
-    u32 handle_uid;
-    char pad88[0xa4 - 0x88];
-    int state;
-} Navigator;
+/* TargetModule::mode; what the number does is not known, 8012b608 puts the saved mode back */
+enum { MODE_OF_ARCHI = 8 };
 
-typedef struct {
-    char p0[0x1c];
-    int moduleId;
-    char p20[8];
-    CombatManager *manager;
-    char p2c[4];
-    Navigator *navigator;
-    char p34[8];
-    Character *target;
-} Module;
-
-static inline int has(MsgRing *q, int f) { f = q->pump_mask & f; return f; }
-static inline int Cur(MsgRing *q) { return has(q, q->slot[q->cursor].type); }
-
-static inline MsgSlot *Find(MsgRing *q) {
-    u8 again;
-    do {
-        again = 0;
-        while (q->slot[q->cursor].is_free) {
-            if (++q->cursor == 10) q->cursor = 0;
-            if (q->cursor == q->write) return 0;
-        }
-        {
-            MsgSlot *e = &q->slot[q->cursor];
-            if (e->listeners & q->pump_bit) {
-                again = 1;
-                e->is_free = 1;
-                e->type = 1;
-                e->flag = 0;
-                q->live--;
-            } else {
-                e->listeners |= q->pump_bit;
-                if (!Cur(q)) {
-                    again = 1;
-                    if (++q->cursor == 10) q->cursor = 0;
-                    if (q->cursor == q->write) return 0;
-                }
-            }
-        }
-    } while (again);
-    return &q->slot[q->cursor];
-}
-
-static inline MsgSlot *First(MsgRing *q, int m) {
-    q->cursor = q->write;
-    q->pump_bit = m;
-    return Find(q);
-}
-
-static inline MsgSlot *Next(MsgRing *q) {
-    if (++q->cursor == 10) q->cursor = 0;
-    if (q->cursor == q->write) return 0;
-    return Find(q);
-}
-
-void ArchiIdleModule_read_notes(Module *module) {
-    MsgSlot *ev;
-    for (ev = First(&module->manager->ring, 1 << module->moduleId);
-         ev != 0; ev = Next(&module->manager->ring)) {
-        switch (ev->type) {
-        case 2:
-            module->target = ev->arg.sender;
+/* The idle module of the characters of class ARCHI: a new target makes his target module let go of the old one. The post is CombatManager_Post
+ * of match/message_ring.h, written out. */
+void ArchiIdleModule_read_notes(CombatModule *module) {
+    MsgSlot *message;
+    for (message = MsgRing_First(&module->manager->ring, 1 << module->module_index); message != 0; message = MsgRing_Next(&module->manager->ring)) {
+        switch (message->type) {
+        case MSG_NEW_TARGET:
+            module->target = message->arg.sender;
             if (module->target) {
-                Navigator *nav = module->navigator;
-                if (nav->target && nav->state != 8) {
+                TargetModule *navigator = module->navigator;
+                if (navigator->target && (s32)navigator->mode != MODE_OF_ARCHI) {
                     MsgRing *ring;
-                    MsgSlot *slot;
-                    s8 at, first;
+                    MsgSlot *let_go;
+                    s8 i, start;
                     int k;
-                    ring = &nav->manager->ring;
+                    ring = &navigator->manager->ring;
 
-                    if (ring->posted_types & 0x800000) {
+                    if (ring->posted_types & MSG_LET_GO) {
                         for (k = 0; k < 10; k++) {
                             MsgSlot *old = &ring->slot[k];
-                            if (!old->is_free && old->type == 0x800000) {
+                            if (!old->is_free && old->type == MSG_LET_GO) {
                                 old->is_free = 1;
                                 old->type = 1;
                                 old->flag = 0;
@@ -116,35 +54,35 @@ void ArchiIdleModule_read_notes(Module *module) {
                             }
                         }
                     }
-                    ring->posted_types |= 0x800000;
-                    at = ring->write;
-                    first = at;
+                    ring->posted_types |= MSG_LET_GO;
+                    i = ring->write;
+                    start = i;
                     do {
-                        slot = &ring->slot[at];
-                        if (slot->is_free) {
-                            slot->is_free = 0;
-                            slot->flag = 0;
-                            slot->listeners = 0;
-                            slot->type = 0x800000;
+                        let_go = &ring->slot[i];
+                        if (let_go->is_free) {
+                            let_go->is_free = 0;
+                            let_go->flag = 0;
+                            let_go->listeners = 0;
+                            let_go->type = MSG_LET_GO;
                             ring->live++;
-                            ring->write = at + 1;
+                            ring->write = i + 1;
                             if (ring->write == 10) ring->write = 0;
-                            goto found;
+                            goto posted;
                         }
-                        at++;
-                        if (at == 10) at = 0;
-                    } while (at != first);
-                    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+                        i++;
+                        if (i == 10) i = 0;
+                    } while (i != start);
+                    Debug_Printf(MSG_RING_FULL);
                     Debug_FlushPrint_stub();
-                    slot = NULL;
-                found:
-                    slot->arg.sender = nav->target;
-                    slot->arg2.kind = 2;
-                    slot->flag = 1;
+                    let_go = NULL;
+                posted:
+                    let_go->arg.sender = navigator->target;
+                    let_go->arg2.kind = 2;       /* only if he is no good any more */
+                    let_go->flag = 1;
                 }
-                nav->state = 8;
-                nav->handle_ptr = 0;
-                nav->owner->health.flags42.b4 = 1;
+                navigator->mode = MODE_OF_ARCHI;
+                navigator->named_target = 0;
+                navigator->owner->health.flags42.b4 = 1;
             }
         }
     }

@@ -1,11 +1,9 @@
 /* 80136abc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TacticalModule_read_notes; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
+/* The tactical module (where to stand around the target) reads its messages: most of them make it choose a new place, some at once.
+ * Messages: match/message_types.h; fields: match/tactical_module.h. flags7c b2 asks for a new place, move_timer -1 ends the wait before it. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
 extern "C" double __frsqrte(double);
 extern "C" float nanTable_804782e0[16];
 static inline float Sqrt(float x) {
@@ -47,100 +45,21 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Character;
-struct Message {
-    union { Character *target; int i; float f; } what;
-    union { int i; u8 flag; } more;
-    u8 used;
-    u8 ready;
-    int type;
-    int readers;
-};
-/* ten messages in a ring; every reader marks those it has seen */
-struct Queue {
-    Message message[10];
-    int x118;
-    int wanted;
-    int reader;
-    s8 at;
-    u8 count;
-    s8 start;
-    int Wants(int type) {
-        type = wanted & type;
-        return type;
-    }
-    int WantsCurrent() { return Wants(message[at].type); }
-    Message *Find() {
-        u8 again;
-        do {
-            again = 0;
-            while (message[at].used) {
-                if (++at == 10) at = 0;
-                if (at == start) return 0;
-            }
-            {
-                Message *m = &message[at];
-                if (m->readers & reader) {
-                    again = 1;
-                    m->used = 1;
-                    m->type = 1;
-                    m->ready = 0;
-                    count--;
-                } else {
-                    m->readers |= reader;
-                    if (!WantsCurrent()) {
-                        again = 1;
-                        if (++at == 10) at = 0;
-                        if (at == start) return 0;
-                    }
-                }
-            }
-        } while (again);
-        return &message[at];
-    }
-    Message *First(int reader_) {
-        at = start;
-        reader = reader_;
-        return Find();
-    }
-    Message *Next() {
-        if (++at == 10) at = 0;
-        if (at == start) return 0;
-        return Find();
-    }
-};
-struct Mailbox { char p0[8]; Queue queue; char pe0[0x11c - 0xe0]; int melee_flag; };
-struct Place { char p0[0x54]; V4 position; char p64[0xc7 - 0x64]; u8 octantDistance; };
-struct Moves { char p0[0x65]; Bits8 flags65; };
-struct TacticalModule {
-    char p0[0x1c];
-    int reader;
-    char p20[0x28 - 0x20];
-    Mailbox *mailbox;
-    Character *fighter;
-    Place *place;
-    Moves *moves;
-    u16 state;
-    Character *target;
-    char p40[0x64 - 0x40];
-    int surrounding_countdown;
-    float group_dist;
-    char p6c[4];
-    float max_dist;
-    float move_timer;
-    int mode;
-    Bits8 flags7c;
-    u8 wanted_group;
-    char p7e[2];
-    u8 flank_type;
-    u8 ally_octant;
-};
+#include "match/tactical_module.h"
+#include "match/steering_helper.h"
+#include "match/target_module.h"
+#include "match/message_ring.h"
+#include "match/message_types.h"
+/* TacticalModule::mode (80137688) */
+enum { TACTICS_IDLE = 0 };
+enum { MELEE_ATTACKER = 1 };        /* CombatManager::melee_flag */
+enum { FRONT_MAN = 1 };             /* Health::slot: the first of his slice around the target */
 extern "C" {
 void TacticalModule_clear_place(TacticalModule *);
 void TacticalModule_choose_mode(TacticalModule *);
 void TacticalModule_set_group_distance(TacticalModule *, u8, float);
 void BlockPlace__7TacticsFUcf(void *, int, float);
-void TacticalModule_read_notes(TacticalModule *b);
+void TacticalModule_read_notes(TacticalModule *module);
 }
 /* which of eight ways a step on the floor goes, 0 along z */
 static inline int EighthOf(float x, float z) {
@@ -176,97 +95,109 @@ static inline int EighthOf(float x, float z) {
     }
     return way;
 }
-/* takes the messages that came for this one */
-void TacticalModule_read_notes(TacticalModule *b) {
-    Message *m;
-    for (m = b->mailbox->queue.First(1 << b->reader); m != 0; m = b->mailbox->queue.Next()) {
-        switch (m->type) {
-        case 2:
-            if (b->target != m->what.target) {
-                TacticalModule_clear_place(b);
-                b->target = m->what.target;
-                if (m->what.target != 0) {
-                    b->state = 3;
-                    b->wanted_group = b->fighter->health.group;
-                    b->surrounding_countdown = 0;
-                    b->flags7c.b2 = 1;
-                    b->flags7c.b3 = 1;
-                    b->flags7c.b1 = 0;
-                    b->move_timer = -1.0f;
+void TacticalModule_read_notes(TacticalModule *module) {
+    MsgSlot *message;
+    for (message = MsgRing_First(&module->base.manager->ring, 1 << module->base.module_index); message != 0; message = MsgRing_Next(&module->base.manager->ring)) {
+        switch (message->type) {
+        case MSG_NEW_TARGET:
+            if (module->base.target != message->arg.sender) {
+                TacticalModule_clear_place(module);
+                module->base.target = message->arg.sender;
+                if (message->arg.sender != 0) {
+                    module->base.priority = 3;
+                    module->wanted_group = module->base.host->health.group;
+                    module->surrounding_countdown = 0;
+                    module->flags7c.b2 = 1;
+                    module->flags7c.b3 = 1;
+                    module->flags7c.b1 = 0;
+                    module->move_timer = -1.0f;
                 } else {
-                    b->state = 0;
-                    b->flags7c.b0 = 0;
+                    module->base.priority = 0;
+                    module->flags7c.b0 = 0;
                 }
             }
             break;
-        case 0x8000:
-            b->flags7c.b2 = 1;
+
+        case MSG_STEERING_ARRIVED:
+            module->flags7c.b2 = 1;
             break;
-        case 0x10000:
-            b->move_timer = -1.0f;
-            b->flags7c.b2 = 1;
+
+        case MSG_PLACE_CHANGED:
+            module->move_timer = -1.0f;
+            module->flags7c.b2 = 1;
             break;
-        case 0x10:
-            b->flags7c.b1 = 1;
-            b->flank_type = m->what.i;
-            b->flags7c.b0 = 1;
-            if (b->mode == 0) TacticalModule_choose_mode(b);
+
+        case MSG_FLANK:
+            module->flags7c.b1 = 1;
+            module->flank_type = message->arg.value;
+            module->flags7c.b0 = 1;
+            if (module->mode == TACTICS_IDLE) TacticalModule_choose_mode(module);
             break;
-        case 4:
-            if (m->more.i == 4) {
-                b->flags7c.b5 = 1;
-                b->move_timer = -1.0f;
+
+        case MSG_WAS_HIT:
+            if (message->arg2.kind == 4) {          /* 800e6fec sends 4 when the attacker has state30c.b3 */
+                module->flags7c.b5 = 1;
+                module->move_timer = -1.0f;
             }
             break;
-        case 0x20:
-            b->flags7c.b4 = m->more.flag;
-            if (b->fighter->health.slot == 1 && b->target) {
-                float f = m->what.f;
-                b->group_dist = f;
-                TacticalModule_set_group_distance(b, b->wanted_group, f);
-                b->move_timer = -1.0f;
-                b->flags7c.b2 = 1;
+
+        case MSG_KEEP_DISTANCE:
+            module->flags7c.b4 = message->arg2.on;
+            if (module->base.host->health.slot == FRONT_MAN && module->base.target) {
+                float distance = message->arg.range;
+                module->group_dist = distance;
+                TacticalModule_set_group_distance(module, module->wanted_group, distance);
+                module->move_timer = -1.0f;
+                module->flags7c.b2 = 1;
             }
             break;
-        case 8:
-            if (m->more.i <= 2 && b->fighter->health.slot == 1 && b->target && b->target->health.attack_state == 1 && b->place->octantDistance <= 2) {
-                b->group_dist = 5.0f;
-                TacticalModule_set_group_distance(b, b->wanted_group, b->group_dist);
-                b->move_timer = -1.0f;
-                b->flags7c.b2 = 1;
+
+        case MSG_ATTACK_AT_ME:
+            /* the front man, near his target, steps back to 5 m */
+            if (message->arg2.kind <= NOTE_ATTACK && module->base.host->health.slot == FRONT_MAN && module->base.target && module->base.target->health.attack_state == 1 && module->base.navigator->octantDistance <= 2) {
+                module->group_dist = 5.0f;
+                TacticalModule_set_group_distance(module, module->wanted_group, module->group_dist);
+                module->move_timer = -1.0f;
+                module->flags7c.b2 = 1;
             }
             break;
-        case 0x200:
-            if (b->target && b->moves->flags65.b0) {
-                b->fighter->nearness_unread = -6.0f;
-                b->flags7c.b1 = 1;
-                b->move_timer = -1.0f;
+
+        case MSG_PATH:
+            /* he follows a path now: his direction, seen from the target, is entered as blocked at his distance */
+            if (module->base.target && module->base.steering->flags65.b0) {
+                module->base.host->nearness_unread = -6.0f;
+                module->flags7c.b1 = 1;
+                module->move_timer = -1.0f;
                 V4 away;
-                away.SetStep(b->fighter->pos, b->place->position);
-                float distance = away.Length() - 1.25f * b->fighter->radius;
-                BlockPlace__7TacticsFUcf(&b->target->health, EighthOf(away.x, away.z), distance);
-                b->flags7c.b1 = 1;
+                away.SetStep(module->base.host->pos, *(const V4 *)module->base.navigator->target_pos);
+                float distance = away.Length() - 1.25f * module->base.host->radius;
+                BlockPlace__7TacticsFUcf(&module->base.target->health, EighthOf(away.x, away.z), distance);
+                module->flags7c.b1 = 1;
             }
-            TacticalModule_choose_mode(b);
+            TacticalModule_choose_mode(module);
             break;
-        case 0x20000:
-            b->move_timer = -1.0f;
-            b->flags7c.b2 = 1;
-            TacticalModule_choose_mode(b);
+
+        case MSG_SCRIPT_OVERRIDE:
+            module->move_timer = -1.0f;
+            module->flags7c.b2 = 1;
+            TacticalModule_choose_mode(module);
             break;
-        case 0x80000:
-            b->ally_octant = m->what.i;
+
+        case MSG_OCTANT:
+            module->ally_octant = message->arg.value;
             break;
-        case 0x2000:
-            if (b->mailbox->melee_flag == 1) {
-                b->move_timer = -1.0f;
-                b->flags7c.b2 = 1;
-                TacticalModule_choose_mode(b);
+
+        case MSG_ROLE:
+            if (module->base.manager->melee_flag == MELEE_ATTACKER) {
+                module->move_timer = -1.0f;
+                module->flags7c.b2 = 1;
+                TacticalModule_choose_mode(module);
             }
             break;
-        case 0x4000000:
-            if (m->more.flag) b->max_dist = m->what.f;
-            else b->max_dist = 1e30f;
+
+        case MSG_MAX_DISTANCE:
+            if (message->arg2.on) module->max_dist = message->arg.range;
+            else module->max_dist = 1e30f;
             break;
         }
     }

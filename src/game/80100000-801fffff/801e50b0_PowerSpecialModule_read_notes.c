@@ -3,14 +3,15 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 #include "match/message_ring.h"
+#include "match/message_types.h"
 
-void PowerSpecialModule_read_notes(PowerSpecialModule *m) {
-    MsgSlot *msg;
+void PowerSpecialModule_read_notes(PowerSpecialModule *module) {
+    MsgSlot *message;
 
-    for (msg = MsgRing_First(&m->base.manager->ring, 1 << m->base.module_index); msg != 0; msg = MsgRing_Next(&m->base.manager->ring)) {
-        switch (msg->type) {
-        case 2:
-            m->base.target = msg->arg.sender;
+    for (message = MsgRing_First(&module->base.manager->ring, 1 << module->base.module_index); message != 0; message = MsgRing_Next(&module->base.manager->ring)) {
+        switch (message->type) {
+        case MSG_NEW_TARGET:
+            module->base.target = message->arg.sender;
             break;
         }
     }

@@ -1,4 +1,4 @@
-/* PositionalModule_read_notes @ 8013f990  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra) */
+/* PositionalModule_read_notes @ 8013f990  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Message handler of an AI module: reads every note posted for this module (+0x1c) on the combat manager's ring (+8).
    The Xbox twin is 0xc5560..0xc5950. The DOL also compares the type with 3, which does nothing (8013fafc..8013fb18).
    - Type test of case 0x40000: CharacterType follows the DOL's keyword table (first record THE_SPARTAN = 0 at 803271ec,
@@ -30,6 +30,7 @@
 #include "include/game_enums.h"
 #include "match/combat_module.h"
 #include "match/message_ring.h"
+#include "match/message_types.h"
 
 static const char *const pixel_names[] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -39,10 +40,15 @@ static const char *const pixel_names[] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 
+enum { SUPPORTER = 0, MELEE_ATTACKER = 1, COMMANDED = 2 };      /* CombatManager::melee_flag */
+enum { ATTACK_NOW = 1 };                                        /* CombatManager::script_override */
+enum { FRONT_MAN = 1 };                                         /* Health::slot */
+enum { NO_ORDER = 0, KEEP_BACK = 1 };                           /* what MSG_ORDER brings */
+
 namespace {
 /* the methods of the manager, on the shared CombatManager */
 struct Manager : CombatManager {
-    int flag() const { return melee_flag; }
+    int role() const { return melee_flag; }
 
     void drop(int type)
     {
@@ -58,13 +64,13 @@ struct Manager : CombatManager {
         }
     }
 
-    void set_melee_flag(int f, u8 arg)
+    void SetRole(int f, u8 arg)
     {
         if (melee_flag != f) {
             melee_flag = f;
             time_in_flag = 0.0f;
-            drop(0x2000);
-            MsgSlot *n = CombatManager_Post(this, 0x2000);
+            drop(MSG_ROLE);
+            MsgSlot *n = CombatManager_Post(this, MSG_ROLE);
             n->arg.on = arg;
             n->flag = 1;
         }
@@ -79,9 +85,9 @@ template <class T, int N> struct Arr {
 
 /* the tests of the health part, on the shared Health */
 struct HealthTests : Health {
-    Arr<Character *, 6> &places() { return *reinterpret_cast<Arr<Character *, 6> *>(melee); }
+    Arr<Character *, 6> &MeleePlaces() { return *reinterpret_cast<Arr<Character *, 6> *>(melee); }
 
-    u8 passes_24(u8 skip)
+    u8 IsTimeToRetaliate(u8 skip)
     {
         u8 ok = 1;
         if (!skip) {
@@ -90,18 +96,18 @@ struct HealthTests : Health {
         return ok;
     }
 
-    u8 passes_119(u8 skip)
+    u8 HasRoomForMe(u8 skip)
     {
         u8 ok = 1;
-        if (!passes_24(skip) && flagged_groups >= 2) ok = 0;
+        if (!IsTimeToRetaliate(skip) && flagged_groups >= 2) ok = 0;
         return ok;
     }
 
-    void remove(Character *who)
+    void RemoveFromMelee(Character *who)
     {
         for (int i = 0; i < 6; i++) {
-            if (who == places()[i]) {
-                places()[i] = 0;
+            if (who == MeleePlaces()[i]) {
+                MeleePlaces()[i] = 0;
                 if (token_count) token_count--;
             }
         }
@@ -115,29 +121,29 @@ struct Module : CombatModule {
     u8 p4a[2];
     int order;                          /* 0x4c id of message 0x100000 */
     u8 p50;
-    u8 byte_51;
+    u8 flanking;
     u8 p52[2];
     f32 melee_time;                     /* 0x54 */
     f32 think_timer;                    /* 0x58 */
     f32 flank_timer;                    /* 0x5c */
-    f32 float_60;
+    f32 wanted_distance;
 
-    Manager *mgr() const { return static_cast<Manager *>(manager); }
+    Manager *Mgr() const { return static_cast<Manager *>(manager); }
 
-    void post_20()
+    void PostDistance()
     {
-        MsgSlot *n = CombatManager_Post(manager, 0x20);
-        n->arg.range = float_60;
+        MsgSlot *n = CombatManager_Post(manager, MSG_KEEP_DISTANCE);
+        n->arg.range = wanted_distance;
         n->arg2.on = flags_48.b5;
         n->flag = 1;
     }
 
-    void release_bit_02()
+    void LeaveTurn()
     {
         if (flags_48.b6) {
             flags_48.b6 = 0;
-            /* the cast stands here in place of mgr(): one inline step more changes the registers */
-            if (!flags_48.b7) static_cast<Manager *>(manager)->set_melee_flag(0, 0);
+            /* the cast stands here in place of Mgr(): one inline step more changes the registers */
+            if (!flags_48.b7) static_cast<Manager *>(manager)->SetRole(SUPPORTER, 0);
         }
     }
 };
@@ -153,103 +159,103 @@ void PositionalModule_hand_over_melee_slot(Module *m, u8 always, int flag);
 void PositionalModule_read_notes(Module *m);
 }
 
-extern "C" void PositionalModule_read_notes(Module *m)
+extern "C" void PositionalModule_read_notes(Module *module)
 {
-    for (MsgSlot *n = MsgRing_First(&m->manager->ring, 1u << m->module_index); n != 0; n = MsgRing_Next(&m->manager->ring)) {
-        switch (n->type) {
-        case 0x20000:
-            m->think_timer = 0.0f;
+    for (MsgSlot *message = MsgRing_First(&module->manager->ring, 1u << module->module_index); message != 0; message = MsgRing_Next(&module->manager->ring)) {
+        switch (message->type) {
+        case MSG_SCRIPT_OVERRIDE:
+            module->think_timer = 0.0f;
             break;
-        case 0x10000:
-            if (m->target) {
-                if (m->host->health.slot == 1) {
-                    if (m->mgr()->flag() == 0) PositionalModule_try_take_melee_slot(m);
-                } else if (!m->host->health.stats->flags78.b1 && m->state == 5 && m->mgr()->script_override != 1) {
-                    PositionalModule_hand_over_melee_slot(m, 1, 0);
+        case MSG_PLACE_CHANGED:
+            if (module->target) {
+                if (module->host->health.slot == FRONT_MAN) {
+                    if (module->Mgr()->role() == SUPPORTER) PositionalModule_try_take_melee_slot(module);
+                } else if (!module->host->health.stats->flags78.b1 && module->state == 5 && module->Mgr()->script_override != ATTACK_NOW) {
+                    PositionalModule_hand_over_melee_slot(module, 1, 0);
                 }
-                PositionalModule_choose_state(m);
+                PositionalModule_choose_state(module);
             }
             break;
-        case 2:
-            PositionalModule_set_target(m, n->arg.sender);
+        case MSG_NEW_TARGET:
+            PositionalModule_set_target(module, message->arg.sender);
             break;
-        case 3:
+        case 3:                         /* no message type has this number */
             break;
-        case 4:
-            if (n->arg2.kind <= 2) {
-                if (m->order == 1) {
-                    m->order = 0;
-                    if (m->mgr()->flag() == 2) m->mgr()->set_melee_flag(0, 0);
-                    PositionalModule_choose_state(m);
+        case MSG_WAS_HIT:
+            if (message->arg2.kind <= 2) {
+                if (module->order == KEEP_BACK) {
+                    module->order = NO_ORDER;
+                    if (module->Mgr()->role() == COMMANDED) module->Mgr()->SetRole(SUPPORTER, 0);
+                    PositionalModule_choose_state(module);
                 }
-                if (m->target && m->target == n->arg.sender) {
-                    m->byte_51 = 1;
-                    m->think_timer = 0.0f;
-                    if (m->host->health.stats->flags77.b6) m->flags_48.b1 = 1;
+                if (module->target && module->target == message->arg.sender) {
+                    module->flanking = 1;
+                    module->think_timer = 0.0f;
+                    if (module->host->health.stats->flags77.b6) module->flags_48.b1 = 1;
                 }
             }
             break;
-        case 0x40:
-            if (m->order == 0) {
-                m->float_60 = n->arg.range;
-                m->flags_48.b5 = 1;
+        case MSG_ATTACK_RANGE:
+            if (module->order == NO_ORDER) {
+                module->wanted_distance = message->arg.range;
+                module->flags_48.b5 = 1;
             }
-            m->post_20();
+            module->PostDistance();
             break;
-        case 0x80:
-            if (m->order == 0) {
-                m->float_60 = n->arg.range;
-                m->flags_48.b5 = 0;
+        case MSG_ATTACK_DISTANCE:
+            if (module->order == NO_ORDER) {
+                module->wanted_distance = message->arg.range;
+                module->flags_48.b5 = 0;
             }
-            m->post_20();
+            module->PostDistance();
             break;
-        case 0x20:
-            m->float_60 = n->arg.range;
-            m->flags_48.b5 = n->arg2.on;
+        case MSG_KEEP_DISTANCE:
+            module->wanted_distance = message->arg.range;
+            module->flags_48.b5 = message->arg2.on;
             break;
-        case 0x40000:
-            if (m->order == 0) {
-                Character *foe = m->target;
-                u8 allowed = n->arg.on;
-                if (foe) {
-                    CharacterType type = (CharacterType)foe->char_type;
-                    if (type == CT_THE_SPARTAN) allowed = static_cast<HealthTests &>(foe->health).passes_119(allowed);
+        case MSG_ATTACK_ALLOWED:
+            if (module->order == NO_ORDER) {
+                Character *victim = module->target;
+                u8 allowed = message->arg.on;
+                if (victim) {
+                    CharacterType type = (CharacterType)victim->char_type;
+                    if (type == CT_THE_SPARTAN) allowed = static_cast<HealthTests &>(victim->health).HasRoomForMe(allowed);
                 }
                 if (allowed) {
-                    if (!m->flags_48.b6 && m->host->health.stats->preferred_pos_ref <= 10) {
-                        m->flags_48.b6 = 1;
-                        m->flags_48.b7 = m->mgr()->flag() == 1;
+                    if (!module->flags_48.b6 && module->host->health.stats->preferred_pos_ref <= 10) {
+                        module->flags_48.b6 = 1;
+                        module->flags_48.b7 = module->Mgr()->role() == MELEE_ATTACKER;
                     }
-                    PositionalModule_choose_state(m);
+                    PositionalModule_choose_state(module);
                 } else {
-                    m->release_bit_02();
+                    module->LeaveTurn();
                 }
             }
             break;
-        case 0x2000:
-            if (m->mgr()->flag() != 1 && m->target) {
-                static_cast<HealthTests &>(m->target->health).remove(m->host);
-                m->release_bit_02();
+        case MSG_ROLE:
+            if (module->Mgr()->role() != MELEE_ATTACKER && module->target) {
+                static_cast<HealthTests &>(module->target->health).RemoveFromMelee(module->host);
+                module->LeaveTurn();
             }
             {
-                u8 time = m->host->health.stats->prefered_time_in_melee;
+                u8 time = module->host->health.stats->prefered_time_in_melee;
                 u32 spread = time;
                 f32 roll = Rng_float(&sda_m6630);
                 roll *= 0.5f * spread;
-                m->melee_time = 0.5f * time + roll;
+                module->melee_time = 0.5f * time + roll;
             }
-            PositionalModule_choose_state(m);
+            PositionalModule_choose_state(module);
             break;
-        case 0x80000:
-            m->think_timer = 0.0f;
-            m->flags_49.b0 = n->arg2.on;
-            m->flank_timer = 0.0f;
+        case MSG_OCTANT:
+            module->think_timer = 0.0f;
+            module->flags_49.b0 = message->arg2.on;
+            module->flank_timer = 0.0f;
             break;
-        case 0x100000:
-            if (n->arg2.kind & 1) {
-                m->order = n->arg.value;
-                if (m->order == 0 && m->mgr()->flag() == 2) m->mgr()->set_melee_flag(0, 0);
-                PositionalModule_choose_state(m);
+        case MSG_ORDER:
+            if (message->arg2.kind & 1) {
+                module->order = message->arg.value;
+                if (module->order == NO_ORDER && module->Mgr()->role() == COMMANDED) module->Mgr()->SetRole(SUPPORTER, 0);
+                PositionalModule_choose_state(module);
             }
             break;
         }

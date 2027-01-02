@@ -57,7 +57,7 @@ How to avoid overlap:
 | tier | meaning | counted as |
 |---|---|---|
 | **exact, clean** | byte-identical and no banned trick (`AGENTS.md`) | a match - the headline number |
-| **exact, with tricks** | byte-identical but uses a banned trick | a *concession*, listed separately; the 5 left are kept as references, new ones are not accepted |
+| **exact, with tricks** | byte-identical but uses a banned trick | a *concession*, listed separately; the 2 left are kept as references, new ones are not accepted |
 | **non-matching equivalent** | same behaviour, different bytes | not accepted |
 
 Polish counts when every touched function still matches, still is clean, and at least one readability flag went down
