@@ -1,4 +1,4 @@
-/* 80190204 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_BALLISTA3_UpdateAimPoints */
+/* 80190204 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_BALLISTA3_UpdateAimPoints; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -112,33 +112,35 @@ struct P {
     }
 };
 extern "C" void Ent_BALLISTA3_GetAimPoint(P *, V4 *, f32, f32);
-extern "C" void Ent_BALLISTA3_UpdateAimPoints(P *p) {
-    Mtx m1(V4(0.0f, 0.0f, -5.0f));
-    m1.RotX(p->pitch);
-    m1.Translate(p->pivot + V4(0.0f, 1.25f, 0.0f));
-    m1.RotY(p->yaw);
-    m1.Translate(p->pos);
-    p->eye = m1.GetPos();
-    Ent_BALLISTA3_GetAimPoint(p, &p->focus, p->pitch, p->yaw);
-    Mtx m2(p->gunnerOffset);
-    m2.RotY(p->yaw);
-    m2.Translate(p->pos);
-    p->gunner = m2.GetPos();
-    p->gunnerYaw = p->yaw;
-    p->gunnerPitch = -p->pitch;
-    Mtx m3(p->pivot);
-    m3.RotY(p->yaw);
-    m3.Translate(p->pos);
-    V4 c = m3.GetPos();
-    Mtx m4(p->muzzleOffset0 - p->pivot);
-    m4.RotX(p->pitch);
-    m4.RotY(p->yaw);
-    m4.Translate(c);
-    p->muzzle0 = m4.GetPos();
-    m4.SetTranslation(p->muzzleOffset1 - p->pivot);
-    m4.RotX(p->pitch);
-    m4.RotY(p->yaw);
-    m4.Translate(c);
-    p->muzzle1 = m4.GetPos();
-    p->Aim();
+/* Works out the places that move with the ballista. The eye is 5 units behind and 1.25 above the pivot and tilts with the barrel, the muzzles turn round
+   the pivot, and the gunner and the place to use it from only turn with the base. */
+extern "C" void Ent_BALLISTA3_UpdateAimPoints(P *ballista) {
+    Mtx eye(V4(0.0f, 0.0f, -5.0f));
+    eye.RotX(ballista->pitch);
+    eye.Translate(ballista->pivot + V4(0.0f, 1.25f, 0.0f));
+    eye.RotY(ballista->yaw);
+    eye.Translate(ballista->pos);
+    ballista->eye = eye.GetPos();
+    Ent_BALLISTA3_GetAimPoint(ballista, &ballista->focus, ballista->pitch, ballista->yaw);
+    Mtx gunner(ballista->gunnerOffset);
+    gunner.RotY(ballista->yaw);
+    gunner.Translate(ballista->pos);
+    ballista->gunner = gunner.GetPos();
+    ballista->gunnerYaw = ballista->yaw;
+    ballista->gunnerPitch = -ballista->pitch;
+    Mtx pivot(ballista->pivot);
+    pivot.RotY(ballista->yaw);
+    pivot.Translate(ballista->pos);
+    V4 pivotPlace = pivot.GetPos();
+    Mtx muzzle(ballista->muzzleOffset0 - ballista->pivot);
+    muzzle.RotX(ballista->pitch);
+    muzzle.RotY(ballista->yaw);
+    muzzle.Translate(pivotPlace);
+    ballista->muzzle0 = muzzle.GetPos();
+    muzzle.SetTranslation(ballista->muzzleOffset1 - ballista->pivot);
+    muzzle.RotX(ballista->pitch);
+    muzzle.RotY(ballista->yaw);
+    muzzle.Translate(pivotPlace);
+    ballista->muzzle1 = muzzle.GetPos();
+    ballista->Aim();
 }

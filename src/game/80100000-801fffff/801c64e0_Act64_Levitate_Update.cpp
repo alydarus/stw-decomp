@@ -4,13 +4,16 @@
 //CPP
 #include "match/ctx.h"
 
-/* 801c64e0: swim update of a creature: decides from the water heights whether it is swimming, then steers and moves it.
+/* 801c64e0: one frame of a floating character. It hovers (flags.a) while it is no lower than 1 unit under its starting height, less than 2.5 units above
+   the ground (its own or the target's) and plays one of its idle clips. Then it drifts: a new speed and way of turning every 2 to 4 seconds. After a hit
+   (flags.b) it is pushed six times as hard until time_left runs out. An earlier version of this file called this swimming.
    The state flags are bool bit-fields: the DOL stores the bool result at 801c662c without masking it to 8 bits first. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
+#include "include/anim_ids.h"
 typedef struct BF
 {
   bool a : 1;
@@ -161,193 +164,196 @@ static inline void Sq(float *px) {
         if (cls == 1) *px = D_804782E0[0];
     }
 }
-static inline void Set(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
-inline static int rndi(float q)
+static inline void Set(V4 *out, f32 x, f32 y, f32 z) { out->x = x; out->y = y; out->z = z; }
+inline static int rndi(float value)
 {
-  if (q >= 0.0f)
-    return (int) (0.5f + q);
-  return (int) (q - 0.5f);
+  if (value >= 0.0f)
+    return (int) (0.5f + value);
+  return (int) (value - 0.5f);
 }
 
-inline static u8 valid(O *o)
+inline static u8 valid(O *levitate)
 {
-  if (o->target == 0)
+  if (levitate->target == 0)
     return 0;
-  if (o->target_uid != o->target->uid)
+  if (levitate->target_uid != levitate->target->uid)
   {
-    o->target = 0;
+    levitate->target = 0;
     return 0;
   }
   return 1;
 }
 
-/* true for the three swimming animations */
-inline static bool isSwim(P *e) { int id = e->anim_id; return (id == 0x1a || id == 0x35 || id == 0xf5); }
-extern "C" void Update__14Act64_LevitateFv(O *o)
+/* the same three clips as in Act64_Levitate_is_idle_clip 801c6190 */
+inline static bool IsIdleClip(P *character) { int id = character->anim_id; return (id == ANIM_FIGHT_READY || id == ANIM_ATTACK5 || id == ANIM_FIGHT_TAUNT_1); }
+extern "C" void Update__14Act64_LevitateFv(O *levitate)
 {
-  V4 pos;
-  V4 d;
-  V4 *pd = &d;
-  P *e;
-  f32 t, a, s, c, k, x, y, z, rx, rz, vx, vy, vz, wx, wy, wz, l, inv, nx, nz, sq, mx, my, mz;
-  if (!valid(o) && o->flags.b)
+  V4 place;
+  V4 sinceLast;
+  V4 *way = &sinceLast;
+  P *owner;
+  f32 turned, angle, cosine, sine, scale, pushX, pushY, pushZ, turnedX, turnedZ, accelX, accelY, accelZ, speedX, speedY, speedZ, speed, inverse, newSpeedX, newSpeedZ, accelSize, moveX, moveY, moveZ;
+  if (!valid(levitate) && levitate->flags.b)
   {
-    o->flags.b = 0;
-    o->time_left = -1.0f;
+    levitate->flags.b = 0;
+    levitate->time_left = -1.0f;
   }
-  pos.x = o->owner->pos.x;
-  pos.y = o->owner->pos.y;
-  pos.z = o->owner->pos.z;
-  pos.w = o->owner->pos.w;
-  if (pos.y >= o->owner->spawn_y - 1.0f && pos.y > o->owner->ground &&
-      (pos.y < 2.5f + o->owner->ground || (o->target != 0 && pos.y < 2.5f + o->target->ground)))
+  place.x = levitate->owner->pos.x;
+  place.y = levitate->owner->pos.y;
+  place.z = levitate->owner->pos.z;
+  place.w = levitate->owner->pos.w;
+  if (place.y >= levitate->owner->spawn_y - 1.0f && place.y > levitate->owner->ground &&
+      (place.y < 2.5f + levitate->owner->ground || (levitate->target != 0 && place.y < 2.5f + levitate->target->ground)))
   {
-    o->radius = 0.4f;
-    if (0.4f < o->height)
-      o->height = 0.4f;
-    o->flags.a = isSwim(o->owner);
+    levitate->radius = 0.4f;
+    if (0.4f < levitate->height)
+      levitate->height = 0.4f;
+    levitate->flags.a = IsIdleClip(levitate->owner);
   }
   else
   {
-    o->flags.a = 0;
+    levitate->flags.a = 0;
   }
-  if (o->flags.a)
+  if (levitate->flags.a)
   {
-    if (o->flags.b)
+    if (levitate->flags.b)
     {
-      o->turned = 0.0f;
-      Act64_Levitate_pick_turn_rate(o);
+      levitate->turned = 0.0f;
+      Act64_Levitate_pick_turn_rate(levitate);
     }
-    if (o->time_left > 0.0f)
+    if (levitate->time_left > 0.0f)
     {
-      o->time_left = o->time_left - D_80360434[1];
-    }
-    else
-    {
-      o->time_left = 2.0f + 2.0f * Rng_float(&sda_m6630);
-      Act64_Levitate_pick_turn_rate(o);
-      o->max_speed = 1.0f + Rng_float(&sda_m6630);
-      o->turned = 0.0f;
-      if (o->flags.b)
-      {
-        o->flags.b = 0;
-        o->owner->state30c.b = 0;
-        o->owner->state30c.h = 1;
-      }
-    }
-    t = o->turn * D_80360434[1];
-    o->turned += fabsf_ptr(&t);
-    if (!o->flags.b && o->turned > 1.5707964f)
-      o->turn = 0.0f;
-    a = o->turn * D_80360434[1] + o->angle;
-    o->angle = a - 6.2831855f * (float)rndi(a / 6.2831855f);
-    if (o->flags.b)
-    {
-      x = 0.0f;
-      y = 0.0f;
-      z = 6.0f;
+      levitate->time_left = levitate->time_left - D_80360434[1];
     }
     else
     {
-      x = 0.0f;
-      z = 1.0f;
-      y = 0.0f;
-    }
-    a = o->angle;
-    s = cos(a);
-    c = sin(a);
-    k = sda_m7d50;
-    rx = x * s + z * c;
-    rz = x * -c + z * s;
-    rx *= k;
-    y *= k;
-    rz *= k;
-    vx = o->accel_x;
-    vz = o->accel_z;
-    vx += rx;
-    vz += rz;
-    vy = 0.0f;
-    wx = o->speed_x;
-    wy = 0.0f;
-    vy += y;
-    wz = o->speed_z;
-    sq = vx * vx + vy * vy + vz * vz;
-    if (My_sqrtf(sq) > 0.25f * o->max_speed)
-    {
-      Sq(&sq);
-      inv = 1.0f / sq;
-      vx *= inv;
-      vy *= inv;
-      vz *= inv;
-      k = 0.25f * o->max_speed;
-      vx *= k;
-      vy *= k;
-      vz *= k;
-    }
-    wx += vx;
-    wy += vy;
-    wz += vz;
-    l = My_sqrtf(wx * wx + wy * wy + wz * wz);
-    if (l > o->max_speed)
-    {
-      if (l > 4.0f * o->max_speed)
+      levitate->time_left = 2.0f + 2.0f * Rng_float(&sda_m6630);
+      Act64_Levitate_pick_turn_rate(levitate);
+      levitate->max_speed = 1.0f + Rng_float(&sda_m6630);
+      levitate->turned = 0.0f;
+      if (levitate->flags.b)
       {
-        wx *= sda_m7d4c;
-        wy *= sda_m7d4c;
-        wz *= sda_m7d4c;
+        levitate->flags.b = 0;
+        levitate->owner->state30c.b = 0;
+        levitate->owner->state30c.h = 1;
       }
-      else if (l > 2.0f * o->max_speed)
+    }
+    turned = levitate->turn * D_80360434[1];
+    levitate->turned += fabsf_ptr(&turned);
+    if (!levitate->flags.b && levitate->turned > 1.5707964f)
+      levitate->turn = 0.0f;
+    angle = levitate->turn * D_80360434[1] + levitate->angle;
+    levitate->angle = angle - 6.2831855f * (float)rndi(angle / 6.2831855f);
+    if (levitate->flags.b)
+    {
+      pushX = 0.0f;
+      pushY = 0.0f;
+      pushZ = 6.0f;
+    }
+    else
+    {
+      pushX = 0.0f;
+      pushZ = 1.0f;
+      pushY = 0.0f;
+    }
+    angle = levitate->angle;
+    cosine = cos(angle);
+    sine = sin(angle);
+    scale = sda_m7d50;
+    turnedX = pushX * cosine + pushZ * sine;
+    turnedZ = pushX * -sine + pushZ * cosine;
+    turnedX *= scale;
+    pushY *= scale;
+    turnedZ *= scale;
+    accelX = levitate->accel_x;
+    accelZ = levitate->accel_z;
+    accelX += turnedX;
+    accelZ += turnedZ;
+    accelY = 0.0f;
+    speedX = levitate->speed_x;
+    speedY = 0.0f;
+    accelY += pushY;
+    speedZ = levitate->speed_z;
+    /* the push of one frame is at most a quarter of the top speed */
+    accelSize = accelX * accelX + accelY * accelY + accelZ * accelZ;
+    if (My_sqrtf(accelSize) > 0.25f * levitate->max_speed)
+    {
+      Sq(&accelSize);
+      inverse = 1.0f / accelSize;
+      accelX *= inverse;
+      accelY *= inverse;
+      accelZ *= inverse;
+      scale = 0.25f * levitate->max_speed;
+      accelX *= scale;
+      accelY *= scale;
+      accelZ *= scale;
+    }
+    speedX += accelX;
+    speedY += accelY;
+    speedZ += accelZ;
+    /* too fast: slow down a little each frame, more the faster it is */
+    speed = My_sqrtf(speedX * speedX + speedY * speedY + speedZ * speedZ);
+    if (speed > levitate->max_speed)
+    {
+      if (speed > 4.0f * levitate->max_speed)
       {
-        wx *= sda_m7d48;
-        wy *= sda_m7d48;
-        wz *= sda_m7d48;
+        speedX *= sda_m7d4c;
+        speedY *= sda_m7d4c;
+        speedZ *= sda_m7d4c;
+      }
+      else if (speed > 2.0f * levitate->max_speed)
+      {
+        speedX *= sda_m7d48;
+        speedY *= sda_m7d48;
+        speedZ *= sda_m7d48;
       }
       else
       {
-        wx *= sda_m7d44;
-        wy *= sda_m7d44;
-        wz *= sda_m7d44;
+        speedX *= sda_m7d44;
+        speedY *= sda_m7d44;
+        speedZ *= sda_m7d44;
       }
     }
-    mx = wx * D_80360434[1];
-    my = wy * D_80360434[1];
-    mz = wz * D_80360434[1];
-    pos.x += mx;
-    pos.y += my;
-    pos.z += mz;
-    if (!o->flags.b)
-      Act64_Levitate_push_from_others(o, &pos);
-    e = o->owner;
-    inv = D_80360434[1];
-    inv = 1.0f / inv;
+    moveX = speedX * D_80360434[1];
+    moveY = speedY * D_80360434[1];
+    moveZ = speedZ * D_80360434[1];
+    place.x += moveX;
+    place.y += moveY;
+    place.z += moveZ;
+    if (!levitate->flags.b)
+      Act64_Levitate_push_from_others(levitate, &place);
+    owner = levitate->owner;
+    inverse = D_80360434[1];
+    inverse = 1.0f / inverse;
     {
-      f32 dx = pos.x - e->pos.x;
-      f32 dz = pos.z - e->pos.z;
-      f32 dy = pos.y - e->pos.y;
-      Set(pd, dx, dy, dz);
+      f32 dx = place.x - owner->pos.x;
+      f32 dz = place.z - owner->pos.z;
+      f32 dy = place.y - owner->pos.y;
+      Set(way, dx, dy, dz);
     }
-    nx = pd->x * inv;
-    nz = pd->z * inv;
-    o->accel_x = nx - o->speed_x;
-    o->accel_z = nz - o->speed_z;
-    o->speed_x = nx;
-    o->speed_z = nz;
+    newSpeedX = way->x * inverse;
+    newSpeedZ = way->z * inverse;
+    /* the speed it really had, after being pushed away from others */
+    levitate->accel_x = newSpeedX - levitate->speed_x;
+    levitate->accel_z = newSpeedZ - levitate->speed_z;
+    levitate->speed_x = newSpeedX;
+    levitate->speed_z = newSpeedZ;
   }
-  hover_height__9HoverBaseFiPvii(o, 1, &pos, o->flags.b, 0);
-  if (o->flags.b)
+  hover_height__9HoverBaseFiPvii(levitate, 1, &place, levitate->flags.b, 0);
+  if (levitate->flags.b)
   {
-    o->state.c = 0;
-    o->state.b = 0;
+    levitate->state.c = 0;
+    levitate->state.b = 0;
   }
-  else if (o->flags.a)
+  else if (levitate->flags.a)
   {
-    o->state.c = 1;
-    o->state.b = 1;
+    levitate->state.c = 1;
+    levitate->state.b = 1;
   }
   else
   {
-    o->state.c = 0;
-    o->state.b = 0;
+    levitate->state.c = 0;
+    levitate->state.b = 0;
   }
 }
 

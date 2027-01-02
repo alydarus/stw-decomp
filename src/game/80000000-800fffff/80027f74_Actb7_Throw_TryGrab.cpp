@@ -158,7 +158,7 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *throwing)
                 spared = 1;
             }
             if (!spared) {
-                /* near enough: within 0.8 of the first point of the hand, or hardly farther from the thrower than the hand is (1.1 times) */
+                /* near enough: within 0.8 of the first point of what hits (the hand or weapon), or hardly farther from the thrower than that point (1.1 times) */
                 V3 handToVictim = throwing->victim->pos - points[0];
                 V3 toVictim = throwing->victim->pos - throwing->owner->pos;
                 V3 toHand = points[0] - throwing->owner->pos;

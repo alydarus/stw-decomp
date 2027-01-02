@@ -1,4 +1,4 @@
-/* 802027f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RadiusPowerPattern_AddBolt */
+/* 802027f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RadiusPowerPattern_AddBolt; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/anim_clip.h"
 typedef struct 
@@ -57,33 +57,34 @@ extern M44 D_803d67d8;
 extern int D_80351b98[];
 extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
-inline static M44 *getm(E *q, int v)
+inline static M44 *getm(E *character, int bone)
 {
-  u8 idx;
-  s8 c;
-  if (q->skeleton == 0)
+  u8 index;
+  s8 slot;
+  if (character->skeleton == 0)
     return &D_803d67d8;
-  c = v;
-  idx = c;
-  if (c < 0x23)
-    idx = q->skeleton->bone_map[c];
-  if (idx >= q->skeleton->bone_count)
-    idx = q->skeleton->bone_map[0];
-  return &q->bone_matrices[idx];
+  slot = bone;
+  index = slot;
+  if (slot < 0x23)
+    index = character->skeleton->bone_map[slot];
+  if (index >= character->skeleton->bone_count)
+    index = character->skeleton->bone_map[0];
+  return &character->bone_matrices[index];
 }
 
-inline static void body(E *e, M44 *m)
+/* a place on the weapon that hits in the running clip */
+inline static void body(E *character, M44 *matrix)
 {
-  int v;
-  AnimClip *t = e->skeleton->anim_data[e->anim_id];
-  if (t->meta.impact.type == 1)
-    v = t->meta.impact.weapon;
+  int bone;
+  AnimClip *clip = character->skeleton->anim_data[character->anim_id];
+  if (clip->meta.impact.type == 1)
+    bone = clip->meta.impact.weapon;
   else
-    v = 0x3c;
-  if (v == 0x3c)
-    WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
+    bone = 0x3c;
+  if (bone == 0x3c)
+    WeaponVolume_world_points_single(&character->weapon_kind, matrix, getm(character, D_80351b98[character->weapon_kind]));
   else
-    WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
+    WeaponVolume_world_points(&character->weapon_kind, bone, matrix, getm(character, D_80351b98[bone]));
 }
 
 typedef struct 
@@ -114,7 +115,7 @@ extern float Rng_float(int *);
 extern int Rng_next(int *);
 extern double cos(double);
 extern double sin(double);
-extern u8 Grid_RayNearestHit(void *g, V4 *p, V4 *d, float r, Hit *h, int k, int *out);
+extern u8 Grid_RayNearestHit(void *grid, V4 *from, V4 *way, float radius, Hit *hit, int list, int *out);
 extern int WorldSparks_Start(void *, V4 *, int, int, void *, V4 *);
 extern double __frsqrte(double);
 extern float D_804782E0[16];
@@ -180,132 +181,135 @@ extern void EffectsManager_StartPlasmaImpact(char *, V4 *, V4 *, int);
 extern void Highlight_StartFlash(char *);
 extern void LightList_StartPowerFlash(char *, M44 *, float);
 extern char D_8038d9e0[];
-inline static M44 *getm2(E *q)
+inline static M44 *getm2(E *character)
 {
-  u8 idx;
-  if (q->skeleton == 0)
+  u8 index;
+  if (character->skeleton == 0)
     return &D_803d67d8;
-  idx = q->skeleton->bone_map[6];
-  if (idx >= q->skeleton->bone_count)
-    idx = q->skeleton->bone_map[0];
-  return &q->bone_matrices[idx];
+  index = character->skeleton->bone_map[6];
+  if (index >= character->skeleton->bone_count)
+    index = character->skeleton->bone_map[0];
+  return &character->bone_matrices[index];
 }
 
-void RadiusPowerPattern_AddBolt(O *o, float sp, void *q, A *arr)
+/* Adds a lightning bolt to the eight of the pattern, from bone 6 of the owner in a random direction, level and `reach` long. With a target it lasts
+   30 frames longer and the target is noted. Without one it ends at the first wall: there it makes an impact and lasts 20 frames longer.
+   Once in eight times the weapon flashes as well. */
+void RadiusPowerPattern_AddBolt(O *pattern, float reach, void *target, A *bolts)
 {
-  A *a = &arr[o->next];
-  float py;
-  float px;
-  float pz;
-  float h;
-  float w; /* ORIGINAL READS UNSET VALUE: w is never set; stored to a->from_w / a->to_w / d.w / v.w (DOL stfs f29 0x34(r31), f29 never written in the fn) (fix for PC port) */
-  float nx;
-  float y2;
-  float c1;
-  float s1;
-  float c2;
-  float s2;
-  float a2;
-  float k;
-  float nz;
-  float rnd;
+  A *bolt = &bolts[pattern->next];
+  float startY;
+  float startX;
+  float startZ;
+  float flat;
+  float unset; /* ORIGINAL READS UNSET VALUE: w is never set; stored to a->from_w / a->to_w / d.w / v.w (DOL stfs f29 0x34(r31), f29 never written in the fn) (fix for PC port) */
+  float wayX;
+  float wayY;
+  float sinePitch;
+  float cosinePitch;
+  float sineTurn;
+  float cosineTurn;
+  float turn;
+  float inverse;
+  float wayZ;
+  float strength;
   Hit hit;
-  V4 nv;
-  V4 d;
-  V4 v;
-  V4 *pv = &v;
-  u8 ok;
-  a2 = (3.1415927f * (2.0f * Rng_float(&sda_m6630))) - 3.1415927f;
+  V4 normal;
+  V4 ray;
+  V4 wayStore;
+  V4 *unitWay = &wayStore;
+  u8 hitWall;
+  turn = (3.1415927f * (2.0f * Rng_float(&sda_m6630))) - 3.1415927f;
   {
-    M44 *m = getm2(o->owner);
-    pz = m->m[2][3];
-    py = m->m[1][3];
-    px = m->m[0][3];
+    M44 *matrix = getm2(pattern->owner);
+    startZ = matrix->m[2][3];
+    startY = matrix->m[1][3];
+    startX = matrix->m[0][3];
   }
-  rnd = Rng_float(&sda_m6630);
-  a->frames = Rng_next(&sda_m6630) % 32;
-  s1 = (float) cos(sda2_m43ac);
-  c1 = (float) sin(sda2_m43ac);
-  y2 = (sda2_m43ac * s1) - (sp * c1);
-  h = (sda2_m43ac * c1) + (sp * s1);
-  s2 = (float) cos(a2);
-  c2 = (float) sin(a2);
-  a->from_x = px;
-  a->from_y = py;
-  a->from_z = pz;
-  a->from_w = w;
+  strength = Rng_float(&sda_m6630);
+  bolt->frames = Rng_next(&sda_m6630) % 32;
+  cosinePitch = (float) cos(sda2_m43ac);
+  sinePitch = (float) sin(sda2_m43ac);
+  wayY = (sda2_m43ac * cosinePitch) - (reach * sinePitch);
+  flat = (sda2_m43ac * sinePitch) + (reach * cosinePitch);
+  cosineTurn = (float) cos(turn);
+  sineTurn = (float) sin(turn);
+  bolt->from_x = startX;
+  bolt->from_y = startY;
+  bolt->from_z = startZ;
+  bolt->from_w = unset;
   {
-    nx = (sda2_m43ac * s2) + (h * c2);
-    nz = (sda2_m43ac * (-c2)) + (h * s2);
-    a->to_x = px + nx;
-    a->to_y = py + y2;
-    a->to_z = pz + nz;
-    a->to_w = w;
-    a->size = 1.5f + rnd;
-    a->flags.a0 = 1;
-    if (q)
+    wayX = (sda2_m43ac * cosineTurn) + (flat * sineTurn);
+    wayZ = (sda2_m43ac * (-sineTurn)) + (flat * cosineTurn);
+    bolt->to_x = startX + wayX;
+    bolt->to_y = startY + wayY;
+    bolt->to_z = startZ + wayZ;
+    bolt->to_w = unset;
+    bolt->size = 1.5f + strength;
+    bolt->flags.a0 = 1;
+    if (target)
     {
-      a->frames += 0x1e;
-      o->target[o->next] = q;
+      bolt->frames += 0x1e;
+      pattern->target[pattern->next] = target;
     }
     else
     {
       {
-        float dz = a->to_z - a->from_z;
-        float dy = a->to_y - a->from_y;
-        float dx = a->to_x - a->from_x;
-        d.x = dx;
-        d.z = dz;
-        d.y = dy;
-        d.w = w;
+        float dz = bolt->to_z - bolt->from_z;
+        float dy = bolt->to_y - bolt->from_y;
+        float dx = bolt->to_x - bolt->from_x;
+        ray.x = dx;
+        ray.z = dz;
+        ray.y = dy;
+        ray.w = unset;
       }
-      if (Grid_RayNearestHit(sda_m7538, (V4 *) (&a->from_x), &d, sda2_m43ac, &hit, 1, 0))
+      if (Grid_RayNearestHit(sda_m7538, (V4 *) (&bolt->from_x), &ray, sda2_m43ac, &hit, 1, 0))
       {
-        a->to_x = hit.x;
-        a->to_y = hit.y;
-        a->to_z = hit.z;
-        a->to_w = hit.w;
-        ok = 1;
-      }
-      else
-      {
-        ok = 0;
-      }
-      if (ok)
-      {
-        v.x = nx;
-        v.y = y2;
-        v.z = nz;
-        v.w = w;
-        k = 1.0f / My_sqrtf(mag2(pv));
-        v.x *= k;
-        v.y *= k;
-        v.z *= k;
-        nv.x = v.x;
-        nv.y = v.y;
-        nv.z = v.z;
-        nv.w = v.w;
-        EffectsManager_StartPlasmaImpact(sda_m69c0, (V4 *) (&a->to_x), &nv, 0x14);
-        a->frames += 0x14;
-        o->target[o->next] = 0;
+        bolt->to_x = hit.x;
+        bolt->to_y = hit.y;
+        bolt->to_z = hit.z;
+        bolt->to_w = hit.w;
+        hitWall = 1;
       }
       else
       {
-        o->target[o->next] = 0;
+        hitWall = 0;
+      }
+      if (hitWall)
+      {
+        wayStore.x = wayX;
+        wayStore.y = wayY;
+        wayStore.z = wayZ;
+        wayStore.w = unset;
+        inverse = 1.0f / My_sqrtf(mag2(unitWay));
+        wayStore.x *= inverse;
+        wayStore.y *= inverse;
+        wayStore.z *= inverse;
+        normal.x = wayStore.x;
+        normal.y = wayStore.y;
+        normal.z = wayStore.z;
+        normal.w = wayStore.w;
+        EffectsManager_StartPlasmaImpact(sda_m69c0, (V4 *) (&bolt->to_x), &normal, 0x14);
+        bolt->frames += 0x14;
+        pattern->target[pattern->next] = 0;
+      }
+      else
+      {
+        pattern->target[pattern->next] = 0;
       }
     }
   }
-  Highlight_StartFlash(o->owner->highlight);
+  Highlight_StartFlash(pattern->owner->highlight);
   if ((Rng_next(&sda_m6630) % 8) == 0)
   {
-    M44 mm;
-    body(o->owner, &mm);
-    LightList_StartPowerFlash(D_8038d9e0, &mm, rnd);
+    M44 weaponMatrix;
+    body(pattern->owner, &weaponMatrix);
+    LightList_StartPowerFlash(D_8038d9e0, &weaponMatrix, strength);
   }
-  o->next++;
-  if (o->next >= 8)
+  pattern->next++;
+  if (pattern->next >= 8)
   {
-    o->next = 0;
+    pattern->next = 0;
   }
 }
 

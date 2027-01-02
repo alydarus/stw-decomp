@@ -113,99 +113,104 @@ inline void *TargetModule::x2c_x98() {
     return target;
 }
 
+/* Looks for an enemy near the hero (named_target) that this fighter should take on.
+   1. The hero has less than a quarter of his health: of the enemies that attack him, one that has him as its target. First choice is one in melee behind
+      him, then one behind him within 4 units, then one in melee less than 0.75 in front, then any. The fighter says a line about it.
+   2. Otherwise, or when there is none: the best of all enemies within 12 units of the hero. Those with b5 of flags233 come first. */
 extern "C" void TargetModule_find_target_near_hero(T_801283a0 *self) {
-    Character *e = self->named_target;
-    s32 n = e->enemy_count;
-    if (e->health.hp < (e->health.stats->max_health >> 2)) {
-        V4_801283a0 f(0.0f, 0.0f, 1.0f);
-        f.rotY(e->yaw);
-        Character *r[3] = { 0, 0, 0 };
-        Character *c;
-        for (s32 i = 0; i < n; i++) {
-            c = self->named_target->enemies.items[i];
-            if (c != self->target && c->combat_mgr) {
-                void *t = c->combat_mgr->navigator->x2c_x98();
-                if (t == self->named_target && TargetModule_is_free_target(self, c, 144.0f)) {
-                    if (!r[2]) {
-                        r[2] = c;
+    Character *hero = self->named_target;
+    s32 attackers = hero->enemy_count;
+    if (hero->health.hp < (hero->health.stats->max_health >> 2)) {
+        V4_801283a0 forward(0.0f, 0.0f, 1.0f);
+        forward.rotY(hero->yaw);
+        Character *choice[3] = { 0, 0, 0 };
+        Character *enemy;
+        for (s32 i = 0; i < attackers; i++) {
+            enemy = self->named_target->enemies.items[i];
+            if (enemy != self->target && enemy->combat_mgr) {
+                void *aimedAt = enemy->combat_mgr->navigator->x2c_x98();
+                if (aimedAt == self->named_target && TargetModule_is_free_target(self, enemy, 144.0f)) {
+                    if (!choice[2]) {
+                        choice[2] = enemy;
                     }
-                    f32 dz, cx, dx, cz, d;
-                    Character *p = self->named_target;
-                    cz = c->pos.z;
-                    dz = cz - p->pos.z;
-                    cx = c->pos.x;
-                    dx = cx - p->pos.x;
-                    d = dx * f.x + dz * f.z;
-                    if (c->combat_mgr->melee_flag == 1) {
-                        if (d <= 0.0f) {
-                            Character *q = self->owner;
-                            TargetModule_set_target(self, c, 1, V4_801283a0(cx - q->pos.x, c->pos.y - q->pos.y, cz - q->pos.z).magXZ2());
+                    f32 fromHeroZ, enemyX, fromHeroX, enemyZ, ahead;
+                    Character *ofHero = self->named_target;
+                    enemyZ = enemy->pos.z;
+                    fromHeroZ = enemyZ - ofHero->pos.z;
+                    enemyX = enemy->pos.x;
+                    fromHeroX = enemyX - ofHero->pos.x;
+                    ahead = fromHeroX * forward.x + fromHeroZ * forward.z;
+                    if (enemy->combat_mgr->melee_flag == 1) {
+                        if (ahead <= 0.0f) {
+                            Character *me = self->owner;
+                            TargetModule_set_target(self, enemy, 1, V4_801283a0(enemyX - me->pos.x, enemy->pos.y - me->pos.y, enemyZ - me->pos.z).magXZ2());
                             Speech_say_line8_if_near(self->owner);
                             return;
                         }
-                        if (d < 0.75f && !r[1]) {
-                            r[1] = c;
+                        if (ahead < 0.75f && !choice[1]) {
+                            choice[1] = enemy;
                         }
                     } else {
-                        if (d < 0.0f && (dx * dx + dz * dz) < 16.0f && !r[0]) {
-                            r[0] = c;
+                        if (ahead < 0.0f && (fromHeroX * fromHeroX + fromHeroZ * fromHeroZ) < 16.0f && !choice[0]) {
+                            choice[0] = enemy;
                         }
                     }
                 }
             }
         }
-        if (r[0]) {
-            TargetModule_set_target(self, r[0], 1, ((*(V4_801283a0 *)&r[0]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
+        if (choice[0]) {
+            TargetModule_set_target(self, choice[0], 1, ((*(V4_801283a0 *)&choice[0]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
             Speech_say_line8_if_near(self->owner);
             return;
         }
-        if (r[1]) {
-            TargetModule_set_target(self, r[1], 1, ((*(V4_801283a0 *)&r[1]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
+        if (choice[1]) {
+            TargetModule_set_target(self, choice[1], 1, ((*(V4_801283a0 *)&choice[1]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
             Speech_say_line8_if_near(self->owner);
             return;
         }
-        if (r[2]) {
-            TargetModule_set_target(self, r[2], 1, ((*(V4_801283a0 *)&r[2]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
+        if (choice[2]) {
+            TargetModule_set_target(self, choice[2], 1, ((*(V4_801283a0 *)&choice[2]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
             Speech_say_line8_if_near(self->owner);
             return;
         }
     }
 
-    u8 k;
-    S_80071c04 *g[9];
-    Grid_GetCellsInRadius(D_80478748, &(*(V4_801283a0 *)&self->named_target->pos), 12.0f, g, 9, &k);
-    Character *b2, *b1;
-    b1 = 0;
-    b2 = 0;
-    f32 m2, m1;
-    m1 = 100000.0f;
-    m2 = m1;
-    for (u8 i = 0; i < k; i++) {
-        for (Character *c = static_cast<Character *>(g[i]->first); c != 0; c = c->link.next) {
-            if (!((const Character_801283a0 *)c)->dead() && !c->flags233.b0 && TargetModule_can_attack(self, c, 1, 1, -1.0f)) {
-                f32 cx, cz, dx, dz, d1;
-                Character *p = self->named_target;
-                cz = c->pos.z;
-                dz = cz - p->pos.z;
-                cx = c->pos.x;
-                dx = cx - p->pos.x;
-                d1 = dx * dx + dz * dz;
-                if (d1 < 144.0f) {
-                    f32 ex, ez;
-                    Character *q = self->owner;
-                    ez = cz - q->pos.z;
-                    ex = cx - q->pos.x;
-                    if (c->flags233.b5) {
-                        if (d1 > 16.0f && m1 > d1) {
-                            b1 = c;
-                            m1 = ex * ex + ez * ez;
+    u8 cellCount;
+    S_80071c04 *cells[9];
+    Grid_GetCellsInRadius(D_80478748, &(*(V4_801283a0 *)&self->named_target->pos), 12.0f, cells, 9, &cellCount);
+    Character *bestOther, *best;
+    best = 0;
+    bestOther = 0;
+    f32 bestOtherDistance, bestDistance;
+    bestDistance = 100000.0f;
+    bestOtherDistance = bestDistance;
+    for (u8 i = 0; i < cellCount; i++) {
+        for (Character *enemy = static_cast<Character *>(cells[i]->first); enemy != 0; enemy = enemy->link.next) {
+            if (!((const Character_801283a0 *)enemy)->dead() && !enemy->flags233.b0 && TargetModule_can_attack(self, enemy, 1, 1, -1.0f)) {
+                f32 enemyX, enemyZ, fromHeroX, fromHeroZ, heroDistance;
+                Character *ofHero = self->named_target;
+                enemyZ = enemy->pos.z;
+                fromHeroZ = enemyZ - ofHero->pos.z;
+                enemyX = enemy->pos.x;
+                fromHeroX = enemyX - ofHero->pos.x;
+                heroDistance = fromHeroX * fromHeroX + fromHeroZ * fromHeroZ;
+                if (heroDistance < 144.0f) {
+                    f32 fromMeX, fromMeZ;
+                    Character *me = self->owner;
+                    fromMeZ = enemyZ - me->pos.z;
+                    fromMeX = enemyX - me->pos.x;
+                    if (enemy->flags233.b5) {
+                        /* compares the distance to the hero with a kept distance to the fighter (801283a0 does so; the branch below compares like with like) */
+                        if (heroDistance > 16.0f && bestDistance > heroDistance) {
+                            best = enemy;
+                            bestDistance = fromMeX * fromMeX + fromMeZ * fromMeZ;
                         }
                     } else {
-                        if (d1 > 4.0f) {
-                            f32 d2 = ex * ex + ez * ez;
-                            if (m2 > d2) {
-                                m2 = d2;
-                                b2 = c;
+                        if (heroDistance > 4.0f) {
+                            f32 myDistance = fromMeX * fromMeX + fromMeZ * fromMeZ;
+                            if (bestOtherDistance > myDistance) {
+                                bestOtherDistance = myDistance;
+                                bestOther = enemy;
                             }
                         }
                     }
@@ -213,9 +218,9 @@ extern "C" void TargetModule_find_target_near_hero(T_801283a0 *self) {
             }
         }
     }
-    if (b1) {
-        TargetModule_set_target(self, b1, 1, m1);
-    } else if (b2) {
-        TargetModule_set_target(self, b2, 1, m2);
+    if (best) {
+        TargetModule_set_target(self, best, 1, bestDistance);
+    } else if (bestOther) {
+        TargetModule_set_target(self, bestOther, 1, bestOtherDistance);
     }
 }

@@ -1,4 +1,4 @@
-/* 801b80b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ProjectileEmitter_AimAtBone; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801b80b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ProjectileEmitter_AimAtBone; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 801b8148..801b815c sign-extends the bone index and checks only the upper bound.
    A negative index reads before bone_map. */
 /* GC 801b782c supplies a character and bone. character_generated.h and skeleton_generated.h
@@ -67,60 +67,64 @@ extern f32 sda_m7528;
 extern f32 sda_m8000;
 extern char sda_m6630;
 extern f32 Rng_float(char *);
-static inline M44 *bone_matrix(Character *q, int v) {
-    u8 idx;
-    s8 c;
-    if (q->skeleton == 0) return &D_803c76ac;
-    c = v;
-    idx = c;
-    if (c < 0x23) idx = q->skeleton->bone_map[c];
-    if (idx >= q->skeleton->bone_count) idx = q->skeleton->bone_map[0];
-    return &q->bone_matrices[idx];
+static inline M44 *bone_matrix(Character *character, int number) {
+    u8 index;
+    s8 slot;
+    if (character->skeleton == 0) return &D_803c76ac;
+    slot = number;
+    index = slot;
+    if (slot < 0x23) index = character->skeleton->bone_map[slot];
+    if (index >= character->skeleton->bone_count) index = character->skeleton->bone_map[0];
+    return &character->bone_matrices[index];
 }
-void ProjectileEmitter_AimAtBone(f32 sp, Thrower *a, Character *b, s8 bone, V3 *tg, V3 *out) {
+/* Works out the velocity a projectile needs to hit a bone of a character, thrown from `from` at the speed and gravity of the thrower. spread moves the
+   aim at random by up to that much along each axis. A target that walks or runs (0.5 to 15 units a second, from its move in the last frame) is led: the
+   aim goes where it will be after the time of flight. For a moving target the height is taken from bone 4, whatever bone was asked for. */
+void ProjectileEmitter_AimAtBone(f32 spread, Thrower *thrower, Character *target, s8 bone, V3 *from, V3 *velocity) {
     f32 x, y, z;
-    f32 lo = 0.5f * sda_m7528;
-    f32 hi = 15.0f * sda_m7528;
-    f32 lo2, hi2, dx, dy, dz, h, bx, bz, d2, t;
-    M44 *m;
-    lo2 = lo * lo;
-    hi2 = hi * hi;
-    m = bone_matrix(b, bone);
-    x = m->m[0][3];
-    y = m->m[1][3];
-    z = m->m[2][3];
-    if (sp > 0.0f) {
-        x += sp * (2.0f * Rng_float(&sda_m6630)) + -sp;
-        y += sp * (2.0f * Rng_float(&sda_m6630)) + -sp;
-        z += sp * (2.0f * Rng_float(&sda_m6630)) + -sp;
+    f32 slowest = 0.5f * sda_m7528;    /* in units a frame */
+    f32 fastest = 15.0f * sda_m7528;
+    f32 slowestSquared, fastestSquared, wayX, wayY, wayZ, flat, movedX, movedZ, moved, time;
+    M44 *matrix;
+    slowestSquared = slowest * slowest;
+    fastestSquared = fastest * fastest;
+    matrix = bone_matrix(target, bone);
+    x = matrix->m[0][3];
+    y = matrix->m[1][3];
+    z = matrix->m[2][3];
+    if (spread > 0.0f) {
+        x += spread * (2.0f * Rng_float(&sda_m6630)) + -spread;
+        y += spread * (2.0f * Rng_float(&sda_m6630)) + -spread;
+        z += spread * (2.0f * Rng_float(&sda_m6630)) + -spread;
     }
-    dz = z - tg->z;
-    dx = x - tg->x;
-    dy = y - tg->y;
-    h = dx * dx + dz * dz;
-    SQRTF_IP(h)
-    bz = b->pos.z - b->previous.z;
-    bx = b->pos.x - b->previous.x;
-    d2 = bx * bx + bz * bz;
-    if (d2 < hi2 && d2 > lo2) {
-        t = h / a->speed;
-        x = sda_m8000 * (bx * t) + x;
-        z = sda_m8000 * (bz * t) + z;
-        m = bone_matrix(b, 4);
-        s3p_(&dx, &dy, &dz, x - tg->x, m->m[1][3] - tg->y, z - tg->z);
-        h = dx * dx + dz * dz;
-        h = My_sqrtf(h);
+    wayZ = z - from->z;
+    wayX = x - from->x;
+    wayY = y - from->y;
+    flat = wayX * wayX + wayZ * wayZ;
+    SQRTF_IP(flat)
+    movedZ = target->pos.z - target->previous.z;
+    movedX = target->pos.x - target->previous.x;
+    moved = movedX * movedX + movedZ * movedZ;
+    if (moved < fastestSquared && moved > slowestSquared) {
+        time = flat / thrower->speed;
+        x = sda_m8000 * (movedX * time) + x;
+        z = sda_m8000 * (movedZ * time) + z;
+        matrix = bone_matrix(target, 4);
+        s3p_(&wayX, &wayY, &wayZ, x - from->x, matrix->m[1][3] - from->y, z - from->z);
+        flat = wayX * wayX + wayZ * wayZ;
+        flat = My_sqrtf(flat);
     }
     {
-        f32 v = a->speed;
-        f32 yy, T;
-        f32 ux = dx / h;
-        f32 uz = dz / h;
-        T = h / v;
-        yy = dy / T - 0.5f * a->gravity * T;
-        out->x = ux * v;
-        out->y = yy;
-        out->z = uz * v;
+        /* the time of flight follows from the distance over the ground; the upward speed from that time and the height */
+        f32 speed = thrower->speed;
+        f32 upSpeed, flightTime;
+        f32 unitX = wayX / flat;
+        f32 unitZ = wayZ / flat;
+        flightTime = flat / speed;
+        upSpeed = wayY / flightTime - 0.5f * thrower->gravity * flightTime;
+        velocity->x = unitX * speed;
+        velocity->y = upSpeed;
+        velocity->z = unitZ * speed;
     }
 }
 

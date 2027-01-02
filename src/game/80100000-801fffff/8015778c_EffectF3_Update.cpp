@@ -1,4 +1,4 @@
-/* 8015778c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EffectF3_Update */
+/* 8015778c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EffectF3_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -79,48 +79,52 @@ extern "C" void SoundStreams_Stop(u32);
 
 static inline V4 campos(const M *m) { return V4(m->x, m->y, m->z); }
 
-static inline int get_id(SoundRecord *x) { int r = x->index; return r; }
-extern "C" void Update__8EffectF3FRC4Vec4(T *t, V4 *__restrict pos)
+static inline int get_id(SoundRecord *record) { int pick = record->index; return pick; }
+/* One frame of a looping stream that plays at a place. Only one sound of a group can play, so each frame the one with the highest priority is noted for
+   its group; priority falls with the distance to the camera. A playing stream is only displaced by another one that is at least as important.
+   Out of range it is stopped. */
+extern "C" void Update__8EffectF3FRC4Vec4(T *sound, V4 *__restrict pos)
 {
-    SoundRecord *x = t->x8;
-    u32 k = x->group;
-    if (x->group == 4 && t->xc && (x->flags & 0x100)) {
-        M *m = &D_8044ac18;
-        V4 c; V4 *pc = &c; c.x = m->x; c.y = m->y; c.z = m->z;
-        V4 d = c - *pos; V4 *pd = &d;
-        if (d.len2() < x->range_squared) {
-            SD *sd = &sda_m6e10;
-            int id = get_id(x);
-            int r = Rng_int(&sda_m6630, ((u8 *)&sd->x4[id * sd->x2])[8] - 1);
-            Node *p = sd->x4[id * sd->x2].head;
-            int i = 0;
-            while (p) {
-                if (i == r) break;
-                p = p->next;
-                i++;
+    SoundRecord *record = sound->x8;
+    u32 group = record->group;
+    if (record->group == 4 && sound->xc && (record->flags & 0x100)) {
+        M *camera = &D_8044ac18;
+        V4 ear; V4 *earStore = &ear; ear.x = camera->x; ear.y = camera->y; ear.z = camera->z;
+        V4 away = ear - *pos; V4 *awayStore = &away;
+        if (away.len2() < record->range_squared) {
+            SD *table = &sda_m6e10;
+            int index = get_id(record);
+            int pick = Rng_int(&sda_m6630, ((u8 *)&table->x4[index * table->x2])[8] - 1);
+            Node *node = table->x4[index * table->x2].head;
+            int step = 0;
+            /* walks to a random sample of the record; the result is not used here */
+            while (node) {
+                if (step == pick) break;
+                node = node->next;
+                step++;
             }
-            V4 c2; V4 *pc2 = &c2; c2.x = m->x; c2.y = m->y; c2.z = m->z;
-            V4 d2 = c2 - *pos; V4 *pd2 = &d2;
-            float len = sqrtf_(d2.len2());
-            float b = D_803a9268[k];
-            float a = t->x8->priority - t->x8->falloff * len;
-            if (!t->f24()) {
-                u8 sel = 0;
-                if (!SoundStreams_IsPlaying(k) && !SoundStreams_IsStarting(k)) {
-                    if (D_803a9290[k] <= a) sel = 1;
-                } else if (a >= b && t->x8->index != D_803a9240[k]) {
-                    if (D_803a9290[k] <= a) sel = 1;
+            V4 ear2; V4 *ear2Store = &ear2; ear2.x = camera->x; ear2.y = camera->y; ear2.z = camera->z;
+            V4 away2 = ear2 - *pos; V4 *away2Store = &away2;
+            float distance = sqrtf_(away2.len2());
+            float playingPriority = D_803a9268[group];
+            float priority = sound->x8->priority - sound->x8->falloff * distance;
+            if (!sound->f24()) {
+                u8 chosen = 0;
+                if (!SoundStreams_IsPlaying(group) && !SoundStreams_IsStarting(group)) {
+                    if (D_803a9290[group] <= priority) chosen = 1;
+                } else if (priority >= playingPriority && sound->x8->index != D_803a9240[group]) {
+                    if (D_803a9290[group] <= priority) chosen = 1;
                 }
-                if (sel) {
-                    D_803a910c[k] = t;
-                    D_803a90bc[k] = *pos;
-                    sda_m6cf8[k] = 0;
-                    D_803a9290[k] = a;
+                if (chosen) {
+                    D_803a910c[group] = sound;
+                    D_803a90bc[group] = *pos;
+                    sda_m6cf8[group] = 0;
+                    D_803a9290[group] = priority;
                 }
             }
         } else {
-            if (t->f24()) SoundStreams_Stop(k);
+            if (sound->f24()) SoundStreams_Stop(group);
         }
-        if (t->x4) t->x4->f18(pos);
+        if (sound->x4) sound->x4->f18(pos);
     }
 }

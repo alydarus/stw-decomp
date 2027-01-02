@@ -48,6 +48,7 @@ f32 x, y, z;
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "include/game_enums.h"
 struct M_801ca6f4 {
 f32 m[16];
 };
@@ -74,145 +75,150 @@ double sin(double);
 void Grid_GetCellsInRadius(void *, const V4 *, f32, S_80071c04 **, int, u8 *);
 u8 Grid_RayNearestHit(void *, V4_801ca6f4 *, V4_801ca6f4 *, f32, Hit_801ca6f4 *, int, void *);
 }
-static inline void rotY(V3 *o, V3 *v, f32 a) {
-    f32 c = (f32)cos(a);
-    f32 s = (f32)sin(a);
-    o->x = v->x * c + v->z * s;
-    o->y = v->y;
-    o->z = v->x * -s + v->z * c;
+static inline void rotY(V3 *out, V3 *in, f32 angle) {
+    f32 cosine = (f32)cos(angle);
+    f32 sine = (f32)sin(angle);
+    out->x = in->x * cosine + in->z * sine;
+    out->y = in->y;
+    out->z = in->x * -sine + in->z * cosine;
 }
-static inline void rotYsc(V3 *o, V3 *v, f32 c, f32 s) {
-    o->x = v->x * c + v->z * s;
-    o->y = v->y;
-    o->z = v->x * -s + v->z * c;
+static inline void rotYsc(V3 *out, V3 *in, f32 cosine, f32 sine) {
+    out->x = in->x * cosine + in->z * sine;
+    out->y = in->y;
+    out->z = in->x * -sine + in->z * cosine;
 }
-static inline u8 flags_801ca6f4(Character *t) {
-    u8 r = 0;
-    if (t->health.flags42.b1 && t->health.flags42.b2) r = 1;
-    return r;
+static inline u8 flags_801ca6f4(Character *character) {
+    u8 turned = 0;
+    if (character->health.flags42.b1 && character->health.flags42.b2) turned = 1;
+    return turned;
 }
-static inline int curIdx(Skeleton *p) {
-    u8 i;
-    if (!p) i = 0;
+static inline int curIdx(Skeleton *muzzle) {
+    u8 index;
+    if (!muzzle) index = 0;
     else {
-        i = p->bone_map9;
-        if (i >= p->bone_count) i = p->bone_map;
+        index = muzzle->bone_map9;
+        if (index >= muzzle->bone_count) index = muzzle->bone_map;
     }
-    return (s8)i;
+    return (s8)index;
 }
-static inline u32 mask(int k) { return D_8038ca98[(u8)k]; }
-static inline u8 test_801ca6f4(Character *a, Character *b) {
-    u8 r;
-    if ((1u << b->alliance_group) & mask(a->alliance_group)) goto yes;
-    if (b->char_type == 0x2a) { r = 0; goto out; }
-    if (b->state30c.b0) goto yes;
-    if (b->health.hp <= 100) goto yes;
-    r = 0; goto out;
+static inline u32 hostileTo(int group) { return D_8038ca98[(u8)group]; }
+/* may the other one be burnt? Enemies yes, an Infernus of the own side never, and others of the own side only when they have at most 100 health or b0
+   of state30c is set. */
+static inline u8 test_801ca6f4(Character *self, Character *other) {
+    u8 expendable;
+    if ((1u << other->alliance_group) & hostileTo(self->alliance_group)) goto yes;
+    if (other->char_type == CT_PRAE_INFERNUS) { expendable = 0; goto out; }
+    if (other->state30c.b0) goto yes;
+    if (other->health.hp <= 100) goto yes;
+    expendable = 0; goto out;
 yes:
-    r = 1;
+    expendable = 1;
 out:
-    return r;
+    return expendable;
 }
-extern "C" u8 is_fire_lane_clear(Character *self, f32 th, f32 ang, Character *target, f32 *out) {
-    int n;
-    V3 dir;
-    V3 fwd;
-    M_801ca6f4 *m;
-    u8 i, cnt;
-    V4_801ca6f4 p;
-    S_80071c04 *list[9];
-    Character *e;
+/* Is the way free for a jet of flame? No if the target is hidden by a wall within 9 units (wallDistance then tells how far the wall is, else -1), or if
+   friends stand in it: within 9 units and narrowest or closer to the direction (a cosine; wider for those nearer than 2.5 units). One with less than
+   100 health of his own puts up with three friends in the way, but never with another Infernus. */
+extern "C" u8 is_fire_lane_clear(Character *self, f32 narrowest, f32 heading, Character *target, f32 *wallDistance) {
+    int allowed;
+    V3 direction;
+    V3 toMiddle;
+    M_801ca6f4 *bone;
+    u8 index, cellCount;
+    V4_801ca6f4 muzzle;
+    S_80071c04 *cells[9];
+    Character *other;
     Hit_801ca6f4 hit;
-    V4_801ca6f4 d;
-    V4_801ca6f4 q;
+    V4_801ca6f4 ray;
+    V4_801ca6f4 middle;
     if (target) {
         if (!flags_801ca6f4(target)) {
             return 0;
         }
     }
-    n = 0;
+    allowed = 0;
     if (100 > self->health.hp) {
-        n = 3;
+        allowed = 3;
     }
     {
-        V3 b;
-        b.x = 0.0f;
-        b.y = 0.0f;
-        b.z = 1.0f;
-        rotY(&dir, &b, ang);
+        V3 ahead;
+        ahead.x = 0.0f;
+        ahead.y = 0.0f;
+        ahead.z = 1.0f;
+        rotY(&direction, &ahead, heading);
     }
     {
-        M_801ca6f4 *mats = ((M_801ca6f4 *)self->anim.bone_matrices);
-        Skeleton *pp = self->anim.skeleton;
-        m = &mats[curIdx(pp)];
+        M_801ca6f4 *bones = ((M_801ca6f4 *)self->anim.bone_matrices);
+        Skeleton *skeleton = self->anim.skeleton;
+        bone = &bones[curIdx(skeleton)];
     }
-    p = V4_801ca6f4(m->m[3], m->m[7], m->m[11]);
+    muzzle = V4_801ca6f4(bone->m[3], bone->m[7], bone->m[11]);
     {
         static f32 sOff = -0.25f;
-        V3 r;
-        V3 o;
-        o.x = 0.0f;
-        o.y = 0.0f;
-        o.z = sOff;
-        f32 a = self->yaw;
-        f32 cs = (f32)cos(a);
-        f32 sn = (f32)sin(a);
-        rotYsc(&r, &o, cs, sn);
-        p.x = p.x + r.x;
-        p.y = p.y + r.y;
-        p.z = p.z + r.z;
+        V3 turned;
+        V3 out;
+        out.x = 0.0f;
+        out.y = 0.0f;
+        out.z = sOff;
+        f32 angle = self->yaw;
+        f32 cosine = (f32)cos(angle);
+        f32 sine = (f32)sin(angle);
+        rotYsc(&turned, &out, cosine, sine);
+        muzzle.x = muzzle.x + turned.x;
+        muzzle.y = muzzle.y + turned.y;
+        muzzle.z = muzzle.z + turned.z;
     }
-    fwd = dir * 4.5f;
+    toMiddle = direction * 4.5f;
     if (target) {
         f32 range = 9.0f;
-        V3 dv = (*(V3 *)&target->pos) - (*(V3 *)&self->pos);
-        d = V4_801ca6f4(dv.x, dv.y, dv.z);
-        d.normalize();
-        d *= range;
-        if (Grid_RayNearestHit(D_80478748, &p, &d, 0.5f, &hit, 1, 0)) {
-            f32 hd;
-            hd = hit.fraction * range;
-            if (hd * hd < dv.x * dv.x + dv.y * dv.y + dv.z * dv.z) {
-                *out = hd;
+        V3 toTarget = (*(V3 *)&target->pos) - (*(V3 *)&self->pos);
+        ray = V4_801ca6f4(toTarget.x, toTarget.y, toTarget.z);
+        ray.normalize();
+        ray *= range;
+        if (Grid_RayNearestHit(D_80478748, &muzzle, &ray, 0.5f, &hit, 1, 0)) {
+            f32 wall;
+            wall = hit.fraction * range;
+            if (wall * wall < toTarget.x * toTarget.x + toTarget.y * toTarget.y + toTarget.z * toTarget.z) {
+                *wallDistance = wall;
                 return 0;
             }
         }
     }
-    *out = -1.0f;
-    q.x = p.x + fwd.x;
-    q.y = p.y + sda2_m4e30;
-    q.z = p.z + fwd.z;
-    Grid_GetCellsInRadius(D_80478748, &q, 5.5f, list, 9, &cnt);
-    for (i = 0; i < cnt; i++) {
-        for (e = static_cast<Character *>(list[i]->head); e; e = e->link.next) {
-            if (e == self) {
+    *wallDistance = -1.0f;
+    middle.x = muzzle.x + toMiddle.x;
+    middle.y = muzzle.y + sda2_m4e30;
+    middle.z = muzzle.z + toMiddle.z;
+    Grid_GetCellsInRadius(D_80478748, &middle, 5.5f, cells, 9, &cellCount);
+    for (index = 0; index < cellCount; index++) {
+        for (other = static_cast<Character *>(cells[index]->head); other; other = other->link.next) {
+            if (other == self) {
                 continue;
             }
-            if (e->flags233.b1) {
+            if (other->flags233.b1) {
                 continue;
             }
-            if (test_801ca6f4(self, e)) {
+            if (test_801ca6f4(self, other)) {
                 continue;
             }
-            V3 dd = (*(V3 *)&e->pos) - p;
-            f32 d2 = dd.mag2();
-            if (d2 < 81.0f) {
-                f32 t;
-                if (d2 < 2.25f) {
-                    t = 0.0f;
-                } else if (d2 < 6.25f) {
-                    t = 0.34f;
+            V3 toOther = (*(V3 *)&other->pos) - muzzle;
+            f32 squared = toOther.mag2();
+            if (squared < 81.0f) {
+                f32 character;
+                if (squared < 2.25f) {
+                    character = 0.0f;
+                } else if (squared < 6.25f) {
+                    character = 0.34f;
                 } else {
-                    t = th;
+                    character = narrowest;
                 }
-                dd.normalize();
-                if (dd.x * dir.x + dd.z * dir.z > t) {
-                    if (e->char_type == 0x2a) {
-                        n = -1;
+                toOther.normalize();
+                if (toOther.x * direction.x + toOther.z * direction.z > character) {
+                    if (other->char_type == CT_PRAE_INFERNUS) {
+                        allowed = -1;
                     } else {
-                        n--;
+                        allowed--;
                     }
-                    if (n < 0) {
+                    if (allowed < 0) {
                         return 0;
                     }
                 }
