@@ -1,8 +1,10 @@
-/* 801f9138 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func init__11FireEffectsFUsPC4List */
+/* 801f9138 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func init__11FireEffectsFUsPC4List; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
-/* effect pool set-up: record table lookup by name, pool sizes, emitter point tables.
+/* Sets up the pool of fires: finds its three sprite sheets by name in the list of the level, takes sprites and fires for `count` fires, and makes
+   the ten shapes a fire can have. A shape is a set of points on the ground (y = 0) from which the flames start.
+   The names of E (a need for sprites), Cell (one fire), CellArr and PtrArr are part of the symbols of other functions (80199d18, 801fa96c).
    The point total is an int holding a 16-bit count: 0x801fa20c / 0x801fa254 divide it as u16 (rlwinm mask 18..31),
    0x801fa29c / 0x801fa2e8 shift it as int (srawi 2) and then narrow to the u16 argument (clrlwi 16). */
 static const char *const pre_[] = {
@@ -23,8 +25,9 @@ struct V4 {
 };
 struct Elem_800bc6a8 { u8 a; char *name; u16 c, d; f32 e, f; u16 g, h, i; Elem_800bc6a8 &operator=(const Elem_800bc6a8 &o); };
 struct List { Elem_800bc6a8 *items; u32 n; };
-struct NameMult { const char *name; int mult; };
-static NameMult sEffects[3] = { { "app_projectile", 8 }, { "app_torch", 8 }, { "app_smoke", 8 } };
+struct SheetUse { const char *name; int perFire; };
+/* the sheets, and how many sprites of each one fire needs */
+static SheetUse sheetUses[3] = { { "app_projectile", 8 }, { "app_torch", 8 }, { "app_smoke", 8 } };
 extern "C" int stricmp(const char *, const char *);
 struct E { u32 key; int val; E(u32 k, int v) { key = k; val = v; } };
 struct NeedList {
@@ -54,49 +57,53 @@ extern "C" V4 __as__4Vec4FRC4Vec4(V4 *o, const V4 &v);
 
 struct FireEffects {
     int x0;
-    int x4;
-    int x8;
-    CellArr xc;
-    PtrArr x10;
-    SpriteStore x14;
-    int x30;
-    Elem_800bc6a8 t[3];
-    FireShape *x88[10];
+    int capacity;
+    int used;
+    CellArr fires;
+    PtrArr active;
+    SpriteStore sprites;
+    int pages;
+    Elem_800bc6a8 sheets[3];
+    FireShape *shapes[10];
     void init(u16 count, const List *list);
 };
 
-#define NEWO(n, p) new (D_80337530, "GC_HW2_Release_Prefix.h", 0x33, 4) FireShape(n, p, 1)
+#define NEW_SHAPE(n, p) new (D_80337530, "GC_HW2_Release_Prefix.h", 0x33, 4) FireShape(n, p, 1)
 
 void FireEffects::init(u16 count, const List *list)
 {
+    /* the three sheets */
     int i;
     u32 j;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < list->n; j++) {
-            if (stricmp(list->items[j].name, sEffects[i].name) == 0) {
-                t[i] = list->items[j];
+            if (stricmp(list->items[j].name, sheetUses[i].name) == 0) {
+                sheets[i] = list->items[j];
                 break;
             }
         }
     }
-    u16 c = count;
-    NeedList loc;
-    int k;
-    for (k = 0; k < 3; k++) {
-        loc.Add(E(t[k].g, c * sEffects[k].mult));
+    /* sprites for all fires, 16 on a page */
+    u16 fireCount = count;
+    NeedList needs;
+    int n;
+    for (n = 0; n < 3; n++) {
+        needs.Add(E(sheets[n].g, fireCount * sheetUses[n].perFire));
     }
-    x14.Fill(loc);
-    x8 = 0;
-    x4 = c;
-    u32 q = (u32)(x4 * 8 + 15) >> 4;
-    x30 = q + (q + q);
-    xc.Alloc(x4);
-    x10.Alloc(x4);
-    for (i = 0; i < x4; i++) {
-        xc.p[i].Init(i, &x14, t);
-        x10.p[i] = &xc.p[i];
+    sprites.Fill(needs);
+    used = 0;
+    capacity = fireCount;
+    u32 pagesEach = (u32)(capacity * 8 + 15) >> 4;
+    pages = pagesEach + (pagesEach + pagesEach);
+    /* the fires; `active` is the list whose first `used` entries burn */
+    fires.Alloc(capacity);
+    active.Alloc(capacity);
+    for (i = 0; i < capacity; i++) {
+        fires.p[i].Init(i, &sprites, sheets);
+        active.p[i] = &fires.p[i];
     }
-    V4 a0[23] = {
+    /* Shape 0: a field of 3 by 2 units. The point (1, 0, 0) is there twice; by the other side the first was probably meant to be (1, 0, -0.5). */
+    V4 wideField[23] = {
         V4(0.0f, 0.0f, 0.0f),
         V4(0.0f, 0.0f, -0.5f),
         V4(0.0f, 0.0f, -1.0f),
@@ -121,8 +128,9 @@ void FireEffects::init(u16 count, const List *list)
         V4(1.5f, 0.0f, -0.25f),
         V4(1.5f, 0.0f, 0.25f)
     };
-    x88[0] = NEWO(23, a0);
-    V4 a1[23] = {
+    shapes[0] = NEW_SHAPE(23, wideField);
+    /* Shape 1: the same, ten times smaller, with the same double point. */
+    V4 smallField[23] = {
         V4(0.0f, 0.0f, 0.0f),
         V4(0.0f, 0.0f, -0.05f),
         V4(0.0f, 0.0f, -0.1f),
@@ -147,8 +155,9 @@ void FireEffects::init(u16 count, const List *list)
         V4(0.15f, 0.0f, -0.025f),
         V4(0.15f, 0.0f, 0.025f)
     };
-    x88[1] = NEWO(23, a1);
-    V4 a2[13] = {
+    shapes[1] = NEW_SHAPE(23, smallField);
+    /* Shapes 2, 3 and 4: three equal ones, 0.2 units wide. */
+    V4 cross1[13] = {
         V4(0.0f, 0.0f, 0.0f),
         V4(0.0f, 0.0f, -0.05f),
         V4(0.0f, 0.0f, -0.1f),
@@ -163,8 +172,8 @@ void FireEffects::init(u16 count, const List *list)
         V4(-0.1f, 0.0f, 0.0f),
         V4(0.1f, 0.0f, 0.0f)
     };
-    x88[2] = NEWO(13, a2);
-    V4 a3[13] = {
+    shapes[2] = NEW_SHAPE(13, cross1);
+    V4 cross2[13] = {
         V4(0.0f, 0.0f, 0.0f),
         V4(0.0f, 0.0f, -0.05f),
         V4(0.0f, 0.0f, -0.1f),
@@ -179,8 +188,8 @@ void FireEffects::init(u16 count, const List *list)
         V4(-0.1f, 0.0f, 0.0f),
         V4(0.1f, 0.0f, 0.0f)
     };
-    x88[3] = NEWO(13, a3);
-    V4 a4[13] = {
+    shapes[3] = NEW_SHAPE(13, cross2);
+    V4 cross3[13] = {
         V4(0.0f, 0.0f, 0.0f),
         V4(0.0f, 0.0f, -0.05f),
         V4(0.0f, 0.0f, -0.1f),
@@ -195,47 +204,50 @@ void FireEffects::init(u16 count, const List *list)
         V4(-0.1f, 0.0f, 0.0f),
         V4(0.1f, 0.0f, 0.0f)
     };
-    x88[4] = NEWO(13, a4);
-    int cnt[10] = { 8, 8, 8, 7, 7, 6, 6, 5, 4, 2 };
-    int rn;
+    shapes[4] = NEW_SHAPE(13, cross3);
+    /* Shapes 5 to 8: the four quarters of a disc with a radius of about 3 units, a point every 0.35. inRow: points in each row, from the middle
+       outwards. */
+    int inRow[10] = { 8, 8, 8, 7, 7, 6, 6, 5, 4, 2 };
+    int rowLength;
     int total = 0;
-    int m;
-    for (m = 0; m < 10; m++) total += cnt[m] * 4;
-    Vec4Array buf(total);
-    int off = 0;
-    f32 sp = 0.35f;
+    int row;
+    for (row = 0; row < 10; row++) total += inRow[row] * 4;
+    Vec4Array disc(total);
+    int next = 0;
+    f32 spacing = 0.35f;
     int side;
     for (side = 0; side < 4; side++) {
         int row;
         for (row = 0; row < 10; row++) {
-            f32 negX = (f32)(-row) * sp;
-            f32 posX = (f32)row * sp;
-            rn = cnt[row];
-            int k;
-            for (k = 0; k < rn; k++) {
+            f32 negX = (f32)(-row) * spacing;
+            f32 posX = (f32)row * spacing;
+            rowLength = inRow[row];
+            int n;
+            for (n = 0; n < rowLength; n++) {
                 switch (side) {
                 case 0:
-                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
+                    __as__4Vec4FRC4Vec4(&disc.data[next++], V4(negX, 0.0f, (f32)(-n) * spacing));
                     break;
                 case 1:
-                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
+                    __as__4Vec4FRC4Vec4(&disc.data[next++], V4(posX, 0.0f, (f32)(-n) * spacing));
                     break;
                 case 2:
-                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
+                    __as__4Vec4FRC4Vec4(&disc.data[next++], V4(negX, 0.0f, (f32)n * spacing));
                     break;
                 case 3:
-                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
+                    __as__4Vec4FRC4Vec4(&disc.data[next++], V4(posX, 0.0f, (f32)n * spacing));
                     break;
                 }
             }
         }
     }
-    int c2 = (u16)total;
-    x88[5] = NEWO((u16)c2 / 4, buf.data);
-    x88[6] = NEWO((u16)c2 / 4, buf.data + (u16)c2 / 4);
-    x88[7] = NEWO(c2 >> 2, buf.data + ((u16)c2 / 2));
-    x88[8] = NEWO(c2 >> 2, buf.data + ((u16)c2 / 2 + (c2 >> 2)));
-    buf.Free();
-    V4 one = V4(0.0f, 0.0f, 0.0f);
-    x88[9] = NEWO(1, &one);
+    int points = (u16)total;
+    shapes[5] = NEW_SHAPE((u16)points / 4, disc.data);
+    shapes[6] = NEW_SHAPE((u16)points / 4, disc.data + (u16)points / 4);
+    shapes[7] = NEW_SHAPE(points >> 2, disc.data + ((u16)points / 2));
+    shapes[8] = NEW_SHAPE(points >> 2, disc.data + ((u16)points / 2 + (points >> 2)));
+    disc.Free();
+    /* Shape 9: a single point. */
+    V4 middle = V4(0.0f, 0.0f, 0.0f);
+    shapes[9] = NEW_SHAPE(1, &middle);
 }
