@@ -1,7 +1,8 @@
-/* 801a89a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SampledEffectData_SampleClip */
+/* 801a89a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SampledEffectData_SampleClip; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
+/* Works out a particle effect in advance: the whole life of every particle, step by step (60 a second), is calculated once and only played back later. */
 /* Fills the samples of one clip of a sampled particle effect: one run of samples per particle, with its motion, size,
    colour, picture and the box that holds it all. Names are ours: each member of Recipe is named after what this
    function makes of it (From/To at the start and end of a life, Low/High the range, Start/End the part of the life it takes);
@@ -135,143 +136,154 @@ static inline u16 SizeAt(u16 from, u16 to, float t, float start, float end) {
     return To<u16>(Lerp_clamped_u16(from, to, t, start, end));
 }
 static inline int Floor(float v) { return To<int>(floor(v)); }
-void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Recipe &p, u16 count) {
-    PickTable table = SampledEffectData_MakePicks(e, p, count);
-    float lifeLow = p.lifeLow;
-    float lifeHigh = p.lifeHigh;
-    Texture *texture = &e->texture[p.texture];
-    float fadeIn = p.fadeIn;
-    float minX = 3.4028235e38f, minY = 3.4028235e38f, minZ = 3.4028235e38f;
-    float maxX = -3.4028235e38f, maxY = -3.4028235e38f, maxZ = -3.4028235e38f;
-    float maxWidth = -3.4028235e38f, maxHeight = -3.4028235e38f;
+enum { ANCHOR_BOTTOM = 1, ANCHOR_TOP = 2 };                     /* Recipe::anchor; 0 the middle */
+enum { PLAY_LOOP = 1, PLAY_RANDOM = 2, PLAY_BACK_AND_FORTH = 3 };   /* Recipe::play; 0 one picture for the whole life */
+#define STEPS_A_SECOND 60.0f
+#define SIZE_UNIT 0.005f            /* from the size of a sprite to a length in the level, as this function counts */
+#define HIGHEST 3.4028235e38f
+void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *effect, int clipNumber, const Recipe &recipe, u16 count) {
+    PickTable table = SampledEffectData_MakePicks(effect, recipe, count);
+    float lifeLow = recipe.lifeLow;
+    float lifeHigh = recipe.lifeHigh;
+    Texture *texture = &effect->texture[recipe.texture];
+    float fadeIn = recipe.fadeIn;
+    float minX = HIGHEST, minY = HIGHEST, minZ = HIGHEST;
+    float maxX = -HIGHEST, maxY = -HIGHEST, maxZ = -HIGHEST;
+    float maxWidth = -HIGHEST, maxHeight = -HIGHEST;
     for (u16 i = 0; i < count; i++) {
-        u16 low = Round(lifeLow * 60.0f);
-        u16 high = Round(lifeHigh * 60.0f);
-        u16 frames = low + i * (high - low) / count;
-        u16 first = e->Take(frames);
-        Sample *sample = &e->sample[first];
+        /* lives of even length differences from the shortest to the longest; everything else is shuffled by the table of picks */
+        u16 fewest = Round(lifeLow * STEPS_A_SECOND);
+        u16 most = Round(lifeHigh * STEPS_A_SECOND);
+        u16 frames = fewest + i * (most - fewest) / count;
+        u16 first = effect->Take(frames);
+        Sample *sample = &effect->sample[first];
         float fall = 0.0f;
-        float t = 0.0f;
+        float age = 0.0f;
         Vec4 pos(0.0f, 0.0f, 0.0f);
-        Vec4 old(0.0f, 0.0f, 0.0f);
-        int kind = p.anchor;
-        Vec4 gain = (p.speedHigh - p.speedLow) * (1.0f / (float)count) * (float)table.item[i].speed;
-        Vec4 speed = p.speedLow + gain;
-        float angle = ((float)p.angleHigh - (float)p.angleLow) / (float)count * (float)table.item[i].angle + (float)p.angleLow;
+        Vec4 oldPos(0.0f, 0.0f, 0.0f);
+        int anchor = recipe.anchor;
+        Vec4 extraSpeed = (recipe.speedHigh - recipe.speedLow) * (1.0f / (float)count) * (float)table.item[i].speed;
+        Vec4 speed = recipe.speedLow + extraSpeed;
+        float angle = ((float)recipe.angleHigh - (float)recipe.angleLow) / (float)count * (float)table.item[i].angle + (float)recipe.angleLow;
         u16 oldHeight = 0;
-        Colour from = { 0 };
-        from.r = Pick(p.redFromLow, p.redFromHigh, table.item[i].colourFrom, count);
-        from.g = Pick(p.greenFromLow, p.greenFromHigh, table.item[i].colourFrom, count);
-        from.b = Pick(p.blueFromLow, p.blueFromHigh, table.item[i].colourFrom, count);
-        from.a = Pick(p.alphaFromLow, p.alphaFromHigh, table.item[i].alphaFrom, count);
-        Colour to = { 0 };
-        to.r = Pick(p.redToLow, p.redToHigh, table.item[i].colourTo, count);
-        to.g = Pick(p.greenToLow, p.greenToHigh, table.item[i].colourTo, count);
-        to.b = Pick(p.blueToLow, p.blueToHigh, table.item[i].colourTo, count);
-        to.a = Pick(p.alphaToLow, p.alphaToHigh, table.item[i].alphaTo, count);
-        float time = 0.0f;
+        Colour colourFrom = { 0 };
+        colourFrom.r = Pick(recipe.redFromLow, recipe.redFromHigh, table.item[i].colourFrom, count);
+        colourFrom.g = Pick(recipe.greenFromLow, recipe.greenFromHigh, table.item[i].colourFrom, count);
+        colourFrom.b = Pick(recipe.blueFromLow, recipe.blueFromHigh, table.item[i].colourFrom, count);
+        colourFrom.a = Pick(recipe.alphaFromLow, recipe.alphaFromHigh, table.item[i].alphaFrom, count);
+        Colour colourTo = { 0 };
+        colourTo.r = Pick(recipe.redToLow, recipe.redToHigh, table.item[i].colourTo, count);
+        colourTo.g = Pick(recipe.greenToLow, recipe.greenToHigh, table.item[i].colourTo, count);
+        colourTo.b = Pick(recipe.blueToLow, recipe.blueToHigh, table.item[i].colourTo, count);
+        colourTo.a = Pick(recipe.alphaToLow, recipe.alphaToHigh, table.item[i].alphaTo, count);
+        float frameTime = 0.0f;
         int frame = 0;
-        bool playing = p.play != 0;
+        bool playing = recipe.play != 0;
         bool back = false;
-        if (p.play == 2) frame = Rng_range(&sda_m6630, p.firstFrame, p.lastFrame);
-        int still = p.frameLow;
-        if (p.frameLow != p.frameHigh) still = Rng_range(&sda_m6630, p.frameLow, p.frameHigh);
-        float dragFrom = (float)(p.dragFromHigh - p.dragFromLow) / (float)count * (float)table.item[i].dragFrom + (float)p.dragFromLow;
-        float dragTo = (float)(p.dragToHigh - p.dragToLow) / (float)count * (float)table.item[i].dragTo + (float)p.dragToLow;
-        float weightFrom = (p.weightFromHigh - p.weightFromLow) / (float)count * (float)table.item[i].weightFrom + p.weightFromLow;
-        float weightTo = (p.weightToHigh - p.weightToLow) / (float)count * (float)table.item[i].weightTo + p.weightToLow;
-        float turnFrom = (p.spinFromHigh - p.spinFromLow) / (float)count * (float)table.item[i].spinFrom + p.spinFromLow;
-        float turnTo = (p.spinToHigh - p.spinToLow) / (float)count * (float)table.item[i].spinTo + p.spinToLow;
-        if (p.alternateSpin && (i & 1)) {
-            turnFrom = -turnFrom;
-            turnTo = -turnTo;
+        if (recipe.play == PLAY_RANDOM) frame = Rng_range(&sda_m6630, recipe.firstFrame, recipe.lastFrame);
+        int stillFrame = recipe.frameLow;
+        if (recipe.frameLow != recipe.frameHigh) stillFrame = Rng_range(&sda_m6630, recipe.frameLow, recipe.frameHigh);
+        float dragFrom = (float)(recipe.dragFromHigh - recipe.dragFromLow) / (float)count * (float)table.item[i].dragFrom + (float)recipe.dragFromLow;
+        float dragTo = (float)(recipe.dragToHigh - recipe.dragToLow) / (float)count * (float)table.item[i].dragTo + (float)recipe.dragToLow;
+        float weightFrom = (recipe.weightFromHigh - recipe.weightFromLow) / (float)count * (float)table.item[i].weightFrom + recipe.weightFromLow;
+        float weightTo = (recipe.weightToHigh - recipe.weightToLow) / (float)count * (float)table.item[i].weightTo + recipe.weightToLow;
+        float spinFrom = (recipe.spinFromHigh - recipe.spinFromLow) / (float)count * (float)table.item[i].spinFrom + recipe.spinFromLow;
+        float spinTo = (recipe.spinToHigh - recipe.spinToLow) / (float)count * (float)table.item[i].spinTo + recipe.spinToLow;
+        if (recipe.alternateSpin && (i & 1)) {
+            spinFrom = -spinFrom;
+            spinTo = -spinTo;
         }
-        u16 widthFrom = PickShort(p.widthFromLow, p.widthFromHigh, table.item[i].widthFrom, count);
-        u16 widthTo = PickShort(p.widthToLow, p.widthToHigh, table.item[i].widthTo, count);
-        u16 heightFrom = PickShort(p.heightFromLow, p.heightFromHigh, table.item[i].heightFrom, count);
-        u16 heightTo = PickShort(p.heightToLow, p.heightToHigh, table.item[i].heightTo, count);
-        for (int j = 0; j < frames; j++) {
-            Sample *s = sample++;
+        u16 widthFrom = PickShort(recipe.widthFromLow, recipe.widthFromHigh, table.item[i].widthFrom, count);
+        u16 widthTo = PickShort(recipe.widthToLow, recipe.widthToHigh, table.item[i].widthTo, count);
+        u16 heightFrom = PickShort(recipe.heightFromLow, recipe.heightFromHigh, table.item[i].heightFrom, count);
+        u16 heightTo = PickShort(recipe.heightToLow, recipe.heightToHigh, table.item[i].heightTo, count);
+        for (int step = 0; step < frames; step++) {
+            Sample *out = sample++;
+            /* motion: with the weight 10000 it neither rises nor falls, lighter it rises faster and faster, heavier it falls; the drag takes a part of the speed */
             float dt = 0.016666668f;
-            float ramp = Lerp_clamped_float(dragFrom, dragTo, t, p.dragStart, p.dragEnd);
-            float weight = Lerp_clamped_float(weightFrom, weightTo, t, p.weightStart, p.weightEnd);
+            float dragNow = Lerp_clamped_float(dragFrom, dragTo, age, recipe.dragStart, recipe.dragEnd);
+            float weight = Lerp_clamped_float(weightFrom, weightTo, age, recipe.weightStart, recipe.weightEnd);
             fall += dt * (0.16366667f * (0.0001f * (10000.0f - weight)));
             speed.y += fall;
             Vec4 move = speed * dt;
-            Vec4 loss = move * (0.003921569f * (255.0f - ramp));
+            Vec4 loss = move * (0.003921569f * (255.0f - dragNow));
             speed -= loss;
             pos += move - loss;
-            angle += Lerp_clamped_float(turnFrom, turnTo, t, p.spinStart, p.spinEnd);
-            s->angle = To<u8>(angle);
-            u16 width = SizeAt(widthFrom, widthTo, t, p.widthStart, p.widthEnd);
-            u16 height = SizeAt(heightFrom, heightTo, t, p.heightStart, p.heightEnd);
+            angle += Lerp_clamped_float(spinFrom, spinTo, age, recipe.spinStart, recipe.spinEnd);
+            out->angle = To<u8>(angle);
+            u16 width = SizeAt(widthFrom, widthTo, age, recipe.widthStart, recipe.widthEnd);
+            u16 height = SizeAt(heightFrom, heightTo, age, recipe.heightStart, recipe.heightEnd);
+            /* one edge stays in place while the height changes */
             float shift = 0.0f;
-            if (kind == 1) shift = 0.005f * ((float)height - (float)oldHeight);
-            else if (kind == 2) shift = -(0.005f * ((float)height - (float)oldHeight));
+            if (anchor == ANCHOR_BOTTOM) shift = SIZE_UNIT * ((float)height - (float)oldHeight);
+            else if (anchor == ANCHOR_TOP) shift = -(SIZE_UNIT * ((float)height - (float)oldHeight));
             pos.y += shift;
             oldHeight = height;
-            Vec4 step = pos - old;
-            s->x = step.x;
-            s->y = step.y;
-            s->z = step.z;
-            old = pos;
-            s->size &= 0xffff;
-            s->size |= width << 16;
-            s->size &= 0xffff0000;
-            s->size |= height;
+            /* stored as the way since the last step */
+            Vec4 way = pos - oldPos;
+            out->x = way.x;
+            out->y = way.y;
+            out->z = way.z;
+            oldPos = pos;
+            out->size &= 0xffff;
+            out->size |= width << 16;
+            out->size &= 0xffff0000;
+            out->size |= height;
+            /* which picture of the sheet */
             if (!playing) {
-                SpriteSheet_GetFrameRect(texture, still, &s->frame);
+                SpriteSheet_GetFrameRect(texture, stillFrame, &out->frame);
             } else {
-                switch (p.play) {
-                case 1: {  /* round and round */
-                    int now;
-                    time += dt * p.rate;
-                    now = To<int>(time);
-                    if (now > p.lastFrame) {
-                        time += (float)p.firstFrame - (float)now;
-                        now = To<int>(time);
+                switch (recipe.play) {
+                case PLAY_LOOP: {
+                    int shownFrame;
+                    frameTime += dt * recipe.rate;
+                    shownFrame = To<int>(frameTime);
+                    if (shownFrame > recipe.lastFrame) {
+                        frameTime += (float)recipe.firstFrame - (float)shownFrame;
+                        shownFrame = To<int>(frameTime);
                     }
-                    SpriteSheet_GetFrameRect(texture, now, &s->frame);
+                    SpriteSheet_GetFrameRect(texture, shownFrame, &out->frame);
                     break;
                 }
-                case 2: {  /* any frame */
-                    int now = To<int>(time);
-                    time += dt * p.rate;
-                    if (now != To<int>(time)) frame = Rng_range(&sda_m6630, p.firstFrame, p.lastFrame);
-                    SpriteSheet_GetFrameRect(texture, frame, &s->frame);
+                case PLAY_RANDOM: {     /* another one by chance each time the frame is over */
+                    int shownFrame = To<int>(frameTime);
+                    frameTime += dt * recipe.rate;
+                    if (shownFrame != To<int>(frameTime)) frame = Rng_range(&sda_m6630, recipe.firstFrame, recipe.lastFrame);
+                    SpriteSheet_GetFrameRect(texture, frame, &out->frame);
                     break;
                 }
-                case 3: {  /* there and back */
-                    int now;
-                    float step = dt * p.rate;
+                case PLAY_BACK_AND_FORTH: {
+                    int shownFrame;
+                    float way = dt * recipe.rate;
                     if (back) {
-                        time -= step;
-                        now = Floor(time);
-                        if (now < p.firstFrame) {
-                            time = (float)(p.firstFrame + 1) + ((float)p.firstFrame - time);
-                            now = Floor(time);
+                        frameTime -= way;
+                        shownFrame = Floor(frameTime);
+                        if (shownFrame < recipe.firstFrame) {
+                            frameTime = (float)(recipe.firstFrame + 1) + ((float)recipe.firstFrame - frameTime);
+                            shownFrame = Floor(frameTime);
                             back = !back;
                         }
                     } else {
-                        time += step;
-                        now = Floor(time);
-                        if (now > p.lastFrame) {
-                            time = (float)p.lastFrame + ((float)(p.lastFrame + 1) - time);
-                            now = Floor(time);
+                        frameTime += way;
+                        shownFrame = Floor(frameTime);
+                        if (shownFrame > recipe.lastFrame) {
+                            frameTime = (float)recipe.lastFrame + ((float)(recipe.lastFrame + 1) - frameTime);
+                            shownFrame = Floor(frameTime);
                             back = !back;
                         }
                     }
-                    SpriteSheet_GetFrameRect(texture, now, &s->frame);
+                    SpriteSheet_GetFrameRect(texture, shownFrame, &out->frame);
                     break;
                 }
                 }
             }
-            s->colour.r = To<u8>(Lerp_clamped_u8(from.r, to.r, t, p.colourStart, p.colourEnd));
-            s->colour.g = To<u8>(Lerp_clamped_u8(from.g, to.g, t, p.colourStart, p.colourEnd));
-            s->colour.b = To<u8>(Lerp_clamped_u8(from.b, to.b, t, p.colourStart, p.colourEnd));
-            s->drag = To<u8>(Lerp_clamped_float(dragFrom, dragTo, t, p.dragStart, p.dragEnd));
-            if (t > fadeIn) s->colour.a = To<u8>(Lerp_clamped_u8(from.a, to.a, t, p.alphaStart, p.alphaEnd));
-            else s->colour.a = s->colour.a = To<u8>(Lerp_clamped_u8(0, from.a, t, 0.0f, fadeIn)); /* the DOL stores it twice: stb at words 1224, 1225 */
+            out->colour.r = To<u8>(Lerp_clamped_u8(colourFrom.r, colourTo.r, age, recipe.colourStart, recipe.colourEnd));
+            out->colour.g = To<u8>(Lerp_clamped_u8(colourFrom.g, colourTo.g, age, recipe.colourStart, recipe.colourEnd));
+            out->colour.b = To<u8>(Lerp_clamped_u8(colourFrom.b, colourTo.b, age, recipe.colourStart, recipe.colourEnd));
+            out->drag = To<u8>(Lerp_clamped_float(dragFrom, dragTo, age, recipe.dragStart, recipe.dragEnd));
+            if (age > fadeIn) out->colour.a = To<u8>(Lerp_clamped_u8(colourFrom.a, colourTo.a, age, recipe.alphaStart, recipe.alphaEnd));
+            else out->colour.a = out->colour.a = To<u8>(Lerp_clamped_u8(0, colourFrom.a, age, 0.0f, fadeIn)); /* the DOL stores it twice: stb at words 1224, 1225 */
+            /* the box that holds the particle all its life */
             if ((float)width > maxWidth) maxWidth = (float)width;
             if ((float)height > maxHeight) maxHeight = (float)height;
             if (pos.x < minX) minX = pos.x;
@@ -280,20 +292,21 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
             if (pos.y > maxY) maxY = pos.y;
             if (pos.z < minZ) minZ = pos.z;
             if (pos.z > maxZ) maxZ = pos.z;
-            t += 1.0f / (float)frames;
+            age += 1.0f / (float)frames;
         }
-        minX -= 0.005f * (0.5f * maxWidth);
-        maxX += 0.005f * (0.5f * maxWidth);
-        minY -= 0.005f * (0.5f * maxHeight);
-        maxY += 0.005f * (0.5f * maxHeight);
-        minZ -= 0.005f * (0.5f * maxWidth);
-        maxZ += 0.005f * (0.5f * maxWidth);
+        minX -= SIZE_UNIT * (0.5f * maxWidth);
+        maxX += SIZE_UNIT * (0.5f * maxWidth);
+        minY -= SIZE_UNIT * (0.5f * maxHeight);
+        maxY += SIZE_UNIT * (0.5f * maxHeight);
+        minZ -= SIZE_UNIT * (0.5f * maxWidth);
+        maxZ += SIZE_UNIT * (0.5f * maxWidth);
+        /* the corner and, as it is stored, the size of the box; that is right only while the low corner is not above 0 */
         Space space(Vec4(minX, minY, minZ),
                     Vec4(maxX + fabsf_ptr(minX), maxY + fabsf_ptr(minY), maxZ + fabsf_ptr(minZ)));
-        AddBox__11SampledClipFUsUsRC5Space(&e->clip[n], first, frames, space);
-        e->clips++;
+        AddBox__11SampledClipFUsUsRC5Space(&effect->clip[clipNumber], first, frames, space);
+        effect->clips++;
     }
-    SampledClip &clip = e->clip[n];
+    SampledClip &clip = effect->clip[clipNumber];
     clip.textureKey = texture->key;
     table.set(0);
 }
