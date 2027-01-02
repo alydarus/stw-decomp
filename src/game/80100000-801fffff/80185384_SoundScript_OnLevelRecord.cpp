@@ -1,4 +1,4 @@
-/* 80185384 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundScript_OnLevelRecord */
+/* 80185384 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundScript_OnLevelRecord; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 #include "include/sound.h"
@@ -133,14 +133,15 @@ template <class T> struct BList {
         n++;
     }
 };
-struct Tbl { u16 a; u16 n; BList<void *> *l; };
+enum { GROUPS = 5 };
+struct DefinitionTable { u16 rows; u16 columns; BList<void *> *cells; };
 /* script entries, one list per kind; 8018383c reads them */
 struct EnableEntry { u16 name; u8 on : 1, r : 7; EnableEntry() { on = 0; } };
 struct BankEntry { u16 name; u8 bank; BankEntry() : bank(0xff) {} };
 struct ReverbEntry { u16 name; u8 b7 : 1, b6 : 1, timed : 1, r : 5; u8 reverb; int time; ReverbEntry() : name(0xffff) { b7 = 0; b6 = 0; reverb = 0xff; } };
 struct InstanceEntry { u16 name; int instance; u8 on; InstanceEntry() : name(0xffff), on(0) {} };
 struct SampleEntry { u16 name; int kind; int index; SampleEntry() : name(0xffff), kind(0xffff), index(0) {} };
-struct SN { char *name; u16 x4; char p6[6]; SN *next; };
+struct SoundName { char *name; u16 number; char p6[6]; SoundName *next; };
 int sda_m6db8;
 extern List<ReverbEntry> sda13_m6d54;
 extern List<InstanceEntry> sda13_m6d2c;
@@ -148,306 +149,319 @@ extern List<BankEntry> sda13_m6d4c;
 extern List<BankEntry> sda13_m6d3c;
 extern List<EnableEntry> sda13_m6d44;
 extern List<SampleEntry> sda13_m6d64;
-SN *sda13_m6d6c;
-extern SN *sda13_m6cb0;
+SoundName *sda13_m6d6c;
+extern SoundName *sda13_m6cb0;
 struct Q { int a, b; };
 Q sda13_m6d5c;
+/* how many of each have been made: music tracks, streams at a place, streams, samples at a place, samples */
 extern int sda13_m6d00, sda13_m6d04, sda_m6d08, sda13_m6d0c, sda13_m6d10;
+/* rows in use in the tables of this level: samples at a place, samples, streams at a place, streams, music */
 extern int sda13_m6d14, sda13_m6d18, sda13_m6d1c, sda13_m6d20, sda13_m6d24;
-extern Tbl sda13_m6e08, sda13_m6e18, sda13_m6df8, sda13_m6e00;
-Tbl sda13_m6e10;
-extern char *D_80324238[];
+extern DefinitionTable sda13_m6e08, sda13_m6e18, sda13_m6df8, sda13_m6e00;
+DefinitionTable sda13_m6e10;
+extern char *D_80324238[];       /* struct SoundEvent of 80186b84, three words each: name, type, column */
+enum { EVENT_WORDS = 3 };
 extern MusicTrack D_803c0d10[];
 extern SoundTrigger2D D_803bf8b4[];
 extern SoundTrigger D_803b5e98[];
 extern SoundDef3D D_803afe68[];
 extern SoundDef2D D_803b55f4[];
 
-inline u16 findsn(ScriptState *p)
+/* ScriptState::kind */
+enum { KIND_MUSIC_0 = 0, KIND_MUSIC_1 = 1, KIND_STREAM = 2, KIND_STREAM_3D_A = 3, KIND_STREAM_3D_B = 4, LAST_STREAM = 5, KIND_SAMPLE = 6, KIND_SAMPLE_3D = 7 };
+inline u16 FindInstance(ScriptState *script)
 {
-    SN *n;
-    for (n = sda13_m6d6c; n; n = n->next)
-        if (stricmp(p->instance, n->name) == 0) return n->x4;
+    SoundName *sound;
+    for (sound = sda13_m6d6c; sound; sound = sound->next)
+        if (stricmp(script->instance, sound->name) == 0) return sound->number;
     return 0xffff;
 }
 
-inline void findk(ScriptState *p)
+inline void FindBank(ScriptState *script)
 {
-    u8 k = 0;
-    SN *n;
-    for (n = sda13_m6cb0; n; n = n->next) {
-        if (stricmp(n->name, p->sfx_bank) == 0) {
-            p->bank = k;
+    u8 number = 0;
+    SoundName *bank;
+    for (bank = sda13_m6cb0; bank; bank = bank->next) {
+        if (stricmp(bank->name, script->sfx_bank) == 0) {
+            script->bank = number;
             break;
         }
-        k++;
+        number++;
     }
 }
-inline void findk2(ScriptState *p, u8 &k)
+inline void FindBankFrom(ScriptState *script, u8 &number)
 {
-    SN *n;
-    for (n = sda13_m6cb0; n; n = n->next) {
-        if (stricmp(n->name, p->sfx_bank) == 0) {
-            p->bank = k;
+    SoundName *bank;
+    for (bank = sda13_m6cb0; bank; bank = bank->next) {
+        if (stricmp(bank->name, script->sfx_bank) == 0) {
+            script->bank = number;
             break;
         }
-        k++;
+        number++;
     }
 }
-extern "C" int SoundScript_OnLevelRecord(ScriptState *p, int arg)
+/* One record of the sound script of a level: 801841fc calls this each time it has read something complete. What kind of thing it is stands in the flags
+ * of the script state, and every flag is cleared once its entry is made. The entries go into the lists that 8018383c reads when the sound is named
+ * by an entity: reverb, instances, banks to load and unload, sounds to switch on, groups to stop; then the music, streams and samples themselves. For
+ * these new_settings means a new definition, otherwise the file is one more choice for the definition made last. */
+extern "C" int SoundScript_OnLevelRecord(ScriptState *script, int arg)
 {
-    if (p->section_count) {
-        sda_m6db8 = p->section_count;
-        p->section_count = 0;
+    if (script->section_count) {
+        sda_m6db8 = script->section_count;
+        script->section_count = 0;
         return arg;
     }
-    if (p->done) return arg;
-    if (p->new_sfx_bank) {
-        p->new_sfx_bank = 0;
+    if (script->done) return arg;
+    if (script->new_sfx_bank) {
+        script->new_sfx_bank = 0;
         return arg;
     }
-    if (p->new_stream_bank) {
-        p->new_stream_bank = 0;
+    if (script->new_stream_bank) {
+        script->new_stream_bank = 0;
         return arg;
     }
-    if (p->new_section) {
-        if (p->x2) p->x2 = 0;
-        p->new_section = 0;
+    if (script->new_section) {
+        if (script->x2) script->x2 = 0;
+        script->new_section = 0;
     }
-    if (p->has_reverb) {
-        ReverbEntry *d;
-        d = sda13_m6d54.push();
-        d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-        d->b7 = 1;
-        d->b6 = 0;
-        d->reverb = p->reverb;
-        d->time = p->reverb_time;
-        d->timed = p->reverb_timed;
-        p->reverb_time = 0;
-        p->reverb_timed = 0;
-        p->has_reverb = 0;
+    if (script->has_reverb) {
+        ReverbEntry *entry;
+        entry = sda13_m6d54.push();
+        entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+        entry->b7 = 1;
+        entry->b6 = 0;
+        entry->reverb = script->reverb;
+        entry->time = script->reverb_time;
+        entry->timed = script->reverb_timed;
+        script->reverb_time = 0;
+        script->reverb_timed = 0;
+        script->has_reverb = 0;
         return arg;
     }
-    if (p->operation_43) {
-        ReverbEntry *d;
-        d = sda13_m6d54.push();
-        d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-        d->b7 = 0;
-        d->b6 = 1;
-        d->reverb = 0xff;
-        p->operation_43 = 0;
+    if (script->operation_43) {
+        ReverbEntry *entry;
+        entry = sda13_m6d54.push();
+        entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+        entry->b7 = 0;
+        entry->b6 = 1;
+        entry->reverb = 0xff;
+        script->operation_43 = 0;
         return arg;
     }
-    if (p->has_instance) {
-        InstanceEntry *d;
-        d = sda13_m6d2c.push();
-        d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-        d->instance = findsn(p);
-        d->on = p->instance_on;
-        p->has_instance = 0;
+    if (script->has_instance) {
+        InstanceEntry *entry;
+        entry = sda13_m6d2c.push();
+        entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+        entry->instance = FindInstance(script);
+        entry->on = script->instance_on;
+        script->has_instance = 0;
         return arg;
     }
-    if (p->load_bank) {
-        BankEntry *d;
-        d = sda13_m6d4c.push();
-        d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-        d->bank = p->load_bank_index;
-        p->load_bank = 0;
+    if (script->load_bank) {
+        BankEntry *entry;
+        entry = sda13_m6d4c.push();
+        entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+        entry->bank = script->load_bank_index;
+        script->load_bank = 0;
         return arg;
     }
-    if (p->unload_bank) {
-        BankEntry *d;
-        d = sda13_m6d3c.push();
-        d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-        d->bank = p->unload_bank_index;
-        p->unload_bank = 0;
+    if (script->unload_bank) {
+        BankEntry *entry;
+        entry = sda13_m6d3c.push();
+        entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+        entry->bank = script->unload_bank_index;
+        script->unload_bank = 0;
         return arg;
     }
-    if (p->enabled) {
-        EnableEntry *d;
-        d = sda13_m6d44.push();
-        d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-        d->on = p->enabled != 0;
-        p->enabled = 0;
+    if (script->enabled) {
+        EnableEntry *entry;
+        entry = sda13_m6d44.push();
+        entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+        entry->on = script->enabled != 0;
+        script->enabled = 0;
     }
-    if (p->new_kind) {
+    if (script->new_kind) {
         u32 i;
-        for (i = 0; i < 5; i++) {
-            if (p->stop_group[i]) {
-                SoundRecord *e = SoundRecordList_Add(&sda13_m6d5c);
-                e->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-                e->group = i;
-                e->force = 1;
-                p->stop_group[i] = 0;
+        /* the groups this sound stops */
+        for (i = 0; i < GROUPS; i++) {
+            if (script->stop_group[i]) {
+                SoundRecord *record = SoundRecordList_Add(&sda13_m6d5c);
+                record->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+                record->group = i;
+                record->force = 1;
+                script->stop_group[i] = 0;
             }
         }
-        p->new_kind = 0;
+        script->new_kind = 0;
         return arg;
     }
-    if (p->kind > 5) {
-        u8 k = 0;
-        findk2(p, k);
+    /* a sample: number of the bank it is in */
+    if (script->kind > LAST_STREAM) {
+        u8 number = 0;
+        FindBankFrom(script, number);
     }
     {
-        char **tp;
-        for (tp = D_80324238; stricmp(*tp, "BLANK") != 0; tp += 3) {
-            if (stricmp(*tp, p->name) == 0) {
-                SoundScript_OnGlobalRecord(p, arg);
+        /* a sound with a fixed name is for the other function, in every level */
+        char **event;
+        for (event = D_80324238; stricmp(*event, "BLANK") != 0; event += EVENT_WORDS) {
+            if (stricmp(*event, script->name) == 0) {
+                SoundScript_OnGlobalRecord(script, arg);
                 return arg;
             }
         }
     }
-    if (p->kind < 5) {
-        if (p->kind == 1 || p->kind == 0) {
-            if (p->new_settings) {
-                SoundRecord *e;
-                p->new_settings = 0;
-                e = SoundRecordList_Add(&sda13_m6d5c);
-                e->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-                e->starts = 1;
-                e->group = p->kind;
-                e->force = p->stop_group[p->kind];
-                e->b2 = p->may_restart != 0;
-                e->volume = p->volume;
-                e->priority = p->priority;
-                e->fade_out = p->fade_out;
-                e->flags = p->flags;
-                e->falloff = p->falloff;
-                e->no_fade = p->no_fade != 0;
-                e->range_squared = 0.0f;
-                strlen(p->file);
-                MusicTrack_Init(e->priority, e->volume, p->fade_in, p->fade_out, p->delay, &D_803c0d10[sda13_m6d00], p->file, p->chance, p->operation_42, e->flags);
-                e->sound = MusicTrack_PickFile(&D_803c0d10[sda13_m6d00]);
-                if (!p->has_index[p->kind]) {
-                    e->index = sda13_m6d24++;
-                    p->last_index[p->kind] = e->index;
-                    p->has_index[p->kind] = 1;
+    if (script->kind < LAST_STREAM) {
+        /* music */
+        if (script->kind == KIND_MUSIC_1 || script->kind == KIND_MUSIC_0) {
+            if (script->new_settings) {
+                SoundRecord *record;
+                script->new_settings = 0;
+                record = SoundRecordList_Add(&sda13_m6d5c);
+                record->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+                record->starts = 1;
+                record->group = script->kind;
+                record->force = script->stop_group[script->kind];
+                record->b2 = script->may_restart != 0;
+                record->volume = script->volume;
+                record->priority = script->priority;
+                record->fade_out = script->fade_out;
+                record->flags = script->flags;
+                record->falloff = script->falloff;
+                record->no_fade = script->no_fade != 0;
+                record->range_squared = 0.0f;
+                strlen(script->file);
+                MusicTrack_Init(record->priority, record->volume, script->fade_in, script->fade_out, script->delay, &D_803c0d10[sda13_m6d00], script->file, script->chance, script->operation_42, record->flags);
+                record->sound = MusicTrack_PickFile(&D_803c0d10[sda13_m6d00]);
+                if (!script->has_index[script->kind]) {
+                    record->index = sda13_m6d24++;
+                    script->last_index[script->kind] = record->index;
+                    script->has_index[script->kind] = 1;
                 } else {
-                    e->index = p->last_index[p->kind];
+                    record->index = script->last_index[script->kind];
                 }
-                sda13_m6e08.l[e->index * sda13_m6e08.n].push(&D_803c0d10[sda13_m6d00]);
+                sda13_m6e08.cells[record->index * sda13_m6e08.columns].push(&D_803c0d10[sda13_m6d00]);
                 sda13_m6d00++;
             } else {
-                strlen(p->file);
-                MusicTrack_AddFile(&D_803c0d10[sda13_m6d00 - 1], p->file);
+                strlen(script->file);
+                MusicTrack_AddFile(&D_803c0d10[sda13_m6d00 - 1], script->file);
             }
-        } else if (p->kind == 2) {
-            if (p->new_settings) {
-                SoundRecord *e;
-                p->new_settings = 0;
-                e = SoundRecordList_Add(&sda13_m6d5c);
-                e->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-                e->starts = 1;
-                e->group = p->kind;
-                e->force = p->stop_group[p->kind];
-                e->b2 = p->may_restart != 0;
-                e->volume = p->volume;
-                e->priority = p->priority;
-                e->fade_out = p->fade_out;
-                e->flags = p->flags;
-                e->falloff = p->falloff;
-                e->no_fade = p->no_fade != 0;
-                e->range_squared = 0.0f;
-                strlen(p->file);
+        } else if (script->kind == KIND_STREAM) {
+            if (script->new_settings) {
+                SoundRecord *record;
+                script->new_settings = 0;
+                record = SoundRecordList_Add(&sda13_m6d5c);
+                record->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+                record->starts = 1;
+                record->group = script->kind;
+                record->force = script->stop_group[script->kind];
+                record->b2 = script->may_restart != 0;
+                record->volume = script->volume;
+                record->priority = script->priority;
+                record->fade_out = script->fade_out;
+                record->flags = script->flags;
+                record->falloff = script->falloff;
+                record->no_fade = script->no_fade != 0;
+                record->range_squared = 0.0f;
+                strlen(script->file);
                 /* ORIGINAL FAULT: the first volume stands where the priority belongs (compare 80186b84). */
-                SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], p->file, p->chance, e->volume, e->volume, p->fade_in, p->fade_out, p->delay, p->operation_42, e->flags, p->x7);
-                e->sound = SoundTrigger2D_PickSample(&D_803bf8b4[sda_m6d08]);
-                if (!p->has_index[p->kind]) {
-                    e->index = sda13_m6d20++;
-                    p->last_index[p->kind] = e->index;
-                    p->has_index[p->kind] = 1;
+                SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], script->file, script->chance, record->volume, record->volume, script->fade_in, script->fade_out, script->delay, script->operation_42, record->flags, script->x7);
+                record->sound = SoundTrigger2D_PickSample(&D_803bf8b4[sda_m6d08]);
+                if (!script->has_index[script->kind]) {
+                    record->index = sda13_m6d20++;
+                    script->last_index[script->kind] = record->index;
+                    script->has_index[script->kind] = 1;
                 } else {
-                    e->index = p->last_index[p->kind];
+                    record->index = script->last_index[script->kind];
                 }
-                sda13_m6e18.l[e->index * sda13_m6e18.n].push(&D_803bf8b4[sda_m6d08]);
+                sda13_m6e18.cells[record->index * sda13_m6e18.columns].push(&D_803bf8b4[sda_m6d08]);
                 sda_m6d08++;
             } else {
-                strlen(p->file);
-                SoundTrigger2D_AddSample(&D_803bf8b4[sda_m6d08 - 1], p->file, p->x7);
+                strlen(script->file);
+                SoundTrigger2D_AddSample(&D_803bf8b4[sda_m6d08 - 1], script->file, script->x7);
             }
-        } else if (p->kind == 4 || p->kind == 3) {
-            if (p->new_settings) {
-                SoundRecord *e;
-                p->new_settings = 0;
-                e = SoundRecordList_Add(&sda13_m6d5c);
-                e->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-                e->starts = 1;
-                e->group = p->kind;
-                e->force = p->stop_group[p->kind];
-                e->b2 = p->may_restart != 0;
-                e->volume = p->volume;
-                e->priority = p->priority;
-                e->fade_out = p->fade_out;
-                e->flags = p->flags;
-                e->falloff = p->falloff;
-                e->no_fade = p->no_fade != 0;
-                e->range_squared = p->max_distance * p->max_distance;
-                strlen(p->file);
-                SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->file, p->chance, p->min_distance, p->max_distance, p->priority, p->falloff, p->delay, p->operation_42, p->volume, p->fade_in, p->fade_out, p->flags, p->x7);
-                e->sound = SoundTrigger_PickSample(&D_803b5e98[sda13_m6d04]);
-                if (!p->has_index[p->kind]) {
-                    e->index = sda13_m6d1c++;
-                    p->last_index[p->kind] = e->index;
-                    p->has_index[p->kind] = 1;
+        } else if (script->kind == KIND_STREAM_3D_B || script->kind == KIND_STREAM_3D_A) {
+            if (script->new_settings) {
+                SoundRecord *record;
+                script->new_settings = 0;
+                record = SoundRecordList_Add(&sda13_m6d5c);
+                record->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+                record->starts = 1;
+                record->group = script->kind;
+                record->force = script->stop_group[script->kind];
+                record->b2 = script->may_restart != 0;
+                record->volume = script->volume;
+                record->priority = script->priority;
+                record->fade_out = script->fade_out;
+                record->flags = script->flags;
+                record->falloff = script->falloff;
+                record->no_fade = script->no_fade != 0;
+                record->range_squared = script->max_distance * script->max_distance;
+                strlen(script->file);
+                SoundTrigger_Init(&D_803b5e98[sda13_m6d04], script->file, script->chance, script->min_distance, script->max_distance, script->priority, script->falloff, script->delay, script->operation_42, script->volume, script->fade_in, script->fade_out, script->flags, script->x7);
+                record->sound = SoundTrigger_PickSample(&D_803b5e98[sda13_m6d04]);
+                if (!script->has_index[script->kind]) {
+                    record->index = sda13_m6d1c++;
+                    script->last_index[script->kind] = record->index;
+                    script->has_index[script->kind] = 1;
                 } else {
-                    e->index = p->last_index[p->kind];
+                    record->index = script->last_index[script->kind];
                 }
-                sda13_m6e10.l[e->index * sda13_m6e10.n].push(&D_803b5e98[sda13_m6d04]);
+                sda13_m6e10.cells[record->index * sda13_m6e10.columns].push(&D_803b5e98[sda13_m6d04]);
                 sda13_m6d04++;
             } else {
-                strlen(p->file);
-                SoundTrigger_AddSample(&D_803b5e98[sda13_m6d04 - 1], p->file, p->x7);
+                strlen(script->file);
+                SoundTrigger_AddSample(&D_803b5e98[sda13_m6d04 - 1], script->file, script->x7);
             }
         }
-    } else if (p->kind == 7) {
-        if (p->new_settings) {
-            int v;
-            p->new_settings = 0;
-            strlen(p->file);
-            SoundDef3D_Init(p->min_distance, p->max_distance, p->doppler, p->priority, p->falloff, p->pitch_low, p->pitch_high, p->volume_low, &D_803afe68[sda13_m6d0c], p->file, p->chance, p->operation_42, p->bank, 0, p->flags, p->volume, p->delay);
-            if (!p->has_index[p->kind] || p->new_entry) {
-                SampleEntry *d;
-                d = sda13_m6d64.push();
-                d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-                d->kind = p->kind;
-                d->index = sda13_m6d14++;
-                p->last_index[p->kind] = d->index;
-                p->has_index[p->kind] = 1;
-                p->new_entry = 0;
-                v = d->index;
+    } else if (script->kind == KIND_SAMPLE_3D) {
+        if (script->new_settings) {
+            int row;
+            script->new_settings = 0;
+            strlen(script->file);
+            SoundDef3D_Init(script->min_distance, script->max_distance, script->doppler, script->priority, script->falloff, script->pitch_low, script->pitch_high, script->volume_low, &D_803afe68[sda13_m6d0c], script->file, script->chance, script->operation_42, script->bank, 0, script->flags, script->volume, script->delay);
+            if (!script->has_index[script->kind] || script->new_entry) {
+                SampleEntry *entry;
+                entry = sda13_m6d64.push();
+                entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+                entry->kind = script->kind;
+                entry->index = sda13_m6d14++;
+                script->last_index[script->kind] = entry->index;
+                script->has_index[script->kind] = 1;
+                script->new_entry = 0;
+                row = entry->index;
             } else {
-                v = p->last_index[p->kind];
+                row = script->last_index[script->kind];
             }
-            sda13_m6df8.l[v * sda13_m6df8.n].push(&D_803afe68[sda13_m6d0c]);
+            sda13_m6df8.cells[row * sda13_m6df8.columns].push(&D_803afe68[sda13_m6d0c]);
             sda13_m6d0c++;
         } else {
-            strlen(p->file);
-            SoundDef3D_AddSample(&D_803afe68[sda13_m6d0c - 1], p->file, 0, p->bank);
+            strlen(script->file);
+            SoundDef3D_AddSample(&D_803afe68[sda13_m6d0c - 1], script->file, 0, script->bank);
         }
-    } else if (p->kind == 6) {
-        if (p->new_settings) {
-            int v;
-            p->new_settings = 0;
-            strlen(p->file);
-            SoundDef2D_Init(p->doppler, p->priority, p->pitch_low, p->pitch_high, p->volume_low, p->volume, p->delay, &D_803b55f4[sda13_m6d10], p->file, p->chance, p->operation_42, p->bank, 0, p->flags);
-            if (!p->has_index[p->kind] || p->new_entry) {
-                SampleEntry *d;
-                d = sda13_m6d64.push();
-                d->name = SoundNameList_FindOrAdd(&sda13_m6d6c, p->name);
-                d->kind = p->kind;
-                d->index = sda13_m6d18++;
-                p->last_index[p->kind] = d->index;
-                p->has_index[p->kind] = 1;
-                p->new_entry = 0;
-                v = d->index;
+    } else if (script->kind == KIND_SAMPLE) {
+        if (script->new_settings) {
+            int row;
+            script->new_settings = 0;
+            strlen(script->file);
+            SoundDef2D_Init(script->doppler, script->priority, script->pitch_low, script->pitch_high, script->volume_low, script->volume, script->delay, &D_803b55f4[sda13_m6d10], script->file, script->chance, script->operation_42, script->bank, 0, script->flags);
+            if (!script->has_index[script->kind] || script->new_entry) {
+                SampleEntry *entry;
+                entry = sda13_m6d64.push();
+                entry->name = SoundNameList_FindOrAdd(&sda13_m6d6c, script->name);
+                entry->kind = script->kind;
+                entry->index = sda13_m6d18++;
+                script->last_index[script->kind] = entry->index;
+                script->has_index[script->kind] = 1;
+                script->new_entry = 0;
+                row = entry->index;
             } else {
-                v = p->last_index[p->kind];
+                row = script->last_index[script->kind];
             }
-            sda13_m6e00.l[v * sda13_m6e00.n].push(&D_803b55f4[sda13_m6d10]);
+            sda13_m6e00.cells[row * sda13_m6e00.columns].push(&D_803b55f4[sda13_m6d10]);
             sda13_m6d10++;
         } else {
-            strlen(p->file);
-            SoundDef2D_AddSample(&D_803b55f4[sda13_m6d10 - 1], p->file, 0, p->bank);
+            strlen(script->file);
+            SoundDef2D_AddSample(&D_803b55f4[sda13_m6d10 - 1], script->file, 0, script->bank);
         }
     }
     return 0;

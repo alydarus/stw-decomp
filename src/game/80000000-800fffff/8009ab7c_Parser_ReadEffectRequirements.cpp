@@ -1,4 +1,4 @@
-/* 8009ab7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Parser_ReadEffectRequirements */
+/* 8009ab7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Parser_ReadEffectRequirements; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -106,167 +106,48 @@ int sscanf(const char *, const char *, ...);       /* sscanf */
 int stricmp(const char *, const char *);            /* strcmp */
 void ReadEffectRequirements__6ParserFP10PackedFilePv(void *self, Stream *s, EffectCounts *total);
 }
-/* Reads lines of a name and a number and adds them to the counts. */
-void ReadEffectRequirements__6ParserFP10PackedFilePv(void *self, Stream *s, EffectCounts *total) {
-    while (s->next != s->end) {
+/* if the line is for this effect, adds its number to the count of the same name */
+#define EFFECT(name_)                                           \
+    if (!stricmp(name, #name_)) {                               \
+        sscanf(rest, " %d", &count);                            \
+        total->name_ = (u16)count + total->name_;               \
+    }
+/* Reads effect_requirements.txt: a line for each effect with its name and how many of it the level needs at once. The numbers are added to those that
+ * stand in the counts already, so several files can be read one after the other. */
+void ReadEffectRequirements__6ParserFP10PackedFilePv(void *self, Stream *file, EffectCounts *total) {
+    while (file->next != file->end) {
         char line[4096];
         char name[4096];
         int count;
         int blanks;
         int length;
         char *out = line;
-        char *p;
+        char *rest;
         char c;
+        /* one line */
         do {
-            c = s->Get();
+            c = file->Get();
             *out++ = c;
-        } while (c != '\n' && s->next != s->end);
-        p = line;
+        } while (c != '\n' && file->next != file->end);
+        rest = line;
         *out = 0;
         blanks = 0;
-        sscanf(p, " %n", &blanks);
-        p += blanks;
+        sscanf(rest, " %n", &blanks);
+        rest += blanks;
         length = 0;
-        if (sscanf(p, "%s%n", name, &length) != 1) continue;
-        p += length;
-        if (!stricmp(name, "samples")) {
-            sscanf(p, " %d", &count);
-            total->samples = (u16)count + total->samples;
-        } else if (!stricmp(name, "dust")) {
-            sscanf(p, " %d", &count);
-            total->dust = (u16)count + total->dust;
-        } else if (!stricmp(name, "standardgibs")) {
-            sscanf(p, " %d", &count);
-            total->standardgibs = (u16)count + total->standardgibs;
-        } else if (!stricmp(name, "hydragibs")) {
-            sscanf(p, " %d", &count);
-            total->hydragibs = (u16)count + total->hydragibs;
-        } else if (!stricmp(name, "gigantesgibs")) {
-            sscanf(p, " %d", &count);
-            total->gigantesgibs = (u16)count + total->gigantesgibs;
-        } else if (!stricmp(name, "infernusgibs")) {
-            sscanf(p, " %d", &count);
-            total->infernusgibs = (u16)count + total->infernusgibs;
-        } else if (!stricmp(name, "skeletalgibs")) {
-            sscanf(p, " %d", &count);
-            total->skeletalgibs = (u16)count + total->skeletalgibs;
-        } else if (!stricmp(name, "explosionrings")) {
-            sscanf(p, " %d", &count);
-            total->explosionrings = (u16)count + total->explosionrings;
-        } else if (!stricmp(name, "bloodpools")) {
-            sscanf(p, " %d", &count);
-            total->bloodpools = (u16)count + total->bloodpools;
-        } else if (!stricmp(name, "objhighlights")) {
-            sscanf(p, " %d", &count);
-            total->objhighlights = (u16)count + total->objhighlights;
-        } else if (!stricmp(name, "magicdust")) {
-            sscanf(p, " %d", &count);
-            total->magicdust = (u16)count + total->magicdust;
-        } else if (!stricmp(name, "deathfog")) {
-            sscanf(p, " %d", &count);
-            total->deathfog = (u16)count + total->deathfog;
-        } else if (!stricmp(name, "pickups")) {
-            sscanf(p, " %d", &count);
-            total->pickups = (u16)count + total->pickups;
-        } else if (!stricmp(name, "torches")) {
-            sscanf(p, " %d", &count);
-            total->torches = (u16)count + total->torches;
-        } else if (!stricmp(name, "envimpacts")) {
-            sscanf(p, " %d", &count);
-            total->envimpacts = (u16)count + total->envimpacts;
-        } else if (!stricmp(name, "sparks")) {
-            sscanf(p, " %d", &count);
-            total->sparks = (u16)count + total->sparks;
-        } else if (!stricmp(name, "arrowtrails")) {
-            sscanf(p, " %d", &count);
-            total->arrowtrails = (u16)count + total->arrowtrails;
-        } else if (!stricmp(name, "bloodgush")) {
-            sscanf(p, " %d", &count);
-            total->bloodgush = (u16)count + total->bloodgush;
-        } else if (!stricmp(name, "explosions")) {
-            sscanf(p, " %d", &count);
-            total->explosions = (u16)count + total->explosions;
-        } else if (!stricmp(name, "flashes")) {
-            sscanf(p, " %d", &count);
-            total->flashes = (u16)count + total->flashes;
-        } else if (!stricmp(name, "ballistatrails")) {
-            sscanf(p, " %d", &count);
-            total->ballistatrails = (u16)count + total->ballistatrails;
-        } else if (!stricmp(name, "burningents")) {
-            sscanf(p, " %d", &count);
-            total->burningents = (u16)count + total->burningents;
-        } else if (!stricmp(name, "gassedents")) {
-            sscanf(p, " %d", &count);
-            total->gassedents = (u16)count + total->gassedents;
-        } else if (!stricmp(name, "vaporisedents")) {
-            sscanf(p, " %d", &count);
-            total->vaporisedents = (u16)count + total->vaporisedents;
-        } else if (!stricmp(name, "groundfires")) {
-            sscanf(p, " %d", &count);
-            total->groundfires = (u16)count + total->groundfires;
-        } else if (!stricmp(name, "hydrabreath")) {
-            sscanf(p, " %d", &count);
-            total->hydrabreath = (u16)count + total->hydrabreath;
-        } else if (!stricmp(name, "fireballs")) {
-            sscanf(p, " %d", &count);
-            total->fireballs = (u16)count + total->fireballs;
-        } else if (!stricmp(name, "sejanusfireballs")) {
-            sscanf(p, " %d", &count);
-            total->sejanusfireballs = (u16)count + total->sejanusfireballs;
-        } else if (!stricmp(name, "priestessattack")) {
-            sscanf(p, " %d", &count);
-            total->priestessattack = (u16)count + total->priestessattack;
-        } else if (!stricmp(name, "priestessdefend")) {
-            sscanf(p, " %d", &count);
-            total->priestessdefend = (u16)count + total->priestessdefend;
-        } else if (!stricmp(name, "flamethrowers")) {
-            sscanf(p, " %d", &count);
-            total->flamethrowers = (u16)count + total->flamethrowers;
-        } else if (!stricmp(name, "ladonbreath")) {
-            sscanf(p, " %d", &count);
-            total->ladonbreath = (u16)count + total->ladonbreath;
-        } else if (!stricmp(name, "zombierise")) {
-            sscanf(p, " %d", &count);
-            total->zombierise = (u16)count + total->zombierise;
-        } else if (!stricmp(name, "medusabeams")) {
-            sscanf(p, " %d", &count);
-            total->medusabeams = (u16)count + total->medusabeams;
-        } else if (!stricmp(name, "dirtplumes")) {
-            sscanf(p, " %d", &count);
-            total->dirtplumes = (u16)count + total->dirtplumes;
-        } else if (!stricmp(name, "shrines")) {
-            sscanf(p, " %d", &count);
-            total->shrines = (u16)count + total->shrines;
-        } else if (!stricmp(name, "sejanusshields")) {
-            sscanf(p, " %d", &count);
-            total->sejanusshields = (u16)count + total->sejanusshields;
-        } else if (!stricmp(name, "sejanusteleport")) {
-            sscanf(p, " %d", &count);
-            total->sejanusteleport = (u16)count + total->sejanusteleport;
-        } else if (!stricmp(name, "characterbreath")) {
-            sscanf(p, " %d", &count);
-            total->characterbreath = (u16)count + total->characterbreath;
-        } else if (!stricmp(name, "minataursnort")) {
-            sscanf(p, " %d", &count);
-            total->minataursnort = (u16)count + total->minataursnort;
-        } else if (!stricmp(name, "aresfires")) {
-            sscanf(p, " %d", &count);
-            total->aresfires = (u16)count + total->aresfires;
-        } else if (!stricmp(name, "hydrafires")) {
-            sscanf(p, " %d", &count);
-            total->hydrafires = (u16)count + total->hydrafires;
-        } else if (!stricmp(name, "ladonbits")) {
-            sscanf(p, " %d", &count);
-            total->ladonbits = (u16)count + total->ladonbits;
-        } else if (!stricmp(name, "powerdust")) {
-            sscanf(p, " %d", &count);
-            total->powerdust = (u16)count + total->powerdust;
-        } else if (!stricmp(name, "steam")) {
-            sscanf(p, " %d", &count);
-            total->steam = (u16)count + total->steam;
-        } else if (!stricmp(name, "priestesssteam")) {
-            sscanf(p, " %d", &count);
-            total->priestesssteam = (u16)count + total->priestesssteam;
-        }
+        if (sscanf(rest, "%s%n", name, &length) != 1) continue;
+        rest += length;
+        /* any other word is passed over */
+        EFFECT(samples)
+        else EFFECT(dust) else EFFECT(standardgibs) else EFFECT(hydragibs) else EFFECT(gigantesgibs) else EFFECT(infernusgibs)
+        else EFFECT(skeletalgibs) else EFFECT(explosionrings) else EFFECT(bloodpools) else EFFECT(objhighlights) else EFFECT(magicdust)
+        else EFFECT(deathfog) else EFFECT(pickups) else EFFECT(torches) else EFFECT(envimpacts) else EFFECT(sparks)
+        else EFFECT(arrowtrails) else EFFECT(bloodgush) else EFFECT(explosions) else EFFECT(flashes) else EFFECT(ballistatrails)
+        else EFFECT(burningents) else EFFECT(gassedents) else EFFECT(vaporisedents) else EFFECT(groundfires) else EFFECT(hydrabreath)
+        else EFFECT(fireballs) else EFFECT(sejanusfireballs) else EFFECT(priestessattack) else EFFECT(priestessdefend)
+        else EFFECT(flamethrowers) else EFFECT(ladonbreath) else EFFECT(zombierise) else EFFECT(medusabeams) else EFFECT(dirtplumes)
+        else EFFECT(shrines) else EFFECT(sejanusshields) else EFFECT(sejanusteleport) else EFFECT(characterbreath)
+        else EFFECT(minataursnort) else EFFECT(aresfires) else EFFECT(hydrafires) else EFFECT(ladonbits) else EFFECT(powerdust)
+        else EFFECT(steam) else EFFECT(priestesssteam)
     }
 }

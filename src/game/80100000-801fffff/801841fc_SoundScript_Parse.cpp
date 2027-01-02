@@ -1,20 +1,39 @@
-/* 801841fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundScript_Parse */
+/* 801841fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundScript_Parse; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 #include "include/sound.h"
 
+/* operations of a sound script; what they do and which values they take: include/sound.h */
+enum Operation {
+    OP_MIN_DISTANCE = 1, OP_2 = 2, OP_PRIORITY = 3, OP_FALLOFF = 4, OP_ENABLED = 5, OP_6 = 6, OP_7 = 7, OP_MOVES_ALONG = 8, OP_LOOP = 9,
+    OP_DOPPLER = 10, OP_MAY_RESTART = 11, OP_VOLUME = 12, OP_VOLUME_LOW = 13, OP_VOLUME_HIGH = 14, OP_PITCH_LOW = 15, OP_PITCH_HIGH = 16,
+    OP_FADE_OUT = 17, OP_FADE_IN = 18, OP_DELAY = 19, OP_KIND = 20, OP_CHANCE = 32, OP_33 = 33, OP_FILE = 34, OP_NAME = 35, OP_NAMES = 36,
+    OP_SAMPLE_BANK = 37, OP_STREAM_BANK = 38, OP_END = 39, OP_REVERB = 41, OP_42 = 42, OP_43 = 43, OP_BANK_USED = 44, OP_LOAD_BANK = 45,
+    OP_UNLOAD_BANK = 46, OP_NEW_ENTRY = 47, OP_48 = 48, OP_NO_FADE = 49, OP_REVERB_TIME = 50, OP_INSTANCE_ON = 51, OP_INSTANCE_OFF = 52,
+    OP_53 = 53, OP_COMMON_FOOTSTEPS = 54, OP_55 = 55
+};
+/* values of OP_KIND; the kind is the one of ScriptState */
+enum KindOfSound {
+    SAMPLE_3D = 21, SAMPLE = 22, MUSIC_0 = 23, STREAM = 24, MUSIC_1 = 25, STREAM_3D_B = 26, STOP_MUSIC_1 = 27, STOP_STREAM = 28, STOP_STREAM_3D_B = 29,
+    STOP_MUSIC_0 = 30, STOP_MOST = 31, STREAM_3D_A = 40
+};
+/* ScriptState::flags */
+enum {
+    GROUP_MUSIC = 1, GROUP_SPEECH = 2, GROUP_EFFECTS = 3, GROUP_MASK = 0xff,
+    HAS_VOLUME = 0x200, HAS_PITCH = 0x800, HAS_DOPPLER = 0x1000, MOVES_ALONG = 0x2000, HAS_DELAY = 0x8000, LOOPS = 0x10100
+};
 /* a sound bank of the scripts and its number */
-typedef struct Node { char *name; u8 index; struct Node *prev; struct Node *next; } Node;
-typedef struct List { Node *head; Node *tail; } List;
-typedef int (*CB)(ScriptState *, int);
+typedef struct SoundBank { char *name; u8 index; struct SoundBank *prev; struct SoundBank *next; } SoundBank;
+typedef struct SoundBankList { SoundBank *head; SoundBank *tail; } SoundBankList;
+typedef int (*OnRecord)(ScriptState *, int);
 
 extern "C" {
 extern char D_8032e2c8[];
 extern char D_803afdf4[];
 extern int sda_m61a0;
-extern List sda13_m6cb0;
+extern SoundBankList sda13_m6cb0;
 extern int sda13_m6cc4;
-extern float sda13_m8000;
+extern float sda13_m8000;            /* frames in a second */
 extern const float sda2_m5708; // 0.0f; DOL compare loads it as an operand (literal 0.0f is commuted)
 void memset(void *, int, int);
 void SoundScript_Read(void *, void *, int);
@@ -95,387 +114,391 @@ static const char *const pre_802fed08[] = {
 "\\%s%s",
 "game_sound_loading.cpp",
 };
-static inline void reset(ScriptState *s)
+static inline void ResetState(ScriptState *script)
 {
-    u8 k = s->x0;
-    memset(s, 0, 0x2c0);
-    s->x0 = k;
-    s->priority = 10.0f;
-    s->doppler = 0.0f;
-    s->chance = 100;
-    s->volume = 1.0f;
-    s->unread_1d0 = 1.0f;
-    s->falloff = 0.0f;
+    u8 kept = script->x0;
+    memset(script, 0, 0x2c0);
+    script->x0 = kept;
+    script->priority = 10.0f;
+    script->doppler = 0.0f;
+    script->chance = 100;
+    script->volume = 1.0f;
+    script->unread_1d0 = 1.0f;
+    script->falloff = 0.0f;
 }
 
-static inline void mkname(char *d, char *s)
+static inline void FullPath(char *path, char *name)
 {
-    if (strnicmp(s, "\\PACK\\", strlen("\\PACK\\")) == 0)
-        sprintf(d, "\\%s%s", D_803afdf4, s + strlen("\\PACK\\"));
+    if (strnicmp(name, "\\PACK\\", strlen("\\PACK\\")) == 0)
+        sprintf(path, "\\%s%s", D_803afdf4, name + strlen("\\PACK\\"));
     else
-        strcpy(d, s);
+        strcpy(path, name);
 }
 
-static inline Node *newnode(Node *prev)
+static inline SoundBank *NewBank(SoundBank *prev)
 {
-    int save = sda_m61a0;
-    Node *n;
+    int usualAlignment = sda_m61a0;
+    SoundBank *bank;
     sda_m61a0 = 0x20;
-    n = (Node *)Memory_Alloc(sizeof(Node), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (n) {
-        n->name = 0;
-        n->index = 0xff;
-        n->prev = prev;
-        n->next = 0;
+    bank = (SoundBank *)Memory_Alloc(sizeof(SoundBank), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (bank) {
+        bank->name = 0;
+        bank->index = 0xff;
+        bank->prev = prev;
+        bank->next = 0;
     }
-    sda_m61a0 = save;
-    return n;
+    sda_m61a0 = usualAlignment;
+    return bank;
 }
 
-static inline Node *newtail(void)
+static inline SoundBank *NewLastBank(void)
 {
-    int save = sda_m61a0;
-    Node *n;
+    int usualAlignment = sda_m61a0;
+    SoundBank *bank;
     sda_m61a0 = 0x20;
-    n = (Node *)Memory_Alloc(sizeof(Node), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (n) {
-        Node *p = sda13_m6cb0.tail;
-        n->name = 0;
-        n->index = 0xff;
-        n->prev = p;
-        n->next = 0;
+    bank = (SoundBank *)Memory_Alloc(sizeof(SoundBank), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (bank) {
+        SoundBank *last = sda13_m6cb0.tail;
+        bank->name = 0;
+        bank->index = 0xff;
+        bank->prev = last;
+        bank->next = 0;
     }
-    sda_m61a0 = save;
-    return n;
+    sda_m61a0 = usualAlignment;
+    return bank;
 }
-static inline void findn(char *name, int *pi, u8 *pf)
+static inline void FindBank(char *name, int *number, u8 *found)
 {
-    Node *n;
-    for (n = sda13_m6cb0.head; n; n = n->next) {
-        if (stricmp(n->name, name) == 0) { *pf = 1; break; }
-        (*pi)++;
+    SoundBank *bank;
+    for (bank = sda13_m6cb0.head; bank; bank = bank->next) {
+        if (stricmp(bank->name, name) == 0) { *found = 1; break; }
+        (*number)++;
     }
 }
-static inline u8 islow(char c) { u8 r = 0; if (c >= 'a' && c <= 'z') r = 1; return r; }
+static inline u8 IsLowerCase(char c) { u8 r = 0; if (c >= 'a' && c <= 'z') r = 1; return r; }
 
-extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
+/* Reads a sound script: a row of operations, each a number and its value (a number, or a text with its length in front), until OP_END. Settings are only
+ * noted in `script`; when something is complete (a file name, a kind, a bank ...), onRecord is called and makes the entry. Each OP_NAME starts a new sound
+ * with the usual settings again. Times in the script are seconds and become frames. */
+extern "C" void SoundScript_Parse(void *text, OnRecord onRecord, int result)
 {
-    Node *n;
-    int op;
-    u32 len;
-    u32 word14;
-    u32 word10;
-    u32 tc;
-    int word8;
-    int word4;
-    char buf[100];
+    SoundBank *bank;
+    int operation;
+    u32 length;
+    u32 ignored48;
+    u32 ignored53;
+    u32 newEntry;
+    int ignored2;
+    int noFade;
+    char textRead[100];
     char name[100];
-    char b20[100];
-    ScriptState st;
+    char reverbName[100];
+    ScriptState script;
     int sfxBanks = 0;
     int streamBanks = 0;
     u8 done = 0;
 
-    reset(&st);
-    st.x0 = 1;
-    st.x2 = 1;
+    ResetState(&script);
+    script.x0 = 1;
+    script.x2 = 1;
     while (!done) {
-        SoundScript_Read(&op, &in, 4);
-        switch (op) {
-        case 36:
-            SoundScript_Read(&st.section_count, &in, 4);
-            st.section = 0;
-            ctx = cb(&st, ctx);
+        SoundScript_Read(&operation, &text, 4);
+        switch (operation) {
+        case OP_NAMES:
+            SoundScript_Read(&script.section_count, &text, 4);
+            script.section = 0;
+            result = onRecord(&script, result);
             break;
-        case 35: {
-            char *d, *s;
-            reset(&st);
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(st.name, &in, len);
-            d = s = st.name;
+        case OP_NAME: {
+            char *to, *from;
+            ResetState(&script);
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(script.name, &text, length);
+            to = from = script.name;
             do {
-                char c = *s;
-                if (islow(c)) c = c - 0x20;
-                *d++ = c;
-            } while (*s++);
-            st.new_section = 1;
-            st.section++;
+                char c = *from;
+                if (IsLowerCase(c)) c = c - 0x20;      /* capitals */
+                *to++ = c;
+            } while (*from++);
+            script.new_section = 1;
+            script.section++;
             break;
         }
-        case 54:
-            SoundScript_Read(&len, &in, 4);
-            sda13_m6cc4 = len;
+        case OP_COMMON_FOOTSTEPS:
+            SoundScript_Read(&length, &text, 4);
+            sda13_m6cc4 = length;
             break;
-        case 48:
-            word14 = 0;
-            SoundScript_Read(&word14, &in, 4);
-            if (word14) st.x0 = 0;
-            else st.x0 = 1;
+        case OP_48:
+            ignored48 = 0;
+            SoundScript_Read(&ignored48, &text, 4);
+            if (ignored48) script.x0 = 0;
+            else script.x0 = 1;
             break;
-        case 53:
-            word10 = 0;
-            SoundScript_Read(&word10, &in, 4);
-            if (word10) st.x1 = 1;
-            else st.x1 = 0;
+        case OP_53:
+            ignored53 = 0;
+            SoundScript_Read(&ignored53, &text, 4);
+            if (ignored53) script.x1 = 1;
+            else script.x1 = 0;
             break;
-        case 37:
+        case OP_SAMPLE_BANK:
             sfxBanks++;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(buf, &in, len);
-            mkname(st.sfx_bank, buf);
-            st.new_sfx_bank = 1;
-            st.sfx_banks = sfxBanks;
-            st.stream_banks = streamBanks;
-            ctx = cb(&st, ctx);
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(textRead, &text, length);
+            FullPath(script.sfx_bank, textRead);
+            script.new_sfx_bank = 1;
+            script.sfx_banks = sfxBanks;
+            script.stream_banks = streamBanks;
+            result = onRecord(&script, result);
             break;
-        case 38:
+        case OP_STREAM_BANK:
             streamBanks++;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(buf, &in, len);
-            mkname(st.stream_bank, buf);
-            st.new_stream_bank = 1;
-            st.sfx_banks = sfxBanks;
-            st.stream_banks = streamBanks;
-            ctx = cb(&st, ctx);
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(textRead, &text, length);
+            FullPath(script.stream_bank, textRead);
+            script.new_stream_bank = 1;
+            script.sfx_banks = sfxBanks;
+            script.stream_banks = streamBanks;
+            result = onRecord(&script, result);
             break;
-        case 44: {
-            int i = 0;
+        case OP_BANK_USED: {
+            int number = 0;
             u8 found = 0;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(buf, &in, len);
-            mkname(name, buf);
-            findn(name, &i, &found);
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(textRead, &text, length);
+            FullPath(name, textRead);
+            FindBank(name, &number, &found);
             if (!found) {
                 if (sda13_m6cb0.tail) {
-                    n = newtail();
-                    sda13_m6cb0.tail->next = n;
-                    sda13_m6cb0.tail = n;
+                    bank = NewLastBank();
+                    sda13_m6cb0.tail->next = bank;
+                    sda13_m6cb0.tail = bank;
                 } else {
-                    n = newnode(0);
-                    sda13_m6cb0.head = n;
-                    sda13_m6cb0.tail = n;
+                    bank = NewBank(0);
+                    sda13_m6cb0.head = bank;
+                    sda13_m6cb0.tail = bank;
                 }
-                n = sda13_m6cb0.tail;
-                n->name = (char *)Memory_Alloc(strlen(name) + 1, D_8032e2c8, "game_sound_loading.cpp", 0x427, 4);
-                strcpy(n->name, name);
-                n->index = i;
+                bank = sda13_m6cb0.tail;
+                bank->name = (char *)Memory_Alloc(strlen(name) + 1, D_8032e2c8, "game_sound_loading.cpp", 0x427, 4);
+                strcpy(bank->name, name);
+                bank->index = number;
             }
             break;
         }
-        case 45: {
-            Node *n;
-            int i = 0;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(buf, &in, len);
-            mkname(name, buf);
-            st.load_bank = 1;
-            for (n = sda13_m6cb0.head; n; n = n->next) {
-                if (stricmp(n->name, name) == 0) { st.load_bank_index = i; break; }
-                i++;
+        case OP_LOAD_BANK: {
+            SoundBank *bank;
+            int number = 0;
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(textRead, &text, length);
+            FullPath(name, textRead);
+            script.load_bank = 1;
+            for (bank = sda13_m6cb0.head; bank; bank = bank->next) {
+                if (stricmp(bank->name, name) == 0) { script.load_bank_index = number; break; }
+                number++;
             }
-            ctx = cb(&st, ctx);
+            result = onRecord(&script, result);
             break;
         }
-        case 46: {
-            Node *n;
-            int i = 0;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(buf, &in, len);
-            mkname(name, buf);
-            st.unload_bank = 1;
-            for (n = sda13_m6cb0.head; n; n = n->next) {
-                if (stricmp(n->name, name) == 0) { st.unload_bank_index = i; break; }
-                i++;
+        case OP_UNLOAD_BANK: {
+            SoundBank *bank;
+            int number = 0;
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(textRead, &text, length);
+            FullPath(name, textRead);
+            script.unload_bank = 1;
+            for (bank = sda13_m6cb0.head; bank; bank = bank->next) {
+                if (stricmp(bank->name, name) == 0) { script.unload_bank_index = number; break; }
+                number++;
             }
-            ctx = cb(&st, ctx);
+            result = onRecord(&script, result);
             break;
         }
-        case 51:
-            st.has_instance = 1;
-            st.instance_on = 1;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(st.instance, &in, len);
-            ctx = cb(&st, ctx);
+        case OP_INSTANCE_ON:
+            script.has_instance = 1;
+            script.instance_on = 1;
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(script.instance, &text, length);
+            result = onRecord(&script, result);
             break;
-        case 52:
-            st.has_instance = 1;
-            st.instance_on = 0;
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(st.instance, &in, len);
-            ctx = cb(&st, ctx);
+        case OP_INSTANCE_OFF:
+            script.has_instance = 1;
+            script.instance_on = 0;
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(script.instance, &text, length);
+            result = onRecord(&script, result);
             break;
-        case 47:
-            tc = 0;
-            SoundScript_Read(&tc, &in, 4);
-            if (tc) {
-                st.new_entry = 1;
-                st.new_settings = 1;
+        case OP_NEW_ENTRY:
+            newEntry = 0;
+            SoundScript_Read(&newEntry, &text, 4);
+            if (newEntry) {
+                script.new_entry = 1;
+                script.new_settings = 1;
             } else {
-                st.new_entry = 0;
+                script.new_entry = 0;
             }
             break;
-        case 1:
-            SoundScript_Read(&st.min_distance, &in, 4);
-            st.new_settings = 1;
-            st.max_distance = 10.0f * st.min_distance;
+        case OP_MIN_DISTANCE:
+            SoundScript_Read(&script.min_distance, &text, 4);
+            script.new_settings = 1;
+            script.max_distance = 10.0f * script.min_distance;
             break;
-        case 2:
-            SoundScript_Read(&word8, &in, 4);
+        case OP_2:
+            SoundScript_Read(&ignored2, &text, 4);
             break;
-        case 3:
-            SoundScript_Read(&st.priority, &in, 4);
-            st.new_settings = 1;
+        case OP_PRIORITY:
+            SoundScript_Read(&script.priority, &text, 4);
+            script.new_settings = 1;
             break;
-        case 4:
-            SoundScript_Read(&st.falloff, &in, 4);
-            st.new_settings = 1;
+        case OP_FALLOFF:
+            SoundScript_Read(&script.falloff, &text, 4);
+            script.new_settings = 1;
             break;
-        case 5:
-            SoundScript_Read(&st.enabled, &in, 4);
+        case OP_ENABLED:
+            SoundScript_Read(&script.enabled, &text, 4);
             break;
-        case 6:
-            st.x5 = 1;
-            SoundScript_Read(&len, &in, 4);
-            ctx = cb(&st, ctx);
+        case OP_6:
+            script.x5 = 1;
+            SoundScript_Read(&length, &text, 4);
+            result = onRecord(&script, result);
             break;
-        case 7:
-            st.x6 = 1;
-            SoundScript_Read(&len, &in, 4);
-            ctx = cb(&st, ctx);
+        case OP_7:
+            script.x6 = 1;
+            SoundScript_Read(&length, &text, 4);
+            result = onRecord(&script, result);
             break;
-        case 8:
-            SoundScript_Read(&st.moves, &in, 4);
-            st.new_settings = 1;
-            if (st.moves) st.flags |= 0x2000;
-            else st.flags &= ~0x2000;
+        case OP_MOVES_ALONG:
+            SoundScript_Read(&script.moves, &text, 4);
+            script.new_settings = 1;
+            if (script.moves) script.flags |= MOVES_ALONG;
+            else script.flags &= ~MOVES_ALONG;
             break;
-        case 9:
-            SoundScript_Read(&st.loop, &in, 4);
-            st.new_settings = 1;
-            if (st.loop) st.flags |= 0x10100;
-            else st.flags &= ~0x10100;
+        case OP_LOOP:
+            SoundScript_Read(&script.loop, &text, 4);
+            script.new_settings = 1;
+            if (script.loop) script.flags |= LOOPS;
+            else script.flags &= ~LOOPS;
             break;
-        case 10:
-            SoundScript_Read(&st.doppler, &in, 4);
-            st.new_settings = 1;
-            if (st.doppler != sda2_m5708) st.flags |= 0x1000;
-            else st.flags &= ~0x1000;
+        case OP_DOPPLER:
+            SoundScript_Read(&script.doppler, &text, 4);
+            script.new_settings = 1;
+            if (script.doppler != sda2_m5708) script.flags |= HAS_DOPPLER;
+            else script.flags &= ~HAS_DOPPLER;
             break;
-        case 11:
-            SoundScript_Read(&st.may_restart, &in, 4);
+        case OP_MAY_RESTART:
+            SoundScript_Read(&script.may_restart, &text, 4);
             break;
-        case 12:
-            SoundScript_Read(&st.volume, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x200;
+        case OP_VOLUME:
+            SoundScript_Read(&script.volume, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_VOLUME;
             break;
-        case 13:
-            SoundScript_Read(&st.volume_low, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x200;
+        case OP_VOLUME_LOW:
+            SoundScript_Read(&script.volume_low, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_VOLUME;
             break;
-        case 14:
-            SoundScript_Read(&st.volume, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x200;
+        case OP_VOLUME_HIGH:
+            SoundScript_Read(&script.volume, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_VOLUME;
             break;
-        case 15:
-            SoundScript_Read(&st.pitch_low, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x800;
+        case OP_PITCH_LOW:
+            SoundScript_Read(&script.pitch_low, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_PITCH;
             break;
-        case 16:
-            SoundScript_Read(&st.pitch_high, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x800;
+        case OP_PITCH_HIGH:
+            SoundScript_Read(&script.pitch_high, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_PITCH;
             break;
-        case 49:
-            SoundScript_Read(&word4, &in, 4);
-            st.new_settings = 1;
-            st.no_fade = (u8)(word4 != 0);
+        case OP_NO_FADE:
+            SoundScript_Read(&noFade, &text, 4);
+            script.new_settings = 1;
+            script.no_fade = (u8)(noFade != 0);
             break;
-        case 17:
-            SoundScript_Read(&st.fade_out, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x200;
-            st.fade_out = st.fade_out * sda13_m8000;
+        case OP_FADE_OUT:
+            SoundScript_Read(&script.fade_out, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_VOLUME;
+            script.fade_out = script.fade_out * sda13_m8000;
             break;
-        case 18:
-            SoundScript_Read(&st.fade_in, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x200;
-            st.fade_in = st.fade_in * sda13_m8000;
+        case OP_FADE_IN:
+            SoundScript_Read(&script.fade_in, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_VOLUME;
+            script.fade_in = script.fade_in * sda13_m8000;
             break;
-        case 19:
-            SoundScript_Read(&st.delay, &in, 4);
-            st.new_settings = 1;
-            st.flags |= 0x8000;
-            st.delay = st.delay * sda13_m8000;
+        case OP_DELAY:
+            SoundScript_Read(&script.delay, &text, 4);
+            script.new_settings = 1;
+            script.flags |= HAS_DELAY;
+            script.delay = script.delay * sda13_m8000;
             break;
-        case 55:
-            SoundScript_Read(&len, &in, 4);
-            if (len == 1) st.x7 = 1;
+        case OP_55:
+            SoundScript_Read(&length, &text, 4);
+            if (length == 1) script.x7 = 1;
             break;
-        case 50:
-            SoundScript_Read(&st.reverb_time, &in, 4);
-            st.new_settings = 1;
-            st.reverb_time = __cvt_fp2unsigned((f32)(u32)st.reverb_time * sda13_m8000);
-            st.reverb_timed = 1;
+        case OP_REVERB_TIME:
+            SoundScript_Read(&script.reverb_time, &text, 4);
+            script.new_settings = 1;
+            script.reverb_time = __cvt_fp2unsigned((f32)(u32)script.reverb_time * sda13_m8000);
+            script.reverb_timed = 1;
             break;
-        case 41:
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(b20, &in, len);
-            st.reverb = 0xff;
+        /* the name of the reverb is read and forgotten, and has_reverb is set nowhere: 80185384 never makes the reverb entry */
+        case OP_REVERB:
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(reverbName, &text, length);
+            script.reverb = 0xff;
             break;
-        case 42:
-            SoundScript_Read(&st.operation_42, &in, 4);
+        case OP_42:
+            SoundScript_Read(&script.operation_42, &text, 4);
             break;
-        case 43:
-            SoundScript_Read(&st.operation_43, &in, 4);
-            ctx = cb(&st, ctx);
+        case OP_43:
+            SoundScript_Read(&script.operation_43, &text, 4);
+            result = onRecord(&script, result);
             break;
-        case 33:
-            SoundScript_Read(&st.x8, &in, 4);
-            st.x4 = 1;
-            ctx = cb(&st, ctx);
+        case OP_33:
+            SoundScript_Read(&script.x8, &text, 4);
+            script.x4 = 1;
+            result = onRecord(&script, result);
             break;
-        case 20:
-            SoundScript_Read(&len, &in, 4);
-            st.flags &= ~0xff;
-            switch (len) {
-            case 0x16: st.kind = 6; st.flags |= 3; break;
-            case 0x15: st.kind = 7; st.flags |= 3; break;
-            case 0x17: st.kind = 0; st.flags |= 1; break;
-            case 0x18: st.kind = 2; st.flags |= 2; break;
-            case 0x28: st.kind = 3; st.flags |= 2; break;
-            case 0x19: st.kind = 1; st.flags |= 1; break;
-            case 0x1a: st.kind = 4; st.flags |= 3; break;
-            case 0x1b: st.stop_group[1] = 1; break;
-            case 0x1c: st.stop_group[2] = 1; break;
-            case 0x1d: st.stop_group[4] = 1; break;
-            case 0x1e: st.stop_group[0] = 1; break;
-            case 0x1f:
-                st.stop_group[1] = 1;
-                st.stop_group[4] = 1;
-                st.stop_group[2] = 1;
-                st.stop_group[0] = 1;
+        case OP_KIND:
+            SoundScript_Read(&length, &text, 4);
+            script.flags &= ~GROUP_MASK;
+            switch (length) {
+            case SAMPLE: script.kind = 6; script.flags |= GROUP_EFFECTS; break;
+            case SAMPLE_3D: script.kind = 7; script.flags |= GROUP_EFFECTS; break;
+            case MUSIC_0: script.kind = 0; script.flags |= GROUP_MUSIC; break;
+            case STREAM: script.kind = 2; script.flags |= GROUP_SPEECH; break;
+            case STREAM_3D_A: script.kind = 3; script.flags |= GROUP_SPEECH; break;
+            case MUSIC_1: script.kind = 1; script.flags |= GROUP_MUSIC; break;
+            case STREAM_3D_B: script.kind = 4; script.flags |= GROUP_EFFECTS; break;
+            case STOP_MUSIC_1: script.stop_group[1] = 1; break;
+            case STOP_STREAM: script.stop_group[2] = 1; break;
+            case STOP_STREAM_3D_B: script.stop_group[4] = 1; break;
+            case STOP_MUSIC_0: script.stop_group[0] = 1; break;
+            case STOP_MOST:
+                script.stop_group[1] = 1;
+                script.stop_group[4] = 1;
+                script.stop_group[2] = 1;
+                script.stop_group[0] = 1;
                 break;
             }
-            st.new_kind = 1;
-            ctx = cb(&st, ctx);
+            script.new_kind = 1;
+            result = onRecord(&script, result);
             break;
-        case 32:
-            SoundScript_Read(&st.chance, &in, 4);
+        case OP_CHANCE:
+            SoundScript_Read(&script.chance, &text, 4);
             break;
-        case 34:
-            SoundScript_Read(&len, &in, 4);
-            SoundScript_Read(st.file, &in, len);
-            ctx = cb(&st, ctx);
+        case OP_FILE:
+            SoundScript_Read(&length, &text, 4);
+            SoundScript_Read(script.file, &text, length);
+            result = onRecord(&script, result);
             break;
-        case 39:
-            st.done = 1;
+        case OP_END:
+            script.done = 1;
             done = 1;
-            ctx = cb(&st, ctx);
+            result = onRecord(&script, result);
             break;
         }
     }

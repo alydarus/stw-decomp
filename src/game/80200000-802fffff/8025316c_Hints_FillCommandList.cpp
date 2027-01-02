@@ -1,6 +1,7 @@
-/* 8025316c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Hints_FillCommandList */
+/* 8025316c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Hints_FillCommandList; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
+#include "include/text_ids.h"
 
 typedef unsigned int u32;
 inline void *operator new(unsigned long, void *place) { return place; }
@@ -58,30 +59,33 @@ struct Hints {
     FixedList<MenuCaption, 50> lines;
     void AddText(int id) { lines.Add(MenuCaption(TextManager_GetText(&D_80361bf8, id, 0), 20.0f)); }
 };
-extern "C" void Hints_FillCommandList(Hints *list, u32 n) {
-    list->AddText(0x106);
-    list->AddText(0x107);
-    list->AddText(0x112);
-    list->AddText(0x10e);
-    list->AddText(0x108);
-    list->AddText(0x109);
-    list->AddText(0x10a);
-    list->AddText(0x119);
-    list->AddText(0x10d);
-    list->AddText(0x10f);
-    list->AddText(0x113);
-    list->AddText(0x114);
-    list->AddText(0x110);
-    list->AddText(0x111);
-    list->AddText(0x117);
-    list->AddText(0x118);
-    if (n == 50) {
-        list->AddText(0x10b);
-        list->AddText(0x10c);
-    } else if (n >= 3) {
-        list->AddText(0x10b);
-        list->AddText(0x10c);
-        list->AddText(0x115);
-        list->AddText(0x116);
+/* Fills the list of moves and their buttons. level is the number of the level (802550a4): the power moves come into the list from level 3 on, and
+   in level 50 without the two of the bow. */
+enum { LEVEL_50 = 50, FIRST_LEVEL_WITH_POWER = 3 };
+extern "C" void Hints_FillCommandList(Hints *list, u32 level) {
+    list->AddText(CENTERED_ATTACK_BUTTON_GC);
+    list->AddText(SWEEPING_ATTACK_BUTTON_GC);
+    list->AddText(USE_BUTTON_GC);
+    list->AddText(JUMP_BUTTON_GC);
+    list->AddText(SHIELD_BUTTON_GC);
+    list->AddText(CENTERED_SHIELD_BUTTON_GC);
+    list->AddText(SWEEPING_SHIELD_BUTTON_GC);
+    list->AddText(ROLL_BUTTON_GC);
+    list->AddText(STAB_BUTTON_GC);
+    list->AddText(JUMP_ATTACK_BUTTON_GC);
+    list->AddText(BOW_BUTTON_GC);
+    list->AddText(SHOT_GUN_BUTTON_GC);
+    list->AddText(CHARGED_ATTACK_BUTTON_GC);
+    list->AddText(CHARGED_SWEEP_BUTTON_GC);
+    list->AddText(CHARGED_BOW_BUTTON_GC);
+    list->AddText(CHARGED_SHOTGUN_BUTTON_GC);
+    if (level == LEVEL_50) {
+        list->AddText(POWER_STAB_BUTTON_GC);
+        list->AddText(POWER_SWIPE_BUTTON_GC);
+    } else if (level >= FIRST_LEVEL_WITH_POWER) {
+        list->AddText(POWER_STAB_BUTTON_GC);
+        list->AddText(POWER_SWIPE_BUTTON_GC);
+        list->AddText(POWER_BOW_BUTTON_GC);
+        list->AddText(POWER_SHOTGUN_BUTTON_GC);
     }
 }

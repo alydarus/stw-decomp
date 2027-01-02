@@ -1,4 +1,4 @@
-/* 800e9d48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__9DebugMenuFv */
+/* 800e9d48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__9DebugMenuFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -16,9 +16,9 @@ struct PadStatus {
 };
 struct Colour3 { u8 r, g, b; };
 struct Colour4 { u8 r, g, b, a; };
-struct Light { Colour3 sun; Colour3 amb; Colour4 sh; int fog; Colour4 fogColour; };    /* texts of items 0x77 to 0x8b: Fog, Fog R, Sun R, Ambient R, Shadow R */
+struct Light { Colour3 sun; Colour3 ambient; Colour4 shadow; int fog; Colour4 fogColour; };    /* texts of items 0x77 to 0x8b: Fog, Fog R, Sun R, Ambient R, Shadow R */
 struct Vector { f32 x, y, z, w; };
-struct Scene { Vector pos; Vector tgt; Light l; };
+struct Scene { Vector pos; Vector target; Light light; };
 /* a page of the menu: its title item and its items first to end */
 struct Page { int title; int first; int end; };
 struct PadList { int *first; };
@@ -75,6 +75,16 @@ static inline u8 PressedY(int i) { return D_80385970[i].y && !D_80385940[i].y; }
 static inline u8 PressedL(int i) { return D_80385970[i].l && !D_80385940[i].l; }
 static inline u8 PressedR(int i) { return D_80385970[i].r && !D_80385940[i].r; }
 static inline u8 PressedZ(int i) { return D_80385970[i].z && !D_80385940[i].z; }
+/* numbers of some items in 8031d160 */
+enum {
+    ITEM_SECTION = 0x16, ITEM_FREE_CAMERA = 0x39, ITEM_POSITION_SPARTAN = 0x3b, ITEM_HIDE_MENU = 0x3c, ITEM_SINGLE_STEP = 0x66,
+    ITEM_FOG = 0x77, ITEM_FOG_R = 0x78, ITEM_FOG_G = 0x79, ITEM_FOG_B = 0x7a, ITEM_FOG_A = 0x7b, ITEM_SUN_POS_X = 0x7c,
+    ITEM_SUN_POS_Y = 0x7d, ITEM_SUN_POS_Z = 0x7e, ITEM_SUN_TARGET_X = 0x7f, ITEM_SUN_TARGET_Y = 0x80, ITEM_SUN_TARGET_Z = 0x81,
+    ITEM_SUN_R = 0x82, ITEM_SUN_G = 0x83, ITEM_SUN_B = 0x84, ITEM_AMBIENT_R = 0x85, ITEM_AMBIENT_G = 0x86, ITEM_AMBIENT_B = 0x87,
+    ITEM_SHADOW_R = 0x88, ITEM_SHADOW_G = 0x89, ITEM_SHADOW_B = 0x8a, ITEM_SHADOW_A = 0x8b, ITEM_CLOUD_HEIGHT = 0x8c,
+    ITEM_CLOUD_SCALE = 0x8d,
+    PAGES = 0x18, VALUE = 13 /* the column where the number of a value stands */
+};
 struct DebugMenu {
     char p0[0x28];
     u8 changed[0x168];
@@ -96,9 +106,9 @@ struct DebugMenu {
     void Update();
 };
 void DebugMenu::Update() {
-    int i;
-    int sel;
-    u32 k;
+    int pad;
+    int shownPage;
+    u32 next;
     if (open == 0) return;
     if (rebuild != 0) {
         Build();
@@ -112,176 +122,183 @@ void DebugMenu::Update() {
             redraw = 1;
         }
     }
-    sel = page;
-    i = *D_80365d8c.pads->first;
-    if (PressedUp(i)) {
+    shownPage = page;
+    pad = *D_80365d8c.pads->first;
+    /* up and down: the next item with a text */
+    if (PressedUp(pad)) {
         redraw = 1;
         do {
             item--;
             if (item < D_80322ae0[page].first) item = D_80322ae0[page].end - 1;
         } while (D_8031d160[item][0] == 0);
-    } else if (PressedDown(i)) {
+    } else if (PressedDown(pad)) {
         redraw = 1;
         do {
             item++;
             if (item >= D_80322ae0[page].end) item = D_80322ae0[page].first;
         } while (D_8031d160[item][0] == 0);
-    } else if (PressedLeft(i)) {
+    /* left: back to the first page, to the item that opened this one; on the first page to its top or to "Section" */
+    } else if (PressedLeft(pad)) {
         redraw = 1;
         if (page != 0) {
             redraw = 1;
-            sel = 0;
+            shownPage = 0;
             saved[page] = item;
             item = D_80322ae0[page].title;
         } else if (item != 0) {
             item = 0;
         } else {
-            item = 0x16;
+            item = ITEM_SECTION;
         }
-    } else if (PressedRight(i)) {
-        for (k = 1; k < 0x18; k++) {
-            if (item == D_80322ae0[k].title) {
+    /* right: opens the page of the item */
+    } else if (PressedRight(pad)) {
+        for (next = 1; next < PAGES; next++) {
+            if (item == D_80322ae0[next].title) {
                 redraw = 1;
                 changed[item] = 0;
-                sel = k;
-                if (saved[k] != 0) item = saved[k];
-                else item = D_80322ae0[k].first;
+                shownPage = next;
+                if (saved[next] != 0) item = saved[next];
+                else item = D_80322ae0[next].first;
                 break;
             }
         }
-    } else if (PressedX(i)) {
-        changed[0x66] = 1;
+    /* X: one step of the game, and then the item */
+    } else if (PressedX(pad)) {
+        changed[ITEM_SINGLE_STEP] = 1;
         redraw = 1;
         Choose(item);
-    } else if (PressedA(i)) {
-        int v = item;
-        u8 a = 1;
-        u8 b = 1;
-        if (v == 0x3b && changed[0x39] == 0 && changed[0x3b] == 0) {
-            a = 0;
-            b = 0;
+    /* A: switches the item on or off; opens a page; "Back" closes one */
+    } else if (PressedA(pad)) {
+        int chosen = item;
+        u8 toggle = 1;
+        u8 act = 1;
+        if (chosen == ITEM_POSITION_SPARTAN && changed[ITEM_FREE_CAMERA] == 0 && changed[ITEM_POSITION_SPARTAN] == 0) {
+            toggle = 0;
+            act = 0;
         }
-        if (v > 0x76 && v < 0x8e) {
-            a = 0;
-            b = 0;
+        if (chosen > ITEM_FOG - 1 && chosen < ITEM_CLOUD_SCALE + 1) {
+            toggle = 0;
+            act = 0;
         }
-        if (a) {
-            if (changed[v] != 0) changed[v] = 0;
-            else changed[v] = 1;
+        if (toggle) {
+            if (changed[chosen] != 0) changed[chosen] = 0;
+            else changed[chosen] = 1;
         }
-        int j;
+        int next;
         redraw = 1;
-        for (j = 1; j < 0x18; j++) {
-            if (item == D_80322ae0[j].title) {
+        for (next = 1; next < PAGES; next++) {
+            if (item == D_80322ae0[next].title) {
                 changed[item] = 0;
-                sel = j;
-                b = 0;
-                if (saved[j] != 0) item = saved[j];
-                else item = D_80322ae0[j].first;
+                shownPage = next;
+                act = 0;
+                if (saved[next] != 0) item = saved[next];
+                else item = D_80322ae0[next].first;
                 break;
             }
         }
         if (item == D_80322ae0[page].first && page != 0) {
             changed[item] = 0;
-            b = 0;
-            sel = 0;
+            act = 0;
+            shownPage = 0;
             saved[page] = item;
             item = D_80322ae0[page].title;
         }
-        if (b) {
+        if (act) {
             Choose(item);
             Changed();
         }
-    } else if (PressedY(i) || PressedX(i)) {
-        Scene c;
-        Scene e;
-        int d;
-        SceneLightingState_GetCurrent(&e, D_803d837c);
-        c.pos.x = e.pos.x;
-        c.pos.y = e.pos.y;
-        c.pos.z = e.pos.z;
-        c.pos.w = e.pos.w;
-        c.tgt.x = e.tgt.x;
-        c.tgt.y = e.tgt.y;
-        c.tgt.z = e.tgt.z;
-        c.tgt.w = e.tgt.w;
-        c.l = e.l;
-        i = *D_80365d8c.pads->first;
-        d = PressedY(i) ? 1 : -1;
-        if (PressedL(i)) d <<= 1;
-        if (PressedR(i)) d <<= 1;
-        if (PressedZ(i)) d <<= 1;
+    /* Y: one more, twice as much for each of L, R and Z pressed in the same frame. X was to be one less, but the case above takes every X, so values
+       can only go up (a colour starts again at 0 after 255). */
+    } else if (PressedY(pad) || PressedX(pad)) {
+        Scene scene;
+        Scene current;
+        int step;
+        SceneLightingState_GetCurrent(&current, D_803d837c);
+        scene.pos.x = current.pos.x;
+        scene.pos.y = current.pos.y;
+        scene.pos.z = current.pos.z;
+        scene.pos.w = current.pos.w;
+        scene.target.x = current.target.x;
+        scene.target.y = current.target.y;
+        scene.target.z = current.target.z;
+        scene.target.w = current.target.w;
+        scene.light = current.light;
+        pad = *D_80365d8c.pads->first;
+        step = PressedY(pad) ? 1 : -1;
+        if (PressedL(pad)) step <<= 1;
+        if (PressedR(pad)) step <<= 1;
+        if (PressedZ(pad)) step <<= 1;
         changed[item] = 1;
         applyIn = 10;
         switch (item) {
-        case 0x77: c.l.fog += d; break;
-        case 0x78: c.l.fogColour.r += d; break;
-        case 0x79: c.l.fogColour.g += d; break;
-        case 0x7a: c.l.fogColour.b += d; break;
-        case 0x7b: c.l.fogColour.a += d; break;
-        case 0x82: c.l.sun.r += d; break;
-        case 0x83: c.l.sun.g += d; break;
-        case 0x84: c.l.sun.b += d; break;
-        case 0x7c: c.pos.x += d; break;
-        case 0x7d: c.pos.z += d; break;
-        case 0x7e: c.pos.y += d; break;
-        case 0x7f: c.tgt.x += d; break;
-        case 0x80: c.tgt.z += d; break;
-        case 0x81: c.tgt.y += d; break;
-        case 0x85: c.l.amb.r += d; break;
-        case 0x86: c.l.amb.g += d; break;
-        case 0x87: c.l.amb.b += d; break;
-        case 0x88: c.l.sh.r += d; break;
-        case 0x89: c.l.sh.g += d; break;
-        case 0x8a: c.l.sh.b += d; break;
-        case 0x8b: c.l.sh.a += d; break;
-        case 0x8c: sda_m7020 += d; break;
-        case 0x8d: sda_m7e50 += d / 1000.0f; break;
+        case ITEM_FOG: scene.light.fog += step; break;
+        case ITEM_FOG_R: scene.light.fogColour.r += step; break;
+        case ITEM_FOG_G: scene.light.fogColour.g += step; break;
+        case ITEM_FOG_B: scene.light.fogColour.b += step; break;
+        case ITEM_FOG_A: scene.light.fogColour.a += step; break;
+        case ITEM_SUN_R: scene.light.sun.r += step; break;
+        case ITEM_SUN_G: scene.light.sun.g += step; break;
+        case ITEM_SUN_B: scene.light.sun.b += step; break;
+        case ITEM_SUN_POS_X: scene.pos.x += step; break;
+        case ITEM_SUN_POS_Y: scene.pos.z += step; break;
+        case ITEM_SUN_POS_Z: scene.pos.y += step; break;
+        case ITEM_SUN_TARGET_X: scene.target.x += step; break;
+        case ITEM_SUN_TARGET_Y: scene.target.z += step; break;
+        case ITEM_SUN_TARGET_Z: scene.target.y += step; break;
+        case ITEM_AMBIENT_R: scene.light.ambient.r += step; break;
+        case ITEM_AMBIENT_G: scene.light.ambient.g += step; break;
+        case ITEM_AMBIENT_B: scene.light.ambient.b += step; break;
+        case ITEM_SHADOW_R: scene.light.shadow.r += step; break;
+        case ITEM_SHADOW_G: scene.light.shadow.g += step; break;
+        case ITEM_SHADOW_B: scene.light.shadow.b += step; break;
+        case ITEM_SHADOW_A: scene.light.shadow.a += step; break;
+        case ITEM_CLOUD_HEIGHT: sda_m7020 += step; break;
+        case ITEM_CLOUD_SCALE: sda_m7e50 += step / 1000.0f; break;
         }
-        SceneLightingState_SetCurrent(D_803d837c, &c);
+        SceneLightingState_SetCurrent(D_803d837c, &scene);
         /* show the new values */
         {
             Scene now;
             Scene shown;
-            f32 px, py, pz, tx, ty, tz;
+            f32 sunX, sunY, sunZ, targetX, targetY, targetZ;
             SceneLightingState_GetCurrent(&now, D_803d837c);
-            px = now.pos.x;
-            py = now.pos.y;
-            pz = now.pos.z;
-            tx = now.tgt.x;
-            ty = now.tgt.y;
-            tz = now.tgt.z;
-            shown.l = now.l;
-            sprintf(D_8031d160[0x77] + 0xd, "%d", shown.l.fog);
-            sprintf(D_8031d160[0x78] + 0xd, "%d", shown.l.fogColour.r);
-            sprintf(D_8031d160[0x79] + 0xd, "%d", shown.l.fogColour.g);
-            sprintf(D_8031d160[0x7a] + 0xd, "%d", shown.l.fogColour.b);
-            sprintf(D_8031d160[0x7b] + 0xd, "%d", shown.l.fogColour.a);
-            sprintf(D_8031d160[0x7c] + 0xd, "%f", px);
-            sprintf(D_8031d160[0x7d] + 0xd, "%f", pz);
-            sprintf(D_8031d160[0x7e] + 0xd, "%f", py);
-            sprintf(D_8031d160[0x7f] + 0xd, "%f", tx);
-            sprintf(D_8031d160[0x80] + 0xd, "%f", tz);
-            sprintf(D_8031d160[0x81] + 0xd, "%f", ty);
-            sprintf(D_8031d160[0x82] + 0xd, "%d", shown.l.sun.r);
-            sprintf(D_8031d160[0x83] + 0xd, "%d", shown.l.sun.g);
-            sprintf(D_8031d160[0x84] + 0xd, "%d", shown.l.sun.b);
-            sprintf(D_8031d160[0x85] + 0xd, "%d", shown.l.amb.r);
-            sprintf(D_8031d160[0x86] + 0xd, "%d", shown.l.amb.g);
-            sprintf(D_8031d160[0x87] + 0xd, "%d", shown.l.amb.b);
-            sprintf(D_8031d160[0x88] + 0xd, "%d", shown.l.sh.r);
-            sprintf(D_8031d160[0x89] + 0xd, "%d", shown.l.sh.g);
-            sprintf(D_8031d160[0x8a] + 0xd, "%d", shown.l.sh.b);
-            sprintf(D_8031d160[0x8b] + 0xd, "%d", shown.l.sh.a);
-            sprintf(D_8031d160[0x8c] + 0xd, "%.02f", sda_m7020);
-            sprintf(D_8031d160[0x8d] + 0xd, "%.03f", sda_m7e50);
+            sunX = now.pos.x;
+            sunY = now.pos.y;
+            sunZ = now.pos.z;
+            targetX = now.target.x;
+            targetY = now.target.y;
+            targetZ = now.target.z;
+            shown.light = now.light;
+            sprintf(D_8031d160[ITEM_FOG] + VALUE, "%d", shown.light.fog);
+            sprintf(D_8031d160[ITEM_FOG_R] + VALUE, "%d", shown.light.fogColour.r);
+            sprintf(D_8031d160[ITEM_FOG_G] + VALUE, "%d", shown.light.fogColour.g);
+            sprintf(D_8031d160[ITEM_FOG_B] + VALUE, "%d", shown.light.fogColour.b);
+            sprintf(D_8031d160[ITEM_FOG_A] + VALUE, "%d", shown.light.fogColour.a);
+            sprintf(D_8031d160[ITEM_SUN_POS_X] + VALUE, "%f", sunX);
+            sprintf(D_8031d160[ITEM_SUN_POS_Y] + VALUE, "%f", sunZ);
+            sprintf(D_8031d160[ITEM_SUN_POS_Z] + VALUE, "%f", sunY);
+            sprintf(D_8031d160[ITEM_SUN_TARGET_X] + VALUE, "%f", targetX);
+            sprintf(D_8031d160[ITEM_SUN_TARGET_Y] + VALUE, "%f", targetZ);
+            sprintf(D_8031d160[ITEM_SUN_TARGET_Z] + VALUE, "%f", targetY);
+            sprintf(D_8031d160[ITEM_SUN_R] + VALUE, "%d", shown.light.sun.r);
+            sprintf(D_8031d160[ITEM_SUN_G] + VALUE, "%d", shown.light.sun.g);
+            sprintf(D_8031d160[ITEM_SUN_B] + VALUE, "%d", shown.light.sun.b);
+            sprintf(D_8031d160[ITEM_AMBIENT_R] + VALUE, "%d", shown.light.ambient.r);
+            sprintf(D_8031d160[ITEM_AMBIENT_G] + VALUE, "%d", shown.light.ambient.g);
+            sprintf(D_8031d160[ITEM_AMBIENT_B] + VALUE, "%d", shown.light.ambient.b);
+            sprintf(D_8031d160[ITEM_SHADOW_R] + VALUE, "%d", shown.light.shadow.r);
+            sprintf(D_8031d160[ITEM_SHADOW_G] + VALUE, "%d", shown.light.shadow.g);
+            sprintf(D_8031d160[ITEM_SHADOW_B] + VALUE, "%d", shown.light.shadow.b);
+            sprintf(D_8031d160[ITEM_SHADOW_A] + VALUE, "%d", shown.light.shadow.a);
+            sprintf(D_8031d160[ITEM_CLOUD_HEIGHT] + VALUE, "%.02f", sda_m7020);
+            sprintf(D_8031d160[ITEM_CLOUD_SCALE] + VALUE, "%.03f", sda_m7e50);
             }
-        Draw(sel);
-    } else if (changed[0x3c] != 0) {
+        Draw(shownPage);
+    } else if (changed[ITEM_HIDE_MENU] != 0) {
         changed[item] = 0;
         GamePause_CloseMenus(sda_m7068);
     }
-    if (redraw != 0) Draw(sel);
+    if (redraw != 0) Draw(shownPage);
 }
 
 /* the texts of the items: names of pages, switches and values; the empty ones and those behind the last are filled in while the game runs */
