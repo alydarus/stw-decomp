@@ -1,5 +1,5 @@
-/* 80090140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Frustum_ClassifyBox */
-#include "match/ctx.h"
+/* 80090140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Frustum_ClassifyBox; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Is a box in the view of the camera? Compares it with the six planes of the frustum (8008f2e0, normals outwards). centre and halfSize describe the box. */
 #include "match/ctx.h"
 typedef union {
     u8 u8;
@@ -10,9 +10,9 @@ typedef union {
 #define GXWGFifo (*(volatile WGPipe *)0xCC008000)
 typedef float Mtx[3][4];
 typedef struct { f32 x, y, z; } V3;
-typedef struct { char p[0x20]; V3 n[6]; f32 d[6]; } O;
+typedef struct { char p[0x20]; V3 normals[6]; f32 planeDots[6]; } Frustum;
 static inline f32 Dot(const V3 *a, const V3 *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
-u8 sda_m731a;
+u8 sda_m731a;      /* debug: draw the edges of every box that is tested */
 extern Mtx D_803848a8;
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
@@ -21,6 +21,7 @@ extern void PSMTXConcat(void *, void *, Mtx);
 extern void GXLoadPosMtxImm(Mtx, int);
 extern void GXBegin(int, int, int);
 extern double __fabs(double);
+/* one end of a line, red */
 static inline void vtx(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -29,66 +30,58 @@ static inline void vtx(f32 x, f32 y, f32 z) {
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
 }
-int Frustum_ClassifyBox(O *o, V3 *c, const V3 *e) {
-    int res;
-    f32 r, d;
+/* the result; when a box crosses several planes the last one decides */
+enum { OUTSIDE = 0, CROSSES_NEAR = 1, CROSSES_FAR = 2, CROSSES_SIDE = 3, INSIDE = 4 };
+/* GXAttr and GXPrimitive of the SDK */
+enum { GX_VA_POS = 9, GX_VA_CLR0 = 11, GX_DIRECT = 1, GX_LINES = 0xa8 };
+/* how far the box reaches towards plane N, then on which side of the plane it is: quite outside ends the test */
+#define TEST_PLANE(N, CROSSES) \
+    { double ay = __fabs(halfSize->y * frustum->normals[N].y); double ax = __fabs(halfSize->x * frustum->normals[N].x); double az = __fabs(halfSize->z * frustum->normals[N].z); reach = (f32)az + ((f32)ax + (f32)ay); } \
+    distance = Dot(centre, &frustum->normals[N]) - frustum->planeDots[N]; \
+    if (distance - reach > 0.0f) return OUTSIDE; \
+    if (distance + reach > 0.0f) result = CROSSES;
+int Frustum_ClassifyBox(Frustum *frustum, V3 *centre, const V3 *halfSize) {
+    int result;
+    f32 reach, distance;
     if (sda_m731a) {
-        f32 y0, y1, x0, z1, z0, x1;
+        f32 bottom, top, left, front, back, right;
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-        GXSetVtxDesc(0xb, 1);
-        GXSetVtxAttrFmt(0, 0xb, 0, 1, 0);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxAttrFmt(0, GX_VA_POS, 1, 4, 0);
+        GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+        GXSetVtxAttrFmt(0, GX_VA_CLR0, 0, 1, 0);
         {
-            f32 id[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } };
-            Mtx mx;
-            PSMTXConcat(D_803848a8, id, mx);
-            GXLoadPosMtxImm(mx, 0);
+            f32 identity[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } };
+            Mtx toCamera;
+            PSMTXConcat(D_803848a8, identity, toCamera);
+            GXLoadPosMtxImm(toCamera, 0);
         }
-        GXBegin(0xa8, 0, 0x18);
-        y1 = c->y + e->y;
-        x0 = c->x - e->x;
-        x1 = c->x + e->x;
-        y0 = c->y - e->y;
-        z0 = c->z - e->z;
-        z1 = c->z + e->z;
-        vtx(x0, y0, z0); vtx(x1, y0, z0);
-        vtx(x1, y0, z0); vtx(x1, y0, z1);
-        vtx(x1, y0, z1); vtx(x0, y0, z1);
-        vtx(x0, y0, z1); vtx(x0, y0, z0);
-        vtx(x0, y1, z0); vtx(x1, y1, z0);
-        vtx(x1, y1, z0); vtx(x1, y1, z1);
-        vtx(x1, y1, z1); vtx(x0, y1, z1);
-        vtx(x0, y1, z1); vtx(x0, y1, z0);
-        vtx(x0, y0, z0); vtx(x0, y1, z0);
-        vtx(x1, y0, z0); vtx(x1, y1, z0);
-        vtx(x0, y0, z1); vtx(x0, y1, z1);
-        vtx(x1, y0, z1); vtx(x1, y1, z1);
+        GXBegin(GX_LINES, 0, 24);
+        top = centre->y + halfSize->y;
+        left = centre->x - halfSize->x;
+        right = centre->x + halfSize->x;
+        bottom = centre->y - halfSize->y;
+        back = centre->z - halfSize->z;
+        front = centre->z + halfSize->z;
+        vtx(left, bottom, back); vtx(right, bottom, back);
+        vtx(right, bottom, back); vtx(right, bottom, front);
+        vtx(right, bottom, front); vtx(left, bottom, front);
+        vtx(left, bottom, front); vtx(left, bottom, back);
+        vtx(left, top, back); vtx(right, top, back);
+        vtx(right, top, back); vtx(right, top, front);
+        vtx(right, top, front); vtx(left, top, front);
+        vtx(left, top, front); vtx(left, top, back);
+        vtx(left, bottom, back); vtx(left, top, back);
+        vtx(right, bottom, back); vtx(right, top, back);
+        vtx(left, bottom, front); vtx(left, top, front);
+        vtx(right, bottom, front); vtx(right, top, front);
     }
-    res = 4;
-    { double ay = __fabs(e->y * o->n[0].y); double ax = __fabs(e->x * o->n[0].x); double az = __fabs(e->z * o->n[0].z); r = (f32)az + ((f32)ax + (f32)ay); }
-    d = Dot(c, &o->n[0]) - o->d[0];
-    if (d - r > 0.0f) return 0;
-    if (d + r > 0.0f) res = 3;
-    { double ay = __fabs(e->y * o->n[1].y); double ax = __fabs(e->x * o->n[1].x); double az = __fabs(e->z * o->n[1].z); r = (f32)az + ((f32)ax + (f32)ay); }
-    d = Dot(c, &o->n[1]) - o->d[1];
-    if (d - r > 0.0f) return 0;
-    if (d + r > 0.0f) res = 3;
-    { double ay = __fabs(e->y * o->n[2].y); double ax = __fabs(e->x * o->n[2].x); double az = __fabs(e->z * o->n[2].z); r = (f32)az + ((f32)ax + (f32)ay); }
-    d = Dot(c, &o->n[2]) - o->d[2];
-    if (d - r > 0.0f) return 0;
-    if (d + r > 0.0f) res = 3;
-    { double ay = __fabs(e->y * o->n[3].y); double ax = __fabs(e->x * o->n[3].x); double az = __fabs(e->z * o->n[3].z); r = (f32)az + ((f32)ax + (f32)ay); }
-    d = Dot(c, &o->n[3]) - o->d[3];
-    if (d - r > 0.0f) return 0;
-    if (d + r > 0.0f) res = 3;
-    { double ay = __fabs(e->y * o->n[4].y); double ax = __fabs(e->x * o->n[4].x); double az = __fabs(e->z * o->n[4].z); r = (f32)az + ((f32)ax + (f32)ay); }
-    d = Dot(c, &o->n[4]) - o->d[4];
-    if (d - r > 0.0f) return 0;
-    if (d + r > 0.0f) res = 1;
-    { double ay = __fabs(e->y * o->n[5].y); double ax = __fabs(e->x * o->n[5].x); double az = __fabs(e->z * o->n[5].z); r = (f32)az + ((f32)ax + (f32)ay); }
-    d = Dot(c, &o->n[5]) - o->d[5];
-    if (d - r > 0.0f) return 0;
-    if (d + r > 0.0f) res = 2;
-    return res;
+    result = INSIDE;
+    TEST_PLANE(0, CROSSES_SIDE)      /* left */
+    TEST_PLANE(1, CROSSES_SIDE)      /* right */
+    TEST_PLANE(2, CROSSES_SIDE)      /* top */
+    TEST_PLANE(3, CROSSES_SIDE)      /* bottom */
+    TEST_PLANE(4, CROSSES_NEAR)
+    TEST_PLANE(5, CROSSES_FAR)
+    return result;
 }

@@ -1,4 +1,4 @@
-/* Frustum_Set @ 8008f2e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Frustum_Set @ 8008f2e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 8008f3d8, 8008f5e4 and 8008f720 fuse x*x into y*y, then add a separate z*z as in the grouping at 8008104c.
  * GC 8008f540, 8008fa60, 8008fbcc, 8008fcf8 and 8008fe24 form the same XY sum, then fuse z*z too.
  * LengthSquaredXY is inferred. GC 801f48d4 uses a two-scalar squared length for XZ. Xbox 19bac2..19bad8 adds XY first.
@@ -13,6 +13,9 @@
  * GC 8008f55c..8008f604 and 8008ffd4..80090098 clear or store the frustum, axes, slopes and scaled slopes.
  * GC 8009049c..800907dc reads the six planes and 80090834 projects onto the axes. Field names describe the math.
  * Shared MSL sqrtf reads __float_nan at 804782e0 (GC 8008f444..8008f448 and 8008f4b4..8008f4b8). */
+/* Sets up what the camera can see: six planes whose normals point outwards, for the tests 8009049c and 80090140, and the axes and slopes for projecting
+ * points (80090834). eye and at are places, fov is the height of the view in radians, aspect its width over its height. low and high cut a part out of the
+ * picture: -1 to 1 in both directions is the whole. Impossible values, or looking straight along `up`, make the frustum invalid. */
 typedef float f32;
 typedef unsigned char u8;
 #include "match/CH/sdk/tpshim/global.h"
@@ -52,6 +55,8 @@ inline void SetNormal(V3 &n, V3 a, V3 b)
     n *= InverseSqrt(n.LengthSquared());
 }
 
+/* numbers of the planes */
+enum { PLANE_LEFT, PLANE_RIGHT, PLANE_TOP, PLANE_BOTTOM, PLANE_NEAR, PLANE_FAR };
 struct Frustum {
     f32 fov, aspect, nearDistance, farDistance;
     V2 cornerD, cornerE;
@@ -65,15 +70,16 @@ struct Frustum {
     void SetPlane(int i, const V3 &n, const V3 &p) { planeDots[i] = Dot(p, n); normals[i] = n; }
 };
 
-extern "C" void Frustum_Set(Frustum *self, V3 eye, V3 at, V3 up, f32 fov, f32 asp, f32 nr, f32 fr, const V2 &d, const V2 &e)
+extern "C" void Frustum_Set(Frustum *self, V3 eye, V3 forward, V3 up, f32 fov, f32 aspect, f32 nearDistance, f32 farDistance, const V2 &low, const V2 &high)
 {
-    at -= eye;
-    at *= InverseSqrt(at.LengthSquared());
-    V3 r;
-    r.SetCross(up, at);
+    /* from here on `forward` (given as a place to look at) is a direction */
+    forward -= eye;
+    forward *= InverseSqrt(forward.LengthSquared());
+    V3 right;
+    right.SetCross(up, forward);
     f32 rightLengthSquared;
-    if (asp <= 0.0f || fov <= 0.0f || fov >= 3.1415927f ||
-        (rightLengthSquared = r.LengthSquared()) <= 1e-6f) {
+    if (aspect <= 0.0f || fov <= 0.0f || fov >= 3.1415927f ||
+        (rightLengthSquared = right.LengthSquared()) <= 1e-6f) {
         self->valid = 0;
         self->eye.x = 0.0f;
         self->eye.y = 0.0f;
@@ -93,47 +99,50 @@ extern "C" void Frustum_Set(Frustum *self, V3 eye, V3 at, V3 up, f32 fov, f32 as
         return;
     }
     self->fov = fov;
-    self->aspect = asp;
-    self->nearDistance = nr;
-    self->farDistance = fr;
-    self->cornerD = d;
-    self->cornerE = e;
-    up = Cross(at, r);
-    at *= InverseSqrt(at.LengthSquared());
+    self->aspect = aspect;
+    self->nearDistance = nearDistance;
+    self->farDistance = farDistance;
+    self->cornerD = low;
+    self->cornerE = high;
+    /* axes of length 1, at right angles to each other */
+    up = Cross(forward, right);
+    forward *= InverseSqrt(forward.LengthSquared());
     up *= InverseSqrt(up.LengthSquared());
-    r *= InverseSqrt(rightLengthSquared);
-    f32 t = tanf(fov / 2.0f);
-    f32 h = asp * t;
-    V3 p = eye;
-    V3 a, b, c, f, n;
-    a = at + r * (h * d.x) + up * (t * e.y);
-    b = at + r * (h * e.x) + up * (t * e.y);
-    c = at + r * (h * d.x) + up * (t * d.y);
-    f = at + r * (h * e.x) + up * (t * d.y);
-    SetNormal(n, c, a); self->SetPlane(0, n, p);
-    SetNormal(n, b, f); self->SetPlane(1, n, p);
-    SetNormal(n, a, b); self->SetPlane(2, n, p);
-    SetNormal(n, f, c); self->SetPlane(3, n, p);
-    p = eye + at * nr; n = -at; self->SetPlane(4, n, p);
-    p = eye + at * fr; n = at; self->SetPlane(5, n, p);
-    self->right.x = r.x;
-    self->right.y = r.y;
-    self->right.z = r.z;
+    right *= InverseSqrt(rightLengthSquared);
+    /* the four corners of the picture, one unit in front of the eye */
+    f32 halfHeight = tanf(fov / 2.0f);
+    f32 halfWidth = aspect * halfHeight;
+    V3 onPlane = eye;
+    V3 topLeft, topRight, bottomLeft, bottomRight, normal;
+    topLeft = forward + right * (halfWidth * low.x) + up * (halfHeight * high.y);
+    topRight = forward + right * (halfWidth * high.x) + up * (halfHeight * high.y);
+    bottomLeft = forward + right * (halfWidth * low.x) + up * (halfHeight * low.y);
+    bottomRight = forward + right * (halfWidth * high.x) + up * (halfHeight * low.y);
+    /* the sides go through the eye; near and far stand across the view */
+    SetNormal(normal, bottomLeft, topLeft); self->SetPlane(PLANE_LEFT, normal, onPlane);
+    SetNormal(normal, topRight, bottomRight); self->SetPlane(PLANE_RIGHT, normal, onPlane);
+    SetNormal(normal, topLeft, topRight); self->SetPlane(PLANE_TOP, normal, onPlane);
+    SetNormal(normal, bottomRight, bottomLeft); self->SetPlane(PLANE_BOTTOM, normal, onPlane);
+    onPlane = eye + forward * nearDistance; normal = -forward; self->SetPlane(PLANE_NEAR, normal, onPlane);
+    onPlane = eye + forward * farDistance; normal = forward; self->SetPlane(PLANE_FAR, normal, onPlane);
+    self->right.x = right.x;
+    self->right.y = right.y;
+    self->right.z = right.z;
     self->up.x = up.x;
     self->up.y = up.y;
     self->up.z = up.z;
-    self->forward.x = at.x;
-    self->forward.y = at.y;
-    self->forward.z = at.z;
+    self->forward.x = forward.x;
+    self->forward.y = forward.y;
+    self->forward.z = forward.z;
     self->eye.x = eye.x;
     self->eye.y = eye.y;
     self->eye.z = eye.z;
-    self->nearLimit = nr;
-    self->farLimit = fr;
-    self->negativeHorizontalSlope = -h;
-    self->horizontalSlope = h;
-    self->negativeVerticalSlope = -t;
-    self->verticalSlope = t;
+    self->nearLimit = nearDistance;
+    self->farLimit = farDistance;
+    self->negativeHorizontalSlope = -halfWidth;
+    self->horizontalSlope = halfWidth;
+    self->negativeVerticalSlope = -halfHeight;
+    self->verticalSlope = halfHeight;
     self->epsilon = 1e-7f;
     self->scaledNegativeHorizontal = self->negativeHorizontalSlope * self->epsilon;
     self->scaledHorizontal = self->horizontalSlope * self->epsilon;
