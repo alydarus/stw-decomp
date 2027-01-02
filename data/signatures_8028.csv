@@ -35,7 +35,7 @@ addr,name,signature,cls
 802827e0,Act27_PowerAttackCentered_StartWeaponEffects,void Act27_PowerAttackCentered_StartWeaponEffects(T *t),clean
 80282988,Act27_PowerAttackCentered_Update,void Update__25Act27_PowerAttackCenteredFv(Act27_PowerAttackCentered *s),clean
 80282f1c,Act27_PowerAttackCentered_HitsVictim,u8 Act27_PowerAttackCentered_HitsVictim(O *o),clean
-802830ec,Act27_PowerAttackCentered_StartHoldEffects,void Act27_PowerAttackCentered_StartHoldEffects(T *t),clean
+802830ec,Act27_PowerAttackCentered_StartHoldEffects,void Act27_PowerAttackCentered_StartHoldEffects(PowerAttackCentered *activity),clean
 80283760,Act27_PowerAttackCentered_UpdateHoldEffects,void Act27_PowerAttackCentered_UpdateHoldEffects(T *t),clean
 8028396c,Act27_PowerAttackCentered_EndHold,void Act27_PowerAttackCentered_EndHold(O *o),clean
 80283d80,Act27_PowerAttackCentered_AnimEnded,void AnimEnded__25Act27_PowerAttackCenteredFv(ActivityData *activity),clean
@@ -232,7 +232,7 @@ addr,name,signature,cls
 8028f810,Ent_PLAYER_BLOCK_GetMaxHealth,int GetMaxHealth__16Ent_PLAYER_BLOCKFv(void),clean
 8028f818,Ent_PLAYER_BLOCK_GetHealth,int GetHealth__16Ent_PLAYER_BLOCKFv(void),clean
 8028f958,GigantesGibs_Start,"int GigantesGibs_Start(Pool *pool, void *a, int b)",clean
-8028f9c8,GigantesGib_Start,"void GigantesGib_Start(BodyGib *o, const Character *q, int idx, float a)",clean
+8028f9c8,GigantesGib_Start,"void GigantesGib_Start(BodyGib *gib, const Character *character, int bone, float strength)",clean
 80290134,GigantesGib_Update,"int GigantesGib_Update(Obj *o, int unused, float dt)",clean
 80290728,GigantesGibs_Free,void GigantesGibs_Free(struct S *p),clean
 802907dc,GigantesGibs_Reset,void GigantesGibs_Reset(Pool *p),clean
@@ -270,7 +270,7 @@ addr,name,signature,cls
 80291c24,PriestessSteam_dtor,"void *PriestessSteam_dtor(void *arg0, s16 arg1)",clean
 80291c60,PriestessSteam_ctor,void PriestessSteam_ctor(void),clean
 80291c64,InfernusGibs_Start,"int InfernusGibs_Start(Pool *pool, void *a, int b)",clean
-80291cd4,InfernusGib_Start,"void InfernusGib_Start(BodyGib *o, const Character *q, int idx, float a)",clean
+80291cd4,InfernusGib_Start,"void InfernusGib_Start(BodyGib *gib, const Character *character, int bone, float strength)",clean
 80292440,InfernusGib_Update,"int InfernusGib_Update(Obj *o, int unused, float dt)",clean
 802929a4,InfernusGibs_Free,void InfernusGibs_Free(struct S *p),clean
 80292a58,InfernusGibs_Reset,void InfernusGibs_Reset(Pool *p),clean

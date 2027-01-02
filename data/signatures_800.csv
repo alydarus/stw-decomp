@@ -86,7 +86,7 @@ addr,name,signature,cls
 8000c1a8,__dt__4FileFv,File::~File(),clean
 8000c208,Close__4FileFv,bool File::Close(),clean
 8000c280,PackedFileReader_dtor,"O *__dt__8TextFileFv(O *o, short del)",clean
-8000c3e0,PakMap_Insert,"int insert__6PakMapFRC3KeyRC5Where(O *o, const K &key, const V &v)",clean
+8000c3e0,PakMap_Insert,"int insert__6PakMapFRC3KeyRC5Where(PakMap *map, const Key &key, const Where &where)",clean
 8000d214,PakMap_At,"struct Entry *PakMap_At(struct Map *map, u32 i)",clean
 8000d224,PakMap_Rehash,"void resize__6PakMapFUi(O *o, u32 n)",clean
 8000d31c,PakMap_Find,"int *PakMap_Find(O *o, const K &key)",clean
@@ -480,12 +480,12 @@ addr,name,signature,cls
 80027518,Actb7_Throw_ctor,"Actb7_Throw::Actb7_Throw(Character *o, Character *h, Tg *t)",clean
 80027898,Actb7_Throw_dtor,Actb7_Throw::~Actb7_Throw(),clean
 80027b38,Actb7_Throw_Update,void Actb7_Throw::Update(),clean
-80027f74,Actb7_Throw_TryGrab,void TryGrab__11Actb7_ThrowFv(A *s),clean
+80027f74,Actb7_Throw_TryGrab,void TryGrab__11Actb7_ThrowFv(A *throwing),clean
 800287dc,Actb7_Throw_UpdatePainFrames,void UpdatePainFrames__11Actb7_ThrowFv(Watch *w),clean
 800288dc,Actb7_Throw_HurtVictim,void Actb7_Throw_HurtVictim(P *p),clean
 80028954,Actb7_Throw_AimAtTarget,"void AimAtTarget__11Actb7_ThrowFP2V4(O *o, void *k)",clean
 80028af4,Actb7_Throw_AnimEnded,void Actb7_Throw::AnimEnded(),clean
-80028d90,Actb7_Throw_Release,"void Release__11Actb7_ThrowFP2V4(A *a, B *b)",clean
+80028d90,Actb7_Throw_Release,"void Release__11Actb7_ThrowFP2V4(A *throwing, B *launch)",clean
 80029264,Actb7_Throw_GetVelocity,"void GetVelocity__11Actb7_ThrowFP2V4i(Activity *, Window *w, int kind)",clean
 80029318,Actb7_Throw_PredictTarget,"void Actb7_Throw_PredictTarget(T *t, V4 *out, V3 *p)",clean
 80029604,Actb7_Throw_TurnSideways,"void Actb7_Throw_TurnSideways(Actb7_Throw *t, u8 side)",clean
@@ -851,7 +851,7 @@ addr,name,signature,cls
 8003c95c,max_u32,"u32 max_u32(u32 *arg0, u32 *arg1)",clean
 8003cb64,__dt__3ObjFv,Obj::~Obj(),clean
 8003cbf0,AnimSlot_FromScriptNumber,int AnimSlot_FromScriptNumber(unsigned key),clean
-8003cc60,AnimDb_Load,"Anim *AnimDb_Load(Db *db, short idx, int cfg)",clean
+8003cc60,AnimDb_Load,"Anim *AnimDb_Load(AnimTable *table, short index, int characterType)",clean
 8003d874,AnimDb_Release,"void AnimDb_Release(Cache *c, s16 i)",clean
 8003d8f0,AnimDb_OnUnload_stub,void AnimDb_OnUnload_stub(int *p),clean
 8003d900,AnimClip_SumRootMotion,"void AnimClip_SumRootMotion(const AnimClip *o, Vec3 *out, int from, int to)",clean
@@ -895,7 +895,7 @@ addr,name,signature,cls
 80042248,Character_ClearStuckTimers,void Character_ClearStuckTimers(Character *c),clean
 80042258,Character_UpdateGround,u8 Character_UpdateGround(E_80042258 *e),clean
 80042570,Character_CanFallTo,"u8 Character_CanFallTo(const Character *a, const V4 *to, int *, float height)",clean
-8004279c,Character_WillSlideOff,"u8 Character_WillSlideOff(const Character *o, f32 *h, V4 *v, f32 lim, f32)",clean
+8004279c,Character_WillSlideOff,"u8 Character_WillSlideOff(const Character *character, f32 *ground, V4 *normal, f32 highestDrop, f32)",clean
 80042f34,Character_OnWallContact,"void Character_OnWallContact(Character *o, V4 *p)",clean
 800430e8,Character_PostUpdate,void Character::PostUpdate(),clean
 800431b0,Character_UpdateFalling,void Character_UpdateFalling(Character *o),clean
@@ -1226,7 +1226,7 @@ addr,name,signature,cls
 8005fe0c,Grid_DropPointToFloor,"float Grid_DropPointToFloor(char *o, V3 *p)",clean
 8005fef4,Grid_GetFloorHeight,"f32 Grid_GetFloorHeight(Grid *g, const Vec3 *p)",clean
 8005ffbc,Grid_RayBlocked,"u8 Grid_RayBlocked(Cell_8005ffbc (*grid)[40], const V3 *p, const V3 *d, int face, f32 r, int *out)",clean
-800601dc,Grid_SegmentIsBlocked,"u8 Grid_SegmentIsBlocked(Grid *__restrict g, const V4 *p, const V4 *d, int list, int *steps, float r)",clean
+800601dc,Grid_SegmentIsBlocked,"u8 Grid_SegmentIsBlocked(Grid *__restrict grid, const V4 *from, const V4 *way, int list, int *steps, float r)",clean
 800606e4,Grid_RayHits_v2,"u8 Grid_RayHits_v2(char *g, V3 *a, const V3 *d, u8 e, int *out, float r)",clean
 80060904,Grid_RayBlockedBothSides,"u8 Grid_RayBlockedBothSides(Cell (*grid)[40], const V3 *p, const V3 *d, f32 r, int *out)",clean
 80060c50,CharacterKinds_Register,void CharacterKinds_Register(O *o),clean
@@ -1373,8 +1373,8 @@ addr,name,signature,cls
 800670c0,EntityManager_Update,void EntityManager_Update(EntityManager *o),clean
 800672d8,list_insert_sorted,"void list_insert_sorted(EntityManager *m, Entity *e)",clean
 80067334,EntityManager_unlink_update_list,"void EntityManager_unlink_update_list(EntityManager *m, Entity *e)",clean
-80067368,EntityManager_Load,void EntityManager_Load(O *o),clean
-80067ad0,EntityManager_LoadPassOne,"void EntityManager_LoadPassOne(O *p, Src *s)",clean
+80067368,EntityManager_Load,void EntityManager_Load(EntityManager *manager),clean
+80067ad0,EntityManager_LoadPassOne,"void EntityManager_LoadPassOne(EntityManager *manager, EntityFile *file)",clean
 8006901c,EntityManager_LoadPassTwo,void EntityManager_LoadPassTwo(EntityManager *o),clean
 80069bd4,EntityManager_start,void EntityManager_start(EntityManager *m),clean
 80069df0,EntityManager_stop,"void EntityManager_stop(EntityManager *o, u8 keep_entity_state)",clean
@@ -1516,7 +1516,7 @@ addr,name,signature,cls
 8007204c,Grid_FindEnemiesInCone,"void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInterface **out, u8 *count, int max, Character *vw, f32 range)",clean
 800724c8,HitList170_Init,"void HitList170_Init(HitList *p, int v)",clean
 8007252c,HitList170_Insert,"int HitList170_Insert(O *o, void *v, float key)",clean
-800725d8,Grid_StepRay,"int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out)",clean
+800725d8,Grid_StepRay,"int Grid_StepRay(void *unused, const V4 *start, const V4 *dir, V4 *out)",clean
 800729fc,Grid_CanCameraSee,"int Grid_CanCameraSee(void * __restrict unused, V3 * __restrict a, const V3 * __restrict b)",clean
 80072e3c,HittableObject_GetHealth,int GetHealth__14HittableObjectFv(Object_80072e3c *p),clean
 80072e44,WaypointIndexBlock_Free,void WaypointIndexBlock_Free(V *t),clean
@@ -1589,8 +1589,8 @@ addr,name,signature,cls
 800776e8,Font_RemoveAllTexts,void Font_RemoveAllTexts(Font *font),clean
 8007772c,Font_SetVerticalClip,"void Font_SetVerticalClip(f32 farg0, f32 farg1)",clean
 80077738,Font_ResetVerticalClip,void Font_ResetVerticalClip(void),clean
-8007774c,Font_WriteLine,"u8 Font_WriteLine(Font *o, const char *s, const Vector3 *pos, Run *out, float scale, float depth)",clean
-80077eb8,Font_PrintText,"int Font_PrintText(O *o, char *s, const V4 *pos, const S2 *box, const C4 *col, int mode, u32 gap, f32 scale, f32 f2)",clean
+8007774c,Font_WriteLine,"u8 Font_WriteLine(Font *font, const char *text, const Vector3 *pos, Run *out, float scale, float depth)",clean
+80077eb8,Font_PrintText,"int Font_PrintText(O *font, char *text, const V4 *pos, const S2 *box, const C4 *col, int mode, u32 gap, f32 scale, f32 depth)",clean
 800784e8,Font_FindLineEnd,"char *Font_FindLineEnd(Font *f, char *text, u32 maxWidth, u32 *length, float size)",clean
 80078854,PageArray_Alloc,"void PageArray_Alloc(Array<SpritePage> *a, u32 n, const char *name)",clean
 800788cc,FontTable_dtor,"void *FontTable_dtor(char *arg0, s16 arg1)",clean

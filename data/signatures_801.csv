@@ -101,9 +101,9 @@ addr,name,signature,cls
 80106974,StringList_IsInt16At,"u8 StringList_IsInt16At(void *blk, u32 index)",clean
 80106a5c,Script_CheckNewName,"int Script_CheckNewName(void *o, UNI_STRING *name)",clean
 80106b3c,__ct__6ScriptFPvPv,"Script::Script(void *a, void *file)",clean
-80107490,Script_IsNameUsed,"bool Script_IsNameUsed(O *o, Str *key)",clean
+80107490,Script_IsNameUsed,"bool Script_IsNameUsed(Script *script, String *key)",clean
 801081d4,Script_CreateObjects,unsigned char Script_CreateObjects(Script *script),clean
-8010a758,Script_CheckKeywords,int Script_CheckKeywords(O *o),clean
+8010a758,Script_CheckKeywords,int Script_CheckKeywords(Script *script),clean
 8010c1ec,Script_ParseActions,"unsigned char Script_ParseActions(Script *script, Action **link, const StringList *words, unsigned int pos)",clean
 8010e688,Script_FillObjects,int Script_FillObjects(Script *script),clean
 801111f8,WidgetList_Append,Elem *WidgetList::Append(const Elem &v),clean
@@ -657,7 +657,7 @@ addr,name,signature,cls
 801472f0,CameraState_ShakeCustom,"void CameraState_ShakeCustom(CameraState *o, f32 farg0, f32 b, f32 c)",clean
 80147314,CameraShake_Stop,void CameraShake_Stop(CameraState *t),clean
 80147320,CameraShake_IsActive,int CameraShake_IsActive(CameraState *t),clean
-80147338,CameraShake_Apply,"void CameraShake_Apply(S *s, V4_80147338 *a, V4_80147338 *b)",clean
+80147338,CameraShake_Apply,"void CameraShake_Apply(S *camera, V4_80147338 *eye, V4_80147338 *focus)",clean
 80147764,CameraShake_StartPresetNoPlace,"void CameraShake_StartPresetNoPlace(Params38 *t, int preset)",clean
 801477ac,CameraShake_StartCustom,"void CameraShake_StartCustom(Params38 *t, f32 a, f32 b, f32 c)",clean
 801477f8,CameraShake_StartPreset,"void CameraShake_StartPreset(T *t, unsigned int k, const V4 *pos)",clean
@@ -820,7 +820,7 @@ addr,name,signature,cls
 801515ec,Act95_HeldByHydra_dtor,Act95_HeldByHydra::~Act95_HeldByHydra(),clean
 80151644,Act95_HeldByHydra_Update,void Update__17Act95_HeldByHydraFv(O *o),clean
 8015179c,Act95_HeldByHydra_AnimEnded,void AnimEnded__17Act95_HeldByHydraFv(ActivityData *a),clean
-801517d8,Act97_Hydra151_ctor,"Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6)",clean
+801517d8,Act97_Hydra151_ctor,"Act97_Hydra151::Act97_Hydra151(Character *head, u8 severed, u8 destroyed, s8 slot, int damage)",clean
 80152548,Act97_Hydra151_Update,void Update__14Act97_Hydra151Fv(OwnActivity *act),clean
 8015270c,Act97_Hydra151_AnimEnded,void AnimEnded__14Act97_Hydra151Fv(A1 *a),clean
 8015289c,Act97_Hydra151_dtor,Act97_Hydra151::~Act97_Hydra151(),clean
@@ -915,7 +915,7 @@ addr,name,signature,cls
 80157394,EffectF2_GetEntry,int GetEntry__8EffectF2Fv(Object_80157394 *p),clean
 8015739c,EffectF2_dtor,EffectF2::~EffectF2(),clean
 80157420,EffectF3_Start,"void Start__8EffectF3FRC4Vec4Pv(SoundPlayer *p, const Vec4 *where, Actor *a)",clean
-8015778c,EffectF3_Update,"void Update__8EffectF3FRC4Vec4(T *t, V4 *__restrict pos)",clean
+8015778c,EffectF3_Update,"void Update__8EffectF3FRC4Vec4(T *sound, V4 *__restrict pos)",clean
 80157b54,EffectF3_Stop,void EffectF3::Stop(),clean
 80157bf8,EffectF3_IsLooped,u8 IsLooped__8EffectF3Fv(Object *o),clean
 80157c18,EffectF3_IsPlaying,u8 IsPlaying__8EffectF3Fv(EffectF3 *o),clean
@@ -1499,7 +1499,7 @@ addr,name,signature,cls
 8017940c,Pickup_attract_part,"void Pickup_attract_part(Pickup *o, int idx, u8 on)",clean
 801794b4,Pickup_Draw,void Pickup_Draw(Pickup *o),clean
 801796bc,Pickup_is_blinked_off,s32 Pickup_is_blinked_off(Pickup *b),clean
-801797d8,Pickup_update_parts,void Pickup_update_parts(O *o),clean
+801797d8,Pickup_update_parts,void Pickup_update_parts(O *pickup),clean
 8017a068,Pickup_Load,"u8 *Load__6PickupFPUc(void *a, u8 *s)",clean
 8017a0a8,Save__6PickupFPUcPi,"u8 *Pickup::Save(u8 *to, int *left)",clean
 8017a0e8,PickupManager_ctor,PickupManager::PickupManager(),clean

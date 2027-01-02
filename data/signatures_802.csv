@@ -33,7 +33,7 @@ addr,name,signature,cls
 80202588,RadiusPowerPattern_Update,"int RadiusPowerPattern::Update(Bolt *bolts_, u8 count)",clean
 802025b8,RadiusPowerPattern_PlaceBolts,"void PlaceBolts__18RadiusPowerPatternFPfP4BoltUc(O_802025b8 *o, f32 *out, Ent_802025b8 *arr, u8 n)",clean
 802027e4,RadiusPowerPattern_Start,"void RadiusPowerPattern_Start(S802027e4 *arg0, void *arg1)",clean
-802027f4,RadiusPowerPattern_AddBolt,"void RadiusPowerPattern_AddBolt(O *o, float sp, void *q, A *arr)",clean
+802027f4,RadiusPowerPattern_AddBolt,"void RadiusPowerPattern_AddBolt(O *pattern, float reach, void *target, A *bolts)",clean
 80202da4,PlasmaPattern3_Update,"int PlasmaPattern3::Update(Bolt *bolts_, u8 count)",clean
 80202dd4,PlasmaPattern3_PlaceBolts,"void PlaceBolts__14PlasmaPattern3FPfP4BoltUc(T_80202dd4 *self, f32 *out, E_80202dd4 *arr, u8 n)",clean
 80202f78,BeamPattern_Start,"void BeamPattern_Start(void *pattern, const Vec4 *left, const Vec4 *right, const Vec4 *end, Bolt *bolts, u8 count)",clean
@@ -170,8 +170,8 @@ addr,name,signature,cls
 8020a034,DeathfogField_dtor,"void *DeathfogField_dtor(char *arg0, s16 arg1)",clean
 8020a0ac,CharacterMesh_UpdateViewTexMatrix,void CharacterMesh_UpdateViewTexMatrix(void),clean
 8020a188,CharacterMesh_AfterDrawAll_stub,void CharacterMesh_AfterDrawAll_stub(void),clean
-8020a18c,CharacterMesh_DrawBlended,"void CharacterMesh_DrawBlended(Mesh *o, M44 *__restrict src, u8 tex)",clean
-8020a9b8,CharacterMesh_Draw,"void CharacterMesh_Draw(Mesh *o, Matrix44 *__restrict src, u8 tex, u8 sel)",clean
+8020a18c,CharacterMesh_DrawBlended,"void CharacterMesh_DrawBlended(Mesh *mesh, M44 *__restrict bones, u8 textured)",clean
+8020a9b8,CharacterMesh_Draw,"void CharacterMesh_Draw(Mesh *mesh, Matrix44 *__restrict bones, u8 textured, u8 otherCount)",clean
 8020b12c,CharacterMesh_DrawShadow,"void CharacterMesh_DrawShadow(S *s, char *mats, void *cam)",clean
 8020b398,CharacterMesh_DrawEnvMap,"void CharacterMesh_DrawEnvMap(O *o, M44 *mats, int unused, u8 lit, u8 alt)",clean
 8020b89c,HwLights_UpdateViewSpace,void HwLights_UpdateViewSpace(void),clean
@@ -193,7 +193,7 @@ addr,name,signature,cls
 8020c6d4,fn_8020c6d4,void fn_8020c6d4(void),clean
 8020c7ec,HwLight_ctor,void HwLight_ctor(Elem_8020c7ec *self),clean
 8020c7f8,CharacterMesh_ctor,void __ct__13CharacterMeshFv(O8020c7f8 *o),clean
-8020c844,CharacterMesh_Load,"void CharacterMesh_Load(Mesh *o, char *file, int unused)",clean
+8020c844,CharacterMesh_Load,"void CharacterMesh_Load(Mesh *mesh, char *file, int unused)",clean
 8020d9e8,CharacterMesh_dtor,CharacterMesh::~CharacterMesh(),clean
 8020da30,CharacterMesh_Free,void Free__13CharacterMeshFv(S8020da30 *t),clean
 8020daf8,LodMeshes_Load,"void LodMeshes_Load(Character *c, char *name, int few)",clean
@@ -237,7 +237,7 @@ addr,name,signature,cls
 8020fadc,Deathfog_Stop,void Deathfog_Stop(O8020fadc *o),clean
 8020fb50,Deathfog_Update,"int Deathfog_Update(O *o, int unused, float dt)",clean
 8020fed8,Deathfog_StartRays,"void Deathfog_StartRays(O *o, float k)",clean
-80210020,Deathfog_UpdateRays,"void Deathfog_UpdateRays(f32 k, f32 alpha, O *o)",clean
+80210020,Deathfog_UpdateRays,"void Deathfog_UpdateRays(f32 brightLength, f32 alpha, Deathfog *fog)",clean
 80210998,Deathfogs_Init,void Deathfogs::Init(int n),clean
 80210bfc,Deathfogs_Update,"void Deathfogs_Update(PtrPool *p, int a, f32 f)",clean
 80210c8c,Deathfogs_Start,"int Deathfogs_Start(O *o, const V4 *v)",clean
@@ -373,9 +373,9 @@ addr,name,signature,cls
 8021a588,PriestessesDefending_Draw,void PriestessesDefending_Draw(PtrPool *p),clean
 8021a5dc,PriestessShield_Update,"u8 PriestessShield_Update(S *s, u8 en, f32 unused)",clean
 8021a9b0,PriestessShield_UpdateBuildUp,int PriestessShield_UpdateBuildUp(PriestessShield *column),clean
-8021b090,PriestessShield_PlaceRingsFading,"void PriestessShield_PlaceRingsFading(O *o, Col cin, f32 f)",clean
-8021b468,PriestessShield_PlaceRings,"void PriestessShield_PlaceRings(O *o, Col cin, f32 f)",clean
-8021b880,PriestessShield_PlaceRing,"void PriestessShield_PlaceRing(O *o, int i, Col cin, f32 f)",clean
+8021b090,PriestessShield_PlaceRingsFading,"void PriestessShield_PlaceRingsFading(Column *column, Colour whole, f32 width)",clean
+8021b468,PriestessShield_PlaceRings,"void PriestessShield_PlaceRings(Column *column, Colour whole, f32 width)",clean
+8021b880,PriestessShield_PlaceRing,"void PriestessShield_PlaceRing(Column *column, int i, Colour whole, f32 width)",clean
 8021bbe8,PriestessShield_Draw,void PriestessShield_Draw(Entry *entry),clean
 8021bc34,PriestessesDefending_Init,"void PriestessesDefending_Init(Pool *t, int n)",clean
 8021bd70,PriestessesDefending_Update,"void PriestessesDefending_Update(Pool *pool, int arg, f32 value)",clean
@@ -417,7 +417,7 @@ addr,name,signature,cls
 8021dc20,StandardGib_Draw,void StandardGib_Draw(StandardGib *gib),clean
 8021dc70,StandardGibPiece_Init,"void StandardGibPiece_Init(O *o, const V4 *a, const V3 *b, const C4 *c, f32 k, f32 s)",clean
 8021ddc4,StandardGibPiece_Update,"void StandardGibPiece_Update(O *o, u8 flag, f32 dt)",clean
-8021df04,StandardGib_Start,"void StandardGib_Start(O *o, const Character *p, float t)",clean
+8021df04,StandardGib_Start,"void StandardGib_Start(StandardGib *gib, const Character *character, float strength)",clean
 8021e6ac,StandardGibs_Init,"void StandardGibs_Init(Pool *t, int n)",clean
 8021e7e8,StandardGibs_Update,"void StandardGibs_Update(S8021e7e8 *p, int unused, f32 f1)",clean
 8021e880,StandardGibs_Start,"s32 StandardGibs_Start(S8021e880 *arg0, void *arg1, float t)",clean
@@ -467,7 +467,7 @@ addr,name,signature,cls
 80220b98,Reset__8RendererFv,void Reset__8RendererFv(void *self),clean
 80220b9c,SpriteDrawList_Add,void SpriteDrawList_Add(O *o),clean
 80220c58,SpriteDrawList_Draw,void SpriteDrawList_Draw(void),clean
-80220e98,SpriteDrawList_DrawPage,void SpriteDrawList_DrawPage(Pg *pg),clean
+80220e98,SpriteDrawList_DrawPage,void SpriteDrawList_DrawPage(Pg *page),clean
 80221a14,Swap_float,"void Swap_float(f32 *arg0, f32 *arg1)",clean
 80221a28,FUN_80221a28,void fn_80221a28(void),clean
 80221a70,EffectsManager_StartPlasmaImpact,"void EffectsManager_StartPlasmaImpact(char *o, const V3 *p, const void *unused, int unused2)",clean
@@ -1093,9 +1093,9 @@ addr,name,signature,cls
 8023a044,SejanusShields_Draw,void SejanusShields_Draw(S8023a044 *p),clean
 8023a098,SejanusShield_Update,"u8 SejanusShield_Update(S *s, u8 en, f32 unused)",clean
 8023a460,SejanusShield_UpdateBuildUp,int SejanusShield_UpdateBuildUp(SejanusShield *column),clean
-8023ab3c,SejanusShield_PlaceRingsFading,"void SejanusShield_PlaceRingsFading(O *o, Col cin, f32 f)",clean
-8023af14,SejanusShield_PlaceRings,"void SejanusShield_PlaceRings(O *o, Col cin, f32 f)",clean
-8023b32c,SejanusShield_PlaceRing,"void SejanusShield_PlaceRing(O *o, int i, Col cin, f32 f)",clean
+8023ab3c,SejanusShield_PlaceRingsFading,"void SejanusShield_PlaceRingsFading(Column *column, Colour whole, f32 width)",clean
+8023af14,SejanusShield_PlaceRings,"void SejanusShield_PlaceRings(Column *column, Colour whole, f32 width)",clean
+8023b32c,SejanusShield_PlaceRing,"void SejanusShield_PlaceRing(Column *column, int i, Colour whole, f32 width)",clean
 8023b694,SejanusShield_Draw,void SejanusShield_Draw(Entry_8023bcfc entries[20]),clean
 8023b6e0,SejanusShields_Init,"void SejanusShields_Init(Pool *t, int n)",clean
 8023b81c,SejanusShields_Update,"void SejanusShields_Update(Pool *pool, int enabled, f32 dt)",clean
@@ -1203,7 +1203,7 @@ addr,name,signature,cls
 802407b8,MinotaurSpecial_LineAlongX,"void MinotaurSpecial_LineAlongX(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, const V4 *b)",clean
 802408e4,MinotaurSpecial_LineFromOwnPosition,"void MinotaurSpecial_LineFromOwnPosition(void *self, Point *p0, Point *p1, Point *probe, u8 mask, u8 side, const f32 *box)",clean
 80240c34,MinotaurSpecial_PlanChargeNearVictim,void MinotaurSpecial_PlanChargeNearVictim(O *o),clean
-80240d68,MinotaurSpecial_StartChargeNearVictim,void MinotaurSpecial_StartChargeNearVictim(MinotaurSpecial *o),clean
+80240d68,MinotaurSpecial_StartChargeNearVictim,void MinotaurSpecial_StartChargeNearVictim(MinotaurSpecial *special),clean
 802413b4,MinotaurSpecial_GetBoxNearVictim,"void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *pos)",clean
 80241658,MinotaurSpecial_CheckChargeEnded,void MinotaurSpecial_CheckChargeEnded(MinotaurSpecial *module),clean
 80241714,MinotaurSpecial_IsLinedUp,"int MinotaurSpecial_IsLinedUp(void *u, float *a, float *b, u8 f)",clean
@@ -1298,8 +1298,8 @@ addr,name,signature,cls
 80247410,MinataurSnortEntry_dtor,"void *MinataurSnortEntry_dtor(void *arg0, s16 arg1)",clean
 8024744c,MinataurSnortEntry_ctor,void MinataurSnortEntry_ctor(void),clean
 80247450,HydraGibs_Start,"s32 HydraGibs_Start(PtrPool *pool, void *arg1, s32 arg2, float sc)",clean
-802474bc,HydraGib_Start,"void HydraGib_Start(BodyGib *o, Character *a, int b, float sc)",clean
-80247fb4,HydraGib_Update,"bool HydraGib_Update(O *o, int unused, float dt)",clean
+802474bc,HydraGib_Start,"void HydraGib_Start(BodyGib *gib, Character *character, int bone, float strength)",clean
+80247fb4,HydraGib_Update,"bool HydraGib_Update(HydraGib *gib, int unused, float dt)",clean
 80248744,HydraGibs_Free,void HydraGibs_Free(struct S *p),clean
 802487f8,HydraGibs_Reset,void HydraGibs_Reset(PtrPool *p),clean
 80248818,HydraGibs_Draw,void HydraGibs_Draw(S80248818 *p),clean
@@ -1436,7 +1436,7 @@ addr,name,signature,cls
 80252f84,Tip_AresFight_CanShow,int CanShow__13Tip_AresFightFv(Tip *hint),clean
 80252ff0,Tip_AresFire_CanShow,u8 CanShow__12Tip_AresFireFv(Tip *hint),clean
 802530a8,Hints_dtor,Hints::~Hints(),clean
-8025316c,Hints_FillCommandList,"void Hints_FillCommandList(Hints *list, u32 n)",clean
+8025316c,Hints_FillCommandList,"void Hints_FillCommandList(Hints *list, u32 level)",clean
 80254020,Hints_CreateTips,"void Hints_CreateTips(Hints *o, unsigned n)",clean
 80254ff8,Hints_ForgetAllShown,void Hints_ForgetAllShown(T *t),clean
 802550a4,Hints_Load,void Hints_Load(Game *g),clean
@@ -1630,11 +1630,11 @@ addr,name,signature,cls
 80261c60,AresFirePool_vm3,void vm3__12AresFirePoolFv(void),clean
 8026222c,AresFires_Free,void AresFires_Free(O *o),clean
 802622f8,AresFires_Reset,void AresFires_Reset(O *o),clean
-8026238c,AresFire_Start,"u8 AresFire_Start(AresFire *s, int mode, Character *o, f32 w0)",clean
+8026238c,AresFire_Start,"u8 AresFire_Start(AresFire *fire, int shape, Character *owner, f32 time)",clean
 80262cc8,AresFires_Init,"void AresFires_Init(Pool *t, int n)",clean
 80262e14,AresFires_Update,"void AresFires_Update(EffectPool *pool, int a, f32 dt)",clean
 80262ea0,AresFire_Init,"void AresFire_Init(Effect *o, int a)",clean
-80262f28,AresFire_Update,"bool AresFire_Update(Fire *s, int unused, f32 dt)",clean
+80262f28,AresFire_Update,"bool AresFire_Update(Fire *fire, int unused, f32 dt)",clean
 802638ac,AresFires_Start,"s32 AresFires_Start(PtrPool *pool, s32 arg1, f32 w0, void *arg2)",clean
 80263920,AresFires_Remove,"void AresFires_Remove(O *o, int idx, u8 flag)",clean
 80263a28,AresFires_FadeOut,"void AresFires_FadeOut(O *o, int idx)",clean
@@ -1988,11 +1988,11 @@ addr,name,signature,cls
 802736cc,Release__6HandleFv,void **Release__6HandleFv(void **arg0),clean
 80273778,CharacterFires_Free,void CharacterFires_Free(O *o),clean
 8027384c,CharacterFires_Reset,void CharacterFires_Reset(O *o),clean
-802738f0,CharacterFire_Start,"u8 CharacterFire_Start(Fire *s, int mode, Character *o, void *at, bool b0, bool b1, f32 t)",clean
+802738f0,CharacterFire_Start,"u8 CharacterFire_Start(Fire *fire, int mode, Character *owner, void *settings, bool onPlayer, bool isFireArrow, f32 time)",clean
 80274510,CharacterFires_Init,"void CharacterFires_Init(Pool *t, int n)",clean
 80274654,CharacterFires_Update,"void CharacterFires_Update(O *o, int b, float s)",clean
 802746ec,CharacterFire_Init,"void CharacterFire_Init(CharacterFire *fire, int index)",clean
-802746f4,CharacterFire_Update,"int CharacterFire_Update(Fire *s, int unused, f32 dt)",clean
+802746f4,CharacterFire_Update,"int CharacterFire_Update(Fire *fire, int unused, f32 dt)",clean
 80275374,CharacterFires_Start,"int CharacterFires_Start(CharacterFires *pool, int type, f32 value, Character *t, void *at)",clean
 80275488,CharacterFires_Remove,"void CharacterFires_Remove(Pool_80275488 *pool, s32 *slot)",clean
 802755d0,CharacterFires_Stop,"void CharacterFires_Stop(Pool_802755d0 *pool, s32 *slot)",clean
@@ -2066,7 +2066,7 @@ addr,name,signature,cls
 8027ad44,HydrafireEffect_QueueSprites,void HydrafireEffect_QueueSprites(struct T *t),clean
 8027adac,HydrafireEffect_Start,"void HydrafireEffect_Start(Effect *t, Settings d, SpriteSheet *sheet)",clean
 8027b02c,HydrafireEffect_ReleaseBlocks,void HydrafireEffect_ReleaseBlocks(O8027b02c *o),clean
-8027b080,HydrafireEffect_Update,"u8 HydrafireEffect_Update(E *e, f32 dt, u8 tick)",clean
+8027b080,HydrafireEffect_Update,"u8 HydrafireEffect_Update(Emitter *emitter, f32 dt, u8 tick)",clean
 8027bcc0,HydrafireParticle_GetSize,"u32 HydrafireParticle_GetSize(Particle *particle, u32 flags)",clean
 8027be34,HydrafireParticle_StepAlpha,s8 HydrafireParticle_StepAlpha(HydrafireParticle *particle),clean
 8027bea0,HydrafireParticle_ApplyLiftAndDrag,void HydrafireParticle_ApplyLiftAndDrag(f32 *v),clean
