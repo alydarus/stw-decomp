@@ -1,6 +1,8 @@
-/* 801f8c24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireParticle_roll */
+/* 801f8c24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireParticle_roll; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 
+/* Rolls the settings of one fire particle: every number somewhere between those of two patterns, low and high. Colours that are equal in both patterns
+ * stay equal, so a grey does not turn coloured. Returns the life. */
 typedef struct 
 {
   float x;
@@ -9,7 +11,7 @@ typedef struct
 } V3;
 typedef struct 
 {
-  u8 x0;
+  u8 x0;                /* kept if both patterns have it, a coin decides if one has */
   char p1;
   short left;
   short fade_frames;
@@ -21,42 +23,44 @@ typedef struct
   float growth;
   V3 vel;
   float drag;
-} P;    /* names as in FireParticle_move 801fb6a0 */
+} Particle;    /* names as in FireParticle_move 801fb6a0 */
 extern int sda_m6630;
 extern float Rng_float(int *);
 extern int Rng_range(int *, int, int);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
-short FireParticle_roll(const P *a, const P *b, P *out)
+short FireParticle_roll(const Particle *low, const Particle *high, Particle *rolled)
 {
-  float r, x, y, z;
-  float ax, bx, az, ay, by, bz;
-  { int d; r = Rng_float(&sda_m6630); d = b->left - a->left; out->left = a->left + (short)((float)d * r); }
-  r = Rng_float(&sda_m6630);
-  { int d = b->fade_frames - a->fade_frames; out->fade_frames = a->fade_frames + (short)((float)d * r); }
-  out->r = ((float)b->r - (float)a->r) * Rng_float(&sda_m6630) + (float)a->r;
-  if (a->r == a->g && b->r == b->g) {
-    out->g = out->r;
-    if (a->r == a->b && b->r == b->b) out->b = out->r;
+  float random, x, y, z;
+  float lowX, highX, lowZ, lowY, highY, highZ;
+  { int range; random = Rng_float(&sda_m6630); range = high->left - low->left; rolled->left = low->left + (short)((float)range * random); }
+  random = Rng_float(&sda_m6630);
+  { int range = high->fade_frames - low->fade_frames; rolled->fade_frames = low->fade_frames + (short)((float)range * random); }
+  rolled->r = ((float)high->r - (float)low->r) * Rng_float(&sda_m6630) + (float)low->r;
+  /* green and blue: copied from another colour where the patterns have them equal. With red and green equal and blue not, blue is never written:
+     it keeps what was in `rolled` before (801f8c24 has no such store). Probably forgotten. */
+  if (low->r == low->g && high->r == high->g) {
+    rolled->g = rolled->r;
+    if (low->r == low->b && high->r == high->b) rolled->b = rolled->r;
   } else {
-    out->g = ((float)b->g - (float)a->g) * Rng_float(&sda_m6630) + (float)a->g;
-    if (a->g == a->b && b->g == b->b) out->b = out->g;
-    else if (a->b == a->r && b->b == b->r) out->b = out->r;
-    else out->b = ((float)b->b - (float)a->b) * Rng_float(&sda_m6630) + (float)a->b;
+    rolled->g = ((float)high->g - (float)low->g) * Rng_float(&sda_m6630) + (float)low->g;
+    if (low->g == low->b && high->g == high->b) rolled->b = rolled->g;
+    else if (low->b == low->r && high->b == high->r) rolled->b = rolled->r;
+    else rolled->b = ((float)high->b - (float)low->b) * Rng_float(&sda_m6630) + (float)low->b;
   }
-  out->a = ((float)b->a - (float)a->a) * Rng_float(&sda_m6630) + (float)a->a;
-  r = Rng_float(&sda_m6630);
-  ax = a->vel.x; ay = a->vel.y; az = a->vel.z;
-  bx = b->vel.x; by = b->vel.y; bz = b->vel.z;
-  { int d = b->size - a->size; out->size = a->size + (short)((float)d * r); }
-  z = (bz - az) * Rng_float(&sda_m6630) + az;
-  y = (by - ay) * Rng_float(&sda_m6630) + ay;
-  x = (bx - ax) * Rng_float(&sda_m6630) + ax;
-  set3(&out->vel, x, y, z);
-  { float t = a->drag; r = Rng_float(&sda_m6630); out->drag = r * (b->drag - t) + t; }
-  { float t = a->growth; r = Rng_float(&sda_m6630); out->growth = r * (b->growth - t) + t; }
-  if (a->x0 && b->x0) out->x0 = 1;
-  else if (a->x0 || b->x0) out->x0 = Rng_range(&sda_m6630, 0, 1) != 0;
-  else out->x0 = 0;
-  return out->left;
+  rolled->a = ((float)high->a - (float)low->a) * Rng_float(&sda_m6630) + (float)low->a;
+  random = Rng_float(&sda_m6630);
+  lowX = low->vel.x; lowY = low->vel.y; lowZ = low->vel.z;
+  highX = high->vel.x; highY = high->vel.y; highZ = high->vel.z;
+  { int range = high->size - low->size; rolled->size = low->size + (short)((float)range * random); }
+  z = (highZ - lowZ) * Rng_float(&sda_m6630) + lowZ;
+  y = (highY - lowY) * Rng_float(&sda_m6630) + lowY;
+  x = (highX - lowX) * Rng_float(&sda_m6630) + lowX;
+  set3(&rolled->vel, x, y, z);
+  { float least = low->drag; random = Rng_float(&sda_m6630); rolled->drag = random * (high->drag - least) + least; }
+  { float least = low->growth; random = Rng_float(&sda_m6630); rolled->growth = random * (high->growth - least) + least; }
+  if (low->x0 && high->x0) rolled->x0 = 1;
+  else if (low->x0 || high->x0) rolled->x0 = Rng_range(&sda_m6630, 0, 1) != 0;
+  else rolled->x0 = 0;
+  return rolled->left;
 }
 

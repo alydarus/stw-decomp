@@ -1,4 +1,7 @@
 /* 801eb470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actab_Ladon171_Update; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* One step of a flight of Ladon: where he is on his curve (set up by 801ea860), which way he looks, how far he leans into the turn, and a slow bobbing.
+   He turns to his goal by small steps only. f28: b0 he looks at the target all the way, b1 he looks at it once he has arrived, b2 he falls
+   (801eafac) and is not moved here. */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
    the activity as in gc_types.h and 801c9b90. yaw_changed is set with every new yaw (8001001c). */
 //CPP
@@ -38,13 +41,13 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
-static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
+static inline int RoundToInt(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
+static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)RoundToInt(v / p); }
 static inline f32 sq(f32 a) { return a * a; }
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct T {
+struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -54,38 +57,39 @@ struct T {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual V4 *f98();
+    virtual V4 *GetPosition();
 };
 /* functions of this file on the shared Character */
-struct O : Character {
+struct YawCharacter : Character {
     void setyaw(f32 y) {
         if (yaw != y) yaw_changed = 1;
         yaw = y;
     }
 };
-struct S {
-    ActivityData base; T *target; f32 time; char p18[4]; f32 pitch; f32 roll; f32 yaw; Bits8 f28;
+struct LadonFlight {
+    ActivityData base; Target *target; f32 time; char p18[4]; f32 pitch; f32 roll; f32 yaw; Bits8 f28;
 };
-struct D { char p[0x28]; f32 end_time; };    /* the curve of HermiteSegment_Evaluate 8018af80 */
+struct FlightCurve { char p[0x28]; f32 end_time; };    /* the curve of HermiteSegment_Evaluate 8018af80 */
 extern "C" {
 extern f32 D_80360434[];
-D D_803cc81c;
+FlightCurve D_803cc81c;
 extern M44 D_8034c0fc;
 extern signed char sda_m7939;
-extern f32 sda_m6794;
+extern f32 sda_m6794;      /* time of the bobbing */
 double atan2(double, double);
 double asin(double);
 double cos(double);
 double sin(double);
-void HermiteSegment_Evaluate(D *, V4 *, f32 *);
-void FlightCurve_get_point(D *, V4 *, f32 *);
-void FlightCurve_get_direction(D *, V4 *, f32 *);
-void SetMoveGoal__8ActivityFRC4Vec4(S *, V4 *);
-void Actab_Ladon171_update_anim(S *, bool);
+/* the curve, its first derivative (the velocity) and its second (the acceleration) */
+void HermiteSegment_Evaluate(FlightCurve *, V4 *, f32 *);
+void FlightCurve_get_point(FlightCurve *, V4 *, f32 *);
+void FlightCurve_get_direction(FlightCurve *, V4 *, f32 *);
+void SetMoveGoal__8ActivityFRC4Vec4(LadonFlight *, V4 *);
+void Actab_Ladon171_update_anim(LadonFlight *, bool);
 }
-static inline f32 len2s(f32 x, f32 y, f32 z) { f32 r = sq(x) + sq(y) + sq(z); return My_sqrtf(r); }
-static inline f32 at2(f32 a, f32 b) { return atan2(a, b); }
-static inline void rotA(f32 *a, f32 *b, f32 c, f32 s) {
+static inline f32 Length(f32 x, f32 y, f32 z) { f32 r = sq(x) + sq(y) + sq(z); return My_sqrtf(r); }
+static inline f32 Atan2(f32 a, f32 b) { return atan2(a, b); }
+static inline void RotateRows(f32 *a, f32 *b, f32 c, f32 s) {
     int k;
     for (k = 0; k < 4; k++) {
         f32 x = a[k];
@@ -93,7 +97,7 @@ static inline void rotA(f32 *a, f32 *b, f32 c, f32 s) {
         b[k] = x * s + c * b[k];
     }
 }
-static inline void rotB(f32 *a, f32 *b, f32 c, f32 s) {
+static inline void RotateRowsBack(f32 *a, f32 *b, f32 c, f32 s) {
     int k;
     for (k = 0; k < 4; k++) {
         f32 x = a[k];
@@ -111,82 +115,86 @@ static inline void unrotY(V4 *v, f32 yaw) {
     v->x = v->x * c + v->z * s;
     v->z = x * -s + v->z * c;
 }
-extern "C" void Update__14Actab_Ladon171Fv(S *s) {
-    V4 a(0.0f, 0.0f, 0.0f);
-    V4 b(0.0f, 0.0f, 0.0f), c(0.0f, 0.0f, 0.0f);
-    bool near;
-    f32 pitch, yaw, r, d;
-    M44 m;
-    f32 *p1, *p2;
-    if (s->f28.b2) {
+#define TWO_PI 6.2831855f       /* a full turn */
+extern "C" void Update__14Actab_Ladon171Fv(LadonFlight *flight) {
+    V4 place(0.0f, 0.0f, 0.0f);
+    V4 velocity(0.0f, 0.0f, 0.0f), acceleration(0.0f, 0.0f, 0.0f);
+    bool arrived;
+    f32 pitch, yaw, roll, yawStep;
+    M44 matrix;
+    f32 *row1, *row2;
+    if (flight->f28.b2) {
         return;
     }
-    s->time = s->time + D_80360434[1];
-    near = s->time >= D_803cc81c.end_time;
-    HermiteSegment_Evaluate(&D_803cc81c, &a, &s->time);
-    FlightCurve_get_point(&D_803cc81c, &b, &s->time);
+    flight->time = flight->time + D_80360434[1];
+    arrived = flight->time >= D_803cc81c.end_time;
+    HermiteSegment_Evaluate(&D_803cc81c, &place, &flight->time);
+    FlightCurve_get_point(&D_803cc81c, &velocity, &flight->time);
+    /* where to look: at the target, or the way he flies */
     pitch = 0.0f;
-    yaw = s->base.owner->yaw;
-    if (s->target != 0 && (s->f28.b0 || (near && s->f28.b1))) {
-        V4 *t;
+    yaw = flight->base.owner->yaw;
+    if (flight->target != 0 && (flight->f28.b0 || (arrived && flight->f28.b1))) {
+        V4 *targetPlace;
         f32 dy, dz, dx;
-        t = s->target->f98();
-        dz = t->z - a.z;
-        dy = t->y - a.y;
-        dx = t->x - a.x;
-        yaw = at2(dx, dz);
+        targetPlace = flight->target->GetPosition();
+        dz = targetPlace->z - place.z;
+        dy = targetPlace->y - place.y;
+        dx = targetPlace->x - place.x;
+        yaw = Atan2(dx, dz);
         pitch = -(f32)asin(dy / My_sqrtf(dx * dx + dy * dy + dz * dz));
     } else {
-        if (b.x * b.x + b.y * b.y + b.z * b.z > 0.0f) {
-            f32 x = b.x, z = b.z, y = b.y;
-            yaw = at2(x, z);
+        if (velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z > 0.0f) {
+            f32 x = velocity.x, z = velocity.z, y = velocity.y;
+            yaw = Atan2(x, z);
             pitch = -(f32)asin(y / My_sqrtf(x * x + y * y + z * z));
         }
     }
     {
-        static f32 maxyaw = 0.03f;
-        d = wrap(yaw - s->yaw, 6.2831855f);
-        if (d < 0.0f && d < -maxyaw) {
-            d = -maxyaw;
+        static f32 mostYaw = 0.03f;
+        yawStep = wrap(yaw - flight->yaw, TWO_PI);
+        if (yawStep < 0.0f && yawStep < -mostYaw) {
+            yawStep = -mostYaw;
         }
-        if (d > 0.0f && d > maxyaw) {
-            d = maxyaw;
+        if (yawStep > 0.0f && yawStep > mostYaw) {
+            yawStep = mostYaw;
         }
-        s->yaw = wrap(s->yaw + d, 6.2831855f);
+        flight->yaw = wrap(flight->yaw + yawStep, TWO_PI);
     }
     {
-        static f32 maxp = 0.01f;
-        f32 dp;
-        dp = wrap(pitch - s->pitch, 6.2831855f);
-        if (dp < 0.0f && dp < -maxp) {
-            dp = -maxp;
+        static f32 mostPitch = 0.01f;
+        f32 pitchStep;
+        pitchStep = wrap(pitch - flight->pitch, TWO_PI);
+        if (pitchStep < 0.0f && pitchStep < -mostPitch) {
+            pitchStep = -mostPitch;
         }
-        if (dp > 0.0f && dp > maxp) {
-            dp = maxp;
+        if (pitchStep > 0.0f && pitchStep > mostPitch) {
+            pitchStep = mostPitch;
         }
-        s->pitch = wrap(s->pitch + dp, 6.2831855f);
+        flight->pitch = wrap(flight->pitch + pitchStep, TWO_PI);
     }
-    if (!near) {
-        FlightCurve_get_direction(&D_803cc81c, &c, &s->time);
+    if (!arrived) {
+        FlightCurve_get_direction(&D_803cc81c, &acceleration, &flight->time);
     }
     {
-        static f32 up = 30.0f;
-        c.y += up;
-        unrotY(&c, s->yaw);
+        static f32 weight = 30.0f;
+        acceleration.y += weight;
+        unrotY(&acceleration, flight->yaw);
     }
-    r = (f32)asin(-c.x / len2s(c.x, c.y, c.z));
+    /* he leans so that weight and turn together point through his belly */
+    roll = (f32)asin(-acceleration.x / Length(acceleration.x, acceleration.y, acceleration.z));
     {
-        f32 dr;
-        static f32 maxr = 0.01f;
-        dr = wrap(r - s->roll, 6.2831855f);
-        if (dr < 0.0f && dr < -maxr) {
-            dr = -maxr;
+        f32 rollStep;
+        static f32 mostRoll = 0.01f;
+        rollStep = wrap(roll - flight->roll, TWO_PI);
+        if (rollStep < 0.0f && rollStep < -mostRoll) {
+            rollStep = -mostRoll;
         }
-        if (dr > 0.0f && dr > maxr) {
-            dr = maxr;
+        if (rollStep > 0.0f && rollStep > mostRoll) {
+            rollStep = mostRoll;
         }
-        s->roll = wrap(s->roll + dr, 6.2831855f);
+        flight->roll = wrap(flight->roll + rollStep, TWO_PI);
     }
+    /* roll, then pitch, then yaw */
     if (!sda_m7939) {
         D_8034c0fc.m[0][0] = 1.0f;
         D_8034c0fc.m[0][1] = 0.0f;
@@ -206,43 +214,45 @@ extern "C" void Update__14Actab_Ladon171Fv(S *s) {
         D_8034c0fc.m[3][3] = 1.0f;
         sda_m7939 = 1;
     }
-    m = D_8034c0fc;
+    matrix = D_8034c0fc;
     {
-        f32 sn, cs;
-        f32 ang;
-        ang = s->roll;
-        cs = cos(ang);
-        sn = sin(ang);
-        p1 = m.m[1];
-        rotA(m.m[0], p1, cs, sn);
+        f32 sine, cosine;
+        f32 angle;
+        angle = flight->roll;
+        cosine = cos(angle);
+        sine = sin(angle);
+        row1 = matrix.m[1];
+        RotateRows(matrix.m[0], row1, cosine, sine);
     }
     {
-        f32 cs, sn, ang;
-        ang = s->pitch;
-        cs = cos(ang);
-        sn = sin(ang);
-        p2 = m.m[2];
-        rotA(p1, p2, cs, sn);
+        f32 cosine, sine, angle;
+        angle = flight->pitch;
+        cosine = cos(angle);
+        sine = sin(angle);
+        row2 = matrix.m[2];
+        RotateRows(row1, row2, cosine, sine);
     }
     {
-        f32 cs, ang, sn;
-        ang = s->yaw;
-        cs = cos(ang);
-        sn = sin(ang);
-        rotB(m.m[0], p2, cs, sn);
+        f32 cosine, angle, sine;
+        angle = flight->yaw;
+        cosine = cos(angle);
+        sine = sin(angle);
+        RotateRowsBack(matrix.m[0], row2, cosine, sine);
     }
+    /* up and down by 3 units, once in three seconds */
     sda_m6794 = sda_m6794 + D_80360434[1];
-    a.y += (f32)sin(wrap(2.0943952f * sda_m6794, 6.2831855f)) * 3.0f;
-    SetMoveGoal__8ActivityFRC4Vec4(s, &a);
-    s->base.owner->xform = m;
-    s->base.owner->vel = b;
-    ((O *)s->base.owner)->setyaw(s->yaw);
-    Actab_Ladon171_update_anim(s, near);
-    if (near && s->f28.b1) {
-        if (0.0f == d) {
-            s->base.flags.byte.hi.b2 = 1;
+    place.y += (f32)sin(wrap(2.0943952f * sda_m6794, TWO_PI)) * 3.0f;
+    SetMoveGoal__8ActivityFRC4Vec4(flight, &place);
+    flight->base.owner->xform = matrix;
+    flight->base.owner->vel = velocity;
+    ((YawCharacter *)flight->base.owner)->setyaw(flight->yaw);
+    Actab_Ladon171_update_anim(flight, arrived);
+    /* over when he has arrived and, if he has to look at the target then, has turned to it */
+    if (arrived && flight->f28.b1) {
+        if (0.0f == yawStep) {
+            flight->base.flags.byte.hi.b2 = 1;
         }
-    } else if (near) {
-        s->base.flags.byte.hi.b2 = 1;
+    } else if (arrived) {
+        flight->base.flags.byte.hi.b2 = 1;
     }
 }

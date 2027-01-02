@@ -1,4 +1,4 @@
-/* 801e93f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActLadon_Think; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801e93f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActLadon_Think; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Xbox ET_LADON_MANAGER and ET_ACT_LADON match GC 80067ad0 cases 183 and 175.
    801e81f4 sets r13-0x6800. 801e8f80 writes the message type and argument.
    801e93f8 passes the order owner's activity at +0x24c to 801ea478.
@@ -17,11 +17,13 @@ typedef float f32;
 /* When 801e8a48 supplies no move, the message selects a path through the markers.
    801ea3e8 and 801ea478 both start activity 0xab. The two entity IDs on a marker
    supply the target position and the trigger passed to 80066f40 respectively. */
+/* activity flags: c the activity is over */
 struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
+/* b the last order has changed the node, c think again at once (801e93e4), e he is dead (801e9ee8) */
 struct F68 { u8 a : 1, b : 1, c : 1; bool d : 1; bool e : 1; u8 f : 1, g : 1, h : 1; };
 struct V4 { f32 x, y, z, w; };
 /* entity from the manager D_8035b330 */
-struct W {
+struct LevelEntity {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
     virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
@@ -60,7 +62,7 @@ struct ActLadon {
     char p[0x20];
     Character *owner;
     char p24[0x54 - 0x24];
-    u32 previousNode;                    /* previous node */
+    u32 previousNode;                    /* set in the last step of MOVE_ROUTE, not read here */
     u32 currentNode;                    /* current node */
     int state;                    /* message type being run */
     int previousState;                    /* state last frame */
@@ -69,13 +71,13 @@ struct ActLadon {
     char p69[3];
     int x6c;
     char p70[4];
-    f32 healthTimer;                    /* interval between hp clamps */
+    f32 healthTimer;                    /* seconds until hp is held to its maximum again */
 };
 extern "C" Character *sda_m7708;
 extern "C" LadonManager *sda_m6800;
 extern "C" char D_8035b330[];
 extern "C" f32 D_80360434[];
-extern "C" W *EntityManager_get_entity_mapped(char *, u32);
+extern "C" LevelEntity *EntityManager_get_entity_mapped(char *, u32);
 extern "C" void EntityManager_trigger(char *, u32, void *);
 extern "C" u32 LadonManager_pick_fly_point(LadonManager *, V4 *);
 extern "C" void Activities_StartLadon171_v3(char *, V4 *, f32, f32, Character *);
@@ -83,181 +85,197 @@ extern "C" void Activities_StartLadon171_v1(char *, V4 *, f32, f32, Character *)
 extern "C" void Activities_StartLadon171_v4(char *, V4 *, f32, f32, Character *);
 extern "C" void Activities_StartLadon171_v2(char *, V4 *, f32, f32);
 extern "C" void Activities_StartLadonFlapping(char *, V4 *, f32);
-static inline void cpy(V4 *d, const V4 *s) {
+static inline void CopyV4(V4 *d, const V4 *s) {
     d->x = s->x;
     d->y = s->y;
     d->z = s->z;
     d->w = s->w;
 }
-/* advance *k to its next node; 1 when *k changed */
-static inline int step(LadonManager *g, u32 *k) {
+/* goes on to the marker that follows; 1 when *node has changed */
+static inline int StepNode(LadonManager *manager, u32 *node) {
     u32 i;
-    for (i = 0; i < g->markerCount; i++) {
-        if (g->markers[i].key == *k) {
-            *k = g->markers[i].next;
+    for (i = 0; i < manager->markerCount; i++) {
+        if (manager->markers[i].key == *node) {
+            *node = manager->markers[i].next;
             return 1;
         }
     }
-    if (*k != 0) {
-        *k = 0;
+    if (*node != 0) {
+        *node = 0;
         return 1;
     }
     return 0;
 }
-/* switch *cur to the manager's marker, step the manager on; 1 when *cur changed */
-static inline int take(LadonManager *g, u32 *cur) {
-    int b = 0;
-    if (*cur != g->messageArg) b = 1;
-    *cur = g->messageArg;
-    step(g, &g->messageArg);
-    return b;
+/* takes the marker the manager stands at and moves the manager on; 1 when *node has changed */
+static inline int TakeNode(LadonManager *manager, u32 *node) {
+    int changed = 0;
+    if (*node != manager->messageArg) changed = 1;
+    *node = manager->messageArg;
+    StepNode(manager, &manager->messageArg);
+    return changed;
 }
 
-/* trigger the entity for node k */
-static inline void cue(LadonManager *g, u32 k) {
+/* triggers the entity of a marker */
+static inline void TriggerNode(LadonManager *manager, u32 node) {
     u32 i;
-    for (i = 0; i < g->markerCount; i++) {
-        if (g->markers[i].key == k) {
-            W *w = EntityManager_get_entity_mapped(D_8035b330, g->markers[i].triggerId);
-            if (w) EntityManager_trigger(D_8035b330, w->uid, 0);
+    for (i = 0; i < manager->markerCount; i++) {
+        if (manager->markers[i].key == node) {
+            LevelEntity *entity = EntityManager_get_entity_mapped(D_8035b330, manager->markers[i].triggerId);
+            if (entity) EntityManager_trigger(D_8035b330, entity->uid, 0);
             break;
         }
     }
 }
-/* target entity for node k */
-static inline u32 targetId(LadonManager *g, u32 k) {
+/* the entity a marker stands for */
+static inline u32 TargetOfNode(LadonManager *manager, u32 node) {
     u32 i;
-    if (k == 0) return 0;
-    for (i = 0; i < g->markerCount; i++) {
-        if (g->markers[i].key == k) return g->markers[i].targetId;
+    if (node == 0) return 0;
+    for (i = 0; i < manager->markerCount; i++) {
+        if (manager->markers[i].key == node) return manager->markers[i].targetId;
     }
     return 0;
 }
-extern "C" void Think__8ActLadonFv(ActLadon *o) {
-    V4 t;
-    V4 va;
-    V4 vb;
-    V4 vc;
-    V4 vd;
-    V4 ve;
-    if (o->f68.e) return;
-    if (o->healthTimer < 0.0f) {
-        Character *e = o->owner;
-        s16 c = e->hp;
-        s16 m = e->stats->max;
-        if (c > m) c = m;
-        e->hp = c;
-        o->healthTimer = 0.25f;
+/* LadonManager::messageType and the kinds of 801e8a48. All but HOVER start the flight activity 0xab (801ea860):
+ *   looking all the way: he keeps his eyes on the target; looking on arrival: he turns to it at the end;
+ *   stop: he comes to rest at the goal; through: he flies on with his speed. */
+enum {
+    FLY_LOOKING_STOP = 1, FLY_LOOK_LATER_STOP = 0,      /* kinds of 801e8a48; as message types the two numbers are the other way round */
+    HOVER = 2, FLY_THROUGH = 3, MOVE_ROUTE = 5, FLY_THROUGH_LOOKING = 6, FLY_THROUGH_LOOK_LATER = 7
+};
+#define SLOW 5.0f
+#define FAST 80.0f
+/* Ladon thinks: when his last move is over (or he has been told to think again) he gets the next one, from the phase of the fight (801e8a48) or, when
+ * that has none, from the message of the level script, which leads him along the markers. sda_m7708 is the player. */
+extern "C" void Think__8ActLadonFv(ActLadon *act) {
+    V4 flyPoint;
+    V4 goal01;
+    V4 goal2;
+    V4 goal367;
+    V4 goal5;
+    V4 goal5Next;
+    if (act->f68.e) return;
+    /* never more hit points than his maximum */
+    if (act->healthTimer < 0.0f) {
+        Character *ladon = act->owner;
+        s16 hp = ladon->hp;
+        s16 most = ladon->stats->max;
+        if (hp > most) hp = most;
+        ladon->hp = hp;
+        act->healthTimer = 0.25f;
     } else {
-        o->healthTimer = o->healthTimer - D_80360434[1];
+        act->healthTimer = act->healthTimer - D_80360434[1];
     }
-    if (!((F8 *)o->owner->activity)->c && !o->f68.c) return;
-    if (o->f68.b && !o->f68.c) cue(sda_m6800, o->currentNode);
-    o->f68.c = 0;
-    switch (LadonManager_pick_fly_point(sda_m6800, &t)) {
-    case 0:
-        Activities_StartLadon171_v3(o->owner->activity, &t, 1.0f, 5.0f, sda_m7708);
+    if (!((F8 *)act->owner->activity)->c && !act->f68.c) return;
+    /* he has reached a marker: its entity is triggered */
+    if (act->f68.b && !act->f68.c) TriggerNode(sda_m6800, act->currentNode);
+    act->f68.c = 0;
+    switch (LadonManager_pick_fly_point(sda_m6800, &flyPoint)) {
+    case FLY_LOOK_LATER_STOP:
+        Activities_StartLadon171_v3(act->owner->activity, &flyPoint, 1.0f, SLOW, sda_m7708);
         return;
-    case 1:
-        Activities_StartLadon171_v1(o->owner->activity, &t, 1.0f, 5.0f, sda_m7708);
+    case FLY_LOOKING_STOP:
+        Activities_StartLadon171_v1(act->owner->activity, &flyPoint, 1.0f, SLOW, sda_m7708);
         return;
-    case 2:
-        Activities_StartLadonFlapping(o->owner->activity, &t, 0.0f);
+    case HOVER:
+        Activities_StartLadonFlapping(act->owner->activity, &flyPoint, 0.0f);
         return;
-    case 3:
-        Activities_StartLadon171_v4(o->owner->activity, &t, 1.0f, 80.0f, 0);
+    case FLY_THROUGH:
+        Activities_StartLadon171_v4(act->owner->activity, &flyPoint, 1.0f, FAST, 0);
         return;
-    case 6:
-        Activities_StartLadon171_v4(o->owner->activity, &t, 1.0f, 80.0f, sda_m7708);
+    case FLY_THROUGH_LOOKING:
+        Activities_StartLadon171_v4(act->owner->activity, &flyPoint, 1.0f, FAST, sda_m7708);
         return;
-    case 7:
-        Activities_StartLadon171_v2(o->owner->activity, &t, 1.0f, 5.0f);
+    case FLY_THROUGH_LOOK_LATER:
+        Activities_StartLadon171_v2(act->owner->activity, &flyPoint, 1.0f, SLOW);
         return;
     }
-    o->state = sda_m6800->messageType;
-    switch (o->state) {
+    act->state = sda_m6800->messageType;
+    switch (act->state) {
+    /* 0: looking all the way, 1: looking on arrival */
     case 0:
     case 1: {
-        u32 c;
-        o->f68.b = take(sda_m6800, &o->currentNode);
-        if (o->f68.b) {
-            c = targetId(sda_m6800, o->currentNode);
-            if (c == 0) cpy(&va, &o->owner->v);
-            else cpy(&va, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
-            if (o->state != 0) Activities_StartLadon171_v3(o->owner->activity, &va, 1.0f, 80.0f, sda_m7708);
-            else Activities_StartLadon171_v1(o->owner->activity, &va, 1.0f, 80.0f, sda_m7708);
+        u32 target;
+        act->f68.b = TakeNode(sda_m6800, &act->currentNode);
+        if (act->f68.b) {
+            target = TargetOfNode(sda_m6800, act->currentNode);
+            if (target == 0) CopyV4(&goal01, &act->owner->v);
+            else CopyV4(&goal01, EntityManager_get_entity_mapped(D_8035b330, target)->pos());
+            if (act->state != 0) Activities_StartLadon171_v3(act->owner->activity, &goal01, 1.0f, FAST, sda_m7708);
+            else Activities_StartLadon171_v1(act->owner->activity, &goal01, 1.0f, FAST, sda_m7708);
         }
         break;
     }
-    case 2: {
-        u32 c;
-        o->f68.b = take(sda_m6800, &o->currentNode);
-        if (o->f68.b) {
-            c = targetId(sda_m6800, o->currentNode);
-            cpy(&vb, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
-            Activities_StartLadonFlapping(o->owner->activity, &vb, EntityManager_get_entity_mapped(D_8035b330, c)->speed());
+    case HOVER: {
+        u32 target;
+        act->f68.b = TakeNode(sda_m6800, &act->currentNode);
+        if (act->f68.b) {
+            target = TargetOfNode(sda_m6800, act->currentNode);
+            CopyV4(&goal2, EntityManager_get_entity_mapped(D_8035b330, target)->pos());
+            Activities_StartLadonFlapping(act->owner->activity, &goal2, EntityManager_get_entity_mapped(D_8035b330, target)->speed());
         }
         break;
     }
-    case 3:
-    case 6:
-    case 7: {
-        u32 c;
-        Character *e;
-        f32 k;
-        o->f68.b = take(sda_m6800, &o->currentNode);
-        c = targetId(sda_m6800, o->currentNode);
-        e = 0;
-        k = 80.0f;
-        if (o->state == 6 || o->state == 7) {
-            e = sda_m7708;
-            k = 5.0f;
+    /* on to the next marker; at the last one of a way he stops there */
+    case FLY_THROUGH:
+    case FLY_THROUGH_LOOKING:
+    case FLY_THROUGH_LOOK_LATER: {
+        u32 target;
+        Character *lookAt;
+        f32 speed;
+        act->f68.b = TakeNode(sda_m6800, &act->currentNode);
+        target = TargetOfNode(sda_m6800, act->currentNode);
+        lookAt = 0;
+        speed = FAST;
+        if (act->state == FLY_THROUGH_LOOKING || act->state == FLY_THROUGH_LOOK_LATER) {
+            lookAt = sda_m7708;
+            speed = SLOW;
         }
-        if (c != 0) {
-            u32 a;
-            cpy(&vc, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
-            a = o->currentNode;
-            step(sda_m6800, &a);
-            if (o->state != 7) {
-                if (a != 0) Activities_StartLadon171_v4(o->owner->activity, &vc, 1.0f, k, e);
-                else Activities_StartLadon171_v3(o->owner->activity, &vc, 1.0f, k, e);
+        if (target != 0) {
+            u32 nextNode;
+            CopyV4(&goal367, EntityManager_get_entity_mapped(D_8035b330, target)->pos());
+            nextNode = act->currentNode;
+            StepNode(sda_m6800, &nextNode);
+            if (act->state != FLY_THROUGH_LOOK_LATER) {
+                if (nextNode != 0) Activities_StartLadon171_v4(act->owner->activity, &goal367, 1.0f, speed, lookAt);
+                else Activities_StartLadon171_v3(act->owner->activity, &goal367, 1.0f, speed, lookAt);
             } else {
-                Activities_StartLadon171_v2(o->owner->activity, &vc, 1.0f, k);
+                Activities_StartLadon171_v2(act->owner->activity, &goal367, 1.0f, speed);
             }
         } else {
-            if (o->state != 7) Activities_StartLadon171_v3(o->owner->activity, o->owner->pos(), 1.0f, k, e);
-            else Activities_StartLadon171_v2(o->owner->activity, o->owner->pos(), 1.0f, k);
+            if (act->state != FLY_THROUGH_LOOK_LATER) Activities_StartLadon171_v3(act->owner->activity, act->owner->pos(), 1.0f, speed, lookAt);
+            else Activities_StartLadon171_v2(act->owner->activity, act->owner->pos(), 1.0f, speed);
         }
         break;
     }
-    case 5:
-        if (o->previousState != o->state) {
-            o->stepIndex = 1;
-            o->f68.b = take(sda_m6800, &o->currentNode);
+    /* along the markers without a stop; stepIndex goes 1, 3, 1, 3, so every marker is the goal twice; nothing here sets 2 */
+    case MOVE_ROUTE:
+        if (act->previousState != act->state) {
+            act->stepIndex = 1;
+            act->f68.b = TakeNode(sda_m6800, &act->currentNode);
         }
-        if (o->stepIndex == 1) {
-            u32 c = targetId(sda_m6800, o->currentNode);
-            cpy(&vd, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
-            EntityManager_get_entity_mapped(D_8035b330, c)->speed();
-            Activities_StartLadon171_v4(o->owner->activity, &vd, 1.0f, 80.0f, 0);
-            o->stepIndex = 3;
-        } else if (o->stepIndex == 2) {
-            u32 c = targetId(sda_m6800, o->currentNode);
-            Character *w = (Character *)EntityManager_get_entity_mapped(D_8035b330, c);
-            Activities_StartLadon171_v3(o->owner->activity, o->owner->pos(), 1.0f, 80.0f, w);
-            o->stepIndex = 3;
-        } else if (o->stepIndex == 3) {
-            u32 c;
-            o->previousNode = o->currentNode;
-            o->f68.b = step(sda_m6800, &o->currentNode);
-            c = targetId(sda_m6800, o->currentNode);
-            cpy(&ve, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
-            Activities_StartLadon171_v4(o->owner->activity, &ve, 1.0f, 80.0f, 0);
-            o->stepIndex = 1;
+        if (act->stepIndex == 1) {
+            u32 target = TargetOfNode(sda_m6800, act->currentNode);
+            CopyV4(&goal5, EntityManager_get_entity_mapped(D_8035b330, target)->pos());
+            EntityManager_get_entity_mapped(D_8035b330, target)->speed();
+            Activities_StartLadon171_v4(act->owner->activity, &goal5, 1.0f, FAST, 0);
+            act->stepIndex = 3;
+        } else if (act->stepIndex == 2) {
+            u32 target = TargetOfNode(sda_m6800, act->currentNode);
+            Character *lookAt = (Character *)EntityManager_get_entity_mapped(D_8035b330, target);
+            Activities_StartLadon171_v3(act->owner->activity, act->owner->pos(), 1.0f, FAST, lookAt);
+            act->stepIndex = 3;
+        } else if (act->stepIndex == 3) {
+            u32 target;
+            act->previousNode = act->currentNode;
+            act->f68.b = StepNode(sda_m6800, &act->currentNode);
+            target = TargetOfNode(sda_m6800, act->currentNode);
+            CopyV4(&goal5Next, EntityManager_get_entity_mapped(D_8035b330, target)->pos());
+            Activities_StartLadon171_v4(act->owner->activity, &goal5Next, 1.0f, FAST, 0);
+            act->stepIndex = 1;
         }
         break;
     }
-    o->previousState = o->state;
+    act->previousState = act->state;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
