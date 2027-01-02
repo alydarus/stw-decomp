@@ -697,7 +697,7 @@ addr,name,signature,cls
 800b7dc8,HullSet_FindContainingSkip8000,"u8 HullSet_FindContainingSkip8000(const HullSet *set, const Vec3 *p, HullHit *hit, f32 r)",clean
 800b80f4,HullSet_FindContainingWall,"u8 HullSet_FindContainingWall(const HullSet *set, const Vec3 *p, HullHit *hit, int list, f32 r)",clean
 800b84dc,HullSet_PushOut,"u8 HullSet_PushOut(const struct HullSet *set, const Vec3 *p, HullHit *hit, int list, Vec3 *out, float radius)",clean
-800b8704,DustEffects_Init,"void DustEffects_Init(O *o, u16 key, const Cfg *cfg)",clean
+800b8704,DustEffects_Init,"void DustEffects_Init(DustEffects *effects, u16 capacity, const SheetList *sheets)",clean
 800b9530,DustEffects_Free,void DustEffects_Free(O *o),clean
 800b99a8,FreeAll__10SpritePoolFv,void SpritePool::FreeAll(),clean
 800b9a3c,DustEffects_Update,"void DustEffects_Update(ItemList *o, u8 arg, f32 dt)",clean
@@ -799,7 +799,7 @@ addr,name,signature,cls
 800c3194,PowerGauge_dtor,"void *PowerGauge_dtor(void *arg0, s16 arg1)",clean
 800c31d0,PowerGauge_Init,"void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)",clean
 800c3a64,PowerGauge_InitIcon,"void PowerGauge_InitIcon(Widget *o, Hd **list, u32 idx, u32 k)",clean
-800c3b40,PowerGauge_Update,void PowerGauge::Update(u32 n),clean
+800c3b40,PowerGauge_Update,void PowerGauge::Update(u32 wanted),clean
 800c4ce8,RingTimer_ctor,void __ct__9RingTimerFv(RingTimer *bar),clean
 800c4cf4,RingTimer_dtor,"void *RingTimer_dtor(void *arg0, s16 arg1)",clean
 800c4d30,RingTimer_Init,"void RingTimer::Init(Pool *p, int idx, u32 n)",clean
@@ -819,7 +819,7 @@ addr,name,signature,cls
 800c6d2c,Radar_MarkSpeaker,"void Radar_MarkSpeaker(Slot *s, Unit *who)",clean
 800c6fdc,Radar_UnmarkSpeaker,"void Radar_UnmarkSpeaker(Bank *bk, Unit *who)",clean
 800c7188,Radar_RemoveEntry,"void Radar_RemoveEntry(Entry *list, int n)",clean
-800c723c,Radar_Init,"void Radar_Init(Q *q, Hd **p, int idx, u32 n)",clean
+800c723c,Radar_Init,"void Radar_Init(Radar *radar, SpriteBlockRef **pool, int block, u32 sprite)",clean
 800c7c9c,Radar_Update,void Radar::Update(),clean
 800c8e48,Radar_DrawModels,void Radar::DrawModels(),clean
 800c8edc,Radar_StartPulse,"void Radar_StartPulse(struct E *p, char *key)",clean

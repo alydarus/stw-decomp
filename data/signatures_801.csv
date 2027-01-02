@@ -360,7 +360,7 @@ addr,name,signature,cls
 8012c4a4,__ct__12RangedModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper,"RangedModule::RangedModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d)",clean
 8012c664,__dt__12RangedModuleFv,RangedModule::~RangedModule(),clean
 8012c6f4,RangedModule_update,void RangedModule_update(RangedModule *m),clean
-8012c770,RangedModule_read_notes,void RangedModule_read_notes(RangedModule *o),clean
+8012c770,RangedModule_read_notes,void RangedModule_read_notes(RangedModule *module),clean
 8012cac8,RangedModule_UpdateFire,void RangedModule_UpdateFire(RangedModule *m),clean
 8012cb54,RangedModule_reset,void RangedModule::reset(),clean
 8012cbbc,RangedModule_stop,void RangedModule::stop(),clean
@@ -374,7 +374,7 @@ addr,name,signature,cls
 8012d3b4,BlockModule_init,void BlockModule_init(O_8012d3b4 *o),clean
 8012d4a8,BlockModule_stop,void BlockModule_stop(CombatModule44 *m),clean
 8012d4b4,BlockModule_update,void BlockModule_update(O *o),clean
-8012d744,BlockModule_read_notes,void BlockModule_read_notes(BlockModule *o),clean
+8012d744,BlockModule_read_notes,void BlockModule_read_notes(BlockModule *module),clean
 8012db84,BlockModule_set_state,"void BlockModule_set_state(BlockModule *m, s32 mode)",clean
 8012dc28,BlockModule_choose_state,void BlockModule::choose_state(),clean
 8012dd2c,BlockModule_end_block,void end_block__11BlockModuleFv(O *o),clean
@@ -406,7 +406,7 @@ addr,name,signature,cls
 801304e8,DodgeModule_ctor,"DodgeModule::DodgeModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d)",clean
 801305ac,DodgeModule_stop,void DodgeModule_stop(CombatModule *m),clean
 801305b8,DodgeModule_update,void DodgeModule_update(DodgeModule *m),clean
-8013081c,DodgeModule_read_notes,void DodgeModule_read_notes(DodgeModule *o),clean
+8013081c,DodgeModule_read_notes,void DodgeModule_read_notes(DodgeModule *module),clean
 80130bd8,DodgeModule_choose_state,void DodgeModule_choose_state(CombatModule4e *m),clean
 80130c50,DodgeModule_on_attack,"void DodgeModule_on_attack(DodgeModule *c, Character *a, int how)",clean
 80130f50,DodgeModule_on_missile,"void DodgeModule_on_missile(O *o, void *dummy)",clean
@@ -431,7 +431,7 @@ addr,name,signature,cls
 80131fc8,IdleModule_choose_state,void IdleModule_choose_state(T *t),clean
 801324e8,IdleModule_reset,void IdleModule_reset(O *o),clean
 8013264c,IdleModule_stop,void IdleModule_stop(O *o),clean
-801327b0,IdleModule_read_notes,void IdleModule_read_notes(O *o),clean
+801327b0,IdleModule_read_notes,void IdleModule_read_notes(IdleModule *module),clean
 80132f84,IdleModule_interrupt,"void IdleModule_interrupt(O *o, u8 f)",clean
 80133144,IdleModule_act,void IdleModule_act(O *o),clean
 801334f0,IdleModule_start_taunt,void IdleModule_start_taunt(O *o),clean
@@ -440,7 +440,7 @@ addr,name,signature,cls
 80133ed8,ArchiIdleModule_reset,void ArchiIdleModule_reset(void),clean
 80133edc,ArchiIdleModule_act,void ArchiIdleModule_act(void),clean
 80133ee0,ArchiIdleModule_update,void ArchiIdleModule_update(CombatModule *m),clean
-80133f44,ArchiIdleModule_read_notes,void ArchiIdleModule_read_notes(Module *module),clean
+80133f44,ArchiIdleModule_read_notes,void ArchiIdleModule_read_notes(CombatModule *module),clean
 801343a0,ArchiIdleModule_late_update,void ArchiIdleModule_late_update(void),clean
 801343a4,ArchiIdleModule_stop,void ArchiIdleModule_stop(void),clean
 801343a8,IdleModule_reset_handler,void IdleModule_reset_handler(void *o),clean
@@ -461,7 +461,7 @@ addr,name,signature,cls
 801348c0,CombatManagers_UpdateSteering,void CombatManagers_UpdateSteering(CombatManager **p),clean
 80134900,CombatManager_update_steering,void CombatManager_update_steering(CombatManager *arg0),clean
 80134924,SteeringHelper_update,void SteeringHelper_update(Steering *o),clean
-80134b18,SteeringHelper_read_notes,void SteeringHelper_read_notes(O80134b18 *o),clean
+80134b18,SteeringHelper_read_notes,void SteeringHelper_read_notes(SteeringHelper *steering),clean
 80134e9c,SteeringHelper_look_at,"void SteeringHelper_look_at(SteeringHelper *s, void *v, f32 f)",clean
 80134ec8,SteeringHelper_attack_obstacle,u8 SteeringHelper_attack_obstacle(O *o),clean
 80135100,SteeringHelper_move,void SteeringHelper_move(SteeringHelper *steering),clean
@@ -479,7 +479,7 @@ addr,name,signature,cls
 801369f0,TacticalModule_late_update,void TacticalModule_late_update(void),clean
 801369f4,TacticalModule_OnBattleModeChanged,void OnBattleModeChanged__14TacticalModuleFv(TacticalModule *m),clean
 80136a54,TacticalModule_update,void TacticalModule_update(TacticalModule *m),clean
-80136abc,TacticalModule_read_notes,void TacticalModule_read_notes(TacticalModule *b),clean
+80136abc,TacticalModule_read_notes,void TacticalModule_read_notes(TacticalModule *module),clean
 80137370,TacticalModule_AfterUpdate_stub,void TacticalModule_AfterUpdate_stub(void *unused),clean
 80137374,TacticalModule_clear_place,void TacticalModule_clear_place(TacticalModule *m),clean
 801373d4,TacticalModule_stop,void TacticalModule_stop(void *m),clean
@@ -511,7 +511,7 @@ addr,name,signature,cls
 8013a114,BeowulfTacticalModule_ctor,"BeowulfTacticalModule::BeowulfTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d)",clean
 8013a3d4,BeowulfTacticalModule_stop,void BeowulfTacticalModule_stop(O *o),clean
 8013a504,BeowulfTacticalModule_update,void BeowulfTacticalModule_update(BeowulfTacticalModule *b),clean
-8013a940,BeowulfTacticalModule_read_notes,void BeowulfTacticalModule_read_notes(O *o),clean
+8013a940,BeowulfTacticalModule_read_notes,void BeowulfTacticalModule_read_notes(BeowulfTacticalModule *module),clean
 8013ac98,BeowulfTacticalModule_late_update,void BeowulfTacticalModule_late_update(void),clean
 8013ac9c,BeowulfTacticalModule_reset,void BeowulfTacticalModule_reset(TacticalModule *m),clean
 8013ad08,BeowulfTacticalModule_act,void BeowulfTacticalModule_act(BeowulfTacticalModule *module),clean
@@ -528,7 +528,7 @@ addr,name,signature,cls
 8013c854,GoalTacticalModule_init,void GoalTacticalModule_init(GoalTacticalModule *m),clean
 8013c884,GoalTacticalModule_stop,void GoalTacticalModule_stop(TacticalModule *m),clean
 8013c8f0,GoalTacticalModule_update,void GoalTacticalModule::update(),clean
-8013caa8,GoalTacticalModule_read_notes,void GoalTacticalModule_read_notes(GoalTacticalModule *o),clean
+8013caa8,GoalTacticalModule_read_notes,void GoalTacticalModule_read_notes(GoalTacticalModule *module),clean
 8013cda0,GoalTacticalModule_late_update,void GoalTacticalModule_late_update(void),clean
 8013cda4,GoalTacticalModule_reset,void GoalTacticalModule_reset(TacticalModule *m),clean
 8013ce10,GoalTacticalModule_act,void GoalTacticalModule_act(GoalTacticalModule *module),clean
@@ -564,7 +564,7 @@ addr,name,signature,cls
 8013ee14,PositionalModule_choose_state,void PositionalModule_choose_state(P *p),clean
 8013f0a4,ring_cancel_post_2000_b,void ring_cancel_post_2000_b(Module *p),clean
 8013f270,PositionalModule_update,void PositionalModule_update(T *t),clean
-8013f990,PositionalModule_read_notes,void PositionalModule_read_notes(Module *m),clean
+8013f990,PositionalModule_read_notes,void PositionalModule_read_notes(Module *module),clean
 80140970,PositionalModule_set_target,"void PositionalModule_set_target(PositionalModule *m, Character *c)",clean
 801409d8,PositionalModule_clear_melee_flag,void PositionalModule_clear_melee_flag(Module *host),clean
 80140b84,PositionalModule_choose_flanking,void PositionalModule_choose_flanking(PositionalModule *o),clean

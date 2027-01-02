@@ -350,7 +350,7 @@ addr,name,signature,cls
 80218044,PriestessesAttacking_Free,void PriestessesAttacking_Free(S80218044 *arg0),clean
 802180c0,PriestessesAttacking_Reset,void PriestessesAttacking_Reset(PtrPool *p),clean
 802180e0,PriestessAttack_Start,"void PriestessAttack_Start(PriestessAttack *o, V3 *pos)",clean
-80218444,PriestessAttack_Update,"void PriestessAttack_Update(PriestessAttack *o, u8 flag, float dt)",clean
+80218444,PriestessAttack_Update,"void PriestessAttack_Update(PriestessAttack *effect, u8 full_step, float dt)",clean
 802194d8,PriestessesAttacking_Init,void PriestessesAttacking::Init(int n),clean
 80219760,PriestessesAttacking_Update,"void PriestessesAttacking_Update(S80219760 *p, int r4, f32 f1)",clean
 802197cc,PriestessesAttacking_Start,"s32 PriestessesAttacking_Start(PtrPool *pool, void *arg1)",clean
@@ -1311,7 +1311,7 @@ addr,name,signature,cls
 80248db0,HydraGib_dtor,"void *__dt__8HydraGibFv(void *arg0, s16 arg1)",clean
 80248dec,HydraGibPiece_dtor,HydraGibPiece::~HydraGibPiece(),clean
 80248e58,HydraGib_ctor,void __ct__8HydraGibFv(HydraGib *self),clean
-80248e64,GassedParticle_RandomSettings,"s16 GassedParticle_RandomSettings(const Fx &a, const Fx &b, Fx &o)",clean
+80248e64,GassedParticle_RandomSettings,"s16 GassedParticle_RandomSettings(const GassedSettings &low, const GassedSettings &high, GassedSettings &out)",clean
 802492a8,GassedParticle_Update,"bool GassedParticle_Update(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)",clean
 802495e8,GassedParticle_Start,"void GassedParticle_Start(Em *e, const V3 *p)",clean
 80249678,GassedPool_StopAll,void GassedPool_StopAll(O *o),clean
@@ -1350,7 +1350,7 @@ addr,name,signature,cls
 8024b1b0,SejanusSpecialModule_fire,void SejanusSpecialModule_fire(O *o),clean
 8024b3bc,SejanusSpecialModule_act,void SejanusSpecialModule_act(Ai *ai),clean
 8024b6c0,SejanusSpecialModule_update,void SejanusSpecialModule_update(O *o),clean
-8024b864,SejanusSpecialModule_read_notes,void SejanusSpecialModule_read_notes(O *o),clean
+8024b864,SejanusSpecialModule_read_notes,void SejanusSpecialModule_read_notes(SejanusSpecialModule *module),clean
 8024bbb4,SejanusSpecialModule_late_update,void SejanusSpecialModule_late_update(Ctl *o),clean
 8024bf1c,SejanusSpecialModule_stop,void SejanusSpecialModule_stop(O *o),clean
 8024c010,SejanusSpecialModule_on_mode_changed,void OnBattleModeChanged__20SejanusSpecialModuleFv(O *o),clean
@@ -1552,7 +1552,7 @@ addr,name,signature,cls
 8025accc,Actc6_SpawnClones_AnimEnded,void AnimEnded__17Actc6_SpawnClonesFv(ActivityData *activity),clean
 8025adfc,Actc7_AresPowerJump_ctor,"Actc7_AresPowerJump::Actc7_AresPowerJump(Character *o, const V4 *p)",clean
 8025afa0,Actc7_AresPowerJump_dtor,Actc7_AresPowerJump::~Actc7_AresPowerJump(),clean
-8025b008,Actc7_AresPowerJump_Update,void Update__19Actc7_AresPowerJumpFv(Actc7_AresPowerJump *s),clean
+8025b008,Actc7_AresPowerJump_Update,void Update__19Actc7_AresPowerJumpFv(Actc7_AresPowerJump *jump),clean
 8025b8e4,Actc7_AresPowerJump_AnimEnded,void AnimEnded__19Actc7_AresPowerJumpFv(A1 *a),clean
 8025ba00,Actc8_FireTrail_ctor,"Actc8_FireTrail *Actc8_FireTrail_ctor(Actc8_FireTrail *o, Character *p, Character *q)",clean
 8025bc60,Actc8_FireTrail_dtor,Actc8_FireTrail::~Actc8_FireTrail(),clean
@@ -1594,7 +1594,7 @@ addr,name,signature,cls
 8025fad0,AresSpecialModule_pick_attack_phase3,void AresSpecialModule_pick_attack_phase3(AresSpecialModule *t),clean
 8025fb80,AresSpecialModule_pick_attack_phase4,void AresSpecialModule_pick_attack_phase4(AresSpecialModule *t),clean
 8025fc38,AresSpecialModule_get_fighter_limit,s32 AresSpecialModule_get_fighter_limit(AresSpecialModule *module),clean
-8025fd10,AresSpecialModule_read_notes,void AresSpecialModule_read_notes(AresSpecialModule *o),clean
+8025fd10,AresSpecialModule_read_notes,void AresSpecialModule_read_notes(AresSpecialModule *module),clean
 802600b4,AresSpecialModule_late_update,void AresSpecialModule_late_update(AresSpecialModule *t),clean
 80260330,AresSpecialModule_stop,void AresSpecialModule_stop(AresSpecialModule *t),clean
 8026039c,AresSpecialModule_reset_handler,void AresSpecialModule_reset_handler(void *arg0),clean

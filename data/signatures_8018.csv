@@ -11,7 +11,7 @@ addr,name,signature,cls
 80181208,SoundGrid_MergeArea,"void SoundGrid_MergeArea(struct GridCell *a, int i, struct GridCell *s, struct B *b)",clean
 80181454,SoundGrid_Init,"void SoundGrid_Init(SoundGrid *o, unsigned w, unsigned h)",clean
 8018157c,SoundGrid_Reset,void SoundGrid_Reset(SoundGrid *m),clean
-80181718,SoundGrid_Update,"void SoundGrid_Update(W *w, f32 *pos)",clean
+80181718,SoundGrid_Update,"void SoundGrid_Update(SoundGrid *grid, f32 *pos)",clean
 80182e70,__dt__4NameFv,Name::~Name(),clean
 80182ed8,SoundSystem_LoadMiscSettings,void SoundSystem_LoadMiscSettings(void),clean
 80183708,SoundInstanceList_Add,"void SoundInstanceList_Add(void *a, int b)",clean
@@ -374,7 +374,7 @@ addr,name,signature,cls
 801a00f8,FireballEffect_GetPosition,V4 FireballEffect_GetPosition(O801a00f8 *o),clean
 801a0158,FireballPool_StopElement,"void FireballPool_StopElement(O *o, int idx)",clean
 801a02d0,FireballEffect_ReleaseSprites,void FireballEffect_ReleaseSprites(Set *o),clean
-801a03c8,FireballEffect_UpdateFire,int FireballEffect_UpdateFire(O *o),clean
+801a03c8,FireballEffect_UpdateFire,int FireballEffect_UpdateFire(FireballEffect *effect),clean
 801a0c4c,FireballEffect_UpdateSmoke,bool FireballEffect_UpdateSmoke(O *o),clean
 801a1548,FireballEffect_ctor,FireballEffect *FireballEffect_ctor(FireballEffect *self),clean
 801a15e0,FireballSmokeSprite_dtor,"void *FireballSmokeSprite_dtor(void *arg0, s16 arg1)",clean
@@ -714,7 +714,7 @@ addr,name,signature,cls
 801c09b8,Bloodgush_queue_sprites,void Bloodgush_queue_sprites(Item *item),clean
 801c0a20,Bloodgush_start,"void Bloodgush_start(Item *item, const Params *params, void *config)",clean
 801c0b4c,BloodgushEffect_remove_item,"void BloodgushEffect_remove_item(O *o, int idx)",clean
-801c0bc8,Bloodgush_update,"int Bloodgush_update(O *o, u8 flag, float dt)",clean
+801c0bc8,Bloodgush_update,"int Bloodgush_update(Bloodgush *gush, u8 full_step, float dt)",clean
 801c1acc,Bloodgush_GetSizeStep,"int Bloodgush_GetSizeStep(Particle *particle, s16 lifetime)",clean
 801c1b38,Bloodgush_GetAlphaStep,s8 Bloodgush_GetAlphaStep(Particle *particle),clean
 801c1b88,Bloodgush_touches_point,"u8 Bloodgush_touches_point(O *o, V3 *p, float radius)",clean
@@ -1171,7 +1171,7 @@ addr,name,signature,cls
 801e03c4,CrassusTacticalModule_dtor,CrassusTacticalModule::~CrassusTacticalModule(),clean
 801e0448,CrassusTacticalModule_stop,void CrassusTacticalModule_stop(void *t),clean
 801e0480,CrassusTacticalModule_update,void CrassusTacticalModule_update(CrassusTacticalModule *m),clean
-801e0da8,CrassusTacticalModule_read_notes,void CrassusTacticalModule_read_notes(CrassusTacticalModule *m),clean
+801e0da8,CrassusTacticalModule_read_notes,void CrassusTacticalModule_read_notes(CrassusTacticalModule *module),clean
 801e1128,CrassusTacticalModule_set_blast_goal,"void CrassusTacticalModule_set_blast_goal(CrassusTacticalModule *module, BlastEntity *blast)",clean
 801e1190,CrassusTacticalModule_on_blast,"void CrassusTacticalModule_on_blast(CrassusTacticalModule *m, BlastEntity *blast)",clean
 801e144c,CrassusTacticalModule_late_update,void CrassusTacticalModule_late_update(void),clean
@@ -1187,7 +1187,7 @@ addr,name,signature,cls
 801e1c5c,InfernusMeleeModule_update,void InfernusMeleeModule_update(InfernusMeleeModule *m),clean
 801e2098,InfernusMeleeModule_act,void InfernusMeleeModule_act(InfernusMeleeModule *m),clean
 801e2230,InfernusMeleeModule_set_state,"void InfernusMeleeModule_set_state(InfernusMeleeModule *m, int state)",clean
-801e22b8,InfernusMeleeModule_read_notes,void InfernusMeleeModule_read_notes(InfernusMeleeModule *m),clean
+801e22b8,InfernusMeleeModule_read_notes,void InfernusMeleeModule_read_notes(InfernusMeleeModule *module),clean
 801e2698,SapperSpecialModule_ctor,"SapperSpecialModule::SapperSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d)",clean
 801e276c,RangeTask_dtor,RangeTask::~RangeTask(),clean
 801e27c0,SapperSpecialModule_reset,void SapperSpecialModule_reset(void),clean
@@ -1230,7 +1230,7 @@ addr,name,signature,cls
 801e3d68,PowerTacticalModule_init,void PowerTacticalModule_init(PowerTacticalModule *module),clean
 801e3dd4,PowerTacticalModule_stop,void PowerTacticalModule_stop(void *m),clean
 801e3df4,PowerTacticalModule_update,void PowerTacticalModule_update(PowerTacticalModule *m),clean
-801e3e8c,PowerTacticalModule_read_notes,void PowerTacticalModule_read_notes(PowerTacticalModule *m),clean
+801e3e8c,PowerTacticalModule_read_notes,void PowerTacticalModule_read_notes(PowerTacticalModule *module),clean
 801e4254,PowerTacticalModule_is_order_ready,bool IsOrderReady__19PowerTacticalModuleFv(PowerTacticalModule *m),clean
 801e42e0,PowerTacticalModule_late_update,void PowerTacticalModule_late_update(void),clean
 801e4300,PowerTacticalModule_reset,void PowerTacticalModule_reset(void *m),clean
@@ -1243,7 +1243,7 @@ addr,name,signature,cls
 801e47a0,PowerSpecialModule_stop,void PowerSpecialModule_stop(void),clean
 801e47bc,PowerSpecialModule_act,void PowerSpecialModule_act(PowerSpecialModule *m),clean
 801e4a54,PowerSpecialModule_update,void PowerSpecialModule_update(PowerSpecialModule *m),clean
-801e50b0,PowerSpecialModule_read_notes,void PowerSpecialModule_read_notes(PowerSpecialModule *m),clean
+801e50b0,PowerSpecialModule_read_notes,void PowerSpecialModule_read_notes(PowerSpecialModule *module),clean
 801e5370,HeroBlockModule_stop_handler,void HeroBlockModule_stop_handler(void *m),clean
 801e5390,HeroBlockModule_update_handler,void HeroBlockModule_update_handler(void *o),clean
 801e53b0,HeroBlockModule_act_handler,void HeroBlockModule_act_handler(void *block),clean
@@ -1275,7 +1275,7 @@ addr,name,signature,cls
 801e6eec,PriestessModule_update,void PriestessModule_update(PriestessIdleModule *m),clean
 801e7098,PriestessModule_late_update,void PriestessModule_late_update(PriestessIdleModule *m),clean
 801e72cc,PriestessModule_update_priority,void PriestessModule_update_priority(PriestessIdleModule *module),clean
-801e72d8,PriestessModule_read_notes,void PriestessModule_read_notes(PriestessIdleModule *m),clean
+801e72d8,PriestessModule_read_notes,void PriestessModule_read_notes(PriestessIdleModule *module),clean
 801e7668,PriestessModule_reset_handler,void PriestessModule_reset_handler(void *t),clean
 801e7688,PriestessModule_stop_handler,void PriestessModule_stop_handler(void *t),clean
 801e76a8,PriestessModule_act_handler,void PriestessModule_act_handler(void *h),clean
