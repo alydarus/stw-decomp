@@ -1,5 +1,8 @@
-/* CharacterMesh_DrawBlended @ 8020a18c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3-astra) */
-/* Draw skinned triangle strips. GC 8020a2b0..8020a330 sets direct position/normal and indexed UV.
+/* CharacterMesh_DrawBlended @ 8020a18c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3-astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Draws the skin over the joints, whose vertices hang on two bones (8020c844 loads it): works out every vertex here and sends it straight to the
+   graphics chip. With the weight 255 a vertex follows bone0 alone. Otherwise both bones turn it, each by its share, but only the place of bone0
+   is added (M33 has no translation), as in the DOL at 8020a654.
+   GC 8020a2b0..8020a330 sets direct position/normal and indexed UV.
    GC 8020a3ac..8020a410 and 8020a8d4..8020a910 walk groups, strip lengths and eight-byte vertices.
    The four slots follow the array spacing. As at 8020a3d0..8020a3e0, strip lengths must be positive.
    settex and loadmtx follow the 8020a9b8 context. GC 8020a34c..8020a380 fills ten matrix slots.
@@ -82,18 +85,18 @@ inline M33::M33(const M44 &t) {
 }
 
 static inline M44 &MatrixAt(M44 *m, int i) { return m[i]; }
-struct S3 { s16 x, y, z; };
-struct Vtx { u16 pos; u8 m0, m1; u8 w; u8 nrm; u16 uv; };
+struct Position { s16 x, y, z; };
+struct BlendVertex { u16 position; u8 bone0, bone1; u8 weight; u8 normal; u16 texCoord; };
 
 struct Mesh {
     u8 p0[0x16c];
     u16 groupCount;
     u8 p16e[2];
-    S3 *positions;
+    Position *positions;
     u8 p174[4];
     void *texCoords;
     u8 p17c[0x18c - 0x17c];
-    Vtx *vertices[4];
+    BlendVertex *vertices[4];
     u16 stripCounts[4];
     u16 *stripLengths[4];
 };
@@ -104,7 +107,7 @@ typedef union { u16 u16; f32 f32; } WG;
 struct RenderState;
 extern "C" {
 extern Mtx34 D_803848a8;
-extern V3 D_80338aa0[];
+extern V3 D_80338aa0[];         /* the 252 directions a normal can have */
 extern int sda_m744c;
 extern RenderState *sda_m743c;
 void RenderState_apply(RenderState *);
@@ -122,87 +125,92 @@ void GXLoadNrmMtxImm(Mtx34, u32);
 void GXBegin(int, int, u16);
 }
 
-static inline void settex(int t) {
-    if (sda_m744c != t) {
+static inline void settex(int mode) {
+    if (sda_m744c != mode) {
         if (sda_m744c) {
             RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
-        if (t) {
-            RenderState_SetTextureStages(t);
-            sda_m744c = t;
+        if (mode) {
+            RenderState_SetTextureStages(mode);
+            sda_m744c = mode;
         }
     }
 }
 
-static inline void loadmtx(Mtx34 m, int n) {
-    Mtx34 t;
-    PSMTXConcat(D_803848a8, m, t);
-    GXLoadPosMtxImm(t, n);
-    GXLoadNrmMtxImm(t, n);
+static inline void loadmtx(Mtx34 matrix, int slot) {
+    Mtx34 toCamera;
+    PSMTXConcat(D_803848a8, matrix, toCamera);
+    GXLoadPosMtxImm(toCamera, slot);
+    GXLoadNrmMtxImm(toCamera, slot);
 }
 
-extern "C" void CharacterMesh_DrawBlended(Mesh *o, M44 *__restrict src, u8 tex) {
-    Mtx34 id;
-    Vtx *end;
-    void *uv;
+/* GXAttr, GXAttrType and GXPrimitive of the SDK */
+enum { GX_VA_POS = 9, GX_VA_NRM = 10, GX_VA_TEX0 = 13, GX_DIRECT = 1, GX_INDEX16 = 3, GX_TRIANGLESTRIP = 0x98 };
+#define POSITION_UNIT 0.0009765625f     /* 1 / 1024 */
+#define BYTE_UNIT 0.003921569f          /* 1 / 255 */
+extern "C" void CharacterMesh_DrawBlended(Mesh *mesh, M44 *__restrict bones, u8 textured) {
+    Mtx34 identity;
+    BlendVertex *end;
+    void *texCoords;
     RenderState_apply(sda_m743c);
-    if (tex) settex(0xf);
+    if (textured) settex(0xf);
     else settex(0x10);
     HwLights_LoadSelected();
-    uv = o->texCoords;
+    texCoords = mesh->texCoords;
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxDesc(10, 1);
-    GXSetVtxAttrFmt(0, 10, 0, 4, 0);
-    GXSetVtxDesc(13, 3);
-    GXSetVtxAttrFmt(0, 13, 1, 3, 0);
-    GXSetArray(13, uv, 4);
-    PSMTXIdentity(id);
-    for (int k = 0; k < 10; k++) {
-        loadmtx(id, k * 3);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(0, GX_VA_POS, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_NRM, GX_DIRECT);
+    GXSetVtxAttrFmt(0, GX_VA_NRM, 0, 4, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX16);
+    GXSetVtxAttrFmt(0, GX_VA_TEX0, 1, 3, 0);
+    GXSetArray(GX_VA_TEX0, texCoords, 4);
+    /* the vertices are in the world already, so all ten matrices of the chip only lead to the camera */
+    PSMTXIdentity(identity);
+    for (int slot = 0; slot < 10; slot++) {
+        loadmtx(identity, slot * 3);
     }
-    int i;
-    for (i = 0; i < o->groupCount; i++) {
-        Vtx *v = o->vertices[i];
-        int j;
-        for (j = 0; j < o->stripCounts[i]; j++) {
-            u16 n = o->stripLengths[i][j];
-            end = v + n;
-            GXBegin(0x98, 0, n);
+    int group;
+    for (group = 0; group < mesh->groupCount; group++) {
+        BlendVertex *vertex = mesh->vertices[group];
+        int strip;
+        for (strip = 0; strip < mesh->stripCounts[group]; strip++) {
+            u16 length = mesh->stripLengths[group][strip];
+            end = vertex + length;
+            GXBegin(GX_TRIANGLESTRIP, 0, length);
             do {
-                M44 &a = MatrixAt(src, v->m0);
-                M44 &b = MatrixAt(src, v->m1);
-                S3 *s = &o->positions[v->pos];
-                V4 p(s->x * 0.0009765625f, s->y * 0.0009765625f, s->z * 0.0009765625f);
-                V3 *d = &D_80338aa0[v->nrm];
-                V4 q(d->x, d->y, d->z);
-                V4 pos, nrm;
-                if (v->w == 0xff) {
-                    pos.x = a(0, 3) + a.DotRow(0, p);
-                    pos.y = a(1, 3) + a.DotRow(1, p);
-                    pos.z = a(2, 3) + a.DotRow(2, p);
-                    nrm = V4(a.DotRow(0, q), a.DotRow(1, q), a.DotRow(2, q));
+                M44 &matrix0 = MatrixAt(bones, vertex->bone0);
+                M44 &matrix1 = MatrixAt(bones, vertex->bone1);
+                Position *packed = &mesh->positions[vertex->position];
+                V4 position(packed->x * POSITION_UNIT, packed->y * POSITION_UNIT, packed->z * POSITION_UNIT);
+                V3 *direction = &D_80338aa0[vertex->normal];
+                V4 normal(direction->x, direction->y, direction->z);
+                V4 placed, turned;
+                if (vertex->weight == 0xff) {
+                    placed.x = matrix0(0, 3) + matrix0.DotRow(0, position);
+                    placed.y = matrix0(1, 3) + matrix0.DotRow(1, position);
+                    placed.z = matrix0(2, 3) + matrix0.DotRow(2, position);
+                    turned = V4(matrix0.DotRow(0, normal), matrix0.DotRow(1, normal), matrix0.DotRow(2, normal));
                 } else {
-                    f32 w0 = 0.003921569f * v->w;
-                    f32 w1 = 0.003921569f * (0xff - v->w);
-                    V4 p0 = p * w0;
-                    V4 p1 = p * w1;
-                    V4 q0 = q * w0;
-                    V4 q1 = q * w1;
-                    pos = a * p0 + M33(b) * p1;
-                    nrm = (M33(a) * q0 + M33(b) * q1).Unit();
+                    f32 weight0 = BYTE_UNIT * vertex->weight;
+                    f32 weight1 = BYTE_UNIT * (0xff - vertex->weight);
+                    V4 position0 = position * weight0;
+                    V4 position1 = position * weight1;
+                    V4 normal0 = normal * weight0;
+                    V4 normal1 = normal * weight1;
+                    placed = matrix0 * position0 + M33(matrix1) * position1;
+                    turned = (M33(matrix0) * normal0 + M33(matrix1) * normal1).Unit();
                 }
-                FIFO.f32 = pos.x;
-                FIFO.f32 = pos.y;
-                FIFO.f32 = pos.z;
-                FIFO.f32 = nrm.x;
-                FIFO.f32 = nrm.y;
-                FIFO.f32 = nrm.z;
-                FIFO.u16 = v->uv;
-                v++;
-            } while (v != end);
+                FIFO.f32 = placed.x;
+                FIFO.f32 = placed.y;
+                FIFO.f32 = placed.z;
+                FIFO.f32 = turned.x;
+                FIFO.f32 = turned.y;
+                FIFO.f32 = turned.z;
+                FIFO.u16 = vertex->texCoord;
+                vertex++;
+            } while (vertex != end);
         }
     }
 }
