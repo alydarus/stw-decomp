@@ -1,4 +1,4 @@
-/* AnimDb_Load @ 8003cc60  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* AnimDb_Load @ 8003cc60  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* AnimDb: the file name "anim_db.cpp" of this unit (allocation at line 0x1ba) and sda_m7790, its table of
    animations and reference counts (set up by 8003f8ec). Load: reads DATA/ANIMS/<name>.ANM into the table. */
 //CPP
@@ -44,15 +44,15 @@ struct PackedFile : FileBase {
     virtual u8 IsOpen();
     virtual void v4();
     virtual void ReadRaw(void *d, u32 n);
-    void Read(void *d, u32 n) {
-        if (cur + n >= end) {
-            u32 k = end - cur;
-            CopyBytes(d, cur, k);
-            cur += k;
-            if (n != k) ReadRaw((char *)d + k, n - k);
+    void Read(void *to, u32 size) {
+        if (cur + size >= end) {
+            u32 available = end - cur;
+            CopyBytes(to, cur, available);
+            cur += available;
+            if (size != available) ReadRaw((char *)to + available, size - available);
         } else {
-            CopyBytes(d, cur, n);
-            cur += n;
+            CopyBytes(to, cur, size);
+            cur += size;
         }
     }
 };
@@ -85,7 +85,7 @@ struct Vec3 : V3 {
 /* bone key (constructor 8003f81c) */
 struct Quat { u32 x, y, z, w; Quat(); };
 /* one record of the root track as stored in the file (big-endian) */
-struct Rec { V3 p; f32 w; };
+struct RootRecord { V3 position; f32 w; };
 struct Anim {
     Quat *keys;
     Vec3 *root;
@@ -106,14 +106,14 @@ struct Anim {
         x20.z = 0.0f;
     }
 };
-struct Db { Anim **anims; u8 *refs; };
+struct AnimTable { Anim **anims; u8 *refs; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 extern "C" {
 void Memory_Free(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 char *strstr(const char *, const char *);
-void PackedFile_ReadRootKey(PackedFile *, Rec *);
+void PackedFile_ReadRootKey(PackedFile *, RootRecord *);
 int Aram_Store(void *, u32);
 void AnimMeta_parse_pickup_throw(Anim *, char *, int);
 void AnimMeta_parse_impact_time(Anim *, char *, int);
@@ -1668,125 +1668,133 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 /* open a file by its narrow path; the engine's Open takes the wide-string object's data */
-static inline u8 OpenFile(PackedFile *f, const char *path) {
-    WStr s;
-    __ct__10UNI_STRINGFPCc(&s, path);
-    f->Open(c_str__10UNI_STRINGFv(&s), 0);
-    __dt__10UNI_STRINGFv(&s, -1);
-    return f->IsOpen();
+static inline u8 OpenFile(PackedFile *file, const char *path) {
+    WStr wide;
+    __ct__10UNI_STRINGFPCc(&wide, path);
+    file->Open(c_str__10UNI_STRINGFv(&wide), 0);
+    __dt__10UNI_STRINGFv(&wide, -1);
+    return file->IsOpen();
 }
 static inline u32 Swap(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
 static inline void SwapIn(u32 *p) { *p = (*p >> 24) | ((*p >> 8) & 0xff00) | ((*p << 8) & 0xff0000) | (*p << 24); }
-static inline u32 Read32(PackedFile *f) {
-    u32 v;
-    f->Read(&v, 4);
-    return v;
+static inline u32 Read32(PackedFile *file) {
+    u32 value;
+    file->Read(&value, 4);
+    return value;
 }
 /* horizontal length of a vector */
 static inline f32 LengthXZ(const V3 &v) { return My_sqrtf(v.x * v.x + v.z * v.z); }
 /* file header: version (unused), bone count, frame count, then the returned flags word; all big-endian-swapped by the caller */
-static inline u32 ReadHeader(PackedFile *f, u32 *nb, u32 *nf) {
-    u32 fl;
-    PackedFile *p;
-    Read32(f);
-    *nb = Read32(f);
-    *nf = Read32(f);
-    p = f;
-    p->Read(&fl, 4);
-    return fl;
+static inline u32 ReadHeader(PackedFile *file, u32 *bones, u32 *frames) {
+    u32 flags;
+    PackedFile *sameFile;
+    Read32(file);
+    *bones = Read32(file);
+    *frames = Read32(file);
+    sameFile = file;
+    sameFile->Read(&flags, 4);
+    return flags;
 }
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_803147e0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new[](size_t s) { return Memory_Alloc(s, D_803147e0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
-    if (db->refs[idx] == 0) {
-        Anim *a = new Anim;
-        if (idx >= 0x5c7 && idx <= 0x5ca) {
-            /* procedural animations: fixed-size buffers, no file */
-            a->root = new Vec3[0x78];
-            a->keys = new Quat[0x1068];
-            db->anims[idx] = a;
-            db->refs[idx]++;
-            return db->anims[idx];
+/* four places for clips that are streamed from the disc (ANIM_NON_STANDARD_STREAM_1 .. 4, filled by 801da984) */
+enum { FIRST_STREAMED = 1479, LAST_STREAMED = 1482, STREAMED_FRAMES = 120, STREAMED_KEYS = 4200 };
+/* One animation for one more user. The first time it is read from DATA\ANIMS\<name>.ANM: the head, the way of the root, the keys of all
+   bones (two frames stay here, all of them go to the sound memory, 800ab8c8) and the text with its extra data.
+   characterType: for clips marked SCALED. The clip is shared, so the type that loads it first decides the scale. */
+extern "C" Anim *AnimDb_Load(AnimTable *table, short index, int characterType) {
+    if (table->refs[index] == 0) {
+        Anim *anim = new Anim;
+        if (index >= FIRST_STREAMED && index <= LAST_STREAMED) {
+            /* no file: room for 120 frames of 35 bones */
+            anim->root = new Vec3[STREAMED_FRAMES];
+            anim->keys = new Quat[STREAMED_KEYS];
+            table->anims[index] = anim;
+            table->refs[index]++;
+            return table->anims[index];
         }
         {
-            Rec r;
+            RootRecord record;
             char path[260];
-            u32 frames, bones, n;
+            u32 frames, bones, textSize;
             strcpy(path, "DATA\\ANIMS\\");
-            strcat(path, sda_m7788[idx]);
+            strcat(path, sda_m7788[index]);
             strcat(path, ".ANM");
             PackedFile file;
             if (!OpenFile(&file, path)) return 0;
-            u32 nb, nf, fl;
-            fl = ReadHeader(&file, &nb, &nf);
-            frames = Swap(nf);
-            a->loop = Swap(fl) & 1;
-            a->frames = frames;
-            bones = Swap(nb);
-            a->root = new Vec3[a->frames * a->loop];
-            a->travel.x = 0.0f;
-            a->travel.y = 0.0f;
-            a->travel.z = 0.0f;
+            u32 bonesInFile, framesInFile, flagsInFile;
+            flagsInFile = ReadHeader(&file, &bonesInFile, &framesInFile);
+            frames = Swap(framesInFile);
+            anim->loop = Swap(flagsInFile) & 1;
+            anim->frames = frames;
+            bones = Swap(bonesInFile);
+            /* the way of the root, one step for each frame; the first one does not count for the distance */
+            anim->root = new Vec3[anim->frames * anim->loop];
+            anim->travel.x = 0.0f;
+            anim->travel.y = 0.0f;
+            anim->travel.z = 0.0f;
             {
                 u32 i;
                 for (i = 0; i < frames; i++) {
-                    PackedFile_ReadRootKey(&file, &r);
-                    SwapIn((u32 *)&r.p.x);
-                    SwapIn((u32 *)&r.p.y);
-                    SwapIn((u32 *)&r.p.z);
-                    SwapIn((u32 *)&r.w);
-                    a->root[i].Set(r.p.x, r.p.y, r.p.z);
-                    a->travel += a->root[i];
+                    PackedFile_ReadRootKey(&file, &record);
+                    SwapIn((u32 *)&record.position.x);
+                    SwapIn((u32 *)&record.position.y);
+                    SwapIn((u32 *)&record.position.z);
+                    SwapIn((u32 *)&record.w);
+                    anim->root[i].Set(record.position.x, record.position.y, record.position.z);
+                    anim->travel += anim->root[i];
                 }
             }
-            a->travel -= a->root[0];
+            anim->travel -= anim->root[0];
+            /* the keys: 16 bytes for each bone of each frame */
             {
                 u32 bytes = bones * (frames << 4);
-                int align;
-                Quat *buf, *k;
-                align = sda_m61a0;
+                int usualAlignment;
+                Quat *allKeys, *key;
+                usualAlignment = sda_m61a0;
                 sda_m61a0 = 0x20;
-                a->keys = new Quat[bones * 2];
-                sda_m61a0 = align;
-                buf = (Quat *)Memory_Alloc(bytes, D_803147e0, "anim_db.cpp", 0x1ba, 0x40);
-                file.Read(buf, bytes);
-                for (k = buf; k < buf + bones * frames; k++) {
-                    SwapIn(&k->x);
-                    SwapIn(&k->y);
-                    SwapIn(&k->z);
-                    SwapIn(&k->w);
+                anim->keys = new Quat[bones * 2];
+                sda_m61a0 = usualAlignment;
+                allKeys = (Quat *)Memory_Alloc(bytes, D_803147e0, "anim_db.cpp", 0x1ba, 0x40);
+                file.Read(allKeys, bytes);
+                for (key = allKeys; key < allKeys + bones * frames; key++) {
+                    SwapIn(&key->x);
+                    SwapIn(&key->y);
+                    SwapIn(&key->z);
+                    SwapIn(&key->w);
                 }
-                CopyBytes(a->keys, buf, bones * 16);
-                CopyBytes(a->keys + (int)bones, buf + bones * 2, bones * 16);
-                a->aram_address = Aram_Store(buf, bytes);
-                Memory_Free(buf);
+                CopyBytes(anim->keys, allKeys, bones * 16);    /* frame 0, and then frame 2 */
+                CopyBytes(anim->keys + (int)bones, allKeys + bones * 2, bones * 16);
+                anim->aram_address = Aram_Store(allKeys, bytes);
+                Memory_Free(allKeys);
             }
-            a->travel.y = a->root[frames - 1].y - a->root[1].y;
-            a->distance = LengthXZ(a->travel);
-            a->duration = 0.05f * (f32)(a->frames - 1);
-            db->anims[idx] = a;
-            n = Read32(&file);
-            n = (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24);
-            if (n > 1) {
-                char *m = new char[n];
-                file.Read(m, n);
-                if (strstr(m, "ANIM_METADATA_BOSS")) AnimMeta_parse_pickup_throw(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_IMPACT_TIME")) AnimMeta_parse_impact_time(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_GRAB")) AnimMeta_parse_grab(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_THROW")) AnimMeta_parse_throw(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_GETUP")) AnimMeta_parse_getup(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_LOOP")) AnimMeta_parse_loop(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_MARK_FRAMES")) AnimMeta_parse_mark_frames(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_GET_OFF_LADDER")) AnimMeta_parse_get_off_ladder(a, m, idx);
-                else if (strstr(m, "ANIM_METADATA_NO_CHECKS")) AnimMeta_parse(a, m, idx, 0);
-                else if (strstr(m, "ANIM_METADATA")) AnimMeta_parse(a, m, idx, 1);
-                if (strstr(m, "SCALED")) { BattleStats *c = &D_803c2e54[cfg]; AnimClip_ScaleRootMotion(a, c->character_scale); }
-                Memory_Free(m);
+            anim->travel.y = anim->root[frames - 1].y - anim->root[1].y;
+            anim->distance = LengthXZ(anim->travel);
+            anim->duration = 0.05f * (f32)(anim->frames - 1);    /* 20 frames a second */
+            table->anims[index] = anim;
+            /* the text at the end, if there is one: its first keyword says who reads it */
+            textSize = Read32(&file);
+            textSize = (textSize << 24) | ((textSize << 8) & 0xff0000) | ((textSize >> 8) & 0xff00) | (textSize >> 24);
+            if (textSize > 1) {
+                char *text = new char[textSize];
+                file.Read(text, textSize);
+                if (strstr(text, "ANIM_METADATA_BOSS")) AnimMeta_parse_pickup_throw(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_IMPACT_TIME")) AnimMeta_parse_impact_time(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_GRAB")) AnimMeta_parse_grab(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_THROW")) AnimMeta_parse_throw(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_GETUP")) AnimMeta_parse_getup(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_LOOP")) AnimMeta_parse_loop(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_MARK_FRAMES")) AnimMeta_parse_mark_frames(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_GET_OFF_LADDER")) AnimMeta_parse_get_off_ladder(anim, text, index);
+                else if (strstr(text, "ANIM_METADATA_NO_CHECKS")) AnimMeta_parse(anim, text, index, 0);
+                else if (strstr(text, "ANIM_METADATA")) AnimMeta_parse(anim, text, index, 1);
+                if (strstr(text, "SCALED")) { BattleStats *stats = &D_803c2e54[characterType]; AnimClip_ScaleRootMotion(anim, stats->character_scale); }
+                Memory_Free(text);
             }
-            db->refs[idx]++;
+            table->refs[index]++;
         }
     } else {
-        db->refs[idx]++;
+        table->refs[index]++;
     }
-    return db->anims[idx];
+    return table->anims[index];
 }

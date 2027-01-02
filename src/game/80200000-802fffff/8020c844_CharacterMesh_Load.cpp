@@ -1,15 +1,19 @@
-/* 8020c844 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharacterMesh_Load */
+/* 8020c844 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharacterMesh_Load; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
 /* 8020c844: load a .sam character file: positions and texture coordinates, then one display list per mesh part, then the skin data.
- * - Display list size: vertices times vertex size for the strips (nidx + 2 per strip) plus the same for the triangles (2 per triangle),
+ * - Display list size: vertices times vertex size for the strips (triangles + 2 per strip) plus the same for the triangles (2 more per loose triangle, which `triangles` counts once already),
  *   plus 3 header bytes per strip and 3 for the triangle list, rounded up to 32. The compiler takes the vertex size out of both
- *   products; this gives the DOL's sum nidx + (2 * nstrip + 2 * ntri) at 0x8020cc28..0x8020cc30. No Xbox twin (file text gc_character_display).
+ *   products; this gives the DOL's sum triangles + (2 * strips + 2 * looseTriangles) at 0x8020cc28..0x8020cc30. No Xbox twin (file text gc_character_display).
  * - IsOpen(): the DOL calls it through the vtable of the local reader (0x8020c8ac..), so the call is made through a pointer.
- * - &o->unread_182[m] / &o->stripCount[m] are kept as references: the DOL holds both addresses in r23/r22 across the reads (0x8020d6f4, 0x8020d708).
- * - The 0x8164c8c0 check with x++ / x-- is in the DOL (0x8020cccc). */
+ * - &mesh->unread_182[index] / &mesh->stripCount[index] are kept as references: the DOL holds both addresses in r23/r22 across the reads (0x8020d6f4, 0x8020d708).
+ * - The 0x8164c8c0 check with partCount++ / partCount-- is in the DOL (0x8020cccc). */
 typedef unsigned char u8;
+/* positionFormat and texCoordFormat: how a vertex names its position and texture coordinates, in bits */
+enum { NUMBERS_THEMSELVES = 0, INDEX_8_BITS = 8, INDEX_16_BITS = 16 };
+/* commands of the graphics chip: how the vertices that follow are joined (GXPrimitive, vertex format 0) */
+enum { GX_TRIANGLES = 0x90, GX_TRIANGLE_STRIP = 0x98 };
 typedef signed char s8;
 typedef unsigned short u16;
 typedef short s16;
@@ -50,13 +54,13 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-struct S3 { s16 x, y, z; };
-struct S2 { s16 u, v; };
+struct Position { s16 x, y, z; };
+struct TexCoord { s16 u, v; };
 struct BlendVertex { u16 position; u8 bone0, bone1; u16 d, texCoord; };    /* d holds the weight and the normal */
 struct V4 { f32 x, y, z, w; };
 /* Names: what CharacterMesh_Draw 8020a9b8 and CharacterMesh_DrawBlended 8020a18c do with each member */
 struct Mesh {
-    u16 n;
+    u16 partCount;
     u16 x2;
     u8 bones[16][10];            /* for each part: the matrices it is drawn with */
     u16 boneCount[16];
@@ -66,9 +70,9 @@ struct Mesh {
     s16 *positions;
     s16 *texCoords;
     u16 groupCount;              /* the groups of 8020a18c, whose vertices belong to two bones */
-    S3 *blendPositions;
+    Position *blendPositions;
     V4 *blendPositionsFloat;
-    S2 *blendTexCoords;
+    TexCoord *blendTexCoords;
     u32 matrixCount;             /* highest bone of a blended vertex + 1 */
     char p180[2];
     u16 unread_182[5];            /* first word of each group in the file; the drawing code does not read it */
@@ -93,192 +97,201 @@ void DCFlushRange(void *, u32);
 void CharacterMesh_Load(Mesh *o, char *file, int unused);
 }
 static inline PackedFile &operator>>(PackedFile &r, u16 &v) { return *PackedFile_ReadU16(&r, &v); }
-static inline u16 Sw(u16 x) { return ((x << 8) & 0xff00) | ((x >> 8) & 0xff); }
+static inline u16 Swapped(u16 x) { return ((x << 8) & 0xff00) | ((x >> 8) & 0xff); }
 #define SWAP16(x) x = ((x & 0xff00) >> 8) | ((x & 0xff) << 8)
-static inline void swp(u16 &v) { v = Sw(v); }
+static inline void SwapU16(u16 &v) { v = Swapped(v); }
 #define FILE_ "gc_character_display.cpp"
-#define EMIT(FMT, POOL, IDX, N) \
+/* writes one position or texture coordinate to the display list: the numbers (NUMBERS of them) or the index */
+#define PUT_POSITION_OR_TEXCOORD(FMT, POOL, INDEX, NUMBERS) \
     switch (FMT) { \
-    case 0: \
-        dl[0] = POOL[IDX * N] >> 8; \
-        dl[1] = POOL[IDX * N]; \
-        dl[2] = POOL[IDX * N + 1] >> 8; \
-        dl[3] = POOL[IDX * N + 1]; \
-        dl[4] = POOL[IDX * N + 2] >> 8; \
-        dl[5] = POOL[IDX * N + 2]; \
-        dl += 6; \
+    case NUMBERS_THEMSELVES: \
+        out[0] = POOL[INDEX * NUMBERS] >> 8; \
+        out[1] = POOL[INDEX * NUMBERS]; \
+        out[2] = POOL[INDEX * NUMBERS + 1] >> 8; \
+        out[3] = POOL[INDEX * NUMBERS + 1]; \
+        out[4] = POOL[INDEX * NUMBERS + 2] >> 8; \
+        out[5] = POOL[INDEX * NUMBERS + 2]; \
+        out += 6; \
         break; \
-    case 8: \
-        *dl++ = IDX; \
+    case INDEX_8_BITS: \
+        *out++ = INDEX; \
         break; \
-    case 16: \
-        dl[0] = IDX >> 8; \
-        dl[1] = IDX; \
-        dl += 2; \
+    case INDEX_16_BITS: \
+        out[0] = INDEX >> 8; \
+        out[1] = INDEX; \
+        out += 2; \
         break; \
     }
-static inline void Read(PackedFile &s, u8 &mi, u8 &ni, u16 &vi, u16 &ti) {
-    s >> mi >> ni;
-    s >> vi >> ti;
-    swp(vi);
-    swp(ti);
+static inline void Read(PackedFile &reader, u8 &matrix, u8 &normal, u16 &position, u16 &texCoord) {
+    reader >> matrix >> normal;
+    reader >> position >> texCoord;
+    SwapU16(position);
+    SwapU16(texCoord);
 }
-#define VERT(vi, ti) { \
-        u8 mi, ni; \
-        Read(s, mi, ni, vi, ti); \
-        *dl++ = mi * 3; \
-        EMIT(vfmt, o->positions, vi, 3) \
-        *dl++ = ni; \
-        EMIT(tfmt, o->texCoords, ti, 2) \
+/* one vertex of the file to the display list: matrix, position, normal, texture coordinates. A matrix takes three rows of the chip. */
+#define PUT_VERTEX(position, texCoord) { \
+        u8 matrix, normal; \
+        Read(reader, matrix, normal, position, texCoord); \
+        *out++ = matrix * 3; \
+        PUT_POSITION_OR_TEXCOORD(positionFormat, mesh->positions, position, 3) \
+        *out++ = normal; \
+        PUT_POSITION_OR_TEXCOORD(texCoordFormat, mesh->texCoords, texCoord, 2) \
     }
 
 
-static inline char *scpy(char *d, char *s) { char c; do { c = *s++; *d++ = c; } while (c != 0); return d; }
-void CharacterMesh_Load(Mesh *o, char *file, int unused) {
+static inline char *CopyText(char *to, char *from) { char value; do { value = *from++; *to++ = value; } while (value != 0); return to; }
+void CharacterMesh_Load(Mesh *mesh, char *file, int unused) {
     char name[0x100];
 
-    scpy(scpy(name, file) - 1, ".sam");
-    PackedFile s(name, 0);
-    u16 h34, nv, nt, vfmt, tfmt, nm, nb;
-    u16 id, nstrip, ntri, nidx, cnt, vi, ti, vi2, ti2;
-    u16 bv, bt, bb, be, bc, ba, bx;
-    if (!IsOpen(&s)) {
+    CopyText(CopyText(name, file) - 1, ".sam");
+    PackedFile reader(name, 0);
+    u16 head, positionCount, texCoordCount, positionFormat, texCoordFormat, partsInFile, blended;
+    u16 part, strips, looseTriangles, triangles, stripLength, position, texCoord, position2, texCoord2;
+    u16 blendPositionCount, blendTexCoordCount, blendVertexCount, unusedCount1, unusedCount2, stripTotal, groupTriangles;
+    if (!IsOpen(&reader)) {
         Debug_PrintFileMessage("failed to load %s\n", name);
         return;
     }
-    s >> h34 >> nv >> nt >> vfmt >> tfmt >> nm >> nb;
-    SWAP16(h34);
-    SWAP16(nv);
-    SWAP16(nt);
-    SWAP16(vfmt);
-    SWAP16(tfmt);
-    nm = ((nm << 8) & 0xff00) | ((nm >> 8) & 0xff);
-    swp(nb);
+    /* The head of the file: seven 16-bit words, low byte first. The lowest bit of `blended` says whether the part with the skin follows;
+       the other bits are taken off the number of parts that is kept in x2, which 8020b398 uses instead of partCount when asked to. */
+    reader >> head >> positionCount >> texCoordCount >> positionFormat >> texCoordFormat >> partsInFile >> blended;
+    SWAP16(head);
+    SWAP16(positionCount);
+    SWAP16(texCoordCount);
+    SWAP16(positionFormat);
+    SWAP16(texCoordFormat);
+    partsInFile = ((partsInFile << 8) & 0xff00) | ((partsInFile >> 8) & 0xff);
+    SwapU16(blended);
     {
-        int half = nb >> 1;
-        nb &= 1;
-        o->x2 = nm - half;
+        int partsToDrop = blended >> 1;
+        blended &= 1;
+        mesh->x2 = partsInFile - partsToDrop;
     }
-    o->positions = nv != 0 ? (s16 *)Memory_Alloc(nv * sizeof(S3), D_80339688, FILE_, 0x51, 4) : 0;
-    o->texCoords = nt != 0 ? (s16 *)Memory_Alloc(nt * sizeof(S2), D_80339688, FILE_, 0x52, 4) : 0;
-    ReadBytes__10PackedFileFPvi(&s, o->positions, nv * 6);
-    ReadBytes__10PackedFileFPvi(&s, o->texCoords, nt * 4);
-    for (int i = 0; i < nv; i++) SwapBytes16_x3(&o->positions[i * 3]);
-    for (int i = 0; i < nt; i++) SwapBytes16_x2(&o->texCoords[i * 2]);
-    for (int m = 0; m < nm; m++) {
-        s >> id;
-        swp(id);
-        for (int k = 0; k < 10; k++) {
-            u8 c = get8(s);
-            if (c != 0xff) {
-                o->bones[o->n][o->boneCount[o->n]++] = c;
+    mesh->positions = positionCount != 0 ? (s16 *)Memory_Alloc(positionCount * sizeof(Position), D_80339688, FILE_, 0x51, 4) : 0;
+    mesh->texCoords = texCoordCount != 0 ? (s16 *)Memory_Alloc(texCoordCount * sizeof(TexCoord), D_80339688, FILE_, 0x52, 4) : 0;
+    ReadBytes__10PackedFileFPvi(&reader, mesh->positions, positionCount * 6);
+    ReadBytes__10PackedFileFPvi(&reader, mesh->texCoords, texCoordCount * 4);
+    for (int i = 0; i < positionCount; i++) SwapBytes16_x3(&mesh->positions[i * 3]);
+    for (int i = 0; i < texCoordCount; i++) SwapBytes16_x2(&mesh->texCoords[i * 2]);
+    /* One part after the other: up to ten matrices (0xff: none), then the strips and the loose triangles. Empty parts are left out. */
+    for (int index = 0; index < partsInFile; index++) {
+        reader >> part;
+        SwapU16(part);
+        for (int slot = 0; slot < 10; slot++) {
+            u8 value = get8(reader);
+            if (value != 0xff) {
+                mesh->bones[mesh->partCount][mesh->boneCount[mesh->partCount]++] = value;
             }
         }
-        s >> nstrip;
-        swp(nstrip);
-        s >> ntri;
-        swp(ntri);
-        s >> nidx;
-        swp(nidx);
-        if (nstrip != 0 || ntri != 0) {
-            int ts, vs;
-            u8 *dl;
-            o->partId[o->n] = id;
-            ts = tfmt != 0 ? tfmt >> 3 : 4;
-            vs = vfmt != 0 ? vfmt >> 3 : 6;
-            o->displayListSize[o->n] = ((nidx + nstrip * 2) * (2 + vs + ts) + ntri * 2 * (2 + vs + ts) + nstrip * 3 + (ntri != 0 ? 3 : 0) + 0x1f) & ~0x1f;
-            o->displayList[o->n] = (u8 *)Memory_Alloc(o->displayListSize[o->n], D_80339688, FILE_, 0x78, 0x20);
-            ZeroBytes(o->displayList[o->n], o->displayListSize[o->n]);
-            if (o->displayList[o->n] == (u8 *)0x8164c8c0) {
-                o->n++;
-                o->n--;
+        reader >> strips;
+        SwapU16(strips);
+        reader >> looseTriangles;
+        SwapU16(looseTriangles);
+        reader >> triangles;
+        SwapU16(triangles);
+        if (strips != 0 || looseTriangles != 0) {
+            int texCoordSize, positionSize;
+            u8 *out;
+            mesh->partId[mesh->partCount] = part;
+            texCoordSize = texCoordFormat != 0 ? texCoordFormat >> 3 : 4;
+            positionSize = positionFormat != 0 ? positionFormat >> 3 : 6;
+            mesh->displayListSize[mesh->partCount] = ((triangles + strips * 2) * (2 + positionSize + texCoordSize) + looseTriangles * 2 * (2 + positionSize + texCoordSize) + strips * 3 + (looseTriangles != 0 ? 3 : 0) + 0x1f) & ~0x1f;
+            mesh->displayList[mesh->partCount] = (u8 *)Memory_Alloc(mesh->displayListSize[mesh->partCount], D_80339688, FILE_, 0x78, 0x20);
+            ZeroBytes(mesh->displayList[mesh->partCount], mesh->displayListSize[mesh->partCount]);
+            /* changes nothing: probably a place to stop the debugger at one address */
+            if (mesh->displayList[mesh->partCount] == (u8 *)0x8164c8c0) {
+                mesh->partCount++;
+                mesh->partCount--;
             }
-            dl = o->displayList[o->n];
-            if (nstrip != 0) {
-                for (u32 j = 0; j < nstrip; j++) {
-                    s >> cnt;
-                    SWAP16(cnt);
-                    dl[0] = 0x98;
-                    dl[1] = cnt >> 8;
-                    dl[2] = cnt;
-                    dl += 3;
-                    for (int q = 0; q < cnt; q++) VERT(vi, ti)
+            out = mesh->displayList[mesh->partCount];
+            if (strips != 0) {
+                for (u32 n = 0; n < strips; n++) {
+                    reader >> stripLength;
+                    SWAP16(stripLength);
+                    out[0] = GX_TRIANGLE_STRIP;
+                    out[1] = stripLength >> 8;
+                    out[2] = stripLength;
+                    out += 3;
+                    for (int vertex = 0; vertex < stripLength; vertex++) PUT_VERTEX(position, texCoord)
                 }
             }
-            if (ntri != 0) {
-                dl[0] = 0x90;
-                dl[1] = (ntri * 3) >> 8;
-                dl[2] = ntri * 3;
-                dl += 3;
-                for (int q = 0; q < ntri * 3; q++) VERT(vi2, ti2)
+            if (looseTriangles != 0) {
+                out[0] = GX_TRIANGLES;
+                out[1] = (looseTriangles * 3) >> 8;
+                out[2] = looseTriangles * 3;
+                out += 3;
+                for (int vertex = 0; vertex < looseTriangles * 3; vertex++) PUT_VERTEX(position2, texCoord2)
             }
-            while ((u32)dl & 0x1f) *dl++ = 0;
-            DCFlushRange(o->displayList[o->n], o->displayListSize[o->n]);
-            o->n++;
+            while ((u32)out & 0x1f) *out++ = 0;
+            DCFlushRange(mesh->displayList[mesh->partCount], mesh->displayListSize[mesh->partCount]);
+            mesh->partCount++;
         }
     }
-    if (nb != 0) {
-        BlendVertex *pb;
-        u16 *pi;
-        o->groupCount = nb;
-        s >> bv >> bt >> bb >> be >> bc >> ba;
-        SWAP16(bv);
-        SWAP16(bt);
-        SWAP16(bb);
-        SWAP16(be);
-        SWAP16(bc);
-        SWAP16(ba);
-        o->blendPositions = (S3 *)Memory_Alloc(bv * 6, D_80339688, FILE_, 0x17c, 0x20);
-        o->blendTexCoords = (S2 *)Memory_Alloc(bt * 4, D_80339688, FILE_, 0x17d, 0x20);
-        o->vertices[0] = (BlendVertex *)Memory_Alloc(bb * 8, D_80339688, FILE_, 0x17e, 0x20);
-        o->stripLengths[0] = (u16 *)Memory_Alloc(ba * 2, D_80339688, FILE_, 0x17f, 0x20);
-        ReadBytes__10PackedFileFPvi(&s, o->blendPositions, bv * 6);
-        o->blendPositionsFloat = (V4 *)Memory_Alloc(bv * 16, D_80339688, FILE_, 0x184, 0x20);
-        ReadBytes__10PackedFileFPvi(&s, o->blendTexCoords, bt * 4);
-        ReadBytes__10PackedFileFPvi(&s, o->vertices[0], bb * 8);
-        o->matrixCount = 0;
-        for (u32 j = 0; j < bb; j++) {
-            if (o->vertices[0][j].bone0 >= o->matrixCount) o->matrixCount = o->vertices[0][j].bone0 + 1;
-            if (o->vertices[0][j].bone1 >= o->matrixCount) o->matrixCount = o->vertices[0][j].bone1 + 1;
+    /* The skin over the joints: vertices between two bones, drawn by 8020a18c, which needs the positions as floats. */
+    if (blended != 0) {
+        BlendVertex *nextVertex;
+        u16 *nextLength;
+        mesh->groupCount = blended;
+        reader >> blendPositionCount >> blendTexCoordCount >> blendVertexCount >> unusedCount1 >> unusedCount2 >> stripTotal;
+        SWAP16(blendPositionCount);
+        SWAP16(blendTexCoordCount);
+        SWAP16(blendVertexCount);
+        SWAP16(unusedCount1);
+        SWAP16(unusedCount2);
+        SWAP16(stripTotal);
+        mesh->blendPositions = (Position *)Memory_Alloc(blendPositionCount * 6, D_80339688, FILE_, 0x17c, 0x20);
+        mesh->blendTexCoords = (TexCoord *)Memory_Alloc(blendTexCoordCount * 4, D_80339688, FILE_, 0x17d, 0x20);
+        mesh->vertices[0] = (BlendVertex *)Memory_Alloc(blendVertexCount * 8, D_80339688, FILE_, 0x17e, 0x20);
+        mesh->stripLengths[0] = (u16 *)Memory_Alloc(stripTotal * 2, D_80339688, FILE_, 0x17f, 0x20);
+        ReadBytes__10PackedFileFPvi(&reader, mesh->blendPositions, blendPositionCount * 6);
+        mesh->blendPositionsFloat = (V4 *)Memory_Alloc(blendPositionCount * 16, D_80339688, FILE_, 0x184, 0x20);
+        ReadBytes__10PackedFileFPvi(&reader, mesh->blendTexCoords, blendTexCoordCount * 4);
+        ReadBytes__10PackedFileFPvi(&reader, mesh->vertices[0], blendVertexCount * 8);
+        mesh->matrixCount = 0;
+        for (u32 n = 0; n < blendVertexCount; n++) {
+            if (mesh->vertices[0][n].bone0 >= mesh->matrixCount) mesh->matrixCount = mesh->vertices[0][n].bone0 + 1;
+            if (mesh->vertices[0][n].bone1 >= mesh->matrixCount) mesh->matrixCount = mesh->vertices[0][n].bone1 + 1;
         }
-        for (int i = 0; i < bv; i++) SwapBytes16_x3((s16 *)&o->blendPositions[i]);
-        for (int i = 0; i < bt; i++) SwapBytes16_x2((s16 *)&o->blendTexCoords[i]);
-        for (int i = 0; i < bb; i++) SwapBlendedVertex(&o->vertices[0][i]);
-        for (u32 j = 0; j < bv; j++) {
-            o->blendPositionsFloat[j].x = (f32)o->blendPositions[j].x / 1024.0f;
-            o->blendPositionsFloat[j].y = (f32)o->blendPositions[j].y / 1024.0f;
-            o->blendPositionsFloat[j].z = (f32)o->blendPositions[j].z / 1024.0f;
+        for (int i = 0; i < blendPositionCount; i++) SwapBytes16_x3((s16 *)&mesh->blendPositions[i]);
+        for (int i = 0; i < blendTexCoordCount; i++) SwapBytes16_x2((s16 *)&mesh->blendTexCoords[i]);
+        for (int i = 0; i < blendVertexCount; i++) SwapBlendedVertex(&mesh->vertices[0][i]);
+        for (u32 n = 0; n < blendPositionCount; n++) {
+            mesh->blendPositionsFloat[n].x = (f32)mesh->blendPositions[n].x / 1024.0f;
+            mesh->blendPositionsFloat[n].y = (f32)mesh->blendPositions[n].y / 1024.0f;
+            mesh->blendPositionsFloat[n].z = (f32)mesh->blendPositions[n].z / 1024.0f;
         }
-        pb = o->vertices[0];
-        pi = o->stripLengths[0];
-        for (int m = 0; m < o->groupCount; m++) {
-            o->vertices[m] = pb;
-            o->stripLengths[m] = pi;
-            s >> o->unread_182[m] >> o->stripCount[m] >> bx;
-            { u16 &ra = o->unread_182[m]; ra = Sw(o->unread_182[m]); }
-            { u16 &rb = o->stripCount[m]; rb = Sw(o->stripCount[m]); }
-            SWAP16(bx);
-            ReadBytes__10PackedFileFPvi(&s, o->stripLengths[m], o->stripCount[m] * 2);
-            for (int q = 0; q < o->stripCount[m]; q++) o->stripLengths[m][q] = Sw(o->stripLengths[m][q]);
-            pb += bx + o->stripCount[m] * 2;
-            pi += o->stripCount[m];
+        nextVertex = mesh->vertices[0];
+        nextLength = mesh->stripLengths[0];
+        for (int index = 0; index < mesh->groupCount; index++) {
+            mesh->vertices[index] = nextVertex;
+            mesh->stripLengths[index] = nextLength;
+            reader >> mesh->unread_182[index] >> mesh->stripCount[index] >> groupTriangles;
+            { u16 &first = mesh->unread_182[index]; first = Swapped(mesh->unread_182[index]); }
+            { u16 &count = mesh->stripCount[index]; count = Swapped(mesh->stripCount[index]); }
+            SWAP16(groupTriangles);
+            ReadBytes__10PackedFileFPvi(&reader, mesh->stripLengths[index], mesh->stripCount[index] * 2);
+            for (int strip = 0; strip < mesh->stripCount[index]; strip++) mesh->stripLengths[index][strip] = Swapped(mesh->stripLengths[index][strip]);
+            nextVertex += groupTriangles + mesh->stripCount[index] * 2;
+            nextLength += mesh->stripCount[index];
         }
     }
-    { u8 c; if (atEnd(&s)) c = 0; else c = get8(s); o->blendedMatrices = c; }
-    { u8 c; if (atEnd(&s)) c = 0; else c = get8(s); o->baseMatrices = c; }
-    for (int i = 0; i < o->blendedMatrices; i++) {
-        s >> o->blends[i][0] >> o->blends[i][1] >> o->blends[i][2];
+    /* A file may end here: then both counts are 0. */
+    { u8 value; if (atEnd(&reader)) value = 0; else value = get8(reader); mesh->blendedMatrices = value; }
+    { u8 value; if (atEnd(&reader)) value = 0; else value = get8(reader); mesh->baseMatrices = value; }
+    for (int i = 0; i < mesh->blendedMatrices; i++) {
+        reader >> mesh->blends[i][0] >> mesh->blends[i][1] >> mesh->blends[i][2];
     }
-    if (vfmt == 0) {
-        Memory_Free(o->positions);
-        o->positions = 0;
+    /* With the numbers themselves in the display lists the tables are not needed any more. */
+    if (positionFormat == NUMBERS_THEMSELVES) {
+        Memory_Free(mesh->positions);
+        mesh->positions = 0;
     } else {
-        DCFlushRange(o->positions, nv * 6);
+        DCFlushRange(mesh->positions, positionCount * 6);
     }
-    if (tfmt == 0) {
-        Memory_Free(o->texCoords);
-        o->texCoords = 0;
+    if (texCoordFormat == NUMBERS_THEMSELVES) {
+        Memory_Free(mesh->texCoords);
+        mesh->texCoords = 0;
     } else {
-        DCFlushRange(o->texCoords, nt * 4);
+        DCFlushRange(mesh->texCoords, texCoordCount * 4);
     }
 }
