@@ -87,7 +87,8 @@ struct BoneMatrix {
     f32 m[3][4];
     f32 pad[4];
 };
-struct Character {
+/* the character, as far as this function needs it */
+struct BoneOwner {
     char p0[0x18c];
     BoneMatrix *bones;
 };
@@ -96,7 +97,7 @@ enum { PARTICLES = 80 };
 /* HydrafireEffect of match/hydrafire.h */
 struct Emitter {
     int last;       /* slot of the newest particle, -1 = none yet */
-    Character *owner;
+    BoneOwner *owner;
     s8 bone;
     char p9;
     u16 gap;        /* spawn spacing (x 0.0075) and birth size */
@@ -238,7 +239,7 @@ extern "C" u8 HydrafireEffect_Update(Emitter *emitter, f32 dt, u8 tick) {
         }
     }
     if (tick && !emitter->stop) {
-        Character *owner = emitter->owner;
+        BoneOwner *owner = emitter->owner;
         int count = 1;
         BoneMatrix *bone = &owner->bones[emitter->bone];
         V3 place, step;
